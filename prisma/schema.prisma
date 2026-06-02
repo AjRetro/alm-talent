@@ -1,0 +1,265 @@
+// prisma/schema.prisma
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ── Enums ──────────────────────────
+enum UserRole {
+  CLIENT
+  TALENT
+  FINANCE_ADMIN
+  COMMS_ADMIN
+  CEO
+}
+
+enum EventStatus {
+  CONFIRMED
+  ROLE_BIDDING
+  COMPLETED
+  CANCELLED
+}
+
+enum PayoutStatus {
+  PROCESSING
+  READY_TO_CLAIM
+  CLAIMED
+}
+
+enum ReportStatus {
+  AWAITING_DATA
+  UNDER_REVIEW
+  VERIFIED
+  REJECTED
+}
+
+enum BidStatus {
+  PENDING
+  ACCEPTED
+  REJECTED
+}
+
+enum PartnerType {
+  EVENT_SPONSORSHIP
+  EXCLUSIVE_VENUE
+  MEDIA_PARTNER
+  CO_ORGANIZER
+  OTHER
+}
+
+enum ProposalStatus {
+  SUBMITTED
+  UNDER_REVIEW
+  ACCEPTED
+  REJECTED
+}
+
+// ── Models ─────────────────────────
+
+model User {
+  id           String     @id @default(cuid())
+  name         String
+  email        String     @unique
+  passwordHash String?
+  image        String?
+  role         UserRole   @default(CLIENT)
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+
+  talentProfile   Talent?
+  clientBookings  Booking[]       @relation("Client")
+  reviews         Review[]        @relation("ReviewAuthor")
+  sentMessages    ChatMessage[]   @relation("Sender")
+  createdEvents   Event[]
+  chatRooms       ChatRoom[]
+  partnerships    Partnership[]
+}
+
+model Talent {
+  id            String   @id @default(cuid())
+  userId        String   @unique
+  category      String
+  bio           String?
+  baseRate      Float    @default(0)
+  rating        Float    @default(0)
+  reviewsCount  Int      @default(0)
+  portfolio     String?
+  instagram     String?
+  facebook      String?
+  twitter       String?
+  tiktok        String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  user          User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  images        TalentImage[]
+  bookings      Booking[]      @relation("Talent")
+  ledgers       Ledger[]
+  deliverables  Deliverable[]
+  bids          Bid[]
+  chatRooms     ChatRoom[]
+  reviews       Review[]
+  leaderboardEntry LeaderboardEntry?
+}
+
+model TalentImage {
+  id        String   @id @default(cuid())
+  talentId  String
+  url       String
+  createdAt DateTime @default(now())
+
+  talent    Talent   @relation(fields: [talentId], references: [id], onDelete: Cascade)
+}
+
+model Event {
+  id        String      @id @default(cuid())
+  name      String
+  location  String?
+  date      DateTime
+  status    EventStatus @default(CONFIRMED)
+  details   String?
+  createdBy String
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+
+  creator     User          @relation(fields: [createdBy], references: [id])
+  bookings    Booking[]
+  ledgers     Ledger[]
+  deliverables Deliverable[]
+  tags        EventTag[]
+  bids        Bid[]
+}
+
+model EventTag {
+  id      String @id @default(cuid())
+  eventId String
+  label   String
+  type    String
+
+  event   Event  @relation(fields: [eventId], references: [id], onDelete: Cascade)
+}
+
+model Booking {
+  id        String   @id @default(cuid())
+  clientId  String
+  talentId  String
+  eventId   String
+  date      DateTime
+  location  String?
+  details   String?
+  status    String   @default("CONFIRMED")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  client User    @relation("Client", fields: [clientId], references: [id])
+  talent Talent  @relation("Talent", fields: [talentId], references: [id])
+  event  Event   @relation(fields: [eventId], references: [id])
+}
+
+model Ledger {
+  id              String       @id @default(cuid())
+  eventId         String
+  talentId        String
+  grossAmount     Float
+  agencyPercent   Float        @default(20)
+  agencyAmount    Float
+  netPool         Float
+  talentShare     Float
+  talentPayout    Float
+  status          PayoutStatus @default(PROCESSING)
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
+
+  event  Event  @relation(fields: [eventId], references: [id])
+  talent Talent @relation(fields: [talentId], references: [id])
+}
+
+model Deliverable {
+  id          String       @id @default(cuid())
+  eventId     String
+  talentId    String
+  link        String?
+  attachments String[]
+  status      ReportStatus @default(AWAITING_DATA)
+  feedback    String?
+  submittedAt DateTime     @default(now())
+  reviewedAt  DateTime?
+
+  event  Event  @relation(fields: [eventId], references: [id])
+  talent Talent @relation(fields: [talentId], references: [id])
+}
+
+model Bid {
+  id        String    @id @default(cuid())
+  eventId   String
+  talentId  String
+  role      String
+  status    BidStatus @default(PENDING)
+  createdAt DateTime  @default(now())
+
+  event  Event  @relation(fields: [eventId], references: [id])
+  talent Talent @relation(fields: [talentId], references: [id])
+}
+
+model Review {
+  id        String   @id @default(cuid())
+  authorId  String
+  talentId  String
+  rating    Int
+  text      String
+  createdAt DateTime @default(now())
+
+  author User   @relation("ReviewAuthor", fields: [authorId], references: [id])
+  talent Talent @relation(fields: [talentId], references: [id])
+}
+
+model ChatRoom {
+  id       String        @id @default(cuid())
+  clientId String
+  talentId String
+  createdAt DateTime     @default(now())
+  updatedAt DateTime     @updatedAt
+
+  client   User          @relation(fields: [clientId], references: [id])
+  talent   Talent        @relation(fields: [talentId], references: [id])
+  messages ChatMessage[]
+}
+
+model ChatMessage {
+  id         String   @id @default(cuid())
+  roomId     String
+  senderId   String
+  text       String
+  attachment String?
+  createdAt  DateTime @default(now())
+
+  room   ChatRoom @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  sender User     @relation("Sender", fields: [senderId], references: [id])
+}
+
+model Partnership {
+  id            String         @id @default(cuid())
+  clientId      String
+  organisation  String
+  contactPerson String
+  email         String
+  type          PartnerType    @default(OTHER)
+  details       String
+  status        ProposalStatus @default(SUBMITTED)
+  submittedAt   DateTime       @default(now())
+
+  client User @relation(fields: [clientId], references: [id])
+}
+
+model LeaderboardEntry {
+  id       String @id @default(cuid())
+  talentId String @unique
+  score    Float  @default(0)
+  rank     Int?
+
+  talent Talent @relation(fields: [talentId], references: [id])
+}
