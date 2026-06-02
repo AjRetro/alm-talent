@@ -1,23 +1,25 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { signIn } from "next-auth/react"
 import { useRouter } from "next/navigation"
 import Image from "next/image"
 import Link from "next/link"
 import { motion } from "framer-motion"
-import { format } from "date-fns" // Pulling in format to store standard string dates for the form
+import { format } from "date-fns"
+import { ShieldCheck } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { registerUser } from "@/actions/register"
 
-// Imported Components
+// --- IMPORTED SERVER ACTIONS ---
+import { registerUser, verifyOTP, verifyLoginAttempt, resendVerificationOTP } from "@/actions/register" 
+
 import { Icons } from "@/components/atoms/Icons"
 import Footer from "@/components/organisms/Footer"
 import AuthHeroPanel from "@/components/organisms/AuthHeroPanel"
 import ForgotPasswordModal from "@/components/organisms/ForgotPasswordModal"
-import DateTimePicker from "@/components/molecules/DateTimePicker" // Your premium date picker
+import DateTimePicker from "@/components/molecules/DateTimePicker"
 
 export default function ClientAuthPage() {
   const router = useRouter()
@@ -26,25 +28,82 @@ export default function ClientAuthPage() {
   const [loading, setLoading] = useState(false)
   const [success, setSuccess] = useState(false)
   
-  // States for password visibility and raw birthdate string value
+  // --- OTP & MEMORY STATES ---
+  const [showOTP, setShowOTP] = useState(false)
+  const [pendingEmail, setPendingEmail] = useState("")
+  const [pendingPassword, setPendingPassword] = useState("")
+  const [otpValue, setOtpValue] = useState("")
+  
+  // --- RESEND TIMER STATES ---
+  const [resendTimer, setResendTimer] = useState(60)
+  const [resendMessage, setResendMessage] = useState("")
+
   const [showPassword, setShowPassword] = useState(false)
   const [showConfirmPassword, setShowConfirmPassword] = useState(false)
   const [birthdateValue, setBirthdateValue] = useState("")
-
-  // Modal state
   const [forgotOpen, setForgotOpen] = useState(false)
 
+  // Controls the 60-second countdown when the OTP screen is active
+  useEffect(() => {
+    let interval: NodeJS.Timeout
+    if (showOTP && resendTimer > 0) {
+      interval = setInterval(() => {
+        setResendTimer((prev) => prev - 1)
+      }, 1000)
+    }
+    return () => clearInterval(interval)
+  }, [showOTP, resendTimer])
+
+  // Handles clicking the Resend Button
+  const handleResend = async () => {
+    if (resendTimer > 0) return // Prevent clicking if timer is active
+    
+    setLoading(true)
+    setResendMessage("")
+    setError("")
+    
+    const result = await resendVerificationOTP(pendingEmail)
+    
+    if (result?.error) {
+      setError(result.error)
+    } else {
+      setResendMessage("A new code has been sent to your inbox!")
+      setResendTimer(60) // Reset the cooldown back to 60 seconds
+    }
+    setLoading(false)
+  }
+
+  // Standard Login & Registration Handler with Interceptor
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     setError("")
     setLoading(true)
 
     const formData = new FormData(e.currentTarget)
+    const email = formData.get("email") as string
+    const password = formData.get("password") as string
 
     if (isLogin) {
-      const email = formData.get("email") as string
-      const password = formData.get("password") as string
+      // PHASE 5: Pre-Flight Login Interceptor
+      const check = await verifyLoginAttempt(email, password)
 
+      if (check?.error) {
+        setError(check.error)
+        setLoading(false)
+        return
+      }
+
+      if (check?.requiresOTP) {
+        // They exist but are unverified. A new email was just sent! Flip the UI.
+        setPendingEmail(email)
+        setPendingPassword(password)
+        setShowOTP(true)
+        setResendTimer(60)
+        setLoading(false)
+        return
+      }
+
+      // If they passed the interceptor and ARE verified, let Next-Auth log them in!
       const result = await signIn("credentials", { email, password, redirect: false })
       if (result?.error) {
         setError("Invalid email or password.")
@@ -53,15 +112,44 @@ export default function ClientAuthPage() {
         setSuccess(true)
         setTimeout(() => router.push("/roster"), 1500)
       }
+      
     } else {
+      // REGISTRATION PATH: Generate unverified user & dispatch email
       const response = await registerUser(formData)
-      if (response.error) {
+      if (response?.error) {
         setError(response.error)
         setLoading(false)
       } else {
-        const email = formData.get("email") as string
-        const password = formData.get("password") as string
-        await signIn("credentials", { email, password, redirect: false })
+        // Success! Save credentials in memory and trigger the UI Flip
+        setPendingEmail(email)
+        setPendingPassword(password)
+        setShowOTP(true)
+        setResendTimer(60)
+        setLoading(false)
+      }
+    }
+  }
+
+  // OTP Validation Handler
+  const handleVerifySubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    setError("")
+    setLoading(true)
+
+    const response = await verifyOTP(pendingEmail, otpValue)
+    
+    if (response?.error) {
+      setError(response.error)
+      setLoading(false)
+    } else {
+      // Code was correct! Instantly log them in with the credentials we stored in memory
+      const result = await signIn("credentials", { email: pendingEmail, password: pendingPassword, redirect: false })
+      if (result?.error) {
+        setError("Verification successful, but auto-login failed. Please sign in manually.")
+        setShowOTP(false)
+        setIsLogin(true)
+        setLoading(false)
+      } else {
         setSuccess(true)
         setTimeout(() => router.push("/roster"), 1500)
       }
@@ -72,19 +160,15 @@ export default function ClientAuthPage() {
     <div className="min-h-screen flex flex-col bg-frost font-sans text-midnight overflow-x-hidden">
       <div className="flex-1 flex flex-col lg:flex-row relative">
         
-        {/* Abstracted Left Panel */}
         <AuthHeroPanel 
           badgeText="Agency"
-          title={
-            <>Curate your <br /> next <span className="font-light italic text-transparent bg-clip-text bg-gradient-to-r from-frost via-chrome to-nickel">masterpiece.</span></>
-          }
+          title={<>Curate your <br /> next <span className="font-light italic text-transparent bg-clip-text bg-gradient-to-r from-frost via-chrome to-nickel">masterpiece.</span></>}
           description="Create a client account to securely book premium talent, manage event timelines, and handle escrow payments in one streamlined portal."
         />
 
-        {/* RIGHT SIDE: AUTH FORM WITH IMMERSIVE 3D GRID */}
         <div className="w-full lg:w-7/12 flex flex-col relative min-h-screen">
           
-          {/* --- IMMERSIVE 3D BACKGROUND --- */}
+          {/* IMMERSIVE 3D BACKGROUND */}
           <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
             <div className="absolute inset-0 flex items-center justify-center opacity-30 [mask-image:radial-gradient(circle_at_center,black_40%,transparent_90%)]">
               <div className="absolute w-[300%] h-[300%] [transform:rotateX(60deg)_rotateZ(-45deg)_translateY(-10%)] origin-center">
@@ -95,14 +179,12 @@ export default function ClientAuthPage() {
                 />
               </div>
             </div>
-
             <motion.div animate={{ x: [0, 50, 0], y: [0, 30, 0] }} transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }} className="absolute top-[10%] right-[10%] w-[500px] h-[500px] bg-white/70 rounded-full blur-[100px] fixed" />
             <motion.div animate={{ x: [0, -50, 0], y: [0, -30, 0] }} transition={{ duration: 20, repeat: Infinity, ease: "easeInOut" }} className="absolute bottom-[10%] left-[10%] w-[500px] h-[500px] bg-midnight/5 rounded-full blur-[120px] fixed" />
           </div>
 
           <div className="flex-1 flex flex-col items-center justify-center p-6 sm:p-12 relative z-10 py-20 lg:py-0">
             
-            {/* Mobile Header */}
             <div className="lg:hidden w-full bg-midnight p-8 rounded-3xl mb-8 text-white shadow-2xl relative overflow-hidden z-10">
               <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_#1e3a8a_0%,_transparent_70%)] opacity-50" />
               <div className="relative z-10">
@@ -112,56 +194,112 @@ export default function ClientAuthPage() {
                     <span className="text-lg font-black tracking-widest uppercase">Agency</span>
                   </Link>
                 </div>
-                <p className="text-xs text-pewter max-w-xs leading-relaxed">
-                  Book premium talent, manage events, and process escrow payments.
-                </p>
+                <p className="text-xs text-pewter max-w-xs leading-relaxed">Book premium talent, manage events, and process escrow payments.</p>
               </div>
             </div>
 
             <div className="w-full max-w-[440px] animate-in slide-in-from-bottom-4 duration-500 relative z-10">
+              
+              {/* --- CONDITION A: SUCCESS SCREEN --- */}
               {success ? (
                 <div className="text-center py-12 bg-white/90 backdrop-blur-xl border border-white shadow-[0_30px_60px_-15px_rgba(11,17,33,0.1)] rounded-[2rem]">
                   <div className="w-20 h-20 bg-emerald/10 text-emerald rounded-full flex items-center justify-center mx-auto mb-6 border border-emerald/20">
                     {Icons.CheckCircle}
                   </div>
-                  <h3 className="text-3xl font-black text-midnight mb-2 tracking-tight">
-                    {isLogin ? "Welcome Back" : "Account Created"}
-                  </h3>
+                  <h3 className="text-3xl font-black text-midnight mb-2 tracking-tight">Access Granted</h3>
                   <p className="text-sm text-nickel font-medium">Redirecting you to the roster...</p>
                 </div>
+
+              ) : showOTP ? (
+                /* --- CONDITION B: OTP VERIFICATION SCREEN --- */
+                <div className="bg-white/85 backdrop-blur-2xl border border-white/80 shadow-[0_40px_80px_-20px_rgba(11,17,33,0.12)] rounded-[2rem] overflow-hidden p-10 animate-in fade-in zoom-in-95 duration-300">
+                  <div className="mb-8 text-center">
+                    <div className="w-16 h-16 bg-midnight/5 text-midnight rounded-full flex items-center justify-center mx-auto mb-4 border border-midnight/10">
+                      <ShieldCheck className="w-8 h-8 stroke-[1.5]" />
+                    </div>
+                    <h2 className="text-3xl font-black text-midnight tracking-tight mb-2">Security Check</h2>
+                    <p className="text-xs font-medium text-nickel leading-relaxed">
+                      We sent a 6-digit verification code to<br/>
+                      <span className="text-midnight font-bold">{pendingEmail}</span>
+                    </p>
+                  </div>
+
+                  <form onSubmit={handleVerifySubmit} className="space-y-6">
+                    <div>
+                      <Input 
+                        autoFocus
+                        type="text"
+                        maxLength={6}
+                        value={otpValue}
+                        onChange={(e) => setOtpValue(e.target.value.replace(/\D/g, ''))} // Strips letters instantly
+                        className="text-center text-4xl font-black tracking-[0.5em] h-20 rounded-2xl bg-white/80 border-chrome focus:border-midnight focus:bg-white focus:ring-1 focus:ring-midnight text-midnight transition-all shadow-inner placeholder:opacity-30"
+                        placeholder="••••••"
+                        required
+                      />
+                    </div>
+
+                    {error && <p className="text-xs font-bold text-rose text-center bg-rose/10 py-3 rounded-xl">{error}</p>}
+
+                    <div className="pt-2 space-y-4">
+                      <Button
+                        type="submit"
+                        disabled={loading || otpValue.length !== 6}
+                        className={`w-full py-6 text-xs font-black uppercase tracking-widest rounded-xl transition-all flex items-center justify-center gap-3 shadow-xl ${
+                          loading || otpValue.length !== 6 ? "bg-carbon text-white cursor-not-allowed opacity-50" : "bg-midnight text-frost hover:bg-black hover:-translate-y-1 hover:shadow-2xl"
+                        }`}
+                      >
+                        {loading ? "Verifying Token..." : "Confirm & Enter"}
+                        {!loading && Icons.ArrowRight}
+                      </Button>
+
+                      <div className="flex justify-center">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setShowOTP(false)
+                            setError("")
+                          }}
+                          className="text-[11px] font-bold text-carbon hover:text-midnight hover:underline transition-colors"
+                        >
+                          Cancel and return to login
+                        </button>
+                      </div>
+
+                      {/* --- NEW RESEND SECTION --- */}
+                      <div className="pt-4 flex flex-col items-center gap-2 border-t border-chrome/50">
+                        {resendMessage && <p className="text-[10px] font-bold text-emerald uppercase tracking-wider text-center">{resendMessage}</p>}
+                        <button
+                          type="button"
+                          onClick={handleResend}
+                          disabled={resendTimer > 0 || loading}
+                          className={`text-[11px] font-bold transition-all ${
+                            resendTimer > 0 
+                              ? "text-nickel cursor-not-allowed" 
+                              : "text-midnight hover:underline cursor-pointer"
+                          }`}
+                        >
+                          {resendTimer > 0 
+                            ? `Resend code in ${resendTimer}s` 
+                            : "Didn't receive a code? Resend now"}
+                        </button>
+                      </div>
+                      {/* -------------------------- */}
+                    </div>
+                  </form>
+                </div>
+
               ) : (
-                <div className="bg-white/85 backdrop-blur-2xl border border-white/80 shadow-[0_40px_80px_-20px_rgba(11,17,33,0.12)] rounded-[2rem] overflow-hidden">
-                  
-                  {/* Toggle Tabs */}
+                /* --- CONDITION C: STANDARD LOGIN / REGISTRATION SCREEN --- */
+                <div className="bg-white/85 backdrop-blur-2xl border border-white/80 shadow-[0_40px_80px_-20px_rgba(11,17,33,0.12)] rounded-[2rem] overflow-hidden animate-in fade-in zoom-in-95 duration-300">
                   <div className="flex border-b border-white/50">
-                    <button
-                      type="button"
-                      onClick={() => setIsLogin(true)}
-                      className={`flex-1 py-5 text-xs font-black uppercase tracking-widest transition-all ${
-                        isLogin ? "text-midnight bg-white shadow-sm" : "text-nickel bg-frost/50 hover:bg-white/70 hover:text-carbon"
-                      }`}
-                    >
-                      Sign In
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setIsLogin(false)}
-                      className={`flex-1 py-5 text-xs font-black uppercase tracking-widest transition-all ${
-                        !isLogin ? "text-midnight bg-white shadow-sm" : "text-nickel bg-frost/50 hover:bg-white/70 hover:text-carbon"
-                      }`}
-                    >
-                      Register
-                    </button>
+                    <button type="button" onClick={() => { setIsLogin(true); setError(""); }} className={`flex-1 py-5 text-xs font-black uppercase tracking-widest transition-all ${isLogin ? "text-midnight bg-white shadow-sm" : "text-nickel bg-frost/50 hover:bg-white/70 hover:text-carbon"}`}>Sign In</button>
+                    <button type="button" onClick={() => { setIsLogin(false); setError(""); }} className={`flex-1 py-5 text-xs font-black uppercase tracking-widest transition-all ${!isLogin ? "text-midnight bg-white shadow-sm" : "text-nickel bg-frost/50 hover:bg-white/70 hover:text-carbon"}`}>Register</button>
                   </div>
 
                   <div className="p-10">
                     <div className="mb-8 text-center">
-                      <h2 className="text-3xl font-black text-midnight tracking-tight mb-2">
-                        {isLogin ? "Client Access" : "Create Account"}
-                      </h2>
-                      <p className="text-xs font-medium text-nickel">
-                        {isLogin ? "Enter your credentials to securely book talent." : "Register to request availability and quotes."}
-                      </p>
+                      <h2 className="text-3xl font-black text-midnight tracking-tight mb-2">{isLogin ? "Log In" : "Create Account"}</h2>
+                      <p className="text-xs font-medium text-nickel">{isLogin ? "Enter your credentials to securely book talent." : "Register to request availability and quotes."}</p>
                     </div>
 
                     <form onSubmit={handleSubmit} className="space-y-5">
@@ -185,30 +323,12 @@ export default function ClientAuthPage() {
                           <div className="grid grid-cols-2 gap-3">
                             <div>
                               <label className="block text-[10px] font-bold text-carbon uppercase tracking-wider mb-2">Birthdate</label>
-                              {/* THE FIX: Removed showTime={false} and appended variant="birthdate" */}
-                              <DateTimePicker 
-                                mode="single" 
-                                variant="birthdate"
-                                placeholder="Select birthdate"
-                                onChange={(val) => {
-                                  if (val && val instanceof Date) {
-                                    setBirthdateValue(format(val, "yyyy-MM-dd"))
-                                  } else {
-                                    setBirthdateValue("")
-                                  }
-                                }}
-                              />
+                              <DateTimePicker mode="single" variant="birthdate" placeholder="Select birthdate" onChange={(val) => setBirthdateValue(val instanceof Date ? format(val, "yyyy-MM-dd") : "")} />
                               <input type="hidden" name="birthdate" value={birthdateValue} required />
                             </div>
-                            
                             <div>
                               <label className="block text-[10px] font-bold text-carbon uppercase tracking-wider mb-2">Org Type</label>
-                              <select
-                                name="organization"
-                                required
-                                defaultValue=""
-                                className="w-full border border-chrome rounded-xl p-3 outline-none focus:border-midnight focus:ring-1 focus:ring-midnight text-sm font-medium bg-white/80 focus:bg-white transition-colors text-midnight"
-                              >
+                              <select name="organization" required defaultValue="" className="w-full border border-chrome rounded-xl p-3 outline-none focus:border-midnight focus:ring-1 focus:ring-midnight text-sm font-medium bg-white/80 focus:bg-white transition-colors text-midnight">
                                 <option value="" disabled>Select Type...</option>
                                 <option value="Corporate">Corporate</option>
                                 <option value="Academic">Academic</option>
@@ -220,12 +340,7 @@ export default function ClientAuthPage() {
 
                           <div>
                             <label className="block text-[10px] font-bold text-carbon uppercase tracking-wider mb-2">Full Address</label>
-                            <textarea
-                              name="address"
-                              rows={2}
-                              required
-                              className="w-full border border-chrome rounded-xl p-3 outline-none focus:border-midnight focus:ring-1 focus:ring-midnight text-sm font-medium bg-white/80 focus:bg-white transition-colors resize-none text-midnight"
-                            />
+                            <textarea name="address" rows={2} required className="w-full border border-chrome rounded-xl p-3 outline-none focus:border-midnight focus:ring-1 focus:ring-midnight text-sm font-medium bg-white/80 focus:bg-white transition-colors resize-none text-midnight" />
                           </div>
                         </>
                       )}
@@ -240,20 +355,8 @@ export default function ClientAuthPage() {
                           <div className={isLogin ? "md:col-span-2" : ""}>
                             <label className="block text-[10px] font-bold text-carbon uppercase tracking-wider mb-2">Password</label>
                             <div className="relative">
-                              <Input 
-                                name="password" 
-                                type={showPassword ? "text" : "password"} 
-                                required 
-                                placeholder="••••••••" 
-                                className="bg-white/80 border-chrome focus:border-midnight focus:bg-white transition-colors pr-10 [&::-ms-reveal]:hidden [&::-webkit-reveal]:hidden" 
-                              />
-                              <button
-                                type="button"
-                                onClick={() => setShowPassword(!showPassword)}
-                                className="absolute right-3 top-1/2 -translate-y-1/2 text-nickel hover:text-midnight transition-colors focus:outline-none"
-                              >
-                                {showPassword ? Icons.EyeOff : Icons.Eye}
-                              </button>
+                              <Input name="password" type={showPassword ? "text" : "password"} required placeholder="••••••••" className="bg-white/80 border-chrome focus:border-midnight focus:bg-white transition-colors pr-10 [&::-ms-reveal]:hidden [&::-webkit-reveal]:hidden" />
+                              <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-3 top-1/2 -translate-y-1/2 text-nickel hover:text-midnight transition-colors focus:outline-none">{showPassword ? Icons.EyeOff : Icons.Eye}</button>
                             </div>
                           </div>
                         </div>
@@ -262,20 +365,8 @@ export default function ClientAuthPage() {
                           <div>
                             <label className="block text-[10px] font-bold text-carbon uppercase tracking-wider mb-2">Confirm</label>
                             <div className="relative">
-                              <Input 
-                                name="confirmPassword" 
-                                type={showConfirmPassword ? "text" : "password"} 
-                                required 
-                                placeholder="••••••••" 
-                                className="bg-white/80 border-chrome focus:border-midnight focus:bg-white transition-colors pr-10 [&::-ms-reveal]:hidden [&::-webkit-reveal]:hidden" 
-                              />
-                              <button
-                                type="button"
-                                onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                                className="absolute right-3 top-1/2 -translate-y-1/2 text-nickel hover:text-midnight transition-colors focus:outline-none"
-                              >
-                                {showConfirmPassword ? Icons.EyeOff : Icons.Eye}
-                              </button>
+                              <Input name="confirmPassword" type={showConfirmPassword ? "text" : "password"} required placeholder="••••••••" className="bg-white/80 border-chrome focus:border-midnight focus:bg-white transition-colors pr-10 [&::-ms-reveal]:hidden [&::-webkit-reveal]:hidden" />
+                              <button type="button" onClick={() => setShowConfirmPassword(!showConfirmPassword)} className="absolute right-3 top-1/2 -translate-y-1/2 text-nickel hover:text-midnight transition-colors focus:outline-none">{showConfirmPassword ? Icons.EyeOff : Icons.Eye}</button>
                             </div>
                           </div>
                         )}
@@ -283,27 +374,15 @@ export default function ClientAuthPage() {
 
                       {isLogin && (
                         <div className="flex justify-end pt-1">
-                          <button
-                            type="button"
-                            onClick={() => setForgotOpen(true)}
-                            className="text-[11px] font-bold text-carbon hover:text-midnight hover:underline transition-colors"
-                          >
-                            Forgot password?
-                          </button>
+                          <button type="button" onClick={() => setForgotOpen(true)} className="text-[11px] font-bold text-carbon hover:text-midnight hover:underline transition-colors">Forgot password?</button>
                         </div>
                       )}
 
                       {error && <p className="text-xs font-bold text-rose text-center bg-rose/10 py-2 rounded-lg">{error}</p>}
 
                       <div className="pt-6">
-                        <Button
-                          type="submit"
-                          disabled={loading}
-                          className={`w-full py-6 text-xs font-black uppercase tracking-widest rounded-xl transition-all flex items-center justify-center gap-3 shadow-xl ${
-                            loading ? "bg-carbon text-white cursor-wait" : "bg-midnight text-frost hover:bg-black hover:-translate-y-1 hover:shadow-2xl"
-                          }`}
-                        >
-                          {loading ? "Authenticating..." : isLogin ? `Sign In` : `Create Account`}
+                        <Button type="submit" disabled={loading} className={`w-full py-6 text-xs font-black uppercase tracking-widest rounded-xl transition-all flex items-center justify-center gap-3 shadow-xl ${loading ? "bg-carbon text-white cursor-wait" : "bg-midnight text-frost hover:bg-black hover:-translate-y-1 hover:shadow-2xl"}`}>
+                          {loading ? "Processing..." : isLogin ? `Sign In` : `Create Account`}
                           {!loading && Icons.ArrowRight}
                         </Button>
                       </div>
@@ -315,10 +394,7 @@ export default function ClientAuthPage() {
           </div>
         </div>
       </div>
-
       <Footer />
-      
-      {/* Abstracted Modal */}
       <ForgotPasswordModal isOpen={forgotOpen} onClose={() => setForgotOpen(false)} />
     </div>
   )

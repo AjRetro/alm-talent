@@ -61,22 +61,27 @@ enum ProposalStatus {
 // ── Models ─────────────────────────
 
 model User {
-  id           String     @id @default(cuid())
+  id           String    @id @default(cuid())
   name         String
-  email        String     @unique
+  email        String    @unique
   passwordHash String?
   image        String?
-  role         UserRole   @default(CLIENT)
-  createdAt    DateTime   @default(now())
-  updatedAt    DateTime   @updatedAt
+  role         UserRole  @default(CLIENT)
+  
+  // --- THE OTP VERIFICATION FIX ---
+  // This tracks if they have successfully completed the registration verification gate.
+  isVerified   Boolean   @default(false) 
+  
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
 
-  talentProfile   Talent?
-  clientBookings  Booking[]       @relation("Client")
-  reviews         Review[]        @relation("ReviewAuthor")
-  sentMessages    ChatMessage[]   @relation("Sender")
-  createdEvents   Event[]
-  chatRooms       ChatRoom[]
-  partnerships    Partnership[]
+  talentProfile  Talent?
+  clientBookings Booking[]     @relation("Client")
+  reviews        Review[]      @relation("ReviewAuthor")
+  sentMessages   ChatMessage[] @relation("Sender")
+  createdEvents  Event[]
+  chatRooms      ChatRoom[]
+  partnerships   Partnership[]
 }
 
 model Talent {
@@ -262,4 +267,14 @@ model LeaderboardEntry {
   rank     Int?
 
   talent Talent @relation(fields: [talentId], references: [id])
+}
+
+model VerificationCode {
+  id        String   @id @default(cuid())
+  email     String
+  code      String   // Stores the 6-digit number
+  expiresAt DateTime // Code expiration timestamp (e.g., 10-15 minutes)
+  createdAt DateTime @default(now())
+
+  @@unique([email, code])
 }
