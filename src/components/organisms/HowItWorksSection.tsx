@@ -1,0 +1,151 @@
+// src/components/organisms/HowItWorksSection.tsx
+"use client";
+
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Search, Lock, Star, ChevronRight, CheckCircle2, ShieldCheck, Calendar } from "lucide-react";
+
+export default function HowItWorksSection() {
+  const [activeStep, setActiveStep] = useState(0);
+
+  const steps = [
+    {
+      title: "Discover & Match",
+      desc: "Filter through our elite, vetted roster to find the perfect professional for your brand's unique needs.",
+      icon: <Search className="w-5 h-5" />,
+      visual: (
+        <div className="flex flex-col gap-4 w-full h-full justify-center">
+          <div className="w-full bg-white/10 rounded-full p-3 flex items-center gap-3 border border-white/10">
+            <Search className="w-4 h-4 text-white/50 ml-2" />
+            <div className="h-2 w-24 bg-white/20 rounded-full"></div>
+          </div>
+          <div className="flex gap-4">
+            <div className="w-12 h-12 rounded-full bg-gradient-to-br from-amber-200 to-orange-400 shrink-0 border-2 border-white/10"></div>
+            <div className="flex flex-col justify-center gap-2 flex-1">
+              <div className="h-3 w-32 bg-white/80 rounded-full"></div>
+              <div className="h-2 w-16 bg-white/40 rounded-full"></div>
+            </div>
+            <div className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center shrink-0">
+              <ChevronRight className="w-4 h-4 text-white/50" />
+            </div>
+          </div>
+        </div>
+      )
+    },
+    {
+      title: "Secure Escrow",
+      desc: "Submit your booking. Funds are held in a secure, ALM-managed vault until your event is flawlessly executed.",
+      icon: <Lock className="w-5 h-5" />,
+      visual: (
+        <div className="flex flex-col items-center justify-center h-full gap-4 text-center">
+          <div className="relative">
+            <div className="absolute inset-0 bg-emerald-400/20 blur-xl rounded-full animate-pulse"></div>
+            <div className="w-16 h-16 bg-emerald-400/10 border border-emerald-400/30 rounded-full flex items-center justify-center relative z-10">
+              <ShieldCheck className="w-8 h-8 text-emerald-400" />
+            </div>
+          </div>
+          <div>
+            <div className="text-white font-mono font-black text-xl mb-1">Escrow Secured</div>
+            <div className="text-[10px] uppercase tracking-widest text-white/50">Funds Protected</div>
+          </div>
+        </div>
+      )
+    },
+    {
+      title: "Flawless Execution",
+      desc: "The talent delivers an unforgettable experience. You approve the milestone, funds are released, and you leave a rating.",
+      icon: <Star className="w-5 h-5" />,
+      visual: (
+        <div className="flex flex-col items-center justify-center h-full gap-5 text-center">
+          <div className="flex items-center justify-center gap-1">
+            {[1, 2, 3, 4, 5].map((star) => (
+              <motion.div key={star} initial={{ opacity: 0, scale: 0 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: star * 0.1 }}>
+                <Star className="w-8 h-8 text-yellow-400 fill-current drop-shadow-[0_0_8px_rgba(251,191,36,0.6)]" />
+              </motion.div>
+            ))}
+          </div>
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/20 backdrop-blur-md">
+            <CheckCircle2 className="w-4 h-4 text-white" />
+            <span className="text-xs font-black uppercase tracking-widest text-white">Event Completed</span>
+          </div>
+        </div>
+      )
+    }
+  ];
+
+  return (
+    <section className="relative z-20 py-24 lg:py-32 w-full overflow-hidden bg-midnight text-white">
+      
+      {/* Background glow effects */}
+      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-blue-600/10 rounded-full blur-[120px] pointer-events-none -translate-y-1/2 translate-x-1/3"></div>
+      <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-purple-600/10 rounded-full blur-[120px] pointer-events-none translate-y-1/3 -translate-x-1/3"></div>
+
+      <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
+        
+        <div className="mb-16 md:text-center">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-white/10 bg-white/5 backdrop-blur-md mb-6 shadow-sm">
+            <Calendar className="w-4 h-4 text-zinc-300" />
+            <span className="text-[10px] font-black uppercase tracking-widest text-white">The Process</span>
+          </div>
+          <h2 className="text-3xl md:text-5xl font-black tracking-tighter text-white">How It Works.</h2>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24 items-center">
+          
+          {/* LEFT SIDE: Interactive Steps */}
+          <div className="flex flex-col gap-2">
+            {steps.map((step, idx) => (
+              <button 
+                key={idx} 
+                onClick={() => setActiveStep(idx)}
+                className={`relative p-6 sm:p-8 rounded-3xl text-left transition-all duration-300 border border-transparent ${
+                  activeStep === idx 
+                    ? "bg-white/10 border-white/20 shadow-lg backdrop-blur-md" 
+                    : "hover:bg-white/5 opacity-50 hover:opacity-100"
+                }`}
+              >
+                {/* Active Indicator Line */}
+                {activeStep === idx && (
+                  <motion.div layoutId="activeStep" className="absolute left-0 top-1/4 bottom-1/4 w-1.5 bg-white rounded-r-full" />
+                )}
+                
+                <div className="flex items-center gap-4 mb-3">
+                  <div className={`w-10 h-10 rounded-full flex items-center justify-center transition-colors ${activeStep === idx ? "bg-white text-midnight" : "bg-white/10 text-white"}`}>
+                    {step.icon}
+                  </div>
+                  <h3 className="text-xl md:text-2xl font-black tracking-tight">{step.title}</h3>
+                </div>
+                <p className="text-sm md:text-base leading-relaxed text-white/70 pl-14">
+                  {step.desc}
+                </p>
+              </button>
+            ))}
+          </div>
+
+          {/* RIGHT SIDE: Dynamic Visual Showcase */}
+          <div className="relative w-full aspect-square sm:aspect-video lg:aspect-square bg-white/5 backdrop-blur-2xl rounded-[3rem] border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.3)] overflow-hidden flex items-center justify-center p-8">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeStep}
+                initial={{ opacity: 0, y: 20, scale: 0.95 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: -20, scale: 0.95 }}
+                transition={{ duration: 0.4, ease: "easeOut" }}
+                className="w-full max-w-sm h-full max-h-64 bg-midnight/50 border border-white/10 rounded-3xl p-6 shadow-inner relative overflow-hidden"
+              >
+                {/* Subtle grid inside the mockup */}
+                <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:12px_12px] pointer-events-none"></div>
+                
+                {/* Render the specific visual for the active step */}
+                <div className="relative z-10 w-full h-full">
+                  {steps[activeStep].visual}
+                </div>
+              </motion.div>
+            </AnimatePresence>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  );
+}

@@ -149,3 +149,39 @@
     @apply font-sans;
   }
 }
+
+
+/* ADD THIS TO THE BOTTOM OF YOUR globals.css */
+
+@utility animate-marquee {
+  animation: marquee 15s linear infinite;
+}
+@utility animate-gradient {
+  animation: gradient-xy 4s ease infinite;
+}
+@utility animate-shine {
+  animation: shine 1.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+@utility no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes gradient-xy {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes shine {
+  0% { transform: translateX(-100%) skewX(-15deg); }
+  50%, 100% { transform: translateX(200%) skewX(-15deg); }
+}

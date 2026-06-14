@@ -35,7 +35,6 @@ export async function registerUser(formData: FormData) {
       }),
     ])
 
-    // ERROR CATCHER: Check if Resend successfully dispatched the email
     const emailResult = await sendOTPEmail(email, otpCode, firstName)
     if (!emailResult.success) {
       return { error: "Account created, but the email failed to send. Please ensure the email address is valid and try logging in to trigger a new code." }
@@ -75,22 +74,18 @@ export async function verifyOTP(email: string, enteredCode: string) {
 
 /**
  * PHASE 5: PRE-FLIGHT LOGIN INTERCEPTOR
- * Checks credentials BEFORE Next-Auth. If unverified, sends a new OTP.
  */
 export async function verifyLoginAttempt(email: string, pass: string) {
   try {
     const cleanEmail = email.toLowerCase().trim()
     const user = await prisma.user.findUnique({ where: { email: cleanEmail } })
 
-    // 1. Standard Invalid Checks
     if (!user || !user.passwordHash) return { error: "Invalid email or password." }
     const isValid = await bcrypt.compare(pass, user.passwordHash)
     if (!isValid) return { error: "Invalid email or password." }
 
-    // 2. If they are already verified, give the green light to Next-Auth!
     if (user.isVerified) return { success: true, isVerified: true }
 
-    // 3. IF UNVERIFIED: Generate a fresh OTP
     const otpCode = Math.floor(100000 + Math.random() * 900000).toString()
     const expiresAt = new Date(Date.now() + 10 * 60 * 1000)
 
@@ -98,8 +93,7 @@ export async function verifyLoginAttempt(email: string, pass: string) {
       data: { email: cleanEmail, code: otpCode, expiresAt }
     })
 
-    // Dispatch fresh email with Error Catcher
-    const firstName = user.name.split(" ")[0] // Extract first name from combined string
+    const firstName = user.name.split(" ")[0]
     const emailResult = await sendOTPEmail(cleanEmail, otpCode, firstName)
     
     if (!emailResult.success) {
@@ -108,14 +102,12 @@ export async function verifyLoginAttempt(email: string, pass: string) {
 
     return { success: true, requiresOTP: true }
   } catch (error) {
-    console.error("LOGIN INTERCEPT FAILURE:", error)
     return { error: "An error occurred while checking your account. Please try again." }
   }
 }
 
 /**
  * PHASE 6: RESEND OTP
- * Deletes old tokens, generates a new one, and sends a fresh email.
  */
 export async function resendVerificationOTP(email: string) {
   try {
@@ -125,19 +117,15 @@ export async function resendVerificationOTP(email: string) {
     if (!user) return { error: "Account not found." }
     if (user.isVerified) return { error: "Account is already verified." }
 
-    // 1. Clear any existing codes to prevent conflicts
     await prisma.verificationCode.deleteMany({ where: { email: cleanEmail } })
 
-    // 2. Generate fresh token
     const otpCode = Math.floor(100000 + Math.random() * 900000).toString()
     const expiresAt = new Date(Date.now() + 10 * 60 * 1000)
 
-    // 3. Save to database
     await prisma.verificationCode.create({
       data: { email: cleanEmail, code: otpCode, expiresAt }
     })
 
-    // 4. Dispatch the new email
     const firstName = user.name.split(" ")[0]
     const emailResult = await sendOTPEmail(cleanEmail, otpCode, firstName)
     
@@ -147,7 +135,6 @@ export async function resendVerificationOTP(email: string) {
 
     return { success: true }
   } catch (error) {
-    console.error("RESEND OTP FAILURE:", error)
     return { error: "Failed to resend verification token." }
   }
 }

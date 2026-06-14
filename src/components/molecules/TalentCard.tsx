@@ -1,0 +1,113 @@
+// src/components/molecules/TalentCard.tsx
+"use client";
+
+import React, { useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { motion } from "framer-motion";
+
+const Icons = {
+  Star: <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4 text-yellow-400"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>,
+  ArrowRight: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5 text-midnight"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>,
+};
+
+export function TalentCard({ talent, className = "" }: { talent: any; className?: string }) {
+  const [imgError, setImgError] = useState(false);
+
+  return (
+    <Link 
+      href={`/roster/${talent.id}`} 
+      className={`group cursor-pointer block ${className}`}
+    >
+      <div className="relative w-full aspect-[3/4] rounded-2xl sm:rounded-[2rem] overflow-hidden transition-all duration-700 ease-out transform group-hover:-translate-y-4 bg-white border border-black/5 shadow-md group-hover:shadow-[0_20px_40px_rgba(0,0,0,0.12)]">
+        
+        {/* IMAGE OR FALLBACK GRADIENT */}
+        {talent.image && !imgError ? (
+          <>
+            <div className="relative w-full h-full">
+              <Image 
+                src={talent.image} 
+                alt={talent.name} 
+                fill 
+                sizes="(max-width: 640px) 50vw, 25vw"
+                className="object-cover transition-transform duration-1000 ease-out group-hover:scale-110"
+                onError={() => setImgError(true)}
+              />
+            </div>
+            <div className="absolute inset-0 bg-gradient-to-t from-midnight via-midnight/40 to-transparent opacity-80 group-hover:opacity-90 transition-opacity duration-700 z-0"></div>
+          </>
+        ) : (
+          <>
+            {/* Using Framer Motion for the infinite gradient pulse to ensure it always works */}
+            <motion.div 
+              animate={{ backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"] }}
+              transition={{ duration: 5, ease: "linear", repeat: Infinity }}
+              className={`absolute inset-0 bg-gradient-to-br ${talent.color} bg-[length:200%_200%] opacity-50 group-hover:opacity-100 transition-opacity duration-700 z-0`}
+            />
+            <div className="absolute -bottom-10 -right-10 text-[8rem] sm:text-[12rem] font-black leading-none opacity-[0.03] group-hover:opacity-[0.08] transition-opacity duration-700 pointer-events-none select-none mix-blend-overlay z-0">
+              {talent.initials}
+            </div>
+          </>
+        )}
+        
+        {/* HOVER MARQUEE BANNER (Bulletproof Framer Motion Loop) */}
+        <div className="absolute top-0 inset-x-0 bg-white py-1.5 sm:py-2.5 overflow-hidden transform -translate-y-full group-hover:translate-y-0 transition-transform duration-500 z-30 pointer-events-none shadow-md">
+          <motion.div 
+            animate={{ x: ["0%", "-50%"] }}
+            transition={{ ease: "linear", duration: 10, repeat: Infinity }}
+            className="flex w-max"
+          >
+            {/* Group 1 */}
+            <div className="flex text-[9px] sm:text-[10px] font-black uppercase tracking-widest text-midnight pr-4">
+              <span className="mx-2 sm:mx-4">{talent.category}</span><span className="mx-1 sm:mx-2 text-midnight">✦</span>
+              <span className="mx-2 sm:mx-4">AVAILABLE</span><span className="mx-1 sm:mx-2 text-midnight">✦</span>
+              <span className="mx-2 sm:mx-4">{talent.category}</span><span className="mx-1 sm:mx-2 text-midnight">✦</span>
+            </div>
+            {/* Group 2 (Exact Duplicate for seamless loop) */}
+            <div className="flex text-[9px] sm:text-[10px] font-black uppercase tracking-widest text-midnight pr-4">
+              <span className="mx-2 sm:mx-4">{talent.category}</span><span className="mx-1 sm:mx-2 text-midnight">✦</span>
+              <span className="mx-2 sm:mx-4">AVAILABLE</span><span className="mx-1 sm:mx-2 text-midnight">✦</span>
+              <span className="mx-2 sm:mx-4">{talent.category}</span><span className="mx-1 sm:mx-2 text-midnight">✦</span>
+            </div>
+          </motion.div>
+        </div>
+
+        {/* Shine Effect Overlay */}
+        <div className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/40 to-transparent z-20 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+
+        {/* RATING BADGE */}
+        <div className="absolute top-3 right-3 flex items-center gap-1 px-2 py-1 rounded-full bg-white/60 backdrop-blur-md border border-white/40 z-40 shadow-sm transition-transform duration-500 group-hover:bg-white/90">
+          {Icons.Star}
+          <span className="text-[10px] sm:text-xs font-black text-midnight">{talent.rating}</span>
+        </div>
+
+        {/* INFO OVERLAY */}
+        <div className="absolute inset-0 p-4 sm:p-6 lg:p-8 flex flex-col justify-end z-20">
+          <div className="transform transition-transform duration-500 ease-out group-hover:-translate-y-14 lg:group-hover:-translate-y-20">
+            <p className={`text-[9px] sm:text-xs font-black uppercase tracking-widest mb-1 ${talent.image && !imgError ? 'text-gray-300' : 'text-midnight/60'}`}>
+              {talent.category}
+            </p>
+            <h3 className={`text-xl sm:text-2xl lg:text-3xl font-black tracking-tight leading-none drop-shadow-sm ${talent.image && !imgError ? 'text-white' : 'text-midnight'}`}>
+              {talent.name}
+            </h3>
+          </div>
+
+          <div className="absolute bottom-4 left-4 right-4 opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500 ease-out delay-75">
+            <div className={`flex items-end justify-between border-t pt-3 ${talent.image && !imgError ? 'border-white/30' : 'border-black/10'}`}>
+              <div>
+                <p className={`text-[8px] sm:text-[10px] font-bold uppercase tracking-widest mb-0.5 ${talent.image && !imgError ? 'text-gray-300' : 'text-carbon'}`}>Est. Rate</p>
+                <p className={`font-mono text-sm sm:text-lg font-black ${talent.image && !imgError ? 'text-white' : 'text-midnight'}`}>{talent.rate}</p>
+              </div>
+              <div className="flex items-center justify-center h-9 w-9 rounded-full transition-all duration-500 overflow-hidden bg-white text-midnight group-hover:w-28 lg:group-hover:w-32 group-hover:justify-between group-hover:px-4 shadow-lg border border-black/5">
+                <span className="hidden group-hover:block whitespace-nowrap text-[9px] sm:text-[10px] font-black uppercase tracking-widest">
+                  View Profile
+                </span>
+                {Icons.ArrowRight}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </Link>
+  );
+}

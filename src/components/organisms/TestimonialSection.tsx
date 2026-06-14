@@ -1,0 +1,104 @@
+// src/components/organisms/TestimonialSection.tsx
+"use client";
+
+import { motion } from "framer-motion";
+import { Star, Quote } from "lucide-react";
+
+// Placeholder Reviews
+const testimonials = [
+  {
+    id: 1,
+    quote: "ALM Agency provided the perfect hosts for our annual tech summit. Professional, engaging, and absolutely flawless execution.",
+    name: "Sarah Jenkins",
+    role: "Event Director",
+    brand: "Global Tech Summit"
+  },
+  {
+    id: 2,
+    quote: "The models we booked for our runway launch were stunning and incredibly easy to work with. The escrow system gave us total peace of mind.",
+    name: "David Chen",
+    role: "Creative Lead",
+    brand: "Luxe Fashion Week"
+  },
+  {
+    id: 3,
+    quote: "Finding reliable influencers used to be a headache. ALM's vetted roster means we only get the best. Highly recommended.",
+    name: "Elena Rodriguez",
+    role: "Marketing VP",
+    brand: "Aura Cosmetics"
+  },
+  {
+    id: 4,
+    quote: "The dancers brought an unbelievable energy to our festival mainstage. The crowd was blown away. We're definitely booking again.",
+    name: "Marcus Thorne",
+    role: "Festival Organizer",
+    brand: "Neon Sound"
+  },
+  {
+    id: 5,
+    quote: "Top-tier talent and a completely frictionless booking process. ALM Agency is now our exclusive partner for corporate events.",
+    name: "Olivia Vance",
+    role: "Head of PR",
+    brand: "Apex Enterprises"
+  }
+];
+
+export default function TestimonialSection() {
+  return (
+    <section className="relative z-20 py-24 w-full overflow-hidden bg-[#fafafa] border-t border-black/5">
+      <div className="max-w-7xl mx-auto px-6 lg:px-12 mb-12">
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="text-center"
+        >
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-black/10 bg-white/60 backdrop-blur-md mb-4 shadow-sm">
+            <Quote className="w-4 h-4 text-midnight" />
+            <span className="text-[10px] font-black uppercase tracking-widest text-midnight">Client Stories</span>
+          </div>
+          <h2 className="text-3xl md:text-5xl font-black tracking-tighter text-midnight">Trusted by Visionaries.</h2>
+        </motion.div>
+      </div>
+
+      {/* Infinite Marquee Container */}
+      <div className="relative w-full flex overflow-hidden">
+        {/* Soft gradient fades on the edges for a premium look */}
+        <div className="absolute top-0 bottom-0 left-0 w-24 bg-gradient-to-r from-[#fafafa] to-transparent z-10 pointer-events-none"></div>
+        <div className="absolute top-0 bottom-0 right-0 w-24 bg-gradient-to-l from-[#fafafa] to-transparent z-10 pointer-events-none"></div>
+
+        <div className="flex w-max animate-marquee hover:[animation-play-state:paused] gap-6 px-3">
+          
+          {/* We render the list twice to create the infinite scrolling loop */}
+          {[...testimonials, ...testimonials].map((testimonial, idx) => (
+            <div 
+              key={`${testimonial.id}-${idx}`}
+              className="w-[300px] md:w-[400px] flex-shrink-0 bg-white rounded-3xl p-8 border border-black/5 shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col cursor-grab active:cursor-grabbing"
+            >
+              <div className="flex items-center gap-1 mb-6">
+                {[1, 2, 3, 4, 5].map((star) => (
+                  <Star key={star} className="w-4 h-4 text-yellow-400 fill-current" />
+                ))}
+              </div>
+              
+              <p className="text-sm md:text-base text-carbon font-medium leading-relaxed mb-8 flex-1">
+                "{testimonial.quote}"
+              </p>
+              
+              <div className="flex items-center gap-3 pt-6 border-t border-black/5">
+                <div className="w-10 h-10 rounded-full bg-frost flex items-center justify-center font-black text-midnight shrink-0">
+                  {testimonial.name.charAt(0)}
+                </div>
+                <div>
+                  <h4 className="text-sm font-black text-midnight">{testimonial.name}</h4>
+                  <p className="text-[10px] uppercase tracking-widest text-nickel">{testimonial.role}, <span className="text-midnight font-bold">{testimonial.brand}</span></p>
+                </div>
+              </div>
+            </div>
+          ))}
+          
+        </div>
+      </div>
+    </section>
+  );
+}
