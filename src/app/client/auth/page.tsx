@@ -5,7 +5,7 @@ import { signIn } from "next-auth/react"
 import { useRouter } from "next/navigation"
 import Image from "next/image"
 import Link from "next/link"
-import { motion } from "framer-motion"
+import { motion, AnimatePresence } from "framer-motion"
 import { format } from "date-fns"
 import { ShieldCheck } from "lucide-react"
 
@@ -15,18 +15,24 @@ import { Input } from "@/components/ui/input"
 // --- IMPORTED SERVER ACTIONS ---
 import { registerUser, verifyOTP, verifyLoginAttempt, resendVerificationOTP } from "@/actions/register" 
 
+// --- IMPORTED COMPONENTS ---
 import { Icons } from "@/components/atoms/Icons"
 import Footer from "@/components/organisms/Footer"
 import AuthHeroPanel from "@/components/organisms/AuthHeroPanel"
 import ForgotPasswordModal from "@/components/organisms/ForgotPasswordModal"
 import DateTimePicker from "@/components/molecules/DateTimePicker"
+import AnimatedCheckmark from "@/components/atoms/AnimatedCheckmark"
+import DispatchingMail from "@/components/molecules/DispatchingMail"
 
 export default function ClientAuthPage() {
   const router = useRouter()
   const [isLogin, setIsLogin] = useState(true)
   const [error, setError] = useState("")
+  
+  // --- LOADING & ANIMATION STATES ---
   const [loading, setLoading] = useState(false)
-  const [success, setSuccess] = useState(false)
+  const [isDispatching, setIsDispatching] = useState(false) // Trigger for the envelope animation
+  const [success, setSuccess] = useState(false) // Trigger for the checkmark animation
   
   // --- OTP & MEMORY STATES ---
   const [showOTP, setShowOTP] = useState(false)
@@ -37,7 +43,7 @@ export default function ClientAuthPage() {
   // --- RESEND TIMER STATES ---
   const [resendTimer, setResendTimer] = useState(60)
   const [resendMessage, setResendMessage] = useState("")
-
+  
   const [showPassword, setShowPassword] = useState(false)
   const [showConfirmPassword, setShowConfirmPassword] = useState(false)
   const [birthdateValue, setBirthdateValue] = useState("")
@@ -56,7 +62,7 @@ export default function ClientAuthPage() {
 
   // Handles clicking the Resend Button
   const handleResend = async () => {
-    if (resendTimer > 0) return // Prevent clicking if timer is active
+    if (resendTimer > 0) return 
     
     setLoading(true)
     setResendMessage("")
@@ -68,12 +74,12 @@ export default function ClientAuthPage() {
       setError(result.error)
     } else {
       setResendMessage("A new code has been sent to your inbox!")
-      setResendTimer(60) // Reset the cooldown back to 60 seconds
+      setResendTimer(60) 
     }
     setLoading(false)
   }
 
-  // Standard Login & Registration Handler with Interceptor
+  // Master Form Handler (Login Interceptor & Registration)
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     setError("")
@@ -93,36 +99,45 @@ export default function ClientAuthPage() {
         return
       }
 
+      // If they need an OTP, trigger the dispatch animation!
       if (check?.requiresOTP) {
-        // They exist but are unverified. A new email was just sent! Flip the UI.
-        setPendingEmail(email)
-        setPendingPassword(password)
-        setShowOTP(true)
-        setResendTimer(60)
-        setLoading(false)
+        setIsDispatching(true) // Trigger floating envelope
+        
+        // Simulate a slight delay so the animation feels intentional and smooth
+        setTimeout(() => {
+          setPendingEmail(email)
+          setPendingPassword(password)
+          setIsDispatching(false)
+          setShowOTP(true)
+          setResendTimer(60)
+          setLoading(false)
+        }, 1500)
         return
       }
 
-      // If they passed the interceptor and ARE verified, let Next-Auth log them in!
+      // Log verified user in directly
       const result = await signIn("credentials", { email, password, redirect: false })
       if (result?.error) {
         setError("Invalid email or password.")
         setLoading(false)
       } else {
-        setSuccess(true)
+        setSuccess(true) // Trigger drawing checkmark
         setTimeout(() => router.push("/roster"), 1500)
       }
       
     } else {
-      // REGISTRATION PATH: Generate unverified user & dispatch email
+      // REGISTRATION PATH: Trigger dispatch animation while the server runs
+      setIsDispatching(true)
+      
       const response = await registerUser(formData)
       if (response?.error) {
         setError(response.error)
+        setIsDispatching(false)
         setLoading(false)
       } else {
-        // Success! Save credentials in memory and trigger the UI Flip
         setPendingEmail(email)
         setPendingPassword(password)
+        setIsDispatching(false)
         setShowOTP(true)
         setResendTimer(60)
         setLoading(false)
@@ -142,7 +157,6 @@ export default function ClientAuthPage() {
       setError(response.error)
       setLoading(false)
     } else {
-      // Code was correct! Instantly log them in with the credentials we stored in memory
       const result = await signIn("credentials", { email: pendingEmail, password: pendingPassword, redirect: false })
       if (result?.error) {
         setError("Verification successful, but auto-login failed. Please sign in manually.")
@@ -150,7 +164,7 @@ export default function ClientAuthPage() {
         setIsLogin(true)
         setLoading(false)
       } else {
-        setSuccess(true)
+        setSuccess(true) // Trigger drawing checkmark
         setTimeout(() => router.push("/roster"), 1500)
       }
     }
@@ -167,7 +181,6 @@ export default function ClientAuthPage() {
         />
 
         <div className="w-full lg:w-7/12 flex flex-col relative min-h-screen">
-          
           {/* IMMERSIVE 3D BACKGROUND */}
           <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
             <div className="absolute inset-0 flex items-center justify-center opacity-30 [mask-image:radial-gradient(circle_at_center,black_40%,transparent_90%)]">
@@ -198,198 +211,254 @@ export default function ClientAuthPage() {
               </div>
             </div>
 
-            <div className="w-full max-w-[440px] animate-in slide-in-from-bottom-4 duration-500 relative z-10">
+            <div className="w-full max-w-[440px] relative z-10">
               
-              {/* --- CONDITION A: SUCCESS SCREEN --- */}
-              {success ? (
-                <div className="text-center py-12 bg-white/90 backdrop-blur-xl border border-white shadow-[0_30px_60px_-15px_rgba(11,17,33,0.1)] rounded-[2rem]">
-                  <div className="w-20 h-20 bg-emerald/10 text-emerald rounded-full flex items-center justify-center mx-auto mb-6 border border-emerald/20">
-                    {Icons.CheckCircle}
-                  </div>
-                  <h3 className="text-3xl font-black text-midnight mb-2 tracking-tight">Access Granted</h3>
-                  <p className="text-sm text-nickel font-medium">Redirecting you to the roster...</p>
-                </div>
-
-              ) : showOTP ? (
-                /* --- CONDITION B: OTP VERIFICATION SCREEN --- */
-                <div className="bg-white/85 backdrop-blur-2xl border border-white/80 shadow-[0_40px_80px_-20px_rgba(11,17,33,0.12)] rounded-[2rem] overflow-hidden p-10 animate-in fade-in zoom-in-95 duration-300">
-                  <div className="mb-8 text-center">
-                    <div className="w-16 h-16 bg-midnight/5 text-midnight rounded-full flex items-center justify-center mx-auto mb-4 border border-midnight/10">
-                      <ShieldCheck className="w-8 h-8 stroke-[1.5]" />
+              {/* --- ANIMATE PRESENCE WRAPPER FOR SMOOTH CARD FLIPPING --- */}
+              <AnimatePresence mode="wait">
+                
+                {success ? (
+                  /* --- 1. SUCCESS SCREEN --- */
+                  <motion.div 
+                    key="success"
+                    initial={{ opacity: 0, scale: 0.95 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.95 }}
+                    transition={{ duration: 0.4 }}
+                    className="text-center py-12 bg-white/90 backdrop-blur-xl border border-white shadow-[0_30px_60px_-15px_rgba(11,17,33,0.1)] rounded-[2rem]"
+                  >
+                    <div className="w-20 h-20 bg-emerald/10 text-emerald rounded-full flex items-center justify-center mx-auto mb-6 border border-emerald/20">
+                      {/* USING OUR NEW REUSABLE CHECKMARK COMPONENT */}
+                      <AnimatedCheckmark />
                     </div>
-                    <h2 className="text-3xl font-black text-midnight tracking-tight mb-2">Security Check</h2>
-                    <p className="text-xs font-medium text-nickel leading-relaxed">
-                      We sent a 6-digit verification code to<br/>
-                      <span className="text-midnight font-bold">{pendingEmail}</span>
+                    <h3 className="text-3xl font-black text-midnight mb-2 tracking-tight">Access Granted</h3>
+                    <p className="text-sm text-nickel font-medium">Redirecting you securely...</p>
+                  </motion.div>
+
+                ) : isDispatching ? (
+                  /* --- 2. DISPATCHING EMAIL SCREEN --- */
+                  <motion.div 
+                    key="dispatching"
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -20 }}
+                    transition={{ duration: 0.4 }}
+                    className="text-center py-16 bg-white/85 backdrop-blur-2xl border border-white/80 shadow-[0_40px_80px_-20px_rgba(11,17,33,0.12)] rounded-[2rem]"
+                  >
+                    {/* USING OUR NEW REUSABLE MAIL ANIMATION COMPONENT */}
+                    <DispatchingMail />
+                    <h3 className="text-2xl font-black text-midnight mb-2 tracking-tight">Dispatching Token</h3>
+                    <p className="text-xs text-nickel font-medium leading-relaxed max-w-[250px] mx-auto">
+                      Communicating with secure servers to generate your unique verification code...
                     </p>
-                  </div>
+                  </motion.div>
 
-                  <form onSubmit={handleVerifySubmit} className="space-y-6">
-                    <div>
-                      <Input 
-                        autoFocus
-                        type="text"
-                        maxLength={6}
-                        value={otpValue}
-                        onChange={(e) => setOtpValue(e.target.value.replace(/\D/g, ''))} // Strips letters instantly
-                        className="text-center text-4xl font-black tracking-[0.5em] h-20 rounded-2xl bg-white/80 border-chrome focus:border-midnight focus:bg-white focus:ring-1 focus:ring-midnight text-midnight transition-all shadow-inner placeholder:opacity-30"
-                        placeholder="••••••"
-                        required
-                      />
+                ) : showOTP ? (
+                  /* --- 3. OTP VERIFICATION SCREEN --- */
+                  <motion.div 
+                    key="otp"
+                    initial={{ opacity: 0, x: 20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0, x: -20 }}
+                    transition={{ duration: 0.3 }}
+                    className="bg-white/85 backdrop-blur-2xl border border-white/80 shadow-[0_40px_80px_-20px_rgba(11,17,33,0.12)] rounded-[2rem] overflow-hidden p-10"
+                  >
+                    <div className="mb-8 text-center">
+                      <div className="w-16 h-16 bg-emerald/10 text-emerald rounded-full flex items-center justify-center mx-auto mb-4 border border-emerald/20">
+                        <ShieldCheck className="w-8 h-8 stroke-[1.5]" />
+                      </div>
+                      <h2 className="text-3xl font-black text-midnight tracking-tight mb-2">Security Check</h2>
+                      <p className="text-xs font-medium text-nickel leading-relaxed">
+                        We sent a 6-digit verification code to<br/>
+                        <span className="text-midnight font-bold">{pendingEmail}</span>
+                      </p>
                     </div>
 
-                    {error && <p className="text-xs font-bold text-rose text-center bg-rose/10 py-3 rounded-xl">{error}</p>}
-
-                    <div className="pt-2 space-y-4">
-                      <Button
-                        type="submit"
-                        disabled={loading || otpValue.length !== 6}
-                        className={`w-full py-6 text-xs font-black uppercase tracking-widest rounded-xl transition-all flex items-center justify-center gap-3 shadow-xl ${
-                          loading || otpValue.length !== 6 ? "bg-carbon text-white cursor-not-allowed opacity-50" : "bg-midnight text-frost hover:bg-black hover:-translate-y-1 hover:shadow-2xl"
-                        }`}
-                      >
-                        {loading ? "Verifying Token..." : "Confirm & Enter"}
-                        {!loading && Icons.ArrowRight}
-                      </Button>
-
-                      <div className="flex justify-center">
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setShowOTP(false)
-                            setError("")
-                          }}
-                          className="text-[11px] font-bold text-carbon hover:text-midnight hover:underline transition-colors"
-                        >
-                          Cancel and return to login
-                        </button>
+                    <form onSubmit={handleVerifySubmit} className="space-y-6">
+                      <div>
+                        <Input 
+                          autoFocus
+                          type="text"
+                          maxLength={6}
+                          value={otpValue}
+                          onChange={(e) => setOtpValue(e.target.value.replace(/\D/g, ''))} 
+                          className="text-center text-4xl font-black tracking-[0.5em] h-20 rounded-2xl bg-white/80 border-chrome focus:border-midnight focus:bg-white focus:ring-1 focus:ring-midnight text-midnight transition-all shadow-inner placeholder:opacity-30"
+                          placeholder="••••••"
+                          required
+                        />
                       </div>
 
-                      {/* --- NEW RESEND SECTION --- */}
-                      <div className="pt-4 flex flex-col items-center gap-2 border-t border-chrome/50">
-                        {resendMessage && <p className="text-[10px] font-bold text-emerald uppercase tracking-wider text-center">{resendMessage}</p>}
-                        <button
-                          type="button"
-                          onClick={handleResend}
-                          disabled={resendTimer > 0 || loading}
-                          className={`text-[11px] font-bold transition-all ${
-                            resendTimer > 0 
-                              ? "text-nickel cursor-not-allowed" 
-                              : "text-midnight hover:underline cursor-pointer"
+                      {error && <p className="text-xs font-bold text-rose text-center bg-rose/10 py-3 rounded-xl">{error}</p>}
+
+                      <div className="pt-2 space-y-4">
+                        <Button
+                          type="submit"
+                          disabled={loading || otpValue.length !== 6}
+                          className={`w-full py-6 text-xs font-black uppercase tracking-widest rounded-xl transition-all flex items-center justify-center gap-3 shadow-xl ${
+                            loading || otpValue.length !== 6 ? "bg-carbon text-white cursor-not-allowed opacity-50" : "bg-midnight text-frost hover:bg-black hover:-translate-y-1 hover:shadow-2xl"
                           }`}
                         >
-                          {resendTimer > 0 
-                            ? `Resend code in ${resendTimer}s` 
-                            : "Didn't receive a code? Resend now"}
-                        </button>
-                      </div>
-                      {/* -------------------------- */}
-                    </div>
-                  </form>
-                </div>
-
-              ) : (
-                /* --- CONDITION C: STANDARD LOGIN / REGISTRATION SCREEN --- */
-                <div className="bg-white/85 backdrop-blur-2xl border border-white/80 shadow-[0_40px_80px_-20px_rgba(11,17,33,0.12)] rounded-[2rem] overflow-hidden animate-in fade-in zoom-in-95 duration-300">
-                  <div className="flex border-b border-white/50">
-                    <button type="button" onClick={() => { setIsLogin(true); setError(""); }} className={`flex-1 py-5 text-xs font-black uppercase tracking-widest transition-all ${isLogin ? "text-midnight bg-white shadow-sm" : "text-nickel bg-frost/50 hover:bg-white/70 hover:text-carbon"}`}>Sign In</button>
-                    <button type="button" onClick={() => { setIsLogin(false); setError(""); }} className={`flex-1 py-5 text-xs font-black uppercase tracking-widest transition-all ${!isLogin ? "text-midnight bg-white shadow-sm" : "text-nickel bg-frost/50 hover:bg-white/70 hover:text-carbon"}`}>Register</button>
-                  </div>
-
-                  <div className="p-10">
-                    <div className="mb-8 text-center">
-                      <h2 className="text-3xl font-black text-midnight tracking-tight mb-2">{isLogin ? "Log In" : "Create Account"}</h2>
-                      <p className="text-xs font-medium text-nickel">{isLogin ? "Enter your credentials to securely book talent." : "Register to request availability and quotes."}</p>
-                    </div>
-
-                    <form onSubmit={handleSubmit} className="space-y-5">
-                      {!isLogin && (
-                        <>
-                          <div className="grid grid-cols-12 gap-3">
-                            <div className="col-span-5">
-                              <label className="block text-[10px] font-bold text-carbon uppercase tracking-wider mb-2">First Name</label>
-                              <Input name="firstName" required className="bg-white/80 border-chrome focus:border-midnight focus:bg-white transition-colors" />
-                            </div>
-                            <div className="col-span-2">
-                              <label className="block text-[10px] font-bold text-carbon uppercase tracking-wider mb-2">M.I.</label>
-                              <Input name="middleName" maxLength={2} className="bg-white/80 border-chrome focus:border-midnight focus:bg-white transition-colors text-center" />
-                            </div>
-                            <div className="col-span-5">
-                              <label className="block text-[10px] font-bold text-carbon uppercase tracking-wider mb-2">Last Name</label>
-                              <Input name="lastName" required className="bg-white/80 border-chrome focus:border-midnight focus:bg-white transition-colors" />
-                            </div>
-                          </div>
-
-                          <div className="grid grid-cols-2 gap-3">
-                            <div>
-                              <label className="block text-[10px] font-bold text-carbon uppercase tracking-wider mb-2">Birthdate</label>
-                              <DateTimePicker mode="single" variant="birthdate" placeholder="Select birthdate" onChange={(val) => setBirthdateValue(val instanceof Date ? format(val, "yyyy-MM-dd") : "")} />
-                              <input type="hidden" name="birthdate" value={birthdateValue} required />
-                            </div>
-                            <div>
-                              <label className="block text-[10px] font-bold text-carbon uppercase tracking-wider mb-2">Org Type</label>
-                              <select name="organization" required defaultValue="" className="w-full border border-chrome rounded-xl p-3 outline-none focus:border-midnight focus:ring-1 focus:ring-midnight text-sm font-medium bg-white/80 focus:bg-white transition-colors text-midnight">
-                                <option value="" disabled>Select Type...</option>
-                                <option value="Corporate">Corporate</option>
-                                <option value="Academic">Academic</option>
-                                <option value="Government">Government</option>
-                                <option value="Independent">Independent</option>
-                              </select>
-                            </div>
-                          </div>
-
-                          <div>
-                            <label className="block text-[10px] font-bold text-carbon uppercase tracking-wider mb-2">Full Address</label>
-                            <textarea name="address" rows={2} required className="w-full border border-chrome rounded-xl p-3 outline-none focus:border-midnight focus:ring-1 focus:ring-midnight text-sm font-medium bg-white/80 focus:bg-white transition-colors resize-none text-midnight" />
-                          </div>
-                        </>
-                      )}
-
-                      <div>
-                        <label className="block text-[10px] font-bold text-carbon uppercase tracking-wider mb-2">Email Address</label>
-                        <Input name="email" type="email" required placeholder="client@company.com" className="bg-white/80 border-chrome focus:border-midnight focus:bg-white transition-colors" />
-                      </div>
-
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                        <div className="relative w-full overflow-visible">
-                          <div className={isLogin ? "md:col-span-2" : ""}>
-                            <label className="block text-[10px] font-bold text-carbon uppercase tracking-wider mb-2">Password</label>
-                            <div className="relative">
-                              <Input name="password" type={showPassword ? "text" : "password"} required placeholder="••••••••" className="bg-white/80 border-chrome focus:border-midnight focus:bg-white transition-colors pr-10 [&::-ms-reveal]:hidden [&::-webkit-reveal]:hidden" />
-                              <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-3 top-1/2 -translate-y-1/2 text-nickel hover:text-midnight transition-colors focus:outline-none">{showPassword ? Icons.EyeOff : Icons.Eye}</button>
-                            </div>
-                          </div>
-                        </div>
-
-                        {!isLogin && (
-                          <div>
-                            <label className="block text-[10px] font-bold text-carbon uppercase tracking-wider mb-2">Confirm</label>
-                            <div className="relative">
-                              <Input name="confirmPassword" type={showConfirmPassword ? "text" : "password"} required placeholder="••••••••" className="bg-white/80 border-chrome focus:border-midnight focus:bg-white transition-colors pr-10 [&::-ms-reveal]:hidden [&::-webkit-reveal]:hidden" />
-                              <button type="button" onClick={() => setShowConfirmPassword(!showConfirmPassword)} className="absolute right-3 top-1/2 -translate-y-1/2 text-nickel hover:text-midnight transition-colors focus:outline-none">{showConfirmPassword ? Icons.EyeOff : Icons.Eye}</button>
-                            </div>
-                          </div>
-                        )}
-                      </div>
-
-                      {isLogin && (
-                        <div className="flex justify-end pt-1">
-                          <button type="button" onClick={() => setForgotOpen(true)} className="text-[11px] font-bold text-carbon hover:text-midnight hover:underline transition-colors">Forgot password?</button>
-                        </div>
-                      )}
-
-                      {error && <p className="text-xs font-bold text-rose text-center bg-rose/10 py-2 rounded-lg">{error}</p>}
-
-                      <div className="pt-6">
-                        <Button type="submit" disabled={loading} className={`w-full py-6 text-xs font-black uppercase tracking-widest rounded-xl transition-all flex items-center justify-center gap-3 shadow-xl ${loading ? "bg-carbon text-white cursor-wait" : "bg-midnight text-frost hover:bg-black hover:-translate-y-1 hover:shadow-2xl"}`}>
-                          {loading ? "Processing..." : isLogin ? `Sign In` : `Create Account`}
+                          {loading ? "Verifying Token..." : "Confirm & Enter"}
                           {!loading && Icons.ArrowRight}
                         </Button>
+
+                        <div className="flex justify-center">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setShowOTP(false)
+                              setError("")
+                            }}
+                            className="text-[11px] font-bold text-carbon hover:text-midnight hover:underline transition-colors"
+                          >
+                            Cancel and return to login
+                          </button>
+                        </div>
+
+                        <div className="pt-4 flex flex-col items-center gap-2 border-t border-chrome/50">
+                          {resendMessage && <p className="text-[10px] font-bold text-emerald uppercase tracking-wider text-center">{resendMessage}</p>}
+                          <button
+                            type="button"
+                            onClick={handleResend}
+                            disabled={resendTimer > 0 || loading}
+                            className={`text-[11px] font-bold transition-all ${
+                              resendTimer > 0 
+                                ? "text-nickel cursor-not-allowed" 
+                                : "text-midnight hover:underline cursor-pointer"
+                            }`}
+                          >
+                            {resendTimer > 0 
+                              ? `Resend code in ${resendTimer}s` 
+                              : "Didn't receive a code? Resend now"}
+                          </button>
+                        </div>
                       </div>
                     </form>
-                  </div>
-                </div>
-              )}
+                  </motion.div>
+
+                ) : (
+                  /* --- 4. STANDARD LOGIN / REGISTRATION SCREEN --- */
+                  <motion.div 
+                    layout 
+                    key="auth"
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0, x: 20 }}
+                    transition={{ duration: 0.3 }}
+                    className="bg-white/85 backdrop-blur-2xl border border-white/80 shadow-[0_40px_80px_-20px_rgba(11,17,33,0.12)] rounded-[2rem] overflow-hidden"
+                  >
+                    <div className="flex border-b border-white/50">
+                      <button type="button" onClick={() => { setIsLogin(true); setError(""); }} className={`flex-1 py-5 text-xs font-black uppercase tracking-widest transition-all ${isLogin ? "text-midnight bg-white shadow-sm" : "text-nickel bg-frost/50 hover:bg-white/70 hover:text-carbon"}`}>Sign In</button>
+                      <button type="button" onClick={() => { setIsLogin(false); setError(""); }} className={`flex-1 py-5 text-xs font-black uppercase tracking-widest transition-all ${!isLogin ? "text-midnight bg-white shadow-sm" : "text-nickel bg-frost/50 hover:bg-white/70 hover:text-carbon"}`}>Register</button>
+                    </div>
+
+                    <div className="p-10">
+                      <div className="mb-8 text-center">
+                        <h2 className="text-3xl font-black text-midnight tracking-tight mb-2">{isLogin ? "Log In" : "Create Account"}</h2>
+                        <p className="text-xs font-medium text-nickel">{isLogin ? "Enter your credentials to securely book talent." : "Register to request availability and quotes."}</p>
+                      </div>
+
+                      <form onSubmit={handleSubmit} className="space-y-5">
+                        <AnimatePresence>
+                          {!isLogin && (
+                            <motion.div 
+                              initial={{ opacity: 0, height: 0 }}
+                              animate={{ opacity: 1, height: "auto" }}
+                              exit={{ opacity: 0, height: 0 }}
+                              className="space-y-5 overflow-hidden"
+                            >
+                              <div className="grid grid-cols-12 gap-3">
+                                <div className="col-span-5">
+                                  <label className="block text-[10px] font-bold text-carbon uppercase tracking-wider mb-2">First Name</label>
+                                  <Input name="firstName" required className="bg-white/80 border-chrome focus:border-midnight focus:bg-white transition-colors" />
+                                </div>
+                                <div className="col-span-2">
+                                  <label className="block text-[10px] font-bold text-carbon uppercase tracking-wider mb-2">M.I.</label>
+                                  <Input name="middleName" maxLength={2} className="bg-white/80 border-chrome focus:border-midnight focus:bg-white transition-colors text-center" />
+                                </div>
+                                <div className="col-span-5">
+                                  <label className="block text-[10px] font-bold text-carbon uppercase tracking-wider mb-2">Last Name</label>
+                                  <Input name="lastName" required className="bg-white/80 border-chrome focus:border-midnight focus:bg-white transition-colors" />
+                                </div>
+                              </div>
+
+                              <div className="grid grid-cols-2 gap-3">
+                                <div>
+                                  <label className="block text-[10px] font-bold text-carbon uppercase tracking-wider mb-2">Birthdate</label>
+                                  <DateTimePicker mode="single" variant="birthdate" placeholder="Select birthdate" onChange={(val) => setBirthdateValue(val instanceof Date ? format(val, "yyyy-MM-dd") : "")} />
+                                  <input type="hidden" name="birthdate" value={birthdateValue} required />
+                                </div>
+                                <div>
+                                  <label className="block text-[10px] font-bold text-carbon uppercase tracking-wider mb-2">Org Type</label>
+                                  <select name="organization" required defaultValue="" className="w-full border border-chrome rounded-xl p-3 outline-none focus:border-midnight focus:ring-1 focus:ring-midnight text-sm font-medium bg-white/80 focus:bg-white transition-colors text-midnight">
+                                    <option value="" disabled>Select Type...</option>
+                                    <option value="Corporate">Corporate</option>
+                                    <option value="Academic">Academic</option>
+                                    <option value="Government">Government</option>
+                                    <option value="Independent">Independent</option>
+                                  </select>
+                                </div>
+                              </div>
+
+                              <div>
+                                <label className="block text-[10px] font-bold text-carbon uppercase tracking-wider mb-2">Full Address</label>
+                                <textarea name="address" rows={2} required className="w-full border border-chrome rounded-xl p-3 outline-none focus:border-midnight focus:ring-1 focus:ring-midnight text-sm font-medium bg-white/80 focus:bg-white transition-colors resize-none text-midnight" />
+                              </div>
+                            </motion.div>
+                          )}
+                        </AnimatePresence>
+
+                        <div>
+                          <label className="block text-[10px] font-bold text-carbon uppercase tracking-wider mb-2">Email Address</label>
+                          <Input name="email" type="email" required placeholder="client@company.com" className="bg-white/80 border-chrome focus:border-midnight focus:bg-white transition-colors" />
+                        </div>
+
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                          <div className="relative w-full overflow-visible">
+                            <div className={isLogin ? "md:col-span-2" : ""}>
+                              <label className="block text-[10px] font-bold text-carbon uppercase tracking-wider mb-2">Password</label>
+                              <div className="relative">
+                                <Input name="password" type={showPassword ? "text" : "password"} required placeholder="••••••••" className="bg-white/80 border-chrome focus:border-midnight focus:bg-white transition-colors pr-10 [&::-ms-reveal]:hidden [&::-webkit-reveal]:hidden" />
+                                <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-3 top-1/2 -translate-y-1/2 text-nickel hover:text-midnight transition-colors focus:outline-none">{showPassword ? Icons.EyeOff : Icons.Eye}</button>
+                              </div>
+                            </div>
+                          </div>
+
+                          <AnimatePresence>
+                            {!isLogin && (
+                              <motion.div 
+                                initial={{ opacity: 0 }}
+                                animate={{ opacity: 1 }}
+                                exit={{ opacity: 0 }}
+                              >
+                                <label className="block text-[10px] font-bold text-carbon uppercase tracking-wider mb-2">Confirm</label>
+                                <div className="relative">
+                                  <Input name="confirmPassword" type={showConfirmPassword ? "text" : "password"} required placeholder="••••••••" className="bg-white/80 border-chrome focus:border-midnight focus:bg-white transition-colors pr-10 [&::-ms-reveal]:hidden [&::-webkit-reveal]:hidden" />
+                                  <button type="button" onClick={() => setShowConfirmPassword(!showConfirmPassword)} className="absolute right-3 top-1/2 -translate-y-1/2 text-nickel hover:text-midnight transition-colors focus:outline-none">{showConfirmPassword ? Icons.EyeOff : Icons.Eye}</button>
+                                </div>
+                              </motion.div>
+                            )}
+                          </AnimatePresence>
+                        </div>
+
+                        {isLogin && (
+                          <div className="flex justify-end pt-1">
+                            <button type="button" onClick={() => setForgotOpen(true)} className="text-[11px] font-bold text-carbon hover:text-midnight hover:underline transition-colors">Forgot password?</button>
+                          </div>
+                        )}
+
+                        {error && <p className="text-xs font-bold text-rose text-center bg-rose/10 py-2 rounded-lg">{error}</p>}
+
+                        <div className="pt-6">
+                          <Button type="submit" disabled={loading} className={`w-full py-6 text-xs font-black uppercase tracking-widest rounded-xl transition-all flex items-center justify-center gap-3 shadow-xl ${loading ? "bg-carbon text-white cursor-wait" : "bg-midnight text-frost hover:bg-black hover:-translate-y-1 hover:shadow-2xl"}`}>
+                            {loading ? "Authenticating..." : isLogin ? `Sign In` : `Create Account`}
+                            {!loading && Icons.ArrowRight}
+                          </Button>
+                        </div>
+                      </form>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
           </div>
         </div>
