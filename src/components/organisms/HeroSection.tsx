@@ -11,15 +11,13 @@ import { parallaxTalents } from "@/lib/dummy-data";
 
 export default function HeroSection() {
   return (
-    // STRIPPED ALL BOTTOM PADDING (pb-0) to ensure the next section sits flush
-    <div className="relative pb-0 border-b border-black/5">
+    <div className="relative pb-0 border-b border-black/5 overflow-hidden">
       <Spotlight />
       <HeroParallax 
         talents={parallaxTalents} 
         headerContent={<HeroHeaderContent />} 
       />
-      {/* Kept a small gradient to smoothly fade into the next section */}
-      <div className="absolute bottom-0 left-0 w-full h-24 sm:h-32 bg-gradient-to-t from-[#fafafa] to-transparent z-30 pointer-events-none"></div>
+      <div className="absolute bottom-0 left-0 w-full h-16 sm:h-32 bg-gradient-to-t from-[#fafafa] to-transparent z-30 pointer-events-none"></div>
     </div>
   );
 }
@@ -42,13 +40,13 @@ function HeroHeaderContent() {
   }, [phrases.length]);
 
   return (
-    <div className="space-y-6 max-w-4xl pt-2 sm:pt-4">
+    <div className="space-y-4 sm:space-y-6 max-w-4xl pt-2 sm:pt-4 relative z-20">
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-black/10 bg-white/80 backdrop-blur-md shadow-sm">
         <Sparkles className="w-4 h-4 text-midnight" />
         <span className="text-[10px] sm:text-xs font-black uppercase tracking-widest text-midnight">The Agency Roster</span>
       </motion.div>
       
-      <div className="relative flex items-center h-[120px] sm:h-[140px] lg:h-[180px] w-full">
+      <div className="relative flex items-center h-[150px] sm:h-[140px] md:h-[160px] lg:h-[180px] w-full">
         <AnimatePresence mode="wait">
           <motion.h1 
             key={index}
@@ -56,18 +54,18 @@ function HeroHeaderContent() {
             animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
             exit={{ opacity: 0, y: -20, filter: "blur(4px)" }}
             transition={{ duration: 0.5, ease: "easeInOut" }}
-            className="absolute inset-0 text-5xl sm:text-6xl lg:text-7xl font-black leading-[1.1] tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-midnight via-slate-700 to-black drop-shadow-sm pb-2"
+            className="absolute inset-0 text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black leading-[1.1] tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-midnight via-slate-700 to-black drop-shadow-sm pb-2"
           >
             {phrases[index]}
           </motion.h1>
         </AnimatePresence>
       </div>
 
-      <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="text-base sm:text-lg max-w-lg leading-relaxed font-medium text-carbon bg-white/70 backdrop-blur-md p-4 sm:p-5 rounded-2xl border border-black/5 shadow-[0_8px_30px_rgb(0,0,0,0.06)]">
+      <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="text-sm sm:text-base md:text-lg max-w-lg leading-relaxed font-medium text-carbon bg-white/70 backdrop-blur-md p-4 sm:p-5 rounded-2xl border border-black/5 shadow-[0_8px_30px_rgb(0,0,0,0.06)]">
         Discover the creative forces behind unforgettable events. ALM Agency represents the region's top models, hosts, influencers, and event professionals.
       </motion.p>
       
-      <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }} className="flex flex-col sm:flex-row gap-4 pt-2">
+      <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }} className="flex flex-col sm:flex-row gap-3 pt-2">
         <Link href="/roster" className="inline-flex px-8 py-4 text-sm font-black uppercase tracking-widest rounded-full transition-all items-center justify-center gap-2 shadow-xl bg-midnight text-white hover:bg-black hover:-translate-y-1 hover:scale-105">
           Explore Roster <ArrowRight className="w-5 h-5" />
         </Link>
@@ -76,6 +74,7 @@ function HeroHeaderContent() {
         </Link>
       </motion.div>
 
+      {/* RESTORED: Horizontal Stats exactly where you want them! */}
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6 }} className="flex flex-wrap items-center gap-6 sm:gap-10 pt-4 sm:pt-6">
         <div>
           <p className="text-3xl sm:text-4xl font-black text-midnight tracking-tighter drop-shadow-sm">40+</p>

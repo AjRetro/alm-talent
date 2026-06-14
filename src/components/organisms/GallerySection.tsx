@@ -2,45 +2,51 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { Camera, ArrowUpRight, Sparkles } from "lucide-react";
 
-// Placeholder data using rich gradients until you add real images
+// Updated data with high-quality Unsplash event photography
 const galleryItems = [
   { 
     id: 1, 
     title: "Manila Fashion Week", 
     category: "Runway Models", 
     color: "from-blue-500 to-emerald-400",
-    stats: "12 Talents Deployed"
+    stats: "12 Talents Deployed",
+    image: "https://images.unsplash.com/photo-1537832816519-689ad163238b?auto=format&fit=crop&w=800&q=80"
   },
   { 
     id: 2, 
     title: "Global Tech Summit", 
     category: "Event Hosting", 
     color: "from-purple-600 to-indigo-600",
-    stats: "5,000+ Attendees"
+    stats: "5,000+ Attendees",
+    image: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=800&q=80"
   },
   { 
     id: 3, 
     title: "Midnight Gala Launch", 
     category: "Glam & Influencers", 
     color: "from-rose-500 to-orange-400",
-    stats: "Exclusive VIP Event"
+    stats: "Exclusive VIP Event",
+    image: "https://images.unsplash.com/photo-1566737236500-c8ac43014a67?auto=format&fit=crop&w=800&q=80"
   },
   { 
     id: 4, 
     title: "Neon Sound Festival", 
     category: "Dancers & Singers", 
     color: "from-cyan-400 to-blue-600",
-    stats: "Mainstage Performances"
+    stats: "Mainstage Performances",
+    image: "https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=800&q=80"
   },
   { 
     id: 5, 
     title: "Esports Championship", 
     category: "Coordination", 
     color: "from-amber-400 to-orange-600",
-    stats: "3-Day Tournament"
+    stats: "3-Day Tournament",
+    image: "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=800&q=80"
   },
 ];
 
@@ -92,11 +98,18 @@ export default function GallerySection() {
                   isActive ? "flex-[4] md:flex-[5]" : "flex-[1] md:flex-[1]"
                 }`}
               >
-                {/* 
-                  PLACEHOLDER BACKGROUND
-                  Replace this div with your <Image /> tag when you have real photos!
-                */}
-                <div className={`absolute inset-0 bg-gradient-to-br ${item.color} opacity-90 transition-transform duration-700 group-hover:scale-105`}></div>
+                
+                {/* Real High-Quality Image using Next.js Image Component */}
+                <Image 
+                  src={item.image}
+                  alt={item.title}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  className="object-cover transition-transform duration-1000 group-hover:scale-105"
+                />
+
+                {/* Subtle brand color overlay to keep it cohesive */}
+                <div className={`absolute inset-0 bg-gradient-to-br ${item.color} mix-blend-overlay opacity-40 transition-transform duration-700 group-hover:scale-105`}></div>
                 
                 {/* Black gradient overlay for text readability */}
                 <div className="absolute inset-0 bg-gradient-to-t from-midnight/90 via-midnight/20 to-transparent"></div>
@@ -122,19 +135,19 @@ export default function GallerySection() {
                         className="flex justify-between items-end gap-4"
                       >
                         <div>
-                          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 backdrop-blur-md border border-white/20 mb-3">
+                          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 backdrop-blur-md border border-white/20 mb-3 shadow-sm">
                             <Sparkles className="w-3 h-3 text-white" />
                             <span className="text-[9px] font-black uppercase tracking-widest text-white">{item.category}</span>
                           </div>
-                          <h3 className="text-2xl md:text-3xl lg:text-4xl font-black text-white tracking-tight mb-1 whitespace-nowrap">
+                          <h3 className="text-2xl md:text-3xl lg:text-4xl font-black text-white tracking-tight mb-1 whitespace-nowrap drop-shadow-md">
                             {item.title}
                           </h3>
-                          <p className="text-xs md:text-sm text-white/70 font-medium">
+                          <p className="text-xs md:text-sm text-white/90 font-medium drop-shadow-sm">
                             {item.stats}
                           </p>
                         </div>
                         
-                        <div className="hidden sm:flex w-12 h-12 rounded-full bg-white text-midnight items-center justify-center shrink-0 hover:bg-zinc-200 transition-colors">
+                        <div className="hidden sm:flex w-12 h-12 rounded-full bg-white text-midnight items-center justify-center shrink-0 hover:bg-zinc-200 transition-colors shadow-lg">
                           <ArrowUpRight className="w-6 h-6" />
                         </div>
                       </motion.div>

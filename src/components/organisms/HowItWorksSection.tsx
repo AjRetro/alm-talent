@@ -90,40 +90,68 @@ export default function HowItWorksSection() {
           <h2 className="text-3xl md:text-5xl font-black tracking-tighter text-white">How It Works.</h2>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24 items-start lg:items-center">
           
           {/* LEFT SIDE: Interactive Steps */}
-          <div className="flex flex-col gap-2">
+          <div className="flex flex-col gap-3">
             {steps.map((step, idx) => (
-              <button 
+              <div 
                 key={idx} 
                 onClick={() => setActiveStep(idx)}
-                className={`relative p-6 sm:p-8 rounded-3xl text-left transition-all duration-300 border border-transparent ${
+                className={`relative p-6 sm:p-8 rounded-3xl text-left cursor-pointer transition-all duration-300 border border-transparent ${
                   activeStep === idx 
                     ? "bg-white/10 border-white/20 shadow-lg backdrop-blur-md" 
-                    : "hover:bg-white/5 opacity-50 hover:opacity-100"
+                    : "hover:bg-white/5 opacity-60 hover:opacity-100"
                 }`}
               >
                 {/* Active Indicator Line */}
                 {activeStep === idx && (
-                  <motion.div layoutId="activeStep" className="absolute left-0 top-1/4 bottom-1/4 w-1.5 bg-white rounded-r-full" />
+                  <motion.div layoutId="activeStep" className="absolute left-0 top-6 bottom-6 w-1.5 bg-white rounded-r-full hidden lg:block" />
                 )}
                 
                 <div className="flex items-center gap-4 mb-3">
-                  <div className={`w-10 h-10 rounded-full flex items-center justify-center transition-colors ${activeStep === idx ? "bg-white text-midnight" : "bg-white/10 text-white"}`}>
+                  <div className={`w-10 h-10 rounded-full flex shrink-0 items-center justify-center transition-colors ${activeStep === idx ? "bg-white text-midnight" : "bg-white/10 text-white"}`}>
                     {step.icon}
                   </div>
                   <h3 className="text-xl md:text-2xl font-black tracking-tight">{step.title}</h3>
                 </div>
-                <p className="text-sm md:text-base leading-relaxed text-white/70 pl-14">
+                
+                <p className="text-sm md:text-base leading-relaxed text-white/70 lg:pl-14">
                   {step.desc}
                 </p>
-              </button>
+
+                {/* =========================================
+                    MOBILE FIX: ACCORDION VISUAL
+                    ========================================= */}
+                <AnimatePresence>
+                  {activeStep === idx && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0, marginTop: 0 }}
+                      animate={{ height: "auto", opacity: 1, marginTop: 24 }}
+                      exit={{ height: 0, opacity: 0, marginTop: 0 }}
+                      className="lg:hidden overflow-hidden"
+                    >
+                      <div className="w-full h-56 bg-midnight/50 border border-white/10 rounded-2xl p-6 shadow-inner relative overflow-hidden">
+                        {/* Subtle grid inside the mockup */}
+                        <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:12px_12px] pointer-events-none"></div>
+                        
+                        <div className="relative z-10 w-full h-full">
+                          {step.visual}
+                        </div>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+
+              </div>
             ))}
           </div>
 
-          {/* RIGHT SIDE: Dynamic Visual Showcase */}
-          <div className="relative w-full aspect-square sm:aspect-video lg:aspect-square bg-white/5 backdrop-blur-2xl rounded-[3rem] border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.3)] overflow-hidden flex items-center justify-center p-8">
+          {/* =========================================
+              RIGHT SIDE: DESKTOP STICKY VISUAL
+              Hidden on mobile (lg:flex)
+              ========================================= */}
+          <div className="hidden lg:flex relative w-full aspect-square bg-white/5 backdrop-blur-2xl rounded-[3rem] border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.3)] overflow-hidden items-center justify-center p-8">
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeStep}
@@ -133,10 +161,8 @@ export default function HowItWorksSection() {
                 transition={{ duration: 0.4, ease: "easeOut" }}
                 className="w-full max-w-sm h-full max-h-64 bg-midnight/50 border border-white/10 rounded-3xl p-6 shadow-inner relative overflow-hidden"
               >
-                {/* Subtle grid inside the mockup */}
                 <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:12px_12px] pointer-events-none"></div>
                 
-                {/* Render the specific visual for the active step */}
                 <div className="relative z-10 w-full h-full">
                   {steps[activeStep].visual}
                 </div>
