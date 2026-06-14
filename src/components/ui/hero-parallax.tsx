@@ -34,56 +34,85 @@ export const HeroParallax = ({
   const opacity = useSpring(useTransform(scrollYProgress, [0, 0.2], [0.3, 1]), springConfig);
   const rotateZ = useSpring(useTransform(scrollYProgress, [0, 0.2], [10, 0]), springConfig);
   
-  // THE GOLDILOCKS FIX: 
-  // -600 starts the cards MUCH higher up (right under the text).
-  // -100 ensures they stay pulled up so the bottom row never hits the floor!
-  const translateY = useSpring(useTransform(scrollYProgress, [0, 0.2], [-600, -100]), springConfig);
+  // THE PERFECT BALANCE FIX:
+  // We start it at -620 so it sits high up behind the text on initial page load.
+  // But we let it travel all the way down to 0 so it completely clears your stats when scrolling!
+  const translateY = useSpring(useTransform(scrollYProgress, [0, 0.2], [-620, 0]), springConfig);
 
   return (
-    <div
-      ref={ref}
-      // Restored the safe heights so the 2nd row has room to breathe, 
-      // but the -600 translateY prevents it from looking like a gap!
-      className="h-[180vh] sm:h-[200vh] md:h-[220vh] lg:h-[250vh] pt-24 sm:pt-28 pb-10 overflow-hidden antialiased relative flex flex-col self-auto [perspective:1000px] [transform-style:preserve-3d] will-change-transform"
-    >
-      <div className="max-w-7xl relative mx-auto px-6 lg:px-12 w-full left-0 top-0 z-20">
-        {headerContent}
-      </div>
-      
-      <motion.div
-        style={{ rotateX, rotateZ, translateY, opacity }}
-        // Removed the top margins to keep the cards pulled up tight against the text
-        className="mt-0 will-change-transform"
+    <>
+      {/* =========================================
+          DESKTOP VIEW: 3D Scroll Parallax
+          ========================================= */}
+      <div
+        ref={ref}
+        className="hidden md:flex h-[200vh] lg:h-[260vh] pt-28 pb-32 overflow-hidden antialiased relative flex-col self-auto [perspective:1000px] [transform-style:preserve-3d] will-change-transform"
       >
-        <motion.div className="flex flex-row-reverse gap-6 sm:gap-8 mb-6 sm:mb-8">
-          {firstRow.map((talent, idx) => (
-            <TalentParallaxCard talent={talent} translate={translateX} key={`row1-${idx}`} />
-          ))}
-        </motion.div>
+        <div className="max-w-7xl relative mx-auto px-6 lg:px-12 w-full left-0 top-0 z-20">
+          {headerContent}
+        </div>
         
-        <motion.div className="flex flex-row gap-6 sm:gap-8">
-          {secondRow.map((talent, idx) => (
-            <TalentParallaxCard talent={talent} translate={translateXReverse} key={`row2-${idx}`} />
-          ))}
+        <motion.div
+          style={{ rotateX, rotateZ, translateY, opacity }}
+          // A tailored top margin to give a perfect, intentional gap once the cards hit 0
+          className="mt-12 lg:mt-16 will-change-transform relative z-10"
+        >
+          <motion.div className="flex flex-row-reverse gap-8 mb-8">
+            {firstRow.map((talent, idx) => (
+              <TalentParallaxCard talent={talent} translate={translateX} key={`desktop-row1-${idx}`} />
+            ))}
+          </motion.div>
+          
+          <motion.div className="flex flex-row gap-8">
+            {secondRow.map((talent, idx) => (
+              <TalentParallaxCard talent={talent} translate={translateXReverse} key={`desktop-row2-${idx}`} />
+            ))}
+          </motion.div>
         </motion.div>
-      </motion.div>
-    </div>
+      </div>
+
+      {/* =========================================
+          MOBILE VIEW: Seamless Auto-Marquee
+          ========================================= */}
+      <div className="flex md:hidden flex-col pt-24 pb-16 relative w-full overflow-hidden">
+        <div className="px-6 w-full relative z-20 mb-12">
+          {headerContent}
+        </div>
+        
+        <div className="flex flex-col gap-4 relative z-10 w-full transform -rotate-2 scale-105">
+          <MobileMarqueeRow talents={firstRow} />
+          <MobileMarqueeRow talents={secondRow} reverse />
+        </div>
+      </div>
+    </>
   );
 };
 
-export const TalentParallaxCard = ({
-  talent,
-  translate,
-}: {
-  talent: any;
-  translate: MotionValue<number>;
-}) => {
+// --- Desktop Card Wrapper ---
+export const TalentParallaxCard = ({ talent, translate }: { talent: any; translate: MotionValue<number>; }) => {
   return (
-    <motion.div
-      style={{ x: translate }}
-      className="shrink-0 w-[240px] sm:w-[280px] lg:w-[320px] perspective-1000 will-change-transform"
-    >
+    <motion.div style={{ x: translate }} className="shrink-0 w-[280px] lg:w-[320px] perspective-1000 will-change-transform">
       <TalentCard talent={talent} />
     </motion.div>
+  );
+};
+
+// --- Mobile Auto-Marquee Wrapper ---
+const MobileMarqueeRow = ({ talents, reverse = false }: { talents: any[]; reverse?: boolean }) => {
+  const duplicatedTalents = [...talents, ...talents];
+  return (
+    <div className="flex overflow-hidden relative w-full">
+      <motion.div
+        animate={{ x: reverse ? ["-50%", "0%"] : ["0%", "-50%"] }}
+        transition={{ ease: "linear", duration: 25, repeat: Infinity }}
+        className="flex gap-4 w-max px-2 will-change-transform"
+      >
+        {duplicatedTalents.map((talent, idx) => (
+          <div key={`mobile-card-${idx}`} className="w-[200px] shrink-0">
+            <TalentCard talent={talent} />
+          </div>
+        ))}
+      </motion.div>
+    </div>
   );
 };
