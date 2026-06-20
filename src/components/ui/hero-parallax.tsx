@@ -26,18 +26,20 @@ export const HeroParallax = ({
     offset: ["start start", "end start"],
   });
 
-  const springConfig = { stiffness: 60, damping: 20, mass: 0.5 };
+  // THE PERFORMANCE FIX 1: Lower the mass so the physics engine doesn't drag
+  const springConfig = { stiffness: 50, damping: 20, mass: 0.2 };
 
-  const translateX = useSpring(useTransform(scrollYProgress, [0, 1], [0, 800]), springConfig);
-  const translateXReverse = useSpring(useTransform(scrollYProgress, [0, 1], [0, -800]), springConfig);
-  const rotateX = useSpring(useTransform(scrollYProgress, [0, 0.2], [15, 0]), springConfig);
-  const opacity = useSpring(useTransform(scrollYProgress, [0, 0.2], [0.3, 1]), springConfig);
-  const rotateZ = useSpring(useTransform(scrollYProgress, [0, 0.2], [10, 0]), springConfig);
-  
-  // THE PERFECT BALANCE FIX:
-  // We start it at -620 so it sits high up behind the text on initial page load.
-  // But we let it travel all the way down to 0 so it completely clears your stats when scrolling!
-  const translateY = useSpring(useTransform(scrollYProgress, [0, 0.2], [-620, 0]), springConfig);
+  // THE PERFORMANCE FIX 2: Apply the spring physics ONCE to the scroll progress.
+  const smoothScroll = useSpring(scrollYProgress, springConfig);
+
+  // THE PERFORMANCE FIX 3: Derive all transforms from the single smoothScroll value.
+  // We completely removed the 6 separate useSpring wrappers!
+  const translateX = useTransform(smoothScroll, [0, 1], [0, 800]);
+  const translateXReverse = useTransform(smoothScroll, [0, 1], [0, -800]);
+  const rotateX = useTransform(smoothScroll, [0, 0.2], [15, 0]);
+  const opacity = useTransform(smoothScroll, [0, 0.2], [0.3, 1]);
+  const rotateZ = useTransform(smoothScroll, [0, 0.2], [10, 0]);
+  const translateY = useTransform(smoothScroll, [0, 0.2], [-620, 0]);
 
   return (
     <>
@@ -46,7 +48,7 @@ export const HeroParallax = ({
           ========================================= */}
       <div
         ref={ref}
-        className="hidden md:flex h-[200vh] lg:h-[260vh] pt-28 pb-32 overflow-hidden antialiased relative flex-col self-auto [perspective:1000px] [transform-style:preserve-3d] will-change-transform"
+        className="hidden md:flex h-[200vh] lg:h-[260vh] pt-28 pb-32 overflow-hidden antialiased relative flex-col self-auto [perspective:1000px] [transform-style:preserve-3d]"
       >
         <div className="max-w-7xl relative mx-auto px-6 lg:px-12 w-full left-0 top-0 z-20">
           {headerContent}
@@ -54,8 +56,8 @@ export const HeroParallax = ({
         
         <motion.div
           style={{ rotateX, rotateZ, translateY, opacity }}
-          // A tailored top margin to give a perfect, intentional gap once the cards hit 0
-          className="mt-12 lg:mt-16 will-change-transform relative z-10"
+          // Removed global will-change-transform to stop forcing GPU composite layers unnecessarily
+          className="mt-12 lg:mt-16 relative z-10"
         >
           <motion.div className="flex flex-row-reverse gap-8 mb-8">
             {firstRow.map((talent, idx) => (
@@ -91,7 +93,8 @@ export const HeroParallax = ({
 // --- Desktop Card Wrapper ---
 export const TalentParallaxCard = ({ talent, translate }: { talent: any; translate: MotionValue<number>; }) => {
   return (
-    <motion.div style={{ x: translate }} className="shrink-0 w-[280px] lg:w-[320px] perspective-1000 will-change-transform">
+    // Added hardware acceleration trick (translateZ) directly to the moving elements
+    <motion.div style={{ x: translate, translateZ: 0 }} className="shrink-0 w-[280px] lg:w-[320px] perspective-1000">
       <TalentCard talent={talent} />
     </motion.div>
   );
@@ -105,7 +108,8 @@ const MobileMarqueeRow = ({ talents, reverse = false }: { talents: any[]; revers
       <motion.div
         animate={{ x: reverse ? ["-50%", "0%"] : ["0%", "-50%"] }}
         transition={{ ease: "linear", duration: 25, repeat: Infinity }}
-        className="flex gap-4 w-max px-2 will-change-transform"
+        style={{ translateZ: 0 }}
+        className="flex gap-4 w-max px-2"
       >
         {duplicatedTalents.map((talent, idx) => (
           <div key={`mobile-card-${idx}`} className="w-[200px] shrink-0">

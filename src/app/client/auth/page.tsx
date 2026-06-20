@@ -1,3 +1,4 @@
+// src/app/client/auth/page.tsx
 "use client"
 
 import { useState, useEffect } from "react"
@@ -31,8 +32,8 @@ export default function ClientAuthPage() {
   
   // --- LOADING & ANIMATION STATES ---
   const [loading, setLoading] = useState(false)
-  const [isDispatching, setIsDispatching] = useState(false) // Trigger for the envelope animation
-  const [success, setSuccess] = useState(false) // Trigger for the checkmark animation
+  const [isDispatching, setIsDispatching] = useState(false) 
+  const [success, setSuccess] = useState(false) 
   
   // --- OTP & MEMORY STATES ---
   const [showOTP, setShowOTP] = useState(false)
@@ -101,9 +102,8 @@ export default function ClientAuthPage() {
 
       // If they need an OTP, trigger the dispatch animation!
       if (check?.requiresOTP) {
-        setIsDispatching(true) // Trigger floating envelope
+        setIsDispatching(true) 
         
-        // Simulate a slight delay so the animation feels intentional and smooth
         setTimeout(() => {
           setPendingEmail(email)
           setPendingPassword(password)
@@ -121,7 +121,11 @@ export default function ClientAuthPage() {
         setError("Invalid email or password.")
         setLoading(false)
       } else {
-        setSuccess(true) // Trigger drawing checkmark
+        // --- THE FIX: BROADCAST LOGIN EVENT BEFORE REDIRECT ---
+        sessionStorage.setItem("devClientAuth", "true")
+        window.dispatchEvent(new Event("auth-change"))
+        
+        setSuccess(true) 
         setTimeout(() => router.push("/roster"), 1500)
       }
       
@@ -164,7 +168,11 @@ export default function ClientAuthPage() {
         setIsLogin(true)
         setLoading(false)
       } else {
-        setSuccess(true) // Trigger drawing checkmark
+        // --- THE FIX: BROADCAST LOGIN EVENT BEFORE REDIRECT ---
+        sessionStorage.setItem("devClientAuth", "true")
+        window.dispatchEvent(new Event("auth-change"))
+
+        setSuccess(true) 
         setTimeout(() => router.push("/roster"), 1500)
       }
     }
@@ -213,7 +221,6 @@ export default function ClientAuthPage() {
 
             <div className="w-full max-w-[440px] relative z-10">
               
-              {/* --- ANIMATE PRESENCE WRAPPER FOR SMOOTH CARD FLIPPING --- */}
               <AnimatePresence mode="wait">
                 
                 {success ? (
@@ -227,7 +234,6 @@ export default function ClientAuthPage() {
                     className="text-center py-12 bg-white/90 backdrop-blur-xl border border-white shadow-[0_30px_60px_-15px_rgba(11,17,33,0.1)] rounded-[2rem]"
                   >
                     <div className="w-20 h-20 bg-emerald/10 text-emerald rounded-full flex items-center justify-center mx-auto mb-6 border border-emerald/20">
-                      {/* USING OUR NEW REUSABLE CHECKMARK COMPONENT */}
                       <AnimatedCheckmark />
                     </div>
                     <h3 className="text-3xl font-black text-midnight mb-2 tracking-tight">Access Granted</h3>
@@ -244,7 +250,6 @@ export default function ClientAuthPage() {
                     transition={{ duration: 0.4 }}
                     className="text-center py-16 bg-white/85 backdrop-blur-2xl border border-white/80 shadow-[0_40px_80px_-20px_rgba(11,17,33,0.12)] rounded-[2rem]"
                   >
-                    {/* USING OUR NEW REUSABLE MAIL ANIMATION COMPONENT */}
                     <DispatchingMail />
                     <h3 className="text-2xl font-black text-midnight mb-2 tracking-tight">Dispatching Token</h3>
                     <p className="text-xs text-nickel font-medium leading-relaxed max-w-[250px] mx-auto">
