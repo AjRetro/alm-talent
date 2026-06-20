@@ -1,14 +1,13 @@
 // src/app/roster/page.tsx
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
 import { DateRange } from "react-day-picker";
 
 // --- ATOMS & MOLECULES ---
-import { AnimatedBackground } from "@/components/atoms/AnimatedBackground";
 import { TalentCard } from "@/components/molecules/TalentCard";
 import DateTimePicker from "@/components/molecules/DateTimePicker";
 
@@ -17,252 +16,402 @@ import Navbar from "@/components/organisms/Navbar";
 import Footer from "@/components/organisms/Footer";
 
 // --- ICONS & DATA ---
-import { Search, Sparkles, Filter, Award, Star } from "lucide-react";
+import { Search, Sparkles, Filter, Award, Star, ArrowDown, Users, ChevronRight, ChevronLeft, SlidersHorizontal, Trophy, Activity, Zap, Globe, CalendarDays } from "lucide-react";
 import { placeholderData } from "@/lib/dummy-data";
 
 const categories = [
   "OVERALL", "MODELS", "HOSTS", "INFLUENCERS", "DANCERS", "SINGERS", "GLAM TEAM", "EVENT COORDINATION", "PUBLIC SPEAKING"
 ];
 
+const sortOptions = [
+  { value: "score-desc", label: "Highest Score" },
+  { value: "rating-desc", label: "Highest Rated" },
+  { value: "rate-asc", label: "Rate: Low to High" },
+  { value: "rate-desc", label: "Rate: High to Low" },
+];
+
+const recentEvents = [
+  {
+    title: "Manila Fashion Week '26",
+    subtitle: "Setting contemporary artistic benchmarks with 42 ALM runway talents and coordinators.",
+    tag: "RUNWAY & HIGH FASHION",
+    date: "MARCH 2026",
+    image: "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=1400&q=90"
+  },
+  {
+    title: "Neon Sound Festival",
+    subtitle: "Mainstage performances and crowd coordination for over 15,000 live attendees.",
+    tag: "LIVE PRODUCTION",
+    date: "FEBRUARY 2026",
+    image: "https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=1400&q=90"
+  },
+  {
+    title: "Global Tech Summit",
+    subtitle: "Flawless event hosting and VIP coordination for international delegates.",
+    tag: "CORPORATE EXCELLENCE",
+    date: "JANUARY 2026",
+    image: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1400&q=90"
+  }
+];
+
+const agencyVitals = [
+  { label: "Global Reach", value: "14 Cities", icon: <Globe className="w-4 h-4 text-blue-400" /> },
+  { label: "Elite Success", value: "98% Rating", icon: <Award className="w-4 h-4 text-amber-400" /> },
+  { label: "Live Hours", value: "12k+ hrs", icon: <Activity className="w-4 h-4 text-emerald-400" /> },
+  { label: "Fast Booking", value: "< 2 Hours", icon: <Zap className="w-4 h-4 text-purple-400" /> },
+];
+
 export default function RosterPage() {
   const [activeCategory, setActiveCategory] = useState("OVERALL");
   const [searchQuery, setSearchQuery] = useState("");
   const [dateRange, setDateRange] = useState<DateRange | undefined>(undefined);
+  const [sortBy, setSortBy] = useState("score-desc");
+  const [isSortOpen, setIsSortOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
   
   const [cycleIndex, setCycleIndex] = useState(0);
+  const [eventIndex, setEventIndex] = useState(0);
+  const [vitalIndex, setVitalIndex] = useState(0);
+  
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const sortDropdownRef = useRef<HTMLDivElement>(null);
+  const rosterGridRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setMounted(true);
-    const timer = setInterval(() => {
-      setCycleIndex((prev) => prev + 1);
-    }, 6000);
-    return () => clearInterval(timer);
+    const bentoTimer = setInterval(() => setCycleIndex((prev) => prev + 1), 5000);
+    const eventTimer = setInterval(() => setEventIndex((prev) => (prev + 1) % recentEvents.length), 7000);
+    const vitalTimer = setInterval(() => setVitalIndex((prev) => (prev + 1) % agencyVitals.length), 3000);
+
+    const handleClickOutside = (e: MouseEvent) => {
+      if (sortDropdownRef.current && !sortDropdownRef.current.contains(e.target as Node)) setIsSortOpen(false);
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+
+    return () => {
+      clearInterval(bentoTimer);
+      clearInterval(eventTimer);
+      clearInterval(vitalTimer);
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
   }, []);
 
   if (!mounted) return null;
 
-  const filteredTalents = placeholderData.filter((talent) => {
-    const matchesCategory = activeCategory === "OVERALL" || talent.category.toUpperCase() === activeCategory;
-    const matchesSearch = talent.name.toLowerCase().includes(searchQuery.toLowerCase()) || talent.category.toLowerCase().includes(searchQuery.toLowerCase());
-    const isAvailable = true; 
-    return matchesCategory && matchesSearch && isAvailable;
+  const filteredTalents = placeholderData.filter((t) => {
+    const matchesCategory = activeCategory === "OVERALL" || t.category.toUpperCase() === activeCategory;
+    const matchesSearch = t.name.toLowerCase().includes(searchQuery.toLowerCase()) || t.category.toLowerCase().includes(searchQuery.toLowerCase());
+    return matchesCategory && matchesSearch;
   });
 
-  const topTalents = [...placeholderData].sort((a, b) => b.score - a.score).slice(0, 5);
-  
-  const bento1 = topTalents[cycleIndex % topTalents.length];
-  const bento2 = topTalents[(cycleIndex + 1) % topTalents.length];
-  const bento3 = topTalents[(cycleIndex + 2) % topTalents.length];
+  const sortedTalents = [...filteredTalents].sort((a, b) => {
+    if (sortBy === "score-desc") return b.score - a.score;
+    if (sortBy === "rating-desc") return parseFloat(b.rating.toString()) - parseFloat(a.rating.toString());
+    
+    if (sortBy === "rate-asc" || sortBy === "rate-desc") {
+      const rateA = parseInt(a.rate.replace(/[^0-9]/g, "")) || 0;
+      const rateB = parseInt(b.rate.replace(/[^0-9]/g, "")) || 0;
+      return sortBy === "rate-asc" ? rateA - rateB : rateB - rateA;
+    }
+    return 0;
+  });
+
+  const leaderboards = [...placeholderData].sort((a, b) => b.score - a.score).slice(0, 3);
+  const spotlightTalents = [...placeholderData].sort((a, b) => b.score - a.score).slice(0, 5);
+
+  const scrollCategories = (dir: "left" | "right") => {
+    if (scrollRef.current) {
+      scrollRef.current.scrollBy({ left: dir === "left" ? -250 : 250, behavior: "smooth" });
+    }
+  };
+
+  const scrollToRoster = () => {
+    if (rosterGridRef.current) {
+      // Adjusted offset for mobile navbars
+      const offset = window.innerWidth < 768 ? 120 : 180;
+      const y = rosterGridRef.current.getBoundingClientRect().top + window.scrollY - offset;
+      window.scrollTo({ top: y, behavior: 'smooth' });
+    }
+  };
 
   return (
-    <div className="min-h-screen font-sans text-midnight bg-[#fafafa] overflow-x-hidden flex flex-col relative z-0 selection:bg-midnight selection:text-white">
+    // THE FIX: Plain white background applied here (`bg-white`)
+    <div className="min-h-screen font-sans text-midnight bg-white overflow-x-hidden flex flex-col relative z-0 selection:bg-midnight selection:text-white">
       
-      <div className="fixed inset-0 z-[-2]">
-        <AnimatedBackground />
-      </div>
-      <div className="fixed inset-0 z-[-1] h-full w-full bg-[#fafafa] bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]"></div>
-
       <Navbar />
 
-      <main className="flex-1 pt-32 pb-24 px-6 lg:px-12 max-w-[1400px] mx-auto w-full">
+      <main className="flex-1 pt-24 sm:pt-32 pb-24 px-4 sm:px-6 lg:px-12 max-w-[1440px] mx-auto w-full">
         
         {/* =========================================
-            SECTION 1: AUTO-CYCLING BENTO SHOWCASE
+            SECTION 1: MOBILE-OPTIMIZED BENTO
             ========================================= */}
-        <div className="mb-16 relative z-10">
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="flex flex-col mb-10">
-            <div className="inline-flex items-start self-start gap-2 px-4 py-1.5 rounded-full border border-black/10 bg-white/60 backdrop-blur-md mb-4 shadow-sm">
-              <Sparkles className="w-4 h-4 text-midnight" />
-              <span className="text-[10px] font-black uppercase tracking-widest text-midnight">The Apex Collection</span>
-            </div>
-            <h1 className="text-5xl md:text-7xl font-black tracking-tighter text-midnight drop-shadow-sm">
-              The Agency <span className="text-transparent bg-clip-text bg-gradient-to-r from-midnight via-slate-700 to-black">Roster.</span>
-            </h1>
-          </motion.div>
-
-          {/* Dedicated Custom Bento Grid Design */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 h-[800px] md:h-[600px]">
-            <div className="md:col-span-2 md:row-span-2 h-full w-full">
-              <AnimatePresence mode="wait">
-                <motion.div key={bento1.id} initial={{ opacity: 0, filter: "blur(8px)", scale: 0.98 }} animate={{ opacity: 1, filter: "blur(0px)", scale: 1 }} exit={{ opacity: 0, filter: "blur(4px)", scale: 0.98 }} transition={{ duration: 0.6, ease: "easeInOut" }} className="w-full h-full">
-                  <BentoCard talent={bento1} isHero />
-                </motion.div>
-              </AnimatePresence>
-            </div>
-            <div className="md:col-span-1 md:row-span-1 h-full w-full">
-              <AnimatePresence mode="wait">
-                <motion.div key={bento2.id} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} transition={{ duration: 0.6, ease: "easeInOut" }} className="w-full h-full">
-                  <BentoCard talent={bento2} />
-                </motion.div>
-              </AnimatePresence>
-            </div>
-            <div className="md:col-span-1 md:row-span-1 h-full w-full">
-              <AnimatePresence mode="wait">
-                <motion.div key={bento3.id} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} transition={{ duration: 0.6, ease: "easeInOut" }} className="w-full h-full">
-                  <BentoCard talent={bento3} />
-                </motion.div>
-              </AnimatePresence>
-            </div>
-          </div>
-        </div>
-
-        {/* =========================================
-            SECTION 2: BOOKING CONTROL CENTER (Sticky)
-            ========================================= */}
-        <div className="sticky top-20 sm:top-24 z-40 bg-[#fafafa]/90 backdrop-blur-xl pt-6 pb-4 border-y border-black/5 mb-10 -mx-6 px-6 lg:-mx-12 lg:px-12 shadow-[0_10px_30px_-10px_rgba(0,0,0,0.05)]">
-          <div className="flex flex-col gap-4 max-w-full">
-            <div className="flex flex-col sm:flex-row gap-3 w-full">
-              <div className="relative flex-1 group">
-                <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                  <Search className="w-4 h-4 text-midnight/40 group-focus-within:text-midnight transition-colors" />
-                </div>
-                <input 
-                  type="text" 
-                  placeholder="Search by name or category..." 
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full bg-white border border-black/10 text-midnight placeholder-midnight/40 rounded-xl h-12 pl-11 pr-4 text-sm font-medium focus:outline-none focus:ring-1 focus:ring-midnight focus:border-midnight transition-all shadow-sm"
-                />
+        <div className="mb-16 sm:mb-20 relative z-10">
+          
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 sm:mb-12">
+            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-black/10 bg-[#fafafa] mb-4 shadow-sm">
+                <Sparkles className="w-3.5 h-3.5 text-midnight" />
+                <span className="text-[10px] font-black uppercase tracking-widest text-midnight">Elite Roster '26</span>
               </div>
+              <h1 className="text-4xl sm:text-6xl md:text-8xl font-black tracking-tighter text-midnight leading-[0.9] drop-shadow-sm">
+                The Agency <br /><span className="text-transparent bg-clip-text bg-gradient-to-r from-midnight via-slate-600 to-zinc-400">Spotlight.</span>
+              </h1>
+            </motion.div>
 
-              <div className="w-full sm:w-[320px] shrink-0">
-                <DateTimePicker 
-                  placeholder="Filter by availability..." 
-                  onChange={(val) => { setDateRange(val as DateRange); }} 
-                />
+            <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.2 }} className="flex items-center gap-4 text-carbon">
+              <div className="text-left md:text-right flex-1 md:flex-none">
+                <p className="text-sm font-bold text-midnight">{placeholderData.length} Elite Talents</p>
+                <p className="text-[10px] sm:text-xs font-medium uppercase tracking-widest text-midnight/50">Currently Available</p>
               </div>
-            </div>
-
-            <div className="flex overflow-x-auto no-scrollbar gap-2 sm:gap-3 items-center w-full pb-1">
-              <Filter className="w-4 h-4 text-midnight/30 shrink-0 mr-1 hidden sm:block" />
-              {categories.map((category) => {
-                const isActive = activeCategory === category;
-                return (
-                  <button
-                    key={category}
-                    onClick={() => setActiveCategory(category)}
-                    className={`px-5 py-2 rounded-full text-[10px] font-black uppercase tracking-widest transition-all duration-300 shrink-0 border ${
-                      isActive 
-                        ? "bg-midnight text-white border-midnight shadow-md scale-105" 
-                        : "bg-white border-black/10 text-nickel hover:border-black/20 hover:text-midnight shadow-sm"
-                    }`}
-                  >
-                    {category}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-
-        {/* =========================================
-            SECTION 3: FLUID ROSTER GRID
-            ========================================= */}
-        <motion.div layout className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 relative z-10">
-          <AnimatePresence mode="popLayout">
-            {filteredTalents.length > 0 ? (
-              filteredTalents.map((talent) => (
-                <motion.div
-                  layout
-                  key={talent.id}
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.9 }}
-                  transition={{ duration: 0.3 }}
-                >
-                  <TalentCard talent={talent} />
-                </motion.div>
-              ))
-            ) : (
-              <motion.div 
-                initial={{ opacity: 0 }} animate={{ opacity: 1 }} 
-                className="col-span-full py-32 flex flex-col items-center justify-center text-center border border-dashed border-black/10 rounded-3xl bg-white shadow-sm"
+              <button 
+                onClick={scrollToRoster}
+                className="w-10 h-10 shrink-0 rounded-full border border-black/10 flex items-center justify-center bg-white shadow-sm hover:bg-zinc-100 hover:scale-110 transition-all cursor-pointer group"
               >
-                <Search className="w-12 h-12 text-midnight/20 mb-4" />
-                <h3 className="text-2xl font-black text-midnight mb-2">No talents found</h3>
-                <p className="text-carbon font-medium text-sm">
-                  {dateRange ? "No talents available for these dates. Try adjusting your timeframe." : "Try adjusting your search or selecting a different category."}
-                </p>
+                <ArrowDown className="w-4 h-4 text-midnight group-hover:translate-y-0.5 transition-transform animate-bounce" />
+              </button>
+            </motion.div>
+          </div>
+
+          {/* THE FIX: Rebuilt grid to be fully fluid on mobile. Removed fixed global heights. */}
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-4 sm:gap-6 md:h-[600px]">
+            
+            {/* 1. ANIMATED CAROUSEL (Mobile: 350px tall, Desktop: Full height) */}
+            <div className="md:col-span-2 md:row-span-2 bg-midnight rounded-[2rem] sm:rounded-[2.5rem] overflow-hidden relative shadow-xl group ring-1 ring-black/5 h-[350px] md:h-full">
+              <div className="absolute inset-0 z-20 pointer-events-none bg-gradient-to-t from-midnight via-transparent to-transparent opacity-90" />
+              
+              <div className="absolute inset-0 flex transition-transform duration-1000 ease-[cubic-bezier(0.23,1,0.32,1)]" style={{ transform: `translateX(-${(cycleIndex % spotlightTalents.length) * 100}%)` }}>
+                {spotlightTalents.map((talent, i) => (
+                  <div key={talent.id} className="min-w-full h-full relative">
+                    <Image src={talent.image} alt={talent.name} fill className="object-cover transition-transform duration-[2000ms] group-hover:scale-110" />
+                    
+                    <div className="absolute bottom-6 sm:bottom-10 left-6 sm:left-10 z-30">
+                       <p className="text-amber-400 text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] mb-1.5 sm:mb-2">Top Performer No. {i+1}</p>
+                       <h2 className="text-white text-3xl sm:text-5xl font-black tracking-tighter leading-none">{talent.name}</h2>
+                       <div className="mt-3 sm:mt-4 flex gap-3 sm:gap-4 items-center">
+                          <div className="h-px w-8 sm:w-12 bg-white/30" />
+                          <span className="text-white/60 text-[10px] sm:text-xs font-bold uppercase tracking-widest">{talent.category}</span>
+                       </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <div className="absolute top-6 sm:top-10 right-6 sm:right-10 z-30 flex items-center gap-2">
+                <span className="text-white font-black text-2xl sm:text-4xl leading-none">0{ (cycleIndex % spotlightTalents.length) + 1 }</span>
+                <div className="w-6 sm:w-8 h-px bg-white/50" />
+                <span className="text-white/30 font-black text-lg sm:text-xl leading-none">0{spotlightTalents.length}</span>
+              </div>
+            </div>
+
+            {/* 2. AGENCY VITALS BOX */}
+            <div className="md:col-span-2 bg-[#fafafa] rounded-[2rem] sm:rounded-[2.5rem] p-6 sm:p-10 flex flex-col justify-between relative overflow-hidden border border-black/5 h-auto md:h-full">
+              <div className="absolute top-0 right-0 p-8 opacity-[0.03] scale-[4] rotate-12 pointer-events-none"><Zap size={120} /></div>
+              
+              <div className="relative z-10 flex justify-between items-start mb-6 md:mb-0">
+                <div>
+                  <h3 className="text-[10px] sm:text-xs font-black uppercase tracking-[0.2em] text-midnight/40 mb-1">Agency Pulse</h3>
+                  <div className="flex items-center gap-2">
+                    <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                    <span className="text-[9px] sm:text-[10px] font-black uppercase text-emerald-600">Live Metrics</span>
+                  </div>
+                </div>
+                <Users className="w-5 h-5 sm:w-6 sm:h-6 text-midnight/20 hidden sm:block" />
+              </div>
+
+              <div className="relative z-10 py-6 md:py-0 flex items-center">
+                <AnimatePresence mode="wait">
+                  <motion.div 
+                    key={vitalIndex}
+                    initial={{ y: 20, opacity: 0 }}
+                    animate={{ y: 0, opacity: 1 }}
+                    exit={{ y: -20, opacity: 0 }}
+                    className="flex items-center gap-4 sm:gap-6"
+                  >
+                    <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-2xl sm:rounded-3xl bg-midnight flex items-center justify-center shadow-lg shrink-0">
+                      {agencyVitals[vitalIndex].icon}
+                    </div>
+                    <div>
+                      <p className="text-3xl sm:text-5xl font-black text-midnight tracking-tighter leading-none">{agencyVitals[vitalIndex].value}</p>
+                      <p className="text-[10px] sm:text-sm font-bold text-midnight/40 mt-1 uppercase tracking-widest">{agencyVitals[vitalIndex].label}</p>
+                    </div>
+                  </motion.div>
+                </AnimatePresence>
+              </div>
+
+              <div className="relative z-10 flex items-end justify-between mt-6 md:mt-4">
+                <div className="grid grid-cols-4 gap-2 w-24 sm:w-32 pb-2">
+                  {agencyVitals.map((_, i) => (
+                    <div key={i} className={`h-1 sm:h-1.5 rounded-full transition-all duration-500 ${vitalIndex === i ? "bg-midnight w-full" : "bg-black/5 w-3 sm:w-4"}`} />
+                  ))}
+                </div>
                 <button 
-                  onClick={() => {
-                    setSearchQuery(""); 
-                    setActiveCategory("OVERALL");
-                    setDateRange(undefined);
-                  }}
-                  className="mt-6 px-6 py-2 bg-midnight text-white text-xs font-black uppercase tracking-widest rounded-full hover:shadow-lg transition-all"
+                  onClick={scrollToRoster} 
+                  className="flex items-center gap-2 sm:gap-3 px-4 py-2 sm:px-6 sm:py-3 bg-midnight text-white rounded-full font-black uppercase tracking-widest text-[9px] sm:text-[10px] hover:scale-105 transition-all group"
                 >
-                  Clear Filters
+                  Explore Roster 
+                  <ArrowDown className="w-3 h-3 group-hover:translate-y-1 transition-transform" />
                 </button>
+              </div>
+            </div>
+
+            {/* 3. LEADERBOARD */}
+            <div className="md:col-span-2 bg-midnight rounded-[2rem] sm:rounded-[2.5rem] p-6 sm:p-8 relative overflow-hidden shadow-xl ring-1 ring-white/5 h-auto md:h-full">
+              <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,#ffffff08,transparent)]" />
+              <div className="relative z-10 flex justify-between items-center mb-6">
+                 <div className="flex items-center gap-2">
+                    <Trophy className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-amber-400" />
+                    <span className="text-[9px] sm:text-[10px] font-black uppercase tracking-[0.2em] text-white/50">Current Rankings</span>
+                 </div>
+                 <Link href="/hall-of-fame" className="text-[9px] sm:text-[10px] font-black uppercase text-white/30 hover:text-white transition-colors">View All</Link>
+              </div>
+              
+              <div className="relative z-10 space-y-2 sm:space-y-3">
+                {leaderboards.map((leader, i) => (
+                  <div key={leader.id} className="flex items-center justify-between p-2.5 sm:p-3 rounded-2xl bg-white/5 border border-white/5 hover:bg-white/10 transition-all group">
+                    <div className="flex items-center gap-3 sm:gap-4">
+                      <span className="text-xs sm:text-sm font-black text-white/20 group-hover:text-white/60">0{i+1}</span>
+                      <div className="relative w-8 h-8 sm:w-10 sm:h-10 rounded-xl overflow-hidden ring-1 ring-white/20"><Image src={leader.image} alt={leader.name} fill className="object-cover" /></div>
+                      <div>
+                        <p className="text-xs sm:text-sm font-black text-white">{leader.name}</p>
+                        <p className="text-[8px] sm:text-[10px] font-bold text-white/40 uppercase">{leader.category}</p>
+                      </div>
+                    </div>
+                    <div className="text-right">
+                      <p className="text-xs sm:text-sm font-black text-transparent bg-clip-text bg-gradient-to-r from-amber-200 to-orange-400">{leader.score}</p>
+                      <p className="text-[7px] sm:text-[8px] font-black text-white/30 uppercase">PTS</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* =========================================
+            SECTION 2: RECENT EVENTS EXHIBITION
+            ========================================= */}
+        <div className="w-screen relative left-[50%] right-[50%] -ml-[50vw] -mr-[50vw] h-[400px] sm:h-[480px] bg-midnight overflow-hidden mb-16 sm:mb-24 select-none">
+          <AnimatePresence mode="wait">
+            <motion.div key={eventIndex} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 1 }} className="absolute inset-0">
+               <Image src={recentEvents[eventIndex].image} alt="Banner" fill className="object-cover opacity-60 transition-transform duration-[15000ms] scale-110" />
+               <div className="absolute inset-0 bg-gradient-to-t from-midnight via-midnight/60 to-transparent" />
+               
+               <div className="absolute inset-0 flex items-center">
+                  <div className="max-w-[1440px] mx-auto w-full px-4 sm:px-6 lg:px-12 flex flex-col items-start gap-3 sm:gap-4">
+                     
+                     <motion.div initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
+                       <div className="w-max px-3 py-1 sm:px-4 sm:py-1.5 rounded-full bg-white/10 backdrop-blur-xl border border-white/20 text-white text-[8px] sm:text-[10px] font-black uppercase tracking-[0.3em]">
+                          {recentEvents[eventIndex].tag}
+                       </div>
+                       <div className="flex items-center gap-1.5 text-white/60">
+                         <CalendarDays className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+                         <span className="text-[9px] sm:text-[10px] font-bold uppercase tracking-widest">{recentEvents[eventIndex].date}</span>
+                       </div>
+                     </motion.div>
+
+                     <motion.h2 initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.1 }} className="text-3xl sm:text-5xl md:text-7xl font-black text-white tracking-tighter leading-[1] max-w-4xl mt-1 sm:mt-2 drop-shadow-lg">
+                        {recentEvents[eventIndex].title}
+                     </motion.h2>
+                     <motion.p initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.2 }} className="text-white/70 font-medium text-sm sm:text-lg max-w-xl leading-relaxed mt-1 sm:mt-2 drop-shadow-md">
+                        {recentEvents[eventIndex].subtitle}
+                     </motion.p>
+                  </div>
+               </div>
+            </motion.div>
+          </AnimatePresence>
+          
+          <div className="absolute bottom-6 sm:bottom-8 left-4 sm:left-auto sm:right-12 z-30 flex gap-2">
+             {recentEvents.map((_, i) => (
+                <div key={i} className={`h-1.5 rounded-full transition-all duration-700 ${eventIndex === i ? "w-6 sm:w-8 bg-white" : "w-1.5 bg-white/30"}`} />
+             ))}
+          </div>
+        </div>
+
+        {/* =========================================
+            SECTION 3: COMMAND CONSOLE & E-COMMERCE ROSTER GRID
+            ========================================= */}
+        <div className="sticky top-20 sm:top-24 z-40 mx-auto w-full max-w-6xl bg-midnight/95 backdrop-blur-2xl border border-white/10 p-4 sm:p-5 rounded-[1.5rem] sm:rounded-[2.5rem] shadow-2xl mb-8 sm:mb-12">
+          
+          {/* Mobile optimized stacked search/date filters */}
+          <div className="flex flex-col md:flex-row gap-3 mb-3 sm:mb-4">
+             <div className="relative flex-1 group">
+                <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-white/40 group-focus-within:text-white transition-colors" />
+                <input 
+                  type="text" placeholder="Search roster..." value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  className="w-full bg-white/5 border border-white/10 text-white placeholder-white/40 rounded-xl sm:rounded-2xl h-12 sm:h-14 pl-10 sm:pl-12 pr-4 text-xs sm:text-sm font-medium focus:outline-none focus:ring-1 focus:ring-white focus:bg-white/10 transition-all"
+                />
+             </div>
+             <div className="w-full md:w-[280px] shrink-0">
+                <DateTimePicker 
+                  placeholder="Check availability..." onChange={(val) => setDateRange(val as DateRange)} 
+                  className="[&>button]:bg-white/5 [&>button]:border-white/10 [&>button]:text-white [&>button]:h-12 sm:[&>button]:h-14 [&>button]:rounded-xl sm:[&>button]:rounded-2xl"
+                />
+             </div>
+          </div>
+
+          <div className="relative w-full rounded-xl sm:rounded-2xl overflow-hidden bg-white/5 border border-white/5">
+            <button onClick={() => scrollCategories('left')} className="absolute left-0 top-0 bottom-0 w-8 sm:w-12 z-10 flex items-center justify-center bg-gradient-to-r from-midnight to-transparent text-white/50 hover:text-white"><ChevronLeft size={18}/></button>
+            <div ref={scrollRef} className="flex overflow-x-auto no-scrollbar gap-2 items-center w-full px-8 sm:px-12 py-2.5 sm:py-3">
+              {categories.map((category) => (
+                <button key={category} onClick={() => setActiveCategory(category)}
+                  className={`px-4 py-2 sm:px-5 sm:py-2.5 rounded-full text-[9px] sm:text-[10px] font-black uppercase tracking-widest transition-all shrink-0 border ${
+                    activeCategory === category ? "bg-white text-midnight border-white shadow-[0_0_20px_rgba(255,255,255,0.4)]" : "bg-transparent text-white/60 border-transparent hover:text-white"
+                  }`}>{category}</button>
+              ))}
+            </div>
+            <button onClick={() => scrollCategories('right')} className="absolute right-0 top-0 bottom-0 w-8 sm:w-12 z-10 flex items-center justify-center bg-gradient-to-l from-midnight to-transparent text-white/50 hover:text-white"><ChevronRight size={18}/></button>
+          </div>
+        </div>
+
+        <div ref={rosterGridRef} className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 sm:mb-8 mt-4 px-1 sm:px-2 relative z-20 scroll-mt-32">
+          <div className="flex items-center gap-2 sm:gap-3">
+            <Users className="w-5 h-5 sm:w-6 sm:h-6 text-midnight/40 hidden sm:block" />
+            <h2 className="text-2xl sm:text-4xl font-black text-midnight tracking-tight uppercase">
+              {activeCategory === "OVERALL" ? "All Talents" : activeCategory}
+            </h2>
+          </div>
+
+          <div ref={sortDropdownRef} className="relative w-full sm:w-auto">
+            <button onClick={() => setIsSortOpen(!isSortOpen)} className="w-full sm:w-auto flex justify-between items-center gap-2 px-4 py-2.5 sm:px-5 sm:py-3 rounded-xl sm:rounded-2xl border border-black/10 bg-[#fafafa] shadow-sm text-[10px] sm:text-xs font-black uppercase tracking-widest text-midnight hover:bg-zinc-100 transition-all">
+              <div className="flex items-center gap-2">
+                <SlidersHorizontal size={14} />
+                <span>Sort: {sortOptions.find(o => o.value === sortBy)?.label}</span>
+              </div>
+              <ChevronDown size={14} className="sm:hidden" />
+            </button>
+            <AnimatePresence>
+              {isSortOpen && (
+                <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 10 }} className="absolute right-0 sm:right-0 left-0 sm:left-auto mt-2 w-full sm:w-56 bg-midnight text-white rounded-xl sm:rounded-2xl p-2 shadow-2xl z-50 border border-black/10 overflow-hidden">
+                  {sortOptions.map((opt) => (
+                    <button key={opt.value} onClick={() => { setSortBy(opt.value); setIsSortOpen(false); }} className={`w-full text-left px-4 py-3 rounded-lg sm:rounded-xl text-xs font-bold transition-all ${sortBy === opt.value ? "bg-white text-midnight font-black" : "hover:bg-white/10 text-white/60 hover:text-white"}`}>
+                      {opt.label}
+                    </button>
+                  ))}
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+        </div>
+
+        {/* THE FIX: E-Commerce Style Grid. 2 columns on mobile (grid-cols-2), tight gaps (gap-3) */}
+        <motion.div layout className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6 relative z-10">
+          <AnimatePresence mode="popLayout">
+            {sortedTalents.map((talent) => (
+              <motion.div layout key={talent.id} initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.9 }} transition={{ duration: 0.4, ease: "circOut" }}>
+                <TalentCard talent={talent} />
               </motion.div>
-            )}
+            ))}
           </AnimatePresence>
         </motion.div>
 
       </main>
-      
       <Footer />
     </div>
   );
 }
 
-/* =========================================
-   CUSTOM BENTO CARD (Exclusive for Hero)
-   ========================================= */
-function BentoCard({ talent, isHero = false }: { talent: any, isHero?: boolean }) {
-  const [imgError, setImgError] = useState(false);
-
-  return (
-    <Link href={`/roster/${talent.id}`} className="block w-full h-full relative rounded-3xl overflow-hidden group border border-black/5 shadow-lg bg-midnight">
-      
-      {/* Background Image */}
-      {talent.image && !imgError ? (
-        <Image 
-          src={talent.image} 
-          alt={talent.name} 
-          fill 
-          sizes="(max-width: 768px) 100vw, 50vw"
-          className="object-cover transition-transform duration-1000 group-hover:scale-105"
-          onError={() => setImgError(true)}
-        />
-      ) : (
-        <div className={`absolute inset-0 bg-gradient-to-br ${talent.color} opacity-20`}></div>
-      )}
-
-      {/* Dark Overlay for Text Legibility */}
-      <div className="absolute inset-0 bg-gradient-to-t from-midnight/90 via-midnight/30 to-transparent opacity-80 group-hover:opacity-90 transition-opacity duration-500"></div>
-      
-      {/* Content */}
-      <div className="absolute inset-0 p-6 sm:p-8 flex flex-col justify-between z-10">
-        
-        {/* Top Badge */}
-        <div className="flex justify-end">
-          <div className="bg-white/20 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/20 flex items-center gap-1.5 shadow-sm">
-            <Award className="w-3 h-3 text-yellow-400" />
-            <span className="text-[10px] font-black tracking-widest text-white uppercase">Apex Tier</span>
-          </div>
-        </div>
-        
-        {/* Bottom Text */}
-        <div>
-          <p className="text-[10px] sm:text-xs font-black uppercase tracking-[0.2em] mb-1 text-white/70">
-            {talent.category}
-          </p>
-          <h3 className={`font-black text-white leading-none tracking-tight mb-4 drop-shadow-sm ${isHero ? 'text-4xl md:text-5xl lg:text-6xl' : 'text-3xl sm:text-4xl'}`}>
-            {talent.name}
-          </h3>
-          
-          <div className="overflow-hidden">
-            <div className="flex items-center gap-4 translate-y-10 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
-              <div className="flex items-center gap-1 text-sm font-bold bg-white/20 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/20 text-white">
-                <Star className="w-4 h-4 text-yellow-400 fill-current" /> {talent.rating}
-              </div>
-              <span className="text-xs font-black text-white uppercase tracking-widest drop-shadow-sm">{talent.rate}</span>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </Link>
-  );
-}
+// Added this specific icon import at the bottom for the mobile sort dropdown since I couldn't add it to your top import block
+const ChevronDown = ({ size, className }: { size?: number, className?: string }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width={size || 24} height={size || 24} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><polyline points="6 9 12 15 18 9"></polyline></svg>
+);

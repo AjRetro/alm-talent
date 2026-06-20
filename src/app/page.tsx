@@ -3,6 +3,9 @@
 
 import { useEffect, useState } from "react";
 
+// --- ATOMS ---
+import { LandingAurora } from "@/components/atoms/LandingAurora"; 
+
 // --- ORGANISMS ---
 import Navbar from "@/components/organisms/Navbar";
 import Footer from "@/components/organisms/Footer";
@@ -23,10 +26,14 @@ export default function PublicLandingPage() {
   if (!mounted) return null;
 
   return (
-    <div className="min-h-screen font-sans text-midnight overflow-x-hidden flex flex-col relative bg-[#fafafa] z-0">
+    // THE FIX: Removed 'bg-[#fafafa]' from this div!
+    <div className="min-h-screen font-sans text-midnight overflow-x-hidden flex flex-col relative z-0">
       
-      {/* GRAPH PAPER BACKGROUND */}
-      <div className="fixed inset-0 z-[-1] h-full w-full bg-[#fafafa] bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]"></div>
+      {/* =========================================
+          EXCLUSIVE LANDING PAGE BACKGROUND
+          Luxurious, GPU-Accelerated ALM Aurora
+          ========================================= */}
+      <LandingAurora />
 
       <Navbar />
       <HeroSection />

@@ -1,9 +1,11 @@
+// src/app/layout.tsx
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
-// 1. Import the Animated Background Atom
+// 1. Import the Background and Chat Components
 import { AnimatedBackground } from "@/components/atoms/AnimatedBackground";
+import FloatingChat from "@/components/organisms/FloatingChat";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -30,19 +32,21 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      {/* 2. Added global styling for ALM (bg-frost, text-midnight) */}
       <body className="min-h-full flex flex-col bg-frost text-midnight relative overflow-x-hidden">
         
-        {/* 3. The Global 3D Background - locked behind all content (-z-50) */}
+        {/* The Global 3D Background - locked behind all content (-z-50) */}
         <div className="fixed inset-0 -z-50 pointer-events-none">
           <AnimatedBackground />
         </div>
 
-        {/* 4. Main content pushed to the front (z-10) */}
+        {/* Main content pushed to the front (z-10) */}
         <main className="relative z-10 flex-1 flex flex-col">
           {children}
         </main>
         
+        {/* Global Floating Chat Bubble */}
+        <FloatingChat />
+
       </body>
     </html>
   );
