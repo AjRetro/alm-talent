@@ -60,7 +60,8 @@ export const LandingAurora = ({
             
             `after:absolute after:inset-0`,
             `after:[background-image:var(--white-gradient),var(--aurora)]`,
-            `after:[background-size:200%,_100%] after:[background-attachment:fixed] after:content-[""]`,
+            // THE FIX: Removed after:[background-attachment:fixed] which causes mobile flickering/lag!
+            `after:[background-size:200%,_100%] after:content-[""]`,
             `after:[animation:aurora_var(--animation-speed)_linear_infinite]`,
             
             showRadialGradient &&
