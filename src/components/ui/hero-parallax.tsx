@@ -1,4 +1,3 @@
-// src/components/ui/hero-parallax.tsx
 "use client";
 import React from "react";
 import {
@@ -26,14 +25,9 @@ export const HeroParallax = ({
     offset: ["start start", "end start"],
   });
 
-  // THE PERFORMANCE FIX 1: Lower the mass so the physics engine doesn't drag
   const springConfig = { stiffness: 50, damping: 20, mass: 0.2 };
-
-  // THE PERFORMANCE FIX 2: Apply the spring physics ONCE to the scroll progress.
   const smoothScroll = useSpring(scrollYProgress, springConfig);
 
-  // THE PERFORMANCE FIX 3: Derive all transforms from the single smoothScroll value.
-  // We completely removed the 6 separate useSpring wrappers!
   const translateX = useTransform(smoothScroll, [0, 1], [0, 800]);
   const translateXReverse = useTransform(smoothScroll, [0, 1], [0, -800]);
   const rotateX = useTransform(smoothScroll, [0, 0.2], [15, 0]);
@@ -43,9 +37,23 @@ export const HeroParallax = ({
 
   return (
     <>
-      {/* =========================================
-          DESKTOP VIEW: 3D Scroll Parallax
-          ========================================= */}
+      {/* Injecting Pure CSS Animation specifically for the mobile marquee to eliminate JS frame drops */}
+      <style dangerouslySetInnerHTML={{ __html: `
+        @keyframes pure-css-marquee {
+          0% { transform: translateX(0) translateZ(0); }
+          100% { transform: translateX(-50%) translateZ(0); }
+        }
+        .animate-pure-marquee {
+          animation: pure-css-marquee 30s linear infinite;
+          will-change: transform;
+        }
+        .animate-pure-marquee-reverse {
+          animation: pure-css-marquee 30s linear infinite reverse;
+          will-change: transform;
+        }
+      `}} />
+
+      {/* DESKTOP VIEW */}
       <div
         ref={ref}
         className="hidden md:flex h-[200vh] lg:h-[260vh] pt-28 pb-32 overflow-hidden antialiased relative flex-col self-auto [perspective:1000px] [transform-style:preserve-3d]"
@@ -56,7 +64,6 @@ export const HeroParallax = ({
         
         <motion.div
           style={{ rotateX, rotateZ, translateY, opacity }}
-          // Removed global will-change-transform to stop forcing GPU composite layers unnecessarily
           className="mt-12 lg:mt-16 relative z-10"
         >
           <motion.div className="flex flex-row-reverse gap-8 mb-8">
@@ -73,9 +80,7 @@ export const HeroParallax = ({
         </motion.div>
       </div>
 
-      {/* =========================================
-          MOBILE VIEW: Seamless Auto-Marquee
-          ========================================= */}
+      {/* MOBILE VIEW */}
       <div className="flex md:hidden flex-col pt-24 pb-16 relative w-full overflow-hidden">
         <div className="px-6 w-full relative z-20 mb-12">
           {headerContent}
@@ -90,33 +95,26 @@ export const HeroParallax = ({
   );
 };
 
-// --- Desktop Card Wrapper ---
 export const TalentParallaxCard = ({ talent, translate }: { talent: any; translate: MotionValue<number>; }) => {
   return (
-    // Added hardware acceleration trick (translateZ) directly to the moving elements
     <motion.div style={{ x: translate, translateZ: 0 }} className="shrink-0 w-[280px] lg:w-[320px] perspective-1000">
       <TalentCard talent={talent} />
     </motion.div>
   );
 };
 
-// --- Mobile Auto-Marquee Wrapper ---
+// PERFORMANCE FIX 3: Replaced Framer Motion with standard <div> using Pure CSS Animation classes
 const MobileMarqueeRow = ({ talents, reverse = false }: { talents: any[]; reverse?: boolean }) => {
   const duplicatedTalents = [...talents, ...talents];
   return (
-    <div className="flex overflow-hidden relative w-full">
-      <motion.div
-        animate={{ x: reverse ? ["-50%", "0%"] : ["0%", "-50%"] }}
-        transition={{ ease: "linear", duration: 25, repeat: Infinity }}
-        style={{ translateZ: 0 }}
-        className="flex gap-4 w-max px-2"
-      >
+    <div className="flex overflow-hidden relative w-full translate-z-0">
+      <div className={`flex gap-4 w-max px-2 ${reverse ? 'animate-pure-marquee-reverse' : 'animate-pure-marquee'}`}>
         {duplicatedTalents.map((talent, idx) => (
           <div key={`mobile-card-${idx}`} className="w-[200px] shrink-0">
             <TalentCard talent={talent} />
           </div>
         ))}
-      </motion.div>
+      </div>
     </div>
   );
 };

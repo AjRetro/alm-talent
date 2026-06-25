@@ -1,4 +1,3 @@
-// src/components/organisms/HeroSection.tsx
 "use client";
 
 import Link from "next/link";
@@ -42,11 +41,12 @@ function HeroHeaderContent() {
   return (
     <div className="space-y-4 sm:space-y-6 max-w-4xl pt-2 sm:pt-4 relative z-20">
       
-      {/* THE MAGIC FIX: Ambient Backlight Orb */}
-      {/* This creates a massive, soft white halo behind all the text, separating it from the Aurora and Parallax */}
-      <div className="absolute top-1/2 left-0 -translate-y-1/2 w-[120%] sm:w-[800px] h-[150%] sm:h-[600px] bg-white/70 blur-[120px] rounded-[100%] pointer-events-none z-[-1] mix-blend-normal"></div>
+      {/* PERFORMANCE FIX 1: The Zero-Lag Glowing Orb */}
+      {/* Removed blur-[120px] and used a radial-gradient. 
+          This perfectly mimics a blurred light source with 0 render cost. */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[150%] sm:w-[800px] h-[150%] sm:h-[600px] bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.9)_0%,rgba(255,255,255,0.5)_40%,transparent_70%)] pointer-events-none z-[-1]"></div>
 
-      <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-black/10 bg-white/90 backdrop-blur-xl shadow-[0_0_30px_rgba(255,255,255,0.8)] relative">
+      <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-black/10 bg-white/90 backdrop-blur-md shadow-[0_0_30px_rgba(255,255,255,0.8)] relative">
         <Sparkles className="w-4 h-4 text-midnight" />
         <span className="text-[10px] sm:text-xs font-black uppercase tracking-widest text-midnight">The Agency Roster</span>
       </motion.div>
@@ -55,11 +55,12 @@ function HeroHeaderContent() {
         <AnimatePresence mode="wait">
           <motion.h1 
             key={index}
-            initial={{ opacity: 0, y: 20, filter: "blur(8px)" }}
-            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-            exit={{ opacity: 0, y: -20, filter: "blur(8px)" }}
-            transition={{ duration: 0.6, ease: "easeOut" }}
-            // THE FIX: Added a strong white drop shadow directly to the text so it pops
+            // PERFORMANCE FIX 2: Removed filter: "blur(8px)". 
+            // Mobile phones struggle to animate CSS text filters. Opacity + Translate is buttery smooth.
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            transition={{ duration: 0.5, ease: "easeOut" }}
             className="absolute inset-0 text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black leading-[1.1] tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-midnight via-slate-800 to-black drop-shadow-[0_0_40px_rgba(255,255,255,1)] pb-2"
           >
             {phrases[index]}
@@ -67,7 +68,7 @@ function HeroHeaderContent() {
         </AnimatePresence>
       </div>
 
-      <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="text-sm sm:text-base md:text-lg max-w-lg leading-relaxed font-medium text-carbon bg-white/80 backdrop-blur-xl p-5 sm:p-6 rounded-3xl border border-white/50 shadow-[0_20px_40px_rgb(0,0,0,0.08)] ring-1 ring-black/5 relative">
+      <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="text-sm sm:text-base md:text-lg max-w-lg leading-relaxed font-medium text-carbon bg-white/80 backdrop-blur-md p-5 sm:p-6 rounded-3xl border border-white/50 shadow-[0_20px_40px_rgb(0,0,0,0.08)] ring-1 ring-black/5 relative">
         Discover the creative forces behind unforgettable events. ALM Agency represents the region's top models, hosts, influencers, and event professionals.
       </motion.p>
       
@@ -75,12 +76,11 @@ function HeroHeaderContent() {
         <Link href="/roster" className="inline-flex px-8 py-4 text-sm font-black uppercase tracking-widest rounded-full transition-all items-center justify-center gap-2 shadow-[0_10px_30px_rgba(15,23,42,0.3)] bg-midnight text-white hover:bg-black hover:-translate-y-1 hover:shadow-[0_20px_40px_rgba(15,23,42,0.4)]">
           Explore Roster <ArrowRight className="w-5 h-5" />
         </Link>
-        <Link href="/partners" className="inline-flex px-8 py-4 text-sm font-black uppercase tracking-widest rounded-full transition-all items-center justify-center gap-2 border border-black/10 bg-white/90 backdrop-blur-xl text-midnight hover:border-black/30 hover:bg-white hover:shadow-xl hover:-translate-y-1">
+        <Link href="/partners" className="inline-flex px-8 py-4 text-sm font-black uppercase tracking-widest rounded-full transition-all items-center justify-center gap-2 border border-black/10 bg-white/90 backdrop-blur-md text-midnight hover:border-black/30 hover:bg-white hover:shadow-xl hover:-translate-y-1">
           Our Partners
         </Link>
       </motion.div>
 
-      {/* Stats with enhanced contrast drop-shadows */}
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6 }} className="flex flex-wrap items-center gap-6 sm:gap-10 pt-6 sm:pt-8 relative">
         <div>
           <p className="text-3xl sm:text-4xl font-black text-midnight tracking-tighter drop-shadow-[0_0_15px_rgba(255,255,255,1)]">40+</p>
