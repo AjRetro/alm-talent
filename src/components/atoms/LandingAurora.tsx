@@ -31,8 +31,16 @@ export const LandingAurora = ({
         `
       }} />
 
+      {/* THE FIX: Absolute Zero-Lag Mobile Fallback. Pure static CSS. */}
+      {/* This renders instantly on phones and costs 0% CPU. */}
+      <div className="absolute inset-0 md:hidden bg-gradient-to-br from-[#e2e8f0] via-[#f8fafc] to-[#cbd5e1] opacity-60">
+        <div className="absolute top-0 inset-x-0 h-[50vh] bg-gradient-to-b from-[#94a3b8]/20 to-transparent" />
+      </div>
+
+      {/* DESKTOP ONLY: Heavy GPU Aurora Background */}
+      {/* Added 'hidden md:block' so mobile phones don't even try to calculate this massive filter tree */}
       <div
-        className="absolute inset-0 overflow-hidden transform-gpu"
+        className="hidden md:block absolute inset-0 overflow-hidden transform-gpu"
         style={
           {
             "--color-1": "#cbd5e1",
