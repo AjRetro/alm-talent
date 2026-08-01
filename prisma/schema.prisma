@@ -1,5 +1,3 @@
-// prisma/schema.prisma
-
 generator client {
   provider = "prisma-client-js"
 }
@@ -68,10 +66,13 @@ model User {
   image        String?
   role         UserRole  @default(CLIENT)
   
-  // --- THE OTP VERIFICATION FIX ---
-  // This tracks if they have successfully completed the registration verification gate.
   isVerified   Boolean   @default(false) 
   
+  // NEW FIELDS FOR CLIENT DASHBOARD
+  organization String?
+  address      String?
+  birthdate    String?
+
   createdAt    DateTime  @default(now())
   updatedAt    DateTime  @updatedAt
 
@@ -85,29 +86,29 @@ model User {
 }
 
 model Talent {
-  id            String   @id @default(cuid())
-  userId        String   @unique
-  category      String
-  bio           String?
-  baseRate      Float    @default(0)
-  rating        Float    @default(0)
-  reviewsCount  Int      @default(0)
-  portfolio     String?
-  instagram     String?
-  facebook      String?
-  twitter       String?
-  tiktok        String?
-  createdAt     DateTime @default(now())
-  updatedAt     DateTime @updatedAt
+  id             String    @id @default(cuid())
+  userId         String    @unique
+  category       String
+  bio            String?
+  baseRate       Float     @default(0)
+  rating         Float     @default(0)
+  reviewsCount   Int       @default(0)
+  portfolio      String?
+  instagram      String?
+  facebook       String?
+  twitter        String?
+  tiktok         String?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
 
-  user          User           @relation(fields: [userId], references: [id], onDelete: Cascade)
-  images        TalentImage[]
-  bookings      Booking[]      @relation("Talent")
-  ledgers       Ledger[]
-  deliverables  Deliverable[]
-  bids          Bid[]
-  chatRooms     ChatRoom[]
-  reviews       Review[]
+  user           User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  images         TalentImage[]
+  bookings       Booking[]       @relation("Talent")
+  ledgers        Ledger[]
+  deliverables   Deliverable[]
+  bids           Bid[]
+  chatRooms      ChatRoom[]
+  reviews        Review[]
   leaderboardEntry LeaderboardEntry?
 }
 
@@ -121,15 +122,15 @@ model TalentImage {
 }
 
 model Event {
-  id        String      @id @default(cuid())
-  name      String
-  location  String?
-  date      DateTime
-  status    EventStatus @default(CONFIRMED)
-  details   String?
-  createdBy String
-  createdAt DateTime    @default(now())
-  updatedAt DateTime    @updatedAt
+  id          String      @id @default(cuid())
+  name        String
+  location    String?
+  date        DateTime
+  status      EventStatus @default(CONFIRMED)
+  details     String?
+  createdBy   String
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
 
   creator     User          @relation(fields: [createdBy], references: [id])
   bookings    Booking[]
@@ -223,15 +224,15 @@ model Review {
 }
 
 model ChatRoom {
-  id       String        @id @default(cuid())
-  clientId String
-  talentId String
-  createdAt DateTime     @default(now())
-  updatedAt DateTime     @updatedAt
+  id        String        @id @default(cuid())
+  clientId  String
+  talentId  String
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
 
-  client   User          @relation(fields: [clientId], references: [id])
-  talent   Talent        @relation(fields: [talentId], references: [id])
-  messages ChatMessage[]
+  client    User          @relation(fields: [clientId], references: [id])
+  talent    Talent        @relation(fields: [talentId], references: [id])
+  messages  ChatMessage[]
 }
 
 model ChatMessage {
@@ -272,8 +273,8 @@ model LeaderboardEntry {
 model VerificationCode {
   id        String   @id @default(cuid())
   email     String
-  code      String   // Stores the 6-digit number
-  expiresAt DateTime // Code expiration timestamp (e.g., 10-15 minutes)
+  code      String   
+  expiresAt DateTime 
   createdAt DateTime @default(now())
 
   @@unique([email, code])

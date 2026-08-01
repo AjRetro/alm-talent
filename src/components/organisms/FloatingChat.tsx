@@ -1,112 +1,233 @@
-// src/components/organisms/FloatingChat.tsx
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { MessageSquare, X, Send, Sparkles, Minus } from "lucide-react";
+import { MessageCircle, X, Send } from "lucide-react";
+import Link from "next/link";
+
+type Message = {
+  role: "user" | "bot";
+  text: string;
+  linkUrl?: string;
+  linkText?: string;
+};
+
+const RECOMMENDED_QUESTIONS = [
+  "Where can I see my bookings?",
+  "How do I update my profile?",
+  "View the talent roster",
+  "Contact support", // swapped out the billing one!
+];
+
+const DEFAULT_MESSAGE: Message = { 
+  role: "bot", 
+  text: "Hello! I'm your ALM Concierge. How can I help you today?" 
+};
 
 export default function FloatingChat() {
   const [isOpen, setIsOpen] = useState(false);
-  const [message, setMessage] = useState("");
-  const [isLoggedIn, setIsLoggedIn] = useState(false); // Default false
+  const [messages, setMessages] = useState<Message[]>([DEFAULT_MESSAGE]);
+  const [input, setInput] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
+  const messagesEndRef = useRef<HTMLDivElement>(null);
 
+  // Auto-scroll to the newest message
   useEffect(() => {
-    const checkAuth = () => {
-      setIsLoggedIn(sessionStorage.getItem("devClientAuth") === "true");
-    };
-    
-    // Check on mount
-    checkAuth();
+    if (messagesEndRef.current) {
+      messagesEndRef.current.scrollIntoView({ behavior: "smooth" });
+    }
+  }, [messages, isOpen]);
 
-    // Listen for custom login/logout events from the Navbar or Auth page
-    window.addEventListener("auth-change", checkAuth);
-    
+  // Handle Cross-Tab Sync and Logout Memory Wipe
+  useEffect(() => {
+    // 1. Load existing messages on mount
+    const savedMessages = localStorage.getItem("alm_chat_history");
+    if (savedMessages) {
+      setMessages(JSON.parse(savedMessages));
+    }
+
+    // 2. Listen to storage events (Cross-tab sync & Cross-tab logout)
+    const handleStorage = (e: StorageEvent) => {
+      if (e.key === "alm_chat_history" && e.newValue) {
+        setMessages(JSON.parse(e.newValue));
+      }
+      // If your auth token gets cleared in another tab, wipe the chat
+      if (e.key === "alm_auth_token" && !e.newValue) {
+        resetChatMemory();
+      }
+    };
+
+    // 3. Listen for same-tab logout event
+    // Trigger this anywhere in your app when logging out by calling:
+    // window.dispatchEvent(new Event("alm_logout"));
+    const handleLocalLogout = () => {
+      resetChatMemory();
+    };
+
+    window.addEventListener("storage", handleStorage);
+    window.addEventListener("alm_logout", handleLocalLogout);
+
     return () => {
-      window.removeEventListener("auth-change", checkAuth);
+      window.removeEventListener("storage", handleStorage);
+      window.removeEventListener("alm_logout", handleLocalLogout);
     };
   }, []);
 
-  const handleSend = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!message.trim()) return;
-    setMessage("");
+  const resetChatMemory = () => {
+    setMessages([DEFAULT_MESSAGE]);
+    setIsOpen(false);
+    localStorage.removeItem("alm_chat_history");
   };
 
-  // If not logged in, return absolutely nothing.
-  if (!isLoggedIn) return null;
+  const saveMessages = (newMessages: Message[]) => {
+    setMessages(newMessages);
+    localStorage.setItem("alm_chat_history", JSON.stringify(newMessages));
+  };
+
+  const handleSendMessage = async (textToSubmit: string = input) => {
+    if (!textToSubmit.trim()) return;
+
+    const userMessage: Message = { role: "user", text: textToSubmit };
+    const updatedMessages = [...messages, userMessage];
+    
+    saveMessages(updatedMessages);
+    setInput("");
+    setIsLoading(true);
+
+    try {
+      const response = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: textToSubmit }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error || "Failed to fetch response");
+      }
+
+      const botMessage: Message = {
+        role: "bot",
+        text: data.reply,
+        linkUrl: data.linkUrl,
+        linkText: data.linkText,
+      };
+
+      saveMessages([...updatedMessages, botMessage]);
+    } catch (error: any) {
+      saveMessages([
+        ...updatedMessages,
+        { role: "bot", text: `Error: ${error.message}` },
+      ]);
+    } finally {
+      setIsLoading(false);
+    }
+  };
 
   return (
-    <div className="fixed bottom-6 right-6 z-[90] flex flex-col items-end">
-      
-      {/* The Chat Window */}
+    <div className="fixed bottom-6 right-6 z-50">
       <AnimatePresence>
         {isOpen && (
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, y: 20, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
-            transition={{ duration: 0.3, type: "spring", stiffness: 250, damping: 25 }}
-            className="mb-4 w-[calc(100vw-3rem)] sm:w-[350px] bg-white rounded-3xl shadow-[0_20px_60px_rgba(0,0,0,0.15)] border border-black/5 overflow-hidden flex flex-col origin-bottom-right"
+            transition={{ duration: 0.2 }}
+            className="mb-4 flex h-[500px] w-[350px] flex-col overflow-hidden rounded-2xl bg-white shadow-2xl border border-gray-200"
           >
             {/* Header */}
-            <div className="bg-midnight p-5 flex items-center justify-between relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-32 h-32 bg-white/5 rounded-full blur-2xl -translate-y-1/2 translate-x-1/3"></div>
-              
-              <div className="flex items-center gap-3 relative z-10">
-                <div className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center border border-white/20">
-                  <Sparkles className="w-4 h-4 text-emerald-400" />
-                </div>
-                <div>
-                  <h3 className="text-sm font-black text-white leading-tight">ALM Concierge</h3>
-                  <div className="flex items-center gap-1.5 mt-0.5">
-                    <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></div>
-                    <p className="text-[9px] font-bold uppercase tracking-widest text-white/60">Typically replies instantly</p>
-                  </div>
-                </div>
-              </div>
-              
-              <button 
+            <div className="flex items-center justify-between bg-black px-4 py-3 text-white">
+              <h3 className="font-semibold">ALM Concierge</h3>
+              <button
                 onClick={() => setIsOpen(false)}
-                className="w-8 h-8 flex items-center justify-center rounded-full bg-white/10 text-white/60 hover:text-white hover:bg-white/20 transition-colors relative z-10"
+                className="rounded-full p-1 transition-colors hover:bg-gray-800"
               >
-                <Minus className="w-4 h-4" />
+                <X size={18} />
               </button>
             </div>
 
-            {/* Chat Body */}
-            <div className="h-[300px] p-5 bg-[#fafafa] overflow-y-auto flex flex-col gap-4">
-              <div className="text-center mb-2">
-                <span className="text-[10px] font-bold uppercase tracking-widest text-carbon bg-black/5 px-3 py-1 rounded-full">Today</span>
-              </div>
-              
-              <div className="flex gap-3">
-                <div className="w-6 h-6 rounded-full bg-midnight flex shrink-0 items-center justify-center mt-1">
-                  <Sparkles className="w-3 h-3 text-white" />
+            {/* Chat Messages */}
+            <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-gray-50">
+              {messages.map((msg, idx) => (
+                <div
+                  key={idx}
+                  className={`flex ${
+                    msg.role === "user" ? "justify-end" : "justify-start"
+                  }`}
+                >
+                  <div
+                    className={`max-w-[85%] rounded-2xl px-4 py-2 text-sm ${
+                      msg.role === "user"
+                        ? "bg-black text-white rounded-br-none"
+                        : "bg-white text-gray-800 border border-gray-200 shadow-sm rounded-bl-none"
+                    }`}
+                  >
+                    <p>{msg.text}</p>
+                    
+                    {/* Render navigation link if AI provided one */}
+                    {msg.linkUrl && msg.linkText && (
+                      <div className="mt-2">
+                        <Link
+                          href={msg.linkUrl}
+                          className="inline-block rounded bg-gray-100 px-3 py-1.5 text-xs font-medium text-black hover:bg-gray-200 transition"
+                        >
+                          {msg.linkText}
+                        </Link>
+                      </div>
+                    )}
+                  </div>
                 </div>
-                <div className="bg-white border border-black/5 p-3 rounded-2xl rounded-tl-sm shadow-sm max-w-[85%]">
-                  <p className="text-xs font-medium text-midnight leading-relaxed">
-                    Hello! Welcome to ALM Agency. Looking to book a talent or explore a partnership?
-                  </p>
+              ))}
+              {isLoading && (
+                <div className="flex justify-start">
+                  <div className="max-w-[85%] rounded-2xl bg-white border border-gray-200 shadow-sm rounded-bl-none px-4 py-3 text-sm text-gray-500 flex gap-1 items-center">
+                    <motion.div animate={{ y: [0, -5, 0] }} transition={{ repeat: Infinity, duration: 0.6, delay: 0 }} className="w-1.5 h-1.5 bg-gray-400 rounded-full" />
+                    <motion.div animate={{ y: [0, -5, 0] }} transition={{ repeat: Infinity, duration: 0.6, delay: 0.2 }} className="w-1.5 h-1.5 bg-gray-400 rounded-full" />
+                    <motion.div animate={{ y: [0, -5, 0] }} transition={{ repeat: Infinity, duration: 0.6, delay: 0.4 }} className="w-1.5 h-1.5 bg-gray-400 rounded-full" />
+                  </div>
                 </div>
-              </div>
+              )}
+              <div ref={messagesEndRef} />
+            </div>
+
+            {/* Recommended Questions (Scrollable) */}
+            <div className="bg-white border-t border-gray-100 px-2 py-2 flex gap-2 overflow-x-auto scrollbar-hide">
+              {RECOMMENDED_QUESTIONS.map((q, idx) => (
+                <button
+                  key={idx}
+                  onClick={() => handleSendMessage(q)}
+                  disabled={isLoading}
+                  className="whitespace-nowrap rounded-full border border-gray-200 bg-gray-50 px-3 py-1.5 text-xs font-medium text-gray-600 hover:bg-gray-100 hover:text-black transition"
+                >
+                  {q}
+                </button>
+              ))}
             </div>
 
             {/* Input Area */}
-            <div className="p-3 bg-white border-t border-black/5">
-              <form onSubmit={handleSend} className="flex items-center gap-2">
-                <input 
-                  type="text" 
-                  value={message}
-                  onChange={(e) => setMessage(e.target.value)}
-                  placeholder="Type your message..." 
-                  className="flex-1 bg-[#fafafa] border border-black/10 rounded-full px-4 py-2.5 text-xs font-medium text-midnight focus:outline-none focus:border-midnight transition-colors"
+            <div className="border-t border-gray-200 bg-white p-3">
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  handleSendMessage();
+                }}
+                className="flex items-center gap-2"
+              >
+                <input
+                  type="text"
+                  value={input}
+                  onChange={(e) => setInput(e.target.value)}
+                  placeholder="Ask me anything..."
+                  className="flex-1 rounded-full border border-gray-300 bg-gray-50 px-4 py-2 text-sm focus:border-black focus:outline-none focus:ring-1 focus:ring-black"
+                  disabled={isLoading}
                 />
-                <button 
+                <button
                   type="submit"
-                  disabled={!message.trim()}
-                  className="w-10 h-10 shrink-0 bg-midnight text-white rounded-full flex items-center justify-center hover:scale-105 disabled:opacity-50 disabled:hover:scale-100 transition-all"
+                  disabled={!input.trim() || isLoading}
+                  className="flex h-9 w-9 items-center justify-center rounded-full bg-black text-white disabled:opacity-50 hover:bg-gray-800 transition"
                 >
-                  <Send className="w-4 h-4 ml-0.5" />
+                  <Send size={16} />
                 </button>
               </form>
             </div>
@@ -114,29 +235,15 @@ export default function FloatingChat() {
         )}
       </AnimatePresence>
 
-      <motion.button 
+      {/* Floating Toggle Button */}
+      <motion.button
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
         onClick={() => setIsOpen(!isOpen)}
-        className="w-14 h-14 bg-midnight rounded-full shadow-[0_10px_30px_rgba(15,23,42,0.3)] flex items-center justify-center border border-white/10 group relative"
+        className="flex h-14 w-14 items-center justify-center rounded-full bg-black text-white shadow-xl hover:bg-gray-800 transition"
       >
-        <AnimatePresence mode="wait">
-          {isOpen ? (
-            <motion.div key="close" initial={{ rotate: -90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: 90, opacity: 0 }} transition={{ duration: 0.2 }}>
-              <X className="w-6 h-6 text-white" />
-            </motion.div>
-          ) : (
-            <motion.div key="open" initial={{ rotate: 90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: -90, opacity: 0 }} transition={{ duration: 0.2 }}>
-              <MessageSquare className="w-6 h-6 text-white" />
-            </motion.div>
-          )}
-        </AnimatePresence>
-        
-        {!isOpen && (
-          <div className="absolute top-0 right-0 w-3.5 h-3.5 bg-rose-500 rounded-full border-2 border-white"></div>
-        )}
+        {isOpen ? <X size={24} /> : <MessageCircle size={24} />}
       </motion.button>
-
     </div>
   );
 }
