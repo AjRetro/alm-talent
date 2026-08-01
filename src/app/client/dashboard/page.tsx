@@ -1,0 +1,378 @@
+"use client";
+
+import { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import Link from "next/link";
+import {
+  User, Calendar, Edit3,
+  CheckCircle2, MapPin, Building2, Mail, ShieldCheck,
+  Camera, Clock, ArrowLeft, ArrowRight
+} from "lucide-react";
+
+// Server Actions
+import { getUserProfile, updateUserProfile } from "@/actions/dashboard";
+
+type Tab = "profile" | "bookings";
+
+export default function ClientDashboard() {
+  const [mounted, setMounted] = useState(false);
+  const [activeTab, setActiveTab] = useState<Tab>("profile");
+
+  // Data States
+  const [loading, setLoading] = useState(true);
+  const [userData, setUserData] = useState<any>(null);
+
+  // Edit States
+  const [isEditing, setIsEditing] = useState(false);
+  const [isSaving, setIsSaving] = useState(false);
+  
+  // Form Fields
+  const [editName, setEditName] = useState("");
+  const [editOrg, setEditOrg] = useState("");
+  const [editAddress, setEditAddress] = useState("");
+  const [editBirthdate, setEditBirthdate] = useState("");
+
+  // Fetch data on mount
+  useEffect(() => {
+    setMounted(true);
+    fetchData();
+  }, []);
+
+  const fetchData = async () => {
+    setLoading(true);
+    try {
+      const res = await getUserProfile();
+      if (res?.user) {
+        // Bypass strict TS checking for Prisma types that haven't updated locally yet
+        const u = res.user as any; 
+        setUserData(u);
+        setEditName(u.name || "");
+        setEditOrg(u.organization || "");
+        setEditAddress(u.address || "");
+        setEditBirthdate(u.birthdate || "");
+      }
+    } catch (error) {
+      console.error("Failed to fetch user data", error);
+    }
+    setLoading(false);
+  };
+
+  // Handle profile save & Middle Initial Formatting
+  const handleSave = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsSaving(true);
+
+    // Auto-format middle initial (e.g. "Jan Arick A Alberto" -> "Jan Arick A. Alberto")
+    const formattedName = editName.split(" ").map(part => {
+      // If the part is exactly 1 character and is a letter, append a period
+      if (part.length === 1 && /[A-Za-z]/.test(part)) {
+        return part.toUpperCase() + ".";
+      }
+      return part;
+    }).join(" ");
+
+    try {
+      const res = await updateUserProfile({ 
+        name: formattedName,
+        organization: editOrg,
+        address: editAddress,
+        birthdate: editBirthdate
+      });
+
+      if (res?.success) {
+        // Bypass strict TS checking for Prisma types that haven't updated locally yet
+        const u = res.user as any;
+        setUserData(u);
+        setEditName(u.name || "");
+        setIsEditing(false);
+      }
+    } catch (error) {
+      console.error("Failed to save profile", error);
+    }
+    
+    setIsSaving(false);
+  };
+
+  if (!mounted) return null;
+
+  // Loading State
+  if (loading) {
+    return (
+      <div className="min-h-[80vh] flex flex-col items-center justify-center relative z-10">
+        <div className="w-12 h-12 border-4 border-midnight/20 border-t-midnight rounded-full animate-spin mb-4"></div>
+        <p className="text-sm font-black uppercase tracking-widest text-midnight animate-pulse">Loading Portal...</p>
+      </div>
+    );
+  }
+
+  // Fallback if not logged in / error
+  if (!userData) {
+    return (
+      <div className="min-h-[80vh] flex flex-col items-center justify-center text-center relative z-10 px-4">
+        <ShieldCheck className="w-16 h-16 text-rose-500 mb-4" />
+        <h2 className="text-3xl font-black text-midnight mb-2">Access Denied</h2>
+        <p className="text-sm font-medium text-carbon mb-6">Please log in to view your secure dashboard.</p>
+        <Link href="/client/auth" className="bg-midnight text-white px-8 py-4 rounded-full font-black uppercase tracking-widest text-[10px] hover:scale-105 transition-transform">
+          Go to Login
+        </Link>
+      </div>
+    );
+  }
+
+  // Derive initials safely
+  const initials = userData.name
+    ? userData.name.split(" ").map((n: string) => n[0]).join("").substring(0, 2).toUpperCase()
+    : "U";
+
+  return (
+    <div className="min-h-screen pt-24 pb-16 px-4 sm:px-6 lg:px-12 max-w-[1440px] mx-auto relative z-10">
+      
+      {/* --- TOP BACK BUTTON --- */}
+      <div className="mb-6 sm:mb-8">
+        <Link href="/roster" className="inline-flex items-center gap-2 text-[9px] sm:text-[10px] font-black uppercase tracking-widest text-carbon hover:text-midnight transition-colors px-3 py-1.5 sm:px-4 sm:py-2 bg-white/50 backdrop-blur-md rounded-full border border-black/5 hover:border-black/10">
+          <ArrowLeft className="w-3.5 h-3.5 sm:w-4 sm:h-4" /> Back to Roster
+        </Link>
+      </div>
+
+      {/* --- MAIN DASHBOARD SPLIT LAYOUT --- */}
+      <div className="flex flex-col lg:flex-row gap-6 sm:gap-8 lg:gap-12 items-start">
+
+        {/* =========================================
+            LEFT COLUMN: PROFILE CARD & NAVIGATION
+            ========================================= */}
+        <div className="w-full lg:w-[35%] lg:max-w-[400px] flex flex-col gap-4 sm:gap-6 lg:sticky lg:top-32">
+          
+          {/* PROFILE CARD */}
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
+            className="bg-midnight rounded-[2rem] sm:rounded-[2.5rem] p-6 sm:p-8 relative overflow-hidden shadow-2xl"
+          >
+            <div className="absolute top-0 right-0 w-[200px] sm:w-[300px] h-[200px] sm:h-[300px] bg-white/5 rounded-full blur-[60px] sm:blur-[80px] -translate-y-1/2 translate-x-1/3 pointer-events-none"></div>
+            
+            <div className="relative z-10 flex flex-col items-center text-center">
+              <div className="relative group mb-4 sm:mb-6">
+                <div className="w-20 h-20 sm:w-28 sm:h-28 rounded-full bg-gradient-to-tr from-slate-800 to-black border-4 border-white/10 flex items-center justify-center text-white text-2xl sm:text-4xl font-black uppercase tracking-wider shadow-xl">
+                  {initials}
+                </div>
+                <button className="absolute bottom-0 right-0 w-7 h-7 sm:w-9 sm:h-9 bg-white text-midnight rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-transform">
+                  <Camera className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                </button>
+              </div>
+
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1 rounded-full bg-emerald-500/20 border border-emerald-500/30 mb-3 sm:mb-4">
+                <ShieldCheck className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-emerald-400" />
+                <span className="text-[8px] sm:text-[9px] font-black uppercase tracking-widest text-emerald-400">Verified Client</span>
+              </div>
+              <h1 className="text-2xl sm:text-3xl font-black tracking-tighter text-white mb-1 sm:mb-2 line-clamp-1">
+                {userData.name}
+              </h1>
+              <p className="text-[10px] sm:text-xs font-medium text-white/60 mb-4 sm:mb-6">
+                Joined {new Date(userData.createdAt).getFullYear()}
+              </p>
+
+              <div className="w-full flex justify-center border-t border-white/10 pt-4 sm:pt-6">
+                <div className="text-center">
+                  <p className="text-xl sm:text-2xl font-black text-white">{userData.clientBookings?.length || 0}</p>
+                  <p className="text-[8px] sm:text-[9px] font-bold uppercase tracking-widest text-white/40 mt-1">Total Bookings</p>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* DESKTOP VERTICAL / MOBILE HORIZONTAL TABS */}
+          <div className="flex lg:flex-col items-stretch gap-2 overflow-x-auto lg:overflow-visible no-scrollbar pb-1 lg:pb-0 -mx-4 px-4 sm:mx-0 sm:px-0">
+            <TabButton icon={<User className="w-3.5 h-3.5 sm:w-4 sm:h-4" />} label="Profile Info" isActive={activeTab === "profile"} onClick={() => setActiveTab("profile")} />
+            <TabButton icon={<Calendar className="w-3.5 h-3.5 sm:w-4 sm:h-4" />} label="My Bookings" isActive={activeTab === "bookings"} onClick={() => setActiveTab("bookings")} />
+          </div>
+        </div>
+
+        {/* =========================================
+            RIGHT COLUMN: DYNAMIC CONTENT PANEL
+            ========================================= */}
+        <div className="w-full lg:flex-1">
+          <div className="bg-white/80 backdrop-blur-xl border border-black/5 rounded-[2rem] sm:rounded-[2.5rem] p-5 sm:p-8 lg:p-10 shadow-[0_20px_60px_rgba(0,0,0,0.05)] min-h-[400px] lg:min-h-[500px]">
+            <AnimatePresence mode="wait">
+              
+              {/* --- PROFILE TAB --- */}
+              {activeTab === "profile" && (
+                <motion.div key="profile" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }}>
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 sm:mb-8 pb-5 sm:pb-6 border-b border-black/5">
+                    <div>
+                      <h2 className="text-xl sm:text-2xl lg:text-3xl font-black tracking-tight text-midnight">Personal Details</h2>
+                      <p className="text-[10px] sm:text-xs lg:text-sm font-medium text-carbon mt-1">Manage your account information and preferences.</p>
+                    </div>
+                    {!isEditing ? (
+                      <button onClick={() => setIsEditing(true)} className="flex items-center justify-center gap-2 px-5 py-2.5 sm:px-6 sm:py-3 bg-black/5 hover:bg-black/10 text-midnight rounded-full text-[9px] sm:text-[10px] font-black uppercase tracking-widest transition-colors shrink-0">
+                        <Edit3 className="w-3.5 h-3.5" /> Edit Profile
+                      </button>
+                    ) : (
+                      <button onClick={() => { 
+                        setIsEditing(false); 
+                        setEditName(userData.name || ""); 
+                        setEditOrg(userData.organization || "");
+                        setEditAddress(userData.address || "");
+                        setEditBirthdate(userData.birthdate || "");
+                      }} className="flex items-center justify-center gap-2 px-5 py-2.5 sm:px-6 sm:py-3 bg-rose-50 text-rose-600 rounded-full text-[9px] sm:text-[10px] font-black uppercase tracking-widest hover:bg-rose-100 transition-colors shrink-0">
+                        Cancel
+                      </button>
+                    )}
+                  </div>
+
+                  {!isEditing ? (
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 lg:gap-x-12 gap-y-6 sm:gap-y-10">
+                      <InfoField icon={<User className="w-4 h-4 sm:w-5 sm:h-5" />} label="Full Name" value={userData.name} />
+                      <InfoField icon={<Mail className="w-4 h-4 sm:w-5 sm:h-5" />} label="Email Address" value={userData.email} />
+                      <InfoField icon={<Calendar className="w-4 h-4 sm:w-5 sm:h-5" />} label="Birthdate" value={userData.birthdate || "Not provided"} />
+                      <InfoField icon={<Building2 className="w-4 h-4 sm:w-5 sm:h-5" />} label="Organization" value={userData.organization || "Not provided"} />
+                      <InfoField icon={<MapPin className="w-4 h-4 sm:w-5 sm:h-5" />} label="Address" value={userData.address || "Not provided"} className="md:col-span-2" />
+                    </div>
+                  ) : (
+                    <form onSubmit={handleSave} className="space-y-6 sm:space-y-8">
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-8">
+                        <div className="space-y-1.5 sm:space-y-2 md:col-span-2">
+                          <label className="text-[9px] sm:text-[10px] font-black uppercase tracking-widest text-midnight pl-1">Full Name (Auto-formats middle initial)</label>
+                          <input 
+                            type="text" 
+                            required
+                            value={editName} 
+                            onChange={(e) => setEditName(e.target.value)} 
+                            className="w-full bg-[#fafafa] border border-black/10 rounded-xl sm:rounded-2xl px-4 py-3 sm:px-5 sm:py-4 text-xs sm:text-sm font-medium text-midnight focus:outline-none focus:border-midnight transition-colors shadow-inner" 
+                          />
+                        </div>
+                        
+                        <div className="space-y-1.5 sm:space-y-2">
+                          <label className="text-[9px] sm:text-[10px] font-black uppercase tracking-widest text-midnight pl-1">Organization Type</label>
+                          <select 
+                            value={editOrg} 
+                            onChange={(e) => setEditOrg(e.target.value)} 
+                            className="w-full bg-[#fafafa] border border-black/10 rounded-xl sm:rounded-2xl px-4 py-3 sm:px-5 sm:py-4 text-xs sm:text-sm font-medium text-midnight focus:outline-none focus:border-midnight transition-colors shadow-inner" 
+                          >
+                            <option value="" disabled>Select Type...</option>
+                            <option value="Corporate">Corporate</option>
+                            <option value="Academic">Academic</option>
+                            <option value="Government">Government</option>
+                            <option value="Independent">Independent</option>
+                          </select>
+                        </div>
+
+                        <div className="space-y-1.5 sm:space-y-2">
+                          <label className="text-[9px] sm:text-[10px] font-black uppercase tracking-widest text-midnight pl-1">Birthdate (YYYY-MM-DD)</label>
+                          <input 
+                            type="date" 
+                            value={editBirthdate} 
+                            onChange={(e) => setEditBirthdate(e.target.value)} 
+                            className="w-full bg-[#fafafa] border border-black/10 rounded-xl sm:rounded-2xl px-4 py-3 sm:px-5 sm:py-4 text-xs sm:text-sm font-medium text-midnight focus:outline-none focus:border-midnight transition-colors shadow-inner" 
+                          />
+                        </div>
+
+                        <div className="space-y-1.5 sm:space-y-2 md:col-span-2">
+                          <label className="text-[9px] sm:text-[10px] font-black uppercase tracking-widest text-midnight pl-1">Address</label>
+                          <textarea 
+                            value={editAddress} 
+                            onChange={(e) => setEditAddress(e.target.value)} 
+                            className="w-full bg-[#fafafa] border border-black/10 rounded-xl sm:rounded-2xl px-4 py-3 sm:px-5 sm:py-4 text-xs sm:text-sm font-medium text-midnight focus:outline-none focus:border-midnight transition-colors shadow-inner resize-none h-24" 
+                          />
+                        </div>
+                        
+                        <div className="space-y-1.5 sm:space-y-2 md:col-span-2 opacity-50 cursor-not-allowed">
+                          <label className="text-[9px] sm:text-[10px] font-black uppercase tracking-widest text-midnight pl-1">Email Address</label>
+                          <input type="email" disabled value={userData.email} className="w-full bg-black/5 border border-black/10 rounded-xl sm:rounded-2xl px-4 py-3 sm:px-5 sm:py-4 text-xs sm:text-sm font-medium text-midnight cursor-not-allowed" />
+                        </div>
+                      </div>
+                      
+                      <div className="pt-4 sm:pt-6 mt-4 sm:mt-6 border-t border-black/5 flex justify-end">
+                        <button type="submit" disabled={isSaving || editName.trim() === ""} className="bg-midnight text-white w-full sm:w-auto px-8 py-3.5 sm:px-10 sm:py-4 rounded-full font-black uppercase tracking-widest text-[9px] sm:text-[10px] shadow-lg hover:scale-105 transition-all flex items-center justify-center gap-2 disabled:opacity-50 disabled:hover:scale-100 group">
+                          {isSaving ? "Saving..." : "Save Profile Updates"}
+                          {!isSaving && <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 group-hover:translate-x-1 transition-transform" />}
+                        </button>
+                      </div>
+                    </form>
+                  )}
+                </motion.div>
+              )}
+
+              {/* --- BOOKINGS TAB --- */}
+              {activeTab === "bookings" && (
+                <motion.div key="bookings" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }}>
+                   <div className="mb-6 sm:mb-8 pb-5 sm:pb-6 border-b border-black/5">
+                      <h2 className="text-xl sm:text-2xl lg:text-3xl font-black tracking-tight text-midnight">My Bookings</h2>
+                      <p className="text-[10px] sm:text-xs lg:text-sm font-medium text-carbon mt-1">Track your talent requests and confirmed events.</p>
+                    </div>
+
+                  {userData.clientBookings && userData.clientBookings.length > 0 ? (
+                    <div className="space-y-3 sm:space-y-4">
+                      {userData.clientBookings.map((booking: any) => (
+                        <div key={booking.id} className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 sm:p-6 bg-[#fafafa] border border-black/5 rounded-2xl sm:rounded-3xl hover:border-black/10 hover:shadow-md transition-all">
+                          <div>
+                            <div className="flex items-center gap-2 mb-1.5 sm:mb-2">
+                              <span className={`text-[8px] sm:text-[9px] font-black uppercase tracking-widest px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full ${
+                                booking.status === "CONFIRMED" ? "bg-emerald-500/10 text-emerald-600" : 
+                                booking.status === "PENDING" ? "bg-amber-500/10 text-amber-600" : "bg-black/5 text-carbon"
+                              }`}>
+                                {booking.status}
+                              </span>
+                              <p className="text-[10px] sm:text-xs font-bold text-carbon flex items-center gap-1 sm:gap-1.5"><Clock className="w-3 h-3 sm:w-3.5 sm:h-3.5" /> {new Date(booking.date).toLocaleDateString()}</p>
+                            </div>
+                            <h4 className="text-lg sm:text-xl font-black text-midnight">{booking.event?.name || "Event Booking"}</h4>
+                            <p className="text-xs sm:text-sm font-medium text-carbon mt-0.5 sm:mt-1">Talent: <span className="text-midnight">{booking.talent?.name || "ID: " + booking.talentId}</span></p>
+                          </div>
+                          <button className="w-full sm:w-auto px-5 py-2.5 sm:px-6 sm:py-3 bg-white border border-black/10 rounded-full text-[9px] sm:text-[10px] font-black uppercase tracking-widest text-midnight hover:bg-midnight hover:text-white transition-colors shrink-0 shadow-sm flex justify-center">
+                            View Details
+                          </button>
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <div className="flex flex-col items-center justify-center text-center py-12 sm:py-16 px-4 border border-dashed border-black/10 rounded-[2rem] sm:rounded-3xl bg-[#fafafa]/50">
+                      <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-white shadow-sm flex items-center justify-center mb-4 sm:mb-6">
+                        <Calendar className="w-6 h-6 sm:w-8 sm:h-8 text-carbon" />
+                      </div>
+                      <h3 className="text-xl sm:text-2xl font-black text-midnight mb-1 sm:mb-2">No Active Bookings</h3>
+                      <p className="text-xs sm:text-sm text-carbon max-w-sm sm:max-w-md mb-6 sm:mb-8">You haven't made any talent booking requests yet. Head over to the Roster to start planning your event.</p>
+                      <Link href="/roster" className="bg-midnight text-white px-6 py-3 sm:px-8 sm:py-4 rounded-full font-black uppercase tracking-widest text-[9px] sm:text-[10px] shadow-lg hover:scale-105 transition-all">
+                        Browse Talents
+                      </Link>
+                    </div>
+                  )}
+                </motion.div>
+              )}
+
+            </AnimatePresence>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  );
+}
+
+// --- Helper Components ---
+
+function TabButton({ icon, label, isActive, onClick }: { icon: React.ReactNode, label: string, isActive: boolean, onClick: () => void }) {
+  return (
+    <button
+      onClick={onClick}
+      className={`flex items-center gap-2 sm:gap-3 px-4 py-3 sm:px-5 sm:py-4 lg:w-full rounded-xl sm:rounded-2xl text-[9px] sm:text-[10px] lg:text-xs font-black uppercase tracking-widest transition-all shrink-0 border ${
+        isActive 
+          ? "bg-white text-midnight border-black/5 shadow-md" 
+          : "bg-white/40 text-carbon border-transparent hover:bg-white/80 hover:text-midnight"
+      }`}
+    >
+      {icon} {label}
+    </button>
+  );
+}
+
+function InfoField({ icon, label, value, className = "" }: { icon: React.ReactNode, label: string, value: string, className?: string }) {
+  return (
+    <div className={`flex items-start gap-4 sm:gap-5 ${className}`}>
+      <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-black/5 flex items-center justify-center text-midnight shrink-0 shadow-inner">
+        {icon}
+      </div>
+      <div className="pt-1">
+        <p className="text-[9px] sm:text-[10px] font-black uppercase tracking-widest text-carbon mb-1">{label}</p>
+        <p className="text-sm sm:text-base font-bold text-midnight leading-snug">{value}</p>
+      </div>
+    </div>
+  );
+}
