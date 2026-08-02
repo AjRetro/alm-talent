@@ -2,7 +2,7 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { signIn } from "next-auth/react"
+import { signIn, useSession } from "next-auth/react" // <-- ADDED useSession
 import { useRouter } from "next/navigation"
 import Image from "next/image"
 import Link from "next/link"
@@ -27,6 +27,7 @@ import DispatchingMail from "@/components/molecules/DispatchingMail"
 
 export default function ClientAuthPage() {
   const router = useRouter()
+  const { status } = useSession() // <-- THE FIX: Grab NextAuth status
   const [isLogin, setIsLogin] = useState(true)
   const [error, setError] = useState("")
   
@@ -49,6 +50,13 @@ export default function ClientAuthPage() {
   const [showConfirmPassword, setShowConfirmPassword] = useState(false)
   const [birthdateValue, setBirthdateValue] = useState("")
   const [forgotOpen, setForgotOpen] = useState(false)
+
+  // --- THE FIX: Auto-Redirect if Already Logged In ---
+  useEffect(() => {
+    if (status === "authenticated") {
+      router.replace("/client/dashboard")
+    }
+  }, [status, router])
 
   // Controls the 60-second countdown when the OTP screen is active
   useEffect(() => {
@@ -121,8 +129,8 @@ export default function ClientAuthPage() {
         setError("Invalid email or password.")
         setLoading(false)
       } else {
-        // --- THE FIX: BROADCAST LOGIN EVENT BEFORE REDIRECT ---
-        sessionStorage.setItem("devClientAuth", "true")
+        // --- THE FIX: Use localStorage so it works across tabs ---
+        localStorage.setItem("devClientAuth", "true")
         window.dispatchEvent(new Event("auth-change"))
         
         setSuccess(true) 
@@ -168,8 +176,8 @@ export default function ClientAuthPage() {
         setIsLogin(true)
         setLoading(false)
       } else {
-        // --- THE FIX: BROADCAST LOGIN EVENT BEFORE REDIRECT ---
-        sessionStorage.setItem("devClientAuth", "true")
+        // --- THE FIX: Use localStorage so it works across tabs ---
+        localStorage.setItem("devClientAuth", "true")
         window.dispatchEvent(new Event("auth-change"))
 
         setSuccess(true) 

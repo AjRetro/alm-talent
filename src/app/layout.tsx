@@ -7,6 +7,9 @@ import "./globals.css";
 import { AnimatedBackground } from "@/components/atoms/AnimatedBackground";
 import FloatingChat from "@/components/organisms/FloatingChat";
 
+// 2. Import the Providers wrapper you created in the app folder
+import { Providers } from "./Providers";
+
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -34,18 +37,23 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col bg-frost text-midnight relative overflow-x-hidden">
         
-        {/* The Global 3D Background - locked behind all content (-z-50) */}
-        <div className="fixed inset-0 -z-50 pointer-events-none">
-          <AnimatedBackground />
-        </div>
+        {/* 3. Wrap everything inside Providers */}
+        <Providers>
+          
+          {/* The Global 3D Background - locked behind all content (-z-50) */}
+          <div className="fixed inset-0 -z-50 pointer-events-none">
+            <AnimatedBackground />
+          </div>
 
-        {/* Main content pushed to the front (z-10) */}
-        <main className="relative z-10 flex-1 flex flex-col">
-          {children}
-        </main>
-        
-        {/* Global Floating Chat Bubble */}
-        <FloatingChat />
+          {/* Main content pushed to the front (z-10) */}
+          <main className="relative z-10 flex-1 flex flex-col">
+            {children}
+          </main>
+          
+          {/* Global Floating Chat Bubble */}
+          <FloatingChat />
+          
+        </Providers>
 
       </body>
     </html>
