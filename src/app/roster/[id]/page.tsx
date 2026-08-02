@@ -354,17 +354,29 @@ export default function TalentProfilePage() {
           NEW: MOBILE STICKY BOOKING BAR 
           Like Airbnb / E-commerce App
           ========================================= */}
-      <div className="lg:hidden fixed bottom-0 left-0 right-0 p-4 bg-white/95 backdrop-blur-xl border-t border-black/5 z-40 flex items-center justify-between pb-safe shadow-[0_-10px_20px_rgba(0,0,0,0.05)]">
-        <div>
+      <div className="lg:hidden fixed bottom-0 left-0 right-0 p-4 bg-white/95 backdrop-blur-xl border-t border-black/5 z-40 flex items-center pb-safe shadow-[0_-10px_20px_rgba(0,0,0,0.05)]">
+        
+        {/* LEFT: Price */}
+        <div className="flex-1">
           <p className="text-[9px] font-black uppercase tracking-widest text-carbon">Base Rate</p>
-          <p className="text-xl font-black text-midnight tracking-tighter">{talent.rate}<span className="text-[10px] font-bold text-carbon">/d</span></p>
+          <p className="text-lg sm:text-xl font-black text-midnight tracking-tighter">
+            {talent.rate}<span className="text-[10px] font-bold text-carbon">/d</span>
+          </p>
         </div>
-        <button 
-          onClick={() => setIsModalOpen(true)}
-          className="bg-midnight text-white px-8 py-3.5 rounded-full font-black uppercase tracking-widest text-[10px] shadow-lg active:scale-95 transition-transform"
-        >
-          Book Now
-        </button>
+        
+        {/* MIDDLE: Centered Button */}
+        <div className="flex-shrink-0">
+          <button 
+            onClick={() => setIsModalOpen(true)}
+            className="bg-midnight text-white px-8 py-3.5 rounded-full font-black uppercase tracking-widest text-[10px] shadow-lg active:scale-95 transition-transform"
+          >
+            Book Now
+          </button>
+        </div>
+
+        {/* RIGHT: Invisible Spacer (Leaves room for Floating Chat) */}
+        <div className="flex-1"></div>
+        
       </div>
 
       {/* =========================================

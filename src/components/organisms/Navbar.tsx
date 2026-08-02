@@ -5,21 +5,26 @@ import Link from "next/link";
 import { useEffect, useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { User, Settings, LogOut, Menu, X, ChevronDown } from "lucide-react";
+import { useSession, signOut } from "next-auth/react"; // <-- ADDED THIS
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  
-  // Auth states (Now defaults to FALSE)
-  const [isClientLoggedIn, setIsClientLoggedIn] = useState(false);
   const [isProfileOpen, setIsProfileOpen] = useState(false);
   
   const profileRef = useRef<HTMLDivElement>(null);
 
+  // --- THE FIX: Use NextAuth to manage real user state across tabs ---
+  const { data: session, status } = useSession();
+  const isClientLoggedIn = status === "authenticated";
+
+  // Dynamically pull real user data from the session
   const user = {
-    name: "John Doe",
-    email: "john.doe@company.com",
-    initials: "JD"
+    name: session?.user?.name || "Client",
+    email: session?.user?.email || "",
+    initials: session?.user?.name 
+      ? session.user.name.split(" ").map((n: string) => n[0]).join("").substring(0, 2).toUpperCase() 
+      : "U"
   };
 
   useEffect(() => {
@@ -33,34 +38,24 @@ export default function Navbar() {
     };
     document.addEventListener("mousedown", handleClickOutside);
     
-    // Check auth status on load
-    const checkAuth = () => {
-      setIsClientLoggedIn(sessionStorage.getItem("devClientAuth") === "true");
-    };
-    
-    checkAuth();
-
-    // Listen for cross-component login events
-    window.addEventListener("auth-change", checkAuth);
-    
     return () => {
       window.removeEventListener("scroll", handleScroll);
       document.removeEventListener("mousedown", handleClickOutside);
-      window.removeEventListener("auth-change", checkAuth);
     };
   }, []);
 
-  const handleLogout = () => {
-    // 1. Clear storage
-    sessionStorage.setItem("devClientAuth", "false");
-    // 2. Update local state
-    setIsClientLoggedIn(false);
+  const handleLogout = async () => {
+    // 1. Upgrade to localStorage so all tabs know we logged out
+    localStorage.setItem("devClientAuth", "false");
+    
     setIsProfileOpen(false);
     setMobileMenuOpen(false);
-    // 3. Tell the rest of the app (like FloatingChat) to hide
+    
+    // 2. Tell the rest of the app (like FloatingChat) to hide
     window.dispatchEvent(new Event("auth-change"));
-    // 4. Force a hard reload to the home page for a clean slate
-    window.location.href = "/";
+    
+    // 3. Use NextAuth's built-in signOut to clear cookies securely
+    await signOut({ callbackUrl: "/" });
   };
 
   return (
@@ -122,9 +117,9 @@ export default function Navbar() {
                           <Link href="/client/dashboard" onClick={() => setIsProfileOpen(false)} className="w-full text-left px-3 py-2.5 text-xs font-bold text-midnight hover:bg-black/5 rounded-xl transition-colors flex items-center gap-3">
                             <User className="w-4 h-4 text-neutral-500" /> View Profile
                           </Link>
-                          <button className="w-full text-left px-3 py-2.5 text-xs font-bold text-midnight hover:bg-black/5 rounded-xl transition-colors flex items-center gap-3">
-                            <Settings className="w-4 h-4 text-neutral-500" /> Settings
-                          </button>
+                          <Link href="/client/settings" onClick={() => setIsProfileOpen(false)} className="w-full text-left px-3 py-2.5 text-xs font-bold text-midnight hover:bg-black/5 rounded-xl transition-colors flex items-center gap-3">
+  <Settings className="w-4 h-4 text-neutral-500" /> Settings
+</Link>
                         </div>
                         <div className="p-2 border-t border-black/5">
                           <button onClick={handleLogout} className="w-full text-left px-3 py-2.5 text-xs font-bold text-rose-600 hover:bg-rose-50 rounded-xl transition-colors flex items-center gap-3">
@@ -138,7 +133,7 @@ export default function Navbar() {
               )}
             </div>
 
-            {/* Book Talent Button (Hide when logged out on desktop) */}
+            {/* Book Talent Button */}
             {isClientLoggedIn && (
               <Link href="/roster" className="hidden sm:block px-5 py-2 text-[10px] font-black uppercase tracking-widest rounded-full bg-midnight text-white hover:bg-black transition-all hover:scale-105 shadow-md">
                 Book Talent
@@ -199,9 +194,9 @@ export default function Navbar() {
                     <Link href="/client/dashboard" onClick={() => setMobileMenuOpen(false)} className="w-full flex items-center gap-3 p-4 rounded-2xl text-sm font-black uppercase tracking-widest text-midnight bg-white border border-black/5 shadow-sm">
                       <User className="w-5 h-5 text-neutral-500" /> View Profile
                     </Link>
-                    <button className="w-full flex items-center gap-3 p-4 rounded-2xl text-sm font-black uppercase tracking-widest text-midnight bg-white border border-black/5 shadow-sm">
-                      <Settings className="w-5 h-5 text-neutral-500" /> Settings
-                    </button>
+                    <Link href="/client/settings" onClick={() => setMobileMenuOpen(false)} className="w-full flex items-center gap-3 p-4 rounded-2xl text-sm font-black uppercase tracking-widest text-midnight bg-white border border-black/5 shadow-sm">
+  <Settings className="w-5 h-5 text-neutral-500" /> Settings
+</Link>
                     <button onClick={handleLogout} className="w-full flex items-center gap-3 p-4 rounded-2xl text-sm font-black uppercase tracking-widest text-rose-600 bg-rose-50 border border-rose-100">
                       <LogOut className="w-5 h-5 text-rose-500" /> Log Out
                     </button>

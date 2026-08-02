@@ -1,12 +1,12 @@
+// src/app/client/dashboard/page.tsx
 "use client";
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import {
-  User, Calendar, Edit3,
-  CheckCircle2, MapPin, Building2, Mail, ShieldCheck,
-  Camera, Clock, ArrowLeft, ArrowRight
+  User, Calendar, Edit3, MapPin, Building2, 
+  Mail, ShieldCheck, Camera, Clock, ArrowLeft, ArrowRight, Key
 } from "lucide-react";
 
 // Server Actions
@@ -32,7 +32,6 @@ export default function ClientDashboard() {
   const [editAddress, setEditAddress] = useState("");
   const [editBirthdate, setEditBirthdate] = useState("");
 
-  // Fetch data on mount
   useEffect(() => {
     setMounted(true);
     fetchData();
@@ -43,7 +42,6 @@ export default function ClientDashboard() {
     try {
       const res = await getUserProfile();
       if (res?.user) {
-        // Bypass strict TS checking for Prisma types that haven't updated locally yet
         const u = res.user as any; 
         setUserData(u);
         setEditName(u.name || "");
@@ -57,14 +55,11 @@ export default function ClientDashboard() {
     setLoading(false);
   };
 
-  // Handle profile save & Middle Initial Formatting
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSaving(true);
 
-    // Auto-format middle initial (e.g. "Jan Arick A Alberto" -> "Jan Arick A. Alberto")
     const formattedName = editName.split(" ").map(part => {
-      // If the part is exactly 1 character and is a letter, append a period
       if (part.length === 1 && /[A-Za-z]/.test(part)) {
         return part.toUpperCase() + ".";
       }
@@ -80,7 +75,6 @@ export default function ClientDashboard() {
       });
 
       if (res?.success) {
-        // Bypass strict TS checking for Prisma types that haven't updated locally yet
         const u = res.user as any;
         setUserData(u);
         setEditName(u.name || "");
@@ -95,7 +89,6 @@ export default function ClientDashboard() {
 
   if (!mounted) return null;
 
-  // Loading State
   if (loading) {
     return (
       <div className="min-h-[80vh] flex flex-col items-center justify-center relative z-10">
@@ -105,7 +98,6 @@ export default function ClientDashboard() {
     );
   }
 
-  // Fallback if not logged in / error
   if (!userData) {
     return (
       <div className="min-h-[80vh] flex flex-col items-center justify-center text-center relative z-10 px-4">
@@ -119,7 +111,6 @@ export default function ClientDashboard() {
     );
   }
 
-  // Derive initials safely
   const initials = userData.name
     ? userData.name.split(" ").map((n: string) => n[0]).join("").substring(0, 2).toUpperCase()
     : "U";
@@ -127,22 +118,17 @@ export default function ClientDashboard() {
   return (
     <div className="min-h-screen pt-24 pb-16 px-4 sm:px-6 lg:px-12 max-w-[1440px] mx-auto relative z-10">
       
-      {/* --- TOP BACK BUTTON --- */}
       <div className="mb-6 sm:mb-8">
         <Link href="/roster" className="inline-flex items-center gap-2 text-[9px] sm:text-[10px] font-black uppercase tracking-widest text-carbon hover:text-midnight transition-colors px-3 py-1.5 sm:px-4 sm:py-2 bg-white/50 backdrop-blur-md rounded-full border border-black/5 hover:border-black/10">
           <ArrowLeft className="w-3.5 h-3.5 sm:w-4 sm:h-4" /> Back to Roster
         </Link>
       </div>
 
-      {/* --- MAIN DASHBOARD SPLIT LAYOUT --- */}
       <div className="flex flex-col lg:flex-row gap-6 sm:gap-8 lg:gap-12 items-start">
 
-        {/* =========================================
-            LEFT COLUMN: PROFILE CARD & NAVIGATION
-            ========================================= */}
+        {/* LEFT COLUMN */}
         <div className="w-full lg:w-[35%] lg:max-w-[400px] flex flex-col gap-4 sm:gap-6 lg:sticky lg:top-32">
           
-          {/* PROFILE CARD */}
           <motion.div 
             initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
             className="bg-midnight rounded-[2rem] sm:rounded-[2.5rem] p-6 sm:p-8 relative overflow-hidden shadow-2xl"
@@ -179,23 +165,20 @@ export default function ClientDashboard() {
             </div>
           </motion.div>
 
-          {/* DESKTOP VERTICAL / MOBILE HORIZONTAL TABS */}
           <div className="flex lg:flex-col items-stretch gap-2 overflow-x-auto lg:overflow-visible no-scrollbar pb-1 lg:pb-0 -mx-4 px-4 sm:mx-0 sm:px-0">
             <TabButton icon={<User className="w-3.5 h-3.5 sm:w-4 sm:h-4" />} label="Profile Info" isActive={activeTab === "profile"} onClick={() => setActiveTab("profile")} />
             <TabButton icon={<Calendar className="w-3.5 h-3.5 sm:w-4 sm:h-4" />} label="My Bookings" isActive={activeTab === "bookings"} onClick={() => setActiveTab("bookings")} />
           </div>
         </div>
 
-        {/* =========================================
-            RIGHT COLUMN: DYNAMIC CONTENT PANEL
-            ========================================= */}
+        {/* RIGHT COLUMN - FIXED HEIGHT TO PREVENT TWITCH */}
         <div className="w-full lg:flex-1">
-          <div className="bg-white/80 backdrop-blur-xl border border-black/5 rounded-[2rem] sm:rounded-[2.5rem] p-5 sm:p-8 lg:p-10 shadow-[0_20px_60px_rgba(0,0,0,0.05)] min-h-[400px] lg:min-h-[500px]">
+          <div className="bg-white/80 backdrop-blur-xl border border-black/5 rounded-[2rem] sm:rounded-[2.5rem] p-5 sm:p-8 lg:p-10 shadow-[0_20px_60px_rgba(0,0,0,0.05)] h-[650px] lg:h-[700px] overflow-y-auto no-scrollbar relative">
             <AnimatePresence mode="wait">
               
               {/* --- PROFILE TAB --- */}
               {activeTab === "profile" && (
-                <motion.div key="profile" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }}>
+                <motion.div key="profile" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.2 }}>
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 sm:mb-8 pb-5 sm:pb-6 border-b border-black/5">
                     <div>
                       <h2 className="text-xl sm:text-2xl lg:text-3xl font-black tracking-tight text-midnight">Personal Details</h2>
@@ -219,13 +202,26 @@ export default function ClientDashboard() {
                   </div>
 
                   {!isEditing ? (
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 lg:gap-x-12 gap-y-6 sm:gap-y-10">
-                      <InfoField icon={<User className="w-4 h-4 sm:w-5 sm:h-5" />} label="Full Name" value={userData.name} />
-                      <InfoField icon={<Mail className="w-4 h-4 sm:w-5 sm:h-5" />} label="Email Address" value={userData.email} />
-                      <InfoField icon={<Calendar className="w-4 h-4 sm:w-5 sm:h-5" />} label="Birthdate" value={userData.birthdate || "Not provided"} />
-                      <InfoField icon={<Building2 className="w-4 h-4 sm:w-5 sm:h-5" />} label="Organization" value={userData.organization || "Not provided"} />
-                      <InfoField icon={<MapPin className="w-4 h-4 sm:w-5 sm:h-5" />} label="Address" value={userData.address || "Not provided"} className="md:col-span-2" />
-                    </div>
+                    <>
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 lg:gap-x-12 gap-y-6 sm:gap-y-10">
+                        <InfoField icon={<User className="w-4 h-4 sm:w-5 sm:h-5" />} label="Full Name" value={userData.name} />
+                        <InfoField icon={<Mail className="w-4 h-4 sm:w-5 sm:h-5" />} label="Email Address" value={userData.email} />
+                        <InfoField icon={<Calendar className="w-4 h-4 sm:w-5 sm:h-5" />} label="Birthdate" value={userData.birthdate || "Not provided"} />
+                        <InfoField icon={<Building2 className="w-4 h-4 sm:w-5 sm:h-5" />} label="Organization" value={userData.organization || "Not provided"} />
+                        <InfoField icon={<MapPin className="w-4 h-4 sm:w-5 sm:h-5" />} label="Address" value={userData.address || "Not provided"} className="md:col-span-2" />
+                      </div>
+
+                      {/* --- ADDED SECURITY BLOCK HERE --- */}
+                      <div className="mt-8 pt-8 border-t border-black/5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                          <h3 className="text-sm font-black text-midnight">Password & Security</h3>
+                          <p className="text-[10px] sm:text-xs font-medium text-carbon mt-1 max-w-xs">Keep your account secure by updating your password regularly.</p>
+                        </div>
+                        <button className="bg-black/5 hover:bg-black/10 text-midnight px-5 py-2.5 rounded-full font-black uppercase tracking-widest text-[9px] transition-colors shrink-0 flex items-center justify-center gap-2">
+                          <Key className="w-3.5 h-3.5" /> Change Password
+                        </button>
+                      </div>
+                    </>
                   ) : (
                     <form onSubmit={handleSave} className="space-y-6 sm:space-y-8">
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-8">
@@ -293,7 +289,7 @@ export default function ClientDashboard() {
 
               {/* --- BOOKINGS TAB --- */}
               {activeTab === "bookings" && (
-                <motion.div key="bookings" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }}>
+                <motion.div key="bookings" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.2 }}>
                    <div className="mb-6 sm:mb-8 pb-5 sm:pb-6 border-b border-black/5">
                       <h2 className="text-xl sm:text-2xl lg:text-3xl font-black tracking-tight text-midnight">My Bookings</h2>
                       <p className="text-[10px] sm:text-xs lg:text-sm font-medium text-carbon mt-1">Track your talent requests and confirmed events.</p>
@@ -336,7 +332,6 @@ export default function ClientDashboard() {
                   )}
                 </motion.div>
               )}
-
             </AnimatePresence>
           </div>
         </div>
