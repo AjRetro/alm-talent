@@ -69,17 +69,25 @@ model User {
   isVerified   Boolean   @default(false) 
   
   // NEW FIELDS FOR CLIENT DASHBOARD
-  organization String?
-  address      String?
-  birthdate    String?
+  organization  String?
+  address       String?
+  birthdate     String?
+  firstName     String?
+  lastName      String?
+  middleName    String?
+  lifetimeSpend Float   @default(0)
 
   createdAt    DateTime  @default(now())
   updatedAt    DateTime  @updatedAt
+  
+  isDeleted    Boolean   @default(false)
+  deletedAt    DateTime?
 
   talentProfile  Talent?
   clientBookings Booking[]     @relation("Client")
   reviews        Review[]      @relation("ReviewAuthor")
   sentMessages   ChatMessage[] @relation("Sender")
+  partnerMessages PartnerMessage[]
   createdEvents  Event[]
   chatRooms      ChatRoom[]
   partnerships   Partnership[]
@@ -101,14 +109,14 @@ model Talent {
   createdAt      DateTime  @default(now())
   updatedAt      DateTime  @updatedAt
 
-  user           User            @relation(fields: [userId], references: [id], onDelete: Cascade)
-  images         TalentImage[]
-  bookings       Booking[]       @relation("Talent")
-  ledgers        Ledger[]
-  deliverables   Deliverable[]
-  bids           Bid[]
-  chatRooms      ChatRoom[]
-  reviews        Review[]
+  user             User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  images           TalentImage[]
+  bookings         Booking[]         @relation("Talent")
+  ledgers          Ledger[]
+  deliverables     Deliverable[]
+  bids             Bid[]
+  chatRooms        ChatRoom[]
+  reviews          Review[]
   leaderboardEntry LeaderboardEntry?
 }
 
@@ -122,22 +130,22 @@ model TalentImage {
 }
 
 model Event {
-  id          String      @id @default(cuid())
-  name        String
-  location    String?
-  date        DateTime
-  status      EventStatus @default(CONFIRMED)
-  details     String?
-  createdBy   String
-  createdAt   DateTime    @default(now())
-  updatedAt   DateTime    @updatedAt
+  id         String      @id @default(cuid())
+  name       String
+  location   String?
+  date       DateTime
+  status     EventStatus @default(CONFIRMED)
+  details    String?
+  createdBy  String
+  createdAt  DateTime    @default(now())
+  updatedAt  DateTime    @updatedAt
 
-  creator     User          @relation(fields: [createdBy], references: [id])
-  bookings    Booking[]
-  ledgers     Ledger[]
+  creator      User          @relation(fields: [createdBy], references: [id], onDelete: Cascade)
+  bookings     Booking[]
+  ledgers      Ledger[]
   deliverables Deliverable[]
-  tags        EventTag[]
-  bids        Bid[]
+  tags         EventTag[]
+  bids         Bid[]
 }
 
 model EventTag {
@@ -153,7 +161,7 @@ model Booking {
   id        String   @id @default(cuid())
   clientId  String
   talentId  String
-  eventId   String
+  eventId   String?
   date      DateTime
   location  String?
   details   String?
@@ -161,27 +169,29 @@ model Booking {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  client User    @relation("Client", fields: [clientId], references: [id])
-  talent Talent  @relation("Talent", fields: [talentId], references: [id])
-  event  Event   @relation(fields: [eventId], references: [id])
+  // ADDED CASCADES
+  client User   @relation("Client", fields: [clientId], references: [id], onDelete: Cascade)
+  talent Talent @relation("Talent", fields: [talentId], references: [id], onDelete: Cascade)
+  event  Event? @relation(fields: [eventId], references: [id], onDelete: SetNull) 
 }
 
 model Ledger {
-  id              String       @id @default(cuid())
-  eventId         String
-  talentId        String
-  grossAmount     Float
-  agencyPercent   Float        @default(20)
-  agencyAmount    Float
-  netPool         Float
-  talentShare     Float
-  talentPayout    Float
-  status          PayoutStatus @default(PROCESSING)
-  createdAt       DateTime     @default(now())
-  updatedAt       DateTime     @updatedAt
+  id            String       @id @default(cuid())
+  eventId       String
+  talentId      String
+  grossAmount   Float
+  agencyPercent Float        @default(20)
+  agencyAmount  Float
+  netPool       Float
+  talentShare   Float
+  talentPayout  Float
+  status        PayoutStatus @default(PROCESSING)
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
 
-  event  Event  @relation(fields: [eventId], references: [id])
-  talent Talent @relation(fields: [talentId], references: [id])
+  // ADDED CASCADES
+  event  Event  @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  talent Talent @relation(fields: [talentId], references: [id], onDelete: Cascade)
 }
 
 model Deliverable {
@@ -190,13 +200,16 @@ model Deliverable {
   talentId    String
   link        String?
   attachments String[]
-  status      ReportStatus @default(AWAITING_DATA)
-  feedback    String?
-  submittedAt DateTime     @default(now())
-  reviewedAt  DateTime?
+  status           ReportStatus @default(AWAITING_DATA)
+  feedback         String?
+  isFeatured       Boolean      @default(false)
+  featuredHeadline String?
+  submittedAt      DateTime     @default(now())
+  reviewedAt       DateTime?
 
-  event  Event  @relation(fields: [eventId], references: [id])
-  talent Talent @relation(fields: [talentId], references: [id])
+  // ADDED CASCADES
+  event  Event  @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  talent Talent @relation(fields: [talentId], references: [id], onDelete: Cascade)
 }
 
 model Bid {
@@ -207,8 +220,9 @@ model Bid {
   status    BidStatus @default(PENDING)
   createdAt DateTime  @default(now())
 
-  event  Event  @relation(fields: [eventId], references: [id])
-  talent Talent @relation(fields: [talentId], references: [id])
+  // ADDED CASCADES
+  event  Event  @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  talent Talent @relation(fields: [talentId], references: [id], onDelete: Cascade)
 }
 
 model Review {
@@ -219,20 +233,22 @@ model Review {
   text      String
   createdAt DateTime @default(now())
 
-  author User   @relation("ReviewAuthor", fields: [authorId], references: [id])
-  talent Talent @relation(fields: [talentId], references: [id])
+  // ADDED CASCADES
+  author User   @relation("ReviewAuthor", fields: [authorId], references: [id], onDelete: Cascade)
+  talent Talent @relation(fields: [talentId], references: [id], onDelete: Cascade)
 }
 
 model ChatRoom {
-  id        String        @id @default(cuid())
+  id        String   @id @default(cuid())
   clientId  String
   talentId  String
-  createdAt DateTime      @default(now())
-  updatedAt DateTime      @updatedAt
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
-  client    User          @relation(fields: [clientId], references: [id])
-  talent    Talent        @relation(fields: [talentId], references: [id])
-  messages  ChatMessage[]
+  // ADDED CASCADES
+  client   User          @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  talent   Talent        @relation(fields: [talentId], references: [id], onDelete: Cascade)
+  messages ChatMessage[]
 }
 
 model ChatMessage {
@@ -244,7 +260,7 @@ model ChatMessage {
   createdAt  DateTime @default(now())
 
   room   ChatRoom @relation(fields: [roomId], references: [id], onDelete: Cascade)
-  sender User     @relation("Sender", fields: [senderId], references: [id])
+  sender User     @relation("Sender", fields: [senderId], references: [id], onDelete: Cascade)
 }
 
 model Partnership {
@@ -258,7 +274,31 @@ model Partnership {
   status        ProposalStatus @default(SUBMITTED)
   submittedAt   DateTime       @default(now())
 
-  client User @relation(fields: [clientId], references: [id])
+  client User @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  room   PartnerRoom?
+}
+
+model PartnerRoom {
+  id            String   @id @default(cuid())
+  partnershipId String   @unique
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  partnership Partnership      @relation(fields: [partnershipId], references: [id], onDelete: Cascade)
+  messages    PartnerMessage[]
+}
+
+model PartnerMessage {
+  id        String   @id @default(cuid())
+  roomId    String
+  senderId  String
+  text      String?
+  fileUrl   String?
+  fileName  String?
+  createdAt DateTime @default(now())
+
+  room   PartnerRoom @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  sender User        @relation(fields: [senderId], references: [id])
 }
 
 model LeaderboardEntry {
@@ -267,7 +307,7 @@ model LeaderboardEntry {
   score    Float  @default(0)
   rank     Int?
 
-  talent Talent @relation(fields: [talentId], references: [id])
+  talent Talent @relation(fields: [talentId], references: [id], onDelete: Cascade)
 }
 
 model VerificationCode {

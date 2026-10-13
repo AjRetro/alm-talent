@@ -7,8 +7,13 @@ import "./globals.css";
 import { AnimatedBackground } from "@/components/atoms/AnimatedBackground";
 import FloatingChat from "@/components/organisms/FloatingChat";
 
-// 2. Import the Providers wrapper you created in the app folder
+// 2. Import the Providers wrapper
 import { Providers } from "./Providers";
+
+// 3. THE FIX: Import VisibilityWrapper with curly braces!
+import { VisibilityWrapper } from "@/components/layouts/VisibilityWrapper";
+
+import { Toaster } from "sonner";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -33,11 +38,12 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-frost text-midnight relative overflow-x-hidden">
         
-        {/* 3. Wrap everything inside Providers */}
+        {/* Wrap everything inside Providers */}
         <Providers>
           
           {/* The Global 3D Background - locked behind all content (-z-50) */}
@@ -50,11 +56,14 @@ export default function RootLayout({
             {children}
           </main>
           
-          {/* Global Floating Chat Bubble */}
-          <FloatingChat />
+          {/* Global Floating Chat Bubble - Safely hidden on Admin routes */}
+          <VisibilityWrapper>
+            <FloatingChat />
+          </VisibilityWrapper>
           
         </Providers>
 
+        <Toaster position="top-center" richColors theme="system" />
       </body>
     </html>
   );

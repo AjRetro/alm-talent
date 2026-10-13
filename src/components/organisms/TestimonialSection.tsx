@@ -1,49 +1,66 @@
 // src/components/organisms/TestimonialSection.tsx
 "use client";
 
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { Star, Quote } from "lucide-react";
 
-// Placeholder Reviews
-const testimonials = [
+export interface TestimonialItem {
+  id: string | number;
+  quote: string;
+  name: string;
+  role: string;
+  brand: string;
+  rating?: number;
+}
+
+// Prepared Curated Visionary Reviews (ready for future database connection)
+export const DEFAULT_TESTIMONIALS: TestimonialItem[] = [
   {
     id: 1,
     quote: "ALM Agency provided the perfect hosts for our annual tech summit. Professional, engaging, and absolutely flawless execution.",
     name: "Sarah Jenkins",
     role: "Event Director",
-    brand: "Global Tech Summit"
+    brand: "Global Tech Summit",
+    rating: 5
   },
   {
     id: 2,
     quote: "The models we booked for our runway launch were stunning and incredibly easy to work with. The escrow system gave us total peace of mind.",
     name: "David Chen",
     role: "Creative Lead",
-    brand: "Luxe Fashion Week"
+    brand: "Luxe Fashion Week",
+    rating: 5
   },
   {
     id: 3,
     quote: "Finding reliable influencers used to be a headache. ALM's vetted roster means we only get the best. Highly recommended.",
     name: "Elena Rodriguez",
     role: "Marketing VP",
-    brand: "Aura Cosmetics"
+    brand: "Aura Cosmetics",
+    rating: 5
   },
   {
     id: 4,
     quote: "The dancers brought an unbelievable energy to our festival mainstage. The crowd was blown away. We're definitely booking again.",
     name: "Marcus Thorne",
     role: "Festival Organizer",
-    brand: "Neon Sound"
+    brand: "Neon Sound",
+    rating: 5
   },
   {
     id: 5,
     quote: "Top-tier talent and a completely frictionless booking process. ALM Agency is now our exclusive partner for corporate events.",
     name: "Olivia Vance",
     role: "Head of PR",
-    brand: "Apex Enterprises"
+    brand: "Apex Enterprises",
+    rating: 5
   }
 ];
 
-export default function TestimonialSection() {
+export default function TestimonialSection({ initialItems }: { initialItems?: TestimonialItem[] }) {
+  // Prepared for database wiring: uses initialItems if passed, otherwise default testimonials
+  const [items] = useState<TestimonialItem[]>(initialItems || DEFAULT_TESTIMONIALS);
   return (
     <section className="relative z-20 py-24 w-full overflow-hidden bg-[#fafafa] border-t border-black/5">
       <div className="max-w-7xl mx-auto px-6 lg:px-12 mb-12">
@@ -70,7 +87,7 @@ export default function TestimonialSection() {
         <div className="flex w-max animate-marquee hover:[animation-play-state:paused] gap-6 px-3">
           
           {/* We render the list twice to create the infinite scrolling loop */}
-          {[...testimonials, ...testimonials].map((testimonial, idx) => (
+          {[...items, ...items].map((testimonial, idx) => (
             <div 
               key={`${testimonial.id}-${idx}`}
               className="w-[300px] md:w-[400px] flex-shrink-0 bg-white rounded-3xl p-8 border border-black/5 shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col cursor-grab active:cursor-grabbing"

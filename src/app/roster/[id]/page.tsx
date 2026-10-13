@@ -5,13 +5,15 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
-import { useParams } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import { DateRange } from "react-day-picker";
 import { 
   ArrowLeft, Star, CalendarCheck, CheckCircle2, Share2, Sparkles, ArrowRight, 
-  Mail, Globe, Music, Quote, X, ThumbsUp
+  Mail, Globe, Music, Quote, X, ThumbsUp, Loader2, Send
 } from "lucide-react"; 
-import { placeholderData } from "@/lib/dummy-data";
+import { useSession } from "next-auth/react";
+import { getRoster, getTalentDetail, submitReview, requestBooking } from "@/actions/roster";
+import { toast } from "sonner";
 
 // --- ATOMS & MOLECULES ---
 import { AnimatedBackground } from "@/components/atoms/AnimatedBackground";
@@ -19,17 +21,115 @@ import { TalentCard } from "@/components/molecules/TalentCard";
 import DateTimePicker from "@/components/molecules/DateTimePicker"; 
 
 export default function TalentProfilePage() {
+  const { data: session } = useSession();
+  const userId = (session?.user as any)?.id;
+
   const [mounted, setMounted] = useState(false);
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [bookingDateRange, setBookingDateRange] = useState<DateRange | undefined>(undefined);
-  const [activeReviewFilter, setActiveReviewFilter] = useState("Top Reviews"); 
+  const [talents, setTalents] = useState<any[]>([]);
+  const [extendedInfo, setExtendedInfo] = useState<any>(null);
   
+  const [reviewText, setReviewText] = useState("");
+  const [reviewRating, setReviewRating] = useState(5);
+  const [isSubmittingReview, setIsSubmittingReview] = useState(false);
+
+  const [selectedImage, setSelectedImage] = useState<string | null>(null);
+
+  const [isLoading, setIsLoading] = useState(true);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
+  
+  const [bookingDateRange, setBookingDateRange] = useState<DateRange | undefined>(undefined);
+  const [startTime, setStartTime] = useState("");
+  const [endTime, setEndTime] = useState("");
+  const [eventName, setEventName] = useState("");
+  const [eventLocation, setEventLocation] = useState("");
+  const [description, setDescription] = useState("");
+  const [isSubmittingBooking, setIsSubmittingBooking] = useState(false);
+  const [activeReviewFilter, setActiveReviewFilter] = useState("Top Reviews"); 
+
   const params = useParams();
+  const router = useRouter();
   const talentId = params?.id as string;
 
   useEffect(() => {
     setMounted(true);
-  }, []);
+    async function loadTalents() {
+      const res = await getRoster();
+      if (res.success && res.data) {
+        setTalents(res.data);
+      }
+      if (talentId) {
+        const detailRes = await getTalentDetail(talentId);
+        if (detailRes.success) {
+          setExtendedInfo(detailRes.data);
+        }
+      }
+      setIsLoading(false);
+    }
+    loadTalents();
+  }, [talentId]);
+
+  const handleReviewSubmit = async () => {
+    if (!reviewText.trim() || !userId) return;
+    setIsSubmittingReview(true);
+    const res = await submitReview(extendedInfo?.talentId, userId, reviewRating, reviewText);
+    if (res.success) {
+      toast.success("Review submitted successfully!");
+      setReviewText("");
+      setReviewRating(5);
+      // reload details
+      const detailRes = await getTalentDetail(talentId);
+      if (detailRes.success) setExtendedInfo(detailRes.data);
+    } else {
+      toast.error(res.error || "Failed to submit review.");
+    }
+    setIsSubmittingReview(false);
+  };
+
+  const handleBookingSubmit = async () => {
+    if (!eventName || !eventLocation || !description || !bookingDateRange?.from || !bookingDateRange?.to || !startTime || !endTime) {
+      toast.error("Please fill all required fields (including start/end dates and times).");
+      return;
+    }
+    if (!userId) return;
+    setIsSubmittingBooking(true);
+    
+    const formattedDescription = `**Event Dates:** ${bookingDateRange.from.toLocaleDateString()} to ${bookingDateRange.to.toLocaleDateString()}
+**Event Times:** ${startTime} to ${endTime}
+
+${description}`;
+
+    const res = await requestBooking({
+      clientId: userId,
+      talentProfileId: extendedInfo?.talentId,
+      eventName,
+      eventDate: bookingDateRange.from,
+      eventLocation,
+      description: formattedDescription
+    });
+
+    if (res.success) {
+      toast.success("Booking requested successfully! You can track it in your Dashboard.");
+      setIsModalOpen(false);
+      setEventName("");
+      setEventLocation("");
+      setDescription("");
+      setStartTime("");
+      setEndTime("");
+      setBookingDateRange(undefined);
+    } else {
+      toast.error(res.error || "Failed to request booking.");
+    }
+    setIsSubmittingBooking(false);
+  };
+
+  const openBookingModal = () => {
+    if (!userId) {
+      setIsAuthModalOpen(true);
+    } else {
+      setIsModalOpen(true);
+    }
+  };
 
   useEffect(() => {
     if (isModalOpen) {
@@ -44,7 +144,15 @@ export default function TalentProfilePage() {
 
   if (!mounted) return null;
 
-  const talent = placeholderData.find((t) => t.id.toString() === talentId);
+  if (isLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-[#fafafa]">
+        <Loader2 className="w-8 h-8 animate-spin text-midnight" />
+      </div>
+    );
+  }
+
+  const talent = talents.find((t) => t.id === talentId || t.id.toString() === talentId);
 
   if (!talent) {
     return (
@@ -56,64 +164,20 @@ export default function TalentProfilePage() {
     );
   }
 
-  const recommendedTalents = placeholderData
+  const recommendedTalents = talents
     .filter((t) => t.category === talent.category && t.id.toString() !== talentId)
     .slice(0, 2);
 
-  const hasTwitter = Math.random() > 0.3;
-  const hasFacebook = Math.random() > 0.5;
-  const hasPortfolio = Math.random() > 0.4;
-  
-  const extendedInfo = {
-    bio: `${talent.name} is a premier talent in the ALM Agency network. Known for exceptional professionalism and a commanding presence, they have elevated high-profile campaigns and exclusive events across the region. With a track record of ${talent.rating} stars over dozens of bookings, they bring unparalleled energy to every project.`,
-    completedEvents: Math.floor(Math.random() * 150) + 20,
-    socials: {
-      email: `booking.${talent.name.split(' ')[0].toLowerCase()}@almagency.com`,
-      instagram: `@${talent.name.replace(/\s+/g, '').toLowerCase()}`,
-      tiktok: `@${talent.name.replace(/\s+/g, '').toLowerCase()}_official`,
-      twitter: hasTwitter ? `@${talent.name.split(' ')[0]}X` : null,
-      facebook: hasFacebook ? `${talent.name} Official` : null,
-      portfolio: hasPortfolio ? `${talent.name.replace(/\s+/g, '').toLowerCase()}.com` : null,
-    },
-    gallery: [
-      { url: talent.image, width: 800, height: 1000 },
-      { url: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80", width: 800, height: 1200 },
-      { url: "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=800&q=80", width: 800, height: 600 },
-      { url: "https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&w=800&q=80", width: 800, height: 900 }
-    ],
-    reviews: [
-      {
-        id: 1,
-        author: "Vogue Manila",
-        role: "Editorial Team",
-        rating: 5,
-        date: "March 2026",
-        helpful: 24,
-        text: `Working with ${talent.name.split(' ')[0]} was an absolute dream. Extremely professional, punctual, and brought an incredible energy to the set that elevated the entire production.`
-      },
-      {
-        id: 2,
-        author: "TechSummit 2025",
-        role: "Event Organizers",
-        rating: 4,
-        date: "November 2025",
-        helpful: 8,
-        text: `Highly recommended! Articulate and truly captured the audience's attention from start to finish. Minor delays in initial communication, but flawless execution on the actual event day.`
-      },
-      {
-        id: 3,
-        author: "Apex Productions",
-        role: "Casting Director",
-        rating: 5,
-        date: "August 2025",
-        helpful: 12,
-        text: `A true professional. Followed the brief perfectly and required almost zero direction. The final output exceeded our client's expectations.`
-      }
-    ]
+  const info = extendedInfo || {
+    bio: "",
+    completedEvents: 0,
+    socials: {},
+    gallery: [],
+    reviews: []
   };
 
   const reviewFilters = ["Top Reviews", "Newest", "5 Stars", "4 Stars"];
-  const filteredReviews = [...extendedInfo.reviews]
+  const filteredReviews = [...info.reviews]
     .filter(review => {
       if (activeReviewFilter === "5 Stars") return review.rating === 5;
       if (activeReviewFilter === "4 Stars") return review.rating === 4;
@@ -172,7 +236,7 @@ export default function TalentProfilePage() {
                     <Star className="w-3.5 h-3.5 text-yellow-400 fill-current" /> {talent.rating} Rating
                   </div>
                   <div className="flex items-center gap-1.5 text-white/90 text-xs lg:text-sm font-bold bg-white/10 backdrop-blur-md px-3 lg:px-4 py-2 rounded-xl border border-white/10">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" /> {extendedInfo.completedEvents} Bookings
+                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" /> {info.completedEvents} Bookings
                   </div>
                 </div>
               </motion.div>
@@ -191,7 +255,7 @@ export default function TalentProfilePage() {
                   <p className="text-4xl font-black text-midnight tracking-tighter">{talent.rate}<span className="text-sm text-carbon uppercase tracking-widest">/day</span></p>
                 </div>
                 <button 
-                  onClick={() => setIsModalOpen(true)}
+                  onClick={openBookingModal}
                   className="bg-midnight text-white px-8 py-4 rounded-full font-black uppercase tracking-widest text-[10px] hover:shadow-xl hover:scale-105 transition-all flex items-center justify-center gap-2"
                 >
                   <CalendarCheck className="w-4 h-4" /> Request Booking
@@ -204,17 +268,25 @@ export default function TalentProfilePage() {
               {/* About Section */}
               <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }} className="mb-12 lg:mb-16">
                 <h3 className="text-xl lg:text-2xl font-black tracking-tighter text-midnight mb-4 lg:mb-6">About {talent.name.split(' ')[0]}</h3>
-                <p className="text-carbon font-medium leading-relaxed text-base lg:text-lg mb-6 lg:mb-8">
-                  {extendedInfo.bio}
+                <p className="text-carbon font-medium leading-relaxed text-base lg:text-lg mb-6 lg:mb-8 whitespace-pre-wrap">
+                  {info.bio}
                 </p>
 
                 <div className="flex flex-wrap gap-2 lg:gap-3">
-                  <SocialPill icon={<Mail className="w-3.5 h-3.5 lg:w-4 lg:h-4" />} text={extendedInfo.socials.email} href={`mailto:${extendedInfo.socials.email}`} primary />
-                  {extendedInfo.socials.instagram && <SocialPill icon={<InstagramIcon className="w-3.5 h-3.5 lg:w-4 lg:h-4" />} text={extendedInfo.socials.instagram} />}
-                  {extendedInfo.socials.tiktok && <SocialPill icon={<Music className="w-3.5 h-3.5 lg:w-4 lg:h-4" />} text={extendedInfo.socials.tiktok} />}
-                  {extendedInfo.socials.twitter && <SocialPill icon={<TwitterIcon className="w-3.5 h-3.5 lg:w-4 lg:h-4" />} text={extendedInfo.socials.twitter} />}
-                  {extendedInfo.socials.facebook && <SocialPill icon={<FacebookIcon className="w-3.5 h-3.5 lg:w-4 lg:h-4" />} text={extendedInfo.socials.facebook} />}
-                  {extendedInfo.socials.portfolio && <SocialPill icon={<Globe className="w-3.5 h-3.5 lg:w-4 lg:h-4" />} text={extendedInfo.socials.portfolio} />}
+                  <SocialPill 
+                    icon={<Mail className="w-3.5 h-3.5 lg:w-4 lg:h-4" />} 
+                    text={info.socials.email} 
+                    onClick={() => {
+                      navigator.clipboard.writeText(info.socials.email);
+                      toast.success("Email copied to clipboard!");
+                    }}
+                    primary 
+                  />
+                  {info.socials.instagram && <SocialPill icon={<InstagramIcon className="w-3.5 h-3.5 lg:w-4 lg:h-4" />} text={info.socials.instagram} href={info.socials.instagram.startsWith('http') ? info.socials.instagram : `https://instagram.com/${info.socials.instagram.replace('@', '')}`} />}
+                  {info.socials.tiktok && <SocialPill icon={<Music className="w-3.5 h-3.5 lg:w-4 lg:h-4" />} text={info.socials.tiktok} href={info.socials.tiktok.startsWith('http') ? info.socials.tiktok : `https://tiktok.com/@${info.socials.tiktok.replace('@', '')}`} />}
+                  {info.socials.twitter && <SocialPill icon={<TwitterIcon className="w-3.5 h-3.5 lg:w-4 lg:h-4" />} text={info.socials.twitter} href={info.socials.twitter.startsWith('http') ? info.socials.twitter : `https://twitter.com/${info.socials.twitter.replace('@', '')}`} />}
+                  {info.socials.facebook && <SocialPill icon={<FacebookIcon className="w-3.5 h-3.5 lg:w-4 lg:h-4" />} text={info.socials.facebook} href={info.socials.facebook.startsWith('http') ? info.socials.facebook : `https://facebook.com/${info.socials.facebook}`} />}
+                  {info.socials.portfolio && <SocialPill icon={<Globe className="w-3.5 h-3.5 lg:w-4 lg:h-4" />} text={info.socials.portfolio} href={info.socials.portfolio.startsWith('http') ? info.socials.portfolio : `https://${info.socials.portfolio}`} />}
                 </div>
               </motion.div>
 
@@ -222,12 +294,16 @@ export default function TalentProfilePage() {
               <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 }} className="mb-12 lg:mb-16">
                 <div className="flex items-center justify-between mb-6 lg:mb-8">
                   <h3 className="text-xl lg:text-2xl font-black tracking-tighter text-midnight">Gallery</h3>
-                  <span className="text-[10px] font-bold uppercase tracking-widest text-carbon">{extendedInfo.gallery.length} Images</span>
+                  <span className="text-[10px] font-bold uppercase tracking-widest text-carbon">{info.gallery?.length || 0} Images</span>
                 </div>
                 
                 <div className="columns-1 sm:columns-2 gap-3 lg:gap-4 space-y-3 lg:space-y-4">
-                  {extendedInfo.gallery.map((img, index) => (
-                    <div key={index} className="break-inside-avoid relative rounded-3xl lg:rounded-[2rem] overflow-hidden group shadow-sm bg-black/5">
+                  {info.gallery?.map((img: any, index: number) => (
+                    <div 
+                      key={index} 
+                      className="break-inside-avoid relative rounded-3xl lg:rounded-[2rem] overflow-hidden group shadow-sm bg-black/5 cursor-pointer"
+                      onClick={() => setSelectedImage(img.url)}
+                    >
                       <Image 
                         src={img.url} 
                         alt={`${talent.name} Portfolio ${index + 1}`} 
@@ -267,6 +343,33 @@ export default function TalentProfilePage() {
                     ))}
                   </div>
                 </div>
+                {userId && (
+                  <div className="bg-white border border-black/5 p-5 lg:p-8 rounded-3xl lg:rounded-[2rem] shadow-sm mb-8">
+                    <h4 className="text-sm font-black uppercase tracking-widest text-midnight mb-4">Leave a Review</h4>
+                    <div className="flex items-center gap-2 mb-4">
+                      {[1, 2, 3, 4, 5].map((star) => (
+                        <button key={star} onClick={() => setReviewRating(star)}>
+                          <Star className={`w-5 h-5 ${reviewRating >= star ? "text-yellow-400 fill-current" : "text-black/10"}`} />
+                        </button>
+                      ))}
+                    </div>
+                    <textarea 
+                      value={reviewText}
+                      onChange={(e) => setReviewText(e.target.value)}
+                      placeholder="Share your experience working with this talent..." 
+                      className="w-full bg-[#fafafa] border border-black/10 rounded-xl px-4 py-3 text-sm font-medium text-midnight focus:outline-none focus:border-midnight transition-colors resize-none mb-4"
+                      rows={3}
+                    />
+                    <button 
+                      onClick={handleReviewSubmit}
+                      disabled={isSubmittingReview || !reviewText.trim()}
+                      className="bg-midnight text-white px-6 py-2.5 rounded-full font-black uppercase tracking-widest text-[10px] hover:bg-carbon disabled:opacity-50 transition-colors flex items-center gap-2"
+                    >
+                      {isSubmittingReview ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
+                      Submit Review
+                    </button>
+                  </div>
+                )}
 
                 <div className="space-y-3 lg:space-y-4">
                   <AnimatePresence mode="popLayout">
@@ -367,7 +470,7 @@ export default function TalentProfilePage() {
         {/* MIDDLE: Centered Button */}
         <div className="flex-shrink-0">
           <button 
-            onClick={() => setIsModalOpen(true)}
+            onClick={openBookingModal}
             className="bg-midnight text-white px-8 py-3.5 rounded-full font-black uppercase tracking-widest text-[10px] shadow-lg active:scale-95 transition-transform"
           >
             Book Now
@@ -378,6 +481,45 @@ export default function TalentProfilePage() {
         <div className="flex-1"></div>
         
       </div>
+
+      {/* =========================================
+          LIGHTBOX MODAL
+          ========================================= */}
+      <AnimatePresence>
+        {selectedImage && (
+          <div className="fixed inset-0 z-[110] flex items-center justify-center p-4">
+            <motion.div 
+              initial={{ opacity: 0 }} 
+              animate={{ opacity: 1 }} 
+              exit={{ opacity: 0 }} 
+              onClick={() => setSelectedImage(null)} 
+              className="absolute inset-0 bg-black/90 backdrop-blur-sm cursor-pointer" 
+            />
+            
+            <button 
+              onClick={() => setSelectedImage(null)} 
+              className="absolute top-6 right-6 w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors z-20"
+            >
+              <X className="w-6 h-6" />
+            </button>
+
+            <motion.div 
+              initial={{ opacity: 0, scale: 0.95 }} 
+              animate={{ opacity: 1, scale: 1 }} 
+              exit={{ opacity: 0, scale: 0.95 }} 
+              className="relative z-10 max-w-5xl w-full max-h-[90vh] flex items-center justify-center"
+            >
+              <Image 
+                src={selectedImage} 
+                alt="Enlarged view" 
+                width={1200}
+                height={1200}
+                className="max-w-full max-h-[90vh] object-contain rounded-lg"
+              />
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
 
       {/* =========================================
           BOOKING REQUEST MODAL
@@ -414,26 +556,37 @@ export default function TalentProfilePage() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 lg:gap-5">
                   <div className="space-y-1.5 lg:space-y-2">
                     <label className="text-[9px] lg:text-[10px] font-black uppercase tracking-widest text-midnight pl-1">Event Name</label>
-                    <input type="text" placeholder="e.g. Manila Fashion Week" className="w-full bg-[#fafafa] border border-black/10 rounded-xl lg:rounded-2xl px-4 py-3 lg:py-3.5 text-xs lg:text-sm font-medium text-midnight focus:outline-none focus:border-midnight transition-colors" />
+                    <input type="text" value={eventName} onChange={e => setEventName(e.target.value)} placeholder="e.g. Manila Fashion Week" className="w-full bg-[#fafafa] border border-black/10 rounded-xl lg:rounded-2xl px-4 py-3 lg:py-3.5 text-xs lg:text-sm font-medium text-midnight focus:outline-none focus:border-midnight transition-colors" />
                   </div>
                   <div className="space-y-1.5 lg:space-y-2">
-                    <label className="text-[9px] lg:text-[10px] font-black uppercase tracking-widest text-midnight pl-1">Event Date</label>
+                    <label className="text-[9px] lg:text-[10px] font-black uppercase tracking-widest text-midnight pl-1">Event Date (Start - End)</label>
                     <DateTimePicker 
-                      placeholder="Select date(s)..." 
+                      placeholder="Select start & end date..." 
                       onChange={(val) => setBookingDateRange(val as DateRange)} 
                       className="w-full [&>button]:w-full [&>button]:bg-[#fafafa] [&>button]:border [&>button]:border-black/10 [&>button]:rounded-xl lg:[&>button]:rounded-2xl [&>button]:px-4 [&>button]:py-3 lg:[&>button]:py-3.5 [&>button]:text-xs lg:[&>button]:text-sm [&>button]:font-medium [&>button]:text-midnight focus:[&>button]:border-midnight focus:[&>button]:outline-none transition-colors"
                     />
                   </div>
                 </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 lg:gap-5">
+                  <div className="space-y-1.5 lg:space-y-2">
+                    <label className="text-[9px] lg:text-[10px] font-black uppercase tracking-widest text-midnight pl-1">Start Time</label>
+                    <input type="time" value={startTime} onChange={e => setStartTime(e.target.value)} className="w-full bg-[#fafafa] border border-black/10 rounded-xl lg:rounded-2xl px-4 py-3 lg:py-3.5 text-xs lg:text-sm font-medium text-midnight focus:outline-none focus:border-midnight transition-colors" />
+                  </div>
+                  <div className="space-y-1.5 lg:space-y-2">
+                    <label className="text-[9px] lg:text-[10px] font-black uppercase tracking-widest text-midnight pl-1">End Time</label>
+                    <input type="time" value={endTime} onChange={e => setEndTime(e.target.value)} className="w-full bg-[#fafafa] border border-black/10 rounded-xl lg:rounded-2xl px-4 py-3 lg:py-3.5 text-xs lg:text-sm font-medium text-midnight focus:outline-none focus:border-midnight transition-colors" />
+                  </div>
+                </div>
                 
                 <div className="space-y-1.5 lg:space-y-2">
-                  <label className="text-[9px] lg:text-[10px] font-black uppercase tracking-widest text-midnight pl-1">Event Location</label>
-                  <input type="text" placeholder="e.g. BGC, Metro Manila" className="w-full bg-[#fafafa] border border-black/10 rounded-xl lg:rounded-2xl px-4 py-3 lg:py-3.5 text-xs lg:text-sm font-medium text-midnight focus:outline-none focus:border-midnight transition-colors" />
+                  <label className="text-[9px] lg:text-[10px] font-black uppercase tracking-widest text-midnight pl-1">Venue (Location)</label>
+                  <input type="text" value={eventLocation} onChange={e => setEventLocation(e.target.value)} placeholder="e.g. BGC, Metro Manila" className="w-full bg-[#fafafa] border border-black/10 rounded-xl lg:rounded-2xl px-4 py-3 lg:py-3.5 text-xs lg:text-sm font-medium text-midnight focus:outline-none focus:border-midnight transition-colors" />
                 </div>
 
                 <div className="space-y-1.5 lg:space-y-2">
                   <label className="text-[9px] lg:text-[10px] font-black uppercase tracking-widest text-midnight pl-1">Description</label>
-                  <textarea rows={4} placeholder="Describe the event, the role expected, and any specific requirements..." className="w-full bg-[#fafafa] border border-black/10 rounded-xl lg:rounded-2xl px-4 py-3 lg:py-3.5 text-xs lg:text-sm font-medium text-midnight focus:outline-none focus:border-midnight transition-colors resize-none"></textarea>
+                  <textarea rows={4} value={description} onChange={e => setDescription(e.target.value)} placeholder="Describe the event, the role expected, and any specific requirements..." className="w-full bg-[#fafafa] border border-black/10 rounded-xl lg:rounded-2xl px-4 py-3 lg:py-3.5 text-xs lg:text-sm font-medium text-midnight focus:outline-none focus:border-midnight transition-colors resize-none"></textarea>
                 </div>
               </div>
 
@@ -442,8 +595,45 @@ export default function TalentProfilePage() {
                   <p className="text-[9px] lg:text-[10px] font-bold uppercase tracking-widest text-carbon">Base Rate</p>
                   <p className="text-base lg:text-lg font-black text-midnight">{talent.rate}<span className="text-[9px] lg:text-[10px] text-carbon">/day</span></p>
                 </div>
-                <button className="w-full sm:w-auto bg-midnight text-white px-8 py-3.5 lg:py-4 rounded-full font-black uppercase tracking-widest text-[9px] lg:text-[10px] hover:shadow-xl hover:scale-105 transition-all">
+                <button disabled={isSubmittingBooking} onClick={handleBookingSubmit} className="w-full sm:w-auto bg-midnight text-white px-8 py-3.5 lg:py-4 rounded-full font-black uppercase tracking-widest text-[9px] lg:text-[10px] hover:shadow-xl hover:scale-105 disabled:opacity-50 transition-all flex justify-center items-center gap-2">
+                  {isSubmittingBooking && <Loader2 className="w-4 h-4 animate-spin" />}
                   Submit Request
+                </button>
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
+
+      {/* =========================================
+          AUTH MODAL
+          ========================================= */}
+      <AnimatePresence>
+        {isAuthModalOpen && (
+          <div className="fixed inset-0 z-[110] flex items-center justify-center p-4">
+            <motion.div 
+              initial={{ opacity: 0 }} 
+              animate={{ opacity: 1 }} 
+              exit={{ opacity: 0 }} 
+              onClick={() => setIsAuthModalOpen(false)} 
+              className="absolute inset-0 bg-black/40 backdrop-blur-sm cursor-pointer" 
+            />
+            
+            <motion.div 
+              initial={{ opacity: 0, scale: 0.95 }} 
+              animate={{ opacity: 1, scale: 1 }} 
+              exit={{ opacity: 0, scale: 0.95 }} 
+              className="relative z-10 bg-white max-w-sm w-full p-8 rounded-3xl shadow-2xl text-center"
+            >
+              <h3 className="text-xl font-black text-midnight mb-2">Sign In Required</h3>
+              <p className="text-sm text-carbon mb-6">You need to be logged in to book {talent.name.split(' ')[0]}.</p>
+              
+              <div className="flex flex-col gap-3">
+                <Link href="/client/auth" className="bg-midnight text-white px-6 py-3 rounded-full font-black uppercase tracking-widest text-[10px] transition-transform active:scale-95">
+                  Go to Login
+                </Link>
+                <button onClick={() => setIsAuthModalOpen(false)} className="px-6 py-3 rounded-full font-black uppercase tracking-widest text-[10px] text-carbon hover:text-midnight transition-colors">
+                  Cancel
                 </button>
               </div>
             </motion.div>
@@ -457,19 +647,35 @@ export default function TalentProfilePage() {
 /* =========================================
    ANIMATED SOCIAL PILL COMPONENT
    ========================================= */
-function SocialPill({ icon, text, href = "#", primary = false }: { icon: React.ReactNode, text: string, href?: string, primary?: boolean }) {
+function SocialPill({ icon, text, href, onClick, primary = false }: { icon: React.ReactNode, text: string, href?: string, onClick?: () => void, primary?: boolean }) {
+  const className = `flex items-center gap-1.5 lg:gap-2 px-4 lg:px-5 py-2 lg:py-2.5 rounded-full border transition-shadow shadow-sm hover:shadow-md ${
+    primary 
+      ? "bg-midnight text-white border-midnight" 
+      : "bg-white text-midnight border-black/10 hover:border-black/20"
+  }`;
+
+  if (onClick) {
+    return (
+      <motion.button 
+        onClick={onClick}
+        whileHover={{ y: -3, scale: 1.02 }}
+        whileTap={{ scale: 0.98 }}
+        className={className}
+      >
+        {icon}
+        <span className="text-[9px] lg:text-[10px] font-black uppercase tracking-widest">{text}</span>
+      </motion.button>
+    );
+  }
+
   return (
     <motion.a 
-      href={href}
+      href={href || "#"}
       target="_blank"
       rel="noopener noreferrer"
       whileHover={{ y: -3, scale: 1.02 }}
       whileTap={{ scale: 0.98 }}
-      className={`flex items-center gap-1.5 lg:gap-2 px-4 lg:px-5 py-2 lg:py-2.5 rounded-full border transition-shadow shadow-sm hover:shadow-md ${
-        primary 
-          ? "bg-midnight text-white border-midnight" 
-          : "bg-white text-midnight border-black/10 hover:border-black/20"
-      }`}
+      className={className}
     >
       {icon}
       <span className="text-[9px] lg:text-[10px] font-black uppercase tracking-widest">{text}</span>

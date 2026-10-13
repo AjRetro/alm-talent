@@ -1,0 +1,304 @@
+"use client";
+import { toast } from "sonner";
+
+import { useState, useEffect, useMemo } from "react";
+import { useSession } from "next-auth/react";
+import { useRouter } from "next/navigation";
+import { motion, AnimatePresence, Variants } from "framer-motion";
+import { 
+  Trophy, Settings2, ArrowUpRight, Star, 
+  Loader2, CheckCircle2, TrendingUp, Users
+} from "lucide-react";
+import Image from "next/image";
+import { ModuleHeader } from "@/components/organisms/ModuleHeader";
+
+// --- SERVER ACTIONS ---
+import { getTalentBaseMetrics, publishLiveLeaderboard } from "@/actions/leaderboard";
+
+// --- TYPESCRIPT DEFINITIONS ---
+type TalentMetric = {
+  id: string;
+  name: string;
+  role: string;
+  events: number;
+  rating: number;
+  image: string;
+};
+
+// --- ANIMATION VARIANTS ---
+const container: Variants = {
+  hidden: { opacity: 0 },
+  show: { opacity: 1, transition: { staggerChildren: 0.1 } }
+};
+
+const item: Variants = {
+  hidden: { opacity: 0, y: 20 },
+  show: { opacity: 1, y: 0, transition: { type: "spring" as const, stiffness: 300, damping: 24 } }
+};
+
+export default function LeaderboardEnginePage() {
+  const { data: session, status } = useSession();
+  const router = useRouter();
+
+  // --- ROUTE GUARD ---
+  useEffect(() => {
+    if (status === "authenticated" && session?.user) {
+      const role = (session.user as any).role;
+      if (role !== "CEO" && role !== "COMMS_ADMIN") {
+        router.replace("/admin/dashboard");
+      }
+    }
+  }, [status, session, router]);
+
+  // --- STATE ---
+  const [baseTalents, setBaseTalents] = useState<TalentMetric[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [isPublishing, setIsPublishing] = useState(false);
+  const [publishSuccess, setPublishSuccess] = useState(false);
+
+  // Algorithm Weights
+  const [weightEvents, setWeightEvents] = useState(10);
+  const [weightRating, setWeightRating] = useState(500);
+
+  // --- DATA FETCHING ---
+  useEffect(() => {
+    async function loadMetrics() {
+      setIsLoading(true);
+      const res = await getTalentBaseMetrics();
+      if (res.success && res.data) {
+        const mapped = res.data.map((t: any) => ({
+          id: t.id,
+          name: t.user.name,
+          role: t.category || "Talent",
+          events: t._count.bookings || 0,
+          rating: t.rating || 0,
+          image: t.user.image || "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80"
+        }));
+        setBaseTalents(mapped);
+      }
+      setIsLoading(false);
+    }
+    loadMetrics();
+  }, []);
+
+  // --- DYNAMIC CALCULATION ENGINE ---
+  const rankedTalents = useMemo(() => {
+    return baseTalents.map(talent => ({
+      ...talent,
+      // The Core Algorithm
+      score: Math.round((talent.events * weightEvents) + (talent.rating * weightRating))
+    })).sort((a, b) => b.score - a.score);
+  }, [baseTalents, weightEvents, weightRating]);
+
+  // --- PUBLISH HANDLER ---
+  const handlePublish = async () => {
+    setIsPublishing(true);
+    
+    // Map to the schema structure required by the database
+    const payload = rankedTalents.map((t, index) => ({
+      talentId: t.id,
+      score: t.score,
+      rank: index + 1 // 1-based ranking
+    }));
+
+    const res = await publishLiveLeaderboard(payload);
+    
+    if (res.success) {
+      setPublishSuccess(true);
+      setTimeout(() => setPublishSuccess(false), 3000); // Hide success message after 3s
+    } else {
+      toast.error("Failed to publish rankings. Check connection.");
+    }
+    setIsPublishing(false);
+  };
+
+  return (
+    <motion.div variants={container} initial="hidden" animate="show" className="flex flex-col gap-6 relative pb-10">
+      
+      {/* =========================================
+          HEADER 
+          ========================================= */}
+      <ModuleHeader 
+        icon={<Trophy className="w-5 h-5" />}
+        title="Leaderboard Engine"
+        description="Tune the ranking algorithm and publish live standing updates to the Talent Portal."
+        gradientFrom="from-amber-400"
+        gradientTo="to-yellow-600"
+        shadowColor="shadow-amber-500/20"
+      />
+
+      {isLoading ? (
+        <div className="h-[400px] flex flex-col items-center justify-center bg-white/90 dark:bg-midnight/60 backdrop-blur-md rounded-[2.5rem] border border-black/5 dark:border-white/5">
+          <Loader2 className="w-8 h-8 text-blue-500 animate-spin mb-4" />
+          <p className="text-[10px] font-black uppercase tracking-widest text-carbon dark:text-white/60">Fetching base metrics...</p>
+        </div>
+      ) : (
+        <motion.div variants={item} className="flex flex-col lg:flex-row gap-6">
+          
+          {/* =========================================
+              LEFT COLUMN: SANDBOX & TRACKING
+              ========================================= */}
+          <div className="w-full lg:w-[45%] flex flex-col gap-6">
+            
+            {/* Formula Sandbox */}
+            <div className="bg-white/90 dark:bg-midnight/60 backdrop-blur-xl p-8 rounded-[2.5rem] border border-black/10 dark:border-white/5 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none">
+              <div className="flex items-center gap-2 mb-8">
+                <Settings2 className="w-5 h-5 text-midnight dark:text-white" />
+                <h3 className="text-sm font-black uppercase tracking-widest text-midnight dark:text-white">Formula Sandbox</h3>
+              </div>
+
+              <div className="bg-blue-50 border border-blue-100 rounded-2xl p-5 mb-8 shadow-sm dark:shadow-none">
+                <p className="text-[10px] font-black uppercase tracking-widest text-blue-600 mb-2">Live Algorithm Simulation</p>
+                <p className="font-mono text-sm sm:text-base font-bold text-midnight dark:text-white tracking-tight">
+                  Score = <span className="text-blue-600">(Evt × {weightEvents})</span> + <span className="text-emerald-600">(Rtg × {weightRating})</span>
+                </p>
+              </div>
+
+              <div className="space-y-8">
+                <div>
+                  <div className="flex justify-between items-center mb-3">
+                    <label className="text-[9px] font-black uppercase tracking-widest text-carbon dark:text-white/60">Multiplier: Completed Events</label>
+                    <span className="text-xs font-black text-midnight dark:text-white bg-black/5 dark:bg-white/5 px-2.5 py-1 rounded-md border border-black/5 dark:border-white/5 shadow-inner">{weightEvents}x</span>
+                  </div>
+                  <input 
+                    type="range" min="1" max="100" value={weightEvents} 
+                    onChange={(e) => setWeightEvents(Number(e.target.value))}
+                    className="w-full h-2 bg-black/10 dark:bg-white/10 rounded-lg appearance-none cursor-pointer accent-blue-600 shadow-inner"
+                  />
+                </div>
+                <div>
+                  <div className="flex justify-between items-center mb-3">
+                    <label className="text-[9px] font-black uppercase tracking-widest text-carbon dark:text-white/60">Multiplier: Average Rating</label>
+                    <span className="text-xs font-black text-midnight dark:text-white bg-black/5 dark:bg-white/5 px-2.5 py-1 rounded-md border border-black/5 dark:border-white/5 shadow-inner">{weightRating}x</span>
+                  </div>
+                  <input 
+                    type="range" min="100" max="1000" step="50" value={weightRating} 
+                    onChange={(e) => setWeightRating(Number(e.target.value))}
+                    className="w-full h-2 bg-black/10 dark:bg-white/10 rounded-lg appearance-none cursor-pointer accent-emerald-500 shadow-inner"
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* Base Metrics Tracker */}
+            <div className="bg-white/90 dark:bg-midnight/60 backdrop-blur-xl p-8 rounded-[2.5rem] border border-black/10 dark:border-white/5 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none flex flex-col flex-1">
+              <div className="flex items-center gap-2 mb-6">
+                <TrendingUp className="w-5 h-5 text-midnight dark:text-white" />
+                <h3 className="text-sm font-black uppercase tracking-widest text-midnight dark:text-white">Current Base Metrics</h3>
+              </div>
+              
+              <div className="max-h-[300px] overflow-y-auto custom-scrollbar space-y-4 pr-3">
+                {baseTalents.map(t => (
+                  <div key={t.id} className="flex items-center justify-between py-3 border-b border-black/5 dark:border-white/5 last:border-0 hover:bg-black/[0.02] px-2 rounded-xl transition-colors">
+                    <div>
+                      <p className="text-sm font-black text-midnight dark:text-white">{t.name}</p>
+                      <p className="text-[10px] font-bold uppercase tracking-widest text-carbon dark:text-white/60">{t.role}</p>
+                    </div>
+                    <div className="text-right">
+                      <p className="text-[10px] font-black text-midnight dark:text-white">{t.events} Evt</p>
+                      <p className="text-[10px] font-bold text-amber-500 flex items-center justify-end gap-1"><Star className="w-3 h-3 fill-current" /> {t.rating.toFixed(1)}</p>
+                    </div>
+                    <div className="text-[10px] font-black text-blue-600 bg-blue-50 px-2.5 py-1.5 rounded-lg border border-blue-100 flex items-center gap-1 shadow-sm dark:shadow-none">
+                      Base Data <Users className="w-3 h-3" />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+          </div>
+
+          {/* =========================================
+              RIGHT COLUMN: PODIUM & LIVE PREVIEW
+              ========================================= */}
+          <div className="w-full lg:w-[55%] bg-midnight rounded-[2.5rem] p-8 flex flex-col shadow-[0_20px_40px_rgba(0,0,0,0.2)] relative overflow-hidden border border-black/10 dark:border-white/5/10">
+            
+            {/* Glowing Backdrop */}
+            <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-blue-600/15 rounded-full blur-[100px] pointer-events-none"></div>
+
+            {/* Header & Publish Button */}
+            <div className="flex justify-between items-center mb-12 relative z-10">
+              <span className="bg-white/10 text-white border border-black/10 dark:border-white/5/10 px-4 py-2 rounded-full text-[9px] font-black uppercase tracking-widest flex items-center gap-2 backdrop-blur-md">
+                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Preview Output
+              </span>
+              
+              <button 
+                onClick={handlePublish}
+                disabled={isPublishing || baseTalents.length === 0}
+                className="bg-blue-600 text-white px-6 py-3.5 rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-blue-700 hover:scale-[1.02] active:scale-[0.98] transition-all shadow-xl shadow-blue-600/30 disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
+              >
+                {isPublishing ? <Loader2 className="w-4 h-4 animate-spin" /> : publishSuccess ? <CheckCircle2 className="w-4 h-4 text-emerald-300" /> : <ArrowUpRight className="w-4 h-4" />}
+                {isPublishing ? "Syncing DB..." : publishSuccess ? "Published!" : "Publish to Live"}
+              </button>
+            </div>
+
+            {/* Top 3 Podium */}
+            {rankedTalents.length >= 3 ? (
+              <div className="flex items-end justify-center gap-3 sm:gap-6 h-[260px] mb-12 relative z-10 shrink-0">
+                {/* Rank 2 */}
+                <motion.div layout transition={{ type: "spring", stiffness: 300, damping: 25 }} className="w-[30%] max-w-[140px] flex flex-col items-center">
+                  <div className="w-20 h-20 rounded-full border-4 border-midnight overflow-hidden relative z-10 -mb-4 shadow-xl">
+                    <Image src={rankedTalents[1].image} alt="2nd" fill className="object-cover" />
+                  </div>
+                  <div className="w-full bg-white/5 border border-black/10 dark:border-white/5/10 rounded-t-[1.5rem] pt-8 pb-5 flex flex-col items-center h-[130px] justify-end backdrop-blur-md">
+                    <p className="text-[10px] font-black text-white/50 bg-black/40 w-7 h-7 rounded-full flex items-center justify-center absolute top-2 right-2 border border-black/10 dark:border-white/5/5">#2</p>
+                    <p className="text-xs font-black text-white truncate w-full text-center px-2">{rankedTalents[1].name}</p>
+                    <p className="text-lg font-black text-blue-400 tracking-tighter mt-1">{rankedTalents[1].score}</p>
+                  </div>
+                </motion.div>
+
+                {/* Rank 1 */}
+                <motion.div layout transition={{ type: "spring", stiffness: 300, damping: 25 }} className="w-[35%] max-w-[160px] flex flex-col items-center relative z-20">
+                  <div className="absolute -top-14 text-amber-400 z-20 drop-shadow-[0_0_15px_rgba(251,191,36,0.5)]"><Trophy className="w-12 h-12" /></div>
+                  <div className="w-24 h-24 rounded-full border-4 border-amber-400 overflow-hidden relative z-10 -mb-5 shadow-2xl shadow-amber-500/20">
+                    <Image src={rankedTalents[0].image} alt="1st" fill className="object-cover" />
+                  </div>
+                  <div className="w-full bg-gradient-to-t from-white/10 to-white/5 border border-black/10 dark:border-white/5/20 border-b-0 rounded-t-[2rem] pt-8 pb-6 flex flex-col items-center h-[170px] justify-end backdrop-blur-md shadow-2xl">
+                    <p className="text-sm font-black text-white truncate w-full text-center px-2 drop-shadow-md">{rankedTalents[0].name}</p>
+                    <p className="text-2xl font-black text-amber-400 tracking-tighter mt-1 drop-shadow-[0_0_10px_rgba(251,191,36,0.5)]">{rankedTalents[0].score}</p>
+                  </div>
+                </motion.div>
+
+                {/* Rank 3 */}
+                <motion.div layout transition={{ type: "spring", stiffness: 300, damping: 25 }} className="w-[30%] max-w-[140px] flex flex-col items-center">
+                  <div className="w-20 h-20 rounded-full border-4 border-midnight overflow-hidden relative z-10 -mb-4 shadow-xl">
+                    <Image src={rankedTalents[2].image} alt="3rd" fill className="object-cover" />
+                  </div>
+                  <div className="w-full bg-white/5 border border-black/10 dark:border-white/5/10 rounded-t-[1.5rem] pt-8 pb-5 flex flex-col items-center h-[110px] justify-end backdrop-blur-md">
+                    <p className="text-[10px] font-black text-white/50 bg-black/40 w-7 h-7 rounded-full flex items-center justify-center absolute top-2 right-2 border border-black/10 dark:border-white/5/5">#3</p>
+                    <p className="text-xs font-black text-white truncate w-full text-center px-2">{rankedTalents[2].name}</p>
+                    <p className="text-lg font-black text-orange-400 tracking-tighter mt-1">{rankedTalents[2].score}</p>
+                  </div>
+                </motion.div>
+              </div>
+            ) : (
+              <div className="h-[260px] flex items-center justify-center text-white/40 font-black text-sm mb-12">
+                Need at least 3 talents to render podium.
+              </div>
+            )}
+
+            {/* Rest of the Ranking List */}
+            <div className="flex-1 overflow-y-auto custom-scrollbar space-y-3 relative z-10 pr-3">
+              <AnimatePresence>
+                {rankedTalents.slice(3).map((talent, index) => (
+                  <motion.div 
+                    key={talent.id} layout transition={{ type: "spring", stiffness: 300, damping: 25 }}
+                    className="bg-white/5 border border-black/10 dark:border-white/5/10 rounded-2xl p-5 flex items-center justify-between hover:bg-white/10 transition-colors backdrop-blur-sm shadow-sm dark:shadow-none"
+                  >
+                    <div className="flex items-center gap-5">
+                      <span className="text-[10px] font-black text-white/40 w-4">#{index + 4}</span>
+                      <h4 className="text-sm font-bold text-white">{talent.name}</h4>
+                    </div>
+                    <span className="text-sm font-black text-blue-400 tracking-tight">{talent.score}</span>
+                  </motion.div>
+                ))}
+              </AnimatePresence>
+            </div>
+
+          </div>
+        </motion.div>
+      )}
+
+    </motion.div>
+  );
+}

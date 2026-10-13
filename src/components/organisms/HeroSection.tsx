@@ -6,22 +6,45 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Spotlight } from "@/components/ui/spotlight";
 import { HeroParallax } from "@/components/ui/hero-parallax";
 import { Star, ArrowRight, Sparkles } from "lucide-react";
-import { parallaxTalents } from "@/lib/dummy-data";
+import { getLandingTalents, getLandingStats } from "@/actions/landing";
 
 export default function HeroSection() {
+  const [talents, setTalents] = useState<any[]>([]);
+  const [stats, setStats] = useState<{ talentsCount: string; eventsCount: string; overallRating: string }>({
+    talentsCount: "10+",
+    eventsCount: "9+",
+    overallRating: "5.0"
+  });
+
+  useEffect(() => {
+    async function loadData() {
+      const [data, liveStats] = await Promise.all([
+        getLandingTalents(),
+        getLandingStats()
+      ]);
+      setStats(liveStats);
+      // Shuffle the data
+      const shuffled = [...data].sort(() => 0.5 - Math.random());
+      
+      // Double the data to ensure the parallax has enough items
+      setTalents([...shuffled, ...shuffled].slice(0, 15));
+    }
+    loadData();
+  }, []);
+
   return (
     <div className="relative pb-0 border-b border-black/5 overflow-hidden">
       <Spotlight />
       <HeroParallax 
-        talents={parallaxTalents} 
-        headerContent={<HeroHeaderContent />} 
+        talents={talents.length > 0 ? talents : []} 
+        headerContent={<HeroHeaderContent stats={stats} />} 
       />
       <div className="absolute bottom-0 left-0 w-full h-16 sm:h-32 bg-gradient-to-t from-[#fafafa] to-transparent z-30 pointer-events-none"></div>
     </div>
   );
 }
 
-function HeroHeaderContent() {
+function HeroHeaderContent({ stats }: { stats: { talentsCount: string; eventsCount: string; overallRating: string } }) {
   const phrases = [
     "Welcome to ALM Agency.",
     "Hire Your Extraordinary Talents.",
@@ -83,18 +106,22 @@ function HeroHeaderContent() {
 
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6 }} className="flex flex-wrap items-center gap-6 sm:gap-10 pt-6 sm:pt-8 relative">
         <div>
-          <p className="text-3xl sm:text-4xl font-black text-midnight tracking-tighter drop-shadow-[0_0_15px_rgba(255,255,255,1)]">40+</p>
+          <p className="text-3xl sm:text-4xl font-black text-midnight tracking-tighter drop-shadow-[0_0_15px_rgba(255,255,255,1)]">
+            {stats.talentsCount}
+          </p>
           <p className="text-[9px] sm:text-[10px] uppercase tracking-widest text-midnight/70 font-bold mt-1">Elite Talents</p>
         </div>
         <div className="w-px h-10 bg-black/15 hidden sm:block"></div>
         <div>
-          <p className="text-3xl sm:text-4xl font-black text-midnight tracking-tighter drop-shadow-[0_0_15px_rgba(255,255,255,1)]">150+</p>
+          <p className="text-3xl sm:text-4xl font-black text-midnight tracking-tighter drop-shadow-[0_0_15px_rgba(255,255,255,1)]">
+            {stats.eventsCount}
+          </p>
           <p className="text-[9px] sm:text-[10px] uppercase tracking-widest text-midnight/70 font-bold mt-1">Events Curated</p>
         </div>
         <div className="w-px h-10 bg-black/15 hidden sm:block"></div>
         <div>
           <p className="text-3xl sm:text-4xl font-black text-midnight tracking-tighter flex items-center gap-1.5 drop-shadow-[0_0_15px_rgba(255,255,255,1)]">
-            4.9 <Star className="w-6 h-6 text-yellow-500 fill-current drop-shadow-[0_0_10px_rgba(234,179,8,0.5)] mb-1" />
+            {stats.overallRating} <Star className="w-6 h-6 text-yellow-500 fill-current drop-shadow-[0_0_10px_rgba(234,179,8,0.5)] mb-1" />
           </p>
           <p className="text-[9px] sm:text-[10px] uppercase tracking-widest text-midnight/70 font-bold mt-1">Overall Rating</p>
         </div>

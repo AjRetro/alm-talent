@@ -2,17 +2,42 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import Image from "next/image";
+import { useState, useEffect } from "react";
 import { motion, Variants } from "framer-motion";
-import { Trophy, Award, Crown, Star, ArrowRight } from "lucide-react";
-import { placeholderData } from "@/lib/dummy-data";
+import { Trophy, Award, Crown, Star, ArrowRight, Loader2 } from "lucide-react";
+import { getLandingTalents } from "@/actions/landing";
 
 export default function HallOfFameSection() {
   const [activeCategory, setActiveCategory] = useState("Overall");
   const categories = ["Overall", "Models", "Hosts", "Influencers", "Dancers", "Singers", "Glam Team", "Event Coordination", "Public Speaking"];
+  const [talents, setTalents] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
 
-  const filtered = placeholderData
-    .filter(t => activeCategory === "Overall" || t.category === activeCategory)
+  useEffect(() => {
+    async function load() {
+      const data = await getLandingTalents();
+      setTalents(data);
+      setLoading(false);
+    }
+    load();
+  }, []);
+
+  const normalizeCategory = (cat: string) => {
+    return (cat || "")
+      .toLowerCase()
+      .replace(/s$/, "")
+      .replace(/event /g, "")
+      .replace(/\s+/g, "");
+  };
+
+  const filtered = talents
+    .filter(t => {
+      if (activeCategory === "Overall") return true;
+      const tCat = normalizeCategory(t.category);
+      const targetCat = normalizeCategory(activeCategory);
+      return tCat.includes(targetCat) || targetCat.includes(tCat);
+    })
     .sort((a, b) => b.score - a.score);
 
   const topThree = filtered.slice(0, 3);
@@ -73,27 +98,39 @@ export default function HallOfFameSection() {
           ))}
         </div>
 
-        <div className="flex overflow-x-auto md:overflow-visible no-scrollbar px-6 md:px-0 pb-10 md:pb-20 snap-x snap-mandatory w-full">
-          <div className="flex flex-row md:items-end gap-4 sm:gap-6 lg:gap-10 w-max md:w-full mx-auto perspective-1000 pt-10">
-            {topThree[1] && (
-              <div className="order-2 md:order-1 snap-center w-[260px] sm:w-[280px] md:w-1/3">
-                <PodiumCard talent={topThree[1]} rank={2} themeColor={topThree[1].text} borderColor={topThree[1].border} delay={0.2} />
-              </div>
-            )}
-            {topThree[0] && (
-              <div className="order-1 md:order-2 snap-center w-[260px] sm:w-[280px] md:w-1/3">
-                <PodiumCard talent={topThree[0]} rank={1} isCenter themeColor={topThree[0].text} borderColor={topThree[0].border} delay={0.1} />
-              </div>
-            )}
-            {topThree[2] && (
-              <div className="order-3 md:order-3 snap-center w-[260px] sm:w-[280px] md:w-1/3">
-                <PodiumCard talent={topThree[2]} rank={3} themeColor={topThree[2].text} borderColor={topThree[2].border} delay={0.3} />
-              </div>
-            )}
+        {loading ? (
+          <div className="flex justify-center py-20">
+            <Loader2 className="w-10 h-10 animate-spin text-amber-500" />
           </div>
-        </div>
+        ) : filtered.length === 0 ? (
+          <div className="text-center py-20 px-6">
+            <p className="text-white/40 text-xs sm:text-sm font-semibold uppercase tracking-widest">
+              No verified talents registered in this category yet.
+            </p>
+          </div>
+        ) : (
+          <>
+            <div className="flex overflow-x-auto md:overflow-visible no-scrollbar px-6 md:px-0 pb-10 md:pb-20 snap-x snap-mandatory w-full">
+              <div className="flex flex-row md:items-end gap-4 sm:gap-6 lg:gap-10 w-max md:w-full mx-auto perspective-1000 pt-10">
+                {topThree[1] && (
+                  <div className="order-2 md:order-1 snap-center w-[260px] sm:w-[280px] md:w-1/3">
+                    <PodiumCard talent={topThree[1]} rank={2} themeColor={topThree[1].text} borderColor={topThree[1].border} delay={0.2} />
+                  </div>
+                )}
+                {topThree[0] && (
+                  <div className="order-1 md:order-2 snap-center w-[260px] sm:w-[280px] md:w-1/3">
+                    <PodiumCard talent={topThree[0]} rank={1} isCenter themeColor={topThree[0].text} borderColor={topThree[0].border} delay={0.1} />
+                  </div>
+                )}
+                {topThree[2] && (
+                  <div className="order-3 md:order-3 snap-center w-[260px] sm:w-[280px] md:w-1/3">
+                    <PodiumCard talent={topThree[2]} rank={3} themeColor={topThree[2].text} borderColor={topThree[2].border} delay={0.3} />
+                  </div>
+                )}
+              </div>
+            </div>
 
-        {runnersUp.length > 0 && (
+            {runnersUp.length > 0 && (
           <motion.div 
             variants={containerVariants}
             initial="hidden"
@@ -118,9 +155,13 @@ export default function HallOfFameSection() {
                       </div>
                       
                       <div className={`relative w-10 h-10 sm:w-14 sm:h-14 rounded-full overflow-hidden border-2 border-white/10 shrink-0 shadow-md group-hover:border-white/30 transition-colors`}>
-                        <div className={`w-full h-full bg-gradient-to-br ${talent.color} opacity-80 flex items-center justify-center font-black text-xs sm:text-sm text-midnight`}>
-                          {talent.initials}
-                        </div>
+                        {talent.image ? (
+                          <Image src={talent.image} alt={talent.name} fill sizes="60px" className="object-cover" />
+                        ) : (
+                          <div className={`w-full h-full bg-gradient-to-br ${talent.color} opacity-80 flex items-center justify-center font-black text-xs sm:text-sm text-midnight`}>
+                            {talent.initials}
+                          </div>
+                        )}
                       </div>
                       
                       <div className="flex-1 min-w-0">
@@ -143,6 +184,8 @@ export default function HallOfFameSection() {
               );
             })}
           </motion.div>
+        )}
+        </>
         )}
 
       </div>
@@ -178,7 +221,11 @@ function PodiumCard({ talent, rank, themeColor, borderColor, isCenter = false, d
           {rank === 1 && <div className="absolute -top-10 w-32 h-32 bg-yellow-400/20 rounded-full blur-[40px] pointer-events-none animate-pulse"></div>}
           
           <div className={`relative ${avatarSize} rounded-full ${marginTop} mb-4 md:mb-6 overflow-hidden border-4 ${borderColor} z-20 transition-transform duration-500 group-hover:scale-110 shrink-0 shadow-xl`}>
-            <div className={`w-full h-full bg-gradient-to-br ${talent.color} opacity-90 flex items-center justify-center font-black text-2xl md:text-3xl text-midnight`}>{talent.initials}</div>
+            {talent.image ? (
+              <Image src={talent.image} alt={talent.name} fill sizes="150px" className="object-cover" />
+            ) : (
+              <div className={`w-full h-full bg-gradient-to-br ${talent.color} opacity-90 flex items-center justify-center font-black text-2xl md:text-3xl text-midnight`}>{talent.initials}</div>
+            )}
           </div>
           
           <h3 className={`${nameSize} font-black tracking-tight text-white mb-1.5 z-20 text-center drop-shadow-sm group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-white group-hover:to-white/70 transition-all truncate max-w-full px-2`}>{talent.name}</h3>

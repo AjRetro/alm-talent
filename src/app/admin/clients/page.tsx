@@ -1,0 +1,501 @@
+"use client";
+import { toast } from "sonner";
+
+import { useState, useEffect, useMemo } from "react";
+import { useSession } from "next-auth/react";
+import { useRouter } from "next/navigation";
+import { motion, AnimatePresence, Variants } from "framer-motion";
+import { 
+  Building2, CheckCircle2, ShieldAlert, 
+  Mail, Briefcase, Plus, X, UserPlus, Lock, Building,
+  User, Pencil, Ban, Trash2, MoreHorizontal, Sparkles, Loader2
+} from "lucide-react";
+import Image from "next/image";
+import { FilterSortBar } from "@/components/molecules/FilterSortBar";
+import { ModuleHeader } from "@/components/organisms/ModuleHeader";
+
+// --- SERVER ACTIONS ---
+import { getClients, provisionClient, updateClient, deleteClient, toggleClientStatus } from "@/actions/clients";
+
+// --- TYPESCRIPT DEFINITIONS ---
+type ClientData = {
+  id: string;
+  orgType: string;
+  contact: string;
+  firstName: string;
+  lastName: string;
+  middleName: string;
+  birthdate: string;
+  address: string;
+  email: string;
+  spent: string;
+  status: "Active" | "Pending Verification" | "Suspended" | "Archived";
+  image: string;
+};
+
+// --- ANIMATION VARIANTS ---
+const container: Variants = {
+  hidden: { opacity: 0 },
+  show: { opacity: 1, transition: { staggerChildren: 0.1 } }
+};
+
+const item: Variants = {
+  hidden: { opacity: 0, y: 20 },
+  show: { opacity: 1, y: 0, transition: { type: "spring", stiffness: 300, damping: 24 } }
+};
+
+export default function AdminClientsPage() {
+  const { data: session, status: sessionStatus } = useSession();
+  const router = useRouter();
+
+  // --- ROUTE GUARD ---
+  useEffect(() => {
+    if (sessionStatus === "authenticated" && session?.user) {
+      const role = (session.user as any).role;
+      if (!["CEO", "COMMS_ADMIN", "FINANCE_ADMIN"].includes(role)) {
+        router.replace("/admin/dashboard");
+      }
+    }
+  }, [sessionStatus, session, router]);
+
+  const activeUserId = (session?.user as any)?.id || "";
+
+  // --- STATE ---
+  const [activeTab, setActiveTab] = useState("All");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [sortBy, setSortBy] = useState("contact");
+  const [sortDir, setSortDir] = useState("asc");
+  
+  const [dbClients, setDbClients] = useState<ClientData[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  
+  // Modal State
+  const [isProvisioning, setIsProvisioning] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [editingId, setEditingId] = useState<string | null>(null);
+
+  const [formData, setFormData] = useState({
+    orgType: "",
+    firstName: "",
+    lastName: "",
+    middleName: "",
+    birthdate: "",
+    address: "",
+    email: "",
+    password: ""
+  });
+
+  // --- DATA FETCHING ---
+  const loadClientData = async () => {
+    setIsLoading(true);
+    try {
+      const res = await getClients();
+      if (res.success && res.data) {
+        const mapped: ClientData[] = res.data.map((user: any) => ({
+          id: user.id,
+          orgType: user.organization || "No Organization",
+          contact: user.name,
+          firstName: user.firstName || "",
+          lastName: user.lastName || "",
+          middleName: user.middleName || "",
+          birthdate: user.birthdate || "",
+          address: user.address || "",
+          email: user.email,
+          spent: `₱${(user.lifetimeSpend || 0).toLocaleString()}`,
+          status: user.isVerified ? "Active" : "Suspended",
+          image: user.image || "https://images.unsplash.com/photo-1560179707-f14e90ef3623?auto=format&fit=crop&w=150&q=80"
+        }));
+        setDbClients(mapped);
+      }
+    } catch (error) {
+      console.error("Failed to fetch clients:", error);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    loadClientData();
+  }, []);
+
+  // --- FILTERING ENGINE ---
+  const filteredClients = useMemo(() => {
+    let result = [...dbClients];
+    if (activeTab !== "All") result = result.filter(c => c.status === activeTab);
+    if (searchQuery.trim()) {
+      const q = searchQuery.toLowerCase();
+      result = result.filter(c => c.orgType.toLowerCase().includes(q) || c.contact.toLowerCase().includes(q) || c.email.toLowerCase().includes(q));
+    }
+    result.sort((a, b) => {
+      if (sortBy === "orgType") return sortDir === "asc" ? a.orgType.localeCompare(b.orgType) : b.orgType.localeCompare(a.orgType);
+      if (sortBy === "spent") {
+        const aV = parseFloat(a.spent.replace(/[^0-9.]/g, ""));
+        const bV = parseFloat(b.spent.replace(/[^0-9.]/g, ""));
+        return sortDir === "asc" ? aV - bV : bV - aV;
+      }
+      return sortDir === "asc" ? a.contact.localeCompare(b.contact) : b.contact.localeCompare(a.contact);
+    });
+    return result;
+  }, [dbClients, activeTab, searchQuery, sortBy, sortDir]);
+
+  // --- HANDLERS ---
+  const handleFormChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
+
+  const handleOpenProvisioning = () => {
+    setEditingId(null);
+    setFormData({ orgType: "", firstName: "", lastName: "", middleName: "", birthdate: "", address: "", email: "", password: "" });
+    setIsProvisioning(true);
+  };
+
+  const handleOpenEdit = (client: ClientData) => {
+    setEditingId(client.id);
+    setFormData({
+      orgType: client.orgType,
+      firstName: client.firstName,
+      lastName: client.lastName,
+      middleName: client.middleName,
+      birthdate: client.birthdate,
+      address: client.address,
+      email: client.email,
+      password: ""
+    });
+    setIsProvisioning(true);
+  };
+
+  const submitProvisioning = async () => {
+    if (!formData.orgType || !formData.firstName || !formData.lastName || !formData.email) {
+      toast.error("Please fill in all required fields.");
+      return;
+    }
+
+    setIsSubmitting(true);
+    try {
+      let res;
+      if (editingId) {
+        res = await updateClient(editingId, formData);
+      } else {
+        res = await provisionClient(formData, activeUserId);
+      }
+
+      if (res.success) {
+        await loadClientData();
+        setIsProvisioning(false);
+        setEditingId(null);
+      } else {
+        toast.error(res.error || "Failed to save account.");
+      }
+    } catch (error) {
+      console.error("Provisioning error:", error);
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const handleToggleSuspend = async (clientId: string, currentStatus: "Active" | "Suspended" | "Pending Verification" | "Archived") => {
+    const isActive = currentStatus === "Active";
+    const msg = isActive ? "Suspend this client account?" : "Reactivate this client account?";
+    if (!confirm(msg)) return;
+
+    setIsLoading(true);
+    const res = await toggleClientStatus(clientId, isActive);
+    if (res.success) await loadClientData();
+    else { toast.error("Failed to update status."); setIsLoading(false); }
+  };
+
+  const handleDelete = async (clientId: string) => {
+    if (!confirm("Are you sure you want to PERMANENTLY delete this client? This cannot be undone.")) return;
+    
+    setIsLoading(true);
+    const res = await deleteClient(clientId);
+    if (res.success) await loadClientData();
+    else { toast.error(res.error || "Failed to delete."); setIsLoading(false); }
+  };
+
+  return (
+    <motion.div variants={container} initial="hidden" animate="show" className="flex flex-col gap-6 relative pb-10">
+      
+      {/* =========================================
+          HEADER 
+          ========================================= */}
+      <ModuleHeader 
+        icon={<Briefcase className="w-5 h-5" />}
+        title="Client Roster"
+        description="Provision brand accounts, monitor event organizers, and review lifetime spend."
+        gradientFrom="from-amber-500"
+        gradientTo="to-orange-600"
+        shadowColor="shadow-amber-500/20"
+        actionButtons={
+          <button 
+            onClick={handleOpenProvisioning}
+            className="bg-midnight text-white px-6 py-3.5 rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-carbon hover:scale-[1.02] active:scale-[0.98] transition-all shadow-xl shadow-midnight/20 flex items-center gap-2"
+          >
+            <UserPlus className="w-4 h-4" /> Provision Client
+          </button>
+        }
+      />
+
+
+      {/* =========================================
+          FILTER / SORT BAR
+          ========================================= */}
+      <motion.div variants={item}>
+        <FilterSortBar
+          searchQuery={searchQuery}
+          onSearchChange={setSearchQuery}
+          searchPlaceholder="Search brand or contact name..."
+          tabs={["All", "Active", "Suspended"]}
+          activeTab={activeTab}
+          onTabChange={setActiveTab}
+          sortOptions={[
+            { label: "Contact Name", value: "contact" },
+            { label: "Org Type", value: "orgType" },
+            { label: "Lifetime Spend", value: "spent" },
+          ]}
+          sortValue={sortBy}
+          sortDir={sortDir as any}
+          onSortChange={(v, d) => { setSortBy(v); setSortDir(d); }}
+          accentClass="focus:ring-amber-500/20 focus:border-amber-300"
+        />
+      </motion.div>
+
+      {/* =========================================
+          CLIENTS TABLE
+          ========================================= */}
+      <motion.div variants={item} className="bg-white/90 dark:bg-midnight/60 backdrop-blur-xl rounded-[2.5rem] border border-black/10 dark:border-white/5 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none overflow-hidden relative min-h-[400px]">
+        {isLoading && (
+          <div className="absolute inset-0 bg-white/60 dark:bg-midnight/80 backdrop-blur-sm z-20 flex items-center justify-center">
+            <Loader2 className="w-8 h-8 text-blue-500 animate-spin" />
+          </div>
+        )}
+
+        <div className="overflow-x-auto custom-scrollbar">
+          <table className="w-full text-left border-collapse min-w-[800px]">
+            <thead className="bg-black/[0.02] dark:bg-white/[0.02] backdrop-blur-md">
+              <tr className="border-b border-black/10 dark:border-white/5">
+                <th className="px-8 py-5 text-[10px] font-black uppercase tracking-widest text-carbon dark:text-white/60 whitespace-nowrap w-2/5">Organization Type</th>
+                <th className="px-6 py-5 text-[10px] font-black uppercase tracking-widest text-carbon dark:text-white/60 whitespace-nowrap w-1/5">Primary Contact</th>
+                <th className="px-6 py-5 text-[10px] font-black uppercase tracking-widest text-carbon dark:text-white/60 whitespace-nowrap w-1/5">Total Lifetime Spend</th>
+                <th className="px-6 py-5 text-[10px] font-black uppercase tracking-widest text-carbon dark:text-white/60 whitespace-nowrap w-1/5">Account Status</th>
+                <th className="px-8 py-5 text-[10px] font-black uppercase tracking-widest text-carbon dark:text-white/60 text-right whitespace-nowrap w-[140px]">Manage</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-black/5">
+              {filteredClients.map((client) => (
+                <tr key={client.id} className="hover:bg-black/[0.02] dark:hover:bg-white/[0.02] transition-colors group">
+                  
+                  {/* Brand Profile */}
+                  <td className="px-8 py-4 overflow-hidden">
+                    <div className="flex items-center gap-4">
+                      <div className="w-10 h-10 rounded-full overflow-hidden border border-black/10 dark:border-white/5 relative shrink-0 bg-black/5 dark:bg-white/5 flex items-center justify-center shadow-sm dark:shadow-none">
+                        {client.image ? (
+                          <Image src={client.image} alt={client.orgType} fill className="object-cover" />
+                        ) : (
+                          <Building2 className="w-4 h-4 text-carbon dark:text-white/60" />
+                        )}
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <p className="text-sm font-black text-midnight dark:text-white group-hover:text-blue-600 transition-colors truncate">{client.orgType}</p>
+                      </div>
+                    </div>
+                  </td>
+
+                  {/* Contact Info */}
+                  <td className="px-6 py-4">
+                    <p className="text-sm font-bold text-midnight dark:text-white truncate">{client.contact}</p>
+                    <div className="flex items-center gap-1.5 text-[10px] font-bold text-carbon dark:text-white/60 mt-0.5 truncate">
+                      <Mail className="w-3 h-3 shrink-0" /> {client.email}
+                    </div>
+                  </td>
+
+                  {/* Spend Metric */}
+                  <td className="px-6 py-4">
+                    <p className="text-sm font-black text-midnight dark:text-white truncate">{client.spent}</p>
+                  </td>
+
+                  {/* Status Badge */}
+                  <td className="px-6 py-4">
+                    <StatusBadge status={client.status} />
+                  </td>
+
+                  {/* HOVER ACTIONS */}
+                  <td className="px-8 py-4">
+                    <div className="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                      <button onClick={() => handleOpenEdit(client)} className="w-8 h-8 rounded-lg bg-white dark:bg-midnight/40 border border-black/10 dark:border-white/5 text-blue-600 flex items-center justify-center hover:bg-blue-50 hover:border-blue-200 transition-all shadow-sm dark:shadow-none" title="Edit Profile">
+                        <Pencil className="w-3.5 h-3.5" />
+                      </button>
+                      <button onClick={() => handleToggleSuspend(client.id, client.status)} className="w-8 h-8 rounded-lg bg-white dark:bg-midnight/40 border border-black/10 dark:border-white/5 text-amber-600 flex items-center justify-center hover:bg-amber-50 hover:border-amber-200 transition-all shadow-sm dark:shadow-none" title={client.status === 'Active' ? "Suspend Account" : "Reactivate"}>
+                        <Ban className="w-3.5 h-3.5" />
+                      </button>
+                      <button onClick={() => handleDelete(client.id)} className="w-8 h-8 rounded-lg bg-white dark:bg-midnight/40 border border-black/10 dark:border-white/5 text-rose-600 flex items-center justify-center hover:bg-rose-50 hover:border-rose-200 transition-all shadow-sm dark:shadow-none" title="Delete Account">
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                    {/* Fallback for mobile/non-hover */}
+                    <button className="w-8 h-8 rounded-full bg-black/5 flex items-center justify-center text-midnight dark:text-white md:hidden ml-auto">
+                      <MoreHorizontal className="w-4 h-4" />
+                    </button>
+                  </td>
+
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          
+          {!isLoading && filteredClients.length === 0 && (
+            <div className="p-12 text-center">
+              <div className="w-16 h-16 bg-black/5 dark:bg-white/5 rounded-full flex items-center justify-center mx-auto mb-4">
+                <Building2 className="w-6 h-6 text-carbon dark:text-white/60" />
+              </div>
+              <p className="text-sm font-black text-midnight dark:text-white">No Clients Found</p>
+              <p className="text-[10px] font-bold text-carbon dark:text-white/60 mt-1 uppercase tracking-widest">Adjust filters or provision a new account</p>
+            </div>
+          )}
+        </div>
+      </motion.div>
+
+      {/* =========================================
+          PROVISION CLIENT OVERLAY MODULE 
+          ========================================= */}
+      <AnimatePresence>
+        {isProvisioning && (
+          <>
+            <motion.div 
+              initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+              onClick={() => setIsProvisioning(false)}
+              className="fixed inset-0 bg-midnight/40 backdrop-blur-sm z-50 rounded-3xl"
+            />
+            <motion.div 
+              initial={{ x: "100%", opacity: 0 }} animate={{ x: 0, opacity: 1 }} exit={{ x: "100%", opacity: 0 }}
+              transition={{ type: "spring", damping: 25, stiffness: 200 }}
+              className="fixed top-4 bottom-4 right-4 w-full max-w-md bg-white dark:bg-midnight/40 rounded-[2.5rem] shadow-2xl z-50 flex flex-col border border-black/10 dark:border-white/5/50 overflow-hidden"
+            >
+              <div className="p-8 bg-gradient-to-br from-[#f8fafc] to-white border-b border-black/5 dark:border-white/5 flex justify-between items-start shrink-0">
+                <div>
+                  <span className={`${editingId ? 'bg-amber-50 text-amber-600 border-amber-200' : 'bg-blue-50 text-blue-600 border-blue-100'} px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest mb-3 inline-flex items-center gap-1.5 shadow-sm dark:shadow-none border`}>
+                    {editingId ? <Pencil className="w-3 h-3" /> : <Sparkles className="w-3 h-3" />}
+                    {editingId ? "Edit Client" : "Partner Access"}
+                  </span>
+                  <h2 className="text-2xl font-black text-midnight dark:text-white tracking-tight">
+                    {editingId ? "Edit Client" : "Provision Client"}
+                  </h2>
+                </div>
+                <button onClick={() => setIsProvisioning(false)} className="w-8 h-8 rounded-full bg-black/5 dark:bg-white/5 flex items-center justify-center hover:bg-black/10 dark:bg-white/10 transition-colors">
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+
+              <div className="flex-1 overflow-y-auto custom-scrollbar p-8 space-y-6">
+                
+                {/* Organization Details */}
+                <div className="space-y-4">
+                  <div className="grid grid-cols-12 gap-3">
+                    <div className="col-span-5">
+                      <label className="block text-[10px] font-bold text-carbon dark:text-white/60 uppercase tracking-wider mb-2">First Name</label>
+                      <input name="firstName" value={formData.firstName} onChange={handleFormChange} required className="w-full bg-black/5 border border-transparent rounded-xl p-3 text-sm font-bold text-midnight dark:text-white focus:bg-white dark:focus:bg-midnight/60 focus:border-blue-200 focus:ring-4 focus:ring-blue-500/10 transition-all outline-none" />
+                    </div>
+                    <div className="col-span-2">
+                      <label className="block text-[10px] font-bold text-carbon dark:text-white/60 uppercase tracking-wider mb-2">M.I.</label>
+                      <input name="middleName" value={formData.middleName} onChange={handleFormChange} maxLength={2} className="w-full bg-black/5 border border-transparent rounded-xl p-3 text-sm font-bold text-midnight dark:text-white text-center focus:bg-white dark:focus:bg-midnight/60 focus:border-blue-200 focus:ring-4 focus:ring-blue-500/10 transition-all outline-none" />
+                    </div>
+                    <div className="col-span-5">
+                      <label className="block text-[10px] font-bold text-carbon dark:text-white/60 uppercase tracking-wider mb-2">Last Name</label>
+                      <input name="lastName" value={formData.lastName} onChange={handleFormChange} required className="w-full bg-black/5 border border-transparent rounded-xl p-3 text-sm font-bold text-midnight dark:text-white focus:bg-white dark:focus:bg-midnight/60 focus:border-blue-200 focus:ring-4 focus:ring-blue-500/10 transition-all outline-none" />
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-3">
+                    <div>
+                      <label className="text-[9px] font-black uppercase tracking-widest text-carbon dark:text-white/60 block mb-1.5 ml-1">Birthdate</label>
+                      <input type="date" name="birthdate" value={formData.birthdate} onChange={handleFormChange} className="w-full bg-black/5 border border-transparent rounded-xl p-3 text-sm font-bold text-midnight dark:text-white focus:bg-white dark:focus:bg-midnight/60 focus:border-blue-200 focus:ring-4 focus:ring-blue-500/10 transition-all outline-none appearance-none [color-scheme:light] dark:[color-scheme:dark]" />
+                    </div>
+                    <div>
+                      <label className="text-[9px] font-black uppercase tracking-widest text-carbon dark:text-white/60 block mb-1.5 ml-1">Org Type</label>
+                      <div className="relative">
+                        <select name="orgType" value={formData.orgType} onChange={handleFormChange as any} className="w-full bg-black/5 border border-transparent rounded-xl p-3 pl-4 text-sm font-bold text-midnight dark:text-white focus:bg-white dark:focus:bg-midnight/60 focus:border-blue-200 focus:ring-4 focus:ring-blue-500/10 transition-all outline-none shadow-inner appearance-none">
+                          <option value="" disabled className="bg-white dark:bg-midnight text-midnight dark:text-white">Select Org Type</option>
+                          <option value="Corporate" className="bg-white dark:bg-midnight text-midnight dark:text-white">Corporate</option>
+                          <option value="Academic" className="bg-white dark:bg-midnight text-midnight dark:text-white">Academic</option>
+                          <option value="Government" className="bg-white dark:bg-midnight text-midnight dark:text-white">Government</option>
+                          <option value="Independent" className="bg-white dark:bg-midnight text-midnight dark:text-white">Independent</option>
+                          <option value="Not Applicable" className="bg-white dark:bg-midnight text-midnight dark:text-white">Not Applicable</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div>
+                    <label className="text-[9px] font-black uppercase tracking-widest text-carbon dark:text-white/60 block mb-1.5 ml-1">Full Address</label>
+                    <textarea name="address" value={formData.address} onChange={handleFormChange as any} rows={2} required className="w-full bg-black/5 border border-transparent rounded-xl p-3 text-sm font-bold text-midnight dark:text-white focus:bg-white dark:focus:bg-midnight/60 focus:border-blue-200 focus:ring-4 focus:ring-blue-500/10 transition-all outline-none resize-none" />
+                  </div>
+                </div>
+
+                <div className="h-px bg-black/5 dark:bg-white/5 w-full"></div>
+
+                {/* Login Credentials */}
+                <div className="space-y-4">
+                  <div>
+                    <label className="text-[9px] font-black uppercase tracking-widest text-carbon dark:text-white/60 block mb-1.5 ml-1">Email Address</label>
+                    <div className="relative">
+                      <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-carbon dark:text-white/60" />
+                      <input name="email" value={formData.email} onChange={handleFormChange} type="email" placeholder="contact@company.com" className="w-full bg-black/5 dark:bg-white/5 border border-transparent rounded-xl py-3.5 pl-11 pr-4 text-sm font-bold text-midnight dark:text-white focus:bg-white dark:focus:bg-midnight/60 focus:border-blue-200 focus:ring-4 focus:ring-blue-500/10 transition-all outline-none shadow-inner" />
+                    </div>
+                  </div>
+                  <div>
+                    <label className="text-[9px] font-black uppercase tracking-widest text-carbon dark:text-white/60 block mb-1.5 ml-1">{editingId ? "Reset Password (Optional)" : "Temporary Password"}</label>
+                    <div className="relative">
+                      <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-carbon dark:text-white/60" />
+                      <input name="password" value={formData.password} onChange={handleFormChange} type="password" placeholder={editingId ? "Leave blank to keep current" : "••••••••"} className="w-full bg-black/5 dark:bg-white/5 border border-transparent rounded-xl py-3.5 pl-11 pr-4 text-sm font-bold text-midnight dark:text-white focus:bg-white dark:focus:bg-midnight/60 focus:border-blue-200 focus:ring-4 focus:ring-blue-500/10 transition-all outline-none shadow-inner" />
+                    </div>
+                    {!editingId && <p className="text-[9px] font-bold text-carbon/60 mt-1.5 ml-1 leading-relaxed">They will be forced to change this upon first login.</p>}
+                  </div>
+                </div>
+
+              </div>
+
+              {/* Action Footer */}
+              <div className="p-6 bg-white dark:bg-midnight/40 border-t border-black/5 dark:border-white/5 shrink-0">
+                <button 
+                  onClick={submitProvisioning}
+                  disabled={isSubmitting}
+                  className="w-full bg-midnight text-white py-4 rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-carbon hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-2 shadow-xl shadow-midnight/20 disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                  {isSubmitting ? <Loader2 className="w-4 h-4 animate-spin" /> : editingId ? <>Save Changes <Pencil className="w-4 h-4" /></> : <>Create & Dispatch Invite <UserPlus className="w-4 h-4" /></>}
+                </button>
+              </div>
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
+
+    </motion.div>
+  );
+}
+
+// --- SUB-COMPONENTS ---
+function StatusBadge({ status }: { status: ClientData["status"] }) {
+  if (status === "Active") {
+    return (
+      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-600 border border-emerald-100 text-[9px] font-black uppercase tracking-widest shadow-sm dark:shadow-none whitespace-nowrap">
+        <CheckCircle2 className="w-3 h-3" /> Verified
+      </span>
+    );
+  }
+  if (status === "Pending Verification") {
+    return (
+      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-50 text-amber-600 border border-amber-100 text-[9px] font-black uppercase tracking-widest shadow-sm dark:shadow-none relative whitespace-nowrap">
+        <span className="animate-ping absolute left-3 w-2 h-2 rounded-full bg-amber-400 opacity-50"></span>
+        <ShieldAlert className="w-3 h-3 relative z-10" /> Pending KYC
+      </span>
+    );
+  }
+  if (status === "Suspended") {
+    return (
+      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-rose-50 text-rose-600 border border-rose-100 text-[9px] font-black uppercase tracking-widest shadow-sm dark:shadow-none whitespace-nowrap">
+        <Ban className="w-3 h-3" /> Suspended
+      </span>
+    );
+  }
+  return null;
+}

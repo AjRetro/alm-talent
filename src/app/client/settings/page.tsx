@@ -5,23 +5,63 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { 
-  ArrowLeft, SlidersHorizontal, 
-  Save, Download, Trash2, Eye, LayoutTemplate
+  ArrowLeft, Key, 
+  Save, Trash2, Eye, ShieldCheck, ArrowRight, Moon, Sun, Palette
 } from "lucide-react";
+import { deleteAccount, changePassword } from "@/actions/dashboard";
+import { useRouter } from "next/navigation";
 
-type Tab = "appearance" | "data";
+type Tab = "appearance" | "security" | "account";
 
 export default function SettingsPage() {
   const [activeTab, setActiveTab] = useState<Tab>("appearance");
   const [isSaving, setIsSaving] = useState(false);
+  const router = useRouter();
 
-  // Realistic UI Toggles
-  const [reducedMotion, setReducedMotion] = useState(false);
-  const [compactView, setCompactView] = useState(false);
+  // Appearance States
+  const [isDarkMode, setIsDarkMode] = useState(false);
 
-  const handleSave = () => {
+  // Password States
+  const [currentPassword, setCurrentPassword] = useState("");
+  const [newPassword, setNewPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [passError, setPassError] = useState("");
+  const [passSuccess, setPassSuccess] = useState("");
+
+  const handlePasswordSave = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setPassError("");
+    setPassSuccess("");
+    if (newPassword !== confirmPassword) {
+      setPassError("New passwords do not match.");
+      return;
+    }
+    
     setIsSaving(true);
-    setTimeout(() => setIsSaving(false), 1000);
+    
+    const res = await changePassword(currentPassword, newPassword);
+    if (res.error) {
+      setPassError(res.error);
+    } else { 
+      setPassSuccess("Password updated successfully."); 
+      setCurrentPassword(""); 
+      setNewPassword(""); 
+      setConfirmPassword(""); 
+    }
+    
+    setIsSaving(false);
+  };
+
+  const handleDeleteAccount = async () => {
+    if (confirm("Are you sure you want to delete your account? This will archive your account for 30 days before permanent deletion.")) {
+      const res = await deleteAccount();
+      if (res.success) {
+        // Log them out and redirect to home
+        window.location.href = "/api/auth/signout?callbackUrl=/";
+      } else {
+        alert(res.error);
+      }
+    }
   };
 
   return (
@@ -32,15 +72,6 @@ export default function SettingsPage() {
         <Link href="/client/dashboard" className="inline-flex items-center gap-2 text-[9px] sm:text-[10px] font-black uppercase tracking-widest text-carbon hover:text-midnight transition-colors px-3 py-1.5 sm:px-4 sm:py-2 bg-white/50 backdrop-blur-md rounded-full border border-black/5 hover:border-black/10">
           <ArrowLeft className="w-3.5 h-3.5 sm:w-4 sm:h-4" /> Back to Dashboard
         </Link>
-        
-        <button 
-          onClick={handleSave}
-          disabled={isSaving}
-          className="bg-midnight text-white px-6 py-2 sm:px-8 sm:py-2.5 rounded-full font-black uppercase tracking-widest text-[9px] sm:text-[10px] hover:scale-105 transition-all shadow-md flex items-center gap-2 disabled:opacity-50 disabled:hover:scale-100"
-        >
-          {isSaving ? "Saving..." : "Save Changes"}
-          {!isSaving && <Save className="w-3.5 h-3.5" />}
-        </button>
       </div>
 
       <div className="flex flex-col lg:flex-row gap-6 sm:gap-8 lg:gap-12 items-start">
@@ -49,25 +80,31 @@ export default function SettingsPage() {
         <div className="w-full lg:w-[280px] flex flex-row lg:flex-col gap-2 overflow-x-auto lg:overflow-visible no-scrollbar pb-2 lg:pb-0 shrink-0">
           <div className="hidden lg:block mb-6 px-2">
             <h1 className="text-2xl font-black tracking-tight text-midnight">Settings</h1>
-            <p className="text-xs font-medium text-carbon mt-1">Manage your portal experience.</p>
+            <p className="text-xs font-medium text-carbon mt-1">Manage your account security.</p>
           </div>
 
           <TabButton 
-            icon={<Eye className="w-4 h-4" />} 
+            icon={<Palette className="w-4 h-4" />} 
             label="Appearance" 
             isActive={activeTab === "appearance"} 
             onClick={() => setActiveTab("appearance")} 
           />
           <TabButton 
-            icon={<SlidersHorizontal className="w-4 h-4" />} 
-            label="Data & Privacy" 
-            isActive={activeTab === "data"} 
-            onClick={() => setActiveTab("data")} 
+            icon={<Key className="w-4 h-4" />} 
+            label="Security" 
+            isActive={activeTab === "security"} 
+            onClick={() => setActiveTab("security")} 
+          />
+          <TabButton 
+            icon={<ShieldCheck className="w-4 h-4" />} 
+            label="Account Status" 
+            isActive={activeTab === "account"} 
+            onClick={() => setActiveTab("account")} 
           />
         </div>
 
-        {/* Dynamic Content Area - FIXED HEIGHT TO PREVENT TWITCH */}
-        <div className="w-full lg:flex-1 bg-white/80 backdrop-blur-xl border border-black/5 rounded-[2rem] p-6 sm:p-8 lg:p-10 shadow-[0_20px_60px_rgba(0,0,0,0.05)] h-[500px] overflow-y-auto no-scrollbar relative">
+        {/* Dynamic Content Area */}
+        <div className="w-full lg:flex-1 bg-white/80 backdrop-blur-xl border border-black/5 rounded-[2rem] p-6 sm:p-8 lg:p-10 shadow-[0_20px_60px_rgba(0,0,0,0.05)] h-[550px] overflow-y-auto no-scrollbar relative">
           
           <AnimatePresence mode="wait">
             
@@ -75,57 +112,110 @@ export default function SettingsPage() {
             {activeTab === "appearance" && (
               <motion.div key="appearance" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.2 }} className="space-y-8">
                 <div>
-                  <h2 className="text-xl sm:text-2xl font-black tracking-tight text-midnight mb-1">Accessibility</h2>
-                  <p className="text-xs text-carbon">Customize the visual behavior of the portal.</p>
+                  <h2 className="text-xl sm:text-2xl font-black tracking-tight text-midnight mb-1">Appearance</h2>
+                  <p className="text-xs text-carbon">Customize how the portal looks on your device.</p>
                 </div>
                 
                 <div className="space-y-4">
-                  <ToggleRow 
-                    icon={<SlidersHorizontal className="w-5 h-5 text-midnight" />}
-                    title="Reduce UI Motion" 
-                    description="Minimize 3D background animations and page transitions for a simpler visual experience."
-                    isOn={reducedMotion}
-                    onToggle={() => setReducedMotion(!reducedMotion)}
-                  />
-                  <ToggleRow 
-                    icon={<LayoutTemplate className="w-5 h-5 text-midnight" />}
-                    title="Compact Layout" 
-                    description="Decrease spacing between elements to fit more information on the screen."
-                    isOn={compactView}
-                    onToggle={() => setCompactView(!compactView)}
-                  />
-                </div>
-              </motion.div>
-            )}
-
-            {/* DATA TAB */}
-            {activeTab === "data" && (
-              <motion.div key="data" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.2 }} className="space-y-8">
-                <div>
-                  <h2 className="text-xl sm:text-2xl font-black tracking-tight text-midnight mb-1">Account Data</h2>
-                  <p className="text-xs text-carbon">Manage the information you share with ALM Agency.</p>
-                </div>
-
-                <div className="space-y-4">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 border border-black/5 rounded-2xl bg-[#fafafa]/50">
-                    <div>
-                      <h4 className="text-sm font-black text-midnight">Download Booking History</h4>
-                      <p className="text-[10px] font-medium text-carbon mt-1">Export a CSV of all past requests, talent details, and event dates.</p>
+                  <div className="flex items-start sm:items-center justify-between gap-6 p-4 sm:p-5 border border-black/5 rounded-2xl hover:border-black/10 transition-colors bg-[#fafafa]/50">
+                    <div className="flex items-start gap-4">
+                      <div className="w-10 h-10 rounded-xl bg-white border border-black/5 shadow-sm flex items-center justify-center shrink-0 mt-1 sm:mt-0">
+                        {isDarkMode ? <Moon className="w-5 h-5 text-midnight" /> : <Sun className="w-5 h-5 text-midnight" />}
+                      </div>
+                      <div>
+                        <h4 className="text-sm font-black text-midnight">Dark Mode</h4>
+                        <p className="text-[10px] sm:text-xs font-medium text-carbon mt-0.5 leading-relaxed">Toggle a darker color scheme for low-light environments.</p>
+                      </div>
                     </div>
-                    <button className="bg-white border border-black/10 px-4 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-black/5 transition-colors flex items-center justify-center gap-2 shrink-0 shadow-sm">
-                      <Download className="w-3.5 h-3.5" /> Export
+                    
+                    <button 
+                      onClick={() => setIsDarkMode(!isDarkMode)}
+                      className={`relative w-12 h-6 rounded-full transition-colors duration-300 shrink-0 border-2 ${isDarkMode ? "bg-midnight border-midnight" : "bg-black/10 border-transparent"}`}
+                    >
+                      <motion.div 
+                        layout
+                        className="absolute top-[2px] left-[2px] w-4 h-4 bg-white rounded-full shadow-sm"
+                        animate={{ x: isDarkMode ? 24 : 0 }}
+                        transition={{ type: "spring", stiffness: 500, damping: 30 }}
+                      />
                     </button>
                   </div>
                 </div>
+              </motion.div>
+            )}
+            
+            {/* SECURITY TAB */}
+            {activeTab === "security" && (
+              <motion.div key="security" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.2 }} className="space-y-8">
+                <div>
+                  <h2 className="text-xl sm:text-2xl font-black tracking-tight text-midnight mb-1">Change Password</h2>
+                  <p className="text-xs text-carbon">Keep your account secure by updating your password regularly.</p>
+                </div>
+                
+                <form onSubmit={handlePasswordSave} className="space-y-5">
+                  {passError && <div className="text-rose-500 text-xs font-black">{passError}</div>}
+                  {passSuccess && <div className="text-emerald-500 text-xs font-black">{passSuccess}</div>}
+                  
+                  <div className="space-y-1.5">
+                    <label className="text-[9px] font-black uppercase tracking-widest text-midnight pl-1">Current Password</label>
+                    <input 
+                      type="password" 
+                      required
+                      value={currentPassword}
+                      onChange={e => setCurrentPassword(e.target.value)}
+                      className="w-full bg-[#fafafa] border border-black/10 rounded-xl px-4 py-3 text-sm font-medium text-midnight focus:outline-none focus:border-midnight transition-colors shadow-inner" 
+                    />
+                  </div>
+                  <div className="space-y-1.5">
+                    <label className="text-[9px] font-black uppercase tracking-widest text-midnight pl-1">New Password</label>
+                    <input 
+                      type="password" 
+                      required
+                      value={newPassword}
+                      onChange={e => setNewPassword(e.target.value)}
+                      className="w-full bg-[#fafafa] border border-black/10 rounded-xl px-4 py-3 text-sm font-medium text-midnight focus:outline-none focus:border-midnight transition-colors shadow-inner" 
+                    />
+                  </div>
+                  <div className="space-y-1.5">
+                    <label className="text-[9px] font-black uppercase tracking-widest text-midnight pl-1">Confirm New Password</label>
+                    <input 
+                      type="password" 
+                      required
+                      value={confirmPassword}
+                      onChange={e => setConfirmPassword(e.target.value)}
+                      className="w-full bg-[#fafafa] border border-black/10 rounded-xl px-4 py-3 text-sm font-medium text-midnight focus:outline-none focus:border-midnight transition-colors shadow-inner" 
+                    />
+                  </div>
+                  
+                  <div className="pt-4 flex justify-end">
+                    <button type="submit" disabled={isSaving} className="bg-midnight text-white px-8 py-3.5 rounded-full font-black uppercase tracking-widest text-[9px] shadow-lg hover:scale-105 transition-all flex items-center gap-2 disabled:opacity-50 disabled:hover:scale-100">
+                      {isSaving ? "Updating..." : "Update Password"}
+                    </button>
+                  </div>
+                </form>
+              </motion.div>
+            )}
 
-                <div className="pt-6 border-t border-black/5 mt-6">
+            {/* ACCOUNT STATUS TAB */}
+            {activeTab === "account" && (
+              <motion.div key="account" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.2 }} className="space-y-8">
+                <div>
+                  <h2 className="text-xl sm:text-2xl font-black tracking-tight text-midnight mb-1">Account Deletion</h2>
+                  <p className="text-xs text-carbon">Manage the status of your ALM Agency account.</p>
+                </div>
+
+                <div className="pt-2">
                   <div className="bg-rose-50 border border-rose-100 rounded-2xl p-5 sm:p-6">
                     <h3 className="text-base font-black text-rose-600 mb-2">Danger Zone</h3>
-                    <p className="text-[10px] sm:text-xs font-medium text-rose-600/70 mb-4 max-w-sm">
-                      Permanently delete your account and all associated booking data. This action cannot be undone.
+                    <p className="text-[10px] sm:text-xs font-medium text-rose-600/70 mb-4 max-w-md leading-relaxed">
+                      Deleting your account will immediately suspend your access and archive your data. 
+                      Your account will be permanently deleted after 30 days unless you contact support to restore it.
                     </p>
-                    <button className="bg-rose-500 text-white hover:bg-rose-600 w-full sm:w-auto px-6 py-2.5 rounded-full font-black uppercase tracking-widest text-[9px] transition-colors shadow-sm flex items-center justify-center gap-2">
-                      <Trash2 className="w-3.5 h-3.5" /> Delete Account
+                    <button 
+                      onClick={handleDeleteAccount}
+                      className="bg-rose-500 text-white hover:bg-rose-600 w-full sm:w-auto px-6 py-2.5 rounded-full font-black uppercase tracking-widest text-[9px] transition-colors shadow-sm flex items-center justify-center gap-2"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" /> Archive & Delete Account
                     </button>
                   </div>
                 </div>
@@ -153,33 +243,5 @@ function TabButton({ icon, label, isActive, onClick }: { icon: React.ReactNode, 
     >
       {icon} {label}
     </button>
-  );
-}
-
-function ToggleRow({ icon, title, description, isOn, onToggle }: { icon: React.ReactNode, title: string, description: string, isOn: boolean, onToggle: () => void }) {
-  return (
-    <div className="flex items-start sm:items-center justify-between gap-6 p-4 sm:p-5 border border-black/5 rounded-2xl hover:border-black/10 transition-colors bg-[#fafafa]/50">
-      <div className="flex items-start gap-4">
-        <div className="w-10 h-10 rounded-xl bg-white border border-black/5 shadow-sm flex items-center justify-center shrink-0 mt-1 sm:mt-0">
-          {icon}
-        </div>
-        <div>
-          <h4 className="text-sm font-black text-midnight">{title}</h4>
-          <p className="text-[10px] sm:text-xs font-medium text-carbon mt-0.5 leading-relaxed">{description}</p>
-        </div>
-      </div>
-      
-      <button 
-        onClick={onToggle}
-        className={`relative w-12 h-6 rounded-full transition-colors duration-300 shrink-0 border-2 ${isOn ? "bg-midnight border-midnight" : "bg-black/10 border-transparent"}`}
-      >
-        <motion.div 
-          layout
-          className="absolute top-[2px] left-[2px] w-4 h-4 bg-white rounded-full shadow-sm"
-          animate={{ x: isOn ? 24 : 0 }}
-          transition={{ type: "spring", stiffness: 500, damping: 30 }}
-        />
-      </button>
-    </div>
   );
 }

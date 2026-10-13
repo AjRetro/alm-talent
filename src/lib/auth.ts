@@ -50,7 +50,16 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     async session({ session, token }) {
       if (session.user) {
         session.user.id = token.id as string
-        (session.user as any).role = token.role
+        ;(session.user as any).role = token.role
+
+        // Re-fetch latest name from DB so updateSession() reflects name changes
+        try {
+          const freshUser = await prisma.user.findUnique({
+            where: { id: token.id as string },
+            select: { name: true },
+          })
+          if (freshUser?.name) session.user.name = freshUser.name
+        } catch {}
       }
       return session
     },

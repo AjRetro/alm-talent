@@ -1,57 +1,26 @@
 // src/components/organisms/GallerySection.tsx
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { Camera, ArrowUpRight, Sparkles } from "lucide-react";
 
-// Updated data with high-quality Unsplash event photography
-const galleryItems = [
-  { 
-    id: 1, 
-    title: "Manila Fashion Week", 
-    category: "Runway Models", 
-    color: "from-blue-500 to-emerald-400",
-    stats: "12 Talents Deployed",
-    image: "https://images.unsplash.com/photo-1537832816519-689ad163238b?auto=format&fit=crop&w=800&q=80"
-  },
-  { 
-    id: 2, 
-    title: "Global Tech Summit", 
-    category: "Event Hosting", 
-    color: "from-purple-600 to-indigo-600",
-    stats: "5,000+ Attendees",
-    image: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=800&q=80"
-  },
-  { 
-    id: 3, 
-    title: "Midnight Gala Launch", 
-    category: "Glam & Influencers", 
-    color: "from-rose-500 to-orange-400",
-    stats: "Exclusive VIP Event",
-    image: "https://images.unsplash.com/photo-1566737236500-c8ac43014a67?auto=format&fit=crop&w=800&q=80"
-  },
-  { 
-    id: 4, 
-    title: "Neon Sound Festival", 
-    category: "Dancers & Singers", 
-    color: "from-cyan-400 to-blue-600",
-    stats: "Mainstage Performances",
-    image: "https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=800&q=80"
-  },
-  { 
-    id: 5, 
-    title: "Esports Championship", 
-    category: "Coordination", 
-    color: "from-amber-400 to-orange-600",
-    stats: "3-Day Tournament",
-    image: "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=800&q=80"
-  },
-];
+import { getLandingGallery } from "@/actions/landing";
 
 export default function GallerySection() {
   const [hoveredIndex, setHoveredIndex] = useState<number>(0);
+  const [galleryItems, setGalleryItems] = useState<any[]>([]);
+
+  useEffect(() => {
+    async function load() {
+      const data = await getLandingGallery();
+      setGalleryItems(data);
+    }
+    load();
+  }, []);
+
+  if (galleryItems.length === 0) return null;
 
   return (
     <section className="relative z-20 py-24 w-full overflow-hidden bg-white border-b border-black/5">
