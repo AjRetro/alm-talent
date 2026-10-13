@@ -3,6 +3,7 @@
 import { auth } from "@/lib/auth";
 import prisma from "@/lib/prisma";
 import { revalidatePath } from "next/cache";
+import bcrypt from "bcryptjs";
 
 // Fetch the current user's profile and their bookings
 export async function getUserProfile() {
@@ -63,5 +64,87 @@ export async function updateUserProfile(data: { name: string, organization?: str
   } catch (error) {
     console.error("Error updating profile:", error);
     return { error: "Failed to update profile" };
+  }
+}
+
+// Update the user's profile picture
+export async function updateProfilePicture(url: string) {
+  try {
+    const session = await auth();
+    
+    if (!session?.user?.email) {
+      return { error: "Not authenticated" };
+    }
+
+    const updatedUser = await prisma.user.update({
+      where: { email: session.user.email },
+      data: { image: url }
+    });
+
+    revalidatePath("/client/dashboard");
+    return { success: true, user: updatedUser };
+  } catch (error) {
+    console.error("Error updating profile picture:", error);
+    return { error: "Failed to update profile picture" };
+  }
+}
+
+// Soft delete account
+export async function deleteAccount() {
+  try {
+    const session = await auth();
+    
+    if (!session?.user?.email) {
+      return { error: "Not authenticated" };
+    }
+
+    await prisma.user.update({
+      where: { email: session.user.email },
+      data: { 
+        isDeleted: true,
+        deletedAt: new Date()
+      }
+    });
+
+    return { success: true };
+  } catch (error) {
+    console.error("Error deleting account:", error);
+    return { error: "Failed to delete account" };
+  }
+}
+
+// Change user's password
+export async function changePassword(currentPass: string, newPass: string) {
+  try {
+    const session = await auth();
+    
+    if (!session?.user?.email) {
+      return { error: "Not authenticated" };
+    }
+
+    const user = await prisma.user.findUnique({
+      where: { email: session.user.email }
+    });
+
+    if (!user || !user.passwordHash) {
+      return { error: "User not found or uses OAuth" };
+    }
+
+    const isValid = await bcrypt.compare(currentPass, user.passwordHash);
+    if (!isValid) {
+      return { error: "Current password is incorrect" };
+    }
+
+    const newHash = await bcrypt.hash(newPass, 10);
+
+    await prisma.user.update({
+      where: { email: session.user.email },
+      data: { passwordHash: newHash }
+    });
+
+    return { success: true };
+  } catch (error) {
+    console.error("Error changing password:", error);
+    return { error: "Failed to change password" };
   }
 }

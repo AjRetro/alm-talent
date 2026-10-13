@@ -1,4 +1,5 @@
 "use client";
+import { toast } from "sonner";
 
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -13,6 +14,9 @@ type Message = {
   linkText?: string;
 };
 
+import { getClientChatRooms, sendClientMessage } from "@/actions/client-messages";
+import { UploadButton } from "@/utils/uploadthing";
+
 const RECOMMENDED_QUESTIONS = [
   "Where can I see my bookings?",
   "How do I update my profile?",
@@ -25,12 +29,6 @@ const DEFAULT_MESSAGE: Message = {
   text: "Hello! I'm your ALM Concierge. How can I help you today?" 
 };
 
-// Mock data for your booked talents - you will replace this with DB data later
-const BOOKED_TALENTS = [
-  { id: 1, name: "Sarah Jenkins", role: "Keynote Speaker", status: "Approved" },
-  { id: 2, name: "David Chen", role: "Event Host", status: "Confirmed" }
-];
-
 export default function FloatingChat() {
   const { data: session, status } = useSession();
   
@@ -41,6 +39,35 @@ export default function FloatingChat() {
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
+
+  // Talent Chat State
+  const [clientRooms, setClientRooms] = useState<any[]>([]);
+  const [selectedRoomId, setSelectedRoomId] = useState<string | null>(null);
+  const [talentMessageText, setTalentMessageText] = useState("");
+  const [isSendingTalent, setIsSendingTalent] = useState(false);
+  const talentMessagesEndRef = useRef<HTMLDivElement>(null);
+
+  const loadRooms = async (background = false) => {
+    if (status !== "authenticated") return;
+    const userId = (session?.user as any)?.id;
+    if (!userId) return;
+    const res = await getClientChatRooms(userId);
+    if (res.success && res.data) {
+      setClientRooms(res.data);
+    }
+  };
+
+  useEffect(() => {
+    if (isOpen) {
+      loadRooms();
+    }
+  }, [isOpen, status]);
+
+  useEffect(() => {
+    if (selectedRoomId && talentMessagesEndRef.current) {
+      talentMessagesEndRef.current.scrollIntoView({ behavior: "smooth" });
+    }
+  }, [clientRooms, selectedRoomId]);
 
   // Auto-scroll to the newest message
   useEffect(() => {
@@ -68,17 +95,17 @@ export default function FloatingChat() {
   }, []);
 
   // 3. Security: Wipe chat and lock talent tab if user logs out
+  const resetChatMemory = () => {
+    setMessages([DEFAULT_MESSAGE]);
+    localStorage.removeItem("alm_chat_history");
+  };
+
   useEffect(() => {
     if (status === "unauthenticated") {
       resetChatMemory();
       setActiveTab("concierge");
     }
   }, [status]);
-
-  const resetChatMemory = () => {
-    setMessages([DEFAULT_MESSAGE]);
-    localStorage.removeItem("alm_chat_history");
-  };
 
   const saveMessages = (newMessages: Message[]) => {
     setMessages(newMessages);
@@ -125,6 +152,40 @@ export default function FloatingChat() {
       setIsLoading(false);
     }
   };
+
+  const handleSendTalentMessage = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!talentMessageText.trim() || !selectedRoomId || isSendingTalent) return;
+    
+    const userId = (session?.user as any)?.id;
+    if (!userId) return;
+
+    const textToSend = talentMessageText.trim();
+    setTalentMessageText("");
+    setIsSendingTalent(true);
+
+    const res = await sendClientMessage(selectedRoomId, userId, textToSend);
+    if (res.success) {
+      await loadRooms(true);
+    }
+    setIsSendingTalent(false);
+  };
+
+  const handleTalentFileUpload = async (res: any) => {
+    if (!selectedRoomId || !res || res.length === 0) return;
+    const userId = (session?.user as any)?.id;
+    if (!userId) return;
+
+    setIsSendingTalent(true);
+    const fileUrl = res[0].url;
+    const response = await sendClientMessage(selectedRoomId, userId, "📎 Attached File", fileUrl);
+    if (response.success) {
+      await loadRooms(true);
+    }
+    setIsSendingTalent(false);
+  };
+
+  const selectedRoom = clientRooms.find(r => r.id === selectedRoomId);
 
   return (
     <div className="fixed bottom-6 right-6 z-50">
@@ -260,33 +321,132 @@ export default function FloatingChat() {
 
             {/* --- MY TALENTS TAB --- */}
             {activeTab === "talents" && (
-              <div className="flex-1 bg-[#fafafa] p-5 flex flex-col h-full">
-                <div className="mb-4">
-                  <h4 className="text-[10px] font-black text-carbon uppercase tracking-widest">Active Connections</h4>
-                  <p className="text-xs text-carbon mt-1">Directly message talents you have successfully booked.</p>
-                </div>
+              <div className="flex-1 bg-[#fafafa] flex flex-col h-full overflow-hidden">
+                {!selectedRoomId ? (
+                  <div className="p-5 flex-1 overflow-y-auto no-scrollbar">
+                    <div className="mb-4">
+                      <h4 className="text-[10px] font-black text-carbon uppercase tracking-widest">Active Connections</h4>
+                      <p className="text-xs text-carbon mt-1">Directly message talents you have booked.</p>
+                    </div>
 
-                <div className="space-y-3 flex-1 overflow-y-auto no-scrollbar">
-                  {BOOKED_TALENTS.map(talent => (
-                    <div key={talent.id} className="bg-white border border-black/5 rounded-2xl p-4 flex items-center justify-between hover:border-black/10 transition-colors shadow-sm cursor-pointer group">
-                      <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-full bg-midnight flex items-center justify-center text-white font-black text-sm">
-                          {talent.name.charAt(0)}
-                        </div>
-                        <div>
-                          <h5 className="text-sm font-black text-midnight">{talent.name}</h5>
-                          <div className="flex items-center gap-1.5 mt-0.5">
-                            <ShieldCheck size={10} className="text-emerald-500" />
-                            <span className="text-[9px] font-bold text-emerald-600 uppercase tracking-widest">{talent.status}</span>
+                    <div className="space-y-3">
+                      {clientRooms.length === 0 ? (
+                        <p className="text-xs text-carbon">You have no active talent connections.</p>
+                      ) : (
+                        clientRooms.map(room => (
+                          <div 
+                            key={room.id} 
+                            onClick={() => setSelectedRoomId(room.id)}
+                            className="bg-white border border-black/5 rounded-2xl p-4 flex items-center justify-between hover:border-black/10 transition-colors shadow-sm cursor-pointer group"
+                          >
+                            <div className="flex items-center gap-3">
+                              <div className="w-10 h-10 rounded-full bg-midnight flex items-center justify-center text-white font-black text-sm">
+                                {(room.talent.user?.name || 'T').charAt(0)}
+                              </div>
+                              <div>
+                                <h5 className="text-sm font-black text-midnight">{room.talent.user?.name || 'Talent'}</h5>
+                                <div className="flex items-center gap-1.5 mt-0.5">
+                                  {room.isAccepted ? (
+                                    <>
+                                      <ShieldCheck size={10} className="text-emerald-500" />
+                                      <span className="text-[9px] font-bold text-emerald-600 uppercase tracking-widest">Confirmed</span>
+                                    </>
+                                  ) : (
+                                    <>
+                                      <div className="w-2 h-2 rounded-full bg-amber-400" />
+                                      <span className="text-[9px] font-bold text-amber-600 uppercase tracking-widest">Pending</span>
+                                    </>
+                                  )}
+                                </div>
+                              </div>
+                            </div>
+                            <div className="w-8 h-8 rounded-full bg-black/5 flex items-center justify-center text-midnight group-hover:bg-midnight group-hover:text-white transition-colors">
+                              <MessageCircle size={14} />
+                            </div>
                           </div>
-                        </div>
-                      </div>
-                      <div className="w-8 h-8 rounded-full bg-black/5 flex items-center justify-center text-midnight group-hover:bg-midnight group-hover:text-white transition-colors">
-                        <MessageCircle size={14} />
+                        ))
+                      )}
+                    </div>
+                  </div>
+                ) : (
+                  <div className="flex flex-col h-full">
+                    {/* Chat Header */}
+                    <div className="px-4 py-3 bg-white border-b border-black/5 flex items-center gap-3">
+                      <button 
+                        onClick={() => setSelectedRoomId(null)}
+                        className="w-8 h-8 rounded-full hover:bg-black/5 flex items-center justify-center"
+                      >
+                        <X size={16} />
+                      </button>
+                      <div>
+                        <h4 className="text-sm font-black">{selectedRoom?.talent.user?.name || 'Talent'}</h4>
+                        <p className="text-[10px] uppercase font-bold text-carbon">
+                          {selectedRoom?.isAccepted ? "Confirmed Booking" : "Pending Booking"}
+                        </p>
                       </div>
                     </div>
-                  ))}
-                </div>
+
+                    {/* Messages Area */}
+                    <div className="flex-1 overflow-y-auto p-4 space-y-3 bg-[#fafafa]">
+                      {selectedRoom?.messages.map((msg: any) => {
+                        const isMe = msg.senderId === (session?.user as any)?.id;
+                        return (
+                          <div key={msg.id} className={`flex ${isMe ? "justify-end" : "justify-start"}`}>
+                            <div className={`max-w-[85%] rounded-2xl px-4 py-3 text-xs whitespace-pre-wrap ${
+                              isMe ? "bg-midnight text-white rounded-br-sm shadow-md" : "bg-white text-midnight border border-black/5 shadow-sm rounded-bl-sm"
+                            }`}>
+                              <p className="font-bold">{msg.text}</p>
+                              {msg.attachment && (
+                                <a href={msg.attachment} target="_blank" rel="noopener noreferrer" className="mt-2 text-[10px] uppercase tracking-widest underline block opacity-80 hover:opacity-100">
+                                  View Attachment
+                                </a>
+                              )}
+                            </div>
+                          </div>
+                        );
+                      })}
+                      <div ref={talentMessagesEndRef} />
+                    </div>
+
+                    {/* Input Area */}
+                    {selectedRoom?.isAccepted ? (
+                      <div className="border-t border-black/5 bg-white p-3 flex gap-2 items-center">
+                        <UploadButton
+                          endpoint="attachmentUploader"
+                          onClientUploadComplete={handleTalentFileUpload}
+                          onUploadError={() => { toast.error("Upload failed"); }}
+                          appearance={{
+                            button: "w-10 h-10 min-w-0 px-0 rounded-xl bg-amber-400 hover:bg-amber-500 text-midnight transition-colors after:hidden flex items-center justify-center",
+                            container: "min-w-0 p-0 m-0",
+                            allowedContent: "hidden"
+                          }}
+                          content={{ button: "+" }}
+                        />
+                        <form onSubmit={handleSendTalentMessage} className="flex-1 flex gap-2">
+                          <input
+                            type="text"
+                            value={talentMessageText}
+                            onChange={(e) => setTalentMessageText(e.target.value)}
+                            placeholder="Message..."
+                            className="flex-1 rounded-xl border border-black/10 bg-[#fafafa] px-4 py-2 text-xs font-medium focus:border-midnight focus:outline-none transition-colors"
+                            disabled={isSendingTalent}
+                          />
+                          <button
+                            type="submit"
+                            disabled={!talentMessageText.trim() || isSendingTalent}
+                            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-midnight text-white disabled:opacity-50 hover:bg-black transition"
+                          >
+                            <Send size={14} />
+                          </button>
+                        </form>
+                      </div>
+                    ) : (
+                      <div className="p-4 bg-amber-50/50 border-t border-amber-200 text-center">
+                        <p className="text-[10px] font-bold text-amber-600 uppercase tracking-widest">Waiting for Talent to Accept</p>
+                      </div>
+                    )}
+                  </div>
+                )}
               </div>
             )}
           </motion.div>

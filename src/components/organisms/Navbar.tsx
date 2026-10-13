@@ -4,7 +4,7 @@
 import Link from "next/link";
 import { useEffect, useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { User, Settings, LogOut, Menu, X, ChevronDown } from "lucide-react";
+import { User, Settings, LogOut, Menu, X, ChevronDown, Handshake } from "lucide-react";
 import { useSession, signOut } from "next-auth/react"; // <-- ADDED THIS
 
 export default function Navbar() {
@@ -117,6 +117,9 @@ export default function Navbar() {
                           <Link href="/client/dashboard" onClick={() => setIsProfileOpen(false)} className="w-full text-left px-3 py-2.5 text-xs font-bold text-midnight hover:bg-black/5 rounded-xl transition-colors flex items-center gap-3">
                             <User className="w-4 h-4 text-neutral-500" /> View Profile
                           </Link>
+                          <Link href="/partners" onClick={() => setIsProfileOpen(false)} className="w-full text-left px-3 py-2.5 text-xs font-bold text-midnight hover:bg-black/5 rounded-xl transition-colors flex items-center gap-3">
+                            <Handshake className="w-4 h-4 text-emerald-600" /> Partnerships & Chat
+                          </Link>
                           <Link href="/client/settings" onClick={() => setIsProfileOpen(false)} className="w-full text-left px-3 py-2.5 text-xs font-bold text-midnight hover:bg-black/5 rounded-xl transition-colors flex items-center gap-3">
   <Settings className="w-4 h-4 text-neutral-500" /> Settings
 </Link>
@@ -193,6 +196,9 @@ export default function Navbar() {
                   <div className="flex flex-col gap-2">
                     <Link href="/client/dashboard" onClick={() => setMobileMenuOpen(false)} className="w-full flex items-center gap-3 p-4 rounded-2xl text-sm font-black uppercase tracking-widest text-midnight bg-white border border-black/5 shadow-sm">
                       <User className="w-5 h-5 text-neutral-500" /> View Profile
+                    </Link>
+                    <Link href="/partners" onClick={() => setMobileMenuOpen(false)} className="w-full flex items-center gap-3 p-4 rounded-2xl text-sm font-black uppercase tracking-widest text-midnight bg-white border border-black/5 shadow-sm">
+                      <Handshake className="w-5 h-5 text-emerald-600" /> Partnerships & Chat
                     </Link>
                     <Link href="/client/settings" onClick={() => setMobileMenuOpen(false)} className="w-full flex items-center gap-3 p-4 rounded-2xl text-sm font-black uppercase tracking-widest text-midnight bg-white border border-black/5 shadow-sm">
   <Settings className="w-5 h-5 text-neutral-500" /> Settings

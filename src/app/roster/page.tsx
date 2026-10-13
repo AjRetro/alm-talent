@@ -17,7 +17,7 @@ import Footer from "@/components/organisms/Footer";
 
 // --- ICONS & DATA ---
 import { Search, Sparkles, Filter, Award, Star, ArrowDown, Users, ChevronRight, ChevronLeft, SlidersHorizontal, Trophy, Activity, Zap, Globe, CalendarDays } from "lucide-react";
-import { placeholderData } from "@/lib/dummy-data";
+import { getRoster, getRosterEvents, getRosterVitals } from "@/actions/roster";
 
 const categories = [
   "OVERALL", "MODELS", "HOSTS", "INFLUENCERS", "DANCERS", "SINGERS", "GLAM TEAM", "EVENT COORDINATION", "PUBLIC SPEAKING"
@@ -28,37 +28,6 @@ const sortOptions = [
   { value: "rating-desc", label: "Highest Rated" },
   { value: "rate-asc", label: "Rate: Low to High" },
   { value: "rate-desc", label: "Rate: High to Low" },
-];
-
-const recentEvents = [
-  {
-    title: "Manila Fashion Week '26",
-    subtitle: "Setting contemporary artistic benchmarks with 42 ALM runway talents and coordinators.",
-    tag: "RUNWAY & HIGH FASHION",
-    date: "MARCH 2026",
-    image: "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=1400&q=90"
-  },
-  {
-    title: "Neon Sound Festival",
-    subtitle: "Mainstage performances and crowd coordination for over 15,000 live attendees.",
-    tag: "LIVE PRODUCTION",
-    date: "FEBRUARY 2026",
-    image: "https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=1400&q=90"
-  },
-  {
-    title: "Global Tech Summit",
-    subtitle: "Flawless event hosting and VIP coordination for international delegates.",
-    tag: "CORPORATE EXCELLENCE",
-    date: "JANUARY 2026",
-    image: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1400&q=90"
-  }
-];
-
-const agencyVitals = [
-  { label: "Global Reach", value: "14 Cities", icon: <Globe className="w-4 h-4 text-blue-400" /> },
-  { label: "Elite Success", value: "98% Rating", icon: <Award className="w-4 h-4 text-amber-400" /> },
-  { label: "Live Hours", value: "12k+ hrs", icon: <Activity className="w-4 h-4 text-emerald-400" /> },
-  { label: "Fast Booking", value: "< 2 Hours", icon: <Zap className="w-4 h-4 text-purple-400" /> },
 ];
 
 export default function RosterPage() {
@@ -73,6 +42,23 @@ export default function RosterPage() {
   const [eventIndex, setEventIndex] = useState(0);
   const [vitalIndex, setVitalIndex] = useState(0);
   
+  const [talents, setTalents] = useState<any[]>([]);
+  const [recentEvents, setRecentEvents] = useState<any[]>([
+    {
+      title: "Manila Fashion Week 2026",
+      subtitle: "Official ALM runway showcase with verified talents and coordinators.",
+      tag: "RUNWAY & HIGH FASHION",
+      date: "MARCH 2026",
+      image: "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=1400&q=90"
+    }
+  ]);
+  const [agencyVitals, setAgencyVitals] = useState<any[]>([
+    { label: "Elite Talents", value: "10 Talents", icon: <Globe className="w-4 h-4 text-blue-400" /> },
+    { label: "Overall Rating", value: "5.0 Rating", icon: <Award className="w-4 h-4 text-amber-400" /> },
+    { label: "Events Curated", value: "9 Events", icon: <Activity className="w-4 h-4 text-emerald-400" /> },
+    { label: "Fast Booking", value: "< 2 Hours", icon: <Zap className="w-4 h-4 text-purple-400" /> },
+  ]);
+  
   const scrollRef = useRef<HTMLDivElement>(null);
   const sortDropdownRef = useRef<HTMLDivElement>(null);
   const rosterGridRef = useRef<HTMLDivElement>(null);
@@ -80,8 +66,37 @@ export default function RosterPage() {
   useEffect(() => {
     setMounted(true);
     const bentoTimer = setInterval(() => setCycleIndex((prev) => prev + 1), 5000);
-    const eventTimer = setInterval(() => setEventIndex((prev) => (prev + 1) % recentEvents.length), 7000);
-    const vitalTimer = setInterval(() => setVitalIndex((prev) => (prev + 1) % agencyVitals.length), 3000);
+    const eventTimer = setInterval(() => setEventIndex((prev) => recentEvents.length > 0 ? (prev + 1) % recentEvents.length : 0), 7000);
+    const vitalTimer = setInterval(() => setVitalIndex((prev) => agencyVitals.length > 0 ? (prev + 1) % agencyVitals.length : 0), 3000);
+
+    async function loadData() {
+      const [rosterRes, eventsRes, vitalsRes] = await Promise.all([
+        getRoster(),
+        getRosterEvents(),
+        getRosterVitals()
+      ]);
+
+      if (rosterRes.success && rosterRes.data) {
+        setTalents(rosterRes.data);
+      }
+      if (eventsRes && eventsRes.length > 0) {
+        setRecentEvents(eventsRes);
+      }
+      if (vitalsRes && vitalsRes.length > 0) {
+        const iconMap: Record<string, React.ReactNode> = {
+          talents: <Globe className="w-4 h-4 text-blue-400" />,
+          rating: <Award className="w-4 h-4 text-amber-400" />,
+          events: <Activity className="w-4 h-4 text-emerald-400" />,
+          speed: <Zap className="w-4 h-4 text-purple-400" />,
+        };
+        setAgencyVitals(vitalsRes.map((v: any) => ({
+          label: v.label,
+          value: v.value,
+          icon: iconMap[v.key] || <Zap className="w-4 h-4 text-purple-400" />
+        })));
+      }
+    }
+    loadData();
 
     const handleClickOutside = (e: MouseEvent) => {
       if (sortDropdownRef.current && !sortDropdownRef.current.contains(e.target as Node)) setIsSortOpen(false);
@@ -94,14 +109,43 @@ export default function RosterPage() {
       clearInterval(vitalTimer);
       document.removeEventListener("mousedown", handleClickOutside);
     };
-  }, []);
+  }, [recentEvents.length, agencyVitals.length]);
 
   if (!mounted) return null;
 
-  const filteredTalents = placeholderData.filter((t) => {
-    const matchesCategory = activeCategory === "OVERALL" || t.category.toUpperCase() === activeCategory;
-    const matchesSearch = t.name.toLowerCase().includes(searchQuery.toLowerCase()) || t.category.toLowerCase().includes(searchQuery.toLowerCase());
-    return matchesCategory && matchesSearch;
+  const normalizeCat = (c: string) => (c || "").toUpperCase().replace(/S$/, "").replace(/EVENT /g, "").trim();
+
+  const filteredTalents = talents.filter((t) => {
+    // 1. Flexible Category Filter
+    const matchesCategory = activeCategory === "OVERALL" || 
+      normalizeCat(t.category) === normalizeCat(activeCategory) ||
+      t.category.toUpperCase().includes(activeCategory) ||
+      activeCategory.includes(t.category.toUpperCase());
+
+    // 2. Search Filter (by Name or Category)
+    const matchesSearch = t.name.toLowerCase().includes(searchQuery.toLowerCase()) || 
+      t.category.toLowerCase().includes(searchQuery.toLowerCase());
+
+    // 3. Database Date Availability Filter
+    let isAvailable = true;
+    if (dateRange?.from) {
+      const filterStart = new Date(dateRange.from);
+      filterStart.setHours(0, 0, 0, 0);
+      const filterEnd = new Date(dateRange.to || dateRange.from);
+      filterEnd.setHours(23, 59, 59, 999);
+
+      // Exclude talent if they have any scheduled event or booking on these dates
+      const hasConflict = (t.bookedDates || []).some((b: any) => {
+        const bookingTime = new Date(b.date).getTime();
+        return bookingTime >= filterStart.getTime() && bookingTime <= filterEnd.getTime();
+      });
+
+      if (hasConflict) {
+        isAvailable = false;
+      }
+    }
+
+    return matchesCategory && matchesSearch && isAvailable;
   });
 
   const sortedTalents = [...filteredTalents].sort((a, b) => {
@@ -116,8 +160,8 @@ export default function RosterPage() {
     return 0;
   });
 
-  const leaderboards = [...placeholderData].sort((a, b) => b.score - a.score).slice(0, 3);
-  const spotlightTalents = [...placeholderData].sort((a, b) => b.score - a.score).slice(0, 5);
+  const leaderboards = [...talents].sort((a, b) => b.score - a.score).slice(0, 3);
+  const spotlightTalents = [...talents].sort((a, b) => b.score - a.score).slice(0, 5);
 
   const scrollCategories = (dir: "left" | "right") => {
     if (scrollRef.current) {
@@ -160,7 +204,7 @@ export default function RosterPage() {
 
             <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.2 }} className="flex items-center gap-4 text-carbon">
               <div className="text-left md:text-right flex-1 md:flex-none">
-                <p className="text-sm font-bold text-midnight">{placeholderData.length} Elite Talents</p>
+                <p className="text-sm font-bold text-midnight">{talents.length} Elite Talents</p>
                 <p className="text-[10px] sm:text-xs font-medium uppercase tracking-widest text-midnight/50">Currently Available</p>
               </div>
               <button 
@@ -365,11 +409,20 @@ export default function RosterPage() {
         </div>
 
         <div ref={rosterGridRef} className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 sm:mb-8 mt-4 px-1 sm:px-2 relative z-20 scroll-mt-32">
-          <div className="flex items-center gap-2 sm:gap-3">
+          <div className="flex items-center gap-2 sm:gap-3 flex-wrap">
             <Users className="w-5 h-5 sm:w-6 sm:h-6 text-midnight/40 hidden sm:block" />
             <h2 className="text-2xl sm:text-4xl font-black text-midnight tracking-tight uppercase">
               {activeCategory === "OVERALL" ? "All Talents" : activeCategory}
             </h2>
+            <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-midnight/5 text-midnight/70">
+              {sortedTalents.length} available
+            </span>
+            {dateRange?.from && (
+              <span className="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full bg-amber-500/10 text-amber-700 border border-amber-500/20">
+                <span>Date Filter Active</span>
+                <button onClick={() => setDateRange(undefined)} className="hover:text-black font-black ml-1">✕</button>
+              </span>
+            )}
           </div>
 
           <div ref={sortDropdownRef} className="relative w-full sm:w-auto">
@@ -394,16 +447,40 @@ export default function RosterPage() {
           </div>
         </div>
 
-        {/* THE FIX: E-Commerce Style Grid. 2 columns on mobile (grid-cols-2), tight gaps (gap-3) */}
-        <motion.div layout className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6 relative z-10">
-          <AnimatePresence mode="popLayout">
-            {sortedTalents.map((talent) => (
-              <motion.div layout key={talent.id} initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.9 }} transition={{ duration: 0.4, ease: "circOut" }}>
-                <TalentCard talent={talent} />
-              </motion.div>
-            ))}
-          </AnimatePresence>
-        </motion.div>
+        {/* E-Commerce Style Grid or Clean Empty State */}
+        {sortedTalents.length === 0 ? (
+          <div className="py-20 text-center bg-[#fafafa] rounded-[2rem] border border-black/5 p-8 flex flex-col items-center justify-center my-6 relative z-10">
+            <CalendarDays className="w-12 h-12 text-midnight/30 mb-3" />
+            <h3 className="text-lg font-black text-midnight">No Talents Available</h3>
+            <p className="text-sm text-carbon max-w-md mt-1 mb-4">
+              {dateRange?.from 
+                ? "All talents in this category have scheduled events during this date window. Try selecting another date range or clearing the filter."
+                : "No talents matched your search or category filter. Try refining your search query."}
+            </p>
+            {(dateRange || searchQuery || activeCategory !== "OVERALL") && (
+              <button 
+                onClick={() => {
+                  setDateRange(undefined);
+                  setSearchQuery("");
+                  setActiveCategory("OVERALL");
+                }}
+                className="px-6 py-2.5 rounded-full bg-midnight text-white text-xs font-black uppercase tracking-widest hover:bg-black transition-all"
+              >
+                Reset All Filters
+              </button>
+            )}
+          </div>
+        ) : (
+          <motion.div layout className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6 relative z-10">
+            <AnimatePresence mode="popLayout">
+              {sortedTalents.map((talent) => (
+                <motion.div layout key={talent.id} initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.9 }} transition={{ duration: 0.4, ease: "circOut" }}>
+                  <TalentCard talent={talent} />
+                </motion.div>
+              ))}
+            </AnimatePresence>
+          </motion.div>
+        )}
 
       </main>
       <Footer />

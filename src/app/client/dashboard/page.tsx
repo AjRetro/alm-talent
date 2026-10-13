@@ -6,11 +6,13 @@ import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import {
   User, Calendar, Edit3, MapPin, Building2, 
-  Mail, ShieldCheck, Camera, Clock, ArrowLeft, ArrowRight, Key
+  Mail, ShieldCheck, Camera, Clock, ArrowLeft, ArrowRight, Key, Handshake
 } from "lucide-react";
+import Image from "next/image";
+import { UploadButton } from "@/utils/uploadthing";
 
 // Server Actions
-import { getUserProfile, updateUserProfile } from "@/actions/dashboard";
+import { getUserProfile, updateUserProfile, updateProfilePicture } from "@/actions/dashboard";
 
 type Tab = "profile" | "bookings";
 
@@ -137,12 +139,43 @@ export default function ClientDashboard() {
             
             <div className="relative z-10 flex flex-col items-center text-center">
               <div className="relative group mb-4 sm:mb-6">
-                <div className="w-20 h-20 sm:w-28 sm:h-28 rounded-full bg-gradient-to-tr from-slate-800 to-black border-4 border-white/10 flex items-center justify-center text-white text-2xl sm:text-4xl font-black uppercase tracking-wider shadow-xl">
-                  {initials}
+                {userData.image ? (
+                  <div className="w-20 h-20 sm:w-28 sm:h-28 rounded-full border-4 border-white/10 overflow-hidden shadow-xl relative">
+                    <Image src={userData.image} alt={userData.name} fill className="object-cover" />
+                  </div>
+                ) : (
+                  <div className="w-20 h-20 sm:w-28 sm:h-28 rounded-full bg-gradient-to-tr from-slate-800 to-black border-4 border-white/10 flex items-center justify-center text-white text-2xl sm:text-4xl font-black uppercase tracking-wider shadow-xl">
+                    {initials}
+                  </div>
+                )}
+                
+                <div className="absolute -bottom-2 -right-2">
+                  <UploadButton
+                    endpoint="avatarUploader"
+                    onClientUploadComplete={async (res) => {
+                      if (res && res[0]) {
+                        const url = res[0].url;
+                        const result = await updateProfilePicture(url);
+                        if (result?.success) {
+                          setUserData((prev: any) => ({ ...prev, image: url }));
+                        }
+                      }
+                    }}
+                    onUploadError={(error: Error) => {
+                      console.error("Upload error:", error);
+                    }}
+                    appearance={{
+                      button: "w-8 h-8 sm:w-10 sm:h-10 bg-white text-midnight rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-transform p-0 outline-none focus-within:ring-0 after:hidden",
+                      allowedContent: "hidden",
+                    }}
+                    content={{
+                      button({ ready, isUploading }) {
+                        if (isUploading) return <div className="w-4 h-4 border-2 border-midnight/20 border-t-midnight rounded-full animate-spin"></div>;
+                        return <Camera className="w-4 h-4 text-midnight" />;
+                      }
+                    }}
+                  />
                 </div>
-                <button className="absolute bottom-0 right-0 w-7 h-7 sm:w-9 sm:h-9 bg-white text-midnight rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-transform">
-                  <Camera className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-                </button>
               </div>
 
               <div className="inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1 rounded-full bg-emerald-500/20 border border-emerald-500/30 mb-3 sm:mb-4">
@@ -168,6 +201,13 @@ export default function ClientDashboard() {
           <div className="flex lg:flex-col items-stretch gap-2 overflow-x-auto lg:overflow-visible no-scrollbar pb-1 lg:pb-0 -mx-4 px-4 sm:mx-0 sm:px-0">
             <TabButton icon={<User className="w-3.5 h-3.5 sm:w-4 sm:h-4" />} label="Profile Info" isActive={activeTab === "profile"} onClick={() => setActiveTab("profile")} />
             <TabButton icon={<Calendar className="w-3.5 h-3.5 sm:w-4 sm:h-4" />} label="My Bookings" isActive={activeTab === "bookings"} onClick={() => setActiveTab("bookings")} />
+            <Link 
+              href="/partners" 
+              className="flex items-center gap-3 px-5 py-3.5 rounded-2xl text-[10px] sm:text-xs font-black uppercase tracking-wider text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 transition-all shrink-0 mt-2"
+            >
+              <Handshake className="w-4 h-4 text-emerald-600 shrink-0" />
+              <span>Partnership & Chat</span>
+            </Link>
           </div>
         </div>
 
@@ -209,17 +249,6 @@ export default function ClientDashboard() {
                         <InfoField icon={<Calendar className="w-4 h-4 sm:w-5 sm:h-5" />} label="Birthdate" value={userData.birthdate || "Not provided"} />
                         <InfoField icon={<Building2 className="w-4 h-4 sm:w-5 sm:h-5" />} label="Organization" value={userData.organization || "Not provided"} />
                         <InfoField icon={<MapPin className="w-4 h-4 sm:w-5 sm:h-5" />} label="Address" value={userData.address || "Not provided"} className="md:col-span-2" />
-                      </div>
-
-                      {/* --- ADDED SECURITY BLOCK HERE --- */}
-                      <div className="mt-8 pt-8 border-t border-black/5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                        <div>
-                          <h3 className="text-sm font-black text-midnight">Password & Security</h3>
-                          <p className="text-[10px] sm:text-xs font-medium text-carbon mt-1 max-w-xs">Keep your account secure by updating your password regularly.</p>
-                        </div>
-                        <button className="bg-black/5 hover:bg-black/10 text-midnight px-5 py-2.5 rounded-full font-black uppercase tracking-widest text-[9px] transition-colors shrink-0 flex items-center justify-center gap-2">
-                          <Key className="w-3.5 h-3.5" /> Change Password
-                        </button>
                       </div>
                     </>
                   ) : (

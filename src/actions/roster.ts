@@ -1,0 +1,313 @@
+"use server";
+
+import prisma from "@/lib/prisma";
+
+const COLOR_PALETTES = [
+  { color: "from-rose-100 via-pink-50 to-teal-100", text: "text-rose-400", border: "border-rose-400" },
+  { color: "from-amber-100 via-yellow-50 to-orange-100", text: "text-amber-500", border: "border-amber-500" },
+  { color: "from-indigo-100 via-blue-50 to-purple-100", text: "text-indigo-500", border: "border-indigo-500" },
+  { color: "from-emerald-100 via-green-50 to-cyan-100", text: "text-emerald-600", border: "border-emerald-600" },
+  { color: "from-purple-100 via-fuchsia-50 to-pink-100", text: "text-purple-500", border: "border-purple-500" },
+  { color: "from-orange-100 via-red-50 to-rose-100", text: "text-orange-500", border: "border-orange-500" },
+  { color: "from-cyan-100 via-blue-50 to-indigo-100", text: "text-cyan-600", border: "border-cyan-600" },
+];
+
+export async function getRoster() {
+  try {
+    const talents = await prisma.user.findMany({
+      where: { 
+        role: "TALENT",
+        isVerified: true
+      },
+      include: { 
+        talentProfile: {
+          include: {
+            leaderboardEntry: true,
+            bookings: {
+              include: { event: true }
+            }
+          }
+        } 
+      },
+      orderBy: { createdAt: 'desc' }
+    });
+
+    const formatted = talents.map((t, idx) => {
+      const p = t.talentProfile;
+      const palette = COLOR_PALETTES[idx % COLOR_PALETTES.length];
+      
+      // Star power score from LeaderboardEntry, or calculated fallback
+      const starPower = p?.leaderboardEntry?.score && p.leaderboardEntry.score > 0
+        ? Math.round(p.leaderboardEntry.score)
+        : (p?.rating ? Math.round(p.rating * 1800) : 0);
+
+      // Booked dates from Master Calendar events and direct bookings
+      const bookedDates = (p?.bookings || [])
+        .filter((b) => b.status !== "CANCELLED" && b.status !== "REJECTED")
+        .map((b) => ({
+          date: (b.event?.date || b.date).toISOString(),
+          eventName: b.event?.name || b.details || "Booked Event",
+          status: b.status
+        }));
+
+      return {
+        id: t.id,
+        name: t.name || "Unknown Talent",
+        category: p?.category || "Other",
+        score: starPower, 
+        rating: p?.rating ?? 5.0,
+        rate: `₱${(p?.baseRate || 0).toLocaleString()}`,
+        image: t.image || "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80",
+        initials: (t.name || "U").substring(0, 2).toUpperCase(),
+        color: palette.color,
+        text: palette.text,
+        border: palette.border,
+        bookedDates
+      };
+    });
+
+    return { success: true, data: formatted };
+  } catch (error) {
+    console.error("Error fetching roster:", error);
+    return { success: false, data: [] };
+  }
+}
+
+export async function getRosterEvents() {
+  try {
+    const deliverables = await prisma.deliverable.findMany({
+      where: { 
+        isFeatured: true, 
+        attachments: { isEmpty: false } 
+      },
+      include: { event: true, talent: true },
+      orderBy: { submittedAt: 'desc' },
+      take: 5
+    });
+
+    if (deliverables.length > 0) {
+      return deliverables.map(d => ({
+        id: d.id,
+        title: d.event.name,
+        subtitle: d.featuredHeadline || d.event.details || "Official ALM Agency showcase deliverable.",
+        tag: (d.talent?.category || "PRODUCTION").toUpperCase(),
+        date: new Date(d.event.date).toLocaleDateString("en-US", { month: "long", year: "numeric" }).toUpperCase(),
+        image: d.attachments[0] || "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=1400&q=90"
+      }));
+    }
+
+    const events = await prisma.event.findMany({
+      orderBy: { date: 'desc' },
+      take: 5
+    });
+
+    return events.map(e => ({
+      id: e.id,
+      title: e.name,
+      subtitle: e.details || `Official event held at ${e.location || 'Metro Manila'}`,
+      tag: (e.location || "EXCLUSIVE EVENT").toUpperCase(),
+      date: new Date(e.date).toLocaleDateString("en-US", { month: "long", year: "numeric" }).toUpperCase(),
+      image: "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=1400&q=90"
+    }));
+  } catch (error) {
+    console.error("Error fetching roster events:", error);
+    return [];
+  }
+}
+
+export async function getRosterVitals() {
+  try {
+    const [talentCount, eventCount, reviewsAgg] = await Promise.all([
+      prisma.user.count({ where: { role: "TALENT", isVerified: true } }),
+      prisma.event.count(),
+      prisma.review.aggregate({ _avg: { rating: true }, _count: true })
+    ]);
+
+    const avg = reviewsAgg._avg.rating ? reviewsAgg._avg.rating.toFixed(1) : "5.0";
+
+    return [
+      { label: "Elite Talents", value: `${talentCount} Talents`, key: "talents" },
+      { label: "Overall Rating", value: `${avg} Rating`, key: "rating" },
+      { label: "Events Curated", value: `${eventCount} Events`, key: "events" },
+      { label: "Fast Booking", value: "< 2 Hours", key: "speed" }
+    ];
+  } catch (error) {
+    console.error("Error fetching roster vitals:", error);
+    return [
+      { label: "Elite Talents", value: "10 Talents", key: "talents" },
+      { label: "Overall Rating", value: "5.0 Rating", key: "rating" },
+      { label: "Events Curated", value: "9 Events", key: "events" },
+      { label: "Fast Booking", value: "< 2 Hours", key: "speed" }
+    ];
+  }
+}
+
+export async function getTalentDetail(userId: string) {
+  try {
+    const user = await prisma.user.findUnique({
+      where: { id: userId, role: "TALENT" },
+      include: {
+        talentProfile: {
+          include: {
+            images: true,
+            reviews: {
+              include: { author: true },
+              orderBy: { createdAt: "desc" }
+            }
+          }
+        }
+      }
+    });
+
+    if (!user || !user.talentProfile) return { success: false, error: "Not found" };
+
+    const p = user.talentProfile;
+    
+    // Count completed bookings for this talent
+    const completedBookings = await prisma.booking.count({
+      where: { talentId: p.id, status: "COMPLETED" }
+    });
+
+    return {
+      success: true,
+      data: {
+        bio: p.bio || `${user.name} is a premier talent in the ALM Agency network. Known for exceptional professionalism and a commanding presence, they have elevated high-profile campaigns and exclusive events across the region. With a track record of ${p.rating ?? 0} stars over dozens of bookings, they bring unparalleled energy to every project.`,
+        completedEvents: completedBookings,
+        talentId: p.id,
+        socials: {
+          email: user.email,
+          instagram: p.instagram || null,
+          tiktok: p.tiktok || null,
+          twitter: p.twitter || null,
+          facebook: p.facebook || null,
+          portfolio: p.portfolio || null,
+        },
+        gallery: p.images.map(img => ({
+          url: img.url,
+          width: 800,
+          height: 1000
+        })),
+        reviews: p.reviews.map(r => ({
+          id: r.id,
+          author: r.author?.name || "Anonymous",
+          role: r.author?.organization || "Client",
+          rating: r.rating,
+          date: r.createdAt.toLocaleDateString('en-US', { month: 'long', year: 'numeric' }),
+          helpful: 0,
+          text: r.text
+        }))
+      }
+    };
+  } catch (error) {
+    console.error(error);
+    return { success: false, error: "Failed to load talent details" };
+  }
+}
+
+export async function submitReview(talentProfileId: string, authorId: string, rating: number, text: string) {
+  try {
+    // Check if the author has booked this talent and the booking is COMPLETED
+    const pastBooking = await prisma.booking.findFirst({
+      where: {
+        clientId: authorId,
+        talentId: talentProfileId,
+        status: "COMPLETED"
+      }
+    });
+
+    if (!pastBooking) {
+      return { success: false, error: "You can only review a talent after a completed booking." };
+    }
+
+    const review = await prisma.review.create({
+      data: {
+        talentId: talentProfileId,
+        authorId,
+        rating,
+        text
+      }
+    });
+
+    // Update the talent's average rating
+    const allReviews = await prisma.review.findMany({
+      where: { talentId: talentProfileId }
+    });
+    
+    const avgRating = allReviews.reduce((acc, r) => acc + r.rating, 0) / allReviews.length;
+    
+    await prisma.talent.update({
+      where: { id: talentProfileId },
+      data: {
+        rating: avgRating,
+        reviewsCount: allReviews.length
+      }
+    });
+
+    return { success: true, data: review };
+  } catch (error) {
+    console.error("Error submitting review:", error);
+    return { success: false, error: "Failed to submit review." };
+  }
+}
+
+export async function requestBooking(data: {
+  clientId: string;
+  talentProfileId: string;
+  eventName: string;
+  eventDate: Date;
+  eventLocation: string;
+  description: string;
+}) {
+  try {
+    const talent = await prisma.talent.findUnique({ where: { id: data.talentProfileId }});
+    if (!talent) return { success: false, error: "Talent not found" };
+
+    // 1. Create the Booking (Without creating an Event immediately)
+    const booking = await prisma.booking.create({
+      data: {
+        clientId: data.clientId,
+        talentId: data.talentProfileId,
+        date: data.eventDate,
+        location: data.eventLocation,
+        details: data.description,
+        status: "PENDING"
+      }
+    });
+
+    // 3. Ensure a ChatRoom exists between this client and talent
+    let chatRoom = await prisma.chatRoom.findFirst({
+      where: {
+        clientId: data.clientId,
+        talentId: data.talentProfileId
+      }
+    });
+
+    if (!chatRoom) {
+      chatRoom = await prisma.chatRoom.create({
+        data: {
+          clientId: data.clientId,
+          talentId: data.talentProfileId
+        }
+      });
+    }
+
+    // 4. Send an initial automated message in the chat room about this booking
+    await prisma.chatMessage.create({
+      data: {
+        roomId: chatRoom.id,
+        senderId: data.clientId, // Client sends the automated request details
+        text: `✨ New Booking Request ✨
+
+Event: ${data.eventName}
+Location: ${data.eventLocation}
+
+${data.description}`
+      }
+    });
+
+    return { success: true, data: booking };
+  } catch (error) {
+    console.error("Error requesting booking:", error);
+    return { success: false, error: "Failed to request booking." };
+  }
+}

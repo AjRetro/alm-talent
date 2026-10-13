@@ -5,18 +5,39 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  /* 1. Your Custom ALM Palette */
-  --color-midnight: #0b1121;
-  --color-carbon: #334155;
-  --color-frost: #f8fafc;
-  --color-chrome: #e2e8f0;
-  --color-nickel: #94a3b8;
-  --color-pewter: #cbd5e1;
+  /* 1. ALM Metallic Monochrome Palette (Modern, Sleek & Editorial) */
+  --color-midnight: #09090b;
+  /* Deep obsidian jet black from the ALM outer ring */
+  --color-carbon: #3f3f46;
+  /* Machined gunmetal charcoal for secondary text */
+  --color-frost: #fafafa;
+  /* Crisp studio gallery white */
+  --color-chrome: #e4e4e7;
+  /* Brushed light silver/chrome for crisp borders */
+  --color-nickel: #71717a;
+  /* Mid-tone metallic nickel */
+  --color-pewter: #949498;
+  /* Exact brushed pewter gray from the ALM medallion */
+
+  /* Status Colors (Crisp & Modern) */
   --color-emerald: #10b981;
   --color-amber: #f59e0b;
   --color-rose: #f43f5e;
 
-  /* 2. Shadcn Default Theme Mappings */
+  /* 2. Executive Steel / Platinum Accent Scale (Replaces the old QMB Gold hijack) */
+  --color-blue-50: #f8fafc;
+  --color-blue-100: #f1f5f9;
+  --color-blue-200: #e2e8f0;
+  --color-blue-300: #cbd5e1;
+  --color-blue-400: #94a3b8;
+  --color-blue-500: #64748b;
+  /* Sleek metallic slate accent */
+  --color-blue-600: #475569;
+  --color-blue-700: #334155;
+  --color-blue-800: #1e293b;
+  --color-blue-900: #0f172a;
+
+  /* 3. Shadcn Default Theme Mappings */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-sans);
@@ -61,30 +82,36 @@
 }
 
 :root {
-  /* ALM Light Mode */
-  --background: #f8fafc;         /* frost */
-  --foreground: #0b1121;         /* midnight */
-  --card: #f8fafc;
-  --card-foreground: #0b1121;
-  --popover: #f8fafc;
-  --popover-foreground: #0b1121;
-  --primary: #0b1121;            /* midnight */
-  --primary-foreground: #f8fafc; /* frost */
-  --secondary: #e2e8f0;          /* chrome */
-  --secondary-foreground: #0b1121;
-  --muted: #e2e8f0;
-  --muted-foreground: #94a3b8;   /* nickel */
-  --accent: #10b981;             /* emerald */
-  --accent-foreground: #f8fafc;
-  --destructive: #f43f5e;        /* rose */
-  --destructive-foreground: #f8fafc;
-  --border: #e2e8f0;             /* chrome */
-  --input: #e2e8f0;
-  --ring: #0b1121;
-  
+  /* ALM Light Mode (Crisp Studio Frost & Obsidian) */
+  --background: #fafafa;
+  /* frost */
+  --foreground: #09090b;
+  /* obsidian midnight */
+  --card: #ffffff;
+  --card-foreground: #09090b;
+  --popover: #ffffff;
+  --popover-foreground: #09090b;
+  --primary: #09090b;
+  --primary-foreground: #fafafa;
+  --secondary: #e4e4e7;
+  /* chrome */
+  --secondary-foreground: #09090b;
+  --muted: #f4f4f5;
+  --muted-foreground: #71717a;
+  /* nickel */
+  --accent: #3f3f46;
+  /* carbon / brushed steel */
+  --accent-foreground: #fafafa;
+  --destructive: #f43f5e;
+  --destructive-foreground: #fafafa;
+  --border: #e4e4e7;
+  /* chrome */
+  --input: #e4e4e7;
+  --ring: #09090b;
+
   --radius: 0.625rem;
 
-  /* Kept Original Sidebar & Chart Colors */
+  /* Charts & Sidebar */
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
@@ -101,28 +128,32 @@
 }
 
 .dark {
-  /* ALM Dark Mode */
-  --background: #0b1121;         /* midnight */
-  --foreground: #f8fafc;         /* frost */
-  --card: #0b1121;
-  --card-foreground: #f8fafc;
-  --popover: #0b1121;
-  --popover-foreground: #f8fafc;
-  --primary: #f8fafc;            /* frost */
-  --primary-foreground: #0b1121; /* midnight */
-  --secondary: #334155;          /* carbon */
-  --secondary-foreground: #f8fafc;
-  --muted: #334155;
-  --muted-foreground: #94a3b8;   /* nickel */
-  --accent: #10b981;             /* emerald */
-  --accent-foreground: #0b1121;
-  --destructive: #f43f5e;        /* rose */
-  --destructive-foreground: #f8fafc;
-  --border: #334155;             /* carbon */
-  --input: #334155;
-  --ring: #f8fafc;
+  /* ALM Dark Mode (Obsidian & Brushed Pewter) */
+  --background: #09090b;
+  /* obsidian midnight */
+  --foreground: #fafafa;
+  /* frost */
+  --card: #121215;
+  --card-foreground: #fafafa;
+  --popover: #121215;
+  --popover-foreground: #fafafa;
+  --primary: #fafafa;
+  --primary-foreground: #09090b;
+  --secondary: #27272a;
+  /* dark gunmetal */
+  --secondary-foreground: #fafafa;
+  --muted: #27272a;
+  --muted-foreground: #a1a1aa;
+  /* pewter */
+  --accent: #949498;
+  /* ALM Medallion Pewter */
+  --accent-foreground: #09090b;
+  --destructive: #f43f5e;
+  --destructive-foreground: #fafafa;
+  --border: #27272a;
+  --input: #27272a;
+  --ring: #fafafa;
 
-  /* Kept Original Sidebar & Chart Colors */
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
@@ -142,26 +173,30 @@
   * {
     @apply border-border outline-ring/50;
   }
+
   body {
     @apply bg-background text-foreground;
   }
+
   html {
     @apply font-sans;
   }
 }
 
-
-/* ADD THIS TO THE BOTTOM OF YOUR globals.css */
+/* CUSTOM UTILITIES AND ANIMATIONS */
 
 @utility animate-marquee {
   animation: marquee 15s linear infinite;
 }
+
 @utility animate-gradient {
   animation: gradient-xy 4s ease infinite;
 }
+
 @utility animate-shine {
   animation: shine 1.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
 }
+
 @utility no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
@@ -172,16 +207,83 @@
 }
 
 @keyframes marquee {
-  0% { transform: translateX(0%); }
-  100% { transform: translateX(-50%); }
+  0% {
+    transform: translateX(0%);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
 }
 
 @keyframes gradient-xy {
-  0%, 100% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
+
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
 }
 
 @keyframes shine {
-  0% { transform: translateX(-100%) skewX(-15deg); }
-  50%, 100% { transform: translateX(200%) skewX(-15deg); }
+  0% {
+    transform: translateX(-100%) skewX(-15deg);
+  }
+
+  50%,
+  100% {
+    transform: translateX(200%) skewX(-15deg);
+  }
+}
+
+/* =========================================
+   REFINED GLOBAL SCROLLBARS
+   ========================================= */
+@utility custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-chrome) transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background-color: var(--color-chrome);
+  border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color-nickel);
+}
+
+@utility dark-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
+}
+
+.dark-scrollbar::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+.dark-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.dark-scrollbar::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+}
+
+.dark-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color-pewter);
 }

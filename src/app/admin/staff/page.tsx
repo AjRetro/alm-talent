@@ -1,0 +1,514 @@
+"use client";
+import { toast } from "sonner";
+
+import { useState, useEffect, useMemo } from "react";
+import { useSession } from "next-auth/react";
+import { useRouter } from "next/navigation";
+import { motion, AnimatePresence, Variants } from "framer-motion";
+import { 
+  Shield, Users, Key, Activity, UserPlus, Search, 
+  Lock, Unlock, ShieldAlert, Loader2, AlertTriangle, 
+  CheckCircle2, X, ChevronDown, Send
+} from "lucide-react";
+import { ModuleHeader } from "@/components/organisms/ModuleHeader";
+import { FilterSortBar } from "@/components/molecules/FilterSortBar";
+
+// --- SERVER ACTIONS ---
+import { getSystemStaff, updateStaffRole, revokeStaffAccess, createAdminAccount } from "@/actions/staff";
+
+// --- DUMMY AUDIT LOG DATA ---
+const MOCK_AUDIT_LOGS = [
+  { id: 1, action: "Financial Ledger Authorized", user: "Jolo R. Balte", role: "FINANCE_ADMIN", time: "10 mins ago", status: "success" },
+  { id: 2, action: "Role Modified: Elino Abriol -> COMMS_ADMIN", user: "Admin User", role: "CEO", time: "2 hours ago", status: "warning" },
+  { id: 3, action: "Failed Login Attempt (Invalid Password)", user: "Unknown IP", role: "SYSTEM", time: "5 hours ago", status: "danger" },
+  { id: 4, action: "New Event Drafted: TechSummit Manila", user: "Louis Balusula", role: "ADMIN", time: "1 day ago", status: "info" },
+];
+
+const container: Variants = {
+  hidden: { opacity: 0 },
+  show: { opacity: 1, transition: { staggerChildren: 0.1 } }
+};
+
+const item: Variants = {
+  hidden: { opacity: 0, y: 20 },
+  show: { opacity: 1, y: 0, transition: { type: "spring" as const, stiffness: 300, damping: 24 } }
+};
+
+export default function StaffAccessPage() {
+  const { data: session, status } = useSession();
+  const router = useRouter();
+
+  // --- ROUTE GUARD: STRICTLY CEO ONLY ---
+  useEffect(() => {
+    if (status === "authenticated" && session?.user) {
+      const role = (session.user as any).role;
+      if (role !== "CEO") {
+        router.replace("/admin/dashboard");
+      }
+    }
+  }, [status, session, router]);
+
+  const activeUserId = (session?.user as any)?.id || "";
+
+  const [activeTab, setActiveTab] = useState<"Access" | "Audit">("Access");
+  const [isLoading, setIsLoading] = useState(true);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [roleTab, setRoleTab] = useState("All");
+  const [sortBy, setSortBy] = useState("name");
+  const [sortDir, setSortDir] = useState("asc");
+  
+  // Database States
+  const [staff, setStaff] = useState<any[]>([]);
+  const [regularUsers, setRegularUsers] = useState<any[]>([]);
+  const [isProcessing, setIsProcessing] = useState<string | null>(null);
+
+  // Provision Modal States
+  const [isProvisionModalOpen, setIsProvisionModalOpen] = useState(false);
+  const [selectedNewRole, setSelectedNewRole] = useState("FINANCE_ADMIN");
+  const [newAdminForm, setNewAdminForm] = useState({ name: "", email: "", password: "" });
+  const [provisionError, setProvisionError] = useState("");
+
+  // --- DATA FETCHING ---
+  const loadData = async () => {
+    setIsLoading(true);
+    const res = await getSystemStaff();
+    if (res.success && res.data) {
+      setStaff(res.data.staff || []);
+      setRegularUsers(res.data.regularUsers || []);
+    }
+    setIsLoading(false);
+  };
+
+  useEffect(() => {
+    loadData();
+  }, []);
+
+  // --- FILTERING ---
+  const filteredStaff = useMemo(() => {
+    let result = [...staff];
+    if (searchQuery.trim()) {
+      const q = searchQuery.toLowerCase();
+      result = result.filter((s: any) => s.name?.toLowerCase().includes(q) || s.email?.toLowerCase().includes(q) || s.role?.toLowerCase().includes(q));
+    }
+    result.sort((a: any, b: any) => {
+      if (sortBy === "role") return sortDir === "asc" ? (a.role||"").localeCompare(b.role||"") : (b.role||"").localeCompare(a.role||"");
+      return sortDir === "asc" ? (a.name||"").localeCompare(b.name||"") : (b.name||"").localeCompare(a.name||"");
+    });
+    return result;
+  }, [staff, searchQuery, sortBy, sortDir]);
+
+  // --- HANDLERS ---
+  const handleRoleChange = async (userId: string, newRole: string) => {
+    setIsProcessing(userId);
+    const res = await updateStaffRole(userId, newRole);
+    if (res.success) {
+      await loadData();
+    } else {
+      toast.error("Failed to update role.");
+    }
+    setIsProcessing(null);
+  };
+
+  const handleProvisionAccess = async () => {
+    setProvisionError("");
+    setIsProcessing("provisioning");
+
+    if (!newAdminForm.name || !newAdminForm.email || !newAdminForm.password || !selectedNewRole) {
+      setProvisionError("Please fill out all fields.");
+      setIsProcessing(null);
+      return;
+    }
+    const res = await createAdminAccount({ ...newAdminForm, role: selectedNewRole });
+    if (res.success) {
+      setIsProvisionModalOpen(false);
+      setNewAdminForm({ name: "", email: "", password: "" });
+      await loadData();
+    } else {
+      setProvisionError(res.error || "Failed to create admin account.");
+    }
+    
+    setIsProcessing(null);
+  };
+
+  const handleRevoke = async (userId: string) => {
+    if (userId === activeUserId) {
+      return toast.error("You cannot revoke your own CEO access. Pass the mantle to someone else first.");
+    }
+    if (!confirm("Are you sure you want to revoke admin access for this user? They will be demoted to a standard account.")) return;
+    
+    setIsProcessing(userId);
+    const res = await revokeStaffAccess(userId);
+    if (res.success) {
+      await loadData();
+    } else {
+      toast.error("Failed to revoke access.");
+    }
+    setIsProcessing(null);
+  };
+
+  const formatRole = (str: string) => str.replace(/_/g, ' ').replace(/\w\S*/g, (txt) => txt.charAt(0).toUpperCase() + txt.substr(1).toLowerCase());
+
+  return (
+    <motion.div variants={container} initial="hidden" animate="show" className="flex flex-col gap-6 relative pb-10">
+      
+      {/* =========================================
+          HEADER 
+          ========================================= */}
+      <ModuleHeader 
+        icon={<Shield className="w-5 h-5" />}
+        title="System Administration"
+        description="God Mode. Manage privileged access, staff roles, and audit system integrity."
+        gradientFrom="from-rose-400"
+        gradientTo="to-red-600"
+        shadowColor="shadow-rose-500/20"
+        actionButtons={
+          <button 
+            onClick={() => setIsProvisionModalOpen(true)}
+            className="bg-midnight text-white px-6 py-3.5 rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-carbon hover:scale-[1.02] active:scale-[0.98] transition-all shadow-xl shadow-midnight/20 flex items-center justify-center gap-2 shrink-0"
+          >
+            <UserPlus className="w-4 h-4" /> Provision Access
+          </button>
+        }
+      />
+
+      {/* =========================================
+          TABS 
+          ========================================= */}
+      <motion.div variants={item} className="flex shrink-0">
+        <div className="flex bg-white dark:bg-midnight/40 shadow-sm dark:shadow-none border border-black/10 dark:border-white/5 p-1.5 rounded-[1.2rem] inline-flex overflow-x-auto custom-scrollbar">
+          {(["Access", "Audit"] as const).map((tab) => (
+            <button 
+              key={tab}
+              onClick={() => setActiveTab(tab)}
+              className={`px-6 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all whitespace-nowrap flex items-center gap-2 ${
+                activeTab === tab 
+                  ? "bg-black/5 text-midnight dark:text-white shadow-sm dark:shadow-none border border-black/5 dark:border-white/5" 
+                  : "text-carbon hover:text-midnight dark:text-white hover:bg-black/5 dark:bg-white/5"
+              }`}
+            >
+              {tab === "Access" && <Key className="w-3.5 h-3.5" />}
+              {tab === "Audit" && <Activity className="w-3.5 h-3.5" />}
+              {tab === "Access" ? "Access Management" : "Security Audit Log"}
+            </button>
+          ))}
+        </div>
+      </motion.div>
+
+      <div className="w-full relative min-h-[500px]">
+        {isLoading && (
+          <div className="absolute inset-0 z-50 flex items-center justify-center bg-white/90 dark:bg-midnight/60 backdrop-blur-sm rounded-[2.5rem]">
+            <Loader2 className="w-8 h-8 text-rose-500 animate-spin" />
+          </div>
+        )}
+
+        <AnimatePresence mode="wait">
+          
+          {/* =========================================
+              TAB 1: ACCESS MANAGEMENT
+              ========================================= */}
+          {activeTab === "Access" && (
+            <motion.div key="access" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} className="flex flex-col gap-6">
+              
+              {/* TOP METRICS */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                <div className="bg-white/90 dark:bg-midnight/60 backdrop-blur-xl p-6 rounded-[2rem] border border-black/10 dark:border-white/5 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none relative overflow-hidden group hover:-translate-y-1 transition-transform cursor-default">
+                  <div className="absolute -right-10 -top-10 w-32 h-32 rounded-full blur-3xl opacity-0 group-hover:opacity-20 transition-opacity duration-500 bg-emerald-500" />
+                  <div className="flex justify-between items-start mb-4 relative z-10">
+                    <div className="w-10 h-10 bg-emerald-50 rounded-2xl flex items-center justify-center text-emerald-600 border border-emerald-100 shadow-sm dark:shadow-none">
+                      <Users className="w-4 h-4" />
+                    </div>
+                  </div>
+                  <div className="relative z-10">
+                    <p className="text-[10px] font-black uppercase tracking-widest text-carbon dark:text-white/60">Active Staff</p>
+                    <h3 className="text-4xl font-black text-midnight dark:text-white tracking-tighter mt-1">
+                      {staff.length}
+                    </h3>
+                  </div>
+                </div>
+                
+                <div className="bg-white/90 dark:bg-midnight/60 backdrop-blur-xl p-6 rounded-[2rem] border border-black/10 dark:border-white/5 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none relative overflow-hidden group hover:-translate-y-1 transition-transform cursor-default">
+                  <div className="absolute -right-10 -top-10 w-32 h-32 rounded-full blur-3xl opacity-0 group-hover:opacity-20 transition-opacity duration-500 bg-amber-500" />
+                  <div className="flex justify-between items-start mb-4 relative z-10">
+                    <div className="w-10 h-10 bg-amber-50 rounded-2xl flex items-center justify-center text-amber-600 border border-amber-100 shadow-sm dark:shadow-none">
+                      <Key className="w-4 h-4" />
+                    </div>
+                  </div>
+                  <div className="relative z-10">
+                    <p className="text-[10px] font-black uppercase tracking-widest text-carbon dark:text-white/60">Specialized Roles</p>
+                    <h3 className="text-4xl font-black text-midnight dark:text-white tracking-tighter mt-1">
+                      {staff.filter(s => s.role !== 'CEO' && s.role !== 'ADMIN').length}
+                    </h3>
+                  </div>
+                </div>
+
+                <div className="bg-white/90 dark:bg-midnight/60 backdrop-blur-xl p-6 rounded-[2rem] border border-black/10 dark:border-white/5 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none relative overflow-hidden group hover:-translate-y-1 transition-transform cursor-default">
+                  <div className="absolute -right-10 -top-10 w-32 h-32 rounded-full blur-3xl opacity-0 group-hover:opacity-20 transition-opacity duration-500 bg-blue-500" />
+                  <div className="flex justify-between items-start mb-4 relative z-10">
+                    <div className="w-10 h-10 bg-blue-50 rounded-2xl flex items-center justify-center text-blue-600 border border-blue-100 shadow-sm dark:shadow-none">
+                      <ShieldAlert className="w-4 h-4" />
+                    </div>
+                  </div>
+                  <div className="relative z-10">
+                    <p className="text-[10px] font-black uppercase tracking-widest text-carbon dark:text-white/60">System Status</p>
+                    <h3 className="text-4xl font-black text-blue-600 tracking-tighter mt-1">
+                      Secure
+                    </h3>
+                  </div>
+                </div>
+              </div>
+
+              {/* DATA TABLE */}
+              <div className="bg-white/90 dark:bg-midnight/60 backdrop-blur-xl rounded-[2.5rem] border border-black/10 dark:border-white/5 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none overflow-hidden">
+                <div className="p-4 border-b border-black/5 dark:border-white/5 flex flex-col sm:flex-row justify-between items-center gap-4 bg-black/[0.02]">
+                  <div className="flex gap-2">
+                    <span className="bg-midnight text-white px-4 py-2.5 rounded-xl text-[9px] font-black uppercase tracking-widest shadow-sm dark:shadow-none flex items-center gap-1.5"><Lock className="w-3 h-3"/> Privileged Accounts</span>
+                  </div>
+                  <div className="relative w-full sm:w-72">
+                    <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-carbon dark:text-white/60" />
+                    <input 
+                      type="text" 
+                      value={searchQuery}
+                      onChange={(e) => setSearchQuery(e.target.value)}
+                      placeholder="Search name or email..." 
+                      className="w-full bg-white dark:bg-midnight/40 border border-black/10 dark:border-white/5 rounded-2xl py-2.5 pl-11 pr-4 text-xs font-bold text-midnight dark:text-white focus:outline-none focus:ring-2 focus:ring-rose-500/20 transition-all shadow-sm dark:shadow-none" 
+                    />
+                  </div>
+                </div>
+
+                <div className="overflow-x-auto custom-scrollbar">
+                  <table className="w-full text-left border-collapse min-w-[800px] table-fixed">
+                    <thead className="bg-black/[0.02] backdrop-blur-md">
+                      <tr className="border-b border-black/10 dark:border-white/5">
+                        <th className="px-8 py-5 text-[10px] font-black uppercase tracking-widest text-carbon dark:text-white/60 w-[35%]">User Identity</th>
+                        <th className="px-6 py-5 text-[10px] font-black uppercase tracking-widest text-carbon dark:text-white/60 w-[25%]">Assigned Role</th>
+                        <th className="px-6 py-5 text-[10px] font-black uppercase tracking-widest text-carbon dark:text-white/60 w-[20%]">Status</th>
+                        <th className="px-8 py-5 text-[10px] font-black uppercase tracking-widest text-carbon dark:text-white/60 text-right w-[20%]">Security Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-black/5">
+                      {filteredStaff.map(user => (
+                        <tr key={user.id} className="hover:bg-black/[0.02] transition-colors group">
+                          <td className="px-8 py-4">
+                            <div className="flex items-center gap-3">
+                              <div className="w-10 h-10 rounded-full bg-black/5 dark:bg-white/5 flex items-center justify-center shrink-0 border border-black/10 dark:border-white/5 overflow-hidden">
+                                {user.image ? <img src={user.image} alt="User" className="w-full h-full object-cover" /> : <Users className="w-4 h-4 text-midnight dark:text-white" />}
+                              </div>
+                              <div className="min-w-0">
+                                <p className="text-sm font-black text-midnight dark:text-white truncate">{user.name || "Unknown User"}</p>
+                                <p className="text-[10px] font-bold text-carbon/60 mt-0.5 truncate">{user.email}</p>
+                              </div>
+                            </div>
+                          </td>
+                          <td className="px-6 py-4">
+                            <select 
+                              disabled={isProcessing === user.id || user.id === activeUserId}
+                              value={user.role}
+                              onChange={(e) => handleRoleChange(user.id, e.target.value)}
+                              className={`text-[9px] font-black uppercase tracking-widest px-4 py-2 rounded-lg border outline-none cursor-pointer appearance-none text-center shadow-sm dark:shadow-none transition-colors ${
+                                user.role === "CEO" ? "bg-amber-50 text-amber-700 border-amber-200 hover:bg-amber-100" :
+                                user.role === "FINANCE_ADMIN" ? "bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100" :
+                                user.role === "COMMS_ADMIN" ? "bg-blue-50 text-blue-700 border-blue-200 hover:bg-blue-100" :
+                                "bg-black/5 text-carbon dark:text-white/60 border-black/10 dark:border-white/5 hover:bg-black/10 dark:bg-white/10"
+                              } ${user.id === activeUserId ? "opacity-50 cursor-not-allowed" : ""}`}
+                            >
+                              <option value="CEO" className="bg-white dark:bg-midnight text-midnight dark:text-white">Chief Executive (CEO)</option>
+                              <option value="FINANCE_ADMIN" className="bg-white dark:bg-midnight text-midnight dark:text-white">Finance Director</option>
+                              <option value="COMMS_ADMIN" className="bg-white dark:bg-midnight text-midnight dark:text-white">Comms Director</option>
+                            </select>
+                          </td>
+                          <td className="px-6 py-4">
+                            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[9px] font-black uppercase tracking-widest border border-emerald-200 bg-emerald-50 text-emerald-700 shadow-sm dark:shadow-none whitespace-nowrap">
+                              <CheckCircle2 className="w-3 h-3" /> Active
+                            </span>
+                          </td>
+                          <td className="px-8 py-4 text-right">
+                            <button 
+                              onClick={() => handleRevoke(user.id)}
+                              disabled={isProcessing === user.id || user.id === activeUserId}
+                              className="px-4 py-2 rounded-xl border border-rose-200 text-rose-600 text-[9px] font-black uppercase tracking-widest hover:bg-rose-500 hover:text-white transition-all inline-flex items-center gap-1.5 whitespace-nowrap shadow-sm dark:shadow-none disabled:opacity-50 disabled:cursor-not-allowed"
+                            >
+                              {isProcessing === user.id ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Unlock className="w-3.5 h-3.5" />} 
+                              Revoke Access
+                            </button>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                  {!isLoading && filteredStaff.length === 0 && (
+                    <div className="p-12 text-center opacity-50">
+                      <ShieldAlert className="w-10 h-10 mx-auto mb-3 text-midnight dark:text-white" />
+                      <p className="text-sm font-black text-midnight dark:text-white">No privileged users found.</p>
+                    </div>
+                  )}
+                </div>
+              </div>
+
+            </motion.div>
+          )}
+
+          {/* =========================================
+              TAB 2: SECURITY AUDIT LOG
+              ========================================= */}
+          {activeTab === "Audit" && (
+            <motion.div key="audit" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} className="flex flex-col gap-6">
+              <div className="bg-white/90 dark:bg-midnight/60 backdrop-blur-xl p-8 rounded-[2.5rem] border border-black/10 dark:border-white/5 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none min-h-[500px] flex flex-col">
+                <div className="flex items-center justify-between mb-8 shrink-0">
+                  <div className="flex items-center gap-2">
+                    <Activity className="w-5 h-5 text-blue-500" />
+                    <h2 className="text-xl font-black tracking-tight text-midnight dark:text-white">System Activity Log</h2>
+                  </div>
+                  <span className="bg-blue-50 text-blue-600 border border-blue-100 px-3 py-1.5 rounded-md text-[9px] font-black uppercase tracking-widest shadow-sm dark:shadow-none">
+                    Live Feed
+                  </span>
+                </div>
+
+                <div className="flex-1 overflow-y-auto pr-3 space-y-6 custom-scrollbar">
+                  {MOCK_AUDIT_LOGS.map((log, i) => (
+                    <div key={log.id} className="flex gap-4 relative group">
+                      {/* Timeline Connector */}
+                      {i !== MOCK_AUDIT_LOGS.length - 1 && (
+                        <div className="absolute left-[19px] top-10 bottom-[-24px] w-0.5 bg-black/5 dark:bg-white/5 group-hover:bg-black/10 dark:bg-white/10 transition-colors"></div>
+                      )}
+                      
+                      {/* Timeline Icon */}
+                      <div className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 shadow-sm dark:shadow-none border relative z-10 ${
+                        log.status === "warning" ? "bg-amber-50 text-amber-700 border-amber-200" :
+                        log.status === "danger" ? "bg-rose-50 text-rose-700 border-rose-200" :
+                        log.status === "success" ? "bg-emerald-50 text-emerald-700 border-emerald-200" :
+                        "bg-blue-50 text-blue-700 border-blue-200"
+                      }`}>
+                        {log.status === "danger" ? <AlertTriangle className="w-4 h-4" /> : <Activity className="w-4 h-4" />}
+                        {i === 0 && <span className="absolute inset-0 rounded-full border-2 border-blue-400 animate-ping opacity-50"></span>}
+                      </div>
+                      
+                      {/* Timeline Content */}
+                      <div className="pt-1.5 flex-1">
+                        <p className="text-sm font-bold text-midnight dark:text-white leading-tight">{log.action}</p>
+                        <div className="flex items-center justify-between mt-1.5">
+                          <div className="flex items-center gap-2">
+                            <p className="text-[10px] font-black text-midnight dark:text-white">{log.user}</p>
+                            <span className="text-[8px] font-black uppercase tracking-widest text-carbon dark:text-white/60 bg-black/5 dark:bg-white/5 border border-black/5 dark:border-white/5 px-2 py-0.5 rounded-md">{formatRole(log.role)}</span>
+                          </div>
+                          <p className="text-[9px] font-bold uppercase tracking-widest text-carbon/60">{log.time}</p>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </motion.div>
+          )}
+
+        </AnimatePresence>
+      </div>
+
+      {/* =========================================
+          PROVISION ACCESS MODAL
+          ========================================= */}
+      <AnimatePresence>
+        {isProvisionModalOpen && (
+          <>
+            <motion.div 
+              initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+              onClick={() => setIsProvisionModalOpen(false)}
+              className="fixed inset-0 bg-midnight/60 backdrop-blur-md z-50 rounded-3xl"
+            />
+            <motion.div 
+              initial={{ scale: 0.95, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.95, opacity: 0 }}
+              transition={{ type: "spring", damping: 25, stiffness: 300 }}
+              className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-md bg-white dark:bg-midnight/40 rounded-[2.5rem] shadow-[0_20px_60px_-15px_rgba(0,0,0,0.3)] z-50 flex flex-col overflow-hidden border border-black/10 dark:border-white/5"
+            >
+              <div className="p-8 bg-black/[0.02] border-b border-black/5 dark:border-white/5 flex justify-between items-start shrink-0">
+                <div>
+                  <span className="bg-emerald-50 text-emerald-700 border-emerald-200 px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest mb-3 inline-flex items-center gap-1.5 shadow-sm dark:shadow-none border">
+                    <UserPlus className="w-3 h-3" /> System Access
+                  </span>
+                  <h2 className="text-2xl font-black text-midnight dark:text-white tracking-tight">Provision Staff</h2>
+                </div>
+                <button onClick={() => setIsProvisionModalOpen(false)} className="w-8 h-8 rounded-full bg-black/5 dark:bg-white/5 flex items-center justify-center hover:bg-black/10 dark:bg-white/10 transition-colors">
+                  <X className="w-4 h-4 text-midnight dark:text-white" />
+                </button>
+              </div>
+
+              <div className="p-8 space-y-6">
+                
+                {provisionError && (
+                  <p className="text-[10px] font-bold text-rose-600 bg-rose-50 border border-rose-200 dark:bg-rose-500/10 dark:text-rose-400 dark:border-rose-500/20 rounded-xl py-2 px-3 text-center">
+                    {provisionError}
+                  </p>
+                )}
+
+                <div className="space-y-4">
+                  <div>
+                    <label className="text-[9px] font-black uppercase tracking-widest text-carbon dark:text-white/60 block mb-2 ml-1">Full Name</label>
+                    <input 
+                      type="text"
+                      placeholder="John Doe"
+                      value={newAdminForm.name}
+                      onChange={(e) => setNewAdminForm({...newAdminForm, name: e.target.value})}
+                      className="w-full bg-black/[0.03] dark:bg-white/[0.05] border border-black/5 dark:border-white/5 rounded-2xl py-3.5 px-5 text-sm font-bold text-midnight dark:text-white focus:bg-white dark:bg-midnight/40 focus:border-blue-200 focus:ring-4 focus:ring-blue-500/10 outline-none transition-all shadow-inner"
+                    />
+                  </div>
+                  <div>
+                    <label className="text-[9px] font-black uppercase tracking-widest text-carbon dark:text-white/60 block mb-2 ml-1">Email Address</label>
+                    <input 
+                      type="email"
+                      placeholder="john@example.com"
+                      value={newAdminForm.email}
+                      onChange={(e) => setNewAdminForm({...newAdminForm, email: e.target.value})}
+                      className="w-full bg-black/[0.03] dark:bg-white/[0.05] border border-black/5 dark:border-white/5 rounded-2xl py-3.5 px-5 text-sm font-bold text-midnight dark:text-white focus:bg-white dark:bg-midnight/40 focus:border-blue-200 focus:ring-4 focus:ring-blue-500/10 outline-none transition-all shadow-inner"
+                    />
+                  </div>
+                  <div>
+                    <label className="text-[9px] font-black uppercase tracking-widest text-carbon dark:text-white/60 block mb-2 ml-1">Temporary Password</label>
+                    <input 
+                      type="password"
+                      placeholder="••••••••"
+                      value={newAdminForm.password}
+                      onChange={(e) => setNewAdminForm({...newAdminForm, password: e.target.value})}
+                      className="w-full bg-black/[0.03] dark:bg-white/[0.05] border border-black/5 dark:border-white/5 rounded-2xl py-3.5 px-5 text-sm font-bold text-midnight dark:text-white focus:bg-white dark:bg-midnight/40 focus:border-blue-200 focus:ring-4 focus:ring-blue-500/10 outline-none transition-all shadow-inner"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="text-[9px] font-black uppercase tracking-widest text-carbon dark:text-white/60 block mb-2 ml-1">Assign Security Level</label>
+                  <div className="relative">
+                    <select 
+                      value={selectedNewRole} 
+                      onChange={(e) => setSelectedNewRole(e.target.value)}
+                      className="w-full bg-black/[0.03] dark:bg-white/[0.05] border border-black/5 dark:border-white/5 rounded-2xl py-3.5 px-5 text-sm font-bold text-midnight dark:text-white focus:bg-white dark:bg-midnight/40 focus:border-blue-200 focus:ring-4 focus:ring-blue-500/10 outline-none transition-all shadow-inner appearance-none cursor-pointer"
+                    >
+                      <option value="FINANCE_ADMIN" className="bg-white dark:bg-midnight text-midnight dark:text-white">Finance Director</option>
+                      <option value="COMMS_ADMIN" className="bg-white dark:bg-midnight text-midnight dark:text-white">Comms Director</option>
+                    </select>
+                    <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-carbon dark:text-white/60 pointer-events-none" />
+                  </div>
+                </div>
+
+              </div>
+
+              <div className="p-6 bg-white dark:bg-midnight/40 border-t border-black/5 dark:border-white/5 shrink-0 flex gap-3">
+                <button 
+                  onClick={() => setIsProvisionModalOpen(false)}
+                  className="flex-1 bg-black/5 border border-transparent text-midnight dark:text-white py-4 rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-black/10 dark:bg-white/10 transition-all shadow-sm dark:shadow-none"
+                >
+                  Cancel
+                </button>
+                <button 
+                  onClick={handleProvisionAccess}
+                  disabled={isProcessing === "provisioning"}
+                  className="flex-1 bg-midnight text-white dark:bg-white dark:text-midnight py-4 rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-carbon dark:hover:bg-white/80 active:scale-[0.98] transition-all shadow-lg shadow-midnight/20 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                >
+                  {isProcessing === "provisioning" ? <Loader2 className="w-4 h-4 animate-spin" /> : <>Grant Access <Send className="w-4 h-4" /></>}
+                </button>
+              </div>
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
+
+    </motion.div>
+  );
+}

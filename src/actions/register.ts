@@ -15,6 +15,9 @@ export async function registerUser(formData: FormData) {
     const lastName = formData.get("lastName") as string
     const email = (formData.get("email") as string).toLowerCase().trim()
     const password = formData.get("password") as string
+    const organization = formData.get("organization") as string
+    const birthdate = formData.get("birthdate") as string
+    const address = formData.get("address") as string
 
     const existingUser = await prisma.user.findUnique({ where: { email } })
     if (existingUser) {
@@ -22,13 +25,17 @@ export async function registerUser(formData: FormData) {
     }
 
     const passwordHash = await bcrypt.hash(password, 12)
-    const combinedName = `${firstName}${middleName ? ` ${middleName}` : ""} ${lastName}`
+    let formattedMiddle = middleName ? middleName.trim() : ""
+    if (formattedMiddle && !formattedMiddle.endsWith(".")) {
+      formattedMiddle += "."
+    }
+    const combinedName = `${firstName}${formattedMiddle ? ` ${formattedMiddle}` : ""} ${lastName}`
     const otpCode = Math.floor(100000 + Math.random() * 900000).toString()
     const expiresAt = new Date(Date.now() + 10 * 60 * 1000) 
 
     await prisma.$transaction([
       prisma.user.create({
-        data: { name: combinedName, email, passwordHash, role: "CLIENT", isVerified: false },
+        data: { name: combinedName, firstName, lastName, middleName: formattedMiddle, email, passwordHash, role: "CLIENT", isVerified: false, organization, birthdate, address },
       }),
       prisma.verificationCode.create({
         data: { email, code: otpCode, expiresAt },
