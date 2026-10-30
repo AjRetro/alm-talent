@@ -8,11 +8,12 @@ import { FilterSortBar } from "@/components/molecules/FilterSortBar";
 import {
   Wallet, ArrowDownToLine, Receipt, Loader2, 
   CheckCircle2, Clock, Banknote, ShieldCheck,
-  MapPin, X, AlertTriangle
+  MapPin, X, AlertTriangle, Download, FileText
 } from "lucide-react";
 
 // --- SERVER ACTIONS ---
 import { getMyWalletData, claimAvailableFunds } from "@/actions/talent-wallet";
+import { exportToCSV, exportToPDF } from "@/lib/export-utils";
 
 // --- ANIMATION VARIANTS ---
 const container: Variants = { 
@@ -92,6 +93,56 @@ export default function TalentWallet() {
   const totalClaimed = claimedLedgers.reduce((sum, l) => sum + (l.talentPayout || 0), 0);
 
   // --- HANDLERS ---
+  const handleExportLedgers = () => {
+    if (filteredLedgers.length === 0) {
+      toast.error("No ledger entries to export.");
+      return;
+    }
+    const exportData = filteredLedgers.map(l => ({
+      ID: l.id,
+      Event: l.event?.name || "N/A",
+      Talent_Stake: `${l.talentShare}%`,
+      Net_Payout: l.talentPayout || 0,
+      Gross_Amount: l.grossAmount || 0,
+      Status: l.status,
+      Authorized_Date: new Date(l.createdAt).toLocaleDateString()
+    }));
+    exportToCSV(exportData, `Talent_Earnings_Ledger_${walletTab}`);
+    toast.success("Financial ledger exported to CSV!");
+  };
+
+  const handleExportStatementPDF = () => {
+    exportToPDF({
+      title: "Talent Earnings & Escrow Statement",
+      subtitle: `Official payment statement generated on ${new Date().toLocaleDateString()}`,
+      metadata: [
+        { label: "Talent Account", value: session?.user?.name || "Talent Member" },
+        { label: "Statement Date", value: new Date().toLocaleDateString() },
+        { label: "Total Transactions", value: `${ledgers.length} Records` }
+      ],
+      summaryCards: [
+        { label: "Ready for Pickup", value: `₱${totalAvailable.toLocaleString(undefined, { minimumFractionDigits: 2 })}` },
+        { label: "Pending Admin Clearance", value: `₱${totalPending.toLocaleString(undefined, { minimumFractionDigits: 2 })}` },
+        { label: "Lifetime Earnings", value: `₱${totalClaimed.toLocaleString(undefined, { minimumFractionDigits: 2 })}` }
+      ],
+      columns: [
+        { header: "Date", key: "date" },
+        { header: "Event Record", key: "event" },
+        { header: "Stake", key: "stake" },
+        { header: "Net Payout", key: "payout" },
+        { header: "Status", key: "status" }
+      ],
+      data: filteredLedgers.map(l => ({
+        date: new Date(l.createdAt).toLocaleDateString(),
+        event: l.event?.name || "N/A",
+        stake: `${l.talentShare}%`,
+        payout: `₱${(l.talentPayout || 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}`,
+        status: l.status
+      }))
+    });
+    toast.success("Statement PDF generated!");
+  };
+
   const openClaimModal = (specificId: string) => {
     setSelectedLedgerId(specificId);
     setIsClaimModalOpen(true);
@@ -133,8 +184,25 @@ export default function TalentWallet() {
           </div>
           <div>
             <h2 className="text-2xl font-black text-midnight dark:text-white tracking-tight">Earnings & Escrow</h2>
-            <p className="text-xs font-medium text-carbon dark:text-white/60 mt-0.5">Track your payments, agency cuts, and request payouts.</p>
           </div>
+        </div>
+        <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5 w-full sm:w-auto">
+          <button
+            onClick={handleExportLedgers}
+            className="flex-1 sm:flex-initial px-4 py-3 rounded-xl bg-white dark:bg-white/5 border border-black/10 dark:border-white/10 text-midnight dark:text-white text-[10px] font-black uppercase tracking-widest hover:bg-black/5 dark:hover:bg-white/10 transition-all flex items-center justify-center gap-2 shadow-sm"
+            title="Export Ledger to CSV"
+          >
+            <Download className="w-3.5 h-3.5 text-emerald-500" />
+            <span>Export CSV</span>
+          </button>
+          <button
+            onClick={handleExportStatementPDF}
+            className="flex-1 sm:flex-initial px-4 py-3 rounded-xl bg-midnight dark:bg-white text-white dark:text-midnight text-[10px] font-black uppercase tracking-widest hover:bg-carbon dark:hover:bg-emerald-400 dark:hover:text-midnight transition-all flex items-center justify-center gap-2 shadow-sm"
+            title="Export Statement as PDF"
+          >
+            <FileText className="w-3.5 h-3.5 text-emerald-400 dark:text-emerald-700" />
+            <span>Statement PDF</span>
+          </button>
         </div>
       </motion.div>
 
@@ -198,7 +266,6 @@ export default function TalentWallet() {
       <motion.div variants={item} className="bg-white/90 dark:bg-midnight/90 backdrop-blur-xl rounded-[2.5rem] border border-black/10 dark:border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none overflow-hidden">
         <div className="p-6 md:p-8 border-b border-black/5 dark:border-white/10 bg-black/[0.02] dark:bg-white/[0.02]">
            <h3 className="text-lg font-black text-midnight dark:text-white tracking-tight">Financial Ledger</h3>
-           <p className="text-[10px] font-bold text-carbon dark:text-white/60 uppercase tracking-widest mt-1">Your transaction history</p>
         </div>
         
         <div className="overflow-x-auto custom-scrollbar">
@@ -272,7 +339,7 @@ export default function TalentWallet() {
             <motion.div 
               initial={{ scale: 0.95, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.95, opacity: 0 }}
               transition={{ type: "spring", damping: 25, stiffness: 300 }}
-              className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-md bg-white dark:bg-midnight rounded-[2.5rem] shadow-[0_20px_60px_-15px_rgba(0,0,0,0.3)] z-50 flex flex-col overflow-hidden border border-black/10 dark:border-white/10"
+              className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[calc(100vw-2rem)] sm:max-w-md bg-white dark:bg-midnight rounded-[2.5rem] shadow-[0_20px_60px_-15px_rgba(0,0,0,0.3)] z-50 flex flex-col overflow-hidden border border-black/10 dark:border-white/10"
             >
               <div className="p-8 bg-emerald-50/50 dark:bg-emerald-500/5 border-b border-emerald-100 dark:border-emerald-500/10 flex justify-between items-start shrink-0">
                 <div>

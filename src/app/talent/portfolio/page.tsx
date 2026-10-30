@@ -166,7 +166,6 @@ export default function TalentPortfolio() {
           </div>
           <div>
             <h2 className="text-2xl font-black text-midnight dark:text-white tracking-tight">My Portfolio</h2>
-            <p className="text-xs font-medium text-carbon dark:text-white/60 mt-0.5">Manage your public profile, rates, and media gallery.</p>
           </div>
         </div>
         <div className="flex items-center gap-3 shrink-0">
@@ -189,7 +188,7 @@ export default function TalentPortfolio() {
         <motion.div variants={item} className="lg:col-span-2 flex flex-col gap-6">
           
           {/* PROFILE CARD & BIO */}
-          <div className="bg-white/90 dark:bg-midnight/90 backdrop-blur-xl rounded-[2.5rem] border border-black/10 dark:border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none p-8">
+          <div className="bg-white/90 dark:bg-midnight/90 backdrop-blur-xl rounded-[2.5rem] border border-black/10 dark:border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none p-5 sm:p-8">
             <div className="flex flex-col sm:flex-row gap-8 items-start">
               
               {/* Profile Picture Uploader */}
@@ -289,11 +288,10 @@ export default function TalentPortfolio() {
           </div>
 
           {/* PORTFOLIO GALLERY */}
-          <div className="bg-white/90 dark:bg-midnight/90 backdrop-blur-xl rounded-[2.5rem] border border-black/10 dark:border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none p-8">
+          <div className="bg-white/90 dark:bg-midnight/90 backdrop-blur-xl rounded-[2.5rem] border border-black/10 dark:border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none p-5 sm:p-8">
             <div className="flex items-center justify-between mb-6">
               <div>
                 <h3 className="text-lg font-black text-midnight dark:text-white tracking-tight">Portfolio Gallery</h3>
-                <p className="text-[9px] font-bold text-carbon/80 dark:text-white/60 mt-1 uppercase tracking-widest">Showcase your best shots (Max 6)</p>
               </div>
               <span className="text-xs font-black bg-amber-50 dark:bg-amber-500/10 text-amber-600 dark:text-amber-400 px-3 py-1 rounded-lg">{gallery.length}/6</span>
             </div>
@@ -377,7 +375,7 @@ export default function TalentPortfolio() {
         {/* =========================================
             RIGHT COLUMN: SOCIAL LINKS
             ========================================= */}
-        <motion.div variants={item} className="bg-white/90 dark:bg-midnight/90 backdrop-blur-xl rounded-[2.5rem] border border-black/10 dark:border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none p-8 h-fit">
+        <motion.div variants={item} className="bg-white/90 dark:bg-midnight/90 backdrop-blur-xl rounded-[2.5rem] border border-black/10 dark:border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none p-5 sm:p-8 h-fit">
            <h3 className="text-lg font-black text-midnight dark:text-white tracking-tight mb-6">Integrations</h3>
            <div className="space-y-4">
              
@@ -428,7 +426,7 @@ export default function TalentPortfolio() {
       {/* =========================================
           REVIEWS SECTION
           ========================================= */}
-      <motion.div variants={item} className="bg-white/90 dark:bg-midnight/90 backdrop-blur-xl rounded-[2.5rem] border border-black/10 dark:border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none p-8 flex flex-col mt-4">
+      <motion.div variants={item} className="bg-white/90 dark:bg-midnight/90 backdrop-blur-xl rounded-[2.5rem] border border-black/10 dark:border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none p-5 sm:p-8 flex flex-col mt-4">
         <h3 className="text-xl font-black text-midnight dark:text-white tracking-tight flex items-center gap-2 mb-6">
           <Star className="w-5 h-5 text-amber-500 fill-amber-500" /> My Reviews
         </h3>

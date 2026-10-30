@@ -5,28 +5,22 @@ import { getToken } from "next-auth/jwt"
 
 export async function middleware(req: NextRequest) {
   const { nextUrl } = req
-  
-  // Allow all API routes to run without middleware interference
-  if (nextUrl.pathname.startsWith("/api/")) {
-    return NextResponse.next();
-  }
 
-  // EDGE-SAFE: Read the token directly from the cookies without loading Prisma
-  const token = await getToken({ 
-    req, 
-    secret: process.env.AUTH_SECRET || process.env.NEXTAUTH_SECRET 
+  // Read the token directly from cookies using the secret
+  const token = await getToken({
+    req,
+    secret: process.env.AUTH_SECRET || process.env.NEXTAUTH_SECRET,
   })
-  
+
   const isLoggedIn = !!token
   const role = token?.role as string | undefined
 
-  // Define route categories
   const isAuthRoute = nextUrl.pathname === "/client/auth"
   const isAdminRoute = nextUrl.pathname.startsWith("/admin")
   const isTalentRoute = nextUrl.pathname.startsWith("/talent")
   const isClientDashboardRoute = nextUrl.pathname.startsWith("/client/dashboard")
 
-  // 1. If a logged-in user tries to visit the login page, redirect them
+  // 1. If a logged-in user visits the auth page, redirect them to their home portal
   if (isAuthRoute) {
     if (isLoggedIn) {
       if (role && ["FINANCE_ADMIN", "COMMS_ADMIN", "CEO"].includes(role)) {
@@ -37,18 +31,20 @@ export async function middleware(req: NextRequest) {
       }
       return NextResponse.redirect(new URL("/client/dashboard", nextUrl))
     }
-    return NextResponse.next(); // Let non-logged-in users view the login page
+    return NextResponse.next()
   }
 
-  // 2. If a user is NOT logged in, kick them out of protected routes
+  // 2. If user is NOT logged in, redirect them to client auth
   if (!isLoggedIn) {
     if (isAdminRoute || isTalentRoute || isClientDashboardRoute) {
-      return NextResponse.redirect(new URL("/client/auth", nextUrl))
+      const authUrl = new URL("/client/auth", nextUrl)
+      authUrl.searchParams.set("callbackUrl", nextUrl.pathname)
+      return NextResponse.redirect(authUrl)
     }
-    return NextResponse.next();
+    return NextResponse.next()
   }
 
-  // 3. Security: Prevent role-hopping
+  // 3. Security: Role-based route enforcement
   if (isLoggedIn) {
     if (isAdminRoute && (!role || !["FINANCE_ADMIN", "COMMS_ADMIN", "CEO"].includes(role))) {
       return NextResponse.redirect(new URL("/client/dashboard", nextUrl))
@@ -58,9 +54,15 @@ export async function middleware(req: NextRequest) {
     }
   }
 
-  return NextResponse.next();
+  return NextResponse.next()
 }
 
 export const config = {
-  matcher: ['/((?!.+\\.[\\w]+$|_next).*)', '/', '/(api|trpc)(.*)'],
+  matcher: [
+    "/admin/:path*",
+    "/talent/:path*",
+    "/client/dashboard/:path*",
+    "/client/auth",
+  ],
 }
+

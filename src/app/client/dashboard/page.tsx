@@ -94,8 +94,8 @@ export default function ClientDashboard() {
   if (loading) {
     return (
       <div className="min-h-[80vh] flex flex-col items-center justify-center relative z-10">
-        <div className="w-12 h-12 border-4 border-midnight/20 border-t-midnight rounded-full animate-spin mb-4"></div>
-        <p className="text-sm font-black uppercase tracking-widest text-midnight animate-pulse">Loading Portal...</p>
+        <div className="w-12 h-12 border-4 border-midnight/20 dark:border-frost/20 border-t-midnight dark:border-t-frost rounded-full animate-spin mb-4"></div>
+        <p className="text-sm font-black uppercase tracking-widest text-midnight dark:text-frost animate-pulse">Loading Portal...</p>
       </div>
     );
   }
@@ -104,9 +104,9 @@ export default function ClientDashboard() {
     return (
       <div className="min-h-[80vh] flex flex-col items-center justify-center text-center relative z-10 px-4">
         <ShieldCheck className="w-16 h-16 text-rose-500 mb-4" />
-        <h2 className="text-3xl font-black text-midnight mb-2">Access Denied</h2>
-        <p className="text-sm font-medium text-carbon mb-6">Please log in to view your secure dashboard.</p>
-        <Link href="/client/auth" className="bg-midnight text-white px-8 py-4 rounded-full font-black uppercase tracking-widest text-[10px] hover:scale-105 transition-transform">
+        <h2 className="text-3xl font-black text-midnight dark:text-frost mb-2">Access Denied</h2>
+        <p className="text-sm font-medium text-carbon dark:text-chrome mb-6">Please log in to view your secure dashboard.</p>
+        <Link href="/client/auth" className="bg-midnight dark:bg-frost text-white dark:text-midnight px-8 py-4 rounded-full font-black uppercase tracking-widest text-[10px] hover:scale-105 transition-transform">
           Go to Login
         </Link>
       </div>
@@ -121,7 +121,7 @@ export default function ClientDashboard() {
     <div className="min-h-screen pt-24 pb-16 px-4 sm:px-6 lg:px-12 max-w-[1440px] mx-auto relative z-10">
       
       <div className="mb-6 sm:mb-8">
-        <Link href="/roster" className="inline-flex items-center gap-2 text-[9px] sm:text-[10px] font-black uppercase tracking-widest text-carbon hover:text-midnight transition-colors px-3 py-1.5 sm:px-4 sm:py-2 bg-white/50 backdrop-blur-md rounded-full border border-black/5 hover:border-black/10">
+        <Link href="/roster" className="inline-flex items-center gap-2 text-[9px] sm:text-[10px] font-black uppercase tracking-widest text-carbon dark:text-chrome hover:text-midnight dark:hover:text-frost transition-colors px-3 py-1.5 sm:px-4 sm:py-2 bg-white/50 dark:bg-white/5 backdrop-blur-md rounded-full border border-black/5 dark:border-white/10 hover:border-black/10 dark:hover:border-white/20">
           <ArrowLeft className="w-3.5 h-3.5 sm:w-4 sm:h-4" /> Back to Roster
         </Link>
       </div>
@@ -203,9 +203,9 @@ export default function ClientDashboard() {
             <TabButton icon={<Calendar className="w-3.5 h-3.5 sm:w-4 sm:h-4" />} label="My Bookings" isActive={activeTab === "bookings"} onClick={() => setActiveTab("bookings")} />
             <Link 
               href="/partners" 
-              className="flex items-center gap-3 px-5 py-3.5 rounded-2xl text-[10px] sm:text-xs font-black uppercase tracking-wider text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 transition-all shrink-0 mt-2"
+              className="flex items-center gap-3 px-5 py-3.5 rounded-2xl text-[10px] sm:text-xs font-black uppercase tracking-wider text-emerald-800 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/40 hover:bg-emerald-100 dark:hover:bg-emerald-900/50 border border-emerald-200 dark:border-emerald-800/50 transition-all shrink-0 mt-2"
             >
-              <Handshake className="w-4 h-4 text-emerald-600 shrink-0" />
+              <Handshake className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
               <span>Partnership & Chat</span>
             </Link>
           </div>
@@ -213,19 +213,19 @@ export default function ClientDashboard() {
 
         {/* RIGHT COLUMN - FIXED HEIGHT TO PREVENT TWITCH */}
         <div className="w-full lg:flex-1">
-          <div className="bg-white/80 backdrop-blur-xl border border-black/5 rounded-[2rem] sm:rounded-[2.5rem] p-5 sm:p-8 lg:p-10 shadow-[0_20px_60px_rgba(0,0,0,0.05)] h-[650px] lg:h-[700px] overflow-y-auto no-scrollbar relative">
+          <div className="bg-white/80 dark:bg-white/5 backdrop-blur-xl border border-black/5 dark:border-white/10 rounded-[2rem] sm:rounded-[2.5rem] p-5 sm:p-8 lg:p-10 shadow-[0_20px_60px_rgba(0,0,0,0.05)] dark:shadow-[0_20px_60px_rgba(0,0,0,0.3)] h-[650px] lg:h-[700px] overflow-y-auto no-scrollbar relative">
             <AnimatePresence mode="wait">
               
               {/* --- PROFILE TAB --- */}
               {activeTab === "profile" && (
                 <motion.div key="profile" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.2 }}>
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 sm:mb-8 pb-5 sm:pb-6 border-b border-black/5">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 sm:mb-8 pb-5 sm:pb-6 border-b border-black/5 dark:border-white/10">
                     <div>
-                      <h2 className="text-xl sm:text-2xl lg:text-3xl font-black tracking-tight text-midnight">Personal Details</h2>
-                      <p className="text-[10px] sm:text-xs lg:text-sm font-medium text-carbon mt-1">Manage your account information and preferences.</p>
+                      <h2 className="text-xl sm:text-2xl lg:text-3xl font-black tracking-tight text-midnight dark:text-frost">Personal Details</h2>
+                      <p className="text-[10px] sm:text-xs lg:text-sm font-medium text-carbon dark:text-chrome mt-1">Manage your account information and preferences.</p>
                     </div>
                     {!isEditing ? (
-                      <button onClick={() => setIsEditing(true)} className="flex items-center justify-center gap-2 px-5 py-2.5 sm:px-6 sm:py-3 bg-black/5 hover:bg-black/10 text-midnight rounded-full text-[9px] sm:text-[10px] font-black uppercase tracking-widest transition-colors shrink-0">
+                      <button onClick={() => setIsEditing(true)} className="flex items-center justify-center gap-2 px-5 py-2.5 sm:px-6 sm:py-3 bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/15 text-midnight dark:text-frost rounded-full text-[9px] sm:text-[10px] font-black uppercase tracking-widest transition-colors shrink-0">
                         <Edit3 className="w-3.5 h-3.5" /> Edit Profile
                       </button>
                     ) : (
@@ -235,7 +235,7 @@ export default function ClientDashboard() {
                         setEditOrg(userData.organization || "");
                         setEditAddress(userData.address || "");
                         setEditBirthdate(userData.birthdate || "");
-                      }} className="flex items-center justify-center gap-2 px-5 py-2.5 sm:px-6 sm:py-3 bg-rose-50 text-rose-600 rounded-full text-[9px] sm:text-[10px] font-black uppercase tracking-widest hover:bg-rose-100 transition-colors shrink-0">
+                      }} className="flex items-center justify-center gap-2 px-5 py-2.5 sm:px-6 sm:py-3 bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 rounded-full text-[9px] sm:text-[10px] font-black uppercase tracking-widest hover:bg-rose-100 dark:hover:bg-rose-900/50 transition-colors shrink-0">
                         Cancel
                       </button>
                     )}
@@ -255,22 +255,22 @@ export default function ClientDashboard() {
                     <form onSubmit={handleSave} className="space-y-6 sm:space-y-8">
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-8">
                         <div className="space-y-1.5 sm:space-y-2 md:col-span-2">
-                          <label className="text-[9px] sm:text-[10px] font-black uppercase tracking-widest text-midnight pl-1">Full Name (Auto-formats middle initial)</label>
+                          <label className="text-[9px] sm:text-[10px] font-black uppercase tracking-widest text-midnight dark:text-frost pl-1">Full Name (Auto-formats middle initial)</label>
                           <input 
                             type="text" 
                             required
                             value={editName} 
                             onChange={(e) => setEditName(e.target.value)} 
-                            className="w-full bg-[#fafafa] border border-black/10 rounded-xl sm:rounded-2xl px-4 py-3 sm:px-5 sm:py-4 text-xs sm:text-sm font-medium text-midnight focus:outline-none focus:border-midnight transition-colors shadow-inner" 
+                            className="w-full bg-[#fafafa] dark:bg-white/5 border border-black/10 dark:border-white/15 rounded-xl sm:rounded-2xl px-4 py-3 sm:px-5 sm:py-4 text-xs sm:text-sm font-medium text-midnight dark:text-frost focus:outline-none focus:border-midnight dark:focus:border-frost transition-colors shadow-inner" 
                           />
                         </div>
                         
                         <div className="space-y-1.5 sm:space-y-2">
-                          <label className="text-[9px] sm:text-[10px] font-black uppercase tracking-widest text-midnight pl-1">Organization Type</label>
+                          <label className="text-[9px] sm:text-[10px] font-black uppercase tracking-widest text-midnight dark:text-frost pl-1">Organization Type</label>
                           <select 
                             value={editOrg} 
                             onChange={(e) => setEditOrg(e.target.value)} 
-                            className="w-full bg-[#fafafa] border border-black/10 rounded-xl sm:rounded-2xl px-4 py-3 sm:px-5 sm:py-4 text-xs sm:text-sm font-medium text-midnight focus:outline-none focus:border-midnight transition-colors shadow-inner" 
+                            className="w-full bg-[#fafafa] dark:bg-white/5 border border-black/10 dark:border-white/15 rounded-xl sm:rounded-2xl px-4 py-3 sm:px-5 sm:py-4 text-xs sm:text-sm font-medium text-midnight dark:text-frost focus:outline-none focus:border-midnight dark:focus:border-frost transition-colors shadow-inner" 
                           >
                             <option value="" disabled>Select Type...</option>
                             <option value="Corporate">Corporate</option>
@@ -281,32 +281,32 @@ export default function ClientDashboard() {
                         </div>
 
                         <div className="space-y-1.5 sm:space-y-2">
-                          <label className="text-[9px] sm:text-[10px] font-black uppercase tracking-widest text-midnight pl-1">Birthdate (YYYY-MM-DD)</label>
+                          <label className="text-[9px] sm:text-[10px] font-black uppercase tracking-widest text-midnight dark:text-frost pl-1">Birthdate (YYYY-MM-DD)</label>
                           <input 
                             type="date" 
                             value={editBirthdate} 
                             onChange={(e) => setEditBirthdate(e.target.value)} 
-                            className="w-full bg-[#fafafa] border border-black/10 rounded-xl sm:rounded-2xl px-4 py-3 sm:px-5 sm:py-4 text-xs sm:text-sm font-medium text-midnight focus:outline-none focus:border-midnight transition-colors shadow-inner" 
+                            className="w-full bg-[#fafafa] dark:bg-white/5 border border-black/10 dark:border-white/15 rounded-xl sm:rounded-2xl px-4 py-3 sm:px-5 sm:py-4 text-xs sm:text-sm font-medium text-midnight dark:text-frost focus:outline-none focus:border-midnight dark:focus:border-frost transition-colors shadow-inner" 
                           />
                         </div>
 
                         <div className="space-y-1.5 sm:space-y-2 md:col-span-2">
-                          <label className="text-[9px] sm:text-[10px] font-black uppercase tracking-widest text-midnight pl-1">Address</label>
+                          <label className="text-[9px] sm:text-[10px] font-black uppercase tracking-widest text-midnight dark:text-frost pl-1">Address</label>
                           <textarea 
                             value={editAddress} 
                             onChange={(e) => setEditAddress(e.target.value)} 
-                            className="w-full bg-[#fafafa] border border-black/10 rounded-xl sm:rounded-2xl px-4 py-3 sm:px-5 sm:py-4 text-xs sm:text-sm font-medium text-midnight focus:outline-none focus:border-midnight transition-colors shadow-inner resize-none h-24" 
+                            className="w-full bg-[#fafafa] dark:bg-white/5 border border-black/10 dark:border-white/15 rounded-xl sm:rounded-2xl px-4 py-3 sm:px-5 sm:py-4 text-xs sm:text-sm font-medium text-midnight dark:text-frost focus:outline-none focus:border-midnight dark:focus:border-frost transition-colors shadow-inner resize-none h-24" 
                           />
                         </div>
                         
                         <div className="space-y-1.5 sm:space-y-2 md:col-span-2 opacity-50 cursor-not-allowed">
-                          <label className="text-[9px] sm:text-[10px] font-black uppercase tracking-widest text-midnight pl-1">Email Address</label>
-                          <input type="email" disabled value={userData.email} className="w-full bg-black/5 border border-black/10 rounded-xl sm:rounded-2xl px-4 py-3 sm:px-5 sm:py-4 text-xs sm:text-sm font-medium text-midnight cursor-not-allowed" />
+                          <label className="text-[9px] sm:text-[10px] font-black uppercase tracking-widest text-midnight dark:text-frost pl-1">Email Address</label>
+                          <input type="email" disabled value={userData.email} className="w-full bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 rounded-xl sm:rounded-2xl px-4 py-3 sm:px-5 sm:py-4 text-xs sm:text-sm font-medium text-midnight dark:text-frost cursor-not-allowed" />
                         </div>
                       </div>
                       
-                      <div className="pt-4 sm:pt-6 mt-4 sm:mt-6 border-t border-black/5 flex justify-end">
-                        <button type="submit" disabled={isSaving || editName.trim() === ""} className="bg-midnight text-white w-full sm:w-auto px-8 py-3.5 sm:px-10 sm:py-4 rounded-full font-black uppercase tracking-widest text-[9px] sm:text-[10px] shadow-lg hover:scale-105 transition-all flex items-center justify-center gap-2 disabled:opacity-50 disabled:hover:scale-100 group">
+                      <div className="pt-4 sm:pt-6 mt-4 sm:mt-6 border-t border-black/5 dark:border-white/10 flex justify-end">
+                        <button type="submit" disabled={isSaving || editName.trim() === ""} className="bg-midnight dark:bg-frost text-white dark:text-midnight w-full sm:w-auto px-8 py-3.5 sm:px-10 sm:py-4 rounded-full font-black uppercase tracking-widest text-[9px] sm:text-[10px] shadow-lg hover:scale-105 transition-all flex items-center justify-center gap-2 disabled:opacity-50 disabled:hover:scale-100 group">
                           {isSaving ? "Saving..." : "Save Profile Updates"}
                           {!isSaving && <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 group-hover:translate-x-1 transition-transform" />}
                         </button>
@@ -319,42 +319,42 @@ export default function ClientDashboard() {
               {/* --- BOOKINGS TAB --- */}
               {activeTab === "bookings" && (
                 <motion.div key="bookings" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.2 }}>
-                   <div className="mb-6 sm:mb-8 pb-5 sm:pb-6 border-b border-black/5">
-                      <h2 className="text-xl sm:text-2xl lg:text-3xl font-black tracking-tight text-midnight">My Bookings</h2>
-                      <p className="text-[10px] sm:text-xs lg:text-sm font-medium text-carbon mt-1">Track your talent requests and confirmed events.</p>
+                   <div className="mb-6 sm:mb-8 pb-5 sm:pb-6 border-b border-black/5 dark:border-white/10">
+                      <h2 className="text-xl sm:text-2xl lg:text-3xl font-black tracking-tight text-midnight dark:text-frost">My Bookings</h2>
+                      <p className="text-[10px] sm:text-xs lg:text-sm font-medium text-carbon dark:text-chrome mt-1">Track your talent requests and confirmed events.</p>
                     </div>
 
                   {userData.clientBookings && userData.clientBookings.length > 0 ? (
                     <div className="space-y-3 sm:space-y-4">
                       {userData.clientBookings.map((booking: any) => (
-                        <div key={booking.id} className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 sm:p-6 bg-[#fafafa] border border-black/5 rounded-2xl sm:rounded-3xl hover:border-black/10 hover:shadow-md transition-all">
+                        <div key={booking.id} className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 sm:p-6 bg-[#fafafa] dark:bg-white/5 border border-black/5 dark:border-white/10 rounded-2xl sm:rounded-3xl hover:border-black/10 dark:hover:border-white/20 hover:shadow-md transition-all">
                           <div>
                             <div className="flex items-center gap-2 mb-1.5 sm:mb-2">
                               <span className={`text-[8px] sm:text-[9px] font-black uppercase tracking-widest px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full ${
-                                booking.status === "CONFIRMED" ? "bg-emerald-500/10 text-emerald-600" : 
-                                booking.status === "PENDING" ? "bg-amber-500/10 text-amber-600" : "bg-black/5 text-carbon"
+                                booking.status === "CONFIRMED" ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400" : 
+                                booking.status === "PENDING" ? "bg-amber-500/10 text-amber-600 dark:text-amber-400" : "bg-black/5 dark:bg-white/10 text-carbon dark:text-chrome"
                               }`}>
                                 {booking.status}
                               </span>
-                              <p className="text-[10px] sm:text-xs font-bold text-carbon flex items-center gap-1 sm:gap-1.5"><Clock className="w-3 h-3 sm:w-3.5 sm:h-3.5" /> {new Date(booking.date).toLocaleDateString()}</p>
+                              <p className="text-[10px] sm:text-xs font-bold text-carbon dark:text-chrome flex items-center gap-1 sm:gap-1.5"><Clock className="w-3 h-3 sm:w-3.5 sm:h-3.5" /> {new Date(booking.date).toLocaleDateString()}</p>
                             </div>
-                            <h4 className="text-lg sm:text-xl font-black text-midnight">{booking.event?.name || "Event Booking"}</h4>
-                            <p className="text-xs sm:text-sm font-medium text-carbon mt-0.5 sm:mt-1">Talent: <span className="text-midnight">{booking.talent?.name || "ID: " + booking.talentId}</span></p>
+                            <h4 className="text-lg sm:text-xl font-black text-midnight dark:text-frost">{booking.event?.name || "Event Booking"}</h4>
+                            <p className="text-xs sm:text-sm font-medium text-carbon dark:text-chrome mt-0.5 sm:mt-1">Talent: <span className="text-midnight dark:text-frost font-bold">{booking.talent?.name || "ID: " + booking.talentId}</span></p>
                           </div>
-                          <button className="w-full sm:w-auto px-5 py-2.5 sm:px-6 sm:py-3 bg-white border border-black/10 rounded-full text-[9px] sm:text-[10px] font-black uppercase tracking-widest text-midnight hover:bg-midnight hover:text-white transition-colors shrink-0 shadow-sm flex justify-center">
+                          <button className="w-full sm:w-auto px-5 py-2.5 sm:px-6 sm:py-3 bg-white dark:bg-white/10 border border-black/10 dark:border-white/20 rounded-full text-[9px] sm:text-[10px] font-black uppercase tracking-widest text-midnight dark:text-frost hover:bg-midnight hover:text-white dark:hover:bg-frost dark:hover:text-midnight transition-colors shrink-0 shadow-sm flex justify-center">
                             View Details
                           </button>
                         </div>
                       ))}
                     </div>
                   ) : (
-                    <div className="flex flex-col items-center justify-center text-center py-12 sm:py-16 px-4 border border-dashed border-black/10 rounded-[2rem] sm:rounded-3xl bg-[#fafafa]/50">
-                      <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-white shadow-sm flex items-center justify-center mb-4 sm:mb-6">
-                        <Calendar className="w-6 h-6 sm:w-8 sm:h-8 text-carbon" />
+                    <div className="flex flex-col items-center justify-center text-center py-12 sm:py-16 px-4 border border-dashed border-black/10 dark:border-white/10 rounded-[2rem] sm:rounded-3xl bg-[#fafafa]/50 dark:bg-white/[0.02]">
+                      <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-white dark:bg-white/10 shadow-sm flex items-center justify-center mb-4 sm:mb-6">
+                        <Calendar className="w-6 h-6 sm:w-8 sm:h-8 text-carbon dark:text-chrome" />
                       </div>
-                      <h3 className="text-xl sm:text-2xl font-black text-midnight mb-1 sm:mb-2">No Active Bookings</h3>
-                      <p className="text-xs sm:text-sm text-carbon max-w-sm sm:max-w-md mb-6 sm:mb-8">You haven't made any talent booking requests yet. Head over to the Roster to start planning your event.</p>
-                      <Link href="/roster" className="bg-midnight text-white px-6 py-3 sm:px-8 sm:py-4 rounded-full font-black uppercase tracking-widest text-[9px] sm:text-[10px] shadow-lg hover:scale-105 transition-all">
+                      <h3 className="text-xl sm:text-2xl font-black text-midnight dark:text-frost mb-1 sm:mb-2">No Active Bookings</h3>
+                      <p className="text-xs sm:text-sm text-carbon dark:text-chrome max-w-sm sm:max-w-md mb-6 sm:mb-8">You haven't made any talent booking requests yet. Head over to the Roster to start planning your event.</p>
+                      <Link href="/roster" className="bg-midnight dark:bg-frost text-white dark:text-midnight px-6 py-3 sm:px-8 sm:py-4 rounded-full font-black uppercase tracking-widest text-[9px] sm:text-[10px] shadow-lg hover:scale-105 transition-all">
                         Browse Talents
                       </Link>
                     </div>
@@ -378,8 +378,8 @@ function TabButton({ icon, label, isActive, onClick }: { icon: React.ReactNode, 
       onClick={onClick}
       className={`flex items-center gap-2 sm:gap-3 px-4 py-3 sm:px-5 sm:py-4 lg:w-full rounded-xl sm:rounded-2xl text-[9px] sm:text-[10px] lg:text-xs font-black uppercase tracking-widest transition-all shrink-0 border ${
         isActive 
-          ? "bg-white text-midnight border-black/5 shadow-md" 
-          : "bg-white/40 text-carbon border-transparent hover:bg-white/80 hover:text-midnight"
+          ? "bg-white dark:bg-white/10 text-midnight dark:text-frost border-black/5 dark:border-white/10 shadow-md" 
+          : "bg-white/40 dark:bg-white/5 text-carbon dark:text-chrome border-transparent hover:bg-white/80 dark:hover:bg-white/10 hover:text-midnight dark:hover:text-frost"
       }`}
     >
       {icon} {label}
@@ -390,12 +390,12 @@ function TabButton({ icon, label, isActive, onClick }: { icon: React.ReactNode, 
 function InfoField({ icon, label, value, className = "" }: { icon: React.ReactNode, label: string, value: string, className?: string }) {
   return (
     <div className={`flex items-start gap-4 sm:gap-5 ${className}`}>
-      <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-black/5 flex items-center justify-center text-midnight shrink-0 shadow-inner">
+      <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-black/5 dark:bg-white/10 flex items-center justify-center text-midnight dark:text-frost shrink-0 shadow-inner">
         {icon}
       </div>
       <div className="pt-1">
-        <p className="text-[9px] sm:text-[10px] font-black uppercase tracking-widest text-carbon mb-1">{label}</p>
-        <p className="text-sm sm:text-base font-bold text-midnight leading-snug">{value}</p>
+        <p className="text-[9px] sm:text-[10px] font-black uppercase tracking-widest text-carbon dark:text-chrome mb-1">{label}</p>
+        <p className="text-sm sm:text-base font-bold text-midnight dark:text-frost leading-snug">{value}</p>
       </div>
     </div>
   );

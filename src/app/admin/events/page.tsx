@@ -8,9 +8,10 @@ import { motion, AnimatePresence, Variants } from "framer-motion";
 import { 
   Calendar as CalendarIcon, MapPin, Clock, Users, Plus, X, 
   ChevronLeft, ChevronRight, AtSign, CheckCircle2,
-  ShieldAlert, Sparkles, Send, LayoutList, Loader2, Pencil, Trash2
+  ShieldAlert, Sparkles, Send, LayoutList, Loader2, Pencil, Trash2, Download
 } from "lucide-react";
 import { ModuleHeader } from "@/components/organisms/ModuleHeader";
+import { exportToCSV } from "@/lib/export-utils";
 
 // --- SERVER ACTIONS ---
 import { getEvents, createEvent, getSystemTalents, deleteEvent, updateEvent } from "@/actions/events";
@@ -301,6 +302,105 @@ export default function MasterCalendarPage() {
     }
   };
 
+  const handleExportEvents = () => {
+    if (dbEvents.length === 0) {
+      toast.error("No events scheduled this month to export.");
+      return;
+    }
+    const exportData = dbEvents.map(evt => ({
+      ID: evt.id,
+      Title: evt.title,
+      Date: evt.rawDate ? new Date(evt.rawDate).toLocaleDateString() : "",
+      Time: evt.time,
+      Location: evt.location,
+      Type: evt.type,
+      Status: evt.status,
+      Creator: evt.creatorName,
+      Resources: evt.involved.map(i => i.name).join("; ")
+    }));
+    exportToCSV(exportData, `Master_Calendar_${monthName}_${year}`);
+    toast.success("Master Calendar exported to CSV!");
+  };
+
+  const renderItineraryBody = () => (
+    <>
+      <div className="p-4 sm:p-6 border-b border-black/10 dark:border-white/5 bg-gradient-to-b from-white dark:from-midnight/60 to-transparent flex items-center justify-between shrink-0">
+        <div>
+          <div className="flex items-center gap-1.5 mb-1">
+            <LayoutList className="w-3.5 h-3.5 text-violet-500" />
+            <h3 className="text-[10px] font-black text-carbon dark:text-white/60 uppercase tracking-widest">Day Schedule</h3>
+          </div>
+          <h2 className="text-xl sm:text-2xl font-black text-midnight dark:text-white tracking-tight">
+            {selectedDay ? `${monthName.substring(0,3)} ${selectedDay}, ${year}` : "Select a Date"}
+          </h2>
+        </div>
+        <span className="px-2.5 py-1 rounded-full text-[9px] font-black uppercase tracking-wider bg-violet-50 dark:bg-violet-500/10 text-violet-700 dark:text-violet-300 border border-violet-200 dark:border-violet-500/20">
+          {selectedDay && eventsByDay[selectedDay.toString()] ? `${eventsByDay[selectedDay.toString()].length} ${eventsByDay[selectedDay.toString()].length === 1 ? 'Event' : 'Events'}` : '0 Events'}
+        </span>
+      </div>
+      
+      <div className="flex-1 p-3.5 sm:p-5 overflow-y-auto custom-scrollbar space-y-3 bg-black/[0.02]">
+        {selectedDay && eventsByDay[selectedDay.toString()] && eventsByDay[selectedDay.toString()].length > 0 ? (
+          eventsByDay[selectedDay.toString()].map(evt => {
+            const isOwnerOrAdmin = evt.createdBy === activeUserId || activeUserRole === "CEO";
+
+            return (
+              <div key={evt.id} className="bg-white dark:bg-midnight/40 rounded-2xl p-4 border border-black/10 dark:border-white/5 shadow-sm dark:shadow-none flex flex-col gap-3">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center gap-2 mb-1">
+                      <span className={`inline-flex px-2 py-0.5 rounded-md text-[8.5px] font-black uppercase tracking-wider ${
+                        evt.status === "confirmed" ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300" :
+                        "bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300"
+                      }`}>
+                        {evt.status === "confirmed" ? "Confirmed" : "Bidding Call"}
+                      </span>
+                      <span className="text-[10px] font-bold text-violet-600 dark:text-violet-400">{evt.time}</span>
+                    </div>
+                    <h4 className="text-sm font-black text-midnight dark:text-white leading-snug">{evt.title}</h4>
+                    <p className="flex items-center gap-1 text-[10px] font-bold text-carbon/70 dark:text-white/60 mt-1">
+                      <MapPin className="w-3 h-3 text-emerald-500 shrink-0" />
+                      <span className="truncate">{evt.location}</span>
+                    </p>
+                  </div>
+                  {isOwnerOrAdmin && (
+                    <div className="flex items-center gap-1.5 shrink-0">
+                      <button onClick={() => handleEditEvent(evt)} aria-label="Edit event" className="p-2 rounded-xl bg-blue-50 dark:bg-blue-500/10 text-blue-600 dark:text-blue-400 hover:bg-blue-600 hover:text-white transition-colors">
+                        <Pencil className="w-3.5 h-3.5" />
+                      </button>
+                      <button onClick={() => handleDeleteEvent(evt.id)} aria-label="Delete event" className="p-2 rounded-xl bg-rose-50 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400 hover:bg-rose-600 hover:text-white transition-colors">
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  )}
+                </div>
+
+                {evt.involved.length > 0 && (
+                  <div className="flex flex-wrap gap-1.5 pt-2 border-t border-black/5 dark:border-white/5">
+                    {evt.involved.map((inv, idx) => (
+                      <span key={idx} className="inline-flex items-center gap-1 text-[9px] font-bold px-2 py-0.5 rounded-full bg-black/5 dark:bg-white/5 text-midnight dark:text-white">
+                        {inv.type === "role" ? <AtSign className="w-2.5 h-2.5 opacity-60" /> : null}
+                        {inv.name}
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </div>
+            );
+          })
+        ) : (
+          <div className="py-8 px-4 flex flex-col items-center justify-center text-center opacity-60">
+            <div className="w-12 h-12 bg-black/5 dark:bg-white/5 rounded-2xl flex items-center justify-center mb-2.5 border border-black/10 dark:border-white/5">
+              <CalendarIcon className="w-5 h-5 text-midnight dark:text-white" />
+            </div>
+            <p className="text-xs font-black text-midnight dark:text-white">No Events on this Date</p>
+            <p className="text-[10px] font-medium text-carbon dark:text-white/60 mt-0.5">Select another date or draft a new logistics schedule.</p>
+          </div>
+        )}
+      </div>
+    </>
+  );
+
   return (
     <motion.div variants={container} initial="hidden" animate="show" className="flex flex-col gap-6 relative pb-10">
       
@@ -310,27 +410,36 @@ export default function MasterCalendarPage() {
       <ModuleHeader 
         icon={<CalendarIcon className="w-5 h-5" />}
         title="Master Calendar"
-        description="Operations view. Monitor event logistics and active bidding calls."
         gradientFrom="from-violet-500"
         gradientTo="to-purple-600"
         shadowColor="shadow-violet-500/20"
         actionButtons={
-          <button 
-            onClick={handleCreateNew} 
-            className="bg-midnight text-white px-6 py-3.5 rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-carbon hover:scale-[1.02] active:scale-[0.98] transition-all shadow-xl shadow-midnight/20 flex items-center justify-center gap-2"
-          >
-            <Plus className="w-4 h-4" /> Draft Event
-          </button>
+          <div className="flex flex-wrap items-center gap-2.5 w-full sm:w-auto">
+            <button
+              onClick={handleExportEvents}
+              className="flex-1 sm:flex-none px-4 py-3 rounded-xl bg-white dark:bg-midnight/60 border border-black/10 dark:border-white/10 text-midnight dark:text-white text-[10px] font-black uppercase tracking-widest hover:bg-black/5 dark:hover:bg-white/5 transition-all flex items-center justify-center gap-2 shadow-sm"
+              title="Export Events to CSV"
+            >
+              <Download className="w-4 h-4 text-violet-500" />
+              <span>Export CSV</span>
+            </button>
+            <button 
+              onClick={handleCreateNew} 
+              className="flex-1 sm:flex-none bg-midnight text-white px-5 py-3 rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-carbon hover:scale-[1.02] active:scale-[0.98] transition-all shadow-xl shadow-midnight/20 flex items-center justify-center gap-2"
+            >
+              <Plus className="w-4 h-4" /> Draft Event
+            </button>
+          </div>
         }
       />
 
       {/* =========================================
           CALENDAR LAYOUT
           ========================================= */}
-      <div className="flex flex-col xl:flex-row gap-6 min-h-[600px] xl:h-[calc(100vh-220px)]">
+      <div className="flex flex-col xl:flex-row gap-6 min-h-0 xl:h-[calc(100vh-220px)]">
         
         {/* LEFT: CALENDAR GRID */}
-        <motion.div variants={item} className="flex-1 bg-white/90 dark:bg-midnight/60 backdrop-blur-xl rounded-[2.5rem] border border-black/10 dark:border-white/5 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none p-6 sm:p-8 flex flex-col overflow-hidden relative">
+        <motion.div variants={item} className="flex-1 bg-white/90 dark:bg-midnight/60 backdrop-blur-xl rounded-2xl sm:rounded-[2.5rem] border border-black/10 dark:border-white/5 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none p-3.5 sm:p-6 md:p-8 flex flex-col overflow-hidden relative">
           
           {isLoading && (
             <div className="absolute inset-0 bg-white/60 dark:bg-midnight/80 backdrop-blur-sm z-20 flex items-center justify-center">
@@ -338,36 +447,72 @@ export default function MasterCalendarPage() {
             </div>
           )}
 
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-6 shrink-0 gap-4">
-            <div>
-              <h3 className="text-xl font-black text-midnight dark:text-white tracking-tight">{monthName} {year}</h3>
-              <p className="text-[10px] font-bold text-violet-500 uppercase tracking-widest mt-1">Live Timeline</p>
-            </div>
-            
-            <div className="flex items-center gap-4 bg-black/5 dark:bg-white/5 px-4 py-2 rounded-xl border border-black/5 dark:border-white/5">
-              <span className="flex items-center gap-1.5 text-[9px] font-black uppercase tracking-widest text-carbon dark:text-white/60">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 border border-emerald-500/20"></span> Confirmed
-              </span>
-              <span className="flex items-center gap-1.5 text-[9px] font-black uppercase tracking-widest text-carbon dark:text-white/60">
-                <span className="w-2 h-2 rounded-full bg-amber-400 border border-amber-500/20"></span> Looking for Talent
-              </span>
+          {/* Compact Unified Month Bar */}
+          <div className="flex flex-col gap-2.5 mb-3 sm:mb-5 shrink-0">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+                <h3 className="text-lg sm:text-2xl font-black text-midnight dark:text-white tracking-tight truncate">
+                  {monthName} <span className="font-extrabold text-carbon/60 dark:text-white/40">{year}</span>
+                </h3>
+                <button 
+                  onClick={() => {
+                    const now = new Date();
+                    setCurrentDate(new Date(now.getFullYear(), now.getMonth(), 1));
+                    setSelectedDay(now.getDate());
+                  }}
+                  className="px-2.5 py-1 rounded-lg text-[9px] font-black uppercase tracking-widest bg-black/5 dark:bg-white/5 hover:bg-black/10 text-carbon dark:text-white/70 transition-colors shrink-0"
+                >
+                  Today
+                </button>
+              </div>
+
+              <div className="flex items-center gap-1.5 shrink-0">
+                <button 
+                  onClick={prevMonth} 
+                  aria-label="Previous month" 
+                  className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-midnight dark:text-white flex items-center justify-center transition-all active:scale-95 border border-black/5 dark:border-white/5"
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                </button>
+                <button 
+                  onClick={nextMonth} 
+                  aria-label="Next month" 
+                  className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-midnight dark:text-white flex items-center justify-center transition-all active:scale-95 border border-black/5 dark:border-white/5"
+                >
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+              </div>
             </div>
 
-            <div className="flex gap-2">
-              <button onClick={prevMonth} className="w-10 h-10 rounded-xl bg-white dark:bg-midnight/40 shadow-sm dark:shadow-none border border-black/10 dark:border-white/5 flex items-center justify-center hover:bg-black/5 dark:bg-white/5 hover:scale-105 transition-all"><ChevronLeft className="w-4 h-4 text-carbon dark:text-white/60" /></button>
-              <button onClick={nextMonth} className="w-10 h-10 rounded-xl bg-white dark:bg-midnight/40 shadow-sm dark:shadow-none border border-black/10 dark:border-white/5 flex items-center justify-center hover:bg-black/5 dark:bg-white/5 hover:scale-105 transition-all"><ChevronRight className="w-4 h-4 text-carbon dark:text-white/60" /></button>
+            <div className="flex items-center justify-between gap-2 pt-2 border-t border-black/5 dark:border-white/5 text-[9px] font-bold text-carbon/70 dark:text-white/60">
+              <div className="flex items-center gap-3 sm:gap-4">
+                <span className="flex items-center gap-1.5">
+                  <span className="w-2 h-2 rounded-full bg-emerald-500 shadow-sm" /> Confirmed
+                </span>
+                <span className="flex items-center gap-1.5">
+                  <span className="w-2 h-2 rounded-full bg-amber-500 shadow-sm" /> Bidding
+                </span>
+              </div>
+              <span className="text-[8.5px] uppercase font-black tracking-wider text-carbon/40 dark:text-white/40 sm:hidden">
+                Tap date for details
+              </span>
             </div>
           </div>
 
-          <div className="grid grid-cols-7 gap-2 mb-3 shrink-0">
-            {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map(day => (
-              <div key={day} className="text-[10px] font-black uppercase tracking-widest text-carbon/50 text-center pb-2">{day}</div>
+          {/* Days of Week Header */}
+          <div className="grid grid-cols-7 gap-1 sm:gap-2 mb-1.5 text-center shrink-0">
+            {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((day, idx) => (
+              <div key={day} className="text-[10px] sm:text-xs font-black uppercase tracking-wider text-carbon/60 dark:text-white/40 py-1">
+                <span className="sm:hidden">{['S', 'M', 'T', 'W', 'T', 'F', 'S'][idx]}</span>
+                <span className="hidden sm:inline">{day}</span>
+              </div>
             ))}
           </div>
 
-          <div className="grid grid-cols-7 gap-2 sm:gap-3 flex-1 overflow-y-auto custom-scrollbar pb-4 pr-3 content-start">
+          {/* Date Tiles Grid */}
+          <div className="grid grid-cols-7 gap-1 sm:gap-2 flex-1 overflow-visible xl:overflow-y-auto custom-scrollbar pb-2 sm:pb-4 content-start">
             {Array.from({ length: firstDayOfMonth }).map((_, i) => (
-              <div key={`blank-${i}`} className="min-h-[100px] rounded-[1.5rem] bg-black/[0.02] border border-black/5 dark:border-white/5" />
+              <div key={`blank-${i}`} className="aspect-square md:aspect-auto md:min-h-[105px] rounded-xl sm:rounded-2xl bg-black/[0.015] dark:bg-white/[0.015] border border-black/5 dark:border-white/5 opacity-40" />
             ))}
             
             {daysArray.map(dayNum => {
@@ -380,31 +525,66 @@ export default function MasterCalendarPage() {
                 <div 
                   key={dayNum}
                   onClick={() => setSelectedDay(dayNum)}
-                  // PERFECTED: ring-inset stops clipping, solid borders improve visibility!
-                  className={`min-h-[100px] rounded-[1.5rem] p-3 flex flex-col cursor-pointer transition-all duration-300 border overflow-hidden ${
+                  className={`aspect-square md:aspect-auto md:min-h-[105px] rounded-xl sm:rounded-2xl p-1 sm:p-2 md:p-3 flex flex-col justify-between cursor-pointer transition-all duration-200 border overflow-hidden ${
                     isSelected 
-                      ? "bg-midnight text-white border-midnight shadow-lg scale-[0.98]" 
-                      : "bg-white dark:bg-midnight/40 border-black/10 dark:border-white/5 hover:border-violet-300 hover:shadow-[0_8px_30px_rgb(139,92,246,0.12)] shadow-sm dark:shadow-none"
-                  } ${isToday && !isSelected ? "ring-2 ring-inset ring-violet-500/60 bg-violet-50/30" : ""}`}
+                      ? "bg-violet-600 text-white border-violet-600 shadow-md shadow-violet-500/25 scale-[0.98]" 
+                      : isToday
+                      ? "bg-violet-50/50 dark:bg-violet-500/10 border-violet-300 dark:border-violet-500/40 shadow-sm"
+                      : "bg-white dark:bg-midnight/40 border-black/10 dark:border-white/5 hover:border-violet-300 hover:shadow-sm"
+                  }`}
                 >
-                  <span className={`text-xs font-black mb-2 ${isSelected ? "text-white" : isToday ? "text-violet-700" : "text-midnight dark:text-white"}`}>{dayNum}</span>
-                  
-                  {hasEvents && (
-                    <div className="flex flex-col gap-1 w-full">
+                  <div className="flex items-center justify-center md:justify-start">
+                    <span className={`w-6 h-6 sm:w-7 sm:h-7 rounded-full flex items-center justify-center text-xs sm:text-sm font-black transition-all ${
+                      isSelected 
+                        ? "bg-white text-violet-700 shadow-sm" 
+                        : isToday 
+                        ? "bg-violet-600 text-white font-black shadow-sm" 
+                        : "text-midnight dark:text-white"
+                    }`}>
+                      {dayNum}
+                    </span>
+                  </div>
+
+                  {/* Mobile Dots (< md) */}
+                  {hasEvents && hasEvents.length > 0 && (
+                    <div className="flex md:hidden items-center justify-center gap-1 mt-auto pb-0.5">
+                      {hasEvents.slice(0, 3).map((evt, i) => (
+                        <span 
+                          key={i} 
+                          className={`w-1.5 h-1.5 rounded-full ${
+                            isSelected 
+                              ? "bg-white" 
+                              : evt.status === "confirmed" 
+                              ? "bg-emerald-500" 
+                              : "bg-amber-500"
+                          }`} 
+                        />
+                      ))}
+                      {hasEvents.length > 3 && (
+                        <span className={`text-[7px] font-black leading-none ${isSelected ? "text-white" : "text-carbon/60 dark:text-white/60"}`}>
+                          +
+                        </span>
+                      )}
+                    </div>
+                  )}
+
+                  {/* Desktop Full Badges (>= md) */}
+                  {hasEvents && hasEvents.length > 0 && (
+                    <div className="hidden md:flex flex-col gap-1 w-full mt-2">
                       {hasEvents.slice(0, 3).map((evt, i) => (
                         <div key={i} className={`flex items-center gap-1.5 text-[8.5px] font-bold truncate px-2 py-1 rounded-md border ${
                           isSelected ? "bg-white/20 text-white border-transparent" :
-                          evt.status === "confirmed" ? "bg-emerald-50 text-emerald-800 border-emerald-100" :
-                          "bg-amber-50 text-amber-800 border-amber-100"
+                          evt.status === "confirmed" ? "bg-emerald-50 text-emerald-800 border-emerald-100 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/40" :
+                          "bg-amber-50 text-amber-800 border-amber-100 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800/40"
                         }`}>
                           <div className={`w-1.5 h-1.5 rounded-full shrink-0 ${
-                            isSelected ? "bg-white dark:bg-midnight/40" : evt.status === "confirmed" ? "bg-emerald-500" : "bg-amber-500"
+                            isSelected ? "bg-white" : evt.status === "confirmed" ? "bg-emerald-500" : "bg-amber-500"
                           }`} />
                           <span className="truncate">{evt.time} - {evt.title}</span>
                         </div>
                       ))}
                       {hasEvents.length > 3 && (
-                        <div className={`text-[8.5px] font-bold px-1 mt-1 ${isSelected ? "text-white/70" : "text-carbon/60"}`}>
+                        <div className={`text-[8.5px] font-bold px-1 mt-0.5 ${isSelected ? "text-white/70" : "text-carbon/60 dark:text-white/60"}`}>
                           +{hasEvents.length - 3} more
                         </div>
                       )}
@@ -417,7 +597,7 @@ export default function MasterCalendarPage() {
         </motion.div>
 
         {/* =========================================
-            RIGHT: DAY INSPECTOR PANEL
+            RIGHT: DAY INSPECTOR PANEL (DESKTOP >= xl)
             ========================================= */}
         <AnimatePresence mode="wait">
           <motion.div 
@@ -425,86 +605,16 @@ export default function MasterCalendarPage() {
             initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }}
             className="hidden xl:flex w-[380px] bg-white/90 dark:bg-midnight/60 backdrop-blur-xl rounded-[2.5rem] border border-black/10 dark:border-white/5 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none flex-col overflow-hidden shrink-0"
           >
-            <div className="p-8 border-b border-black/10 dark:border-white/5 bg-gradient-to-b from-white dark:from-midnight/60 to-transparent shrink-0">
-              <div className="flex items-center gap-2 mb-2">
-                <LayoutList className="w-4 h-4 text-violet-500" />
-                <h3 className="text-[10px] font-black text-carbon dark:text-white/60 uppercase tracking-widest">Daily Itinerary</h3>
-              </div>
-              <h2 className="text-3xl font-black text-midnight dark:text-white tracking-tight">
-                {selectedDay ? `${monthName.substring(0,3)} ${selectedDay}, ${year}` : "Select a Date"}
-              </h2>
-            </div>
-            
-            <div className="flex-1 p-6 overflow-y-auto custom-scrollbar space-y-4 bg-black/[0.02]">
-              {selectedDay && eventsByDay[selectedDay.toString()] ? (
-                eventsByDay[selectedDay.toString()].map(evt => {
-                  const isOwnerOrAdmin = evt.createdBy === activeUserId || activeUserRole === "CEO";
-
-                  return (
-                    <div key={evt.id} className="bg-white dark:bg-midnight/40 rounded-[1.5rem] p-5 border border-black/10 dark:border-white/5 shadow-sm dark:shadow-none group hover:border-violet-300 hover:shadow-[0_8px_30px_rgb(139,92,246,0.08)] transition-all relative overflow-hidden">
-                      
-                      {/* Edit & Delete Action Bar */}
-                      {isOwnerOrAdmin && (
-                        <div className="absolute top-4 right-4 flex items-center gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity bg-white/90 dark:bg-midnight/60 backdrop-blur-md p-1 rounded-lg shadow-sm dark:shadow-none border border-black/10 dark:border-white/5">
-                          <button onClick={() => handleEditEvent(evt)} className="w-7 h-7 rounded-md bg-blue-50 text-blue-600 flex items-center justify-center hover:bg-blue-600 hover:text-white transition-colors">
-                            <Pencil className="w-3.5 h-3.5" />
-                          </button>
-                          <button onClick={() => handleDeleteEvent(evt.id)} className="w-7 h-7 rounded-md bg-rose-50 text-rose-600 flex items-center justify-center hover:bg-rose-600 hover:text-white transition-colors">
-                            <Trash2 className="w-3.5 h-3.5" />
-                          </button>
-                        </div>
-                      )}
-
-                      <div className="flex items-start justify-between mb-4 pr-16">
-                        <div>
-                          <h4 className="text-sm font-black text-midnight dark:text-white group-hover:text-violet-600 transition-colors">{evt.title}</h4>
-                          <div className="flex items-center gap-3 mt-1.5 text-[10px] font-bold text-carbon dark:text-white/60">
-                            <p className="flex items-center gap-1"><Clock className="w-3 h-3 text-violet-400" /> {evt.time}</p>
-                            <p className="flex items-center gap-1"><MapPin className="w-3 h-3 text-amber-400" /> {evt.location}</p>
-                          </div>
-                          <div className="mt-2 inline-flex items-center gap-1.5 px-2 py-1 rounded-md bg-black/5 dark:bg-white/5 border border-black/5 dark:border-white/5 text-[8px] font-black uppercase tracking-widest text-carbon/70">
-                            <Users className="w-3 h-3 opacity-50" /> Drafted by: {evt.creatorName}
-                          </div>
-                        </div>
-                      </div>
-
-                      <div className="pt-4 border-t border-black/10 dark:border-white/5">
-                        <p className="text-[9px] font-black uppercase tracking-widest text-carbon/50 mb-3">Allocated Resources</p>
-                        
-                        {evt.involved.length > 0 ? (
-                          <div className="flex flex-wrap gap-2">
-                            {evt.involved.map((inv, idx) => (
-                              inv.type === "talent" ? (
-                                <div key={idx} className="flex items-center gap-2 bg-black/[0.03] dark:bg-white/[0.05] pr-3 p-1 rounded-full border border-black/10 dark:border-white/5">
-                                  <img src={inv.img || "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=50&q=80"} className="w-6 h-6 rounded-full object-cover border border-black/10 dark:border-white/5" alt="talent" />
-                                  <span className="text-[10px] font-bold text-midnight dark:text-white">{inv.name}</span>
-                                </div>
-                              ) : (
-                                <span key={idx} className="bg-amber-50 text-amber-700 px-3 py-1.5 rounded-full text-[9px] font-black uppercase tracking-widest border border-amber-200 flex items-center gap-1 shadow-sm dark:shadow-none">
-                                  <AtSign className="w-3 h-3" /> {inv.name.substring(1)}
-                                </span>
-                              )
-                            ))}
-                          </div>
-                        ) : (
-                          <span className="text-[9px] font-bold text-carbon/40 italic">No resources allocated yet.</span>
-                        )}
-                      </div>
-                    </div>
-                  );
-                })
-              ) : (
-                <div className="h-full flex flex-col items-center justify-center text-center opacity-40">
-                  <div className="w-16 h-16 bg-black/5 dark:bg-white/5 rounded-full flex items-center justify-center mb-4 border border-black/10 dark:border-white/5">
-                    <CalendarIcon className="w-6 h-6 text-midnight dark:text-white" />
-                  </div>
-                  <p className="text-sm font-black text-midnight dark:text-white">No Events Scheduled</p>
-                  <p className="text-[10px] font-bold text-midnight dark:text-white mt-1 uppercase tracking-widest">Click 'Draft Event' to add</p>
-                </div>
-              )}
-            </div>
+            {renderItineraryBody()}
           </motion.div>
         </AnimatePresence>
+      </div>
+
+      {/* =========================================
+          DAY INSPECTOR PANEL (MOBILE / TABLET < xl)
+          ========================================= */}
+      <div className="flex xl:hidden flex-col w-full bg-white/90 dark:bg-midnight/60 backdrop-blur-xl rounded-2xl sm:rounded-[2.5rem] border border-black/10 dark:border-white/5 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none overflow-hidden">
+        {renderItineraryBody()}
       </div>
 
       {/* =========================================
@@ -521,7 +631,7 @@ export default function MasterCalendarPage() {
             <motion.div 
               initial={{ x: "100%", opacity: 0 }} animate={{ x: 0, opacity: 1 }} exit={{ x: "100%", opacity: 0 }}
               transition={{ type: "spring", damping: 25, stiffness: 200 }}
-              className="fixed top-4 bottom-4 right-4 w-full max-w-md bg-white dark:bg-midnight/40 rounded-[2.5rem] shadow-[0_20px_60px_-15px_rgba(0,0,0,0.3)] z-50 flex flex-col overflow-hidden border border-black/10 dark:border-white/5"
+              className="fixed inset-y-0 right-0 sm:top-4 sm:bottom-4 sm:right-4 w-full sm:max-w-md bg-white dark:bg-midnight rounded-none sm:rounded-[2.5rem] shadow-[0_20px_60px_-15px_rgba(0,0,0,0.3)] z-50 flex flex-col overflow-hidden border-l sm:border border-black/10 dark:border-white/5"
             >
               <div className="p-8 bg-gradient-to-br from-black/[0.02] to-white border-b border-black/10 dark:border-white/5 flex justify-between items-start shrink-0">
                 <div>
@@ -552,7 +662,7 @@ export default function MasterCalendarPage() {
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                     <div>
                       <label className="text-[9px] font-black uppercase tracking-widest text-carbon dark:text-white/60 block mb-1.5 ml-1">Start Date</label>
                       <input name="startDate" value={formData.startDate} onChange={handleFormChange} type="date" className="w-full bg-black/[0.03] dark:bg-white/[0.05] border border-black/10 dark:border-white/5 rounded-xl py-3 px-4 text-xs font-bold text-midnight dark:text-white focus:bg-white dark:focus:bg-midnight/40 focus:border-violet-300 transition-all outline-none shadow-sm dark:shadow-none [color-scheme:light] dark:[color-scheme:dark]" />
@@ -563,7 +673,7 @@ export default function MasterCalendarPage() {
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                     <div>
                       <label className="text-[9px] font-black uppercase tracking-widest text-carbon dark:text-white/60 block mb-1.5 ml-1">End Date</label>
                       <input name="endDate" value={formData.endDate} onChange={handleFormChange} type="date" className="w-full bg-black/[0.03] dark:bg-white/[0.05] border border-black/10 dark:border-white/5 rounded-xl py-3 px-4 text-xs font-bold text-midnight dark:text-white focus:bg-white dark:focus:bg-midnight/40 focus:border-violet-300 transition-all outline-none shadow-sm dark:shadow-none [color-scheme:light] dark:[color-scheme:dark]" />

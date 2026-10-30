@@ -20,6 +20,7 @@ import { Icons } from "@/components/atoms/Icons"
 import Footer from "@/components/organisms/Footer"
 import AuthHeroPanel from "@/components/organisms/AuthHeroPanel"
 import ForgotPasswordModal from "@/components/organisms/ForgotPasswordModal"
+import LegalAgreementModal, { type LegalTab } from "@/components/organisms/LegalAgreementModal"
 import DateTimePicker from "@/components/molecules/DateTimePicker"
 import AnimatedCheckmark from "@/components/atoms/AnimatedCheckmark"
 import DispatchingMail from "@/components/molecules/DispatchingMail"
@@ -50,6 +51,9 @@ export default function ClientAuthPage() {
   const [showConfirmPassword, setShowConfirmPassword] = useState(false)
   const [birthdateValue, setBirthdateValue] = useState("")
   const [forgotOpen, setForgotOpen] = useState(false)
+  const [agreementChecked, setAgreementChecked] = useState(false)
+  const [legalModalOpen, setLegalModalOpen] = useState(false)
+  const [legalModalTab, setLegalModalTab] = useState<LegalTab>("terms")
 
   // --- ROLE-BASED REDIRECT ---
   useEffect(() => {
@@ -154,6 +158,22 @@ export default function ClientAuthPage() {
       }
       
     } else {
+      // Validate passwords match
+      const confirmPassword = formData.get("confirmPassword") as string
+      if (password !== confirmPassword) {
+        setError("Passwords do not match.")
+        setLoading(false)
+        return
+      }
+
+      // Validate agreement acceptance
+      const agreementAccepted = formData.get("agreementAccepted")
+      if (!agreementAccepted || !agreementChecked) {
+        setError("Please review and accept the Terms of Service, Privacy Policy, and Booking Disclosure.")
+        setLoading(false)
+        return
+      }
+
       // REGISTRATION PATH: Trigger dispatch animation while the server runs
       setIsDispatching(true)
       
@@ -470,9 +490,73 @@ export default function ClientAuthPage() {
                           </AnimatePresence>
                         </div>
 
-                        {isLogin && (
+                        {isLogin ? (
                           <div className="flex justify-end pt-1">
                             <button type="button" onClick={() => setForgotOpen(true)} className="text-[11px] font-bold text-carbon hover:text-midnight hover:underline transition-colors">Forgot password?</button>
+                          </div>
+                        ) : (
+                          <div className="pt-2 space-y-3">
+                            {/* Disclosure Notice Banner */}
+                            <div className="p-3.5 rounded-2xl bg-midnight/5 dark:bg-white/5 border border-black/5 dark:border-white/10 flex items-start gap-3">
+                              <div className="w-7 h-7 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
+                                <ShieldCheck size={15} />
+                              </div>
+                              <div className="text-[11px] leading-relaxed text-carbon dark:text-chrome font-medium">
+                                <strong className="text-midnight dark:text-frost block mb-0.5">Agency Booking & Escrow Disclosure</strong>
+                                All talent bookings require a 50% deposit held in agency escrow. Review our policies on lead times, rider requirements, and cancellation tiers.
+                              </div>
+                            </div>
+
+                            {/* Checkbox Agreement */}
+                            <div className="pt-1">
+                              <label className="flex items-start gap-3 cursor-pointer group select-none">
+                                <input
+                                  type="checkbox"
+                                  name="agreementAccepted"
+                                  id="agreementAccepted"
+                                  checked={agreementChecked}
+                                  onChange={(e) => setAgreementChecked(e.target.checked)}
+                                  className="mt-0.5 w-4 h-4 rounded border-chrome dark:border-white/20 text-midnight dark:text-frost focus:ring-emerald-500 transition cursor-pointer accent-midnight dark:accent-frost shrink-0"
+                                  required
+                                />
+                                <span className="text-xs text-carbon dark:text-chrome font-medium leading-snug">
+                                  I have read and agree to the{" "}
+                                  <button
+                                    type="button"
+                                    onClick={() => {
+                                      setLegalModalTab("terms");
+                                      setLegalModalOpen(true);
+                                    }}
+                                    className="font-bold text-midnight dark:text-frost underline hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
+                                  >
+                                    Terms of Service
+                                  </button>
+                                  ,{" "}
+                                  <button
+                                    type="button"
+                                    onClick={() => {
+                                      setLegalModalTab("privacy");
+                                      setLegalModalOpen(true);
+                                    }}
+                                    className="font-bold text-midnight dark:text-frost underline hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
+                                  >
+                                    Privacy Policy
+                                  </button>
+                                  , and{" "}
+                                  <button
+                                    type="button"
+                                    onClick={() => {
+                                      setLegalModalTab("disclosure");
+                                      setLegalModalOpen(true);
+                                    }}
+                                    className="font-bold text-midnight dark:text-frost underline hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
+                                  >
+                                    Booking Disclosure
+                                  </button>
+                                  .
+                                </span>
+                              </label>
+                            </div>
                           </div>
                         )}
 
@@ -495,6 +579,15 @@ export default function ClientAuthPage() {
       </div>
       <Footer />
       <ForgotPasswordModal isOpen={forgotOpen} onClose={() => setForgotOpen(false)} />
+      <LegalAgreementModal
+        isOpen={legalModalOpen}
+        onClose={() => setLegalModalOpen(false)}
+        initialTab={legalModalTab}
+        onAccept={() => {
+          setAgreementChecked(true);
+          setError("");
+        }}
+      />
     </div>
   )
 }

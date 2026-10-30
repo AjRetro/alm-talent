@@ -8,11 +8,12 @@ import { motion, AnimatePresence, Variants } from "framer-motion";
 import { 
   Building2, CheckCircle2, ShieldAlert, 
   Mail, Briefcase, Plus, X, UserPlus, Lock, Building,
-  User, Pencil, Ban, Trash2, MoreHorizontal, Sparkles, Loader2
+  User, Pencil, Ban, Trash2, MoreHorizontal, Sparkles, Loader2, Download
 } from "lucide-react";
 import Image from "next/image";
 import { FilterSortBar } from "@/components/molecules/FilterSortBar";
 import { ModuleHeader } from "@/components/organisms/ModuleHeader";
+import { exportToCSV } from "@/lib/export-utils";
 
 // --- SERVER ACTIONS ---
 import { getClients, provisionClient, updateClient, deleteClient, toggleClientStatus } from "@/actions/clients";
@@ -213,6 +214,23 @@ export default function AdminClientsPage() {
     else { toast.error(res.error || "Failed to delete."); setIsLoading(false); }
   };
 
+  const handleExportClients = () => {
+    if (filteredClients.length === 0) {
+      toast.error("No clients to export.");
+      return;
+    }
+    const exportData = filteredClients.map(c => ({
+      ID: c.id,
+      Organization: c.orgType,
+      Primary_Contact: c.contact,
+      Email: c.email,
+      Lifetime_Spend: c.spent,
+      Status: c.status
+    }));
+    exportToCSV(exportData, `Client_Roster_${activeTab}`);
+    toast.success("Client Roster exported to CSV!");
+  };
+
   return (
     <motion.div variants={container} initial="hidden" animate="show" className="flex flex-col gap-6 relative pb-10">
       
@@ -222,17 +240,26 @@ export default function AdminClientsPage() {
       <ModuleHeader 
         icon={<Briefcase className="w-5 h-5" />}
         title="Client Roster"
-        description="Provision brand accounts, monitor event organizers, and review lifetime spend."
         gradientFrom="from-amber-500"
         gradientTo="to-orange-600"
         shadowColor="shadow-amber-500/20"
         actionButtons={
-          <button 
-            onClick={handleOpenProvisioning}
-            className="bg-midnight text-white px-6 py-3.5 rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-carbon hover:scale-[1.02] active:scale-[0.98] transition-all shadow-xl shadow-midnight/20 flex items-center gap-2"
-          >
-            <UserPlus className="w-4 h-4" /> Provision Client
-          </button>
+          <div className="flex flex-wrap items-center gap-2.5 w-full sm:w-auto">
+            <button
+              onClick={handleExportClients}
+              className="flex-1 sm:flex-none px-4 py-3 rounded-xl bg-white dark:bg-midnight/60 border border-black/10 dark:border-white/10 text-midnight dark:text-white text-[10px] font-black uppercase tracking-widest hover:bg-black/5 dark:hover:bg-white/5 transition-all flex items-center justify-center gap-2 shadow-sm"
+              title="Export Clients to CSV"
+            >
+              <Download className="w-4 h-4 text-amber-500" />
+              <span>Export CSV</span>
+            </button>
+            <button 
+              onClick={handleOpenProvisioning}
+              className="flex-1 sm:flex-none bg-midnight text-white px-5 py-3 rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-carbon hover:scale-[1.02] active:scale-[0.98] transition-all shadow-xl shadow-midnight/20 flex items-center justify-center gap-2"
+            >
+              <UserPlus className="w-4 h-4" /> Provision Client
+            </button>
+          </div>
         }
       />
 
@@ -261,16 +288,74 @@ export default function AdminClientsPage() {
       </motion.div>
 
       {/* =========================================
-          CLIENTS TABLE
+          CLIENT LISTINGS (DESKTOP TABLE & MOBILE CARDS)
           ========================================= */}
       <motion.div variants={item} className="bg-white/90 dark:bg-midnight/60 backdrop-blur-xl rounded-[2.5rem] border border-black/10 dark:border-white/5 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none overflow-hidden relative min-h-[400px]">
         {isLoading && (
           <div className="absolute inset-0 bg-white/60 dark:bg-midnight/80 backdrop-blur-sm z-20 flex items-center justify-center">
-            <Loader2 className="w-8 h-8 text-blue-500 animate-spin" />
+            <Loader2 className="w-8 h-8 text-amber-500 animate-spin" />
           </div>
         )}
 
-        <div className="overflow-x-auto custom-scrollbar">
+        {/* --- MOBILE CARDS (< md) --- */}
+        <div className="md:hidden p-4 space-y-3.5">
+          {filteredClients.map((client) => (
+            <div 
+              key={client.id}
+              className="bg-black/[0.02] dark:bg-white/[0.03] border border-black/10 dark:border-white/5 rounded-2xl p-4 flex flex-col gap-3.5 shadow-sm"
+            >
+              <div className="flex items-start justify-between gap-3">
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="w-12 h-12 rounded-full overflow-hidden border border-black/10 dark:border-white/5 relative shrink-0 bg-black/5 dark:bg-white/5 flex items-center justify-center shadow-sm">
+                    {client.image ? (
+                      <Image src={client.image} alt={client.orgType} fill className="object-cover" />
+                    ) : (
+                      <Building2 className="w-5 h-5 text-carbon dark:text-white/60" />
+                    )}
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-sm font-black text-midnight dark:text-white truncate">{client.orgType}</p>
+                    <p className="text-[10px] font-bold text-amber-500 uppercase tracking-widest mt-0.5 truncate">{client.contact}</p>
+                    <p className="text-[10px] text-carbon/60 dark:text-white/50 truncate">{client.email}</p>
+                  </div>
+                </div>
+                <StatusBadge status={client.status} />
+              </div>
+
+              <div className="flex items-center justify-between pt-2 border-t border-black/5 dark:border-white/5">
+                <div>
+                  <span className="text-[9px] font-black uppercase tracking-widest text-carbon/50 block">Lifetime Spend</span>
+                  <p className="text-xs font-black text-midnight dark:text-white">{client.spent}</p>
+                </div>
+              </div>
+
+              {/* Action Buttons for Mobile */}
+              <div className="grid grid-cols-3 gap-2 pt-2 border-t border-black/5 dark:border-white/5">
+                <button 
+                  onClick={() => handleOpenEdit(client)} 
+                  className="py-2 px-2.5 rounded-xl bg-blue-50 dark:bg-blue-950/30 text-blue-600 dark:text-blue-400 border border-blue-200 dark:border-blue-800/40 text-[9px] font-black uppercase tracking-wider flex items-center justify-center gap-1.5 active:scale-95 transition-all"
+                >
+                  <Pencil className="w-3 h-3" /> Edit
+                </button>
+                <button 
+                  onClick={() => handleToggleSuspend(client.id, client.status)} 
+                  className="py-2 px-2.5 rounded-xl bg-amber-50 dark:bg-amber-950/30 text-amber-600 dark:text-amber-400 border border-amber-200 dark:border-amber-800/40 text-[9px] font-black uppercase tracking-wider flex items-center justify-center gap-1.5 active:scale-95 transition-all"
+                >
+                  <Ban className="w-3 h-3" /> {client.status === 'Active' ? "Suspend" : "Activate"}
+                </button>
+                <button 
+                  onClick={() => handleDelete(client.id)} 
+                  className="py-2 px-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/30 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-800/40 text-[9px] font-black uppercase tracking-wider flex items-center justify-center gap-1.5 active:scale-95 transition-all"
+                >
+                  <Trash2 className="w-3 h-3" /> Delete
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* --- DESKTOP TABLE (>= md) --- */}
+        <div className="hidden md:block overflow-x-auto custom-scrollbar">
           <table className="w-full text-left border-collapse min-w-[800px]">
             <thead className="bg-black/[0.02] dark:bg-white/[0.02] backdrop-blur-md">
               <tr className="border-b border-black/10 dark:border-white/5">
@@ -281,7 +366,7 @@ export default function AdminClientsPage() {
                 <th className="px-8 py-5 text-[10px] font-black uppercase tracking-widest text-carbon dark:text-white/60 text-right whitespace-nowrap w-[140px]">Manage</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-black/5">
+            <tbody className="divide-y divide-black/5 dark:divide-white/5">
               {filteredClients.map((client) => (
                 <tr key={client.id} className="hover:bg-black/[0.02] dark:hover:bg-white/[0.02] transition-colors group">
                   
@@ -296,7 +381,7 @@ export default function AdminClientsPage() {
                         )}
                       </div>
                       <div className="min-w-0 flex-1">
-                        <p className="text-sm font-black text-midnight dark:text-white group-hover:text-blue-600 transition-colors truncate">{client.orgType}</p>
+                        <p className="text-sm font-black text-midnight dark:text-white group-hover:text-amber-600 transition-colors truncate">{client.orgType}</p>
                       </div>
                     </div>
                   </td>
@@ -332,27 +417,23 @@ export default function AdminClientsPage() {
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
                     </div>
-                    {/* Fallback for mobile/non-hover */}
-                    <button className="w-8 h-8 rounded-full bg-black/5 flex items-center justify-center text-midnight dark:text-white md:hidden ml-auto">
-                      <MoreHorizontal className="w-4 h-4" />
-                    </button>
                   </td>
 
                 </tr>
               ))}
             </tbody>
           </table>
-          
-          {!isLoading && filteredClients.length === 0 && (
-            <div className="p-12 text-center">
-              <div className="w-16 h-16 bg-black/5 dark:bg-white/5 rounded-full flex items-center justify-center mx-auto mb-4">
-                <Building2 className="w-6 h-6 text-carbon dark:text-white/60" />
-              </div>
-              <p className="text-sm font-black text-midnight dark:text-white">No Clients Found</p>
-              <p className="text-[10px] font-bold text-carbon dark:text-white/60 mt-1 uppercase tracking-widest">Adjust filters or provision a new account</p>
-            </div>
-          )}
         </div>
+        
+        {!isLoading && filteredClients.length === 0 && (
+          <div className="p-12 text-center">
+            <div className="w-16 h-16 bg-black/5 dark:bg-white/5 rounded-full flex items-center justify-center mx-auto mb-4">
+              <Building2 className="w-6 h-6 text-carbon dark:text-white/60" />
+            </div>
+            <p className="text-sm font-black text-midnight dark:text-white">No Clients Found</p>
+            <p className="text-[10px] font-bold text-carbon dark:text-white/60 mt-1 uppercase tracking-widest">Adjust filters or provision a new account</p>
+          </div>
+        )}
       </motion.div>
 
       {/* =========================================
@@ -369,7 +450,7 @@ export default function AdminClientsPage() {
             <motion.div 
               initial={{ x: "100%", opacity: 0 }} animate={{ x: 0, opacity: 1 }} exit={{ x: "100%", opacity: 0 }}
               transition={{ type: "spring", damping: 25, stiffness: 200 }}
-              className="fixed top-4 bottom-4 right-4 w-full max-w-md bg-white dark:bg-midnight/40 rounded-[2.5rem] shadow-2xl z-50 flex flex-col border border-black/10 dark:border-white/5/50 overflow-hidden"
+              className="fixed inset-y-0 right-0 sm:top-4 sm:bottom-4 sm:right-4 w-full sm:max-w-md bg-white dark:bg-midnight rounded-none sm:rounded-[2.5rem] shadow-2xl z-50 flex flex-col border border-black/10 dark:border-white/10 overflow-hidden"
             >
               <div className="p-8 bg-gradient-to-br from-[#f8fafc] to-white border-b border-black/5 dark:border-white/5 flex justify-between items-start shrink-0">
                 <div>

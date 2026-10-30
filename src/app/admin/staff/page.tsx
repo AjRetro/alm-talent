@@ -8,10 +8,11 @@ import { motion, AnimatePresence, Variants } from "framer-motion";
 import { 
   Shield, Users, Key, Activity, UserPlus, Search, 
   Lock, Unlock, ShieldAlert, Loader2, AlertTriangle, 
-  CheckCircle2, X, ChevronDown, Send
+  CheckCircle2, X, ChevronDown, Send, Download
 } from "lucide-react";
 import { ModuleHeader } from "@/components/organisms/ModuleHeader";
 import { FilterSortBar } from "@/components/molecules/FilterSortBar";
+import { exportToCSV } from "@/lib/export-utils";
 
 // --- SERVER ACTIONS ---
 import { getSystemStaff, updateStaffRole, revokeStaffAccess, createAdminAccount } from "@/actions/staff";
@@ -146,6 +147,35 @@ export default function StaffAccessPage() {
     setIsProcessing(null);
   };
 
+  const handleExportStaff = () => {
+    if (filteredStaff.length === 0) {
+      toast.error("No staff to export.");
+      return;
+    }
+    const exportData = filteredStaff.map(s => ({
+      ID: s.id,
+      Name: s.name || "Unknown",
+      Email: s.email,
+      Role: s.role,
+      Status: "Active"
+    }));
+    exportToCSV(exportData, "Privileged_Staff_Accounts");
+    toast.success("Privileged Staff exported to CSV!");
+  };
+
+  const handleExportAuditLogs = () => {
+    const exportData = MOCK_AUDIT_LOGS.map(l => ({
+      ID: l.id,
+      Action: l.action,
+      User: l.user,
+      Role: l.role,
+      Timestamp: l.time,
+      Status: l.status
+    }));
+    exportToCSV(exportData, "Security_Audit_Logs");
+    toast.success("Security Audit Log exported to CSV!");
+  };
+
   const formatRole = (str: string) => str.replace(/_/g, ' ').replace(/\w\S*/g, (txt) => txt.charAt(0).toUpperCase() + txt.substr(1).toLowerCase());
 
   return (
@@ -157,17 +187,26 @@ export default function StaffAccessPage() {
       <ModuleHeader 
         icon={<Shield className="w-5 h-5" />}
         title="System Administration"
-        description="God Mode. Manage privileged access, staff roles, and audit system integrity."
         gradientFrom="from-rose-400"
         gradientTo="to-red-600"
         shadowColor="shadow-rose-500/20"
         actionButtons={
-          <button 
-            onClick={() => setIsProvisionModalOpen(true)}
-            className="bg-midnight text-white px-6 py-3.5 rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-carbon hover:scale-[1.02] active:scale-[0.98] transition-all shadow-xl shadow-midnight/20 flex items-center justify-center gap-2 shrink-0"
-          >
-            <UserPlus className="w-4 h-4" /> Provision Access
-          </button>
+          <div className="flex flex-wrap items-center gap-2.5 w-full sm:w-auto">
+            <button 
+              onClick={activeTab === "Access" ? handleExportStaff : handleExportAuditLogs}
+              className="flex-1 sm:flex-none px-4 py-3 rounded-xl bg-white dark:bg-midnight/60 border border-black/10 dark:border-white/10 text-midnight dark:text-white text-[10px] font-black uppercase tracking-widest hover:bg-black/5 dark:hover:bg-white/5 transition-all flex items-center justify-center gap-2 shadow-sm"
+              title={activeTab === "Access" ? "Export Staff to CSV" : "Export Audit Log to CSV"}
+            >
+              <Download className="w-4 h-4 text-rose-500" />
+              <span>Export CSV</span>
+            </button>
+            <button 
+              onClick={() => setIsProvisionModalOpen(true)}
+              className="flex-1 sm:flex-none bg-midnight text-white px-5 py-3 rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-carbon hover:scale-[1.02] active:scale-[0.98] transition-all shadow-xl shadow-midnight/20 flex items-center justify-center gap-2"
+            >
+              <UserPlus className="w-4 h-4" /> Provision Access
+            </button>
+          </div>
         }
       />
 
@@ -275,7 +314,62 @@ export default function StaffAccessPage() {
                   </div>
                 </div>
 
-                <div className="overflow-x-auto custom-scrollbar">
+                {/* Mobile Staff Cards (< md) */}
+                <div className="md:hidden p-4 space-y-3.5">
+                  {filteredStaff.map(user => (
+                    <div 
+                      key={user.id}
+                      className="bg-black/[0.02] dark:bg-white/[0.03] border border-black/10 dark:border-white/5 rounded-2xl p-4 flex flex-col gap-3 shadow-sm"
+                    >
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="flex items-center gap-3 min-w-0">
+                          <div className="w-10 h-10 rounded-full bg-black/5 dark:bg-white/5 flex items-center justify-center shrink-0 border border-black/10 dark:border-white/5 overflow-hidden">
+                            {user.image ? <img src={user.image} alt="User" className="w-full h-full object-cover" /> : <Users className="w-4 h-4 text-midnight dark:text-white" />}
+                          </div>
+                          <div className="min-w-0">
+                            <p className="text-sm font-black text-midnight dark:text-white truncate">{user.name || "Unknown User"}</p>
+                            <p className="text-[10px] font-bold text-carbon/60 dark:text-white/50 truncate">{user.email}</p>
+                          </div>
+                        </div>
+                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[8.5px] font-black uppercase tracking-widest border border-emerald-200 bg-emerald-50 text-emerald-700 shrink-0">
+                          <CheckCircle2 className="w-2.5 h-2.5" /> Active
+                        </span>
+                      </div>
+
+                      <div className="pt-2 border-t border-black/5 dark:border-white/5 flex flex-col gap-2">
+                        <label className="text-[9px] font-black uppercase tracking-widest text-carbon/50">Assigned Privilege Role:</label>
+                        <select 
+                          disabled={isProcessing === user.id || user.id === activeUserId}
+                          value={user.role}
+                          onChange={(e) => handleRoleChange(user.id, e.target.value)}
+                          className={`w-full text-[10px] font-black uppercase tracking-widest px-3 py-2.5 rounded-xl border outline-none cursor-pointer appearance-none text-center shadow-sm transition-colors ${
+                            user.role === "CEO" ? "bg-amber-50 text-amber-700 border-amber-200" :
+                            user.role === "FINANCE_ADMIN" ? "bg-emerald-50 text-emerald-700 border-emerald-200" :
+                            user.role === "COMMS_ADMIN" ? "bg-blue-50 text-blue-700 border-blue-200" :
+                            "bg-black/5 text-carbon border-black/10"
+                          } ${user.id === activeUserId ? "opacity-50 cursor-not-allowed" : ""}`}
+                        >
+                          <option value="CEO" className="bg-white dark:bg-midnight text-midnight dark:text-white">Chief Executive (CEO)</option>
+                          <option value="FINANCE_ADMIN" className="bg-white dark:bg-midnight text-midnight dark:text-white">Finance Director</option>
+                          <option value="COMMS_ADMIN" className="bg-white dark:bg-midnight text-midnight dark:text-white">Comms Director</option>
+                        </select>
+                      </div>
+
+                      <div className="pt-2 border-t border-black/5 dark:border-white/5">
+                        <button 
+                          onClick={() => handleRevoke(user.id)}
+                          disabled={isProcessing === user.id || user.id === activeUserId}
+                          className="w-full py-2.5 rounded-xl border border-rose-200 bg-rose-50 dark:bg-rose-950/30 text-rose-600 dark:text-rose-400 text-[9px] font-black uppercase tracking-widest hover:bg-rose-500 hover:text-white transition-all flex items-center justify-center gap-1.5 disabled:opacity-50"
+                        >
+                          {isProcessing === user.id ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Unlock className="w-3.5 h-3.5" />} 
+                          Revoke Access
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="hidden md:block overflow-x-auto custom-scrollbar">
                   <table className="w-full text-left border-collapse min-w-[800px] table-fixed">
                     <thead className="bg-black/[0.02] backdrop-blur-md">
                       <tr className="border-b border-black/10 dark:border-white/5">
@@ -417,7 +511,7 @@ export default function StaffAccessPage() {
             <motion.div 
               initial={{ scale: 0.95, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.95, opacity: 0 }}
               transition={{ type: "spring", damping: 25, stiffness: 300 }}
-              className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-md bg-white dark:bg-midnight/40 rounded-[2.5rem] shadow-[0_20px_60px_-15px_rgba(0,0,0,0.3)] z-50 flex flex-col overflow-hidden border border-black/10 dark:border-white/5"
+              className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[calc(100vw-2rem)] sm:max-w-md bg-white dark:bg-midnight rounded-[2.5rem] shadow-[0_20px_60px_-15px_rgba(0,0,0,0.3)] z-50 flex flex-col overflow-hidden border border-black/10 dark:border-white/5"
             >
               <div className="p-8 bg-black/[0.02] border-b border-black/5 dark:border-white/5 flex justify-between items-start shrink-0">
                 <div>

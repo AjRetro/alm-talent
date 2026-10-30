@@ -18,6 +18,11 @@ export async function registerUser(formData: FormData) {
     const organization = formData.get("organization") as string
     const birthdate = formData.get("birthdate") as string
     const address = formData.get("address") as string
+    const agreementAccepted = formData.get("agreementAccepted")
+
+    if (!agreementAccepted || (agreementAccepted !== "on" && agreementAccepted !== "true")) {
+      return { error: "You must review and accept the Terms of Service, Privacy Policy, and Booking Disclosure to create an account." }
+    }
 
     const existingUser = await prisma.user.findUnique({ where: { email } })
     if (existingUser) {

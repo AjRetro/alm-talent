@@ -7,10 +7,11 @@ import { useRouter } from "next/navigation";
 import { motion, AnimatePresence, Variants } from "framer-motion";
 import { 
   Trophy, Settings2, ArrowUpRight, Star, 
-  Loader2, CheckCircle2, TrendingUp, Users
+  Loader2, CheckCircle2, TrendingUp, Users, Download
 } from "lucide-react";
 import Image from "next/image";
 import { ModuleHeader } from "@/components/organisms/ModuleHeader";
+import { exportToCSV } from "@/lib/export-utils";
 
 // --- SERVER ACTIONS ---
 import { getTalentBaseMetrics, publishLiveLeaderboard } from "@/actions/leaderboard";
@@ -112,6 +113,23 @@ export default function LeaderboardEnginePage() {
     setIsPublishing(false);
   };
 
+  const handleExportRankings = () => {
+    if (rankedTalents.length === 0) {
+      toast.error("No rankings to export.");
+      return;
+    }
+    const exportData = rankedTalents.map((t, idx) => ({
+      Rank: idx + 1,
+      Name: t.name,
+      Category: t.role,
+      Events_Count: t.events,
+      Rating: t.rating,
+      Calculated_Score: t.score
+    }));
+    exportToCSV(exportData, "Leaderboard_Rankings");
+    toast.success("Leaderboard Rankings exported to CSV!");
+  };
+
   return (
     <motion.div variants={container} initial="hidden" animate="show" className="flex flex-col gap-6 relative pb-10">
       
@@ -121,10 +139,19 @@ export default function LeaderboardEnginePage() {
       <ModuleHeader 
         icon={<Trophy className="w-5 h-5" />}
         title="Leaderboard Engine"
-        description="Tune the ranking algorithm and publish live standing updates to the Talent Portal."
         gradientFrom="from-amber-400"
         gradientTo="to-yellow-600"
         shadowColor="shadow-amber-500/20"
+        actionButtons={
+          <button
+            onClick={handleExportRankings}
+            className="w-full sm:w-auto px-4 py-3 rounded-xl bg-white dark:bg-midnight/60 border border-black/10 dark:border-white/10 text-midnight dark:text-white text-[10px] font-black uppercase tracking-widest hover:bg-black/5 dark:hover:bg-white/5 transition-all flex items-center justify-center gap-2 shadow-sm"
+            title="Export Leaderboard to CSV"
+          >
+            <Download className="w-4 h-4 text-amber-500" />
+            <span>Export CSV</span>
+          </button>
+        }
       />
 
       {isLoading ? (
@@ -211,21 +238,21 @@ export default function LeaderboardEnginePage() {
           {/* =========================================
               RIGHT COLUMN: PODIUM & LIVE PREVIEW
               ========================================= */}
-          <div className="w-full lg:w-[55%] bg-midnight rounded-[2.5rem] p-8 flex flex-col shadow-[0_20px_40px_rgba(0,0,0,0.2)] relative overflow-hidden border border-black/10 dark:border-white/5/10">
+          <div className="w-full lg:w-[55%] bg-midnight rounded-[2.5rem] p-5 sm:p-8 flex flex-col shadow-[0_20px_40px_rgba(0,0,0,0.2)] relative overflow-hidden border border-black/10 dark:border-white/5/10">
             
             {/* Glowing Backdrop */}
             <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-blue-600/15 rounded-full blur-[100px] pointer-events-none"></div>
 
             {/* Header & Publish Button */}
-            <div className="flex justify-between items-center mb-12 relative z-10">
-              <span className="bg-white/10 text-white border border-black/10 dark:border-white/5/10 px-4 py-2 rounded-full text-[9px] font-black uppercase tracking-widest flex items-center gap-2 backdrop-blur-md">
+            <div className="flex flex-wrap items-center justify-between gap-3 mb-10 relative z-10">
+              <span className="bg-white/10 text-white border border-black/10 dark:border-white/5/10 px-3.5 py-1.5 rounded-full text-[9px] font-black uppercase tracking-widest flex items-center gap-2 backdrop-blur-md">
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Preview Output
               </span>
               
               <button 
                 onClick={handlePublish}
                 disabled={isPublishing || baseTalents.length === 0}
-                className="bg-blue-600 text-white px-6 py-3.5 rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-blue-700 hover:scale-[1.02] active:scale-[0.98] transition-all shadow-xl shadow-blue-600/30 disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
+                className="bg-blue-600 text-white px-5 py-3 rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-blue-700 hover:scale-[1.02] active:scale-[0.98] transition-all shadow-xl shadow-blue-600/30 disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
               >
                 {isPublishing ? <Loader2 className="w-4 h-4 animate-spin" /> : publishSuccess ? <CheckCircle2 className="w-4 h-4 text-emerald-300" /> : <ArrowUpRight className="w-4 h-4" />}
                 {isPublishing ? "Syncing DB..." : publishSuccess ? "Published!" : "Publish to Live"}
@@ -234,7 +261,7 @@ export default function LeaderboardEnginePage() {
 
             {/* Top 3 Podium */}
             {rankedTalents.length >= 3 ? (
-              <div className="flex items-end justify-center gap-3 sm:gap-6 h-[260px] mb-12 relative z-10 shrink-0">
+              <div className="flex items-end justify-center gap-2 sm:gap-6 h-[260px] mb-12 relative z-10 shrink-0">
                 {/* Rank 2 */}
                 <motion.div layout transition={{ type: "spring", stiffness: 300, damping: 25 }} className="w-[30%] max-w-[140px] flex flex-col items-center">
                   <div className="w-20 h-20 rounded-full border-4 border-midnight overflow-hidden relative z-10 -mb-4 shadow-xl">

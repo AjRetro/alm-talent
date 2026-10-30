@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import { toast } from "sonner";
 
 import { useState, useEffect, useMemo } from "react";
@@ -8,11 +8,13 @@ import { motion, AnimatePresence, Variants } from "framer-motion";
 import { 
   Building2, MessageSquare, Search, 
   Send, Settings2, CheckCircle2, Clock, 
-  MoreHorizontal, Loader2, ShieldAlert, Paperclip, FileText, X
+  MoreHorizontal, Loader2, ShieldAlert, Paperclip, FileText, X,
+  ChevronLeft, Download
 } from "lucide-react";
 import { UploadButton } from "@/utils/uploadthing";
 import { FilterSortBar } from "@/components/molecules/FilterSortBar";
 import { ModuleHeader } from "@/components/organisms/ModuleHeader";
+import { exportToCSV } from "@/lib/export-utils";
 
 // --- SERVER ACTIONS ---
 import { 
@@ -65,6 +67,7 @@ export default function CommunicationsPage() {
   const [activeMessages, setActiveMessages] = useState<any[]>([]);
   const [messageInput, setMessageInput] = useState("");
   const [isSending, setIsSending] = useState(false);
+  const [mobileShowChat, setMobileShowChat] = useState(false);
 
   // Partner Channel Slide-In State
   const [activePtnId, setActivePtnId] = useState<string | null>(null);
@@ -163,6 +166,7 @@ export default function CommunicationsPage() {
   // --- CHAT HANDLERS ---
   const loadMessages = async (roomId: string) => {
     setActiveRoomId(roomId);
+    setMobileShowChat(true);
     const res = await getChatMessages(roomId);
     if (res.success) setActiveMessages(res.data || []);
   };
@@ -178,6 +182,25 @@ export default function CommunicationsPage() {
     setIsSending(false);
   };
 
+  const handleExportPipelines = () => {
+    if (filteredPartnerships.length === 0) {
+      toast.error("No partnerships to export.");
+      return;
+    }
+    const exportData = filteredPartnerships.map(p => ({
+      ID: p.id,
+      Organization: p.organisation,
+      Contact_Person: p.contactPerson,
+      Email: p.email,
+      Type: p.type,
+      Budget: p.budget || "N/A",
+      Status: p.status,
+      Submitted_Date: new Date(p.submittedAt).toLocaleDateString()
+    }));
+    exportToCSV(exportData, `Partnership_Pipelines_${pipelineTab}`);
+    toast.success("Partnership Pipelines exported to CSV!");
+  };
+
   // Utility to format Prisma Enums nicely
   const formatEnum = (str: string) => str.replace(/_/g, ' ').replace(/\w\S*/g, (txt) => txt.charAt(0).toUpperCase() + txt.substr(1).toLowerCase());
 
@@ -190,10 +213,21 @@ export default function CommunicationsPage() {
       <ModuleHeader 
         icon={<MessageSquare className="w-5 h-5" />}
         title="Partner Relations"
-        description="Manage B2B pipelines and oversee platform communications."
         gradientFrom="from-cyan-400"
         gradientTo="to-blue-500"
         shadowColor="shadow-cyan-500/20"
+        actionButtons={
+          activeTab === "Pipeline" ? (
+            <button
+              onClick={handleExportPipelines}
+              className="w-full sm:w-auto px-4 py-3 rounded-xl bg-white dark:bg-midnight/60 border border-black/10 dark:border-white/10 text-midnight dark:text-white text-[10px] font-black uppercase tracking-widest hover:bg-black/5 dark:hover:bg-white/5 transition-all flex items-center justify-center gap-2 shadow-sm"
+              title="Export Pipelines to CSV"
+            >
+              <Download className="w-4 h-4 text-cyan-500" />
+              <span>Export CSV</span>
+            </button>
+          ) : undefined
+        }
       />
 
       {/* =========================================
@@ -301,7 +335,69 @@ export default function CommunicationsPage() {
                   />
                 </div>
 
-                <div className="overflow-x-auto custom-scrollbar">
+                {/* Mobile Pipeline Cards (< md) */}
+                <div className="md:hidden p-4 space-y-3.5">
+                  {filteredPartnerships.map(ptn => (
+                    <div 
+                      key={ptn.id}
+                      className="bg-black/[0.02] dark:bg-white/[0.03] border border-black/10 dark:border-white/5 rounded-2xl p-4 flex flex-col gap-3 shadow-sm"
+                    >
+                      <div className="flex items-start justify-between gap-3">
+                        <div>
+                          <p className="text-sm font-black text-midnight dark:text-white">{ptn.organisation}</p>
+                          <p className="text-[10px] font-bold text-cyan-600 mt-0.5">{ptn.contactPerson} · {ptn.email}</p>
+                          <p className="text-[9px] text-carbon/60 dark:text-white/50">Submitted: {new Date(ptn.submittedAt).toLocaleDateString()}</p>
+                        </div>
+                        <span className={`inline-flex px-2.5 py-1 rounded-full text-[8.5px] font-black uppercase tracking-widest border shrink-0 ${
+                          ptn.status === "ACCEPTED" ? "bg-emerald-50 text-emerald-700 border-emerald-200" :
+                          ptn.status === "UNDER_REVIEW" ? "bg-amber-50 text-amber-700 border-amber-200" :
+                          ptn.status === "REJECTED" ? "bg-rose-50 text-rose-700 border-rose-200" :
+                          "bg-black/5 text-carbon border-black/10"
+                        }`}>
+                          {formatEnum(ptn.status)}
+                        </span>
+                      </div>
+
+                      <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-black/5 dark:border-white/5 text-[10px]">
+                        <span className="bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 px-2 py-0.5 rounded text-[8.5px] font-black uppercase tracking-wider">
+                          {formatEnum(ptn.type)}
+                        </span>
+                        {ptn.budget && (
+                          <span className="font-bold text-emerald-600">Budget: {ptn.budget}</span>
+                        )}
+                      </div>
+
+                      <div className="pt-2 border-t border-black/5 dark:border-white/5 flex justify-end">
+                        {ptn.status === "SUBMITTED" && (
+                          <button
+                            onClick={() => handleOpenChannel(ptn.id)}
+                            className="w-full py-2.5 rounded-xl border border-sky-200 bg-sky-50 text-sky-700 text-[10px] font-black uppercase tracking-widest flex items-center justify-center gap-2 active:scale-95 transition-all"
+                          >
+                            <MessageSquare className="w-3.5 h-3.5" /> Open Channel
+                          </button>
+                        )}
+                        {(ptn.status === "UNDER_REVIEW" || ptn.status === "ACCEPTED") && (
+                          <button
+                            onClick={() => handleSelectPartner(ptn.id)}
+                            className={`w-full py-2.5 rounded-xl border text-[10px] font-black uppercase tracking-widest flex items-center justify-center gap-2 active:scale-95 transition-all ${
+                              activePtnId === ptn.id
+                                ? "border-blue-500 text-blue-700 bg-blue-50"
+                                : "border-black/10 dark:border-white/10 text-midnight dark:text-white bg-white dark:bg-midnight/40"
+                            }`}
+                          >
+                            <MessageSquare className="w-3.5 h-3.5" /> {activePtnId === ptn.id ? "Viewing Channel" : "View Channel"}
+                          </button>
+                        )}
+                        {ptn.status === "REJECTED" && (
+                          <span className="text-[10px] font-bold text-carbon/40 uppercase tracking-widest">Closed</span>
+                        )}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Desktop Pipeline Table (>= md) */}
+                <div className="hidden md:block overflow-x-auto custom-scrollbar">
                   <table className="w-full text-left border-collapse min-w-[800px] table-fixed">
                     <thead className="bg-black/[0.02] backdrop-blur-md">
                       <tr className="border-b border-black/10 dark:border-white/5">
@@ -312,16 +408,16 @@ export default function CommunicationsPage() {
                         <th className="px-8 py-5 text-[10px] font-black uppercase tracking-widest text-carbon dark:text-white/60 text-right w-[15%]">Actions</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-black/5">
+                    <tbody className="divide-y divide-black/5 dark:divide-white/5">
                       {filteredPartnerships.map(ptn => (
-                        <tr key={ptn.id} className="hover:bg-black/[0.02] transition-colors group">
+                        <tr key={ptn.id} className="hover:bg-black/[0.02] dark:hover:bg-white/[0.02] transition-colors group">
                           <td className="px-8 py-4">
                             <p className="text-sm font-black text-midnight dark:text-white truncate">{ptn.organisation}</p>
-                            <p className="text-[10px] font-bold text-carbon/60 mt-0.5 truncate">Submitted: {new Date(ptn.submittedAt).toLocaleDateString()}</p>
+                            <p className="text-[10px] font-bold text-carbon/60 dark:text-white/50 mt-0.5 truncate">Submitted: {new Date(ptn.submittedAt).toLocaleDateString()}</p>
                           </td>
                           <td className="px-6 py-4">
                             <p className="text-xs font-black text-midnight dark:text-white truncate">{ptn.contactPerson}</p>
-                            <p className="text-[10px] font-bold text-carbon/60 mt-0.5 truncate">{ptn.email}</p>
+                            <p className="text-[10px] font-bold text-carbon/60 dark:text-white/50 mt-0.5 truncate">{ptn.email}</p>
                           </td>
                           <td className="px-6 py-4">
                             <span className="bg-blue-50 text-blue-700 px-3 py-1.5 rounded-md text-[9px] font-black uppercase tracking-widest border border-blue-200 truncate inline-block max-w-full">
@@ -331,7 +427,7 @@ export default function CommunicationsPage() {
                               <p className="text-[10px] font-bold text-emerald-600 mt-1.5">Budget: {ptn.budget}</p>
                             )}
                             {ptn.objective && (
-                              <p className="text-[9px] font-bold text-carbon/60 mt-0.5 truncate max-w-[150px]">Goal: {ptn.objective}</p>
+                              <p className="text-[9px] font-bold text-carbon/60 dark:text-white/50 mt-0.5 truncate max-w-[150px]">Goal: {ptn.objective}</p>
                             )}
                           </td>
                           <td className="px-6 py-4">
@@ -375,13 +471,14 @@ export default function CommunicationsPage() {
                       ))}
                     </tbody>
                   </table>
-                  {!isLoading && filteredPartnerships.length === 0 && (
-                    <div className="p-12 text-center opacity-50">
-                      <Building2 className="w-10 h-10 mx-auto mb-3 text-midnight dark:text-white" />
-                      <p className="text-sm font-black text-midnight dark:text-white">No Pipelines Found</p>
-                    </div>
-                  )}
                 </div>
+
+                {!isLoading && filteredPartnerships.length === 0 && (
+                  <div className="p-12 text-center opacity-50">
+                    <Building2 className="w-10 h-10 mx-auto mb-3 text-midnight dark:text-white" />
+                    <p className="text-sm font-black text-midnight dark:text-white">No Pipelines Found</p>
+                  </div>
+                )}
               </div>
             </motion.div>
           )}
@@ -394,7 +491,7 @@ export default function CommunicationsPage() {
               className="h-[calc(100vh-250px)] min-h-[500px] bg-white/90 dark:bg-midnight/60 backdrop-blur-xl rounded-[2.5rem] border border-black/10 dark:border-white/5 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none flex overflow-hidden"
             >
               {/* Left: Chat Room List */}
-              <div className="w-full sm:w-[320px] border-r border-black/10 dark:border-white/5 flex flex-col bg-black/[0.02] shrink-0">
+              <div className={`w-full sm:w-[320px] border-r border-black/10 dark:border-white/5 flex flex-col bg-black/[0.02] shrink-0 ${mobileShowChat ? "hidden sm:flex" : "flex"}`}>
                 <div className="p-6 border-b border-black/10 dark:border-white/5 bg-white/90 dark:bg-midnight/60">
                   <h3 className="text-sm font-black text-midnight dark:text-white tracking-tight mb-3">Active Negotiations</h3>
                   <div className="relative">
@@ -429,25 +526,32 @@ export default function CommunicationsPage() {
               </div>
 
               {/* Right: Active Chat Window */}
-              <div className="hidden sm:flex flex-1 flex-col bg-white/90 dark:bg-midnight/60 relative">
+              <div className={`${mobileShowChat ? "flex" : "hidden sm:flex"} flex-1 flex-col bg-white/90 dark:bg-midnight/60 relative`}>
                 {activeRoomId ? (
                   <>
-                    <div className="h-[84px] border-b border-black/10 dark:border-white/5 bg-white/90 dark:bg-midnight/60 px-8 flex items-center justify-between shrink-0">
-                      <div className="flex items-center gap-4">
-                        <div className="w-10 h-10 rounded-full bg-black/5 dark:bg-white/5 flex items-center justify-center border border-black/10 dark:border-white/5">
+                    <div className="h-[84px] border-b border-black/10 dark:border-white/5 bg-white/90 dark:bg-midnight/60 px-4 sm:px-8 flex items-center justify-between shrink-0">
+                      <div className="flex items-center gap-3 sm:gap-4 min-w-0">
+                        <button 
+                          onClick={() => setMobileShowChat(false)} 
+                          className="sm:hidden p-2 rounded-xl bg-black/5 dark:bg-white/5 hover:bg-black/10 text-midnight dark:text-white transition-colors shrink-0"
+                          aria-label="Back to rooms"
+                        >
+                          <ChevronLeft className="w-4 h-4" />
+                        </button>
+                        <div className="w-10 h-10 rounded-full bg-black/5 dark:bg-white/5 flex items-center justify-center border border-black/10 dark:border-white/5 shrink-0">
                           <MessageSquare className="w-4 h-4 text-midnight dark:text-white" />
                         </div>
-                        <div>
-                          <h3 className="text-base font-black text-midnight dark:text-white leading-tight">
-                            {chatRooms.find(r => r.id === activeRoomId)?.client.organization || "Client"} Ã¢â€ â€ {chatRooms.find(r => r.id === activeRoomId)?.talent.user.name}
+                        <div className="min-w-0">
+                          <h3 className="text-sm sm:text-base font-black text-midnight dark:text-white leading-tight truncate">
+                            {chatRooms.find(r => r.id === activeRoomId)?.client.organization || "Client"} ↔ {chatRooms.find(r => r.id === activeRoomId)?.talent.user.name}
                           </h3>
                           <p className="text-[10px] font-bold text-emerald-600 uppercase tracking-widest mt-0.5">Monitoring Active Session</p>
                         </div>
                       </div>
-                      <button className="w-10 h-10 rounded-full hover:bg-black/5 dark:bg-white/5 flex items-center justify-center transition-colors border border-transparent hover:border-black/10 dark:border-white/5"><Settings2 className="w-4 h-4 text-carbon dark:text-white/60" /></button>
+                      <button className="w-10 h-10 rounded-full hover:bg-black/5 dark:bg-white/5 flex items-center justify-center transition-colors border border-transparent hover:border-black/10 dark:border-white/5 shrink-0"><Settings2 className="w-4 h-4 text-carbon dark:text-white/60" /></button>
                     </div>
                     
-                    <div className="flex-1 p-8 overflow-y-auto custom-scrollbar flex flex-col gap-6 bg-black/[0.02]">
+                    <div className="flex-1 p-4 sm:p-6 md:p-8 overflow-y-auto custom-scrollbar flex flex-col gap-4 sm:gap-6 bg-black/[0.02]">
                       {activeMessages.map(msg => {
                         const isAdmin = msg.sender.role === "CEO" || msg.sender.role === "COMMS_ADMIN";
                         return (
@@ -476,7 +580,7 @@ export default function CommunicationsPage() {
                       )}
                     </div>
 
-                    <div className="p-6 bg-white dark:bg-midnight/40 border-t border-black/10 dark:border-white/5 shrink-0">
+                    <div className="p-3.5 sm:p-6 bg-white dark:bg-midnight/40 border-t border-black/10 dark:border-white/5 shrink-0">
                       <div className="flex items-center gap-3">
                         <input 
                           type="text" 
@@ -489,7 +593,7 @@ export default function CommunicationsPage() {
                         <button 
                           onClick={handleSendMessage}
                           disabled={isSending || !messageInput.trim()}
-                          className="w-14 h-14 bg-blue-600 rounded-2xl flex items-center justify-center text-white hover:bg-blue-700 hover:scale-105 active:scale-95 transition-all shadow-lg shadow-blue-600/30 disabled:opacity-50"
+                          className="w-11 h-11 sm:w-14 sm:h-14 bg-blue-600 rounded-xl sm:rounded-2xl flex items-center justify-center text-white hover:bg-blue-700 hover:scale-105 active:scale-95 transition-all shadow-lg shadow-blue-600/30 disabled:opacity-50 shrink-0"
                         >
                           {isSending ? <Loader2 className="w-5 h-5 animate-spin" /> : <Send className="w-5 h-5 -ml-0.5" />}
                         </button>
@@ -527,7 +631,7 @@ export default function CommunicationsPage() {
                 <div className="p-6 border-b border-black/10 dark:border-white/5 flex items-center justify-between shrink-0">
                   <div>
                     <h3 className="text-base font-black text-midnight dark:text-white">{ptn?.organisation}</h3>
-                    <p className="text-[10px] font-bold text-carbon dark:text-white/50 mt-0.5">{ptn?.contactPerson} Â· {ptn?.email}</p>
+                    <p className="text-[10px] font-bold text-carbon dark:text-white/50 mt-0.5">{ptn?.contactPerson} · {ptn?.email}</p>
                   </div>
                   <button onClick={() => setActivePtnId(null)} className="w-9 h-9 rounded-full bg-black/5 dark:bg-white/5 flex items-center justify-center hover:bg-black/10 transition-colors text-midnight dark:text-white text-lg leading-none">
                     âœ•
@@ -590,7 +694,7 @@ export default function CommunicationsPage() {
                                 </a>
                               )}
                             </div>
-                            <p className="text-[9px] font-bold text-carbon/60 dark:text-white/30 mt-1">{msg.sender.name} Â· {new Date(msg.createdAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</p>
+                            <p className="text-[9px] font-bold text-carbon/60 dark:text-white/30 mt-1">{msg.sender.name} · {new Date(msg.createdAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</p>
                           </div>
                         );
                       })}

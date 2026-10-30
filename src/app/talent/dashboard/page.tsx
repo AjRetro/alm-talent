@@ -168,7 +168,7 @@ export default function TalentDashboard() {
       {/* =========================================
           ROW 2: NEEDS YOUR ATTENTION (VIP TO-DO LIST)
           ========================================= */}
-      <motion.div variants={item} className="md:col-span-2 xl:col-span-2 bg-midnight text-white p-8 rounded-[2.5rem] shadow-[0_20px_40px_rgba(0,0,0,0.2)] relative overflow-hidden flex flex-col border border-white/10 group min-h-[420px]">
+      <motion.div variants={item} className="md:col-span-2 xl:col-span-2 bg-midnight text-white p-5 sm:p-8 rounded-2xl sm:rounded-[2.5rem] shadow-[0_20px_40px_rgba(0,0,0,0.2)] relative overflow-hidden flex flex-col border border-white/10 group min-h-[420px]">
         
         {/* VIP Glowing Gradients */}
         <div className="absolute inset-0 z-0 opacity-40 group-hover:opacity-60 transition-opacity duration-700 pointer-events-none">
@@ -188,11 +188,8 @@ export default function TalentDashboard() {
               </span>
             )}
           </div>
-          <p className="text-xs font-medium text-white/50 mb-6 max-w-md shrink-0">
-            Action items across your deliverables, venue payouts, and direct messages.
-          </p>
           
-          <div className="space-y-3 flex-1 overflow-y-auto custom-scrollbar pr-2">
+          <div className="space-y-3 flex-1 overflow-y-auto custom-scrollbar pr-2 mt-4">
             {tasks.length > 0 ? (
               tasks.map((task: any) => (
                 <ActionRow 
@@ -227,7 +224,7 @@ export default function TalentDashboard() {
       {/* =========================================
           ROW 2: RECENT UPDATES
           ========================================= */}
-      <motion.div variants={item} className="md:col-span-2 xl:col-span-2 bg-white/90 dark:bg-midnight/90 backdrop-blur-xl p-8 rounded-[2.5rem] border border-black/10 dark:border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none flex flex-col min-h-[420px]">
+      <motion.div variants={item} className="md:col-span-2 xl:col-span-2 bg-white/90 dark:bg-midnight/90 backdrop-blur-xl p-5 sm:p-8 rounded-2xl sm:rounded-[2.5rem] border border-black/10 dark:border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none flex flex-col min-h-[420px]">
         <div className="flex items-center justify-between mb-8 shrink-0">
           <div className="flex items-center gap-2">
             <BellRing className="w-5 h-5 text-amber-500" />
