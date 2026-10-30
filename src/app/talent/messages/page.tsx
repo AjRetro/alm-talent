@@ -8,10 +8,11 @@ import { motion, AnimatePresence, Variants } from "framer-motion";
 import { 
   MessageSquare, Search, Send, CheckCircle2, 
   XCircle, Clock, ShieldAlert, User, Sparkles, 
-  Loader2, Inbox, ShieldCheck, FileIcon, ExternalLink
+  Loader2, Inbox, ShieldCheck, FileIcon, ExternalLink, ChevronLeft, Download
 } from "lucide-react";
 import { UploadButton } from "@/utils/uploadthing";
 import { toast } from "sonner";
+import { exportToCSV } from "@/lib/export-utils";
 
 // --- SERVER ACTIONS ---
 import { 
@@ -44,6 +45,7 @@ export default function TalentDirectMessages() {
   const [activeTab, setActiveTab] = useState<"Active" | "Requests">("Active");
   const [selectedRoomId, setSelectedRoomId] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
+  const [mobileShowChat, setMobileShowChat] = useState(false);
 
   // Messaging State
   const [messageText, setMessageText] = useState("");
@@ -112,6 +114,25 @@ export default function TalentDirectMessages() {
   }, [activeTab, activeChats, requestChats, searchQuery]);
 
   // --- HANDLERS ---
+  const handleExportChat = () => {
+    if (!selectedRoom || !selectedRoom.messages || selectedRoom.messages.length === 0) {
+      toast.error("No messages to export for this conversation.");
+      return;
+    }
+    const exportData = selectedRoom.messages
+      .filter((m: any) => m.text !== "__SYSTEM_CHAT_ACCEPTED__")
+      .map((m: any) => ({
+        ID: m.id,
+        Sender: m.senderId === userId ? "You" : m.sender?.name || selectedRoom.client?.name || "User",
+        Message: m.text,
+        File: m.fileUrl || "None",
+        Timestamp: new Date(m.createdAt).toLocaleString()
+      }));
+    const filename = `Chat_History_${(selectedRoom.client?.name || "Conversation").replace(/\s+/g, "_")}`;
+    exportToCSV(exportData, filename);
+    toast.success("Chat history exported to CSV!");
+  };
+
   const handleTabSwitch = (tab: "Active" | "Requests") => {
     setActiveTab(tab);
     const targetList = tab === "Active" ? activeChats : requestChats;
@@ -234,7 +255,6 @@ export default function TalentDirectMessages() {
           </div>
           <div>
             <h2 className="text-2xl font-black text-midnight dark:text-white tracking-tight">Direct Messages</h2>
-            <p className="text-xs font-medium text-carbon dark:text-white/60 mt-0.5">Review incoming user requests and chat directly with approved connections.</p>
           </div>
         </div>
 
@@ -263,7 +283,9 @@ export default function TalentDirectMessages() {
         {/* -----------------------------------------
             LEFT COLUMN: CONVERSATION LIST & TABS
             ----------------------------------------- */}
-        <div className="lg:col-span-4 bg-white/90 dark:bg-midnight/90 backdrop-blur-xl rounded-[2.5rem] border border-black/10 dark:border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none flex flex-col overflow-hidden h-full">
+        <div className={`${
+    mobileShowChat ? "hidden lg:flex" : "flex"
+  } lg:col-span-4 bg-white/90 dark:bg-midnight/90 backdrop-blur-xl rounded-[2.5rem] border border-black/10 dark:border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none flex flex-col overflow-hidden h-full`}>
           
           {/* Tabs: Active vs Requests */}
           <div className="p-4 border-b border-black/5 dark:border-white/10 bg-black/[0.02] dark:bg-white/[0.02] space-y-3 shrink-0">
@@ -315,7 +337,7 @@ export default function TalentDirectMessages() {
               return (
                 <button
                   key={room.id}
-                  onClick={() => setSelectedRoomId(room.id)}
+                  onClick={() => { setSelectedRoomId(room.id); setMobileShowChat(true); }}
                   className={`w-full p-4 text-left transition-all flex items-start gap-3.5 hover:bg-black/[0.02] dark:hover:bg-white/[0.02] ${
                     isSelected ? "bg-amber-50/70 dark:bg-amber-500/10 hover:bg-amber-50/90 dark:hover:bg-amber-500/20 border-l-4 border-l-amber-500" : ""
                   }`}
@@ -373,7 +395,9 @@ export default function TalentDirectMessages() {
         {/* -----------------------------------------
             RIGHT COLUMN: CHAT VIEWPORT & REQUEST GATE
             ----------------------------------------- */}
-        <div className="lg:col-span-8 bg-white/90 dark:bg-midnight/90 backdrop-blur-xl rounded-[2.5rem] border border-black/10 dark:border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none flex flex-col overflow-hidden h-full">
+        <div className={`${
+    mobileShowChat ? "flex" : "hidden lg:flex"
+  } lg:col-span-8 bg-white/90 dark:bg-midnight/90 backdrop-blur-xl rounded-[2.5rem] border border-black/10 dark:border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none flex flex-col overflow-hidden h-full`}>
           {selectedRoom ? (
             <>
               {/* Chat Header */}
@@ -409,7 +433,7 @@ export default function TalentDirectMessages() {
               </div>
 
               {/* Messages Stream */}
-              <div className="flex-1 overflow-y-auto custom-scrollbar p-6 space-y-4 bg-gradient-to-b from-transparent to-black/[0.01] dark:to-white/[0.01]">
+              <div className="flex-1 overflow-y-auto custom-scrollbar p-4 sm:p-6 space-y-4 bg-gradient-to-b from-transparent to-black/[0.01] dark:to-white/[0.01]">
                 {(selectedRoom.messages || [])
                   .filter((msg: any) => msg.text !== "__SYSTEM_CHAT_ACCEPTED__")
                   .map((msg: any) => {

@@ -5,10 +5,11 @@ import { useState, useEffect, useMemo } from "react";
 import { useSession } from "next-auth/react";
 import { motion, AnimatePresence, Variants } from "framer-motion";
 import { FilterSortBar } from "@/components/molecules/FilterSortBar";
+import { exportToCSV } from "@/lib/export-utils";
 import {
   FileUp, UploadCloud, CheckCircle2, AlertCircle, 
   Clock, Link as LinkIcon, Image as ImageIcon, X, 
-  Plus, RefreshCw, Send, ShieldAlert, Calendar, MessageSquare, Loader2
+  Plus, RefreshCw, Send, ShieldAlert, Calendar, MessageSquare, Loader2, Download
 } from "lucide-react";
 
 // --- SERVER ACTIONS ---
@@ -94,6 +95,23 @@ export default function TalentDeliverables() {
   }, [deliverables, delivTab, delivSearch, delivSort, delivSortDir]);
 
   // --- HANDLERS ---
+  const handleExportDeliverables = () => {
+    if (deliverables.length === 0) {
+      toast.error("No deliverables to export.");
+      return;
+    }
+    const exportData = deliverables.map(d => ({
+      ID: d.id,
+      Event: d.event?.name || "N/A",
+      Status: d.status,
+      Type: d.link ? "Direct Link" : "File Upload",
+      Submitted_Date: d.submittedAt ? new Date(d.submittedAt).toLocaleDateString() : "Pending",
+      Feedback: d.feedback || "None"
+    }));
+    exportToCSV(exportData, `Talent_Deliverables_${delivTab}`);
+    toast.success("Deliverables exported to CSV!");
+  };
+
   const openSubmitModal = (deliverable?: any) => {
     setSelectedDeliverable(deliverable || null); 
     setLinkInput(deliverable?.link || "");
@@ -137,15 +155,24 @@ export default function TalentDeliverables() {
           </div>
           <div>
             <h2 className="text-2xl font-black text-midnight dark:text-white tracking-tight">Proof of Work</h2>
-            <p className="text-xs font-medium text-carbon dark:text-white/60 mt-0.5">Submit event reports and media to release your escrow payments.</p>
           </div>
         </div>
-        <button 
-          onClick={() => openSubmitModal()}
-          className="bg-midnight dark:bg-white text-white dark:text-midnight px-6 py-3.5 rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-carbon dark:hover:bg-amber-400 dark:hover:text-midnight hover:scale-[1.02] active:scale-[0.98] transition-all shadow-xl shadow-midnight/20 flex items-center justify-center gap-2 shrink-0"
-        >
-          <Plus className="w-4 h-4" /> Unlisted Event
-        </button>
+        <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5 w-full sm:w-auto">
+          <button
+            onClick={handleExportDeliverables}
+            className="flex-1 sm:flex-initial px-4 py-3.5 rounded-xl bg-white dark:bg-white/5 border border-black/10 dark:border-white/10 text-midnight dark:text-white text-[10px] font-black uppercase tracking-widest hover:bg-black/5 dark:hover:bg-white/10 transition-all flex items-center justify-center gap-2 shadow-sm"
+            title="Export Deliverables to CSV"
+          >
+            <Download className="w-3.5 h-3.5 text-rose-500" />
+            <span>Export CSV</span>
+          </button>
+          <button
+            onClick={() => openSubmitModal()}
+            className="flex-1 sm:flex-initial bg-midnight dark:bg-white text-white dark:text-midnight px-6 py-3.5 rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-carbon dark:hover:bg-amber-400 dark:hover:text-midnight hover:scale-[1.02] active:scale-[0.98] transition-all shadow-xl shadow-midnight/20 flex items-center justify-center gap-2 shrink-0"
+          >
+            <Plus className="w-4 h-4" /> Unlisted Event
+          </button>
+        </div>
       </motion.div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 relative">
@@ -212,7 +239,6 @@ export default function TalentDeliverables() {
           <motion.div variants={item} className="bg-white/90 dark:bg-midnight/90 backdrop-blur-xl rounded-[2.5rem] border border-black/10 dark:border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none overflow-hidden h-full flex flex-col min-h-[400px]">
             <div className="p-6 md:p-8 border-b border-black/5 dark:border-white/10 bg-black/[0.02] dark:bg-white/[0.02] shrink-0">
               <h3 className="text-lg font-black text-midnight dark:text-white tracking-tight">Submission Log</h3>
-              <p className="text-[10px] font-bold text-carbon dark:text-white/60 uppercase tracking-widest mt-1">Track your approvals and resubmissions</p>
             </div>
             
             <div className="flex-1 overflow-x-auto custom-scrollbar">
@@ -294,7 +320,7 @@ export default function TalentDeliverables() {
             <motion.div 
               initial={{ x: "100%", opacity: 0 }} animate={{ x: 0, opacity: 1 }} exit={{ x: "100%", opacity: 0 }}
               transition={{ type: "spring", damping: 25, stiffness: 200 }}
-              className="fixed top-4 bottom-4 right-4 w-full max-w-md bg-white dark:bg-midnight rounded-[2.5rem] shadow-[0_20px_60px_-15px_rgba(0,0,0,0.3)] z-50 flex flex-col overflow-hidden border border-black/10 dark:border-white/10"
+              className="fixed inset-y-0 right-0 sm:top-4 sm:bottom-4 sm:right-4 w-full sm:max-w-md bg-white dark:bg-midnight rounded-none sm:rounded-[2.5rem] shadow-[0_20px_60px_-15px_rgba(0,0,0,0.3)] z-50 flex flex-col overflow-hidden border border-black/10 dark:border-white/10"
             >
               <div className="p-8 bg-gradient-to-br from-black/[0.02] dark:from-white/[0.02] to-white dark:to-midnight border-b border-black/10 dark:border-white/10 flex justify-between items-start shrink-0">
                 <div>

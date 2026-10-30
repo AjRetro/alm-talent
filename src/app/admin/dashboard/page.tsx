@@ -114,7 +114,7 @@ export default function AdminDashboardPage() {
   }
 
   return (
-    <motion.div variants={container} initial="hidden" animate="show" className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 relative pb-10">
+    <motion.div variants={container} initial="hidden" animate="show" className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-6 relative pb-10">
       
 
 
@@ -122,7 +122,7 @@ export default function AdminDashboardPage() {
           ROW 1: ROLE-SPECIFIC KPI STRIP
           ========================================= */}
       {currentKPIs.map((kpi) => (
-        <motion.div key={kpi.id} variants={item} className={`bg-white/80 dark:bg-midnight/60 backdrop-blur-xl p-6 rounded-[2rem] border border-black/10 dark:border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none flex flex-col justify-between group hover:-translate-y-1 transition-all cursor-default relative overflow-hidden ${KPI_COLORS[kpi.color].hoverBorder}`}>
+        <motion.div key={kpi.id} variants={item} className={`bg-white/80 dark:bg-midnight/60 backdrop-blur-xl p-5 sm:p-6 rounded-[1.8rem] sm:rounded-[2rem] border border-black/10 dark:border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none flex flex-col justify-between group hover:-translate-y-1 transition-all cursor-default relative overflow-hidden ${KPI_COLORS[kpi.color].hoverBorder}`}>
           
           <div className={`absolute -right-10 -top-10 w-32 h-32 rounded-full blur-3xl opacity-0 group-hover:opacity-20 transition-opacity duration-500 ${KPI_COLORS[kpi.color].bg}`} />
 
@@ -145,7 +145,7 @@ export default function AdminDashboardPage() {
       {/* =========================================
           ROW 2: DYNAMIC TRIAGE CENTER
           ========================================= */}
-      <motion.div variants={item} className="md:col-span-2 xl:col-span-2 bg-midnight text-white p-8 rounded-[2.5rem] shadow-2xl relative overflow-hidden flex flex-col border border-white/10 group min-h-[400px]">
+      <motion.div variants={item} className="md:col-span-2 xl:col-span-2 bg-midnight text-white p-6 sm:p-8 rounded-[2rem] sm:rounded-[2.5rem] shadow-2xl relative overflow-hidden flex flex-col border border-white/10 group min-h-[400px]">
         
         <div className="absolute inset-0 z-0 opacity-40 group-hover:opacity-60 transition-opacity duration-700 pointer-events-none">
           <div className="absolute -top-[30%] -right-[10%] w-[80%] h-[80%] bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-blue-600/30 via-transparent to-transparent blur-3xl rounded-full" />
@@ -156,7 +156,7 @@ export default function AdminDashboardPage() {
           <div className="flex items-center justify-between mb-2 shrink-0">
             <div className="flex items-center gap-2">
               <Zap className="w-5 h-5 text-amber-400 fill-amber-400/20" />
-              <h2 className="text-2xl font-black tracking-tight leading-none">{triageTitle}</h2>
+              <h2 className="text-xl sm:text-2xl font-black tracking-tight leading-none">{triageTitle}</h2>
             </div>
             <span className="bg-rose-500/10 text-rose-400 border border-rose-500/20 px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest flex items-center gap-1.5">
               <ShieldAlert className="w-3 h-3" /> {filteredTasks.filter(t => t.urgent).length} Critical
@@ -191,7 +191,7 @@ export default function AdminDashboardPage() {
       {/* =========================================
           ROW 2: DYNAMIC SYSTEM ACTIVITY
           ========================================= */}
-      <motion.div variants={item} className="md:col-span-2 xl:col-span-2 bg-white/80 dark:bg-midnight/60 backdrop-blur-xl p-8 rounded-[2.5rem] border border-white dark:border-white/5 shadow-[0_10px_40px_rgba(0,0,0,0.03)] flex flex-col min-h-[400px]">
+      <motion.div variants={item} className="md:col-span-2 xl:col-span-2 bg-white/80 dark:bg-midnight/60 backdrop-blur-xl p-6 sm:p-8 rounded-[2rem] sm:rounded-[2.5rem] border border-white dark:border-white/5 shadow-[0_10px_40px_rgba(0,0,0,0.03)] flex flex-col min-h-[400px]">
         <div className="flex items-center justify-between mb-8 shrink-0">
           <div className="flex items-center gap-2">
             <Activity className="w-5 h-5 text-blue-500" />

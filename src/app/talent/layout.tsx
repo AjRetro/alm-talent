@@ -319,10 +319,10 @@ export default function TalentLayout({ children }: { children: React.ReactNode }
       </AnimatePresence>
 
       {/* Main content */}
-      <main className="flex-1 lg:ml-[312px] min-h-screen flex flex-col w-full relative z-10 px-4 sm:px-6 lg:px-8 max-w-[1600px] mx-auto">
+      <main className="flex-1 lg:ml-[312px] min-h-screen flex flex-col w-full relative z-10 px-3 sm:px-6 lg:px-8 max-w-[1600px] mx-auto">
 
         {/* ── Top Header ── */}
-        <header className="h-[88px] mt-4 px-6 sm:px-8 flex items-center justify-between bg-white/80 dark:bg-midnight/80 backdrop-blur-xl rounded-[2.5rem] border border-white dark:border-white/10 shadow-[0_10px_40px_rgba(0,0,0,0.03)] dark:shadow-none z-30 sticky top-4 shrink-0">
+        <header className="h-[74px] sm:h-[88px] mt-2 sm:mt-4 px-4 sm:px-8 flex items-center justify-between bg-white/80 dark:bg-midnight/80 backdrop-blur-xl rounded-2xl sm:rounded-[2.5rem] border border-white dark:border-white/10 shadow-[0_10px_40px_rgba(0,0,0,0.03)] dark:shadow-none z-30 sticky top-2 sm:top-4 shrink-0">
 
           <div className="flex items-center gap-4">
             <button onClick={() => setIsMobileMenuOpen(true)}
@@ -414,7 +414,7 @@ export default function TalentLayout({ children }: { children: React.ReactNode }
               <AnimatePresence>
                 {isNotificationsOpen && (
                   <motion.div initial={{ opacity:0, y:10, scale:0.95 }} animate={{ opacity:1, y:0, scale:1 }} exit={{ opacity:0, y:10, scale:0.95 }}
-                    className="absolute top-full right-0 mt-2 w-[350px] sm:w-[400px] bg-white dark:bg-midnight rounded-3xl shadow-[0_20px_60px_-15px_rgba(0,0,0,0.3)] border border-black/10 dark:border-white/10 overflow-hidden z-50 flex flex-col max-h-[500px]">
+                    className="absolute top-full right-0 mt-2 w-[calc(100vw-2rem)] sm:w-[400px] max-w-[400px] bg-white dark:bg-midnight rounded-3xl shadow-[0_20px_60px_-15px_rgba(0,0,0,0.3)] border border-black/10 dark:border-white/10 overflow-hidden z-50 flex flex-col max-h-[500px]">
                     <div className="p-5 border-b border-black/5 dark:border-white/5 flex items-center justify-between bg-black/[0.02] dark:bg-white/[0.02]">
                       <h3 className="text-sm font-black text-midnight dark:text-white uppercase tracking-widest">Smart Alerts</h3>
                       {tasks.length > 0 && (

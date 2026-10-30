@@ -8,11 +8,12 @@ import { motion, AnimatePresence, Variants } from "framer-motion";
 import { 
   Star, CheckCircle2,
   X, UserPlus, Mail, Lock, DollarSign, Tag, 
-  Pencil, Ban, Trash2, MoreHorizontal, Sparkles, Users, User, Loader2
+  Pencil, Ban, Trash2, MoreHorizontal, Sparkles, Users, User, Loader2, Download
 } from "lucide-react";
 import Image from "next/image";
 import { FilterSortBar } from "@/components/molecules/FilterSortBar";
 import { ModuleHeader } from "@/components/organisms/ModuleHeader";
+import { exportToCSV } from "@/lib/export-utils";
 
 // --- SERVER ACTIONS ---
 import { getTalents, provisionTalent, updateTalent, deleteTalent, toggleTalentStatus } from "@/actions/talents";
@@ -195,6 +196,24 @@ export default function AdminTalentsPage() {
     else { toast.error(res.error || "Failed to delete."); setIsLoading(false); }
   };
 
+  const handleExportTalents = () => {
+    if (filteredTalents.length === 0) {
+      toast.error("No talents to export.");
+      return;
+    }
+    const exportData = filteredTalents.map(t => ({
+      ID: t.id,
+      Name: t.name,
+      Email: t.email,
+      Category: t.role,
+      Rate_Per_Day: t.rate,
+      Rating: t.rating,
+      Status: t.status
+    }));
+    exportToCSV(exportData, `Talent_Roster_${activeTab}`);
+    toast.success("Talent Roster exported to CSV!");
+  };
+
   return (
     <motion.div variants={container} initial="hidden" animate="show" className="flex flex-col gap-6 relative pb-10">
       
@@ -204,17 +223,26 @@ export default function AdminTalentsPage() {
       <ModuleHeader 
         icon={<Users className="w-5 h-5" />}
         title="Talent Roster"
-        description="Provision accounts, manage lifecycle states, and monitor platform creators."
         gradientFrom="from-rose-400"
         gradientTo="to-orange-500"
         shadowColor="shadow-rose-500/20"
         actionButtons={
-<button 
+          <div className="flex flex-wrap items-center gap-2.5 w-full sm:w-auto">
+            <button
+              onClick={handleExportTalents}
+              className="flex-1 sm:flex-none px-4 py-3 rounded-xl bg-white dark:bg-midnight/60 border border-black/10 dark:border-white/10 text-midnight dark:text-white text-[10px] font-black uppercase tracking-widest hover:bg-black/5 dark:hover:bg-white/5 transition-all flex items-center justify-center gap-2 shadow-sm"
+              title="Export Talents to CSV"
+            >
+              <Download className="w-4 h-4 text-rose-500" />
+              <span>Export CSV</span>
+            </button>
+            <button 
               onClick={handleOpenProvisioning}
-              className="bg-midnight text-white px-6 py-3.5 rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-carbon hover:scale-[1.02] active:scale-[0.98] transition-all shadow-xl shadow-midnight/20 flex items-center gap-2"
+              className="flex-1 sm:flex-none bg-midnight text-white px-5 py-3 rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-carbon hover:scale-[1.02] active:scale-[0.98] transition-all shadow-xl shadow-midnight/20 flex items-center justify-center gap-2"
             >
               <UserPlus className="w-4 h-4" /> Provision
             </button>
+          </div>
         }
       />
 
@@ -242,7 +270,7 @@ export default function AdminTalentsPage() {
       </motion.div>
 
       {/* =========================================
-          TALENT TABLE (FIXED OVERFLOW & CLIPPING)
+          TALENT LISTINGS (DESKTOP TABLE & MOBILE CARD STACK)
           ========================================= */}
       <motion.div variants={item} className="bg-white/95 dark:bg-midnight/60 backdrop-blur-xl rounded-[2.5rem] border border-black/10 dark:border-white/5 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none overflow-hidden relative min-h-[400px]">
         {isLoading && (
@@ -251,8 +279,72 @@ export default function AdminTalentsPage() {
           </div>
         )}
 
-        <div className="overflow-x-auto custom-scrollbar">
-          {/* Added min-w to force scroll on small screens, preventing squash */}
+        {/* --- MOBILE CARDS (< md) --- */}
+        <div className="md:hidden p-4 space-y-3.5">
+          {filteredTalents.map((talent) => (
+            <div 
+              key={talent.id} 
+              className="bg-black/[0.02] dark:bg-white/[0.03] border border-black/10 dark:border-white/5 rounded-2xl p-4 flex flex-col gap-3.5 shadow-sm"
+            >
+              <div className="flex items-start justify-between gap-3">
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="w-12 h-12 rounded-full overflow-hidden border border-chrome relative shrink-0 shadow-sm">
+                    <Image src={talent.image} alt={talent.name} fill className="object-cover" />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-sm font-black text-midnight dark:text-white truncate">{talent.name}</p>
+                    <p className="text-[10px] font-bold text-rose-500 uppercase tracking-widest mt-0.5 truncate">{talent.role}</p>
+                    <p className="text-[10px] text-carbon/60 dark:text-white/50 truncate">{talent.email}</p>
+                  </div>
+                </div>
+                <StatusBadge status={talent.status} />
+              </div>
+
+              <div className="flex items-center justify-between pt-2 border-t border-black/5 dark:border-white/5">
+                <div>
+                  <span className="text-[9px] font-black uppercase tracking-widest text-carbon/50 block">Rate</span>
+                  <p className="text-xs font-black text-midnight dark:text-white">₱{Number(talent.rate).toLocaleString()}<span className="text-[9px] text-carbon/60 font-bold uppercase">/day</span></p>
+                </div>
+                <div>
+                  <span className="text-[9px] font-black uppercase tracking-widest text-carbon/50 block text-right">Rating</span>
+                  {talent.rating > 0 ? (
+                    <div className="flex items-center gap-1 bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 px-2 py-0.5 rounded-lg border border-amber-200 dark:border-amber-800/40 mt-0.5">
+                      <Star className="w-3 h-3 fill-current" />
+                      <span className="text-[11px] font-black">{talent.rating}</span>
+                    </div>
+                  ) : (
+                    <span className="text-[9px] font-bold text-carbon/50 uppercase tracking-widest">No Reviews</span>
+                  )}
+                </div>
+              </div>
+
+              {/* Action Buttons for Mobile */}
+              <div className="grid grid-cols-3 gap-2 pt-2 border-t border-black/5 dark:border-white/5">
+                <button 
+                  onClick={() => handleOpenEdit(talent)} 
+                  className="py-2 px-2.5 rounded-xl bg-blue-50 dark:bg-blue-950/30 text-blue-600 dark:text-blue-400 border border-blue-200 dark:border-blue-800/40 text-[9px] font-black uppercase tracking-wider flex items-center justify-center gap-1.5 active:scale-95 transition-all"
+                >
+                  <Pencil className="w-3 h-3" /> Edit
+                </button>
+                <button 
+                  onClick={() => handleToggleSuspend(talent.id, talent.status)} 
+                  className="py-2 px-2.5 rounded-xl bg-amber-50 dark:bg-amber-950/30 text-amber-600 dark:text-amber-400 border border-amber-200 dark:border-amber-800/40 text-[9px] font-black uppercase tracking-wider flex items-center justify-center gap-1.5 active:scale-95 transition-all"
+                >
+                  <Ban className="w-3 h-3" /> {talent.status === 'Active' ? "Suspend" : "Activate"}
+                </button>
+                <button 
+                  onClick={() => handleDelete(talent.id)} 
+                  className="py-2 px-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/30 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-800/40 text-[9px] font-black uppercase tracking-wider flex items-center justify-center gap-1.5 active:scale-95 transition-all"
+                >
+                  <Trash2 className="w-3 h-3" /> Delete
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* --- DESKTOP TABLE (>= md) --- */}
+        <div className="hidden md:block overflow-x-auto custom-scrollbar">
           <table className="w-full text-left border-collapse table-fixed min-w-[800px]">
             <thead className="bg-black/[0.02] backdrop-blur-md">
               <tr className="border-b border-black/10 dark:border-white/5">
@@ -263,9 +355,9 @@ export default function AdminTalentsPage() {
                 <th className="px-8 py-5 text-[10px] font-black uppercase tracking-widest text-carbon dark:text-white/60 text-right w-[140px]">Manage</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-black/5">
+            <tbody className="divide-y divide-black/5 dark:divide-white/5">
               {filteredTalents.map((talent) => (
-                <tr key={talent.id} className="hover:bg-black/[0.02] transition-colors group">
+                <tr key={talent.id} className="hover:bg-black/[0.02] dark:hover:bg-white/[0.02] transition-colors group">
                   <td className="px-8 py-4 overflow-hidden">
                     <div className="flex items-center gap-4">
                       <div className="w-10 h-10 rounded-full overflow-hidden border border-chrome relative shrink-0 shadow-sm dark:shadow-none">
@@ -282,7 +374,7 @@ export default function AdminTalentsPage() {
                   </td>
                   <td className="px-6 py-4">
                     {talent.rating > 0 ? (
-                      <div className="flex items-center gap-1.5 bg-amber-50 text-amber-700 px-2.5 py-1.5 rounded-lg w-max border border-amber-200 shadow-sm dark:shadow-none">
+                      <div className="flex items-center gap-1.5 bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 px-2.5 py-1.5 rounded-lg w-max border border-amber-200 dark:border-amber-800/40 shadow-sm dark:shadow-none">
                         <Star className="w-3.5 h-3.5 fill-current" />
                         <span className="text-xs font-black">{talent.rating}</span>
                       </div>
@@ -307,25 +399,22 @@ export default function AdminTalentsPage() {
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
                     </div>
-                    {/* Fallback for mobile/non-hover */}
-                    <button className="w-8 h-8 rounded-full bg-black/5 flex items-center justify-center text-midnight dark:text-white md:hidden ml-auto">
-                      <MoreHorizontal className="w-4 h-4" />
-                    </button>
                   </td>
                 </tr>
               ))}
             </tbody>
           </table>
-          {!isLoading && filteredTalents.length === 0 && (
-            <div className="p-12 text-center">
-              <div className="w-16 h-16 bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/5 rounded-full flex items-center justify-center mx-auto mb-4">
-                <Users className="w-6 h-6 text-carbon dark:text-white/60" />
-              </div>
-              <p className="text-sm font-black text-midnight dark:text-white">No Talents Found</p>
-              <p className="text-[10px] font-bold text-carbon dark:text-white/60 mt-1 uppercase tracking-widest">Adjust filters or provision a new account</p>
-            </div>
-          )}
         </div>
+
+        {!isLoading && filteredTalents.length === 0 && (
+          <div className="p-12 text-center">
+            <div className="w-16 h-16 bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/5 rounded-full flex items-center justify-center mx-auto mb-4">
+              <Users className="w-6 h-6 text-carbon dark:text-white/60" />
+            </div>
+            <p className="text-sm font-black text-midnight dark:text-white">No Talents Found</p>
+            <p className="text-[10px] font-bold text-carbon dark:text-white/60 mt-1 uppercase tracking-widest">Adjust filters or provision a new account</p>
+          </div>
+        )}
       </motion.div>
 
       {/* =========================================
@@ -342,7 +431,7 @@ export default function AdminTalentsPage() {
             <motion.div 
               initial={{ x: "100%", opacity: 0 }} animate={{ x: 0, opacity: 1 }} exit={{ x: "100%", opacity: 0 }}
               transition={{ type: "spring", damping: 25, stiffness: 200 }}
-              className="fixed top-4 bottom-4 right-4 w-full max-w-md bg-white dark:bg-midnight/40 rounded-[2.5rem] shadow-[0_20px_60px_-15px_rgba(0,0,0,0.3)] z-50 flex flex-col border border-black/10 dark:border-white/5 overflow-hidden"
+              className="fixed inset-y-0 right-0 sm:top-4 sm:bottom-4 sm:right-4 w-full sm:max-w-md bg-white dark:bg-midnight rounded-none sm:rounded-[2.5rem] shadow-[0_20px_60px_-15px_rgba(0,0,0,0.3)] z-50 flex flex-col border border-black/10 dark:border-white/5 overflow-hidden"
             >
               <div className="p-8 bg-gradient-to-br from-black/[0.02] to-white border-b border-black/10 dark:border-white/5 flex justify-between items-start shrink-0">
                 <div>

@@ -8,10 +8,11 @@ import { motion, AnimatePresence, Variants } from "framer-motion";
 import { 
   FileCheck, Search, CheckCircle2, Clock, 
   MoreHorizontal, Loader2, ShieldAlert,
-  Link as LinkIcon, FileText, X, RefreshCw, Sparkles
+  Link as LinkIcon, FileText, X, RefreshCw, Sparkles, Download
 } from "lucide-react";
 import { ModuleHeader } from "@/components/organisms/ModuleHeader";
 import { FilterSortBar } from "@/components/molecules/FilterSortBar";
+import { exportToCSV } from "@/lib/export-utils";
 
 // Using the actions we already built in communications!
 import { getPlatformDeliverables, reviewDeliverable, toggleFeaturedDeliverable } from "@/actions/communications";
@@ -137,16 +138,45 @@ export default function ReportReviewerPage() {
 
   const formatEnum = (str: string) => str.replace(/_/g, ' ').replace(/\w\S*/g, (txt) => txt.charAt(0).toUpperCase() + txt.substr(1).toLowerCase());
 
+  const handleExportReports = () => {
+    if (filteredDeliverables.length === 0) {
+      toast.error("No reports to export.");
+      return;
+    }
+    const exportData = filteredDeliverables.map(d => ({
+      ID: d.id,
+      Talent: d.talent?.user?.name || "N/A",
+      Event: d.event?.name || "N/A",
+      Event_Date: d.event?.date ? new Date(d.event.date).toLocaleDateString() : "N/A",
+      Status: d.status,
+      Is_Featured: d.isFeatured ? "Yes" : "No",
+      Submitted_Date: new Date(d.submittedAt).toLocaleDateString(),
+      Link: d.link || "N/A",
+      Attachments_Count: d.attachments?.length || 0
+    }));
+    exportToCSV(exportData, `Deliverable_Reports_${activeTab}`);
+    toast.success("Deliverable Reports exported to CSV!");
+  };
+
   return (
     <motion.div variants={container} initial="hidden" animate="show" className="flex flex-col gap-6 relative pb-10">
       
       <ModuleHeader 
         icon={<FileCheck className="w-5 h-5" />}
         title="Report Reviewer"
-        description="Verify talent deliverables to clear escrow payouts."
         gradientFrom="from-blue-500"
         gradientTo="to-indigo-600"
         shadowColor="shadow-blue-500/20"
+        actionButtons={
+          <button
+            onClick={handleExportReports}
+            className="w-full sm:w-auto px-4 py-3 rounded-xl bg-white dark:bg-midnight/60 border border-black/10 dark:border-white/10 text-midnight dark:text-white text-[10px] font-black uppercase tracking-widest hover:bg-black/5 dark:hover:bg-white/5 transition-all flex items-center justify-center gap-2 shadow-sm"
+            title="Export Reports to CSV"
+          >
+            <Download className="w-4 h-4 text-blue-500" />
+            <span>Export CSV</span>
+          </button>
+        }
       />
 
       {/* Metric Cards */}
@@ -239,7 +269,96 @@ export default function ReportReviewerPage() {
           />
         </div>
 
-        <div className="overflow-x-auto custom-scrollbar">
+        {/* Mobile Deliverable Cards (< md) */}
+        <div className="md:hidden p-4 space-y-3.5">
+          {filteredDeliverables.map(deliv => (
+            <div 
+              key={deliv.id}
+              className="bg-black/[0.02] dark:bg-white/[0.03] border border-black/10 dark:border-white/5 rounded-2xl p-4 flex flex-col gap-3.5 shadow-sm"
+            >
+              <div className="flex items-start justify-between gap-3">
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="w-10 h-10 rounded-full border border-black/10 dark:border-white/5 overflow-hidden shrink-0">
+                    {deliv.talent?.user?.image ? (
+                      <img src={deliv.talent.user.image} alt="Talent" className="w-full h-full object-cover" />
+                    ) : (
+                      <div className="w-full h-full bg-black/5 dark:bg-white/5 flex items-center justify-center">
+                        <FileText className="w-4 h-4 text-carbon dark:text-white/60" />
+                      </div>
+                    )}
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-sm font-black text-midnight dark:text-white truncate">{deliv.talent?.user?.name}</p>
+                    <p className="text-[10px] font-bold text-blue-600 truncate">{deliv.event?.name || "Unlisted Event"}</p>
+                    <p className="text-[9px] text-carbon/60 dark:text-white/50">Submitted: {new Date(deliv.submittedAt).toLocaleDateString()}</p>
+                  </div>
+                </div>
+                <span className={`inline-flex px-2.5 py-1 rounded-full text-[8.5px] font-black uppercase tracking-widest border shrink-0 ${
+                  deliv.status === "VERIFIED" ? "bg-emerald-50 text-emerald-700 border-emerald-200" :
+                  deliv.status === "UNDER_REVIEW" ? "bg-amber-50 text-amber-700 border-amber-200" :
+                  deliv.status === "REJECTED" ? "bg-rose-50 text-rose-700 border-rose-200" :
+                  "bg-black/5 text-carbon border-black/10"
+                }`}>
+                  {formatEnum(deliv.status)}
+                </span>
+              </div>
+
+              {/* Proof info */}
+              <div className="pt-2 border-t border-black/5 dark:border-white/5 flex items-center justify-between">
+                <span className="text-[9px] font-black uppercase tracking-widest text-carbon/50">Deliverable Proof:</span>
+                {deliv.link ? (
+                  <a href={deliv.link} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 px-3 py-1 bg-blue-50 hover:bg-blue-100 text-blue-700 rounded-lg text-[9px] font-black uppercase tracking-widest border border-blue-200">
+                    <LinkIcon className="w-3 h-3" /> View Link
+                  </a>
+                ) : deliv.attachments && deliv.attachments.length > 0 ? (
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-purple-50 text-purple-700 rounded-lg text-[9px] font-black uppercase tracking-widest border border-purple-200">
+                    <FileText className="w-3 h-3" /> {deliv.attachments.length} Files
+                  </span>
+                ) : (
+                  <span className="text-[10px] font-bold text-carbon/40 italic">No media attached</span>
+                )}
+              </div>
+
+              {/* Actions row */}
+              <div className="pt-2 border-t border-black/5 dark:border-white/5 flex flex-wrap gap-2">
+                <button 
+                  onClick={() => handleToggleFeatured(deliv)}
+                  disabled={isProcessingAction || !deliv.attachments || deliv.attachments.length === 0}
+                  className={`flex-1 py-2 px-3 rounded-xl border text-[9px] font-black uppercase tracking-widest transition-all flex items-center justify-center gap-1.5 disabled:opacity-40 ${
+                    deliv.isFeatured 
+                      ? "bg-amber-500 text-white border-amber-600 shadow-md shadow-amber-500/20" 
+                      : "bg-white dark:bg-midnight/40 text-midnight dark:text-white border-black/10 dark:border-white/10"
+                  }`}
+                >
+                  <Sparkles className={`w-3 h-3 ${deliv.isFeatured ? "text-yellow-200 fill-current" : "text-amber-500"}`} />
+                  {deliv.isFeatured ? "Featured" : "Showcase"}
+                </button>
+
+                {deliv.status === "UNDER_REVIEW" && (
+                  <>
+                    <button 
+                      onClick={() => handleApproveReport(deliv.id)}
+                      disabled={isProcessingAction}
+                      className="flex-1 py-2 px-3 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-700 text-[9px] font-black uppercase tracking-widest flex items-center justify-center gap-1 active:scale-95 transition-all"
+                    >
+                      Verify
+                    </button>
+                    <button 
+                      onClick={() => openRejectModal(deliv.id)}
+                      disabled={isProcessingAction}
+                      className="flex-1 py-2 px-3 rounded-xl border border-rose-200 bg-rose-50 text-rose-700 text-[9px] font-black uppercase tracking-widest flex items-center justify-center gap-1 active:scale-95 transition-all"
+                    >
+                      Reject
+                    </button>
+                  </>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Desktop Deliverable Table (>= md) */}
+        <div className="hidden md:block overflow-x-auto custom-scrollbar">
           <table className="w-full text-left border-collapse min-w-[900px] table-fixed">
             <thead className="bg-black/[0.02] backdrop-blur-md">
               <tr className="border-b border-black/10 dark:border-white/5">
@@ -250,9 +369,9 @@ export default function ReportReviewerPage() {
                 <th className="px-8 py-5 text-[10px] font-black uppercase tracking-widest text-carbon dark:text-white/60 text-right w-[15%]">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-black/5">
+            <tbody className="divide-y divide-black/5 dark:divide-white/5">
               {filteredDeliverables.map(deliv => (
-                <tr key={deliv.id} className="hover:bg-black/[0.02] transition-colors group">
+                <tr key={deliv.id} className="hover:bg-black/[0.02] dark:hover:bg-white/[0.02] transition-colors group">
                   <td className="px-8 py-4">
                     <div className="flex items-center gap-3">
                       <div className="w-8 h-8 rounded-full border border-black/10 dark:border-white/5 overflow-hidden shrink-0">
@@ -266,13 +385,13 @@ export default function ReportReviewerPage() {
                       </div>
                       <div className="min-w-0">
                         <p className="text-sm font-black text-midnight dark:text-white truncate">{deliv.talent?.user?.name}</p>
-                        <p className="text-[10px] font-bold text-carbon/60 mt-0.5 truncate">Submitted: {new Date(deliv.submittedAt).toLocaleDateString()}</p>
+                        <p className="text-[10px] font-bold text-carbon/60 dark:text-white/50 mt-0.5 truncate">Submitted: {new Date(deliv.submittedAt).toLocaleDateString()}</p>
                       </div>
                     </div>
                   </td>
                   <td className="px-6 py-4">
                     <p className="text-xs font-black text-midnight dark:text-white truncate">{deliv.event?.name || "Unlisted Event"}</p>
-                    {deliv.event?.date && <p className="text-[10px] font-bold text-carbon/60 mt-0.5 truncate">{new Date(deliv.event.date).toLocaleDateString()}</p>}
+                    {deliv.event?.date && <p className="text-[10px] font-bold text-carbon/60 dark:text-white/50 mt-0.5 truncate">{new Date(deliv.event.date).toLocaleDateString()}</p>}
                   </td>
                   <td className="px-6 py-4">
                     {deliv.link ? (
@@ -333,21 +452,19 @@ export default function ReportReviewerPage() {
                         </>
                       )}
                     </div>
-                    <button className="w-8 h-8 rounded-full bg-black/5 flex items-center justify-center text-midnight dark:text-white md:hidden ml-auto">
-                      <MoreHorizontal className="w-4 h-4" />
-                    </button>
                   </td>
                 </tr>
               ))}
             </tbody>
           </table>
-          {!isLoading && filteredDeliverables.length === 0 && (
-            <div className="p-12 text-center opacity-50">
-              <FileCheck className="w-10 h-10 mx-auto mb-3 text-midnight dark:text-white" />
-              <p className="text-sm font-black text-midnight dark:text-white">No Reports Found</p>
-            </div>
-          )}
         </div>
+
+        {!isLoading && filteredDeliverables.length === 0 && (
+          <div className="p-12 text-center opacity-50">
+            <FileCheck className="w-10 h-10 mx-auto mb-3 text-midnight dark:text-white" />
+            <p className="text-sm font-black text-midnight dark:text-white">No Reports Found</p>
+          </div>
+        )}
       </motion.div>
 
       {/* =========================================
@@ -364,7 +481,7 @@ export default function ReportReviewerPage() {
             <motion.div 
               initial={{ scale: 0.95, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.95, opacity: 0 }}
               transition={{ type: "spring", damping: 25, stiffness: 300 }}
-              className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-md bg-white dark:bg-midnight/40 rounded-[2.5rem] shadow-[0_20px_60px_-15px_rgba(0,0,0,0.3)] z-50 flex flex-col overflow-hidden border border-black/10 dark:border-white/5"
+              className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[calc(100vw-2rem)] sm:max-w-md bg-white dark:bg-midnight rounded-[2.5rem] shadow-[0_20px_60px_-15px_rgba(0,0,0,0.3)] z-50 flex flex-col overflow-hidden border border-black/10 dark:border-white/5"
             >
               <div className="p-8 bg-rose-50/50 border-b border-rose-100 flex justify-between items-start shrink-0">
                 <div>
