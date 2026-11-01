@@ -1,6 +1,7 @@
 "use server";
 
 import prisma from "@/lib/prisma";
+import { redisGet, redisSet, redisDel, REDIS_KEYS, REDIS_TTL } from "@/lib/redis";
 
 const COLOR_PALETTES = [
   { color: "from-rose-100 via-pink-50 to-teal-100", text: "text-rose-400", border: "border-rose-400" },
@@ -14,6 +15,12 @@ const COLOR_PALETTES = [
 
 export async function getRoster() {
   try {
+    // 1. Read-Through Redis Cache (< 8ms)
+    const cached = await redisGet<{ success: boolean; data: any[] }>(REDIS_KEYS.ROSTER_ALL);
+    if (cached && cached.data && Array.isArray(cached.data) && cached.data.length > 0) {
+      return cached;
+    }
+
     const talents = await prisma.user.findMany({
       where: { 
         role: "TALENT",
@@ -66,7 +73,12 @@ export async function getRoster() {
       };
     });
 
-    return { success: true, data: formatted };
+    const response = { success: true, data: formatted };
+
+    // 2. Populate Redis with 10-minute TTL (fail-open)
+    await redisSet(REDIS_KEYS.ROSTER_ALL, response, REDIS_TTL.ROSTER_ALL);
+
+    return response;
   } catch (error) {
     console.error("Error fetching roster:", error);
     return { success: false, data: [] };
@@ -115,6 +127,12 @@ const CURATED_FALLBACK_EVENTS = [
 
 export async function getRosterEvents() {
   try {
+    // 1. Read-Through Redis Cache (< 8ms)
+    const cached = await redisGet<any[]>(REDIS_KEYS.ROSTER_EVENTS);
+    if (cached && Array.isArray(cached) && cached.length > 0) {
+      return cached;
+    }
+
     const now = new Date();
 
     // 1. Fetch concluded ALM events with deliverables and booked talents
@@ -222,6 +240,9 @@ export async function getRosterEvents() {
       };
     });
 
+    // Populate Redis with 15-minute TTL
+    await redisSet(REDIS_KEYS.ROSTER_EVENTS, mapped, REDIS_TTL.ROSTER_EVENTS);
+
     return mapped;
   } catch (error) {
     console.error("Error fetching roster events:", error);
@@ -231,6 +252,12 @@ export async function getRosterEvents() {
 
 export async function getRosterVitals() {
   try {
+    // 1. Read-Through Redis Cache (< 8ms)
+    const cached = await redisGet<any[]>(REDIS_KEYS.ROSTER_VITALS);
+    if (cached && Array.isArray(cached) && cached.length > 0) {
+      return cached;
+    }
+
     const [talentCount, eventCount, reviewsAgg] = await Promise.all([
       prisma.user.count({ where: { role: "TALENT", isVerified: true } }),
       prisma.event.count(),
@@ -239,12 +266,17 @@ export async function getRosterVitals() {
 
     const avg = reviewsAgg._avg.rating ? reviewsAgg._avg.rating.toFixed(1) : "5.0";
 
-    return [
+    const vitals = [
       { label: "Elite Talents", value: `${talentCount} Talents`, key: "talents" },
       { label: "Overall Rating", value: `${avg} Rating`, key: "rating" },
       { label: "Events Curated", value: `${eventCount} Events`, key: "events" },
       { label: "Fast Booking", value: "< 2 Hours", key: "speed" }
     ];
+
+    // Populate Redis with 10-minute TTL
+    await redisSet(REDIS_KEYS.ROSTER_VITALS, vitals, REDIS_TTL.ROSTER_VITALS);
+
+    return vitals;
   } catch (error) {
     console.error("Error fetching roster vitals:", error);
     return [
@@ -256,8 +288,43 @@ export async function getRosterVitals() {
   }
 }
 
-export async function getTalentDetail(userId: string) {
+export type TalentDetailData = {
+  bio: string;
+  completedEvents: number;
+  talentId: string;
+  socials: {
+    email: string | null;
+    instagram: string | null;
+    tiktok: string | null;
+    twitter: string | null;
+    facebook: string | null;
+    portfolio: string | null;
+  };
+  gallery: { url: string; width: number; height: number }[];
+  reviews: {
+    id: string;
+    author: string;
+    role: string;
+    rating: number;
+    date: string;
+    helpful: number;
+    text: string;
+  }[];
+};
+
+export type TalentDetailResponse =
+  | { success: true; data: TalentDetailData }
+  | { success: false; error: string };
+
+export async function getTalentDetail(userId: string): Promise<TalentDetailResponse> {
   try {
+    // 1. Read-Through Redis Cache (< 8ms)
+    const cacheKey = REDIS_KEYS.TALENT_DETAIL(userId);
+    const cached = await redisGet<TalentDetailResponse>(cacheKey);
+    if (cached && cached.success === true) {
+      return cached;
+    }
+
     const user = await prisma.user.findUnique({
       where: { id: userId, role: "TALENT" },
       include: {
@@ -282,7 +349,7 @@ export async function getTalentDetail(userId: string) {
       where: { talentId: p.id, status: "COMPLETED" }
     });
 
-    return {
+    const response: TalentDetailResponse = {
       success: true,
       data: {
         bio: p.bio || `${user.name} is a premier talent in the ALM Agency network. Known for exceptional professionalism and a commanding presence, they have elevated high-profile campaigns and exclusive events across the region. With a track record of ${p.rating ?? 0} stars over dozens of bookings, they bring unparalleled energy to every project.`,
@@ -312,6 +379,11 @@ export async function getTalentDetail(userId: string) {
         }))
       }
     };
+
+    // 2. Populate Redis with 30-minute TTL
+    await redisSet(cacheKey, response, REDIS_TTL.TALENT_DETAIL);
+
+    return response;
   } catch (error) {
     console.error(error);
     return { success: false, error: "Failed to load talent details" };
@@ -356,6 +428,15 @@ export async function submitReview(talentProfileId: string, authorId: string, ra
         reviewsCount: allReviews.length
       }
     });
+
+    // Invalidate Redis caches: vitals, roster catalog, and specific talent detail
+    await redisDel(
+      REDIS_KEYS.ROSTER_VITALS,
+      REDIS_KEYS.ROSTER_ALL,
+      REDIS_KEYS.TALENT_DETAIL(talentProfileId)
+    );
+
+    return { success: true, data: review };
 
     return { success: true, data: review };
   } catch (error) {
@@ -427,10 +508,43 @@ ${data.description}`
 }
 
 // ── Quick Profile Inspector for AI Concierge ─────────────────────────────────
-export async function getTalentQuickProfile(talentIdOrName: string) {
+export type TalentQuickProfileData = {
+  id: string;
+  userId: string;
+  name: string;
+  category: string;
+  baseRate: number;
+  rating: number;
+  reviewsCount: number;
+  bio: string;
+  image: string;
+  gallery: string[];
+  reviews: {
+    id: string;
+    rating: number;
+    comment: string;
+    authorName: string;
+    authorImage: string | null;
+    createdAt: string;
+  }[];
+  score: number;
+};
+
+export type TalentQuickProfileResponse =
+  | { success: true; data: TalentQuickProfileData }
+  | { success: false; error: string };
+
+export async function getTalentQuickProfile(talentIdOrName: string): Promise<TalentQuickProfileResponse> {
   try {
     const q = talentIdOrName.trim();
     if (!q) return { success: false, error: "No talent identifier provided" };
+
+    // 1. Read-Through Redis Cache (< 8ms)
+    const cacheKey = REDIS_KEYS.TALENT_QUICK(q);
+    const cached = await redisGet<TalentQuickProfileResponse>(cacheKey);
+    if (cached && cached.success === true) {
+      return cached;
+    }
 
     const talent = await prisma.talent.findFirst({
       where: {
@@ -453,7 +567,7 @@ export async function getTalentQuickProfile(talentIdOrName: string) {
     });
 
     if (talent) {
-      return {
+      const response: TalentQuickProfileResponse = {
         success: true,
         data: {
           id: talent.id,
@@ -477,6 +591,9 @@ export async function getTalentQuickProfile(talentIdOrName: string) {
           score: talent.leaderboardEntry?.score || 95,
         },
       };
+
+      await redisSet(cacheKey, response, REDIS_TTL.TALENT_QUICK);
+      return response;
     }
 
     // Graceful fallback for demo/offline

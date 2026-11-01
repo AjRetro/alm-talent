@@ -34,7 +34,7 @@ All architectural decisions, layout structures, copy, error states, and animatio
 | Focus Area | Audit Assessment (`agency-reality-checker`) | Current Grade | Primary Defect Identified |
 | :--- | :--- | :---: | :--- |
 | **Phase 1: Ultra-Smooth AI Chat & Reset** | **COMPLETED & VERIFIED** | `A` | Fully resolved: Stable UUID keys, Framer spring physics, smart auto-scroll observer with jump pill, text-base iOS zoom protection, 1-tap clear confirmation pill with Sonner toast, and booking draft persistence. |
-| **Phase 2: Redis Caching & DB Load-Balancing** | **CRITICAL DEFICIT** | `D` | Zero Redis implementation (`package.json` lacks `@upstash/redis`/`ioredis`). Every visitor fires 10-table joins on PostgreSQL. In-memory `queryCache` resets on serverless cold starts. No `/api/chat` rate limiter. |
+| **Phase 2: Redis Caching & DB Load-Balancing** | **COMPLETED & VERIFIED** | `A` | Fully resolved: `@upstash/redis` integrated with 800ms fail-open circuit breaker, read-through caching for roster, events, vitals & talent details, admin/talent invalidation hooks, sliding-window chat rate limiter, and ephemeral session sync. |
 | **Phase 3: Full-Stack Connectivity & Flow** | **NEEDS WORK** | `B-` | `getTalentQuickProfile` returns fallback `mock-` IDs when name matching fails; booking drafts then crash with missing foreign keys. Technical error messages exposed to clients. |
 | **Phase 4: Mobile Lag & Production Polish** | **SATISFACTORY / POLISH REQUIRED** | `B+` | Landing aurora is static on mobile, but login form has `onInput` cursor-jump defect, and mobile chat inputs trigger unwanted Safari viewport zoom due to `<16px` font sizing. |
 
@@ -311,20 +311,21 @@ All raw technical messages must be mapped to plain, human, reassuring copy:
 - [x] **1.6 Booking Draft Persistence Across Auth**: Store unconfirmed booking drafts in `localStorage` so signing in does not discard the client's booking intake.
 
 ### Phase 2: Redis Caching, Rate-Limiting & DB Load Balancing
-- [ ] **2.1 Package Installation**: Install `@upstash/redis` in `package.json`.
-- [ ] **2.2 Resilient Client Setup**: Create `src/lib/redis.ts` with singleton client, circuit-breaker timeout (800ms), and automatic fail-open fallback for local development or connection failures.
-- [ ] **2.3 Read-Through Caching in Server Actions**:
-  - [ ] Implement `alm:cache:roster:all` caching in `getRoster()` with 10-minute TTL.
-  - [ ] Implement `alm:cache:roster:events` caching in `getRosterEvents()` with 15-minute TTL.
-  - [ ] Implement `alm:cache:roster:vitals` caching in `getRosterVitals()` with 10-minute TTL.
-  - [ ] Implement `alm:cache:talent:detail:{id}` in `getTalentDetail()` with 30-minute TTL.
-- [ ] **2.4 Cache Invalidation Hooks**:
-  - [ ] Invalidate roster and talent detail caches when an admin edits a talent or when a talent updates their profile.
-  - [ ] Invalidate events cache when a deliverable is uploaded or verified.
-  - [ ] Invalidate vitals cache when a review is submitted.
-- [ ] **2.5 Rate-Limiting on `/api/chat`**:
-  - [ ] Add sliding-window rate limiter (15 requests/minute per client IP/session).
-  - [ ] Return warm, friendly non-technical cooldown message when exceeded.
+- [x] **2.1 Package Installation**: Install `@upstash/redis` in `package.json`.
+- [x] **2.2 Resilient Client Setup**: Create `src/lib/redis.ts` with singleton client, circuit-breaker timeout (800ms), and automatic fail-open fallback for local development or connection failures.
+- [x] **2.3 Read-Through Caching in Server Actions**:
+  - [x] Implement `alm:cache:roster:all` caching in `getRoster()` with 10-minute TTL.
+  - [x] Implement `alm:cache:roster:events` caching in `getRosterEvents()` with 15-minute TTL.
+  - [x] Implement `alm:cache:roster:vitals` caching in `getRosterVitals()` with 10-minute TTL.
+  - [x] Implement `alm:cache:talent:detail:{id}` in `getTalentDetail()` with 30-minute TTL.
+- [x] **2.4 Cache Invalidation Hooks**:
+  - [x] Invalidate roster and talent detail caches when an admin edits a talent or when a talent updates their profile.
+  - [x] Invalidate events cache when a deliverable is uploaded or verified.
+  - [x] Invalidate vitals cache when a review is submitted.
+- [x] **2.5 Rate-Limiting on `/api/chat`**:
+  - [x] Add sliding-window rate limiter (15 requests/minute per client IP/session).
+  - [x] Return warm, friendly non-technical cooldown message when exceeded.
+  - [x] Synchronize 1-tap "Clear Chat" with backend `DELETE /api/chat` to wipe ephemeral session memory.
 
 ### Phase 3: Full-Stack Connectivity & End-to-End Flow Validation
 - [ ] **3.1 Mock Data Purge**: Remove all hardcoded `mock-` and `fallback-` IDs from `getTalentQuickProfile` in `src/actions/roster.ts`.

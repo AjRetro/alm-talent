@@ -681,7 +681,7 @@ export default function FloatingChat() {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, [showClearConfirm]);
 
-  // Phase 1.5: "Clear Chat" action with full state reset
+  // Phase 1.5 & Phase 2: "Clear Chat" action with full state reset (client + backend)
   const handleClearChat = useCallback(() => {
     resetChatMemory();
     setInput("");
@@ -689,8 +689,17 @@ export default function FloatingChat() {
     setShowAuthGateForDraft(null);
     setInspectingTalentId(null);
     setShowClearConfirm(false);
+
+    // Sync clear with backend Redis session cache
+    const userId = (session?.user as any)?.id;
+    fetch("/api/chat", {
+      method: "DELETE",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ userId }),
+    }).catch(() => {});
+
     toast.success("Chat cleared. Ready for a new event inquiry!");
-  }, [resetChatMemory]);
+  }, [resetChatMemory, session]);
 
   const selectedRoom = clientRooms.find((r) => r.id === selectedRoomId);
 

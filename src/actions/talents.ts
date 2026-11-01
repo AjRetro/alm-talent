@@ -3,6 +3,7 @@
 
 import prisma from "@/lib/prisma"; 
 import { revalidatePath } from "next/cache";
+import { redisDel, REDIS_KEYS } from "@/lib/redis";
 
 // 1. Fetch All Talents
 export async function getTalents() {
@@ -42,6 +43,9 @@ export async function provisionTalent(formData: any, adminId: string) {
       }
     });
 
+    // Invalidate Redis caches
+    await redisDel(REDIS_KEYS.ROSTER_ALL, REDIS_KEYS.ROSTER_VITALS);
+
     revalidatePath("/admin/talents");
     return { success: true, data: newUser };
   } catch (error) {
@@ -69,6 +73,13 @@ export async function updateTalent(talentId: string, formData: any) {
       }
     });
 
+    // Invalidate Redis caches
+    await redisDel(
+      REDIS_KEYS.ROSTER_ALL,
+      REDIS_KEYS.ROSTER_VITALS,
+      REDIS_KEYS.TALENT_DETAIL(talentId)
+    );
+
     revalidatePath("/admin/talents");
     return { success: true };
   } catch (error) {
@@ -86,6 +97,13 @@ export async function toggleTalentStatus(talentId: string, currentStatus: boolea
       data: { isVerified: !currentStatus }
     });
 
+    // Invalidate Redis caches
+    await redisDel(
+      REDIS_KEYS.ROSTER_ALL,
+      REDIS_KEYS.ROSTER_VITALS,
+      REDIS_KEYS.TALENT_DETAIL(talentId)
+    );
+
     revalidatePath("/admin/talents");
     return { success: true };
   } catch (error) {
@@ -100,6 +118,13 @@ export async function deleteTalent(talentId: string) {
     // Because of onDelete: Cascade in the Prisma schema, 
     // deleting the User will automatically delete their Talent profile.
     await prisma.user.delete({ where: { id: talentId } });
+
+    // Invalidate Redis caches
+    await redisDel(
+      REDIS_KEYS.ROSTER_ALL,
+      REDIS_KEYS.ROSTER_VITALS,
+      REDIS_KEYS.TALENT_DETAIL(talentId)
+    );
 
     revalidatePath("/admin/talents");
     return { success: true };
