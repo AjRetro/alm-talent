@@ -200,8 +200,25 @@ export function TalentProfileModal({
 
           {/* Scrollable Content or Skeleton Loader */}
           <div className="flex-1 overflow-y-auto custom-scrollbar bg-white dark:bg-[#121215] text-midnight dark:text-white pb-24 overscroll-contain">
-            {isLoading || !profile ? (
+            {isLoading ? (
               <TalentProfileSkeleton />
+            ) : !profile ? (
+              <div className="p-8 text-center space-y-3.5 my-auto flex flex-col items-center justify-center min-h-[300px]">
+                <div className="w-12 h-12 rounded-full bg-black/5 dark:bg-white/10 flex items-center justify-center text-carbon dark:text-chrome">
+                  <User size={24} />
+                </div>
+                <h3 className="text-sm font-black text-midnight dark:text-white">Artist Not Found</h3>
+                <p className="text-xs text-carbon/80 dark:text-chrome/80 max-w-xs leading-relaxed">
+                  We couldn&apos;t load this artist&apos;s profile. They may have recently updated their roster listing.
+                </p>
+                <button
+                  type="button"
+                  onClick={onClose}
+                  className="px-4 py-2 rounded-xl bg-midnight dark:bg-white text-white dark:text-midnight text-xs font-bold hover:scale-105 transition-transform"
+                >
+                  Return to Concierge
+                </button>
+              </div>
             ) : (
               <div className="space-y-4">
                 {/* Hero Image */}

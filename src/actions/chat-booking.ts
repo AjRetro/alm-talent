@@ -13,7 +13,10 @@ export async function executeChatBooking(data: {
 }) {
   try {
     if (!data.clientId) {
-      return { success: false, error: "Authentication required to book talent." };
+      return {
+        success: false,
+        error: "Please sign in with your email so we know where to send your booking confirmation!",
+      };
     }
 
     // 1. Delegate to existing requestBooking
@@ -55,6 +58,16 @@ export async function executeChatBooking(data: {
     };
   } catch (err: any) {
     console.error("executeChatBooking error:", err);
-    return { success: false, error: err?.message || "An unexpected error occurred." };
+    const msg = err?.message || "";
+    if (msg.includes("Unique constraint") || msg.includes("already booked")) {
+      return {
+        success: false,
+        error: "This artist already has an event scheduled on that date. Would you like to check nearby dates or similar artists?",
+      };
+    }
+    return {
+      success: false,
+      error: "We encountered a brief connection hiccup while placing your booking request. Please try again shortly!",
+    };
   }
 }
