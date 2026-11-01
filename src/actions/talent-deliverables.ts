@@ -3,10 +3,11 @@
 
 import prisma from "@/lib/prisma";
 import { revalidatePath } from "next/cache";
+import { getOrCreateTalent } from "@/actions/talent-dashboard";
 
 export async function getMyDeliverables(userId: string) {
   try {
-    const talent = await prisma.talent.findUnique({ where: { userId } });
+    const talent = await getOrCreateTalent(userId);
     if (!talent) return { success: false, error: "Talent profile not found." };
 
     const deliverables = await prisma.deliverable.findMany({
@@ -45,7 +46,7 @@ export async function submitDeliverableProof(deliverableId: string, link: string
 
 export async function createAndSubmitUnlistedDeliverable(userId: string, eventName: string, link: string) {
   try {
-    const talent = await prisma.talent.findUnique({ where: { userId } });
+    const talent = await getOrCreateTalent(userId);
     if (!talent) return { success: false, error: "Talent profile not found." };
 
     // Create a dummy completed event so the database relation is satisfied

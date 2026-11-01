@@ -2,12 +2,51 @@
 "use server";
 
 import prisma from "@/lib/prisma";
+import { auth } from "@/lib/auth";
 
-export async function getTalentDashboardData(userId: string) {
+// Helper: get or auto-provision talent profile for a user
+export async function getOrCreateTalent(userId: string) {
+  let talent = await prisma.talent.findUnique({
+    where: { userId }
+  });
+
+  if (!talent) {
+    const user = await prisma.user.findUnique({ where: { id: userId } });
+    if (user && (user.role === "TALENT" || ["CEO", "FINANCE_ADMIN", "COMMS_ADMIN"].includes(user.role))) {
+      talent = await prisma.talent.create({
+        data: {
+          userId: user.id,
+          category: "Talent",
+          bio: "Professional Talent on ALM Agency",
+          baseRate: 5000,
+          rating: 5.0,
+          reviewsCount: 0
+        }
+      });
+    }
+  }
+
+  return talent;
+}
+
+export async function getTalentDashboardData(userId?: string) {
   try {
     // 1. Fetch the Talent profile and all connected modules
+    let resolvedUserId = userId;
+    if (!resolvedUserId) {
+      const session = await auth();
+      resolvedUserId = session?.user?.id;
+    }
+
+    if (!resolvedUserId) {
+      return { success: false, error: "Not authenticated" };
+    }
+
+    // Ensure talent profile exists
+    await getOrCreateTalent(resolvedUserId);
+
     const talent = await prisma.talent.findUnique({
-      where: { userId },
+      where: { userId: resolvedUserId },
       include: {
         user: { select: { name: true, image: true } },
         images: true,
@@ -39,7 +78,7 @@ export async function getTalentDashboardData(userId: string) {
     let draftedEvents: any[] = [];
     try {
       draftedEvents = await prisma.event.findMany({
-        where: { creator: { id: userId } }
+        where: { creator: { id: resolvedUserId } }
       });
     } catch {
       // Fallback if no drafted events or relation differs

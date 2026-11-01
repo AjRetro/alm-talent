@@ -6,6 +6,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
 import { DateRange } from "react-day-picker";
+import { format } from "date-fns";
 
 // --- ATOMS & MOLECULES ---
 import { TalentCard } from "@/components/molecules/TalentCard";
@@ -457,9 +458,19 @@ export default function RosterPage() {
               {sortedTalents.length} available
             </span>
             {dateRange?.from && (
-              <span className="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full bg-amber-500/10 text-amber-700 border border-amber-500/20">
-                <span>Date Filter Active</span>
-                <button onClick={() => setDateRange(undefined)} className="hover:text-black font-black ml-1">✕</button>
+              <span className="inline-flex items-center gap-2 text-[10px] font-black uppercase tracking-widest px-3.5 py-1.5 rounded-full bg-midnight dark:bg-white text-white dark:text-midnight shadow-sm border border-black/10 dark:border-white/10">
+                <CalendarDays className="w-3.5 h-3.5 text-amber-400 dark:text-amber-500 shrink-0" />
+                <span>
+                  {format(dateRange.from, "MMM d")}
+                  {dateRange.to ? ` - ${format(dateRange.to, "MMM d")}` : ""}
+                </span>
+                <button 
+                  onClick={() => setDateRange(undefined)} 
+                  className="hover:text-amber-400 dark:hover:text-amber-600 transition-colors ml-0.5 p-0.5 text-xs font-bold leading-none cursor-pointer"
+                  aria-label="Clear date filter"
+                >
+                  ✕
+                </button>
               </span>
             )}
           </div>
