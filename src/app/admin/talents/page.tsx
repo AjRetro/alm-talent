@@ -223,6 +223,12 @@ export default function AdminTalentsPage() {
       <ModuleHeader 
         icon={<Users className="w-5 h-5" />}
         title="Talent Roster"
+        breadcrumb="Roster Management"
+        badge={
+          <span className="px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20">
+            {dbTalents.length} Profiles
+          </span>
+        }
         gradientFrom="from-rose-400"
         gradientTo="to-orange-500"
         shadowColor="shadow-rose-500/20"
@@ -230,7 +236,7 @@ export default function AdminTalentsPage() {
           <div className="flex flex-wrap items-center gap-2.5 w-full sm:w-auto">
             <button
               onClick={handleExportTalents}
-              className="flex-1 sm:flex-none px-4 py-3 rounded-xl bg-white dark:bg-midnight/60 border border-black/10 dark:border-white/10 text-midnight dark:text-white text-[10px] font-black uppercase tracking-widest hover:bg-black/5 dark:hover:bg-white/5 transition-all flex items-center justify-center gap-2 shadow-sm"
+              className="flex-1 sm:flex-none min-h-[44px] px-4 py-3 rounded-xl bg-white dark:bg-midnight/60 border border-black/10 dark:border-white/10 text-midnight dark:text-white text-[10px] font-black uppercase tracking-widest hover:bg-black/5 dark:hover:bg-white/5 transition-all flex items-center justify-center gap-2 shadow-sm"
               title="Export Talents to CSV"
             >
               <Download className="w-4 h-4 text-rose-500" />
@@ -238,7 +244,7 @@ export default function AdminTalentsPage() {
             </button>
             <button 
               onClick={handleOpenProvisioning}
-              className="flex-1 sm:flex-none bg-midnight text-white px-5 py-3 rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-carbon hover:scale-[1.02] active:scale-[0.98] transition-all shadow-xl shadow-midnight/20 flex items-center justify-center gap-2"
+              className="flex-1 sm:flex-none min-h-[44px] bg-midnight text-white px-5 py-3 rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-carbon hover:scale-[1.02] active:scale-[0.98] transition-all shadow-xl shadow-midnight/20 flex items-center justify-center gap-2"
             >
               <UserPlus className="w-4 h-4" /> Provision
             </button>
@@ -272,9 +278,9 @@ export default function AdminTalentsPage() {
       {/* =========================================
           TALENT LISTINGS (DESKTOP TABLE & MOBILE CARD STACK)
           ========================================= */}
-      <motion.div variants={item} className="bg-white/95 dark:bg-midnight/60 backdrop-blur-xl rounded-[2.5rem] border border-black/10 dark:border-white/5 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none overflow-hidden relative min-h-[400px]">
+      <motion.div variants={item} className="bg-white/95 dark:bg-midnight/60 backdrop-blur-xl rounded-[1.5rem] sm:rounded-[2rem] border border-black/10 dark:border-white/5 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none overflow-hidden relative min-h-[400px]">
         {isLoading && (
-          <div className="absolute inset-0 bg-white/60 dark:bg-midnight/80 backdrop-blur-sm z-20 flex items-center justify-center">
+          <div className="absolute inset-0 bg-white/60 dark:bg-midnight/80 backdrop-blur-sm z-20 flex items-center justify-center rounded-[1.5rem] sm:rounded-[2rem]">
             <Loader2 className="w-8 h-8 text-rose-500 animate-spin" />
           </div>
         )}
@@ -322,21 +328,21 @@ export default function AdminTalentsPage() {
               <div className="grid grid-cols-3 gap-2 pt-2 border-t border-black/5 dark:border-white/5">
                 <button 
                   onClick={() => handleOpenEdit(talent)} 
-                  className="py-2 px-2.5 rounded-xl bg-blue-50 dark:bg-blue-950/30 text-blue-600 dark:text-blue-400 border border-blue-200 dark:border-blue-800/40 text-[9px] font-black uppercase tracking-wider flex items-center justify-center gap-1.5 active:scale-95 transition-all"
+                  className="min-h-[44px] py-2.5 px-2.5 rounded-xl bg-blue-50 dark:bg-blue-950/30 text-blue-600 dark:text-blue-400 border border-blue-200 dark:border-blue-800/40 text-[9px] font-black uppercase tracking-wider flex items-center justify-center gap-1.5 active:scale-95 transition-all shadow-sm"
                 >
-                  <Pencil className="w-3 h-3" /> Edit
+                  <Pencil className="w-3.5 h-3.5" /> Edit
                 </button>
                 <button 
                   onClick={() => handleToggleSuspend(talent.id, talent.status)} 
-                  className="py-2 px-2.5 rounded-xl bg-amber-50 dark:bg-amber-950/30 text-amber-600 dark:text-amber-400 border border-amber-200 dark:border-amber-800/40 text-[9px] font-black uppercase tracking-wider flex items-center justify-center gap-1.5 active:scale-95 transition-all"
+                  className="min-h-[44px] py-2.5 px-2.5 rounded-xl bg-amber-50 dark:bg-amber-950/30 text-amber-600 dark:text-amber-400 border border-amber-200 dark:border-amber-800/40 text-[9px] font-black uppercase tracking-wider flex items-center justify-center gap-1.5 active:scale-95 transition-all shadow-sm"
                 >
-                  <Ban className="w-3 h-3" /> {talent.status === 'Active' ? "Suspend" : "Activate"}
+                  <Ban className="w-3.5 h-3.5" /> {talent.status === 'Active' ? "Suspend" : "Activate"}
                 </button>
                 <button 
                   onClick={() => handleDelete(talent.id)} 
-                  className="py-2 px-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/30 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-800/40 text-[9px] font-black uppercase tracking-wider flex items-center justify-center gap-1.5 active:scale-95 transition-all"
+                  className="min-h-[44px] py-2.5 px-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/30 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-800/40 text-[9px] font-black uppercase tracking-wider flex items-center justify-center gap-1.5 active:scale-95 transition-all shadow-sm"
                 >
-                  <Trash2 className="w-3 h-3" /> Delete
+                  <Trash2 className="w-3.5 h-3.5" /> Delete
                 </button>
               </div>
             </div>
@@ -431,7 +437,7 @@ export default function AdminTalentsPage() {
             <motion.div 
               initial={{ x: "100%", opacity: 0 }} animate={{ x: 0, opacity: 1 }} exit={{ x: "100%", opacity: 0 }}
               transition={{ type: "spring", damping: 25, stiffness: 200 }}
-              className="fixed inset-y-0 right-0 sm:top-4 sm:bottom-4 sm:right-4 w-full sm:max-w-md bg-white dark:bg-midnight rounded-none sm:rounded-[2.5rem] shadow-[0_20px_60px_-15px_rgba(0,0,0,0.3)] z-50 flex flex-col border border-black/10 dark:border-white/5 overflow-hidden"
+              className="fixed inset-y-0 right-0 sm:top-4 sm:bottom-4 sm:right-4 w-full sm:max-w-md bg-white dark:bg-midnight rounded-none sm:rounded-[1.5rem] sm:rounded-[2rem] shadow-[0_20px_60px_-15px_rgba(0,0,0,0.3)] z-50 flex flex-col border border-black/10 dark:border-white/5 overflow-hidden transform-gpu will-change-transform"
             >
               <div className="p-8 bg-gradient-to-br from-black/[0.02] to-white border-b border-black/10 dark:border-white/5 flex justify-between items-start shrink-0">
                 <div>

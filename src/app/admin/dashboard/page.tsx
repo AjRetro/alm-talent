@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { getAdminDashboardData } from "@/actions/admin-dashboard";
+import { toast } from "sonner";
 
 // System Pulse dynamic activities will come from the backend.
 
@@ -37,16 +38,30 @@ export default function AdminDashboardPage() {
   const { data: session } = useSession();
   const [data, setData] = useState<any>(null);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
   const router = useRouter();
-  
-  useEffect(() => {
-    async function load() {
+
+  const load = async () => {
+    setLoading(true);
+    setLoadError(false);
+    try {
       const res = await getAdminDashboardData();
       if (res.success) {
         setData(res.data);
+      } else {
+        setLoadError(true);
+        toast.error("Failed to load live dashboard metrics.");
       }
+    } catch (err) {
+      console.error("Dashboard Load Error:", err);
+      setLoadError(true);
+      toast.error("Database connection interrupted.");
+    } finally {
       setLoading(false);
     }
+  };
+  
+  useEffect(() => {
     load();
   }, []);
   
@@ -116,6 +131,24 @@ export default function AdminDashboardPage() {
   return (
     <motion.div variants={container} initial="hidden" animate="show" className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-6 relative pb-10">
       
+      {loadError && (
+        <div className="col-span-full p-4 sm:p-5 rounded-2xl bg-rose-500/10 border border-rose-500/20 flex flex-col sm:flex-row items-center justify-between gap-4 text-rose-600 dark:text-rose-400">
+          <div className="flex items-center gap-3">
+            <AlertCircle className="w-5 h-5 shrink-0" />
+            <div>
+              <p className="text-xs sm:text-sm font-bold">Failed to sync live executive analytics.</p>
+              <p className="text-[10px] text-rose-500/80">Database request timed out or returned an error.</p>
+            </div>
+          </div>
+          <button
+            onClick={() => load()}
+            className="w-full sm:w-auto px-4 py-2 rounded-xl bg-rose-500 text-white font-black uppercase text-[10px] tracking-wider hover:bg-rose-600 transition-all cursor-pointer"
+          >
+            Retry Sync
+          </button>
+        </div>
+      )}
+      
 
 
       {/* =========================================
@@ -145,7 +178,7 @@ export default function AdminDashboardPage() {
       {/* =========================================
           ROW 2: DYNAMIC TRIAGE CENTER
           ========================================= */}
-      <motion.div variants={item} className="md:col-span-2 xl:col-span-2 bg-midnight text-white p-6 sm:p-8 rounded-[2rem] sm:rounded-[2.5rem] shadow-2xl relative overflow-hidden flex flex-col border border-white/10 group min-h-[400px]">
+      <motion.div variants={item} className="md:col-span-2 xl:col-span-2 bg-midnight text-white p-6 sm:p-8 rounded-[1.5rem] sm:rounded-[2rem] shadow-2xl relative overflow-hidden flex flex-col border border-white/10 group min-h-[400px]">
         
         <div className="absolute inset-0 z-0 opacity-40 group-hover:opacity-60 transition-opacity duration-700 pointer-events-none">
           <div className="absolute -top-[30%] -right-[10%] w-[80%] h-[80%] bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-blue-600/30 via-transparent to-transparent blur-3xl rounded-full" />
@@ -191,7 +224,7 @@ export default function AdminDashboardPage() {
       {/* =========================================
           ROW 2: DYNAMIC SYSTEM ACTIVITY
           ========================================= */}
-      <motion.div variants={item} className="md:col-span-2 xl:col-span-2 bg-white/80 dark:bg-midnight/60 backdrop-blur-xl p-6 sm:p-8 rounded-[2rem] sm:rounded-[2.5rem] border border-white dark:border-white/5 shadow-[0_10px_40px_rgba(0,0,0,0.03)] flex flex-col min-h-[400px]">
+      <motion.div variants={item} className="md:col-span-2 xl:col-span-2 bg-white/80 dark:bg-midnight/60 backdrop-blur-xl p-6 sm:p-8 rounded-[1.5rem] sm:rounded-[2rem] border border-white dark:border-white/5 shadow-[0_10px_40px_rgba(0,0,0,0.03)] flex flex-col min-h-[400px]">
         <div className="flex items-center justify-between mb-8 shrink-0">
           <div className="flex items-center gap-2">
             <Activity className="w-5 h-5 text-blue-500" />

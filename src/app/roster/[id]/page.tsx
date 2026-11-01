@@ -5,7 +5,7 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
-import { useParams, useRouter } from "next/navigation";
+import { useParams, useRouter, notFound } from "next/navigation";
 import { DateRange } from "react-day-picker";
 import { 
   ArrowLeft, Star, CalendarCheck, CheckCircle2, Share2, Sparkles, ArrowRight, 
@@ -142,12 +142,10 @@ ${description}`;
     };
   }, [isModalOpen]);
 
-  if (!mounted) return null;
-
   if (isLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#fafafa]">
-        <Loader2 className="w-8 h-8 animate-spin text-midnight" />
+      <div className="min-h-screen flex items-center justify-center bg-[#fafafa] dark:bg-midnight">
+        <Loader2 className="w-8 h-8 animate-spin text-midnight dark:text-white" />
       </div>
     );
   }
@@ -155,13 +153,7 @@ ${description}`;
   const talent = talents.find((t) => t.id === talentId || t.id.toString() === talentId);
 
   if (!talent) {
-    return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-[#fafafa] text-midnight relative z-10">
-        <AnimatedBackground />
-        <h1 className="text-4xl font-black mb-4 relative z-10">Talent Not Found</h1>
-        <Link href="/roster" className="text-sm font-bold border-b-2 border-midnight pb-1 relative z-10">Return to Roster</Link>
-      </div>
-    );
+    notFound();
   }
 
   const recommendedTalents = talents

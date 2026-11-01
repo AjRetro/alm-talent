@@ -74,17 +74,16 @@ function HeroHeaderContent({ stats }: { stats: { talentsCount: string; eventsCou
         <span className="text-[10px] sm:text-xs font-black uppercase tracking-widest text-midnight">The Agency Roster</span>
       </motion.div>
       
-      <div className="relative flex items-center h-[150px] sm:h-[140px] md:h-[160px] lg:h-[180px] w-full">
+      <div className="relative flex items-center h-[125px] xs:h-[135px] sm:h-[140px] md:h-[160px] lg:h-[180px] w-full">
         <AnimatePresence mode="wait">
           <motion.h1 
             key={index}
-            // PERFORMANCE FIX 2: Removed filter: "blur(8px)". 
-            // Mobile phones struggle to animate CSS text filters. Opacity + Translate is buttery smooth.
-            initial={{ opacity: 0, y: 20 }}
+            // PERFORMANCE: Opacity + Translate is hardware-accelerated and buttery smooth on all devices
+            initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.5, ease: "easeOut" }}
-            className="absolute inset-0 text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black leading-[1.1] tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-midnight via-slate-800 to-black drop-shadow-[0_0_40px_rgba(255,255,255,1)] pb-2"
+            exit={{ opacity: 0, y: -15 }}
+            transition={{ duration: 0.45, ease: "easeOut" }}
+            className="absolute inset-0 text-[1.95rem] xs:text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black leading-[1.08] sm:leading-[1.1] tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-midnight via-slate-800 to-black drop-shadow-[0_0_40px_rgba(255,255,255,1)] pb-1 sm:pb-2 flex items-center"
           >
             {phrases[index]}
           </motion.h1>

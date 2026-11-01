@@ -51,8 +51,8 @@ export default function GallerySection() {
           </motion.p>
         </div>
 
-        {/* Expanding Flex Gallery */}
-        <div className="flex flex-col md:flex-row h-[600px] md:h-[500px] lg:h-[600px] gap-2 md:gap-4 w-full">
+        {/* DESKTOP VIEW: Expanding Flex Gallery (100% Untouched on Desktop) */}
+        <div className="hidden md:flex h-[500px] lg:h-[600px] gap-2 md:gap-4 w-full">
           {galleryItems.map((item, index) => {
             const isActive = hoveredIndex === index;
             
@@ -67,13 +67,12 @@ export default function GallerySection() {
                   isActive ? "flex-[4] md:flex-[5]" : "flex-[1] md:flex-[1]"
                 }`}
               >
-                
                 {/* Real High-Quality Image using Next.js Image Component */}
                 <Image 
                   src={item.image}
                   alt={item.title}
                   fill
-                  sizes="(max-width: 768px) 100vw, 50vw"
+                  sizes="50vw"
                   className="object-cover transition-transform duration-1000 group-hover:scale-105"
                 />
 
@@ -85,7 +84,6 @@ export default function GallerySection() {
 
                 {/* Content Container */}
                 <div className="absolute inset-0 p-6 flex flex-col justify-end">
-                  
                   {/* Vertical text for non-active items (Desktop only) */}
                   <div className={`absolute bottom-6 left-6 right-6 transition-opacity duration-300 ${isActive ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}>
                     <h3 className="text-white font-black tracking-widest uppercase text-xs md:text-sm md:-rotate-90 md:origin-bottom-left md:absolute md:bottom-0 md:left-2 whitespace-nowrap hidden md:block">
@@ -122,11 +120,46 @@ export default function GallerySection() {
                       </motion.div>
                     )}
                   </AnimatePresence>
-                  
                 </div>
               </motion.div>
             );
           })}
+        </div>
+
+        {/* MOBILE VIEW: High-Fashion Horizontal Swipe Deck (Smooth 60-120fps Native Scroll) */}
+        <div className="md:hidden flex flex-col gap-3">
+          <div className="flex overflow-x-auto no-scrollbar snap-x snap-mandatory gap-4 pb-2 -mx-6 px-6">
+            {galleryItems.map((item) => (
+              <div
+                key={item.id}
+                className="snap-center shrink-0 w-[84vw] max-w-[340px] aspect-[4/5] rounded-[2rem] overflow-hidden relative shadow-xl border border-black/5"
+              >
+                <Image 
+                  src={item.image}
+                  alt={item.title}
+                  fill
+                  sizes="85vw"
+                  className="object-cover"
+                />
+                <div className={`absolute inset-0 bg-gradient-to-br ${item.color} mix-blend-overlay opacity-30`} />
+                <div className="absolute inset-0 bg-gradient-to-t from-midnight/95 via-midnight/30 to-transparent" />
+                
+                <div className="absolute inset-0 p-6 flex flex-col justify-end text-white">
+                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 backdrop-blur-md border border-white/20 mb-2.5 shadow-sm w-max">
+                    <Sparkles className="w-3 h-3 text-white" />
+                    <span className="text-[9px] font-black uppercase tracking-widest text-white">{item.category}</span>
+                  </div>
+                  <h3 className="text-2xl font-black text-white tracking-tight mb-1">
+                    {item.title}
+                  </h3>
+                  <p className="text-xs text-white/80 font-medium">
+                    {item.stats}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+          <p className="text-center text-[10px] font-bold uppercase tracking-widest text-nickel">Swipe to browse portfolio</p>
         </div>
 
       </div>

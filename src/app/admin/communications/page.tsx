@@ -213,6 +213,12 @@ export default function CommunicationsPage() {
       <ModuleHeader 
         icon={<MessageSquare className="w-5 h-5" />}
         title="Partner Relations"
+        breadcrumb="Partnerships"
+        badge={
+          <span className="px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border border-cyan-500/20">
+            Client Matrix
+          </span>
+        }
         gradientFrom="from-cyan-400"
         gradientTo="to-blue-500"
         shadowColor="shadow-cyan-500/20"
@@ -220,7 +226,7 @@ export default function CommunicationsPage() {
           activeTab === "Pipeline" ? (
             <button
               onClick={handleExportPipelines}
-              className="w-full sm:w-auto px-4 py-3 rounded-xl bg-white dark:bg-midnight/60 border border-black/10 dark:border-white/10 text-midnight dark:text-white text-[10px] font-black uppercase tracking-widest hover:bg-black/5 dark:hover:bg-white/5 transition-all flex items-center justify-center gap-2 shadow-sm"
+              className="w-full sm:w-auto min-h-[44px] px-4 py-3 rounded-xl bg-white dark:bg-midnight/60 border border-black/10 dark:border-white/10 text-midnight dark:text-white text-[10px] font-black uppercase tracking-widest hover:bg-black/5 dark:hover:bg-white/5 transition-all flex items-center justify-center gap-2 shadow-sm"
               title="Export Pipelines to CSV"
             >
               <Download className="w-4 h-4 text-cyan-500" />
@@ -255,20 +261,22 @@ export default function CommunicationsPage() {
 
       <div className="w-full relative">
         {isLoading && (
-          <div className="absolute inset-0 z-50 flex items-center justify-center bg-white/90 dark:bg-midnight/60 backdrop-blur-sm rounded-[2.5rem]">
+          <div className="absolute inset-0 z-50 flex items-center justify-center bg-white/90 dark:bg-midnight/60 backdrop-blur-sm rounded-[1.5rem] sm:rounded-[2rem]">
             <Loader2 className="w-8 h-8 text-blue-500 animate-spin" />
           </div>
         )}
 
         <AnimatePresence mode="wait">
 
-          {/* =========================================`n              TAB 1: PIPELINE MATRIX`n              ========================================= */}
+          {/* =========================================
+              TAB 1: PIPELINE MATRIX
+              ========================================= */}
           {activeTab === "Pipeline" && (
             <motion.div key="pipeline" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} className="flex flex-col gap-6">
               
               {/* Metric Cards */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-                <div className="bg-white/90 dark:bg-midnight/60 backdrop-blur-xl p-6 rounded-[2rem] border border-black/10 dark:border-white/5 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none relative overflow-hidden group hover:-translate-y-1 transition-transform cursor-default">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
+                <div className="bg-white/90 dark:bg-midnight/60 backdrop-blur-xl p-5 sm:p-6 rounded-[1.5rem] sm:rounded-[2rem] border border-black/10 dark:border-white/5 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none relative overflow-hidden group hover:-translate-y-1 transition-transform cursor-default">
                   <div className="absolute -right-10 -top-10 w-32 h-32 rounded-full blur-3xl opacity-0 group-hover:opacity-20 transition-opacity duration-500 bg-emerald-500" />
                   <div className="flex justify-between items-start mb-4 relative z-10">
                     <div className="w-10 h-10 bg-emerald-50 rounded-2xl flex items-center justify-center text-emerald-600 border border-emerald-100 shadow-sm dark:shadow-none">
@@ -277,13 +285,13 @@ export default function CommunicationsPage() {
                   </div>
                   <div className="relative z-10">
                     <p className="text-[10px] font-black uppercase tracking-widest text-carbon dark:text-white/60">Active Partners</p>
-                    <h3 className="text-4xl font-black text-midnight dark:text-white tracking-tighter mt-1">
+                    <h3 className="text-3xl sm:text-4xl font-black text-midnight dark:text-white tracking-tighter mt-1">
                       {partnerships.filter(p => p.status === "ACCEPTED").length}
                     </h3>
                   </div>
                 </div>
                 
-                <div className="bg-white/90 dark:bg-midnight/60 backdrop-blur-xl p-6 rounded-[2rem] border border-black/10 dark:border-white/5 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none relative overflow-hidden group hover:-translate-y-1 transition-transform cursor-default">
+                <div className="bg-white/90 dark:bg-midnight/60 backdrop-blur-xl p-5 sm:p-6 rounded-[1.5rem] sm:rounded-[2rem] border border-black/10 dark:border-white/5 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none relative overflow-hidden group hover:-translate-y-1 transition-transform cursor-default">
                   <div className="absolute -right-10 -top-10 w-32 h-32 rounded-full blur-3xl opacity-0 group-hover:opacity-20 transition-opacity duration-500 bg-amber-500" />
                   <div className="flex justify-between items-start mb-4 relative z-10">
                     <div className="w-10 h-10 bg-amber-50 rounded-2xl flex items-center justify-center text-amber-600 border border-amber-100 shadow-sm dark:shadow-none">
@@ -292,13 +300,13 @@ export default function CommunicationsPage() {
                   </div>
                   <div className="relative z-10">
                     <p className="text-[10px] font-black uppercase tracking-widest text-carbon dark:text-white/60">In Negotiation</p>
-                    <h3 className="text-4xl font-black text-midnight dark:text-white tracking-tighter mt-1">
+                    <h3 className="text-3xl sm:text-4xl font-black text-midnight dark:text-white tracking-tighter mt-1">
                       {partnerships.filter(p => p.status === "UNDER_REVIEW").length}
                     </h3>
                   </div>
                 </div>
 
-                <div className="bg-white/90 dark:bg-midnight/60 backdrop-blur-xl p-6 rounded-[2rem] border border-black/10 dark:border-white/5 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none relative overflow-hidden group hover:-translate-y-1 transition-transform cursor-default">
+                <div className="bg-white/90 dark:bg-midnight/60 backdrop-blur-xl p-5 sm:p-6 rounded-[1.5rem] sm:rounded-[2rem] border border-black/10 dark:border-white/5 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none relative overflow-hidden group hover:-translate-y-1 transition-transform cursor-default">
                   <div className="absolute -right-10 -top-10 w-32 h-32 rounded-full blur-3xl opacity-0 group-hover:opacity-20 transition-opacity duration-500 bg-rose-500" />
                   <div className="flex justify-between items-start mb-4 relative z-10">
                     <div className="w-10 h-10 bg-rose-50 rounded-2xl flex items-center justify-center text-rose-600 border border-rose-100 shadow-sm dark:shadow-none">
@@ -307,7 +315,7 @@ export default function CommunicationsPage() {
                   </div>
                   <div className="relative z-10">
                     <p className="text-[10px] font-black uppercase tracking-widest text-carbon dark:text-white/60">Pending Review</p>
-                    <h3 className="text-4xl font-black text-rose-600 tracking-tighter mt-1">
+                    <h3 className="text-3xl sm:text-4xl font-black text-rose-600 tracking-tighter mt-1">
                       {partnerships.filter(p => p.status === "SUBMITTED").length}
                     </h3>
                   </div>
@@ -315,7 +323,7 @@ export default function CommunicationsPage() {
               </div>
 
               {/* Data Table */}
-              <div className="bg-white/90 dark:bg-midnight/60 backdrop-blur-xl rounded-[2.5rem] border border-black/10 dark:border-white/5 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none overflow-hidden">
+              <div className="bg-white/90 dark:bg-midnight/60 backdrop-blur-xl rounded-[1.5rem] sm:rounded-[2rem] border border-black/10 dark:border-white/5 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none overflow-hidden">
                 <div className="p-4 border-b border-black/5 dark:border-white/5 bg-black/[0.02]">
                   <FilterSortBar
                     searchQuery={searchQuery}
@@ -488,7 +496,7 @@ export default function CommunicationsPage() {
               ========================================= */}
           {activeTab === "Chat" && (
             <motion.div key="chat" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} 
-              className="h-[calc(100vh-250px)] min-h-[500px] bg-white/90 dark:bg-midnight/60 backdrop-blur-xl rounded-[2.5rem] border border-black/10 dark:border-white/5 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none flex overflow-hidden"
+              className="h-[calc(100vh-250px)] min-h-[500px] bg-white/90 dark:bg-midnight/60 backdrop-blur-xl rounded-[1.5rem] sm:rounded-[2rem] border border-black/10 dark:border-white/5 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none flex overflow-hidden"
             >
               {/* Left: Chat Room List */}
               <div className={`w-full sm:w-[320px] border-r border-black/10 dark:border-white/5 flex flex-col bg-black/[0.02] shrink-0 ${mobileShowChat ? "hidden sm:flex" : "flex"}`}>

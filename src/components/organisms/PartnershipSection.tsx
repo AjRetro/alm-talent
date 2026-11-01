@@ -33,8 +33,13 @@ export default function PartnershipSection() {
       </div>
 
       <section className="relative py-24 lg:py-32 overflow-hidden w-full z-10 bg-midnight">
-        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-white/5 rounded-full blur-[120px] pointer-events-none translate-x-1/3 -translate-y-1/3"></div>
-        <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-blue-900/10 rounded-full blur-[150px] pointer-events-none -translate-x-1/3 translate-y-1/3"></div>
+        {/* Desktop glow blurs (100% Intact on Desktop) */}
+        <div className="hidden md:block pointer-events-none">
+          <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-white/5 rounded-full blur-[120px] translate-x-1/3 -translate-y-1/3"></div>
+          <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-blue-900/10 rounded-full blur-[150px] -translate-x-1/3 translate-y-1/3"></div>
+        </div>
+        {/* Mobile zero-lag radial shader */}
+        <div className="md:hidden absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_20%_80%,rgba(30,58,138,0.1)_0%,transparent_60%)]"></div>
         
         <div className="relative max-w-7xl mx-auto px-6 lg:px-12 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center z-10">
           <div className="flex flex-col items-start">

@@ -139,13 +139,19 @@ export default function LeaderboardEnginePage() {
       <ModuleHeader 
         icon={<Trophy className="w-5 h-5" />}
         title="Leaderboard Engine"
+        breadcrumb="Algorithm & Scoring"
+        badge={
+          <span className="px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">
+            Live Simulation
+          </span>
+        }
         gradientFrom="from-amber-400"
         gradientTo="to-yellow-600"
         shadowColor="shadow-amber-500/20"
         actionButtons={
           <button
             onClick={handleExportRankings}
-            className="w-full sm:w-auto px-4 py-3 rounded-xl bg-white dark:bg-midnight/60 border border-black/10 dark:border-white/10 text-midnight dark:text-white text-[10px] font-black uppercase tracking-widest hover:bg-black/5 dark:hover:bg-white/5 transition-all flex items-center justify-center gap-2 shadow-sm"
+            className="w-full sm:w-auto min-h-[44px] px-4 py-3 rounded-xl bg-white dark:bg-midnight/60 border border-black/10 dark:border-white/10 text-midnight dark:text-white text-[10px] font-black uppercase tracking-widest hover:bg-black/5 dark:hover:bg-white/5 transition-all flex items-center justify-center gap-2 shadow-sm"
             title="Export Leaderboard to CSV"
           >
             <Download className="w-4 h-4 text-amber-500" />
@@ -155,7 +161,7 @@ export default function LeaderboardEnginePage() {
       />
 
       {isLoading ? (
-        <div className="h-[400px] flex flex-col items-center justify-center bg-white/90 dark:bg-midnight/60 backdrop-blur-md rounded-[2.5rem] border border-black/5 dark:border-white/5">
+        <div className="h-[400px] flex flex-col items-center justify-center bg-white/90 dark:bg-midnight/60 backdrop-blur-md rounded-[1.5rem] sm:rounded-[2rem] border border-black/5 dark:border-white/5">
           <Loader2 className="w-8 h-8 text-blue-500 animate-spin mb-4" />
           <p className="text-[10px] font-black uppercase tracking-widest text-carbon dark:text-white/60">Fetching base metrics...</p>
         </div>
@@ -168,7 +174,7 @@ export default function LeaderboardEnginePage() {
           <div className="w-full lg:w-[45%] flex flex-col gap-6">
             
             {/* Formula Sandbox */}
-            <div className="bg-white/90 dark:bg-midnight/60 backdrop-blur-xl p-8 rounded-[2.5rem] border border-black/10 dark:border-white/5 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none">
+            <div className="bg-white/90 dark:bg-midnight/60 backdrop-blur-xl p-6 sm:p-8 rounded-[1.5rem] sm:rounded-[2rem] border border-black/10 dark:border-white/5 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none">
               <div className="flex items-center gap-2 mb-8">
                 <Settings2 className="w-5 h-5 text-midnight dark:text-white" />
                 <h3 className="text-sm font-black uppercase tracking-widest text-midnight dark:text-white">Formula Sandbox</h3>
@@ -208,7 +214,7 @@ export default function LeaderboardEnginePage() {
             </div>
 
             {/* Base Metrics Tracker */}
-            <div className="bg-white/90 dark:bg-midnight/60 backdrop-blur-xl p-8 rounded-[2.5rem] border border-black/10 dark:border-white/5 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none flex flex-col flex-1">
+            <div className="bg-white/90 dark:bg-midnight/60 backdrop-blur-xl p-6 sm:p-8 rounded-[1.5rem] sm:rounded-[2rem] border border-black/10 dark:border-white/5 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none flex flex-col flex-1">
               <div className="flex items-center gap-2 mb-6">
                 <TrendingUp className="w-5 h-5 text-midnight dark:text-white" />
                 <h3 className="text-sm font-black uppercase tracking-widest text-midnight dark:text-white">Current Base Metrics</h3>
@@ -238,7 +244,7 @@ export default function LeaderboardEnginePage() {
           {/* =========================================
               RIGHT COLUMN: PODIUM & LIVE PREVIEW
               ========================================= */}
-          <div className="w-full lg:w-[55%] bg-midnight rounded-[2.5rem] p-5 sm:p-8 flex flex-col shadow-[0_20px_40px_rgba(0,0,0,0.2)] relative overflow-hidden border border-black/10 dark:border-white/5/10">
+          <div className="w-full lg:w-[55%] bg-midnight rounded-[1.5rem] sm:rounded-[2rem] p-5 sm:p-8 flex flex-col shadow-[0_20px_40px_rgba(0,0,0,0.2)] relative overflow-hidden border border-black/10 dark:border-white/5/10">
             
             {/* Glowing Backdrop */}
             <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-blue-600/15 rounded-full blur-[100px] pointer-events-none"></div>

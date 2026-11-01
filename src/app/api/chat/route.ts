@@ -4,9 +4,9 @@ import { GoogleGenerativeAI } from "@google/generative-ai";
 import { CONCIERGE_TOOLS, executeToolFunction } from "@/lib/chat-tools";
 import { retrieveContext } from "@/lib/rag/retriever";
 import { handleLocalConcierge } from "@/lib/local-concierge";
-
-// Circuit breaker for API quota exhaustion (e.g. 429 Too Many Requests)
-let quotaExceededUntil = 0;
+import { checkFastPathIntent } from "@/lib/ai/intent-gate";
+import { queryCache } from "@/lib/ai/query-cache";
+import { keyPool } from "@/lib/ai/key-pool";
 
 // ── System Instruction ─────────────────────────────────────────────────────
 const SYSTEM_INSTRUCTION = `
@@ -130,21 +130,18 @@ function extractSmartQuickReplies(replyText: string, message: string): { cleanRe
 
   const cleanReply = replyText;
   const replyLower = replyText.toLowerCase();
-
-  // Inspect the last 300 characters of the reply (where the call to action / question is)
   const lastSection = replyLower.slice(-300);
 
-  // Case A: AI is asking for Event Type
+  // Case A: Asking for Event Type
   const asksEventType =
     lastSection.includes("event type") ||
     lastSection.includes("type of event") ||
     lastSection.includes("what kind of event") ||
     lastSection.includes("what type of celebration") ||
     lastSection.includes("what type of occasion") ||
-    lastSection.includes("kind of occasion") ||
     (lastSection.includes("what type") && !lastSection.includes("date"));
 
-  // Case B: AI is asking for Venue / Location
+  // Case B: Asking for Venue
   const asksVenue =
     (lastSection.includes("venue") ||
       lastSection.includes("location") ||
@@ -153,21 +150,14 @@ function extractSmartQuickReplies(replyText: string, message: string): { cleanRe
       lastSection.includes("where is your event")) &&
     !asksEventType;
 
-  // Case C: AI is asking for Date
+  // Case C: Asking for Date
   const asksDate =
     (lastSection.includes("event date") ||
       lastSection.includes("what date") ||
       lastSection.includes("when is your event") ||
-      lastSection.includes("when will your event") ||
       lastSection.includes("target date")) &&
     !asksEventType &&
     !asksVenue;
-
-  // Case D: AI is doing full intake (asks for event date, venue, AND event type together)
-  const asksMultipleIntake =
-    (replyLower.includes("event date") || replyLower.includes("date")) &&
-    (replyLower.includes("venue") || replyLower.includes("location")) &&
-    (replyLower.includes("event type") || replyLower.includes("type of event"));
 
   if (asksEventType) {
     return {
@@ -186,41 +176,62 @@ function extractSmartQuickReplies(replyText: string, message: string): { cleanRe
   if (asksDate) {
     return {
       cleanReply,
-      quickReplies: ["This Saturday", "Next Weekend", "Next Month", "December 2026", "Flexible Date"],
+      quickReplies: ["This Saturday", "Next Weekend", "Next Month", "Multi-day Event", "Check Availability"],
     };
   }
 
-  if (asksMultipleIntake) {
+  if (lastSection.includes("budget") || lastSection.includes("how much") || lastSection.includes("rate")) {
     return {
       cleanReply,
-      quickReplies: ["Wedding Reception", "Corporate Gala", "Birthday Party", "This Weekend", "BGC / Taguig"],
-    };
-  }
-
-  if (lastSection.includes("budget") || lastSection.includes("how much")) {
-    return {
-      cleanReply,
-      quickReplies: ["Under ₱10,000", "₱10,000 - ₱25,000", "₱25,000 - ₱50,000", "Flexible Budget"],
-    };
-  }
-
-  if (lastSection.includes("vibe") || lastSection.includes("atmosphere") || lastSection.includes("mood")) {
-    return {
-      cleanReply,
-      quickReplies: ["Romantic & Acoustic", "High-Energy Party", "Elegant & Formal", "Club & Modern"],
+      quickReplies: ["Under ₱15,000", "₱15,000 - ₱30,000", "₱30,000 - ₱50,000", "Flexible Budget"],
     };
   }
 
   if (replyLower.includes("booking summary") || replyLower.includes("draft") || replyLower.includes("review below")) {
     return {
       cleanReply,
-      quickReplies: ["Confirm Booking Request", "Add Special Requests", "Change Event Date", "Add Another Talent"],
+      quickReplies: ["Confirm Booking Request", "Add Special Requests", "Change Event Date"],
+    };
+  }
+
+  // Dynamic Contextual Fallbacks (Eliminating redundancy)
+  const msgLower = message.toLowerCase();
+  if (msgLower.includes("sing") || msgLower.includes("vocal")) {
+    return {
+      cleanReply,
+      quickReplies: ["Wedding Acoustic Singer", "Singers under ₱25,000", "Singer + Host Combo", "Browse Full Roster"],
+    };
+  }
+
+  if (msgLower.includes("dj") || msgLower.includes("party") || msgLower.includes("club")) {
+    return {
+      cleanReply,
+      quickReplies: ["High-Energy Party DJs", "DJ + Dancers Combo", "DJs under ₱20,000", "Check Availability"],
+    };
+  }
+
+  if (msgLower.includes("host") || msgLower.includes("emcee")) {
+    return {
+      cleanReply,
+      quickReplies: ["Corporate Gala Hosts", "Bilingual Hosts", "Host + DJ Package", "View Host Rates"],
+    };
+  }
+
+  if (msgLower.includes("wedding")) {
+    return {
+      cleanReply,
+      quickReplies: ["Singer + Host + DJ Combo", "Ceremony Acoustic Set", "View Wedding Packages"],
     };
   }
 
   return {
     cleanReply,
-    quickReplies: ["Book a Singer", "Recommend Entertainment", "Check My Bookings", "View Full Roster"],
+    quickReplies: [
+      "Recommend Singer & Host",
+      "Top-Rated Party DJs",
+      "Artists under ₱25,000",
+      "Check My Bookings",
+    ],
   };
 }
 
@@ -229,12 +240,14 @@ export async function POST(req: Request) {
   let message = "";
   let history: any[] = [];
   let userId: string | null = null;
+  let userName: string | undefined = undefined;
 
   try {
     const body = await req.json();
     message = body.message;
     history = body.history || [];
     userId = body.userId || null;
+    userName = body.userName;
   } catch {
     return NextResponse.json({ error: "Invalid JSON body." }, { status: 400 });
   }
@@ -243,224 +256,275 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Message is required." }, { status: 400 });
   }
 
-  const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey || Date.now() < quotaExceededUntil) {
-    // Quota circuit open or no API key: seamlessly use intelligent Local Concierge Engine
-    const fallback = await handleLocalConcierge(message, history, userId);
+  const trimmedMessage = message.trim();
+
+  // ── LAYER 1: FAST-PATH INTENT GATING (< 5ms) ─────────────────────────────
+  // Intercepts greetings, pleasantries, navigation, and office FAQs instantly
+  const fastPath = checkFastPathIntent(trimmedMessage, history.length, userName);
+  if (fastPath.handled) {
+    return NextResponse.json({
+      type: fastPath.type || "text",
+      reply: fastPath.reply,
+      linkUrl: fastPath.linkUrl,
+      linkText: fastPath.linkText,
+      quickReplies: fastPath.quickReplies,
+    });
+  }
+
+  // ── LAYER 2: HIGH-SPEED IN-MEMORY LRU CACHE (< 2ms) ──────────────────────
+  if (queryCache.isCacheable(trimmedMessage, history.length)) {
+    const cached = queryCache.get(trimmedMessage);
+    if (cached) {
+      return NextResponse.json(cached);
+    }
+  }
+
+  // ── LAYER 3: MULTI-KEY POOL & HEALTH SELECTION ───────────────────────────
+  let activeKey = keyPool.getNextApiKey();
+
+  if (!activeKey) {
+    // All cloud keys quarantined or unavailable: seamlessly use Local Concierge
+    const fallback = await handleLocalConcierge(trimmedMessage, history, userId);
     return NextResponse.json(fallback);
   }
 
-  try {
-    // ── RAG: Retrieve contextual knowledge ─────────────────────────────
-    let ragContext = "";
+  // Attempt up to 2 key rotations if a key gets rate-limited (HTTP 429)
+  const MAX_KEY_ATTEMPTS = 2;
+
+  for (let attempt = 0; attempt < MAX_KEY_ATTEMPTS; attempt++) {
     try {
-      ragContext = await retrieveContext(message, {
-        maxKnowledgeDocs: 3,
-        maxTalentDocs: 3,
-        includeTalentDetails: true,
-      });
-    } catch (ragError) {
-      console.warn("RAG retrieval failed, continuing without context:", ragError);
-      ragContext = "(No additional context available)";
-    }
-
-    // Build system instruction with RAG context injected
-    const systemWithRAG = SYSTEM_INSTRUCTION.replace("{RAG_CONTEXT}", ragContext);
-
-    const genAI = new GoogleGenerativeAI(apiKey);
-    const modelName = process.env.GEMINI_MODEL || "gemini-3.5-flash";
-    const model = genAI.getGenerativeModel({
-      model: modelName,
-      systemInstruction: systemWithRAG,
-      tools: [{ functionDeclarations: CONCIERGE_TOOLS }],
-    });
-
-    const sanitizedHistory = sanitizeHistory(history);
-    const chat = model.startChat({
-      history: sanitizedHistory,
-    });
-
-    // ── Multi-Turn Tool Loop ───────────────────────────────────────────
-    let currentResponse = await chat.sendMessage(message);
-    const MAX_TOOL_ITERATIONS = 4;
-
-    for (let i = 0; i < MAX_TOOL_ITERATIONS; i++) {
-      const calls = currentResponse.response.functionCalls();
-
-      if (!calls || calls.length === 0) {
-        break;
+      // ── LAYER 4: OPTIMIZED RAG RETRIEVAL ───────────────────────────────────
+      let ragContext = "";
+      try {
+        ragContext = await retrieveContext(trimmedMessage, {
+          maxKnowledgeDocs: 2,
+          maxTalentDocs: 3,
+          includeTalentDetails: true,
+        });
+      } catch (ragError) {
+        console.warn("RAG retrieval skipped:", ragError);
+        ragContext = "(Context unavailable)";
       }
 
-      // Execute tools
-      const executed = await Promise.all(
-        calls.map(async (call) => {
-          const result = await executeToolFunction(call.name, call.args, userId);
-          return { name: call.name, args: call.args, result };
-        })
-      );
+      // Build system instruction with RAG context injected
+      const systemWithRAG = SYSTEM_INSTRUCTION.replace("{RAG_CONTEXT}", ragContext);
 
-      // Check for tools that return direct cards
-      for (const item of executed) {
-        // 1. CREATE BOOKING DRAFT -> Returns Draft Card
-        if (item.name === "createBookingDraft" && item.result.draftReady) {
-          let wrapUpText = "";
-          try {
-            const prompt = `[System Database Update]: Booking draft prepared successfully for ${item.result.draft.talentName}. Event: "${item.result.draft.eventName}", Date: "${item.result.draft.eventDate}", Location: "${item.result.draft.eventLocation}", Base Rate: ₱${item.result.draft.baseRate?.toLocaleString()}. Present this summary warmly and invite the client to review the details and click Confirm on the summary card below.`;
-            const wrapUp = await chat.sendMessage(prompt);
-            wrapUpText = wrapUp.response.text() || "";
-          } catch {
-            wrapUpText = `I have prepared the booking summary for ${item.result.draft.talentName}. Please review the details below and confirm to submit your request:`;
+      const genAI = new GoogleGenerativeAI(activeKey.key);
+      const modelName = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+      const model = genAI.getGenerativeModel({
+        model: modelName,
+        systemInstruction: systemWithRAG,
+        tools: [{ functionDeclarations: CONCIERGE_TOOLS }],
+      });
+
+      const sanitizedHistory = sanitizeHistory(history);
+      const chat = model.startChat({
+        history: sanitizedHistory,
+      });
+
+      // Send initial turn to Gemini
+      let currentResponse = await chat.sendMessage(trimmedMessage);
+
+      // Report successful API call to key pool
+      keyPool.reportSuccess(activeKey.key);
+
+      const calls = currentResponse.response.functionCalls();
+
+      // ── LAYER 5: SINGLE-TURN TOOL SYNTHESIS (Eliminates 2nd Roundtrip) ──────
+      if (calls && calls.length > 0) {
+        const executed = await Promise.all(
+          calls.map(async (call) => {
+            const result = await executeToolFunction(call.name, call.args, userId);
+            return { name: call.name, args: call.args, result };
+          })
+        );
+
+        for (const item of executed) {
+          // 1. CREATE BOOKING DRAFT -> Direct Card Synthesis
+          if (item.name === "createBookingDraft" && item.result.draftReady) {
+            const draft = item.result.draft;
+            const wrapUpText = `I have successfully prepared your reservation draft for **${draft.talentName}**!\n\n**Event**: ${draft.eventName}\n**Date**: ${draft.eventDate}\n**Location**: ${draft.eventLocation}\n**Verified Base Rate**: ₱${draft.baseRate?.toLocaleString()}\n\nPlease review the booking summary card below and click **Confirm Booking** to submit your request for immediate talent clearance.`;
+            const { cleanReply, quickReplies } = extractSmartQuickReplies(wrapUpText, trimmedMessage);
+
+            const responsePayload = {
+              type: "booking_draft",
+              reply: cleanReply,
+              data: { draft },
+              quickReplies: ["Confirm Booking Request", "Add Special Requests", "Change Event Date"],
+            };
+
+            return NextResponse.json(responsePayload);
           }
 
-          const { cleanReply, quickReplies } = extractSmartQuickReplies(wrapUpText, message);
+          // 2. SEARCH TALENTS -> Direct Talent Results Synthesis
+          if (item.name === "searchTalents" && item.result.talents?.length > 0) {
+            const talents = item.result.talents;
+            const wrapUpText = `Here are our verified artists matching your criteria from the ALM roster. Each talent includes their verified category, rating, and starting performance fee:\n\nSelect any artist to review their portfolio or initiate a booking draft:`;
 
-          return NextResponse.json({
-            type: "booking_draft",
-            reply: cleanReply,
-            data: { draft: item.result.draft },
-            quickReplies,
-          });
-        }
+            const quickReplies = [
+              ...talents.slice(0, 3).map((t: any) => `Book ${t.name}`),
+              "See more options",
+              "Help me plan an event",
+            ];
 
-        // 2. SEARCH TALENTS -> Returns Talent Results Cards
-        if (item.name === "searchTalents" && item.result.talents?.length > 0) {
-          let wrapUpText = "";
-          try {
-            const prompt = `[System Database Update]: Found ${item.result.talents.length} matching talents: ${item.result.talents.map((t: any) => `${t.name} (${t.category}, ₱${t.baseRate})`).join(", ")}. Introduce these talents enthusiastically and invite the client to select one or tell you more about their event.`;
-            const wrapUp = await chat.sendMessage(prompt);
-            wrapUpText = wrapUp.response.text() || "";
-          } catch {
-            wrapUpText = "Here are talents from our roster matching your request:";
+            const responsePayload = {
+              type: "talent_results",
+              reply: wrapUpText,
+              data: { talents },
+              quickReplies,
+            };
+
+            if (queryCache.isCacheable(trimmedMessage, history.length)) {
+              queryCache.set(trimmedMessage, responsePayload);
+            }
+
+            return NextResponse.json(responsePayload);
           }
 
-          const quickReplies = [
-            ...item.result.talents.slice(0, 3).map((t: any) => `Book ${t.name}`),
-            "See more options",
-            "Help me decide",
-          ];
+          // 3. ASSESS EVENT & MATCH TALENTS -> Direct Curated Match Synthesis
+          if (item.name === "assessEventAndMatchTalents") {
+            const recommendation = item.result.recommendation || "Here is our curated talent lineup tailored to your event concept:";
+            const availableTalents = item.result.availableTalents || [];
 
-          return NextResponse.json({
-            type: "talent_results",
-            reply: wrapUpText,
-            data: { talents: item.result.talents },
-            quickReplies,
-          });
-        }
+            const quickReplies = availableTalents.length > 0
+              ? [
+                  ...availableTalents.slice(0, 3).map((t: any) => `Book ${t.name}`),
+                  "Change event details",
+                  "Browse full roster",
+                ]
+              : ["Adjust budget", "Try different date", "Browse full roster"];
 
-        // 3. ASSESS EVENT & MATCH TALENTS -> Returns Matched Talent Cards
-        if (item.name === "assessEventAndMatchTalents") {
-          let wrapUpText = "";
-          try {
-            const prompt = `[System Database Update]: assessEventAndMatchTalents recommended: ${item.result.recommendation}. Matches found: ${item.result.availableTalents?.map((t: any) => `${t.name} (${t.category}, ₱${t.baseRate})`).join(", ")}. Share your expert event curation insights and recommend these artists.`;
-            const wrapUp = await chat.sendMessage(prompt);
-            wrapUpText = wrapUp.response.text() || "";
-          } catch {
-            wrapUpText = "Based on your event details, here are my top talent recommendations:";
+            const responsePayload = {
+              type: "talent_results",
+              reply: recommendation,
+              data: { talents: availableTalents },
+              quickReplies,
+            };
+
+            return NextResponse.json(responsePayload);
           }
 
-          const quickReplies = item.result.availableTalents?.length > 0
-            ? [
-                ...item.result.availableTalents.slice(0, 3).map((t: any) => `Book ${t.name}`),
-                "See more options",
-                "Change event details",
-              ]
-            : ["Adjust budget", "Try different date", "Browse full roster"];
+          // 4. GET MY BOOKINGS -> Direct Bookings List Synthesis
+          if (item.name === "getMyBookings") {
+            if (!item.result.authenticated) {
+              return NextResponse.json({
+                type: "text",
+                reply: "Please log in to your client account so I can look up your active bookings and reservations.",
+                linkUrl: "/client/auth",
+                linkText: "Sign In",
+                quickReplies: ["Sign in", "Browse talents", "Help me book"],
+              });
+            }
 
-          return NextResponse.json({
-            type: "talent_results",
-            reply: wrapUpText,
-            data: { talents: item.result.availableTalents || [] },
-            quickReplies,
-          });
-        }
+            const bookings = item.result.bookings || [];
+            const wrapUpText = bookings.length > 0
+              ? `You have **${bookings.length}** booking${bookings.length === 1 ? "" : "s"} on file. Review the status and schedule below:`
+              : "You do not have any active bookings yet. I would be delighted to help you discover and book the perfect talent!";
 
-        // 4. GET MY BOOKINGS -> Returns Bookings List
-        if (item.name === "getMyBookings") {
-          if (!item.result.authenticated) {
             return NextResponse.json({
-              type: "text",
-              reply: "Please log in to your client account so I can look up your bookings.",
-              linkUrl: "/client/auth",
-              linkText: "Sign In",
-              quickReplies: ["Sign in", "Browse talents", "Help me book"],
+              type: "booking_status",
+              reply: wrapUpText,
+              data: { bookings },
+              quickReplies: ["Book a talent", "Browse roster", "Help me plan an event"],
             });
           }
 
-          let wrapUpText = "";
-          try {
-            const prompt = `[System Database Update]: Client has ${item.result.count} bookings: ${JSON.stringify(item.result.bookings)}. Summarize them concisely.`;
-            const wrapUp = await chat.sendMessage(prompt);
-            wrapUpText = wrapUp.response.text() || "";
-          } catch {
-            wrapUpText = item.result.bookings?.length > 0
-              ? "Here is the status of your current bookings:"
-              : "You don't have any active bookings yet. Let me help you find the perfect talent!";
-          }
+          // 5. GET TALENT RATE & AVAILABILITY -> Interactive Intake Widget Synthesis
+          if (item.name === "getTalentRateAndAvailability") {
+            const res = item.result;
+            if (res.talent) {
+              const t = res.talent;
 
-          return NextResponse.json({
-            type: "booking_status",
-            reply: wrapUpText,
-            data: { bookings: item.result.bookings || [] },
-            quickReplies: ["Book a talent", "Browse roster", "Help me plan an event"],
-          });
+              const responsePayload = {
+                type: "booking_intake",
+                reply: `I have prepared the reservation intake for **${t.name}**. Select your event details below to instantly generate your booking draft:`,
+                talent: {
+                  id: t.id,
+                  name: t.name,
+                  category: t.category,
+                  baseRate: t.baseRate,
+                  rating: t.rating || 5.0,
+                  imageUrl: t.images?.[0]?.url || t.user?.image || "",
+                },
+                initialData: {
+                  eventName: "Wedding Reception",
+                  eventDate: "",
+                  eventLocation: "BGC / Taguig",
+                },
+              };
+
+              return NextResponse.json(responsePayload);
+            }
+          }
         }
       }
 
-      // 5. OTHER TOOLS (e.g., getTalentRateAndAvailability):
-      // Feed results back to Gemini as structured context so Gemini produces
-      // the rich, conversational response with artist highlights and next questions!
-      const toolContextPrompt = executed
-        .map(
-          (t) =>
-            `[System Database Update]: Tool "${t.name}" returned: ${JSON.stringify(t.result)}. Present these highlights enthusiastically to the client and ask the necessary follow-up booking questions (date, venue, event type) so we can prepare their booking draft.`
-        )
-        .join("\n\n");
+      // ── Final Standard Text Turn ──────────────────────────────────────────
+      let replyText = "";
+      try {
+        replyText = currentResponse.response.text() || "";
+      } catch {
+        replyText = "I am at your service to assist with talent bookings or event planning. How can I help you today?";
+      }
 
-      currentResponse = await chat.sendMessage(toolContextPrompt);
+      const nav = detectNavigationLink(trimmedMessage, replyText);
+      const { cleanReply, quickReplies } = extractSmartQuickReplies(replyText, trimmedMessage);
+
+      const finalResponse = {
+        type: "text",
+        reply: cleanReply,
+        linkUrl: nav.linkUrl,
+        linkText: nav.linkText,
+        quickReplies,
+      };
+
+      // Cache generic FAQ / informational responses
+      if (queryCache.isCacheable(trimmedMessage, history.length)) {
+        queryCache.set(trimmedMessage, finalResponse);
+      }
+
+      return NextResponse.json(finalResponse);
+    } catch (error: any) {
+      const errMsg = error?.message || String(error);
+      console.warn(`[API Chat] Gemini attempt error on key ${activeKey.maskedKey}:`, errMsg);
+
+      // Check for rate limiting / quota exhaustion
+      const isRateLimit =
+        errMsg.includes("429") ||
+        errMsg.includes("quota") ||
+        errMsg.includes("RESOURCE_EXHAUSTED");
+
+      if (isRateLimit) {
+        // Quarantine this specific key for 5 minutes
+        keyPool.reportRateLimit(activeKey.key);
+
+        // Try to obtain another healthy key from the pool
+        const nextKey = keyPool.getNextApiKey();
+        if (nextKey && nextKey.key !== activeKey.key) {
+          activeKey = nextKey;
+          console.info(`[API Chat] Retrying request with failover key: ${activeKey.maskedKey}`);
+          continue; // Retry loop with the healthy key!
+        }
+      }
+
+      // If not a rate limit, or no alternate key is available, break to fallback
+      break;
     }
+  }
 
-    // ── Final Text Response ────────────────────────────────────────────
-    let replyText = "";
-    try {
-      replyText = currentResponse.response.text() || "";
-    } catch {
-      replyText = "I'm here to assist you with booking talents or managing your events. How can I help?";
-    }
-
-    const nav = detectNavigationLink(message, replyText);
-    const { cleanReply, quickReplies } = extractSmartQuickReplies(replyText, message);
-
+  // ── ZERO-DOWNTIME LOCAL FALLBACK ─────────────────────────────────────────
+  // Guaranteed response: handles search, booking drafts, and roster advice locally
+  try {
+    const fallback = await handleLocalConcierge(trimmedMessage, history, userId);
+    return NextResponse.json(fallback);
+  } catch (fallbackError) {
+    console.error("Local concierge fallback error:", fallbackError);
     return NextResponse.json({
       type: "text",
-      reply: cleanReply,
-      linkUrl: nav.linkUrl,
-      linkText: nav.linkText,
-      quickReplies,
+      reply: "I am ready to assist you with booking our premier talents or coordinating event entertainment. What type of celebration are you organizing?",
+      linkUrl: "/roster",
+      linkText: "View Talent Roster",
+      quickReplies: ["Book a Singer", "Recommend a Host", "Check My Bookings", "View Full Roster"],
     });
-  } catch (error: any) {
-    const errMsg = error?.message || String(error);
-    console.warn("Gemini API error (activating Local Concierge Engine fallback):", errMsg);
-
-    // Trip circuit breaker if quota exceeded or rate limited (avoid repeated 3-15s timeouts)
-    if (errMsg.includes("429") || errMsg.includes("quota") || errMsg.includes("RESOURCE_EXHAUSTED")) {
-      quotaExceededUntil = Date.now() + 5 * 60 * 1000; // 5 minute quiet period
-    }
-
-    // ── ZERO DOWNTIME FALLBACK ─────────────────────────────────────────
-    // If Gemini hits 429 Quota Exceeded, 503 Unavailable, or network issues,
-    // seamlessly handle the request via our local concierge engine!
-    try {
-      const fallback = await handleLocalConcierge(message, history, userId);
-      return NextResponse.json(fallback);
-    } catch (fallbackError) {
-      console.error("Local concierge fallback error:", fallbackError);
-      return NextResponse.json({
-        type: "text",
-        reply: "I am ready to assist you with booking talents or managing your events. What type of event are you planning?",
-        linkUrl: "/roster",
-        linkText: "View Talent Roster",
-        quickReplies: ["Book a Singer", "Recommend a Host", "Check My Bookings", "View Full Roster"],
-      });
-    }
   }
 }

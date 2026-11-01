@@ -13,6 +13,7 @@ import {
 
 // --- SERVER ACTIONS ---
 import { getTalentDashboardData } from "@/actions/talent-dashboard";
+import { toast } from "sonner";
 
 // --- ANIMATION VARIANTS ---
 const container: Variants = { 
@@ -55,17 +56,30 @@ export default function TalentDashboard() {
 
   const [isLoading, setIsLoading] = useState(true);
   const [dashboardData, setDashboardData] = useState<any>(null);
+  const [fetchError, setFetchError] = useState(false);
 
-  useEffect(() => {
-    async function loadDashboard() {
-      if (!userId) return;
-      setIsLoading(true);
+  const loadDashboard = async () => {
+    if (!userId) return;
+    setIsLoading(true);
+    setFetchError(false);
+    try {
       const res = await getTalentDashboardData(userId);
       if (res.success && res.data) {
         setDashboardData(res.data);
+      } else {
+        setFetchError(true);
+        toast.error("Failed to load talent metrics.");
       }
+    } catch (err) {
+      console.error("Talent dashboard load error:", err);
+      setFetchError(true);
+      toast.error("Failed to load talent metrics.");
+    } finally {
       setIsLoading(false);
     }
+  };
+
+  useEffect(() => {
     loadDashboard();
   }, [userId]);
 
@@ -132,6 +146,24 @@ export default function TalentDashboard() {
       {isLoading && (
         <div className="absolute inset-0 z-50 flex items-center justify-center bg-white/50 dark:bg-midnight/50 backdrop-blur-sm rounded-[2.5rem] min-h-[500px]">
           <Loader2 className="w-8 h-8 text-amber-500 animate-spin" />
+        </div>
+      )}
+
+      {fetchError && (
+        <div className="col-span-full p-4 sm:p-5 rounded-2xl bg-rose-500/10 border border-rose-500/20 flex flex-col sm:flex-row items-center justify-between gap-4 text-rose-600 dark:text-rose-400">
+          <div className="flex items-center gap-3">
+            <AlertCircle className="w-5 h-5 shrink-0" />
+            <div>
+              <p className="text-xs sm:text-sm font-bold">Failed to load talent metrics & activities.</p>
+              <p className="text-[10px] text-rose-500/80">Could not connect to talent records.</p>
+            </div>
+          </div>
+          <button
+            onClick={() => loadDashboard()}
+            className="w-full sm:w-auto px-4 py-2 rounded-xl bg-rose-500 text-white font-black uppercase text-[10px] tracking-wider hover:bg-rose-600 transition-all cursor-pointer"
+          >
+            Retry Connection
+          </button>
         </div>
       )}
 

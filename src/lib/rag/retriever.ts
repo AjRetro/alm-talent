@@ -259,27 +259,36 @@ export async function retrieveContext(
     }),
   );
 
-  // ── 2. Semantic search (if API key available) ──────────
-
+  // ── 2. Semantic search (if API key available & query warrants deep search) ──────────
   let semanticAvailable = false;
-  try {
-    const knowledgeEmbeddings = await getKnowledgeEmbeddings();
-    if (knowledgeEmbeddings) {
-      const queryEmbedding = await getEmbedding(query);
-      semanticAvailable = true;
+  const isComplexQuery = query.length >= 15 && queryTokens.length >= 2;
 
-      for (const scored of scoredDocs) {
-        const cached = knowledgeEmbeddings.find((e) => e.id === scored.doc.id);
-        if (cached) {
-          scored.semanticScore = cosineSimilarity(
-            queryEmbedding,
-            cached.embedding,
-          );
+  if (isComplexQuery) {
+    try {
+      const knowledgeEmbeddings = await getKnowledgeEmbeddings();
+      if (knowledgeEmbeddings) {
+        // Enforce 1000ms strict timeout to prevent sluggish response on slow embedding endpoints
+        const queryEmbedding = await Promise.race([
+          getEmbedding(query),
+          new Promise<never>((_, reject) =>
+            setTimeout(() => reject(new Error("Embedding timed out")), 1000)
+          ),
+        ]);
+        semanticAvailable = true;
+
+        for (const scored of scoredDocs) {
+          const cached = knowledgeEmbeddings.find((e) => e.id === scored.doc.id);
+          if (cached) {
+            scored.semanticScore = cosineSimilarity(
+              queryEmbedding,
+              cached.embedding,
+            );
+          }
         }
       }
+    } catch {
+      // Semantic search unavailable or timed out — continue swiftly with keyword-only
     }
-  } catch {
-    // Semantic search unavailable — continue with keyword-only
   }
 
   // ── Combine scores ─────────────────────────────────────

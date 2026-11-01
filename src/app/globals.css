@@ -228,6 +228,10 @@
   }
 }
 
+@utility animate-gradient-xy {
+  animation: gradient-xy 6s ease infinite;
+}
+
 @keyframes shine {
   0% {
     transform: translateX(-100%) skewX(-15deg);

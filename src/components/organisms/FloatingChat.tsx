@@ -21,6 +21,7 @@ import {
   Star,
   Zap,
   RotateCcw,
+  User,
 } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
@@ -31,6 +32,10 @@ import { getClientChatRooms, sendClientMessage } from "@/actions/client-messages
 import { executeChatBooking } from "@/actions/chat-booking";
 import { UploadButton } from "@/utils/uploadthing";
 import FormattedMessage from "@/components/atoms/FormattedMessage";
+import { BookingIntakeCard, BookingIntakeTalent, BookingIntakeInitialData } from "./BookingIntakeCard";
+import { TalentProfileModal } from "./TalentProfileModal";
+import { BookingStepProgress } from "@/components/molecules/BookingStepProgress";
+import { AiMessageSkeletonLoader, RoomsListSkeletonLoader } from "@/components/molecules/ChatSkeletonLoaders";
 
 // --- Message Discriminated Union Types ---
 export type TextMessage = {
@@ -104,6 +109,14 @@ export type BookingStatusItem = {
   status: string;
 };
 
+export type BookingIntakeMessage = {
+  role: "bot";
+  type: "booking_intake";
+  text?: string;
+  talent: BookingIntakeTalent;
+  initialData?: BookingIntakeInitialData;
+};
+
 export type BookingStatusMessage = {
   role: "bot";
   type: "booking_status";
@@ -115,16 +128,17 @@ export type BookingStatusMessage = {
 export type Message =
   | TextMessage
   | TalentResultsMessage
+  | BookingIntakeMessage
   | BookingDraftMessage
   | BookingSuccessMessage
   | BookingStatusMessage;
 
 const RECOMMENDED_QUESTIONS = [
-  "Book a Singer for my event",
-  "Recommend entertainment",
-  "Help me plan my event",
-  "Check my bookings",
-  "View the talent roster",
+  "Recommend Singer & Host for a Wedding",
+  "Find Top-Rated DJs for a High-Energy Party",
+  "Corporate Gala Entertainment Package",
+  "Browse verified artists under ₱25,000",
+  "Check talent availability for this weekend",
 ];
 
 const DEFAULT_MESSAGE: TextMessage = {
@@ -132,11 +146,11 @@ const DEFAULT_MESSAGE: TextMessage = {
   type: "text",
   text: "Hello! I'm your ALM Concierge — your personal talent booking assistant. I can recommend the perfect entertainment for your event, check availability and rates, and handle your booking from start to finish.\n\nHow may I assist you today?",
   quickReplies: [
-    "Book a Singer",
-    "Plan my event",
-    "Recommend a Host",
-    "Browse all talents",
-    "Check my bookings",
+    "Wedding Singer & Host",
+    "High-Energy DJs",
+    "Artists under ₱25,000",
+    "Check My Bookings",
+    "Browse Full Roster",
   ],
 };
 
@@ -151,11 +165,13 @@ export default function FloatingChat() {
   const [isLoading, setIsLoading] = useState(false);
   const [bookingInProgress, setBookingInProgress] = useState<string | null>(null);
   const [showAuthGateForDraft, setShowAuthGateForDraft] = useState<BookingDraft | null>(null);
+  const [inspectingTalentId, setInspectingTalentId] = useState<string | null>(null);
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   // Talent Chat State
   const [clientRooms, setClientRooms] = useState<any[]>([]);
+  const [isLoadingRooms, setIsLoadingRooms] = useState(false);
   const [selectedRoomId, setSelectedRoomId] = useState<string | null>(null);
   const [talentMessageText, setTalentMessageText] = useState("");
   const [isSendingTalent, setIsSendingTalent] = useState(false);
@@ -165,9 +181,14 @@ export default function FloatingChat() {
     if (status !== "authenticated") return;
     const userId = (session?.user as any)?.id;
     if (!userId) return;
-    const res = await getClientChatRooms(userId);
-    if (res.success && res.data) {
-      setClientRooms(res.data);
+    if (!background) setIsLoadingRooms(true);
+    try {
+      const res = await getClientChatRooms(userId);
+      if (res.success && res.data) {
+        setClientRooms(res.data);
+      }
+    } finally {
+      if (!background) setIsLoadingRooms(false);
     }
   };
 
@@ -234,9 +255,94 @@ export default function FloatingChat() {
     } catch {}
   };
 
+  const handleOpenBookingIntake = (talent: BookingIntakeTalent) => {
+    const intakeMsg: BookingIntakeMessage = {
+      role: "bot",
+      type: "booking_intake",
+      text: `Select your event details for **${talent.name}** to instantly prepare your reservation:`,
+      talent: {
+        id: talent.id,
+        name: talent.name,
+        category: talent.category,
+        baseRate: talent.baseRate,
+        imageUrl: talent.imageUrl,
+        rating: talent.rating,
+      },
+      initialData: {
+        eventName: "Wedding Reception",
+        eventDate: "",
+        eventLocation: "BGC / Taguig",
+      },
+    };
+    saveMessages([...messages, intakeMsg]);
+  };
+
+  const handleIntakeSubmit = (
+    draft: {
+      talentId: string;
+      talentName: string;
+      category: string;
+      baseRate: number;
+      imageUrl?: string;
+      eventName: string;
+      eventDate: string;
+      eventLocation: string;
+      description: string;
+    },
+    replaceIndex?: number
+  ) => {
+    const draftMsg: BookingDraftMessage = {
+      role: "bot",
+      type: "booking_draft",
+      text: `I have prepared the official booking summary for **${draft.talentName}**! Please review the event details below and confirm to submit your request:`,
+      draft: {
+        talentId: draft.talentId,
+        talentName: draft.talentName,
+        category: draft.category,
+        baseRate: draft.baseRate,
+        imageUrl: draft.imageUrl,
+        eventName: draft.eventName,
+        eventDate: draft.eventDate,
+        eventLocation: draft.eventLocation,
+        description: draft.description,
+      },
+      quickReplies: ["Confirm Booking Request", "Add Special Requests", "Change Event Details"],
+    };
+
+    if (typeof replaceIndex === "number" && replaceIndex >= 0) {
+      const next = [...messages];
+      next[replaceIndex] = draftMsg;
+      saveMessages(next);
+    } else {
+      saveMessages([...messages, draftMsg]);
+    }
+  };
+
   const handleSendMessage = async (textToSubmit: string = input) => {
     const text = textToSubmit.trim();
     if (!text || isLoading) return;
+
+    // Fast-path: Check if client tapped "Book [Talent Name]" chip
+    const bookMatch = text.match(/^book\s+(.+)$/i);
+    if (bookMatch) {
+      const targetName = bookMatch[1].trim().toLowerCase();
+      // Scan previous talent result cards in conversation
+      for (let i = messages.length - 1; i >= 0; i--) {
+        const m = messages[i];
+        if (m.type === "talent_results" && m.talents) {
+          const found = m.talents.find(
+            (t) =>
+              t.name.toLowerCase() === targetName ||
+              t.name.toLowerCase().includes(targetName)
+          );
+          if (found) {
+            handleOpenBookingIntake(found);
+            setInput("");
+            return;
+          }
+        }
+      }
+    }
 
     const userMessage: TextMessage = { role: "user", type: "text", text };
     const updatedMessages: Message[] = [...messages, userMessage];
@@ -256,6 +362,7 @@ export default function FloatingChat() {
         }));
 
       const userId = (session?.user as any)?.id || null;
+      const userName = (session?.user as any)?.name || undefined;
 
       const response = await fetch("/api/chat", {
         method: "POST",
@@ -264,6 +371,7 @@ export default function FloatingChat() {
           message: text,
           history,
           userId,
+          userName,
         }),
       });
 
@@ -282,6 +390,14 @@ export default function FloatingChat() {
           text: data.reply || "Here are matching talents from our roster:",
           talents: data.data.talents,
           quickReplies: data.quickReplies,
+        };
+      } else if (data.type === "booking_intake" && data.talent) {
+        botMessage = {
+          role: "bot",
+          type: "booking_intake",
+          text: data.reply || `Please select your event details for **${data.talent.name}**:`,
+          talent: data.talent,
+          initialData: data.initialData,
         };
       } else if (data.type === "booking_draft" && data.data?.draft) {
         botMessage = {
@@ -480,7 +596,7 @@ export default function FloatingChat() {
             animate="visible"
             exit="exit"
             style={{ transformOrigin: "bottom right" }}
-            className="pointer-events-auto mb-3 sm:mb-4 flex flex-col overflow-hidden rounded-[2rem] bg-white/95 dark:bg-[#121215]/95 backdrop-blur-xl shadow-[0_20px_60px_-15px_rgba(0,0,0,0.3)] dark:shadow-[0_20px_60px_-15px_rgba(0,0,0,0.8)] border border-black/10 dark:border-white/10 w-[calc(100vw-2rem)] sm:w-[410px] max-w-[430px] h-[calc(100dvh-5.5rem)] sm:h-[min(640px,calc(100dvh-7.5rem))] max-h-[640px]"
+            className="pointer-events-auto mb-3 sm:mb-4 flex flex-col overflow-hidden rounded-[2rem] bg-white/95 dark:bg-[#121215]/95 backdrop-blur-xl shadow-[0_20px_60px_-15px_rgba(0,0,0,0.3)] dark:shadow-[0_20px_60px_-15px_rgba(0,0,0,0.8)] border border-black/10 dark:border-white/10 w-[calc(100vw-2rem)] sm:w-[410px] max-w-[430px] h-[calc(100dvh-5.5rem)] sm:h-[min(640px,calc(100dvh-7.5rem))] max-h-[640px] relative transform-gpu will-change-transform"
           >
             {/* Header */}
             <div className="shrink-0 flex flex-col bg-midnight dark:bg-[#09090b] text-white px-4 pt-4 pb-3 sm:px-5 sm:pt-5 border-b border-white/5">
@@ -638,16 +754,22 @@ export default function FloatingChat() {
                                         </p>
                                       </div>
                                     </div>
-                                    <button
-                                      onClick={() =>
-                                        handleSendMessage(
-                                          `I want to book ${t.name}. Please check their availability and help me draft a booking.`
-                                        )
-                                      }
-                                      className="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[9px] font-black uppercase tracking-wider hover:scale-105 transition shrink-0 shadow-sm"
-                                    >
-                                      Book →
-                                    </button>
+                                    <div className="flex items-center gap-1.5 shrink-0">
+                                      <button
+                                        type="button"
+                                        onClick={() => setInspectingTalentId(t.name)}
+                                        className="px-2 py-1.5 rounded-lg bg-black/5 dark:bg-white/10 text-midnight dark:text-frost text-[9px] font-black uppercase tracking-wider hover:bg-black/10 dark:hover:bg-white/20 transition flex items-center gap-1"
+                                        title="View artist bio, photos and reviews"
+                                      >
+                                        <User size={10} /> Profile
+                                      </button>
+                                      <button
+                                        onClick={() => handleOpenBookingIntake(t)}
+                                        className="px-2.5 py-1.5 rounded-lg bg-gradient-to-r from-amber-500 to-orange-500 text-midnight text-[9px] font-black uppercase tracking-wider hover:scale-105 transition shrink-0 shadow-sm"
+                                      >
+                                        Book →
+                                      </button>
+                                    </div>
                                   </div>
                                 ))}
                               </div>
@@ -669,9 +791,29 @@ export default function FloatingChat() {
                             </div>
                           )}
 
+                          {/* 2.5 BOOKING INTAKE INTERACTIVE MICRO-FORM */}
+                          {msg.type === "booking_intake" && (
+                            <div className="w-full space-y-2">
+                              {msg.text && (
+                                <div className="rounded-2xl px-4 py-2.5 text-xs bg-white dark:bg-white/5 text-midnight dark:text-frost border border-black/5 dark:border-white/10 shadow-sm rounded-bl-sm">
+                                  <FormattedMessage content={msg.text} />
+                                </div>
+                              )}
+                              <BookingIntakeCard
+                                talent={msg.talent}
+                                initialData={msg.initialData}
+                                onSubmit={(draft) => handleIntakeSubmit(draft, idx)}
+                                onViewProfile={(t) => setInspectingTalentId(t.name)}
+                              />
+                            </div>
+                          )}
+
                           {/* 3. BOOKING DRAFT INTERACTIVE CARD */}
                           {msg.type === "booking_draft" && (
-                            <div className="rounded-2xl p-4 sm:p-5 bg-white dark:bg-white/5 border-2 border-emerald-500/30 dark:border-emerald-400/30 shadow-md rounded-bl-sm space-y-4">
+                            <div className="rounded-2xl p-4 sm:p-5 bg-white dark:bg-white/5 border-2 border-emerald-500/30 dark:border-emerald-400/30 shadow-md rounded-bl-sm space-y-3.5">
+                              {/* Step Progress Indicator (Step 2: Review Draft) */}
+                              <BookingStepProgress currentStep={2} />
+
                               <div className="flex items-center justify-between border-b border-black/5 dark:border-white/10 pb-2.5">
                                 <div className="flex items-center gap-2">
                                   <div className="w-6 h-6 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
@@ -703,7 +845,16 @@ export default function FloatingChat() {
                                 )}
                                 <div>
                                   <p className="text-sm font-black text-midnight dark:text-frost">{msg.draft.talentName}</p>
-                                  <p className="text-[10px] font-bold text-carbon dark:text-chrome uppercase tracking-wider">{msg.draft.category}</p>
+                                  <div className="flex items-center gap-2 mt-0.5">
+                                    <span className="text-[10px] font-bold text-carbon dark:text-chrome uppercase tracking-wider">{msg.draft.category}</span>
+                                    <button
+                                      type="button"
+                                      onClick={() => setInspectingTalentId(msg.draft.talentName)}
+                                      className="text-[9px] font-black uppercase tracking-wider text-amber-600 dark:text-amber-400 hover:underline flex items-center gap-0.5"
+                                    >
+                                      <User size={9} /> View Profile
+                                    </button>
+                                  </div>
                                 </div>
                               </div>
 
@@ -771,6 +922,9 @@ export default function FloatingChat() {
                           {/* 4. BOOKING SUCCESS CONFIRMATION CARD */}
                           {msg.type === "booking_success" && (
                             <div className="rounded-2xl p-4 sm:p-5 bg-gradient-to-br from-emerald-500/10 via-transparent to-teal-500/10 border border-emerald-500/30 rounded-bl-sm space-y-3.5">
+                              {/* Step Progress Indicator (Step 3: Confirmed & Escrow) */}
+                              <BookingStepProgress currentStep={3} />
+
                               <div className="flex items-center gap-2.5">
                                 <div className="w-8 h-8 rounded-full bg-emerald-500 text-white flex items-center justify-center shrink-0 shadow-md">
                                   <CheckCircle2 size={18} />
@@ -879,15 +1033,10 @@ export default function FloatingChat() {
                     </div>
                   ))}
 
-                  {/* LOADING ANIMATION */}
+                  {/* AI CONCIERGE SKELETON LOADER */}
                   {isLoading && (
                     <div className="flex justify-start">
-                      <div className="max-w-[85%] rounded-2xl bg-white dark:bg-white/5 border border-black/5 dark:border-white/10 shadow-sm rounded-bl-sm px-5 py-4 text-sm text-carbon dark:text-chrome flex gap-1.5 items-center">
-                        <motion.div animate={{ y: [0, -5, 0] }} transition={{ repeat: Infinity, duration: 0.6, delay: 0 }} className="w-1.5 h-1.5 bg-emerald-500 rounded-full" />
-                        <motion.div animate={{ y: [0, -5, 0] }} transition={{ repeat: Infinity, duration: 0.6, delay: 0.2 }} className="w-1.5 h-1.5 bg-emerald-500 rounded-full" />
-                        <motion.div animate={{ y: [0, -5, 0] }} transition={{ repeat: Infinity, duration: 0.6, delay: 0.4 }} className="w-1.5 h-1.5 bg-emerald-500 rounded-full" />
-                        <span className="ml-2 text-[10px] font-bold text-carbon dark:text-chrome">Thinking...</span>
-                      </div>
+                      <AiMessageSkeletonLoader />
                     </div>
                   )}
 
@@ -980,7 +1129,9 @@ export default function FloatingChat() {
                     </div>
 
                     <div className="space-y-2.5">
-                      {clientRooms.length === 0 ? (
+                      {isLoadingRooms ? (
+                        <RoomsListSkeletonLoader />
+                      ) : clientRooms.length === 0 ? (
                         <div className="p-8 text-center border border-dashed border-black/10 dark:border-white/10 rounded-2xl bg-white/50 dark:bg-white/5">
                           <Users size={24} className="mx-auto text-carbon dark:text-chrome mb-2 opacity-50" />
                           <p className="text-xs font-bold text-midnight dark:text-frost mb-1">No Active Connections</p>
@@ -1128,6 +1279,17 @@ export default function FloatingChat() {
                 )}
               </div>
             )}
+
+            {/* In-Chat Talent Profile Quick-View Sheet */}
+            <TalentProfileModal
+              talentIdentifier={inspectingTalentId}
+              isOpen={!!inspectingTalentId}
+              onClose={() => setInspectingTalentId(null)}
+              onBookTalent={(t) => {
+                setInspectingTalentId(null);
+                handleOpenBookingIntake(t);
+              }}
+            />
           </motion.div>
         )}
       </AnimatePresence>

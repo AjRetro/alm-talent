@@ -133,7 +133,7 @@ export default function PartnerPortalPage() {
     return (
       <div className="min-h-screen bg-[#fafafa] flex items-center justify-center">
         <div className="fixed inset-0 z-[-1]"><AnimatedBackground /></div>
-        <Loader2 className="w-8 h-8 text-white animate-spin" />
+        <Loader2 className="w-8 h-8 text-midnight dark:text-white animate-spin" />
       </div>
     );
   }
