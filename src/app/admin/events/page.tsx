@@ -5,10 +5,10 @@ import { useState, useEffect, useMemo } from "react";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence, Variants } from "framer-motion";
-import { 
-  Calendar as CalendarIcon, MapPin, Clock, Users, Plus, X, 
+import {
+  Calendar as CalendarIcon, MapPin, Clock, Users, Plus, X,
   ChevronLeft, ChevronRight, AtSign, CheckCircle2,
-  ShieldAlert, Sparkles, Send, LayoutList, Loader2, Pencil, Trash2, Download
+  ShieldAlert, Sparkles, Send, LayoutList, Loader2, Pencil, Trash2, Download, AlertCircle
 } from "lucide-react";
 import { ModuleHeader } from "@/components/organisms/ModuleHeader";
 import { exportToCSV } from "@/lib/export-utils";
@@ -34,7 +34,7 @@ type CalendarEvent = {
   involved: Participant[];
   rawDate: Date;
   createdBy: string;
-  creatorName: string; 
+  creatorName: string;
 };
 
 // --- ANIMATION VARIANTS ---
@@ -68,7 +68,7 @@ export default function MasterCalendarPage() {
   const today = new Date();
   const [currentDate, setCurrentDate] = useState(new Date(today.getFullYear(), today.getMonth(), 1));
   const [selectedDay, setSelectedDay] = useState<number | null>(today.getDate());
-  
+
   const [dbEvents, setDbEvents] = useState<CalendarEvent[]>([]);
   const [isLoading, setIsLoading] = useState(false);
 
@@ -76,7 +76,7 @@ export default function MasterCalendarPage() {
   const [isDrafting, setIsDrafting] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [editingEventId, setEditingEventId] = useState<string | null>(null);
-  
+
   const [formData, setFormData] = useState({
     name: "",
     location: "",
@@ -87,7 +87,7 @@ export default function MasterCalendarPage() {
   });
 
   const [tagInput, setTagInput] = useState("");
-  const [tags, setTags] = useState<{id: string, type: "direct" | "role", value: string, img?: string}[]>([]);
+  const [tags, setTags] = useState<{ id: string, type: "direct" | "role", value: string, img?: string }[]>([]);
   const [showSuggestions, setShowSuggestions] = useState(false);
   const [suggestionQuery, setSuggestionQuery] = useState("");
   const [availableSuggestions, setAvailableSuggestions] = useState<any[]>([]);
@@ -103,7 +103,7 @@ export default function MasterCalendarPage() {
           value: user.name,
           img: user.image || "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=50&q=80"
         }));
-        
+
         const defaultRoles = [
           { id: "r1", type: "role", value: "singer" },
           { id: "r2", type: "role", value: "host" },
@@ -127,7 +127,7 @@ export default function MasterCalendarPage() {
   const year = currentDate.getFullYear();
   const month = currentDate.getMonth();
   const daysInMonth = new Date(year, month + 1, 0).getDate();
-  const firstDayOfMonth = new Date(year, month, 1).getDay(); 
+  const firstDayOfMonth = new Date(year, month, 1).getDay();
   const daysArray = Array.from({ length: daysInMonth }, (_, i) => i + 1);
   const monthName = currentDate.toLocaleString('default', { month: 'long' });
 
@@ -142,25 +142,28 @@ export default function MasterCalendarPage() {
   }, [dbEvents]);
 
   // --- DATA FETCHING ---
+  const [fetchError, setFetchError] = useState(false);
+
   useEffect(() => {
     fetchMonthEvents();
   }, [currentDate]);
 
   const fetchMonthEvents = async () => {
     setIsLoading(true);
+    setFetchError(false);
     try {
       const res = await getEvents(month, year);
       if (res.success && res.data) {
         const mappedEvents: CalendarEvent[] = res.data.map((evt: any) => {
           const involved: Participant[] = [];
-          
+
           if (evt.bookings) {
             evt.bookings.forEach((b: any) => {
-              involved.push({ 
+              involved.push({
                 id: b.talent?.userId,
-                type: "talent", 
+                type: "talent",
                 name: b.talent?.user?.name || "Unknown Talent",
-                img: b.talent?.user?.image 
+                img: b.talent?.user?.image
               });
             });
           }
@@ -184,9 +187,14 @@ export default function MasterCalendarPage() {
           };
         });
         setDbEvents(mappedEvents);
+      } else {
+        setFetchError(true);
+        toast.error("Failed to load calendar events.");
       }
     } catch (error) {
       console.error("Failed to fetch events from DB:", error);
+      setFetchError(true);
+      toast.error("Failed to load calendar events.");
     } finally {
       setIsLoading(false);
     }
@@ -241,7 +249,7 @@ export default function MasterCalendarPage() {
   // Setup Draft Modal for Editing
   const handleEditEvent = (evt: CalendarEvent) => {
     setEditingEventId(evt.id);
-    
+
     // Format dates for inputs (YYYY-MM-DD and HH:MM)
     const tzOffset = evt.rawDate.getTimezoneOffset() * 60000;
     const localISOTime = (new Date(evt.rawDate.getTime() - tzOffset)).toISOString().slice(0, -1);
@@ -287,7 +295,7 @@ export default function MasterCalendarPage() {
       } else {
         res = await createEvent({ ...formData, tags }, activeUserId);
       }
-      
+
       if (res.success) {
         await fetchMonthEvents();
         setIsDrafting(false);
@@ -331,14 +339,14 @@ export default function MasterCalendarPage() {
             <h3 className="text-[10px] font-black text-carbon dark:text-white/60 uppercase tracking-widest">Day Schedule</h3>
           </div>
           <h2 className="text-xl sm:text-2xl font-black text-midnight dark:text-white tracking-tight">
-            {selectedDay ? `${monthName.substring(0,3)} ${selectedDay}, ${year}` : "Select a Date"}
+            {selectedDay ? `${monthName.substring(0, 3)} ${selectedDay}, ${year}` : "Select a Date"}
           </h2>
         </div>
         <span className="px-2.5 py-1 rounded-full text-[9px] font-black uppercase tracking-wider bg-violet-50 dark:bg-violet-500/10 text-violet-700 dark:text-violet-300 border border-violet-200 dark:border-violet-500/20">
           {selectedDay && eventsByDay[selectedDay.toString()] ? `${eventsByDay[selectedDay.toString()].length} ${eventsByDay[selectedDay.toString()].length === 1 ? 'Event' : 'Events'}` : '0 Events'}
         </span>
       </div>
-      
+
       <div className="flex-1 p-3.5 sm:p-5 overflow-y-auto custom-scrollbar space-y-3 bg-black/[0.02]">
         {selectedDay && eventsByDay[selectedDay.toString()] && eventsByDay[selectedDay.toString()].length > 0 ? (
           eventsByDay[selectedDay.toString()].map(evt => {
@@ -349,10 +357,9 @@ export default function MasterCalendarPage() {
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2 mb-1">
-                      <span className={`inline-flex px-2 py-0.5 rounded-md text-[8.5px] font-black uppercase tracking-wider ${
-                        evt.status === "confirmed" ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300" :
-                        "bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300"
-                      }`}>
+                      <span className={`inline-flex px-2 py-0.5 rounded-md text-[8.5px] font-black uppercase tracking-wider ${evt.status === "confirmed" ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300" :
+                          "bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300"
+                        }`}>
                         {evt.status === "confirmed" ? "Confirmed" : "Bidding Call"}
                       </span>
                       <span className="text-[10px] font-bold text-violet-600 dark:text-violet-400">{evt.time}</span>
@@ -403,13 +410,19 @@ export default function MasterCalendarPage() {
 
   return (
     <motion.div variants={container} initial="hidden" animate="show" className="flex flex-col gap-6 relative pb-10">
-      
+
       {/* =========================================
           HEADER 
           ========================================= */}
-      <ModuleHeader 
+      <ModuleHeader
         icon={<CalendarIcon className="w-5 h-5" />}
         title="Master Calendar"
+        breadcrumb="Operations"
+        badge={
+          <span className="px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-violet-500/10 text-violet-600 dark:text-violet-400 border border-violet-500/20">
+            {dbEvents.length} Events
+          </span>
+        }
         gradientFrom="from-violet-500"
         gradientTo="to-purple-600"
         shadowColor="shadow-violet-500/20"
@@ -417,15 +430,15 @@ export default function MasterCalendarPage() {
           <div className="flex flex-wrap items-center gap-2.5 w-full sm:w-auto">
             <button
               onClick={handleExportEvents}
-              className="flex-1 sm:flex-none px-4 py-3 rounded-xl bg-white dark:bg-midnight/60 border border-black/10 dark:border-white/10 text-midnight dark:text-white text-[10px] font-black uppercase tracking-widest hover:bg-black/5 dark:hover:bg-white/5 transition-all flex items-center justify-center gap-2 shadow-sm"
+              className="flex-1 sm:flex-none min-h-[44px] px-4 py-3 rounded-xl bg-white dark:bg-midnight/60 border border-black/10 dark:border-white/10 text-midnight dark:text-white text-[10px] font-black uppercase tracking-widest hover:bg-black/5 dark:hover:bg-white/5 transition-all flex items-center justify-center gap-2 shadow-sm"
               title="Export Events to CSV"
             >
               <Download className="w-4 h-4 text-violet-500" />
               <span>Export CSV</span>
             </button>
-            <button 
-              onClick={handleCreateNew} 
-              className="flex-1 sm:flex-none bg-midnight text-white px-5 py-3 rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-carbon hover:scale-[1.02] active:scale-[0.98] transition-all shadow-xl shadow-midnight/20 flex items-center justify-center gap-2"
+            <button
+              onClick={handleCreateNew}
+              className="flex-1 sm:flex-none min-h-[44px] bg-midnight text-white px-5 py-3 rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-carbon hover:scale-[1.02] active:scale-[0.98] transition-all shadow-xl shadow-midnight/20 flex items-center justify-center gap-2"
             >
               <Plus className="w-4 h-4" /> Draft Event
             </button>
@@ -433,14 +446,32 @@ export default function MasterCalendarPage() {
         }
       />
 
+      {fetchError && (
+        <div className="p-4 sm:p-5 rounded-2xl bg-rose-500/10 border border-rose-500/20 flex flex-col sm:flex-row items-center justify-between gap-4 text-rose-600 dark:text-rose-400">
+          <div className="flex items-center gap-3">
+            <AlertCircle className="w-5 h-5 shrink-0" />
+            <div>
+              <p className="text-xs sm:text-sm font-bold">Failed to load calendar events.</p>
+              <p className="text-[10px] text-rose-500/80">Could not retrieve event schedule from database.</p>
+            </div>
+          </div>
+          <button
+            onClick={() => fetchMonthEvents()}
+            className="w-full sm:w-auto px-4 py-2 rounded-xl bg-rose-500 text-white font-black uppercase text-[10px] tracking-wider hover:bg-rose-600 transition-all cursor-pointer"
+          >
+            Retry Sync
+          </button>
+        </div>
+      )}
+
       {/* =========================================
           CALENDAR LAYOUT
           ========================================= */}
       <div className="flex flex-col xl:flex-row gap-6 min-h-0 xl:h-[calc(100vh-220px)]">
-        
+
         {/* LEFT: CALENDAR GRID */}
-        <motion.div variants={item} className="flex-1 bg-white/90 dark:bg-midnight/60 backdrop-blur-xl rounded-2xl sm:rounded-[2.5rem] border border-black/10 dark:border-white/5 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none p-3.5 sm:p-6 md:p-8 flex flex-col overflow-hidden relative">
-          
+        <motion.div variants={item} className="flex-1 bg-white/90 dark:bg-midnight/60 backdrop-blur-xl rounded-[1.5rem] sm:rounded-[2rem] border border-black/10 dark:border-white/5 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none p-3.5 sm:p-6 md:p-8 flex flex-col overflow-hidden relative">
+
           {isLoading && (
             <div className="absolute inset-0 bg-white/60 dark:bg-midnight/80 backdrop-blur-sm z-20 flex items-center justify-center">
               <Loader2 className="w-8 h-8 text-violet-500 animate-spin" />
@@ -454,7 +485,7 @@ export default function MasterCalendarPage() {
                 <h3 className="text-lg sm:text-2xl font-black text-midnight dark:text-white tracking-tight truncate">
                   {monthName} <span className="font-extrabold text-carbon/60 dark:text-white/40">{year}</span>
                 </h3>
-                <button 
+                <button
                   onClick={() => {
                     const now = new Date();
                     setCurrentDate(new Date(now.getFullYear(), now.getMonth(), 1));
@@ -467,16 +498,16 @@ export default function MasterCalendarPage() {
               </div>
 
               <div className="flex items-center gap-1.5 shrink-0">
-                <button 
-                  onClick={prevMonth} 
-                  aria-label="Previous month" 
+                <button
+                  onClick={prevMonth}
+                  aria-label="Previous month"
                   className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-midnight dark:text-white flex items-center justify-center transition-all active:scale-95 border border-black/5 dark:border-white/5"
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
-                <button 
-                  onClick={nextMonth} 
-                  aria-label="Next month" 
+                <button
+                  onClick={nextMonth}
+                  aria-label="Next month"
                   className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-midnight dark:text-white flex items-center justify-center transition-all active:scale-95 border border-black/5 dark:border-white/5"
                 >
                   <ChevronRight className="w-4 h-4" />
@@ -514,7 +545,7 @@ export default function MasterCalendarPage() {
             {Array.from({ length: firstDayOfMonth }).map((_, i) => (
               <div key={`blank-${i}`} className="aspect-square md:aspect-auto md:min-h-[105px] rounded-xl sm:rounded-2xl bg-black/[0.015] dark:bg-white/[0.015] border border-black/5 dark:border-white/5 opacity-40" />
             ))}
-            
+
             {daysArray.map(dayNum => {
               const dayStr = dayNum.toString();
               const hasEvents = eventsByDay[dayStr];
@@ -522,25 +553,23 @@ export default function MasterCalendarPage() {
               const isToday = today.getDate() === dayNum && today.getMonth() === month && today.getFullYear() === year;
 
               return (
-                <div 
+                <div
                   key={dayNum}
                   onClick={() => setSelectedDay(dayNum)}
-                  className={`aspect-square md:aspect-auto md:min-h-[105px] rounded-xl sm:rounded-2xl p-1 sm:p-2 md:p-3 flex flex-col justify-between cursor-pointer transition-all duration-200 border overflow-hidden ${
-                    isSelected 
-                      ? "bg-violet-600 text-white border-violet-600 shadow-md shadow-violet-500/25 scale-[0.98]" 
+                  className={`aspect-square md:aspect-auto md:min-h-[105px] rounded-xl sm:rounded-2xl p-1 sm:p-2 md:p-3 flex flex-col justify-between cursor-pointer transition-all duration-200 border overflow-hidden ${isSelected
+                      ? "bg-violet-600 text-white border-violet-600 shadow-md shadow-violet-500/25 scale-[0.98]"
                       : isToday
-                      ? "bg-violet-50/50 dark:bg-violet-500/10 border-violet-300 dark:border-violet-500/40 shadow-sm"
-                      : "bg-white dark:bg-midnight/40 border-black/10 dark:border-white/5 hover:border-violet-300 hover:shadow-sm"
-                  }`}
+                        ? "bg-violet-50/50 dark:bg-violet-500/10 border-violet-300 dark:border-violet-500/40 shadow-sm"
+                        : "bg-white dark:bg-midnight/40 border-black/10 dark:border-white/5 hover:border-violet-300 hover:shadow-sm"
+                    }`}
                 >
                   <div className="flex items-center justify-center md:justify-start">
-                    <span className={`w-6 h-6 sm:w-7 sm:h-7 rounded-full flex items-center justify-center text-xs sm:text-sm font-black transition-all ${
-                      isSelected 
-                        ? "bg-white text-violet-700 shadow-sm" 
-                        : isToday 
-                        ? "bg-violet-600 text-white font-black shadow-sm" 
-                        : "text-midnight dark:text-white"
-                    }`}>
+                    <span className={`w-6 h-6 sm:w-7 sm:h-7 rounded-full flex items-center justify-center text-xs sm:text-sm font-black transition-all ${isSelected
+                        ? "bg-white text-violet-700 shadow-sm"
+                        : isToday
+                          ? "bg-violet-600 text-white font-black shadow-sm"
+                          : "text-midnight dark:text-white"
+                      }`}>
                       {dayNum}
                     </span>
                   </div>
@@ -549,15 +578,14 @@ export default function MasterCalendarPage() {
                   {hasEvents && hasEvents.length > 0 && (
                     <div className="flex md:hidden items-center justify-center gap-1 mt-auto pb-0.5">
                       {hasEvents.slice(0, 3).map((evt, i) => (
-                        <span 
-                          key={i} 
-                          className={`w-1.5 h-1.5 rounded-full ${
-                            isSelected 
-                              ? "bg-white" 
-                              : evt.status === "confirmed" 
-                              ? "bg-emerald-500" 
-                              : "bg-amber-500"
-                          }`} 
+                        <span
+                          key={i}
+                          className={`w-1.5 h-1.5 rounded-full ${isSelected
+                              ? "bg-white"
+                              : evt.status === "confirmed"
+                                ? "bg-emerald-500"
+                                : "bg-amber-500"
+                            }`}
                         />
                       ))}
                       {hasEvents.length > 3 && (
@@ -572,14 +600,12 @@ export default function MasterCalendarPage() {
                   {hasEvents && hasEvents.length > 0 && (
                     <div className="hidden md:flex flex-col gap-1 w-full mt-2">
                       {hasEvents.slice(0, 3).map((evt, i) => (
-                        <div key={i} className={`flex items-center gap-1.5 text-[8.5px] font-bold truncate px-2 py-1 rounded-md border ${
-                          isSelected ? "bg-white/20 text-white border-transparent" :
-                          evt.status === "confirmed" ? "bg-emerald-50 text-emerald-800 border-emerald-100 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/40" :
-                          "bg-amber-50 text-amber-800 border-amber-100 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800/40"
-                        }`}>
-                          <div className={`w-1.5 h-1.5 rounded-full shrink-0 ${
-                            isSelected ? "bg-white" : evt.status === "confirmed" ? "bg-emerald-500" : "bg-amber-500"
-                          }`} />
+                        <div key={i} className={`flex items-center gap-1.5 text-[8.5px] font-bold truncate px-2 py-1 rounded-md border ${isSelected ? "bg-white/20 text-white border-transparent" :
+                            evt.status === "confirmed" ? "bg-emerald-50 text-emerald-800 border-emerald-100 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/40" :
+                              "bg-amber-50 text-amber-800 border-amber-100 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800/40"
+                          }`}>
+                          <div className={`w-1.5 h-1.5 rounded-full shrink-0 ${isSelected ? "bg-white" : evt.status === "confirmed" ? "bg-emerald-500" : "bg-amber-500"
+                            }`} />
                           <span className="truncate">{evt.time} - {evt.title}</span>
                         </div>
                       ))}
@@ -600,10 +626,10 @@ export default function MasterCalendarPage() {
             RIGHT: DAY INSPECTOR PANEL (DESKTOP >= xl)
             ========================================= */}
         <AnimatePresence mode="wait">
-          <motion.div 
+          <motion.div
             key={`${month}-${selectedDay}`}
             initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }}
-            className="hidden xl:flex w-[380px] bg-white/90 dark:bg-midnight/60 backdrop-blur-xl rounded-[2.5rem] border border-black/10 dark:border-white/5 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none flex-col overflow-hidden shrink-0"
+            className="hidden xl:flex w-[380px] bg-white/90 dark:bg-midnight/60 backdrop-blur-xl rounded-[1.5rem] sm:rounded-[2rem] border border-black/10 dark:border-white/5 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none flex-col overflow-hidden shrink-0"
           >
             {renderItineraryBody()}
           </motion.div>
@@ -613,7 +639,7 @@ export default function MasterCalendarPage() {
       {/* =========================================
           DAY INSPECTOR PANEL (MOBILE / TABLET < xl)
           ========================================= */}
-      <div className="flex xl:hidden flex-col w-full bg-white/90 dark:bg-midnight/60 backdrop-blur-xl rounded-2xl sm:rounded-[2.5rem] border border-black/10 dark:border-white/5 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none overflow-hidden">
+      <div className="flex xl:hidden flex-col w-full bg-white/90 dark:bg-midnight/60 backdrop-blur-xl rounded-[1.5rem] sm:rounded-[2rem] border border-black/10 dark:border-white/5 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none overflow-hidden">
         {renderItineraryBody()}
       </div>
 
@@ -623,20 +649,20 @@ export default function MasterCalendarPage() {
       <AnimatePresence>
         {isDrafting && (
           <>
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
               onClick={() => setIsDrafting(false)}
               className="fixed inset-0 bg-midnight/60 backdrop-blur-md z-50 rounded-3xl"
             />
-            <motion.div 
+            <motion.div
               initial={{ x: "100%", opacity: 0 }} animate={{ x: 0, opacity: 1 }} exit={{ x: "100%", opacity: 0 }}
               transition={{ type: "spring", damping: 25, stiffness: 200 }}
-              className="fixed inset-y-0 right-0 sm:top-4 sm:bottom-4 sm:right-4 w-full sm:max-w-md bg-white dark:bg-midnight rounded-none sm:rounded-[2.5rem] shadow-[0_20px_60px_-15px_rgba(0,0,0,0.3)] z-50 flex flex-col overflow-hidden border-l sm:border border-black/10 dark:border-white/5"
+              className="fixed inset-y-0 right-0 sm:top-4 sm:bottom-4 sm:right-4 w-full sm:max-w-md bg-white dark:bg-midnight rounded-none sm:rounded-[1.5rem] sm:rounded-[2rem] shadow-[0_20px_60px_-15px_rgba(0,0,0,0.3)] z-50 flex flex-col overflow-hidden border-l sm:border border-black/10 dark:border-white/5"
             >
               <div className="p-8 bg-gradient-to-br from-black/[0.02] to-white border-b border-black/10 dark:border-white/5 flex justify-between items-start shrink-0">
                 <div>
                   <span className={`${editingEventId ? 'bg-blue-50 text-blue-700 border-blue-200' : 'bg-violet-50 text-violet-700 border-violet-200'} px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest mb-3 inline-flex items-center gap-1.5 border shadow-sm dark:shadow-none`}>
-                    {editingEventId ? <Pencil className="w-3 h-3" /> : <Sparkles className="w-3 h-3" />} 
+                    {editingEventId ? <Pencil className="w-3 h-3" /> : <Sparkles className="w-3 h-3" />}
                     {editingEventId ? "Event Editor" : "Event Creator"}
                   </span>
                   <h2 className="text-2xl font-black text-midnight dark:text-white tracking-tight">{editingEventId ? "Edit Logistics" : "Draft Logistics"}</h2>
@@ -647,7 +673,7 @@ export default function MasterCalendarPage() {
               </div>
 
               <div className="flex-1 overflow-y-auto custom-scrollbar p-8 space-y-6">
-                
+
                 {/* Form Inputs (Crisp Contrast) */}
                 <div className="space-y-4">
                   <div>
@@ -695,16 +721,15 @@ export default function MasterCalendarPage() {
                   <p className="text-[10px] font-medium text-carbon/60 mb-3 ml-1 leading-relaxed">
                     Type <span className="text-violet-600 font-bold">@</span> to summon existing talents or post a global role bid.
                   </p>
-                  
+
                   <div className="bg-black/[0.03] dark:bg-white/[0.05] border border-black/10 dark:border-white/5 rounded-2xl p-3 min-h-[120px] shadow-sm focus-within:bg-white dark:bg-midnight/40 focus-within:border-violet-300 focus-within:ring-4 focus-within:ring-violet-500/10 transition-all cursor-text flex flex-wrap gap-2 items-start content-start relative">
                     <AnimatePresence>
                       {tags.map(tag => (
-                        <motion.span 
+                        <motion.span
                           key={tag.id}
                           initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.8 }}
-                          className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[10px] font-black uppercase tracking-widest shadow-sm dark:shadow-none border ${
-                            tag.type === "role" ? "bg-amber-50 text-amber-700 border-amber-200" : "bg-emerald-50 text-emerald-700 border-emerald-200"
-                          }`}
+                          className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[10px] font-black uppercase tracking-widest shadow-sm dark:shadow-none border ${tag.type === "role" ? "bg-amber-50 text-amber-700 border-amber-200" : "bg-emerald-50 text-emerald-700 border-emerald-200"
+                            }`}
                         >
                           {tag.type === "role" ? (
                             <AtSign className="w-3 h-3 opacity-70" />
@@ -716,23 +741,23 @@ export default function MasterCalendarPage() {
                         </motion.span>
                       ))}
                     </AnimatePresence>
-                    
+
                     <div className="relative flex-1 min-w-[150px]">
-                      <input 
+                      <input
                         type="text" value={tagInput} onChange={handleTagInputChange} onKeyDown={handleAddTagKey}
                         placeholder={tags.length === 0 ? "Type @ to assign..." : ""}
                         className="bg-transparent border-none outline-none text-sm font-bold text-midnight dark:text-white w-full py-1 px-1 placeholder:text-carbon/40"
                       />
-                      
+
                       <AnimatePresence>
                         {showSuggestions && (
-                          <motion.div 
+                          <motion.div
                             initial={{ opacity: 0, y: 5 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 5 }}
                             className="absolute top-full left-0 mt-2 w-64 bg-white dark:bg-midnight backdrop-blur-xl rounded-2xl shadow-[0_10px_40px_rgba(0,0,0,0.1)] border border-black/10 dark:border-white/5 overflow-hidden z-50 max-h-[200px] overflow-y-auto custom-scrollbar"
                           >
                             {filteredSuggestions.length > 0 ? (
                               filteredSuggestions.map((sug, i) => (
-                                <div 
+                                <div
                                   key={i} onClick={() => selectSuggestion(sug)}
                                   className="px-4 py-3 flex items-center gap-3 hover:bg-black/5 dark:hover:bg-white/10 cursor-pointer transition-colors border-b border-black/5 dark:border-white/5 last:border-0"
                                 >
@@ -761,7 +786,7 @@ export default function MasterCalendarPage() {
               </div>
 
               <div className="p-6 bg-white dark:bg-midnight/40 border-t border-black/10 dark:border-white/5 shrink-0">
-                <button 
+                <button
                   onClick={submitEvent}
                   disabled={isSubmitting}
                   className="w-full bg-midnight text-white py-4 rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-carbon hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-2 shadow-xl shadow-midnight/20 disabled:opacity-50 disabled:cursor-not-allowed"

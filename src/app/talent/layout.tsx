@@ -76,7 +76,7 @@ const SidebarContent = ({ pathname, setIsSettingsOpen, session, shownName }: any
       </div>
 
       {/* Nav */}
-      <div className="flex-1 py-6 px-4 overflow-y-auto custom-scrollbar space-y-8">
+      <div className="flex-1 min-h-0 py-6 px-4 overflow-y-auto custom-scrollbar space-y-8">
         {/* Workspace */}
         <div className="space-y-1">
           <p className="text-[9px] font-black uppercase tracking-widest text-white/30 px-4 mb-4">Workspace</p>
@@ -95,10 +95,10 @@ const SidebarContent = ({ pathname, setIsSettingsOpen, session, shownName }: any
       </div>
 
       {/* Bottom profile card */}
-      <div className="p-6 shrink-0 border-t border-white/5 bg-black/10">
+      <div className="p-5 sm:p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] shrink-0 border-t border-white/5 bg-black/10">
         <div
           onClick={() => setIsSettingsOpen(true)}
-          className="p-4 bg-white/5 rounded-2xl border border-white/10 mb-4 flex items-center justify-between group cursor-pointer hover:bg-white/10 transition-colors"
+          className="p-3.5 sm:p-4 bg-white/5 rounded-2xl border border-white/10 mb-3 sm:mb-4 flex items-center justify-between group cursor-pointer hover:bg-white/10 transition-colors"
         >
           <div className="flex items-center gap-3 overflow-hidden">
             <div className="w-10 h-10 rounded-full overflow-hidden border border-amber-400/50 shrink-0 shadow-lg shadow-amber-500/20 group-hover:scale-105 transition-transform">
@@ -120,7 +120,7 @@ const SidebarContent = ({ pathname, setIsSettingsOpen, session, shownName }: any
 
         <button
           onClick={() => signOut({ callbackUrl: "/client/auth" })}
-          className="w-full flex items-center justify-center gap-2 py-4 rounded-xl text-[10px] font-black uppercase tracking-widest text-white/50 hover:text-rose-400 hover:bg-rose-500/10 transition-colors border border-transparent hover:border-rose-500/20"
+          className="w-full flex items-center justify-center gap-2 py-3.5 sm:py-4 min-h-[44px] rounded-xl text-[10px] font-black uppercase tracking-widest text-white/60 hover:text-rose-400 hover:bg-rose-500/10 transition-colors border border-transparent hover:border-rose-500/20 active:scale-98"
         >
           <LogOut size={14} /> Secure Logout
         </button>
@@ -165,6 +165,18 @@ export default function TalentLayout({ children }: { children: React.ReactNode }
 
   // Close sidebar on route change
   useEffect(() => { setIsMobileMenuOpen(false); }, [pathname]);
+
+  // Prevent background scrolling while mobile sidebar is open
+  useEffect(() => {
+    if (isMobileMenuOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [isMobileMenuOpen]);
 
   // Sync display name from session
   useEffect(() => {
@@ -284,7 +296,7 @@ export default function TalentLayout({ children }: { children: React.ReactNode }
       </div>
 
       {/* Desktop sidebar — always dark (midnight), same as admin */}
-      <aside className="hidden lg:flex flex-col w-[280px] bg-midnight/95 backdrop-blur-3xl text-white fixed h-[calc(100vh-32px)] top-4 left-4 z-20 rounded-[2.5rem] shadow-[0_20px_40px_rgba(0,0,0,0.2)] border border-white/10 overflow-hidden">
+      <aside className="hidden lg:flex flex-col w-[280px] bg-midnight/95 backdrop-blur-3xl text-white fixed h-[calc(100vh-32px)] top-4 left-4 z-20 rounded-[1.5rem] sm:rounded-[2rem] shadow-[0_20px_40px_rgba(0,0,0,0.2)] border border-white/10 overflow-hidden">
         <SidebarContent 
           pathname={pathname}
           setIsSettingsOpen={setIsSettingsOpen}
@@ -302,7 +314,7 @@ export default function TalentLayout({ children }: { children: React.ReactNode }
               className="fixed inset-0 bg-midnight/60 backdrop-blur-sm z-40 lg:hidden" />
             <motion.aside initial={{ x:"-100%" }} animate={{ x:0 }} exit={{ x:"-100%" }}
               transition={{ type:"spring", bounce:0, duration:0.4 }}
-              className="fixed top-0 left-0 bottom-0 w-[300px] bg-midnight/95 backdrop-blur-3xl text-white z-50 shadow-2xl flex flex-col lg:hidden border-r border-white/10">
+              className="fixed top-0 left-0 bottom-0 h-dvh max-h-dvh w-[300px] bg-midnight/95 backdrop-blur-3xl text-white z-50 shadow-2xl flex flex-col lg:hidden border-r border-white/10 overflow-hidden">
               <button onClick={() => setIsMobileMenuOpen(false)}
                 className="absolute top-8 right-6 w-10 h-10 bg-white/10 rounded-full flex items-center justify-center text-white hover:bg-white/20 transition-colors">
                 <X size={18} />
@@ -322,7 +334,7 @@ export default function TalentLayout({ children }: { children: React.ReactNode }
       <main className="flex-1 lg:ml-[312px] min-h-screen flex flex-col w-full relative z-10 px-3 sm:px-6 lg:px-8 max-w-[1600px] mx-auto">
 
         {/* ── Top Header ── */}
-        <header className="h-[74px] sm:h-[88px] mt-2 sm:mt-4 px-4 sm:px-8 flex items-center justify-between bg-white/80 dark:bg-midnight/80 backdrop-blur-xl rounded-2xl sm:rounded-[2.5rem] border border-white dark:border-white/10 shadow-[0_10px_40px_rgba(0,0,0,0.03)] dark:shadow-none z-30 sticky top-2 sm:top-4 shrink-0">
+        <header className="h-[74px] sm:h-[88px] mt-2 sm:mt-4 px-4 sm:px-8 flex items-center justify-between bg-white/80 dark:bg-midnight/80 backdrop-blur-xl rounded-[1.5rem] sm:rounded-[2rem] border border-white dark:border-white/10 shadow-[0_10px_40px_rgba(0,0,0,0.03)] dark:shadow-none z-30 sticky top-2 sm:top-4 shrink-0">
 
           <div className="flex items-center gap-4">
             <button onClick={() => setIsMobileMenuOpen(true)}

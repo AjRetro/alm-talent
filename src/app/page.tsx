@@ -1,7 +1,7 @@
 // src/app/page.tsx
 "use client";
 
-import { useEffect, useState } from "react";
+
 
 // --- ATOMS ---
 import { LandingAurora } from "@/components/atoms/LandingAurora"; 
@@ -20,11 +20,6 @@ import FAQSection from "@/components/organisms/FAQSection";
 import CTASection from "@/components/organisms/CTASection"; 
 
 export default function PublicLandingPage() {
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
-
-  if (!mounted) return null;
-
   return (
     // THE FIX: Removed 'bg-[#fafafa]' from this div!
     <div className="min-h-screen font-sans text-midnight overflow-x-hidden flex flex-col relative z-0">

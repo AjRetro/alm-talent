@@ -59,8 +59,13 @@ export default function HallOfFameSection() {
   return (
     <section className="bg-midnight text-white py-24 lg:py-32 relative overflow-hidden w-full z-10 shadow-[0_-20px_40px_rgba(0,0,0,0.2)]">
       
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[800px] bg-amber-500/5 rounded-full blur-[150px] pointer-events-none mix-blend-screen"></div>
-      <div className="absolute bottom-0 right-0 w-[600px] h-[600px] bg-blue-600/5 rounded-full blur-[150px] pointer-events-none mix-blend-screen"></div>
+      {/* DESKTOP BLUR GLOW (100% Intact on Desktop) */}
+      <div className="hidden md:block pointer-events-none">
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[800px] bg-amber-500/5 rounded-full blur-[150px] mix-blend-screen"></div>
+        <div className="absolute bottom-0 right-0 w-[600px] h-[600px] bg-blue-600/5 rounded-full blur-[150px] mix-blend-screen"></div>
+      </div>
+      {/* MOBILE ZERO-LAG RADIAL SHADER */}
+      <div className="md:hidden absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_50%_10%,rgba(245,158,11,0.06)_0%,transparent_60%)]"></div>
 
       <div className="max-w-7xl mx-auto px-0 sm:px-6 lg:px-12 relative z-10">
         
@@ -82,20 +87,23 @@ export default function HallOfFameSection() {
           </p>
         </motion.div>
 
-        <div className="flex flex-wrap justify-center gap-2 mb-16 sm:mb-20 px-6 sm:px-0">
-          {categories.map(cat => (
-            <button 
-              key={cat}
-              onClick={() => setActiveCategory(cat)}
-              className={`px-4 sm:px-6 py-2.5 text-[10px] sm:text-xs font-black uppercase tracking-widest rounded-full transition-all duration-300 ${
-                activeCategory === cat 
-                  ? "bg-white text-midnight shadow-[0_0_20px_rgba(255,255,255,0.4)] scale-105" 
-                  : "bg-white/5 text-white/50 hover:bg-white/10 hover:text-white border border-white/5"
-              }`}
-            >
-              {cat}
-            </button>
-          ))}
+        {/* Category Pills: Horizontal swipe rail on mobile, centered flex-wrap on desktop */}
+        <div className="relative mb-12 sm:mb-20 px-4 sm:px-0">
+          <div className="flex md:flex-wrap md:justify-center gap-2 overflow-x-auto no-scrollbar snap-x snap-mandatory py-2 px-2 -mx-2">
+            {categories.map(cat => (
+              <button 
+                key={cat}
+                onClick={() => setActiveCategory(cat)}
+                className={`px-4 sm:px-6 py-2.5 text-[10px] sm:text-xs font-black uppercase tracking-widest rounded-full transition-all duration-300 shrink-0 snap-center min-h-[40px] ${
+                  activeCategory === cat 
+                    ? "bg-white text-midnight shadow-[0_0_20px_rgba(255,255,255,0.4)] scale-105 ring-2 ring-amber-400/50" 
+                    : "bg-white/5 text-white/50 hover:bg-white/10 hover:text-white border border-white/5"
+                }`}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
         </div>
 
         {loading ? (

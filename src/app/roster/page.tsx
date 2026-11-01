@@ -36,7 +36,7 @@ export default function RosterPage() {
   const [dateRange, setDateRange] = useState<DateRange | undefined>(undefined);
   const [sortBy, setSortBy] = useState("score-desc");
   const [isSortOpen, setIsSortOpen] = useState(false);
-  const [mounted, setMounted] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
   
   const [cycleIndex, setCycleIndex] = useState(0);
   const [eventIndex, setEventIndex] = useState(0);
@@ -64,36 +64,43 @@ export default function RosterPage() {
   const rosterGridRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    setMounted(true);
+
     const bentoTimer = setInterval(() => setCycleIndex((prev) => prev + 1), 5000);
     const eventTimer = setInterval(() => setEventIndex((prev) => recentEvents.length > 0 ? (prev + 1) % recentEvents.length : 0), 7000);
     const vitalTimer = setInterval(() => setVitalIndex((prev) => agencyVitals.length > 0 ? (prev + 1) % agencyVitals.length : 0), 3000);
 
     async function loadData() {
-      const [rosterRes, eventsRes, vitalsRes] = await Promise.all([
-        getRoster(),
-        getRosterEvents(),
-        getRosterVitals()
-      ]);
+      setIsLoading(true);
+      try {
+        const [rosterRes, eventsRes, vitalsRes] = await Promise.all([
+          getRoster(),
+          getRosterEvents(),
+          getRosterVitals()
+        ]);
 
-      if (rosterRes.success && rosterRes.data) {
-        setTalents(rosterRes.data);
-      }
-      if (eventsRes && eventsRes.length > 0) {
-        setRecentEvents(eventsRes);
-      }
-      if (vitalsRes && vitalsRes.length > 0) {
-        const iconMap: Record<string, React.ReactNode> = {
-          talents: <Globe className="w-4 h-4 text-blue-400" />,
-          rating: <Award className="w-4 h-4 text-amber-400" />,
-          events: <Activity className="w-4 h-4 text-emerald-400" />,
-          speed: <Zap className="w-4 h-4 text-purple-400" />,
-        };
-        setAgencyVitals(vitalsRes.map((v: any) => ({
-          label: v.label,
-          value: v.value,
-          icon: iconMap[v.key] || <Zap className="w-4 h-4 text-purple-400" />
-        })));
+        if (rosterRes.success && rosterRes.data) {
+          setTalents(rosterRes.data);
+        }
+        if (eventsRes && eventsRes.length > 0) {
+          setRecentEvents(eventsRes);
+        }
+        if (vitalsRes && vitalsRes.length > 0) {
+          const iconMap: Record<string, React.ReactNode> = {
+            talents: <Globe className="w-4 h-4 text-blue-400" />,
+            rating: <Award className="w-4 h-4 text-amber-400" />,
+            events: <Activity className="w-4 h-4 text-emerald-400" />,
+            speed: <Zap className="w-4 h-4 text-purple-400" />,
+          };
+          setAgencyVitals(vitalsRes.map((v: any) => ({
+            label: v.label,
+            value: v.value,
+            icon: iconMap[v.key] || <Zap className="w-4 h-4 text-purple-400" />
+          })));
+        }
+      } catch (err) {
+        console.error("Failed to load roster data:", err);
+      } finally {
+        setIsLoading(false);
       }
     }
     loadData();
@@ -111,7 +118,7 @@ export default function RosterPage() {
     };
   }, [recentEvents.length, agencyVitals.length]);
 
-  if (!mounted) return null;
+
 
   const normalizeCat = (c: string) => (c || "").toUpperCase().replace(/S$/, "").replace(/EVENT /g, "").trim();
 
@@ -395,16 +402,16 @@ export default function RosterPage() {
           </div>
 
           <div className="relative w-full rounded-xl sm:rounded-2xl overflow-hidden bg-white/5 border border-white/5">
-            <button onClick={() => scrollCategories('left')} className="absolute left-0 top-0 bottom-0 w-8 sm:w-12 z-10 flex items-center justify-center bg-gradient-to-r from-midnight to-transparent text-white/50 hover:text-white"><ChevronLeft size={18}/></button>
-            <div ref={scrollRef} className="flex overflow-x-auto no-scrollbar gap-2 items-center w-full px-8 sm:px-12 py-2.5 sm:py-3">
+            <button onClick={() => scrollCategories('left')} className="absolute left-0 top-0 bottom-0 w-11 sm:w-12 z-10 flex items-center justify-center bg-gradient-to-r from-midnight to-transparent text-white/50 hover:text-white" aria-label="Scroll categories left"><ChevronLeft size={18}/></button>
+            <div ref={scrollRef} className="flex overflow-x-auto no-scrollbar gap-2 items-center w-full px-12 py-2.5 sm:py-3">
               {categories.map((category) => (
                 <button key={category} onClick={() => setActiveCategory(category)}
-                  className={`px-4 py-2 sm:px-5 sm:py-2.5 rounded-full text-[9px] sm:text-[10px] font-black uppercase tracking-widest transition-all shrink-0 border ${
+                  className={`px-4 py-2 sm:px-5 sm:py-2.5 min-h-[44px] flex items-center justify-center rounded-full text-[9px] sm:text-[10px] font-black uppercase tracking-widest transition-all shrink-0 border ${
                     activeCategory === category ? "bg-white text-midnight border-white shadow-[0_0_20px_rgba(255,255,255,0.4)]" : "bg-transparent text-white/60 border-transparent hover:text-white"
                   }`}>{category}</button>
               ))}
             </div>
-            <button onClick={() => scrollCategories('right')} className="absolute right-0 top-0 bottom-0 w-8 sm:w-12 z-10 flex items-center justify-center bg-gradient-to-l from-midnight to-transparent text-white/50 hover:text-white"><ChevronRight size={18}/></button>
+            <button onClick={() => scrollCategories('right')} className="absolute right-0 top-0 bottom-0 w-11 sm:w-12 z-10 flex items-center justify-center bg-gradient-to-l from-midnight to-transparent text-white/50 hover:text-white" aria-label="Scroll categories right"><ChevronRight size={18}/></button>
           </div>
         </div>
 
@@ -447,8 +454,17 @@ export default function RosterPage() {
           </div>
         </div>
 
-        {/* E-Commerce Style Grid or Clean Empty State */}
-        {sortedTalents.length === 0 ? (
+        {/* E-Commerce Style Grid, Skeleton Loader, or Clean Empty State */}
+        {isLoading ? (
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6 relative z-10 my-4">
+            {Array.from({ length: 8 }).map((_, i) => (
+              <div
+                key={i}
+                className="h-[300px] sm:h-[380px] rounded-[1.8rem] bg-black/5 dark:bg-white/5 border border-black/5 dark:border-white/5 animate-pulse"
+              />
+            ))}
+          </div>
+        ) : sortedTalents.length === 0 ? (
           <div className="py-20 text-center bg-[#fafafa] rounded-[2rem] border border-black/5 p-8 flex flex-col items-center justify-center my-6 relative z-10">
             <CalendarDays className="w-12 h-12 text-midnight/30 mb-3" />
             <h3 className="text-lg font-black text-midnight">No Talents Available</h3>

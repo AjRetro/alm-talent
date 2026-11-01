@@ -4,6 +4,7 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   User, Calendar, Edit3, MapPin, Building2, 
   Mail, ShieldCheck, Camera, Clock, ArrowLeft, ArrowRight, Key, Handshake
@@ -13,10 +14,12 @@ import { UploadButton } from "@/utils/uploadthing";
 
 // Server Actions
 import { getUserProfile, updateUserProfile, updateProfilePicture } from "@/actions/dashboard";
+import { toast } from "sonner";
 
 type Tab = "profile" | "bookings";
 
 export default function ClientDashboard() {
+  const router = useRouter();
   const [mounted, setMounted] = useState(false);
   const [activeTab, setActiveTab] = useState<Tab>("profile");
 
@@ -50,9 +53,12 @@ export default function ClientDashboard() {
         setEditOrg(u.organization || "");
         setEditAddress(u.address || "");
         setEditBirthdate(u.birthdate || "");
+      } else if (res?.error) {
+        toast.error(res.error);
       }
     } catch (error) {
       console.error("Failed to fetch user data", error);
+      toast.error("Failed to load user profile.");
     }
     setLoading(false);
   };
@@ -81,15 +87,17 @@ export default function ClientDashboard() {
         setUserData(u);
         setEditName(u.name || "");
         setIsEditing(false);
+        toast.success("Profile updated successfully.");
+      } else if (res?.error) {
+        toast.error(res.error);
       }
     } catch (error) {
       console.error("Failed to save profile", error);
+      toast.error("Failed to save profile changes.");
     }
     
     setIsSaving(false);
   };
-
-  if (!mounted) return null;
 
   if (loading) {
     return (
@@ -103,31 +111,67 @@ export default function ClientDashboard() {
   if (!userData) {
     return (
       <div className="min-h-[80vh] flex flex-col items-center justify-center text-center relative z-10 px-4">
-        <ShieldCheck className="w-16 h-16 text-rose-500 mb-4" />
-        <h2 className="text-3xl font-black text-midnight dark:text-frost mb-2">Access Denied</h2>
-        <p className="text-sm font-medium text-carbon dark:text-chrome mb-6">Please log in to view your secure dashboard.</p>
-        <Link href="/client/auth" className="bg-midnight dark:bg-frost text-white dark:text-midnight px-8 py-4 rounded-full font-black uppercase tracking-widest text-[10px] hover:scale-105 transition-transform">
-          Go to Login
+        <div className="w-16 h-16 bg-rose-500/10 rounded-full flex items-center justify-center text-rose-500 mb-4">
+          <ShieldCheck className="w-8 h-8" />
+        </div>
+        <h2 className="text-2xl font-black text-midnight dark:text-frost mb-2">Access Restricted</h2>
+        <p className="text-sm text-carbon dark:text-chrome mb-6 max-w-sm">Please sign in to view your client profile.</p>
+        <Link href="/client/auth" className="bg-midnight dark:bg-frost text-white dark:text-midnight px-6 py-3 rounded-full font-black uppercase tracking-widest text-[10px] shadow-lg">
+          Sign In
         </Link>
       </div>
     );
   }
 
   const initials = userData.name
-    ? userData.name.split(" ").map((n: string) => n[0]).join("").substring(0, 2).toUpperCase()
-    : "U";
+    ? userData.name.split(" ").map((n: string) => n[0]).join("").substring(0, 2)
+    : "CL";
 
   return (
     <div className="min-h-screen pt-24 pb-16 px-4 sm:px-6 lg:px-12 max-w-[1440px] mx-auto relative z-10">
       
+      {/* Top Navigation Bar with Back Button */}
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+        <button
+          type="button"
+          onClick={() => {
+            if (typeof window !== "undefined" && window.history.length > 1) {
+              router.back();
+            } else {
+              router.push("/roster");
+            }
+          }}
+          className="inline-flex items-center gap-2 min-h-[44px] text-[10px] font-black uppercase tracking-widest text-carbon hover:text-midnight transition-all px-4 py-2 bg-white/70 hover:bg-white backdrop-blur-md rounded-full border border-black/5 hover:border-black/10 shadow-sm cursor-pointer active:scale-95"
+          aria-label="Go back to previous page"
+        >
+          <ArrowLeft className="w-4 h-4" /> Back to Previous Page
+        </button>
+
+        <div className="flex items-center gap-2">
+          <Link 
+            href="/roster" 
+            className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[44px] bg-white/50 hover:bg-white backdrop-blur-md rounded-full border border-black/5 hover:border-black/10 text-midnight text-[10px] font-black uppercase tracking-widest transition-all shadow-sm"
+          >
+            Explore Roster
+          </Link>
+          <Link 
+            href="/client/settings" 
+            className="flex items-center gap-2 px-4 py-2 sm:px-5 sm:py-2.5 min-h-[44px] bg-white/70 hover:bg-white backdrop-blur-md rounded-full border border-black/5 hover:border-black/10 text-midnight text-[9px] sm:text-[10px] font-black uppercase tracking-widest transition-all shadow-sm hover:scale-105 active:scale-95"
+          >
+            <Key className="w-3.5 h-3.5" />
+            <span>Security & Settings</span>
+          </Link>
+        </div>
+      </div>
+
+      {/* Title Header */}
       <div className="mb-6 sm:mb-8">
-        <Link href="/roster" className="inline-flex items-center gap-2 text-[9px] sm:text-[10px] font-black uppercase tracking-widest text-carbon dark:text-chrome hover:text-midnight dark:hover:text-frost transition-colors px-3 py-1.5 sm:px-4 sm:py-2 bg-white/50 dark:bg-white/5 backdrop-blur-md rounded-full border border-black/5 dark:border-white/10 hover:border-black/10 dark:hover:border-white/20">
-          <ArrowLeft className="w-3.5 h-3.5 sm:w-4 sm:h-4" /> Back to Roster
-        </Link>
+        <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-midnight">Client Portal</h1>
+        <p className="text-xs sm:text-sm font-medium text-carbon mt-1">Manage your account and active bookings.</p>
       </div>
 
       <div className="flex flex-col lg:flex-row gap-6 sm:gap-8 lg:gap-12 items-start">
-
+        
         {/* LEFT COLUMN */}
         <div className="w-full lg:w-[35%] lg:max-w-[400px] flex flex-col gap-4 sm:gap-6 lg:sticky lg:top-32">
           
@@ -158,11 +202,15 @@ export default function ClientDashboard() {
                         const result = await updateProfilePicture(url);
                         if (result?.success) {
                           setUserData((prev: any) => ({ ...prev, image: url }));
+                          toast.success("Profile photo updated!");
+                        } else {
+                          toast.error(result?.error || "Failed to update profile picture.");
                         }
                       }
                     }}
                     onUploadError={(error: Error) => {
                       console.error("Upload error:", error);
+                      toast.error(`Upload error: ${error.message}`);
                     }}
                     appearance={{
                       button: "w-8 h-8 sm:w-10 sm:h-10 bg-white text-midnight rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-transform p-0 outline-none focus-within:ring-0 after:hidden",
@@ -178,15 +226,16 @@ export default function ClientDashboard() {
                 </div>
               </div>
 
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1 rounded-full bg-emerald-500/20 border border-emerald-500/30 mb-3 sm:mb-4">
-                <ShieldCheck className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-emerald-400" />
-                <span className="text-[8px] sm:text-[9px] font-black uppercase tracking-widest text-emerald-400">Verified Client</span>
+              <h3 className="text-xl sm:text-2xl font-black text-white">{userData.name}</h3>
+              <p className="text-xs sm:text-sm font-medium text-white/60 mt-1">{userData.organization || "Private Client"}</p>
+              
+              <div className="mt-3 sm:mt-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/10 text-white/80 text-[8px] sm:text-[9px] font-black uppercase tracking-widest">
+                <ShieldCheck className="w-3 h-3 text-emerald-400" />
+                <span>Verified Client</span>
               </div>
-              <h1 className="text-2xl sm:text-3xl font-black tracking-tighter text-white mb-1 sm:mb-2 line-clamp-1">
-                {userData.name}
-              </h1>
-              <p className="text-[10px] sm:text-xs font-medium text-white/60 mb-4 sm:mb-6">
-                Joined {new Date(userData.createdAt).getFullYear()}
+
+              <p className="text-[10px] sm:text-xs font-medium text-white/40 mt-4 sm:mt-6 max-w-[280px]">
+                {userData.address || "No billing address set."}
               </p>
 
               <div className="w-full flex justify-center border-t border-white/10 pt-4 sm:pt-6">
@@ -230,7 +279,7 @@ export default function ClientDashboard() {
                       </button>
                     ) : (
                       <button onClick={() => { 
-                        setIsEditing(false); 
+                        setIsEditing(false);
                         setEditName(userData.name || ""); 
                         setEditOrg(userData.organization || "");
                         setEditAddress(userData.address || "");

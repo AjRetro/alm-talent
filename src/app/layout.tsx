@@ -1,5 +1,5 @@
 // src/app/layout.tsx
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
@@ -25,9 +25,85 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f8fafc" },
+    { media: "(prefers-color-scheme: dark)", color: "#090d16" },
+  ],
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
+};
+
+const siteUrl = process.env.NEXT_PUBLIC_APP_URL || "https://alm-talent.com";
+
 export const metadata: Metadata = {
-  title: "ALM Agency | Client Portal",
-  description: "Securely book premium talent and manage events.",
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: "ALM Agency | Luxury Talent & Event Management",
+    template: "%s | ALM Agency",
+  },
+  description:
+    "Premier luxury talent management, executive event staffing, and exclusive runway concierge. Book elite international talent seamlessly.",
+  applicationName: "ALM Agency Portal",
+  keywords: [
+    "talent agency",
+    "luxury event management",
+    "runway models",
+    "keynote speakers",
+    "ALM Agency",
+    "vip event staffing",
+    "booking agency",
+    "high fashion talent",
+  ],
+  authors: [{ name: "ALM Agency Global" }],
+  creator: "ALM Agency",
+  publisher: "ALM Agency",
+  formatDetection: {
+    email: false,
+    address: false,
+    telephone: false,
+  },
+  openGraph: {
+    title: "ALM Agency | Luxury Talent & Event Management",
+    description:
+      "Premier luxury talent management, executive event staffing, and exclusive runway concierge.",
+    url: siteUrl,
+    siteName: "ALM Agency",
+    images: [
+      {
+        url: "/ALM_logo.png",
+        width: 1200,
+        height: 630,
+        alt: "ALM Agency Luxury Talent & Events",
+      },
+    ],
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "ALM Agency | Luxury Talent & Event Management",
+    description:
+      "Premier luxury talent management, executive event staffing, and exclusive runway concierge.",
+    images: ["/ALM_logo.png"],
+    creator: "@almagency",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
+  icons: {
+    icon: "/favicon.ico",
+    apple: "/ALM_logo.png",
+  },
 };
 
 export default function RootLayout({

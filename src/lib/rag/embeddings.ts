@@ -6,16 +6,18 @@
 // ─────────────────────────────────────────────────────────────
 
 import { GoogleGenerativeAI } from "@google/generative-ai";
+import { keyPool } from "@/lib/ai/key-pool";
 
 const EMBEDDING_MODEL = "gemini-embedding-001";
 
 /**
- * Lazily-initialised GenAI client.
- * Returns `null` when GEMINI_API_KEY is not set so callers can
- * gracefully fall back to keyword-only search.
+ * Lazily-initialised GenAI client using the dynamic Key Pool.
+ * Returns `null` when no healthy GEMINI key is available so callers
+ * can gracefully fall back to keyword-only search.
  */
 function getGenAI(): GoogleGenerativeAI | null {
-  const key = process.env.GEMINI_API_KEY;
+  const keyObj = keyPool.getNextApiKey();
+  const key = keyObj ? keyObj.key : process.env.GEMINI_API_KEY;
   if (!key) return null;
   return new GoogleGenerativeAI(key);
 }

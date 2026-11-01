@@ -32,7 +32,7 @@ const Sidebar = ({ pathname, isCEO, isFinance, isComms, setIsSettingsOpen, sessi
         </div>
       </div>
 
-      <div className="flex-1 py-6 px-4 overflow-y-auto dark-scrollbar space-y-8">
+      <div className="flex-1 min-h-0 py-6 px-4 overflow-y-auto dark-scrollbar space-y-8">
         
         {/* OPERATIONS CATEGORY */}
         <div className="space-y-2">
@@ -72,12 +72,12 @@ const Sidebar = ({ pathname, isCEO, isFinance, isComms, setIsSettingsOpen, sessi
         )}
       </div>
 
-      <div className="p-6 shrink-0 border-t border-white/5 bg-black/10">
+      <div className="p-5 sm:p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] shrink-0 border-t border-white/5 bg-black/10">
         <div 
           onClick={() => setIsSettingsOpen(true)}
-          className="p-4 bg-white/5 rounded-2xl border border-white/10 backdrop-blur-xl mb-4 flex items-center justify-between group cursor-pointer hover:bg-white/10 transition-colors"
+          className="p-3.5 sm:p-4 bg-white/5 rounded-2xl border border-white/10 backdrop-blur-xl mb-3 sm:mb-4 flex items-center justify-between group cursor-pointer hover:bg-white/10 transition-colors"
         >
-          <div className="flex items-center gap-4 overflow-hidden">
+          <div className="flex items-center gap-3.5 overflow-hidden">
             <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-emerald-400 to-teal-500 flex items-center justify-center text-white font-black shadow-lg shadow-emerald-500/20 group-hover:scale-105 transition-transform shrink-0">
               {session?.user?.name?.charAt(0) || "A"}
             </div>
@@ -90,7 +90,7 @@ const Sidebar = ({ pathname, isCEO, isFinance, isComms, setIsSettingsOpen, sessi
         </div>
         <button 
           onClick={() => signOut({ callbackUrl: "/client/auth" })}
-          className="w-full flex items-center justify-center gap-2 py-4 rounded-xl text-[10px] font-black uppercase tracking-widest text-white/50 hover:text-rose-400 hover:bg-rose-500/10 transition-colors border border-transparent hover:border-rose-500/20"
+          className="w-full flex items-center justify-center gap-2 py-3.5 sm:py-4 min-h-[44px] rounded-xl text-[10px] font-black uppercase tracking-widest text-white/60 hover:text-rose-400 hover:bg-rose-500/10 transition-colors border border-transparent hover:border-rose-500/20 active:scale-98"
         >
           <LogOut size={14} /> Secure Logout
         </button>
@@ -152,6 +152,18 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   useEffect(() => {
     setIsMobileMenuOpen(false);
   }, [pathname]);
+
+  // Lock body scroll when mobile sidebar is open
+  useEffect(() => {
+    if (isMobileMenuOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [isMobileMenuOpen]);
 
   // Sync display name from session
   useEffect(() => {
@@ -256,7 +268,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         <motion.div animate={{ x: [0, -50, 0], y: [0, -30, 0] }} transition={{ duration: 20, repeat: Infinity, ease: "easeInOut" }} className="absolute bottom-[-10%] left-[-5%] w-[500px] h-[500px] bg-amber-400/10 rounded-full blur-[120px]" />
       </div>
 
-      <aside className="hidden lg:flex flex-col w-[280px] bg-midnight/95 backdrop-blur-3xl text-white fixed h-[calc(100vh-32px)] top-4 left-4 z-20 rounded-[2.5rem] shadow-[0_20px_40px_rgba(0,0,0,0.2)] border border-white/10 overflow-hidden">
+      <aside className="hidden lg:flex flex-col w-[280px] bg-midnight/95 backdrop-blur-3xl text-white fixed h-[calc(100vh-32px)] top-4 left-4 z-20 rounded-[1.5rem] sm:rounded-[2rem] shadow-[0_20px_40px_rgba(0,0,0,0.2)] border border-white/10 overflow-hidden">
         <Sidebar pathname={pathname} isCEO={isCEO} isFinance={isFinance} isComms={isComms} setIsSettingsOpen={setIsSettingsOpen} session={session} roleDisplay={roleDisplay} displayName={displayName} />
       </aside>
 
@@ -264,7 +276,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         {isMobileMenuOpen && (
           <>
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setIsMobileMenuOpen(false)} className="fixed inset-0 bg-midnight/60 backdrop-blur-sm z-40 lg:hidden" />
-            <motion.aside initial={{ x: "-100%" }} animate={{ x: 0 }} exit={{ x: "-100%" }} transition={{ type: "spring", bounce: 0, duration: 0.4 }} className="fixed top-0 left-0 bottom-0 w-[300px] bg-midnight/95 backdrop-blur-3xl text-white z-50 shadow-2xl flex flex-col lg:hidden border-r border-white/10">
+            <motion.aside initial={{ x: "-100%" }} animate={{ x: 0 }} exit={{ x: "-100%" }} transition={{ type: "spring", bounce: 0, duration: 0.4 }} className="fixed top-0 left-0 bottom-0 h-dvh max-h-dvh w-[300px] bg-midnight/95 backdrop-blur-3xl text-white z-50 shadow-2xl flex flex-col lg:hidden border-r border-white/10 overflow-hidden">
               <button onClick={() => setIsMobileMenuOpen(false)} className="absolute top-8 right-6 w-10 h-10 bg-white/10 rounded-full flex items-center justify-center text-white hover:bg-white/20 transition-colors">
                 <X size={18} />
               </button>
@@ -275,7 +287,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       </AnimatePresence>
 
       <main className="flex-1 lg:ml-[312px] min-h-screen flex flex-col w-full min-w-0 relative z-10 px-3 sm:px-6 lg:px-8 max-w-[1600px] mx-auto overflow-x-hidden">
-        <header className="h-[76px] sm:h-[88px] mt-2 sm:mt-4 px-4 sm:px-8 flex items-center justify-between bg-white/80 dark:bg-midnight/80 backdrop-blur-xl rounded-[1.8rem] sm:rounded-[2.5rem] border border-white dark:border-white/10 shadow-[0_10px_40px_rgba(0,0,0,0.03)] dark:shadow-none z-30 sticky top-2 sm:top-4 shrink-0">
+        <header className="h-[76px] sm:h-[88px] mt-2 sm:mt-4 px-4 sm:px-8 flex items-center justify-between bg-white/80 dark:bg-midnight/80 backdrop-blur-xl rounded-[1.5rem] sm:rounded-[2rem] border border-white dark:border-white/10 shadow-[0_10px_40px_rgba(0,0,0,0.03)] dark:shadow-none z-30 sticky top-2 sm:top-4 shrink-0">
           <div className="flex items-center gap-3 sm:gap-4">
             <button onClick={() => setIsMobileMenuOpen(true)} className="lg:hidden w-11 h-11 sm:w-12 sm:h-12 bg-black/5 dark:bg-white/5 border border-transparent rounded-[1.2rem] flex items-center justify-center text-midnight dark:text-white shadow-inner hover:bg-white hover:border-black/5 dark:hover:bg-white/10 transition-all shrink-0">
               <Menu className="w-5 h-5" />

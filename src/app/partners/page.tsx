@@ -173,6 +173,7 @@ export default function PartnershipPage() {
     if (activeView !== "chat" || !partnership?.room?.id) return;
 
     const interval = setInterval(async () => {
+      if (typeof document !== "undefined" && document.hidden) return;
       try {
         const res = await getPartnerMessages(partnership.room.id);
         if (res.success && res.data) {
@@ -192,8 +193,6 @@ export default function PartnershipPage() {
       bottomRef.current?.scrollIntoView({ behavior: "smooth" });
     }
   }, [messages, activeView]);
-
-  if (!mounted) return null;
 
   const handleSendMessage = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -310,7 +309,7 @@ export default function PartnershipPage() {
                   <button
                     type="button"
                     onClick={() => setActiveView("chat")}
-                    className={`flex items-center gap-2 px-4 py-2 rounded-full text-[10px] font-black uppercase tracking-wider transition-all ${
+                    className={`flex items-center gap-2 px-4 py-2 min-h-[44px] rounded-full text-[10px] font-black uppercase tracking-wider transition-all ${
                       activeView === "chat" 
                         ? "bg-white text-midnight shadow-md font-black" 
                         : "text-white/60 hover:text-white"
@@ -325,7 +324,7 @@ export default function PartnershipPage() {
                   <button
                     type="button"
                     onClick={() => setActiveView("overview")}
-                    className={`flex items-center gap-2 px-4 py-2 rounded-full text-[10px] font-black uppercase tracking-wider transition-all ${
+                    className={`flex items-center gap-2 px-4 py-2 min-h-[44px] rounded-full text-[10px] font-black uppercase tracking-wider transition-all ${
                       activeView === "overview" || activeView === "form"
                         ? "bg-white text-midnight shadow-md font-black" 
                         : "text-white/60 hover:text-white"

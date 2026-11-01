@@ -8,8 +8,11 @@ import { ArrowRight, Sparkles } from "lucide-react";
 export default function CTASection() {
   return (
     <section className="relative z-20 py-24 lg:py-32 w-full overflow-hidden bg-midnight">
-      {/* Background Glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-white/5 rounded-full blur-[120px] pointer-events-none"></div>
+      {/* Background Glow - Desktop full blur, Mobile lightweight radial shader */}
+      <div className="hidden md:block pointer-events-none">
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-white/5 rounded-full blur-[120px]"></div>
+      </div>
+      <div className="md:hidden absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_50%_50%,rgba(255,255,255,0.04)_0%,transparent_70%)]"></div>
       
       <div className="max-w-5xl mx-auto px-6 lg:px-12 relative z-10 text-center">
         <motion.div 

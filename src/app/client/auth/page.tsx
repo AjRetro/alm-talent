@@ -234,8 +234,13 @@ export default function ClientAuthPage() {
         />
 
         <div className="w-full lg:w-7/12 flex flex-col relative min-h-screen">
-          {/* IMMERSIVE 3D BACKGROUND (Updated with QMB Colors) */}
-          <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+          {/* 1. ZERO-LAG STATIC MOBILE BACKGROUND (Optimized for Mobile Performance) */}
+          <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none lg:hidden bg-gradient-to-b from-[#f8fafc] via-[#f1f5f9] to-[#e2e8f0] dark:from-[#09090b] dark:to-[#121215]">
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(255,255,255,0.85)_0%,transparent_70%)] dark:bg-[radial-gradient(ellipse_at_top,rgba(255,255,255,0.03)_0%,transparent_70%)]" />
+          </div>
+
+          {/* 2. IMMERSIVE 3D BACKGROUND (Desktop Only & Reduced Motion Safe - 100% Untouched on Desktop) */}
+          <div className="hidden lg:block motion-reduce:hidden absolute inset-0 z-0 overflow-hidden pointer-events-none">
             <div className="absolute inset-0 flex items-center justify-center opacity-20 [mask-image:radial-gradient(circle_at_center,black_40%,transparent_90%)]">
               <div className="absolute w-[300%] h-[300%] [transform:rotateX(60deg)_rotateZ(-45deg)_translateY(-10%)] origin-center">
                 <motion.div 
@@ -249,17 +254,22 @@ export default function ClientAuthPage() {
             <motion.div animate={{ x: [0, -50, 0], y: [0, -30, 0] }} transition={{ duration: 20, repeat: Infinity, ease: "easeInOut" }} className="absolute bottom-[10%] left-[10%] w-[500px] h-[500px] bg-midnight/5 rounded-full blur-[120px] fixed" />
           </div>
 
-          <div className="flex-1 flex flex-col items-center justify-center p-6 sm:p-12 relative z-10 py-20 lg:py-0">
+          <div className="flex-1 flex flex-col items-center justify-center px-4 py-8 sm:px-8 sm:py-12 lg:py-0 relative z-10">
             
-            <div className="lg:hidden w-full bg-midnight p-8 rounded-3xl mb-8 text-white shadow-2xl relative overflow-hidden z-10">
-              <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,var(--color-accent)_0%,transparent_70%)] opacity-20" />
-              <div className="relative z-10">
-                <div className="flex items-center gap-4 mb-4">
-                  <Link href="/" className="inline-flex items-center gap-2">
-                    <span className="text-lg font-black tracking-widest uppercase">ALM</span>
-                  </Link>
+            {/* MOBILE COMPACT BRAND HEADER */}
+            <div className="lg:hidden w-full max-w-[440px] bg-midnight p-5 sm:p-6 rounded-2xl sm:rounded-3xl mb-5 text-white shadow-xl relative overflow-hidden z-10 border border-white/10">
+              <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,var(--color-accent)_0%,transparent_70%)] opacity-20 pointer-events-none" />
+              <div className="relative z-10 flex items-center justify-between">
+                <div className="flex items-center gap-3">
+                  <Image src="/ALM_logo.png" alt="ALM Agency" width={32} height={32} className="w-auto h-7 object-contain drop-shadow" priority />
+                  <div>
+                    <span className="text-base font-black tracking-widest uppercase text-white block leading-none">ALM</span>
+                    <span className="text-[9px] font-bold text-pewter tracking-[0.2em] uppercase block mt-0.5">Events & Talents</span>
+                  </div>
                 </div>
-                <p className="text-xs text-pewter max-w-xs leading-relaxed">Book premium talent, manage events, and process escrow payments.</p>
+                <Link href="/" className="text-[10px] font-black uppercase tracking-wider text-white/80 hover:text-white px-3 py-1.5 rounded-full bg-white/10 border border-white/10 transition-colors shrink-0">
+                  Home
+                </Link>
               </div>
             </div>
 
@@ -275,13 +285,13 @@ export default function ClientAuthPage() {
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0, scale: 0.95 }}
                     transition={{ duration: 0.4 }}
-                    className="text-center py-12 bg-white/90 backdrop-blur-xl border border-white shadow-[0_30px_60px_-15px_rgba(20,15,11,0.1)] rounded-[2rem]"
+                    className="text-center py-10 px-6 sm:py-12 bg-white/95 lg:bg-white/90 backdrop-blur-none lg:backdrop-blur-xl border border-white shadow-[0_20px_50px_-15px_rgba(20,15,11,0.08)] lg:shadow-[0_30px_60px_-15px_rgba(20,15,11,0.1)] rounded-[1.8rem] sm:rounded-[2rem]"
                   >
-                    <div className="w-20 h-20 bg-emerald/10 text-emerald rounded-full flex items-center justify-center mx-auto mb-6 border border-emerald/20">
+                    <div className="w-16 h-16 sm:w-20 sm:h-20 bg-emerald/10 text-emerald rounded-full flex items-center justify-center mx-auto mb-5 sm:mb-6 border border-emerald/20">
                       <AnimatedCheckmark />
                     </div>
-                    <h3 className="text-3xl font-black text-midnight mb-2 tracking-tight">Access Granted</h3>
-                    <p className="text-sm text-nickel font-medium">Redirecting you securely...</p>
+                    <h3 className="text-2xl sm:text-3xl font-black text-midnight mb-2 tracking-tight">Access Granted</h3>
+                    <p className="text-xs sm:text-sm text-nickel font-medium">Redirecting you securely...</p>
                   </motion.div>
 
                 ) : isDispatching ? (
@@ -292,10 +302,10 @@ export default function ClientAuthPage() {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -20 }}
                     transition={{ duration: 0.4 }}
-                    className="text-center py-16 bg-white/85 backdrop-blur-2xl border border-white/80 shadow-[0_40px_80px_-20px_rgba(20,15,11,0.12)] rounded-[2rem]"
+                    className="text-center py-12 px-6 sm:py-16 bg-white/95 lg:bg-white/85 backdrop-blur-none lg:backdrop-blur-2xl border border-white/80 shadow-[0_20px_50px_-15px_rgba(20,15,11,0.08)] lg:shadow-[0_40px_80px_-20px_rgba(20,15,11,0.12)] rounded-[1.8rem] sm:rounded-[2rem]"
                   >
                     <DispatchingMail />
-                    <h3 className="text-2xl font-black text-midnight mb-2 tracking-tight">Dispatching Token</h3>
+                    <h3 className="text-xl sm:text-2xl font-black text-midnight mb-2 tracking-tight">Dispatching Token</h3>
                     <p className="text-xs text-nickel font-medium leading-relaxed max-w-[250px] mx-auto">
                       Communicating with secure servers to generate your unique verification code...
                     </p>
@@ -309,20 +319,20 @@ export default function ClientAuthPage() {
                     animate={{ opacity: 1, x: 0 }}
                     exit={{ opacity: 0, x: -20 }}
                     transition={{ duration: 0.3 }}
-                    className="bg-white/85 backdrop-blur-2xl border border-white/80 shadow-[0_40px_80px_-20px_rgba(20,15,11,0.12)] rounded-[2rem] overflow-hidden p-10"
+                    className="bg-white/95 lg:bg-white/85 backdrop-blur-none lg:backdrop-blur-2xl border border-white/80 shadow-[0_20px_50px_-15px_rgba(20,15,11,0.08)] lg:shadow-[0_40px_80px_-20px_rgba(20,15,11,0.12)] rounded-[1.8rem] sm:rounded-[2rem] overflow-hidden p-6 sm:p-10"
                   >
-                    <div className="mb-8 text-center">
-                      <div className="w-16 h-16 bg-emerald/10 text-emerald rounded-full flex items-center justify-center mx-auto mb-4 border border-emerald/20">
-                        <ShieldCheck className="w-8 h-8 stroke-[1.5]" />
+                    <div className="mb-6 sm:mb-8 text-center">
+                      <div className="w-14 h-14 sm:w-16 sm:h-16 bg-emerald/10 text-emerald rounded-full flex items-center justify-center mx-auto mb-3 sm:mb-4 border border-emerald/20">
+                        <ShieldCheck className="w-7 h-7 sm:w-8 sm:h-8 stroke-[1.5]" />
                       </div>
-                      <h2 className="text-3xl font-black text-midnight tracking-tight mb-2">Security Check</h2>
+                      <h2 className="text-2xl sm:text-3xl font-black text-midnight tracking-tight mb-2">Security Check</h2>
                       <p className="text-xs font-medium text-nickel leading-relaxed">
                         We sent a 6-digit verification code to<br/>
-                        <span className="text-midnight font-bold">{pendingEmail}</span>
+                        <span className="text-midnight font-bold break-all">{pendingEmail}</span>
                       </p>
                     </div>
 
-                    <form onSubmit={handleVerifySubmit} className="space-y-6">
+                    <form onSubmit={handleVerifySubmit} className="space-y-5 sm:space-y-6">
                       <div>
                         <Input 
                           autoFocus
@@ -330,7 +340,7 @@ export default function ClientAuthPage() {
                           maxLength={6}
                           value={otpValue}
                           onChange={(e) => setOtpValue(e.target.value.replace(/\D/g, ''))} 
-                          className="text-center text-4xl font-black tracking-[0.5em] h-20 rounded-2xl !bg-white border-chrome focus:border-midnight focus:ring-1 focus:ring-midnight text-midnight transition-all shadow-inner placeholder:opacity-30"
+                          className="text-center text-3xl sm:text-4xl font-black tracking-[0.4em] sm:tracking-[0.5em] h-16 sm:h-20 rounded-2xl !bg-white border-chrome focus:border-midnight focus:ring-1 focus:ring-midnight text-midnight transition-all shadow-inner placeholder:opacity-30"
                           placeholder="••••••"
                           required
                         />
@@ -342,7 +352,7 @@ export default function ClientAuthPage() {
                         <Button
                           type="submit"
                           disabled={loading || otpValue.length !== 6}
-                          className={`w-full py-6 text-xs font-black uppercase tracking-widest rounded-xl transition-all flex items-center justify-center gap-3 shadow-xl ${
+                          className={`w-full py-5 sm:py-6 text-xs font-black uppercase tracking-widest rounded-xl transition-all flex items-center justify-center gap-3 shadow-xl min-h-[48px] cursor-pointer ${
                             loading || otpValue.length !== 6 ? "bg-carbon text-white cursor-not-allowed opacity-50" : "bg-midnight text-frost hover:bg-black hover:-translate-y-1 hover:shadow-2xl"
                           }`}
                         >
@@ -357,7 +367,7 @@ export default function ClientAuthPage() {
                               setShowOTP(false)
                               setError("")
                             }}
-                            className="text-[11px] font-bold text-carbon hover:text-midnight hover:underline transition-colors"
+                            className="text-[11px] font-bold text-carbon hover:text-midnight hover:underline transition-colors py-1.5"
                           >
                             Cancel and return to login
                           </button>
@@ -369,7 +379,7 @@ export default function ClientAuthPage() {
                             type="button"
                             onClick={handleResend}
                             disabled={resendTimer > 0 || loading}
-                            className={`text-[11px] font-bold transition-all ${
+                            className={`text-[11px] font-bold transition-all py-1.5 ${
                               resendTimer > 0 
                                 ? "text-nickel cursor-not-allowed" 
                                 : "text-midnight hover:underline cursor-pointer"
@@ -393,52 +403,52 @@ export default function ClientAuthPage() {
                     animate={{ opacity: 1, x: 0 }}
                     exit={{ opacity: 0, x: 20 }}
                     transition={{ duration: 0.3 }}
-                    className="bg-white/85 backdrop-blur-2xl border border-white/80 shadow-[0_40px_80px_-20px_rgba(20,15,11,0.12)] rounded-[2rem] overflow-hidden"
+                    className="bg-white/95 lg:bg-white/85 backdrop-blur-none lg:backdrop-blur-2xl border border-white/80 shadow-[0_20px_50px_-15px_rgba(20,15,11,0.08)] lg:shadow-[0_40px_80px_-20px_rgba(20,15,11,0.12)] rounded-[1.8rem] sm:rounded-[2rem] overflow-hidden"
                   >
                     <div className="flex border-b border-chrome/50">
-                      <button type="button" onClick={() => { setIsLogin(true); setError(""); }} className={`flex-1 py-5 text-xs font-black uppercase tracking-widest transition-all ${isLogin ? "text-midnight bg-white shadow-sm" : "text-nickel bg-frost/50 hover:bg-white/70 hover:text-carbon"}`}>Sign In</button>
-                      <button type="button" onClick={() => { setIsLogin(false); setError(""); }} className={`flex-1 py-5 text-xs font-black uppercase tracking-widest transition-all ${!isLogin ? "text-midnight bg-white shadow-sm" : "text-nickel bg-frost/50 hover:bg-white/70 hover:text-carbon"}`}>Register</button>
+                      <button type="button" onClick={() => { setIsLogin(true); setError(""); }} className={`flex-1 py-4 sm:py-5 text-xs font-black uppercase tracking-widest transition-all min-h-[48px] cursor-pointer ${isLogin ? "text-midnight bg-white shadow-sm" : "text-nickel bg-frost/50 hover:bg-white/70 hover:text-carbon"}`}>Sign In</button>
+                      <button type="button" onClick={() => { setIsLogin(false); setError(""); }} className={`flex-1 py-4 sm:py-5 text-xs font-black uppercase tracking-widest transition-all min-h-[48px] cursor-pointer ${!isLogin ? "text-midnight bg-white shadow-sm" : "text-nickel bg-frost/50 hover:bg-white/70 hover:text-carbon"}`}>Register</button>
                     </div>
 
-                    <div className="p-10">
-                      <div className="mb-8 text-center">
-                        <h2 className="text-3xl font-black text-midnight tracking-tight mb-2">{isLogin ? "Log In" : "Create Account"}</h2>
+                    <div className="p-6 sm:p-10">
+                      <div className="mb-6 sm:mb-8 text-center">
+                        <h2 className="text-2xl sm:text-3xl font-black text-midnight tracking-tight mb-1.5 sm:mb-2">{isLogin ? "Log In" : "Create Account"}</h2>
                         <p className="text-xs font-medium text-nickel">{isLogin ? "Enter your credentials to securely book talent." : "Register to request availability and quotes."}</p>
                       </div>
 
-                      <form onSubmit={handleSubmit} className="space-y-5">
+                      <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
                         <AnimatePresence>
                           {!isLogin && (
                             <motion.div 
                               initial={{ opacity: 0, height: 0 }}
                               animate={{ opacity: 1, height: "auto" }}
                               exit={{ opacity: 0, height: 0 }}
-                              className="space-y-5 overflow-hidden"
+                              className="space-y-4 sm:space-y-5 overflow-hidden"
                             >
-                              <div className="grid grid-cols-12 gap-3">
+                              <div className="grid grid-cols-12 gap-2 sm:gap-3">
                                 <div className="col-span-5">
-                                  <label className="block text-[10px] font-bold text-carbon uppercase tracking-wider mb-2">First Name</label>
-                                  <Input name="firstName" required className="!bg-white border-chrome focus:border-midnight transition-colors" />
+                                  <label className="block text-[10px] font-bold text-carbon uppercase tracking-wider mb-1.5">First Name</label>
+                                  <Input name="firstName" required className="!bg-white border-chrome focus:border-midnight transition-colors h-11 sm:h-10 text-base sm:text-sm rounded-xl" />
                                 </div>
                                 <div className="col-span-2">
-                                  <label className="block text-[10px] font-bold text-carbon uppercase tracking-wider mb-2">M.I.</label>
-                                  <Input name="middleName" maxLength={2} className="!bg-white border-chrome focus:border-midnight transition-colors text-center" />
+                                  <label className="block text-[10px] font-bold text-carbon uppercase tracking-wider mb-1.5">M.I.</label>
+                                  <Input name="middleName" maxLength={2} className="!bg-white border-chrome focus:border-midnight transition-colors text-center h-11 sm:h-10 text-base sm:text-sm rounded-xl" />
                                 </div>
                                 <div className="col-span-5">
-                                  <label className="block text-[10px] font-bold text-carbon uppercase tracking-wider mb-2">Last Name</label>
-                                  <Input name="lastName" required className="!bg-white border-chrome focus:border-midnight transition-colors" />
+                                  <label className="block text-[10px] font-bold text-carbon uppercase tracking-wider mb-1.5">Last Name</label>
+                                  <Input name="lastName" required className="!bg-white border-chrome focus:border-midnight transition-colors h-11 sm:h-10 text-base sm:text-sm rounded-xl" />
                                 </div>
                               </div>
 
-                              <div className="grid grid-cols-2 gap-3">
+                              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                 <div>
-                                  <label className="block text-[10px] font-bold text-carbon uppercase tracking-wider mb-2">Birthdate</label>
+                                  <label className="block text-[10px] font-bold text-carbon uppercase tracking-wider mb-1.5">Birthdate</label>
                                   <DateTimePicker mode="single" variant="birthdate" placeholder="Select birthdate" onChange={(val) => setBirthdateValue(val instanceof Date ? format(val, "yyyy-MM-dd") : "")} />
                                   <input type="hidden" name="birthdate" value={birthdateValue} required />
                                 </div>
                                 <div>
-                                  <label className="block text-[10px] font-bold text-carbon uppercase tracking-wider mb-2">Org Type</label>
-                                  <select name="organization" required defaultValue="" className="w-full border border-chrome rounded-xl p-3 outline-none focus:border-midnight focus:ring-1 focus:ring-midnight text-sm font-medium !bg-white transition-colors text-midnight">
+                                  <label className="block text-[10px] font-bold text-carbon uppercase tracking-wider mb-1.5">Org Type</label>
+                                  <select name="organization" required defaultValue="" className="w-full border border-chrome rounded-xl p-3 outline-none focus:border-midnight focus:ring-1 focus:ring-midnight text-base sm:text-sm font-medium !bg-white transition-colors text-midnight min-h-[44px]">
                                     <option value="" disabled>Select Type...</option>
                                     <option value="Corporate">Corporate</option>
                                     <option value="Academic">Academic</option>
@@ -450,25 +460,25 @@ export default function ClientAuthPage() {
                               </div>
 
                               <div>
-                                <label className="block text-[10px] font-bold text-carbon uppercase tracking-wider mb-2">Full Address</label>
-                                <textarea name="address" rows={2} required className="w-full border border-chrome rounded-xl p-3 outline-none focus:border-midnight focus:ring-1 focus:ring-midnight text-sm font-medium !bg-white transition-colors resize-none text-midnight" />
+                                <label className="block text-[10px] font-bold text-carbon uppercase tracking-wider mb-1.5">Full Address</label>
+                                <textarea name="address" rows={2} required className="w-full border border-chrome rounded-xl p-3 outline-none focus:border-midnight focus:ring-1 focus:ring-midnight text-base sm:text-sm font-medium !bg-white transition-colors resize-none text-midnight" />
                               </div>
                             </motion.div>
                           )}
                         </AnimatePresence>
 
                         <div>
-                          <label className="block text-[10px] font-bold text-carbon uppercase tracking-wider mb-2">Email Address</label>
-                          <Input name="email" type="email" required placeholder="client@company.com" className="!bg-white border-chrome focus:border-midnight transition-colors" />
+                          <label className="block text-[10px] font-bold text-carbon uppercase tracking-wider mb-1.5">Email Address</label>
+                          <Input name="email" type="email" required placeholder="client@company.com" className="!bg-white border-chrome focus:border-midnight transition-colors h-11 sm:h-10 text-base sm:text-sm rounded-xl" />
                         </div>
 
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                           <div className="relative w-full overflow-visible">
                             <div className={isLogin ? "md:col-span-2" : ""}>
-                              <label className="block text-[10px] font-bold text-carbon uppercase tracking-wider mb-2">Password</label>
+                              <label className="block text-[10px] font-bold text-carbon uppercase tracking-wider mb-1.5">Password</label>
                               <div className="relative">
-                                <Input name="password" type={showPassword ? "text" : "password"} required placeholder="••••••••" className="!bg-white border-chrome focus:border-midnight transition-colors pr-10 [&::-ms-reveal]:hidden [&::-webkit-reveal]:hidden" />
-                                <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-3 top-1/2 -translate-y-1/2 text-nickel hover:text-midnight transition-colors focus:outline-none">{showPassword ? Icons.EyeOff : Icons.Eye}</button>
+                                <Input name="password" type={showPassword ? "text" : "password"} required placeholder="••••••••" className="!bg-white border-chrome focus:border-midnight transition-colors pr-10 [&::-ms-reveal]:hidden [&::-webkit-reveal]:hidden h-11 sm:h-10 text-base sm:text-sm rounded-xl" />
+                                <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-3 top-1/2 -translate-y-1/2 text-nickel hover:text-midnight transition-colors focus:outline-none p-1">{showPassword ? Icons.EyeOff : Icons.Eye}</button>
                               </div>
                             </div>
                           </div>
@@ -480,10 +490,10 @@ export default function ClientAuthPage() {
                                 animate={{ opacity: 1 }}
                                 exit={{ opacity: 0 }}
                               >
-                                <label className="block text-[10px] font-bold text-carbon uppercase tracking-wider mb-2">Confirm</label>
+                                <label className="block text-[10px] font-bold text-carbon uppercase tracking-wider mb-1.5">Confirm</label>
                                 <div className="relative">
-                                  <Input name="confirmPassword" type={showConfirmPassword ? "text" : "password"} required placeholder="••••••••" className="!bg-white border-chrome focus:border-midnight transition-colors pr-10 [&::-ms-reveal]:hidden [&::-webkit-reveal]:hidden" />
-                                  <button type="button" onClick={() => setShowConfirmPassword(!showConfirmPassword)} className="absolute right-3 top-1/2 -translate-y-1/2 text-nickel hover:text-midnight transition-colors focus:outline-none">{showConfirmPassword ? Icons.EyeOff : Icons.Eye}</button>
+                                  <Input name="confirmPassword" type={showConfirmPassword ? "text" : "password"} required placeholder="••••••••" className="!bg-white border-chrome focus:border-midnight transition-colors pr-10 [&::-ms-reveal]:hidden [&::-webkit-reveal]:hidden h-11 sm:h-10 text-base sm:text-sm rounded-xl" />
+                                  <button type="button" onClick={() => setShowConfirmPassword(!showConfirmPassword)} className="absolute right-3 top-1/2 -translate-y-1/2 text-nickel hover:text-midnight transition-colors focus:outline-none p-1">{showConfirmPassword ? Icons.EyeOff : Icons.Eye}</button>
                                 </div>
                               </motion.div>
                             )}
@@ -492,7 +502,7 @@ export default function ClientAuthPage() {
 
                         {isLogin ? (
                           <div className="flex justify-end pt-1">
-                            <button type="button" onClick={() => setForgotOpen(true)} className="text-[11px] font-bold text-carbon hover:text-midnight hover:underline transition-colors">Forgot password?</button>
+                            <button type="button" onClick={() => setForgotOpen(true)} className="text-xs sm:text-[11px] font-bold text-carbon hover:text-midnight hover:underline transition-colors py-1">Forgot password?</button>
                           </div>
                         ) : (
                           <div className="pt-2 space-y-3">
@@ -560,10 +570,10 @@ export default function ClientAuthPage() {
                           </div>
                         )}
 
-                        {error && <p className="text-xs font-bold text-rose text-center bg-rose/10 py-2 rounded-lg">{error}</p>}
+                        {error && <p className="text-xs font-bold text-rose text-center bg-rose/10 py-2.5 rounded-xl">{error}</p>}
 
-                        <div className="pt-6">
-                          <Button type="submit" disabled={loading} className={`w-full py-6 text-xs font-black uppercase tracking-widest rounded-xl transition-all flex items-center justify-center gap-3 shadow-xl ${loading ? "bg-carbon text-white cursor-wait" : "bg-midnight text-frost hover:bg-midnight/90 hover:-translate-y-1 hover:shadow-2xl"}`}>
+                        <div className="pt-4 sm:pt-6">
+                          <Button type="submit" disabled={loading} className={`w-full py-5 sm:py-6 text-xs font-black uppercase tracking-widest rounded-xl transition-all flex items-center justify-center gap-3 shadow-xl min-h-[48px] cursor-pointer ${loading ? "bg-carbon text-white cursor-wait" : "bg-midnight text-frost hover:bg-midnight/90 hover:-translate-y-1 hover:shadow-2xl"}`}>
                             {loading ? "Authenticating..." : isLogin ? `Sign In` : `Create Account`}
                             {!loading && Icons.ArrowRight}
                           </Button>

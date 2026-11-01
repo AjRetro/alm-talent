@@ -8,7 +8,7 @@ import { motion, AnimatePresence, Variants } from "framer-motion";
 import { 
   Wallet, Star, Zap, Calculator, FileText, BarChart3, Search, 
   ChevronDown, Download, TrendingUp, Banknote, 
-  UserPlus, Loader2, X
+  UserPlus, Loader2, X, AlertCircle
 } from "lucide-react";
 import { ModuleHeader } from "@/components/organisms/ModuleHeader";
 import { FilterSortBar } from "@/components/molecules/FilterSortBar";
@@ -101,8 +101,11 @@ export default function FinancialOperationsPage() {
   }, [analytics]);
 
   // --- DATA FETCHING ---
+  const [fetchError, setFetchError] = useState(false);
+
   const loadData = async () => {
     setIsLoading(true);
+    setFetchError(false);
     try {
       const res = await getFinancialDashboardData();
       if (res.success && res.data) {
@@ -110,9 +113,14 @@ export default function FinancialOperationsPage() {
         setLedgers(res.data.ledgers || []);
         setAnalytics(res.data.analytics || []);
         setSystemTalents(res.data.systemTalents || []);
+      } else {
+        setFetchError(true);
+        toast.error("Failed to load financial records.");
       }
     } catch (error) {
       console.error("Dashboard Load Error:", error);
+      setFetchError(true);
+      toast.error("Failed to load financial records.");
     } finally {
       setIsLoading(false);
     }
@@ -277,10 +285,34 @@ export default function FinancialOperationsPage() {
       <ModuleHeader 
         icon={<Wallet className="w-5 h-5" />}
         title="Financial Operations"
+        breadcrumb="Ledger & Treasury"
+        badge={
+          <span className="px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+            Escrow Guarded
+          </span>
+        }
         gradientFrom="from-emerald-400"
         gradientTo="to-teal-500"
         shadowColor="shadow-emerald-500/20"
       />
+
+      {fetchError && (
+        <div className="p-4 sm:p-5 rounded-2xl bg-rose-500/10 border border-rose-500/20 flex flex-col sm:flex-row items-center justify-between gap-4 text-rose-600 dark:text-rose-400">
+          <div className="flex items-center gap-3">
+            <AlertCircle className="w-5 h-5 shrink-0" />
+            <div>
+              <p className="text-xs sm:text-sm font-bold">Failed to load financial records & ledgers.</p>
+              <p className="text-[10px] text-rose-500/80">Could not connect to database treasury tables.</p>
+            </div>
+          </div>
+          <button
+            onClick={() => loadData()}
+            className="w-full sm:w-auto px-4 py-2 rounded-xl bg-rose-500 text-white font-black uppercase text-[10px] tracking-wider hover:bg-rose-600 transition-all cursor-pointer"
+          >
+            Retry Connection
+          </button>
+        </div>
+      )}
 
       {/* =========================================
           TABS 
@@ -309,7 +341,7 @@ export default function FinancialOperationsPage() {
       <div className="w-full relative min-h-[500px]">
         
         {isLoading && (
-          <div className="absolute inset-0 z-50 flex items-center justify-center bg-white/90 dark:bg-midnight/60 backdrop-blur-sm rounded-[2.5rem]">
+          <div className="absolute inset-0 z-50 flex items-center justify-center bg-white/90 dark:bg-midnight/60 backdrop-blur-sm rounded-[1.5rem] sm:rounded-[2rem]">
             <Loader2 className="w-8 h-8 text-emerald-500 animate-spin" />
           </div>
         )}
@@ -353,7 +385,7 @@ export default function FinancialOperationsPage() {
               <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">
                 
                 {/* Left: Event Financials */}
-                <div className="xl:col-span-4 bg-white/90 dark:bg-midnight/60 backdrop-blur-xl p-6 sm:p-8 rounded-[2.5rem] border border-black/10 dark:border-white/5 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none flex flex-col gap-6">
+                <div className="xl:col-span-4 bg-white/90 dark:bg-midnight/60 backdrop-blur-xl p-6 sm:p-8 rounded-[1.5rem] sm:rounded-[2rem] border border-black/10 dark:border-white/5 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none flex flex-col gap-6">
                   <div className="flex items-center gap-2">
                     <div className="w-2 h-2 rounded-full bg-midnight"></div>
                     <h3 className="text-sm font-black uppercase tracking-widest text-midnight dark:text-white">Event Financials</h3>
@@ -398,7 +430,7 @@ export default function FinancialOperationsPage() {
                 </div>
 
                 {/* Right: Distribution Engine */}
-                <div className="xl:col-span-8 bg-white/90 dark:bg-midnight/60 backdrop-blur-xl p-6 sm:p-8 rounded-[2.5rem] border border-black/10 dark:border-white/5 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none flex flex-col">
+                <div className="xl:col-span-8 bg-white/90 dark:bg-midnight/60 backdrop-blur-xl p-6 sm:p-8 rounded-[1.5rem] sm:rounded-[2rem] border border-black/10 dark:border-white/5 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none flex flex-col">
                   <div className="flex items-center justify-between mb-8">
                     <div className="flex items-center gap-2">
                       <div className="w-2 h-2 rounded-full bg-midnight"></div>
@@ -534,7 +566,7 @@ export default function FinancialOperationsPage() {
                 </div>
               </div>
 
-              <div className="bg-white/90 dark:bg-midnight/60 backdrop-blur-xl rounded-[2.5rem] border border-black/10 dark:border-white/5 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none overflow-hidden flex flex-col">
+              <div className="bg-white/90 dark:bg-midnight/60 backdrop-blur-xl rounded-[1.5rem] sm:rounded-[2rem] border border-black/10 dark:border-white/5 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none overflow-hidden flex flex-col">
                 <div className="p-6 sm:p-8 border-b border-black/5 dark:border-white/5 flex flex-wrap items-center justify-between gap-4 bg-black/[0.02]">
                   <div className="flex items-center gap-2">
                     <div className="w-2 h-2 rounded-full bg-midnight dark:bg-white"></div>
@@ -673,7 +705,7 @@ export default function FinancialOperationsPage() {
               </div>
 
               {/* MAIN CHART CONTAINER */}
-              <div className="bg-white/90 dark:bg-midnight/60 backdrop-blur-xl p-6 sm:p-10 rounded-[2.5rem] border border-black/10 dark:border-white/5 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none relative">
+              <div className="bg-white/90 dark:bg-midnight/60 backdrop-blur-xl p-6 sm:p-10 rounded-[1.5rem] sm:rounded-[2rem] border border-black/10 dark:border-white/5 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none relative">
                 
                 <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-12">
                   <div>

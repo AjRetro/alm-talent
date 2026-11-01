@@ -2,12 +2,14 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { User, Settings, LogOut, Menu, X, ChevronDown, Handshake } from "lucide-react";
-import { useSession, signOut } from "next-auth/react"; // <-- ADDED THIS
+import { useSession, signOut } from "next-auth/react";
 
 export default function Navbar() {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isProfileOpen, setIsProfileOpen] = useState(false);
@@ -26,6 +28,23 @@ export default function Navbar() {
       ? session.user.name.split(" ").map((n: string) => n[0]).join("").substring(0, 2).toUpperCase() 
       : "U"
   };
+
+  // Auto-close mobile menu on route change
+  useEffect(() => {
+    setMobileMenuOpen(false);
+  }, [pathname]);
+
+  // Lock body scroll when mobile menu is active to ensure the menu itself scrolls smoothly
+  useEffect(() => {
+    if (mobileMenuOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [mobileMenuOpen]);
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 50);
@@ -121,8 +140,8 @@ export default function Navbar() {
                             <Handshake className="w-4 h-4 text-emerald-600" /> Partnerships & Chat
                           </Link>
                           <Link href="/client/settings" onClick={() => setIsProfileOpen(false)} className="w-full text-left px-3 py-2.5 text-xs font-bold text-midnight dark:text-frost hover:bg-black/5 dark:hover:bg-white/5 rounded-xl transition-colors flex items-center gap-3">
-  <Settings className="w-4 h-4 text-neutral-500 dark:text-chrome" /> Settings
-</Link>
+                            <Settings className="w-4 h-4 text-neutral-500 dark:text-chrome" /> Settings
+                          </Link>
                         </div>
                         <div className="p-2 border-t border-black/5 dark:border-white/5">
                           <button onClick={handleLogout} className="w-full text-left px-3 py-2.5 text-xs font-bold text-rose-600 hover:bg-rose-50 rounded-xl transition-colors flex items-center gap-3">
@@ -143,7 +162,11 @@ export default function Navbar() {
               </Link>
             )}
             
-            <button onClick={() => setMobileMenuOpen(true)} className="md:hidden text-midnight dark:text-frost w-9 h-9 flex items-center justify-center bg-black/5 dark:bg-white/5 rounded-full">
+            <button 
+              onClick={() => setMobileMenuOpen(true)} 
+              className="md:hidden text-midnight dark:text-frost w-9 h-9 flex items-center justify-center bg-black/5 dark:bg-white/5 rounded-full hover:bg-black/10 dark:hover:bg-white/10 active:scale-95 transition-all"
+              aria-label="Open mobile navigation"
+            >
               <Menu className="w-5 h-5" />
             </button>
           </div>
@@ -154,63 +177,99 @@ export default function Navbar() {
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div 
-            initial={{ opacity: 0, y: -20 }} 
+            initial={{ opacity: 0, y: -10 }} 
             animate={{ opacity: 1, y: 0 }} 
-            exit={{ opacity: 0, y: -20 }}
-            className="fixed inset-0 z-50 bg-white dark:bg-midnight p-8 md:hidden pointer-events-auto flex flex-col"
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.2 }}
+            className="fixed inset-0 z-[120] bg-white dark:bg-midnight md:hidden pointer-events-auto flex flex-col overflow-y-auto overscroll-contain h-dvh max-h-dvh custom-scrollbar transform-gpu will-change-transform"
           >
-            <div className="flex justify-between items-center mb-16 pt-4">
-              <div className="flex items-baseline gap-1.5 font-bold tracking-tighter text-midnight">
-                <span className="font-serif italic text-2xl tracking-tight text-midnight dark:text-frost">ALM</span>
-                <span className="text-[10px] uppercase tracking-[0.2em] text-nickel dark:text-chrome font-black">Agency</span>
-              </div>
-              <button onClick={() => setMobileMenuOpen(false)} className="text-midnight dark:text-frost w-10 h-10 flex items-center justify-center bg-black/5 dark:bg-white/5 rounded-full hover:bg-black/10 dark:hover:bg-white/10 transition-colors">
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-            
-            <nav className="flex flex-col gap-8 text-3xl font-black uppercase tracking-tight text-midnight dark:text-frost flex-1">
-              <Link href="/roster" onClick={() => setMobileMenuOpen(false)} className="hover:text-neutral-500 transition-colors">The Roster</Link>
-              <Link href="/partners" onClick={() => setMobileMenuOpen(false)} className="hover:text-neutral-500 transition-colors">Partnerships</Link>
-            </nav>
-
-            <div className="h-px w-full bg-black/5 dark:bg-white/5 my-8" />
-
-            <div className="mt-auto flex flex-col gap-3 pb-4">
-              {!isClientLoggedIn ? (
-                <Link href="/client/auth" onClick={() => setMobileMenuOpen(false)} className="w-full text-center py-4 text-sm font-black uppercase tracking-widest rounded-full border-2 border-midnight dark:border-frost text-midnight dark:text-frost bg-white dark:bg-transparent">
-                  Log In
+            <div className="min-h-full flex flex-col p-6 sm:p-8 pb-14">
+              {/* Header */}
+              <div className="flex justify-between items-center mb-8 pt-2 shrink-0">
+                <Link href="/" onClick={() => setMobileMenuOpen(false)} className="flex items-baseline gap-1.5 font-bold tracking-tighter text-midnight">
+                  <span className="font-serif italic text-2xl tracking-tight text-midnight dark:text-frost">ALM</span>
+                  <span className="text-[10px] uppercase tracking-[0.2em] text-nickel dark:text-chrome font-black">Agency</span>
                 </Link>
-              ) : (
-                <div className="flex flex-col gap-6 mb-4">
-                  <div className="flex items-center gap-4 p-4 rounded-2xl bg-[#fafafa] dark:bg-white/5 border border-black/5 dark:border-white/5">
-                    <div className="w-12 h-12 rounded-full bg-gradient-to-tr from-slate-800 to-midnight flex items-center justify-center text-white text-sm font-black uppercase tracking-wider shadow-md">
-                      {user.initials}
+                <button 
+                  onClick={() => setMobileMenuOpen(false)} 
+                  className="text-midnight dark:text-frost w-11 h-11 flex items-center justify-center bg-black/5 dark:bg-white/5 rounded-full hover:bg-black/10 dark:hover:bg-white/10 active:scale-95 transition-colors"
+                  aria-label="Close navigation"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+              
+              {/* Main navigation */}
+              <nav className="flex flex-col gap-6 text-2xl sm:text-3xl font-black uppercase tracking-tight text-midnight dark:text-frost shrink-0">
+                <Link href="/roster" onClick={() => setMobileMenuOpen(false)} className="hover:text-primary dark:hover:text-champagne transition-colors">The Roster</Link>
+                <Link href="/partners" onClick={() => setMobileMenuOpen(false)} className="hover:text-primary dark:hover:text-champagne transition-colors">Partnerships</Link>
+              </nav>
+
+              <div className="h-px w-full bg-black/5 dark:bg-white/5 my-6 shrink-0" />
+
+              {/* Bottom user profile and actions */}
+              <div className="mt-auto shrink-0 flex flex-col gap-4 pt-4">
+                {!isClientLoggedIn ? (
+                  <Link 
+                    href="/client/auth" 
+                    onClick={() => setMobileMenuOpen(false)} 
+                    className="w-full text-center py-4 text-xs font-black uppercase tracking-widest rounded-full border-2 border-midnight dark:border-frost text-midnight dark:text-frost bg-white dark:bg-transparent min-h-[48px] flex items-center justify-center active:scale-98 transition-all shadow-sm"
+                  >
+                    Log In
+                  </Link>
+                ) : (
+                  <div className="flex flex-col gap-4">
+                    {/* User info card */}
+                    <div className="flex items-center gap-3.5 p-3.5 rounded-2xl bg-black/[0.03] dark:bg-white/5 border border-black/5 dark:border-white/5 shadow-sm">
+                      <div className="w-11 h-11 rounded-full bg-gradient-to-tr from-slate-800 to-midnight flex items-center justify-center text-white text-xs font-black uppercase tracking-wider shadow-md shrink-0">
+                        {user.initials}
+                      </div>
+                      <div className="min-w-0">
+                        <p className="text-sm font-black text-midnight dark:text-frost truncate">{user.name}</p>
+                        <p className="text-[11px] font-bold text-carbon/60 dark:text-white/50 truncate mt-0.5">{user.email}</p>
+                      </div>
                     </div>
-                    <div>
-                      <p className="text-lg font-black text-midnight dark:text-frost">{user.name}</p>
-                      <p className="text-xs font-bold text-neutral-500 dark:text-chrome">{user.email}</p>
+                    
+                    {/* Action buttons */}
+                    <div className="flex flex-col gap-2">
+                      <Link 
+                        href="/client/dashboard" 
+                        onClick={() => setMobileMenuOpen(false)} 
+                        className="w-full flex items-center gap-3 px-4 py-3.5 min-h-[44px] rounded-xl text-xs font-black uppercase tracking-widest text-midnight dark:text-frost bg-white dark:bg-white/5 border border-black/10 dark:border-white/10 active:scale-98 transition-all shadow-sm hover:bg-black/5 dark:hover:bg-white/10"
+                      >
+                        <User className="w-4 h-4 text-carbon dark:text-white/60 shrink-0" /> 
+                        <span>View Profile</span>
+                      </Link>
+                      <Link 
+                        href="/partners" 
+                        onClick={() => setMobileMenuOpen(false)} 
+                        className="w-full flex items-center gap-3 px-4 py-3.5 min-h-[44px] rounded-xl text-xs font-black uppercase tracking-widest text-midnight dark:text-frost bg-white dark:bg-white/5 border border-black/10 dark:border-white/10 active:scale-98 transition-all shadow-sm hover:bg-black/5 dark:hover:bg-white/10"
+                      >
+                        <Handshake className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" /> 
+                        <span>Partnerships & Chat</span>
+                      </Link>
+                      <Link 
+                        href="/client/settings" 
+                        onClick={() => setMobileMenuOpen(false)} 
+                        className="w-full flex items-center gap-3 px-4 py-3.5 min-h-[44px] rounded-xl text-xs font-black uppercase tracking-widest text-midnight dark:text-frost bg-white dark:bg-white/5 border border-black/10 dark:border-white/10 active:scale-98 transition-all shadow-sm hover:bg-black/5 dark:hover:bg-white/10"
+                      >
+                        <Settings className="w-4 h-4 text-carbon dark:text-white/60 shrink-0" /> 
+                        <span>Settings</span>
+                      </Link>
+                      
+                      {/* Secure Log Out Button */}
+                      <button 
+                        onClick={handleLogout} 
+                        className="w-full flex items-center justify-center gap-2.5 px-4 py-3.5 min-h-[48px] rounded-xl text-xs font-black uppercase tracking-widest text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800/50 hover:bg-rose-100 dark:hover:bg-rose-950/60 active:scale-98 transition-all shadow-sm mt-1"
+                      >
+                        <LogOut className="w-4 h-4 text-rose-500 shrink-0" /> 
+                        <span>Log Out</span>
+                      </button>
                     </div>
                   </div>
-                  
-                  <div className="flex flex-col gap-2">
-                    <Link href="/client/dashboard" onClick={() => setMobileMenuOpen(false)} className="w-full flex items-center gap-3 p-4 rounded-2xl text-sm font-black uppercase tracking-widest text-midnight dark:text-frost bg-white dark:bg-white/5 border border-black/5 dark:border-white/5 shadow-sm">
-                      <User className="w-5 h-5 text-neutral-500 dark:text-chrome" /> View Profile
-                    </Link>
-                    <Link href="/partners" onClick={() => setMobileMenuOpen(false)} className="w-full flex items-center gap-3 p-4 rounded-2xl text-sm font-black uppercase tracking-widest text-midnight dark:text-frost bg-white dark:bg-white/5 border border-black/5 dark:border-white/5 shadow-sm">
-                      <Handshake className="w-5 h-5 text-emerald-600" /> Partnerships & Chat
-                    </Link>
-                    <Link href="/client/settings" onClick={() => setMobileMenuOpen(false)} className="w-full flex items-center gap-3 p-4 rounded-2xl text-sm font-black uppercase tracking-widest text-midnight dark:text-frost bg-white dark:bg-white/5 border border-black/5 dark:border-white/5 shadow-sm">
-  <Settings className="w-5 h-5 text-neutral-500 dark:text-chrome" /> Settings
-</Link>
-                    <button onClick={handleLogout} className="w-full flex items-center gap-3 p-4 rounded-2xl text-sm font-black uppercase tracking-widest text-rose-600 bg-rose-50 border border-rose-100">
-                      <LogOut className="w-5 h-5 text-rose-500" /> Log Out
-                    </button>
-                  </div>
-                </div>
-              )}
+                )}
+              </div>
             </div>
-            
           </motion.div>
         )}
       </AnimatePresence>

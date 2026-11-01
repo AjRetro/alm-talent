@@ -38,11 +38,9 @@ export function TalentCard({ talent, className = "" }: { talent: any; className?
           </>
         ) : (
           <>
-            {/* Using Framer Motion for the infinite gradient pulse to ensure it always works */}
-            <motion.div 
-              animate={{ backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"] }}
-              transition={{ duration: 5, ease: "linear", repeat: Infinity }}
-              className={`absolute inset-0 bg-gradient-to-br ${talent.color} bg-[length:200%_200%] opacity-50 group-hover:opacity-100 transition-opacity duration-700 z-0`}
+            {/* Hardware-accelerated CSS gradient shift on desktop; lightweight static gradient on mobile */}
+            <div 
+              className={`absolute inset-0 bg-gradient-to-br ${talent.color} bg-[length:200%_200%] opacity-50 group-hover:opacity-100 transition-opacity duration-700 z-0 sm:animate-gradient-xy motion-reduce:animate-none transform-gpu`}
             />
             <div className="absolute -bottom-10 -right-10 text-[8rem] sm:text-[12rem] font-black leading-none opacity-[0.03] group-hover:opacity-[0.08] transition-opacity duration-700 pointer-events-none select-none mix-blend-overlay z-0">
               {talent.initials}
@@ -50,8 +48,8 @@ export function TalentCard({ talent, className = "" }: { talent: any; className?
           </>
         )}
         
-        {/* HOVER MARQUEE BANNER (Bulletproof Framer Motion Loop) */}
-        <div className="absolute top-0 inset-x-0 bg-white py-1.5 sm:py-2.5 overflow-hidden transform -translate-y-full group-hover:translate-y-0 transition-transform duration-500 z-30 pointer-events-none shadow-md">
+        {/* HOVER MARQUEE BANNER (Desktop Only Loop - Pruned on Mobile Touch Devices) */}
+        <div className="hidden sm:block motion-reduce:hidden absolute top-0 inset-x-0 bg-white py-1.5 sm:py-2.5 overflow-hidden transform -translate-y-full group-hover:translate-y-0 transition-transform duration-500 z-30 pointer-events-none shadow-md">
           <motion.div 
             animate={{ x: ["0%", "-50%"] }}
             transition={{ ease: "linear", duration: 10, repeat: Infinity }}
@@ -76,7 +74,7 @@ export function TalentCard({ talent, className = "" }: { talent: any; className?
         <div className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/40 to-transparent z-20 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
 
         {/* RATING BADGE */}
-        <div className="absolute top-3 right-3 flex items-center gap-1 px-2 py-1 rounded-full bg-white/60 backdrop-blur-md border border-white/40 z-40 shadow-sm transition-transform duration-500 group-hover:bg-white/90">
+        <div className="absolute top-3 right-3 flex items-center gap-1 px-2 py-1 rounded-full bg-white/90 sm:bg-white/60 sm:backdrop-blur-md border border-white/40 z-40 shadow-sm transition-transform duration-500 group-hover:bg-white/90">
           {Icons.Star}
           <span className="text-[10px] sm:text-xs font-black text-midnight">{talent.rating}</span>
         </div>
@@ -84,9 +82,17 @@ export function TalentCard({ talent, className = "" }: { talent: any; className?
         {/* INFO OVERLAY */}
         <div className="absolute inset-0 p-4 sm:p-6 lg:p-8 flex flex-col justify-end z-20">
           <div className="transform transition-transform duration-500 ease-out group-hover:-translate-y-14 lg:group-hover:-translate-y-20">
-            <p className={`text-[9px] sm:text-xs font-black uppercase tracking-widest mb-1 ${talent.image && !imgError ? 'text-gray-300' : 'text-midnight/60'}`}>
-              {talent.category}
-            </p>
+            <div className="flex items-center gap-2 mb-1">
+              <p className={`text-[9px] sm:text-xs font-black uppercase tracking-widest ${talent.image && !imgError ? 'text-gray-300' : 'text-midnight/60'}`}>
+                {talent.category}
+              </p>
+              {/* Mobile quick-price badge (visible without hover) */}
+              {talent.rate && (
+                <span className="sm:hidden px-1.5 py-0.5 rounded bg-black/40 backdrop-blur-sm text-[8px] font-mono font-bold text-white/90">
+                  {talent.rate}
+                </span>
+              )}
+            </div>
             <h3 className={`text-xl sm:text-2xl lg:text-3xl font-black tracking-tight leading-none drop-shadow-sm ${talent.image && !imgError ? 'text-white' : 'text-midnight'}`}>
               {talent.name}
             </h3>
