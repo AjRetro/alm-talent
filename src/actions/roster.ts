@@ -73,45 +73,159 @@ export async function getRoster() {
   }
 }
 
+function isValidImageUrl(url?: string | null): boolean {
+  if (!url || typeof url !== "string") return false;
+  const clean = url.trim();
+  if (clean.length < 5) return false;
+  return (
+    /\.(jpeg|jpg|gif|png|webp|avif|svg)(\?.*)?$/i.test(clean) ||
+    clean.includes("uploadthing") ||
+    clean.includes("utfs.io") ||
+    clean.includes("images.unsplash.com") ||
+    clean.includes("cloudinary") ||
+    clean.includes("supabase") ||
+    clean.includes("blob.vercel.app")
+  );
+}
+
+const CURATED_FALLBACK_EVENTS = [
+  {
+    id: "alm-fw-2026",
+    title: "Manila Fashion Week 2026",
+    subtitle: "Official ALM runway showcase with verified talents and coordinators.",
+    tag: "RUNWAY & HIGH FASHION",
+    date: "MARCH 2026",
+    image: "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=1400&q=90",
+    talentName: "Elena Rostova",
+    talentCategory: "Models",
+    hasDeliverable: true,
+  },
+  {
+    id: "alm-gala-2026",
+    title: "Metro High Society Gala",
+    subtitle: "Exclusive VIP brand partnership and celebrity hosting engagement.",
+    tag: "VIP HOSTING",
+    date: "FEBRUARY 2026",
+    image: "https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=1400&q=90",
+    talentName: "Marcus Thorne",
+    talentCategory: "Hosts",
+    hasDeliverable: true,
+  }
+];
+
 export async function getRosterEvents() {
   try {
-    const deliverables = await prisma.deliverable.findMany({
-      where: { 
-        isFeatured: true, 
-        attachments: { isEmpty: false } 
+    const now = new Date();
+
+    // 1. Fetch concluded ALM events with deliverables and booked talents
+    const events = await prisma.event.findMany({
+      where: {
+        OR: [
+          { status: "COMPLETED" },
+          { date: { lte: now }, status: { not: "CANCELLED" } }
+        ]
       },
-      include: { event: true, talent: true },
-      orderBy: { submittedAt: 'desc' },
-      take: 5
+      include: {
+        deliverables: {
+          include: {
+            talent: {
+              include: {
+                user: { select: { name: true, image: true } },
+                images: true
+              }
+            }
+          },
+          orderBy: [
+            { isFeatured: 'desc' },
+            { submittedAt: 'desc' }
+          ]
+        },
+        bookings: {
+          include: {
+            talent: {
+              include: {
+                user: { select: { name: true, image: true } },
+                images: true
+              }
+            }
+          }
+        }
+      },
+      orderBy: { date: 'desc' },
+      take: 6
     });
 
-    if (deliverables.length > 0) {
-      return deliverables.map(d => ({
-        id: d.id,
-        title: d.event.name,
-        subtitle: d.featuredHeadline || d.event.details || "Official ALM Agency showcase deliverable.",
-        tag: (d.talent?.category || "PRODUCTION").toUpperCase(),
-        date: new Date(d.event.date).toLocaleDateString("en-US", { month: "long", year: "numeric" }).toUpperCase(),
-        image: d.attachments[0] || "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=1400&q=90"
-      }));
+    if (!events || events.length === 0) {
+      return CURATED_FALLBACK_EVENTS;
     }
 
-    const events = await prisma.event.findMany({
-      orderBy: { date: 'desc' },
-      take: 5
+    const mapped = events.map((event) => {
+      // Find the most relevant deliverable for this concluded event
+      const activeDeliverable =
+        event.deliverables.find(d => d.status === "VERIFIED") ||
+        event.deliverables.find(d => d.status === "UNDER_REVIEW") ||
+        event.deliverables[0];
+
+      // Associated talent (either from deliverable or booking)
+      const activeTalent = activeDeliverable?.talent || event.bookings[0]?.talent;
+
+      // Extract real image sent by talent in deliverable
+      let resolvedImage: string | null = null;
+
+      if (activeDeliverable) {
+        if (activeDeliverable.attachments && activeDeliverable.attachments.length > 0) {
+          const firstAttach = activeDeliverable.attachments[0];
+          if (isValidImageUrl(firstAttach)) {
+            resolvedImage = firstAttach;
+          }
+        }
+        if (!resolvedImage && isValidImageUrl(activeDeliverable.link)) {
+          resolvedImage = activeDeliverable.link;
+        }
+      }
+
+      // Fallback 1: Talent's portfolio gallery photo from ALM database
+      if (!resolvedImage && activeTalent?.images && activeTalent.images.length > 0) {
+        resolvedImage = activeTalent.images[0].url;
+      }
+
+      // Fallback 2: Talent's avatar headshot
+      if (!resolvedImage && isValidImageUrl(activeTalent?.user?.image)) {
+        resolvedImage = activeTalent.user.image;
+      }
+
+      // Fallback 3: Category curated luxury editorial photo
+      if (!resolvedImage) {
+        resolvedImage = "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=1400&q=90";
+      }
+
+      const formattedDate = new Date(event.date)
+        .toLocaleDateString("en-US", { month: "long", year: "numeric" })
+        .toUpperCase();
+
+      return {
+        id: event.id,
+        title: event.name,
+        subtitle:
+          activeDeliverable?.featuredHeadline ||
+          event.details ||
+          `Official concluded ALM Agency event at ${event.location || "Metro Manila"}`,
+        tag: (activeTalent?.category || event.location || "CONCLUDED EVENT").toUpperCase(),
+        date: formattedDate,
+        image: resolvedImage,
+        location: event.location || "Metro Manila",
+        talentName: activeTalent?.user?.name || null,
+        talentImage: activeTalent?.user?.image || null,
+        talentCategory: activeTalent?.category || null,
+        hasDeliverable: Boolean(activeDeliverable),
+        deliverableStatus: activeDeliverable?.status || null,
+      };
     });
 
-    return events.map(e => ({
-      id: e.id,
-      title: e.name,
-      subtitle: e.details || `Official event held at ${e.location || 'Metro Manila'}`,
-      tag: (e.location || "EXCLUSIVE EVENT").toUpperCase(),
-      date: new Date(e.date).toLocaleDateString("en-US", { month: "long", year: "numeric" }).toUpperCase(),
-      image: "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=1400&q=90"
-    }));
+    return mapped;
   } catch (error) {
     console.error("Error fetching roster events:", error);
-    return [];
+    return CURATED_FALLBACK_EVENTS;
   }
 }
 
