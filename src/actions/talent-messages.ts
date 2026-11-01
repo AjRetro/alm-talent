@@ -3,9 +3,11 @@
 
 import prisma from "@/lib/prisma";
 import { revalidatePath } from "next/cache";
+import { getOrCreateTalent } from "@/actions/talent-dashboard";
 
 export async function getTalentChatRooms(userId: string) {
   try {
+    await getOrCreateTalent(userId);
     const talent = await prisma.talent.findUnique({
       where: { userId }
     });

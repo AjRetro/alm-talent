@@ -3,10 +3,11 @@
 
 import prisma from "@/lib/prisma";
 import { revalidatePath } from "next/cache";
+import { getOrCreateTalent } from "@/actions/talent-dashboard";
 
 export async function getMyWalletData(userId: string) {
   try {
-    const talent = await prisma.talent.findUnique({ where: { userId } });
+    const talent = await getOrCreateTalent(userId);
     if (!talent) return { success: false, error: "Talent profile not found." };
 
     // Fetch all ledgers assigned to this talent

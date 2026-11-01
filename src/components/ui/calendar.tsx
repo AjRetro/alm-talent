@@ -87,13 +87,13 @@ function Calendar({
             : "flex items-center gap-1 rounded-(--cell-radius) text-sm [&>svg]:size-3.5 [&>svg]:text-muted-foreground",
           defaultClassNames.caption_label
         ),
-        month_grid: "w-full border-collapse",
-        weekdays: cn("flex", defaultClassNames.weekdays),
+        month_grid: "w-full border-collapse border-spacing-0",
+        weekdays: cn("flex w-full mb-1", defaultClassNames.weekdays),
         weekday: cn(
-          "flex-1 rounded-(--cell-radius) text-[0.8rem] font-normal text-muted-foreground select-none",
+          "flex-1 text-[0.7rem] font-black uppercase tracking-wider text-neutral-400 dark:text-neutral-500 text-center select-none py-1",
           defaultClassNames.weekday
         ),
-        week: cn("mt-2 flex w-full", defaultClassNames.week),
+        week: cn("flex w-full", defaultClassNames.week),
         week_number_header: cn(
           "w-(--cell-size) select-none",
           defaultClassNames.week_number_header
@@ -103,23 +103,14 @@ function Calendar({
           defaultClassNames.week_number
         ),
         day: cn(
-          "group/day relative aspect-square h-full w-full rounded-(--cell-radius) p-0 text-center select-none [&:last-child[data-selected=true]_button]:rounded-r-(--cell-radius)",
-          props.showWeekNumber
-            ? "[&:nth-child(2)[data-selected=true]_button]:rounded-l-(--cell-radius)"
-            : "[&:first-child[data-selected=true]_button]:rounded-l-(--cell-radius)",
+          "relative p-0 text-center select-none flex-1 flex items-center justify-center",
           defaultClassNames.day
         ),
-        range_start: cn(
-          "relative isolate z-0 rounded-l-(--cell-radius) bg-muted after:absolute after:inset-y-0 after:right-0 after:w-4 after:bg-muted",
-          defaultClassNames.range_start
-        ),
-        range_middle: cn("rounded-none", defaultClassNames.range_middle),
-        range_end: cn(
-          "relative isolate z-0 rounded-r-(--cell-radius) bg-muted after:absolute after:inset-y-0 after:left-0 after:w-4 after:bg-muted",
-          defaultClassNames.range_end
-        ),
+        range_start: "relative p-0",
+        range_middle: "relative p-0",
+        range_end: "relative p-0",
         today: cn(
-          "rounded-(--cell-radius) bg-muted text-foreground data-[selected=true]:rounded-none",
+          "text-foreground",
           defaultClassNames.today
         ),
         outside: cn(
@@ -187,35 +178,87 @@ function CalendarDayButton({
   locale,
   ...props
 }: React.ComponentProps<typeof DayButton> & { locale?: Partial<Locale> }) {
-  const defaultClassNames = getDefaultClassNames()
-
   const ref = React.useRef<HTMLButtonElement>(null)
   React.useEffect(() => {
     if (modifiers.focused) ref.current?.focus()
   }, [modifiers.focused])
 
+  const isRangeStart = Boolean(modifiers.range_start)
+  const isRangeEnd = Boolean(modifiers.range_end)
+  const isRangeMiddle = Boolean(modifiers.range_middle)
+  const isSelectedSingle = Boolean(
+    modifiers.selected && !isRangeStart && !isRangeEnd && !isRangeMiddle
+  )
+  const isSameDayRange = isRangeStart && isRangeEnd
+
   return (
-    <Button
-      ref={ref}
-      variant="ghost"
-      size="icon"
-      data-day={day.date.toLocaleDateString(locale?.code)}
-      data-selected-single={
-        modifiers.selected &&
-        !modifiers.range_start &&
-        !modifiers.range_end &&
-        !modifiers.range_middle
-      }
-      data-range-start={modifiers.range_start}
-      data-range-end={modifiers.range_end}
-      data-range-middle={modifiers.range_middle}
-      className={cn(
-        "relative isolate z-10 flex aspect-square size-auto w-full min-w-(--cell-size) flex-col gap-1 border-0 leading-none font-normal group-data-[focused=true]/day:relative group-data-[focused=true]/day:z-10 group-data-[focused=true]/day:border-ring group-data-[focused=true]/day:ring-[3px] group-data-[focused=true]/day:ring-ring/50 data-[range-end=true]:rounded-(--cell-radius) data-[range-end=true]:rounded-r-(--cell-radius) data-[range-end=true]:bg-primary data-[range-end=true]:text-primary-foreground data-[range-middle=true]:rounded-none data-[range-middle=true]:bg-muted data-[range-middle=true]:text-foreground data-[range-start=true]:rounded-(--cell-radius) data-[range-start=true]:rounded-l-(--cell-radius) data-[range-start=true]:bg-primary data-[range-start=true]:text-primary-foreground data-[selected-single=true]:bg-primary data-[selected-single=true]:text-primary-foreground dark:hover:text-foreground [&>span]:text-xs [&>span]:opacity-70",
-        defaultClassNames.day,
-        className
+    <div className="relative w-full h-full min-w-8 min-h-8 flex items-center justify-center isolate">
+      {/* ─── CONNECTING LINE & RIBBON BETWEEN RANGE DATES (e.g. Oct 1 to Oct 3) ─── */}
+      {/* Start Date: Ribbon extends from horizontal center (50%) to right edge (100%) */}
+      {isRangeStart && !isSameDayRange && (
+        <span
+          aria-hidden="true"
+          className="absolute inset-y-1.5 left-1/2 right-0 bg-neutral-200 dark:bg-white/20 z-0 pointer-events-none flex items-center"
+        >
+          <span className="w-full h-[2px] bg-neutral-400 dark:bg-white/45 block" />
+        </span>
       )}
-      {...props}
-    />
+
+      {/* Middle Dates: Ribbon extends 100% across the cell seamlessly */}
+      {isRangeMiddle && (
+        <span
+          aria-hidden="true"
+          className="absolute inset-y-1.5 left-0 right-0 bg-neutral-200 dark:bg-white/20 z-0 pointer-events-none flex items-center"
+        >
+          <span className="w-full h-[2px] bg-neutral-400 dark:bg-white/45 block" />
+        </span>
+      )}
+
+      {/* End Date: Ribbon enters from left edge (0%) and connects to horizontal center (50%) */}
+      {isRangeEnd && !isSameDayRange && (
+        <span
+          aria-hidden="true"
+          className="absolute inset-y-1.5 left-0 right-1/2 bg-neutral-200 dark:bg-white/20 z-0 pointer-events-none flex items-center"
+        >
+          <span className="w-full h-[2px] bg-neutral-400 dark:bg-white/45 block" />
+        </span>
+      )}
+
+      {/* Interactive Day Button */}
+      <Button
+        ref={ref}
+        variant="ghost"
+        size="icon"
+        data-day={day.date.toLocaleDateString(locale?.code)}
+        data-selected-single={isSelectedSingle}
+        data-range-start={isRangeStart}
+        data-range-end={isRangeEnd}
+        data-range-middle={isRangeMiddle}
+        className={cn(
+          "relative z-10 flex aspect-square size-8 items-center justify-center text-xs font-semibold transition-all select-none p-0",
+          // Selected single day or range endpoints (e.g. Oct 1 and Oct 3)
+          (isSelectedSingle || isRangeStart || isRangeEnd) &&
+            "rounded-full bg-midnight text-white dark:bg-white dark:text-midnight font-black shadow-md hover:bg-black dark:hover:bg-neutral-100",
+          // Middle range days (e.g. Oct 2): Transparent button with bold text so the connecting track and center line show through
+          isRangeMiddle &&
+            "rounded-none bg-transparent text-midnight dark:text-white font-black hover:bg-neutral-300/40 dark:hover:bg-white/10",
+          // Default unselected days
+          !modifiers.selected && !isRangeStart && !isRangeEnd && !isRangeMiddle &&
+            "rounded-full text-midnight dark:text-frost hover:bg-black/5 dark:hover:bg-white/5",
+          // Outside days
+          modifiers.outside &&
+            "text-neutral-300 dark:text-neutral-600 opacity-30 hover:opacity-100",
+          // Today
+          modifiers.today && !modifiers.selected &&
+            "border border-midnight/30 dark:border-white/30 font-bold",
+          // Disabled
+          modifiers.disabled &&
+            "text-neutral-300 dark:text-neutral-700 opacity-25 cursor-not-allowed hover:bg-transparent",
+          className
+        )}
+        {...props}
+      />
+    </div>
   )
 }
 

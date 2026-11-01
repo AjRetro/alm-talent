@@ -189,6 +189,30 @@ export default function DateTimePicker({
             /* --- PURE RANGE FLOW (Roster Filter) --- */
             <div className="flex flex-col min-w-[280px]">
               
+              {/* Range Status Header */}
+              <div className="px-5 pt-3.5 pb-2.5 border-b border-black/5 dark:border-white/5 flex items-center justify-between bg-black/[0.02] dark:bg-white/[0.02]">
+                <div>
+                  <span className="text-[9px] font-black uppercase tracking-wider text-carbon/60 dark:text-white/50 block">
+                    Availability Range
+                  </span>
+                  <span className="text-xs font-bold text-midnight dark:text-white">
+                    {tempRange?.from ? (
+                      <>
+                        {format(tempRange.from, "MMM d")}
+                        {tempRange.to ? ` → ${format(tempRange.to, "MMM d, yyyy")}` : " (Pick end date)"}
+                      </>
+                    ) : (
+                      "Select start date"
+                    )}
+                  </span>
+                </div>
+                {tempRange?.from && tempRange?.to && (
+                  <span className="text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                    {differenceInDays(tempRange.to, tempRange.from) + 1} {differenceInDays(tempRange.to, tempRange.from) === 0 ? "Day" : "Days"}
+                  </span>
+                )}
+              </div>
+
               <div className="flex justify-center p-3">
                 <Calendar
                   mode="range"
@@ -200,7 +224,7 @@ export default function DateTimePicker({
               </div>
 
               {/* ACTION FOOTER */}
-              <div className="flex items-center justify-between px-4 py-3 border-t border-black/5 bg-[#fafafa]/50 mt-1">
+              <div className="flex items-center justify-between px-4 py-3 border-t border-black/5 dark:border-white/5 bg-[#fafafa]/50 dark:bg-white/[0.02] mt-1">
                 <button 
                   onClick={handleClear}
                   className="text-[10px] font-black uppercase tracking-widest text-nickel hover:text-midnight transition-colors px-2 py-1"
@@ -209,7 +233,7 @@ export default function DateTimePicker({
                 </button>
                 <button 
                   onClick={handleApply}
-                  className="px-5 py-2.5 bg-midnight text-white text-[10px] font-black uppercase tracking-widest rounded-full hover:shadow-lg transition-all hover:bg-black hover:-translate-y-0.5"
+                  className="px-5 py-2.5 bg-midnight dark:bg-white text-white dark:text-midnight text-[10px] font-black uppercase tracking-widest rounded-full hover:shadow-lg transition-all hover:bg-black dark:hover:bg-neutral-100 hover:-translate-y-0.5 shadow-sm"
                 >
                   {getApplyButtonText()}
                 </button>
