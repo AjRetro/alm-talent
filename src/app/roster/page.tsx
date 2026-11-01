@@ -17,7 +17,7 @@ import Navbar from "@/components/organisms/Navbar";
 import Footer from "@/components/organisms/Footer";
 
 // --- ICONS & DATA ---
-import { Search, Sparkles, Filter, Award, Star, ArrowDown, Users, ChevronRight, ChevronLeft, SlidersHorizontal, Trophy, Activity, Zap, Globe, CalendarDays } from "lucide-react";
+import { Search, Sparkles, Filter, Award, Star, ArrowDown, Users, ChevronRight, ChevronLeft, SlidersHorizontal, Trophy, Activity, Zap, Globe, CalendarDays, MapPin } from "lucide-react";
 import { getRoster, getRosterEvents, getRosterVitals } from "@/actions/roster";
 
 const categories = [
@@ -64,12 +64,15 @@ export default function RosterPage() {
   const sortDropdownRef = useRef<HTMLDivElement>(null);
   const rosterGridRef = useRef<HTMLDivElement>(null);
 
+  const handlePrevEvent = () => {
+    setEventIndex((prev) => (prev - 1 + recentEvents.length) % recentEvents.length);
+  };
+
+  const handleNextEvent = () => {
+    setEventIndex((prev) => (prev + 1) % recentEvents.length);
+  };
+
   useEffect(() => {
-
-    const bentoTimer = setInterval(() => setCycleIndex((prev) => prev + 1), 5000);
-    const eventTimer = setInterval(() => setEventIndex((prev) => recentEvents.length > 0 ? (prev + 1) % recentEvents.length : 0), 7000);
-    const vitalTimer = setInterval(() => setVitalIndex((prev) => agencyVitals.length > 0 ? (prev + 1) % agencyVitals.length : 0), 3000);
-
     async function loadData() {
       setIsLoading(true);
       try {
@@ -112,12 +115,29 @@ export default function RosterPage() {
     document.addEventListener("mousedown", handleClickOutside);
 
     return () => {
-      clearInterval(bentoTimer);
-      clearInterval(eventTimer);
-      clearInterval(vitalTimer);
       document.removeEventListener("mousedown", handleClickOutside);
     };
-  }, [recentEvents.length, agencyVitals.length]);
+  }, []);
+
+  // Autonomous rotation timers
+  useEffect(() => {
+    const bentoTimer = setInterval(() => setCycleIndex((prev) => prev + 1), 5000);
+    return () => clearInterval(bentoTimer);
+  }, []);
+
+  useEffect(() => {
+    if (agencyVitals.length <= 1) return;
+    const vitalTimer = setInterval(() => setVitalIndex((prev) => (prev + 1) % agencyVitals.length), 3000);
+    return () => clearInterval(vitalTimer);
+  }, [agencyVitals.length]);
+
+  useEffect(() => {
+    if (recentEvents.length <= 1) return;
+    const eventTimer = setInterval(() => {
+      setEventIndex((prev) => (prev + 1) % recentEvents.length);
+    }, 7000);
+    return () => clearInterval(eventTimer);
+  }, [recentEvents.length]);
 
 
 
@@ -170,6 +190,7 @@ export default function RosterPage() {
 
   const leaderboards = [...talents].sort((a, b) => b.score - a.score).slice(0, 3);
   const spotlightTalents = [...talents].sort((a, b) => b.score - a.score).slice(0, 5);
+  const currentEvent = recentEvents[eventIndex] || recentEvents[0];
 
   const scrollCategories = (dir: "left" | "right") => {
     if (scrollRef.current) {
@@ -372,42 +393,142 @@ export default function RosterPage() {
         </div>
 
         {/* =========================================
-            SECTION 2: RECENT EVENTS EXHIBITION
+            SECTION 2: RECENT EVENTS EXHIBITION (DYNAMIC BANNER CAROUSEL)
             ========================================= */}
-        <div className="w-screen relative left-[50%] right-[50%] -ml-[50vw] -mr-[50vw] h-[400px] sm:h-[480px] bg-midnight overflow-hidden mb-16 sm:mb-24 select-none">
+        <div className="w-screen relative left-[50%] right-[50%] -ml-[50vw] -mr-[50vw] h-[440px] sm:h-[500px] md:h-[540px] bg-midnight overflow-hidden mb-16 sm:mb-24 select-none group">
           <AnimatePresence mode="wait">
-            <motion.div key={eventIndex} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 1 }} className="absolute inset-0">
-               <Image src={recentEvents[eventIndex].image} alt="Banner" fill className="object-cover opacity-60 transition-transform duration-[15000ms] scale-110" />
-               <div className="absolute inset-0 bg-gradient-to-t from-midnight via-midnight/60 to-transparent" />
-               
-               <div className="absolute inset-0 flex items-center">
-                  <div className="max-w-[1440px] mx-auto w-full px-4 sm:px-6 lg:px-12 flex flex-col items-start gap-3 sm:gap-4">
-                     
-                     <motion.div initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
-                       <div className="w-max px-3 py-1 sm:px-4 sm:py-1.5 rounded-full bg-white/10 backdrop-blur-xl border border-white/20 text-white text-[8px] sm:text-[10px] font-black uppercase tracking-[0.3em]">
-                          {recentEvents[eventIndex].tag}
-                       </div>
-                       <div className="flex items-center gap-1.5 text-white/60">
-                         <CalendarDays className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
-                         <span className="text-[9px] sm:text-[10px] font-bold uppercase tracking-widest">{recentEvents[eventIndex].date}</span>
-                       </div>
-                     </motion.div>
+            <motion.div 
+              key={eventIndex} 
+              initial={{ opacity: 0 }} 
+              animate={{ opacity: 1 }} 
+              exit={{ opacity: 0 }} 
+              transition={{ duration: 0.8, ease: "easeInOut" }} 
+              className="absolute inset-0"
+            >
+              <Image 
+                src={currentEvent.image} 
+                alt={currentEvent.title} 
+                fill 
+                priority={eventIndex === 0}
+                className="object-cover opacity-65 transition-transform duration-[12000ms] scale-105" 
+                sizes="100vw"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-midnight via-midnight/60 to-midnight/20" />
+              <div className="absolute inset-0 bg-gradient-to-r from-midnight/80 via-transparent to-midnight/40" />
+              
+              <div className="absolute inset-0 flex items-center">
+                <div className="max-w-[1440px] mx-auto w-full px-4 sm:px-6 lg:px-12 flex flex-col items-start gap-3 sm:gap-4">
+                  
+                  {/* Category Tag + Date + Location */}
+                  <motion.div initial={{ y: 15, opacity: 0 }} animate={{ y: 0, opacity: 1 }} className="flex flex-wrap items-center gap-2 sm:gap-3">
+                    <div className="w-max px-3 py-1 sm:px-3.5 sm:py-1 rounded-full bg-white/10 backdrop-blur-xl border border-white/20 text-white text-[8px] sm:text-[9px] font-black uppercase tracking-[0.25em]">
+                      {currentEvent.tag}
+                    </div>
+                    <div className="flex items-center gap-1.5 text-white/70">
+                      <CalendarDays className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-amber-300" />
+                      <span className="text-[9px] sm:text-[10px] font-bold uppercase tracking-widest">{currentEvent.date}</span>
+                    </div>
+                    {currentEvent.location && (
+                      <div className="hidden sm:flex items-center gap-1.5 text-white/50 text-[9px] sm:text-[10px] font-semibold uppercase tracking-wider">
+                        <MapPin className="w-3 h-3 text-white/40" />
+                        <span>{currentEvent.location}</span>
+                      </div>
+                    )}
+                  </motion.div>
 
-                     <motion.h2 initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.1 }} className="text-3xl sm:text-5xl md:text-7xl font-black text-white tracking-tighter leading-[1] max-w-4xl mt-1 sm:mt-2 drop-shadow-lg">
-                        {recentEvents[eventIndex].title}
-                     </motion.h2>
-                     <motion.p initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.2 }} className="text-white/70 font-medium text-sm sm:text-lg max-w-xl leading-relaxed mt-1 sm:mt-2 drop-shadow-md">
-                        {recentEvents[eventIndex].subtitle}
-                     </motion.p>
-                  </div>
-               </div>
+                  {/* Talent Contributor Pill (Delivered by Talent) */}
+                  {currentEvent.talentName && (
+                    <motion.div
+                      initial={{ y: 15, opacity: 0 }}
+                      animate={{ y: 0, opacity: 1 }}
+                      transition={{ delay: 0.05 }}
+                      className="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-black/45 backdrop-blur-xl border border-white/15 text-white shadow-xl max-w-full"
+                    >
+                      {currentEvent.talentImage ? (
+                        <div className="w-5 h-5 rounded-full overflow-hidden relative border border-white/30 shrink-0">
+                          <Image src={currentEvent.talentImage} alt={currentEvent.talentName} fill className="object-cover" />
+                        </div>
+                      ) : (
+                        <div className="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center text-[10px] font-black text-white shrink-0">
+                          {currentEvent.talentName.charAt(0)}
+                        </div>
+                      )}
+                      <span className="text-[10px] sm:text-xs font-medium text-white/90 truncate">
+                        Showcase by <strong className="text-white font-bold">{currentEvent.talentName}</strong>
+                        {currentEvent.talentCategory && (
+                          <span className="text-white/60 text-[9px] font-semibold ml-1.5 uppercase tracking-wider hidden sm:inline">({currentEvent.talentCategory})</span>
+                        )}
+                      </span>
+                      {currentEvent.hasDeliverable && (
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-[8px] font-bold text-emerald-300 uppercase tracking-wider shrink-0">
+                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                          Verified Deliverable
+                        </span>
+                      )}
+                    </motion.div>
+                  )}
+
+                  {/* Event Title */}
+                  <motion.h2 
+                    initial={{ y: 20, opacity: 0 }} 
+                    animate={{ y: 0, opacity: 1 }} 
+                    transition={{ delay: 0.1 }} 
+                    className="text-2xl sm:text-4xl md:text-6xl font-black text-white tracking-tight leading-[1.05] max-w-4xl mt-1 drop-shadow-xl"
+                  >
+                    {currentEvent.title}
+                  </motion.h2>
+
+                  {/* Event Subtitle / Description */}
+                  <motion.p 
+                    initial={{ y: 20, opacity: 0 }} 
+                    animate={{ y: 0, opacity: 1 }} 
+                    transition={{ delay: 0.15 }} 
+                    className="text-white/80 font-normal text-xs sm:text-base md:text-lg max-w-2xl leading-relaxed mt-1 drop-shadow-md line-clamp-2 sm:line-clamp-none"
+                  >
+                    {currentEvent.subtitle}
+                  </motion.p>
+                </div>
+              </div>
             </motion.div>
           </AnimatePresence>
+
+          {/* Interactive Navigation Controls */}
+          {recentEvents.length > 1 && (
+            <>
+              <button
+                onClick={handlePrevEvent}
+                className="absolute left-3 sm:left-6 md:left-8 top-1/2 -translate-y-1/2 z-30 w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-black/40 hover:bg-black/75 backdrop-blur-md border border-white/20 text-white flex items-center justify-center opacity-80 sm:opacity-0 sm:group-hover:opacity-100 transition-all cursor-pointer shadow-xl hover:scale-110 active:scale-95"
+                aria-label="Previous event slide"
+              >
+                <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
+              </button>
+              <button
+                onClick={handleNextEvent}
+                className="absolute right-3 sm:right-6 md:right-8 top-1/2 -translate-y-1/2 z-30 w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-black/40 hover:bg-black/75 backdrop-blur-md border border-white/20 text-white flex items-center justify-center opacity-80 sm:opacity-0 sm:group-hover:opacity-100 transition-all cursor-pointer shadow-xl hover:scale-110 active:scale-95"
+                aria-label="Next event slide"
+              >
+                <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
+              </button>
+            </>
+          )}
           
-          <div className="absolute bottom-6 sm:bottom-8 left-4 sm:left-auto sm:right-12 z-30 flex gap-2">
-             {recentEvents.map((_, i) => (
-                <div key={i} className={`h-1.5 rounded-full transition-all duration-700 ${eventIndex === i ? "w-6 sm:w-8 bg-white" : "w-1.5 bg-white/30"}`} />
-             ))}
+          {/* Pagination Counter & Dots */}
+          <div className="absolute bottom-6 sm:bottom-8 right-4 sm:right-12 z-30 flex items-center gap-3">
+            <span className="text-[10px] sm:text-xs font-mono font-bold tracking-widest text-white/60">
+              {String(eventIndex + 1).padStart(2, '0')} / {String(recentEvents.length).padStart(2, '0')}
+            </span>
+            <div className="flex gap-1.5 sm:gap-2">
+              {recentEvents.map((_, i) => (
+                <button
+                  key={i}
+                  onClick={() => setEventIndex(i)}
+                  className={`h-1.5 rounded-full transition-all duration-500 cursor-pointer ${
+                    eventIndex === i ? "w-6 sm:w-8 bg-white shadow-[0_0_8px_rgba(255,255,255,0.7)]" : "w-1.5 bg-white/30 hover:bg-white/60"
+                  }`}
+                  aria-label={`Go to slide ${i + 1}`}
+                />
+              ))}
+            </div>
           </div>
         </div>
 
