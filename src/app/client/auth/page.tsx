@@ -62,6 +62,14 @@ export default function ClientAuthPage() {
       
       if (!role) return // Wait for role to populate in session
       
+      const params = typeof window !== "undefined" ? new URLSearchParams(window.location.search) : null
+      const callbackUrl = params?.get("callbackUrl")
+
+      if (callbackUrl && callbackUrl.startsWith("/") && !callbackUrl.startsWith("/client/auth")) {
+        router.replace(callbackUrl)
+        return
+      }
+
       // Admin Routing (Finance, Comms, CEO all go to Admin Dashboard)
       if (["FINANCE_ADMIN", "COMMS_ADMIN", "CEO"].includes(role)) {
         router.replace("/admin/dashboard")
@@ -71,8 +79,8 @@ export default function ClientAuthPage() {
         router.replace("/talent/dashboard")
       } 
       // Default Client Routing
-      else if (role === "CLIENT") {
-        router.replace("/") 
+      else {
+        router.replace("/client/dashboard") 
       }
     }
   }, [status, session, router])
@@ -114,7 +122,8 @@ export default function ClientAuthPage() {
     setLoading(true)
 
     const formData = new FormData(e.currentTarget)
-    const email = formData.get("email") as string
+    const email = ((formData.get("email") as string) || "").trim().toLowerCase()
+    formData.set("email", email)
     const password = formData.get("password") as string
 
     if (isLogin) {
@@ -468,8 +477,22 @@ export default function ClientAuthPage() {
                         </AnimatePresence>
 
                         <div>
-                          <label className="block text-[10px] font-bold text-carbon uppercase tracking-wider mb-1.5">Email Address</label>
-                          <Input name="email" type="email" required placeholder="client@company.com" className="!bg-white border-chrome focus:border-midnight transition-colors h-11 sm:h-10 text-base sm:text-sm rounded-xl" />
+                          <label className="block text-[10px] font-bold text-carbon uppercase tracking-wider mb-1.5">
+                            {isLogin ? "Email or Username" : "Email Address"}
+                          </label>
+                          <Input 
+                            name="email" 
+                            type={isLogin ? "text" : "email"} 
+                            required 
+                            autoCapitalize="none"
+                            autoCorrect="off"
+                            spellCheck={false}
+                            onInput={(e) => {
+                              (e.target as HTMLInputElement).value = (e.target as HTMLInputElement).value.toLowerCase();
+                            }}
+                            placeholder={isLogin ? "name@company.com or username" : "client@company.com"} 
+                            className="!bg-white border-chrome focus:border-midnight transition-colors h-11 sm:h-10 text-base sm:text-sm rounded-xl lowercase" 
+                          />
                         </div>
 
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">

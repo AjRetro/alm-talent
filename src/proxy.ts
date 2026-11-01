@@ -6,11 +6,28 @@ import { getToken } from "next-auth/jwt";
 export async function proxy(req: NextRequest) {
   const { nextUrl } = req;
 
-  // Read the token directly from cookies using the secret
-  const token = await getToken({
+  const isSecure =
+    nextUrl.protocol === "https:" ||
+    req.headers.get("x-forwarded-proto") === "https" ||
+    process.env.NODE_ENV === "production";
+
+  const secret = process.env.AUTH_SECRET || process.env.NEXTAUTH_SECRET;
+
+  // 1. Resilient token retrieval supporting both local HTTP and Vercel HTTPS cookies
+  let token = await getToken({
     req,
-    secret: process.env.AUTH_SECRET || process.env.NEXTAUTH_SECRET,
+    secret,
+    secureCookie: isSecure,
   });
+
+  // Fallback check across alternate cookie configuration (e.g. preview deployments)
+  if (!token) {
+    token = await getToken({
+      req,
+      secret,
+      secureCookie: !isSecure,
+    });
+  }
 
   const isLoggedIn = !!token;
   const role = token?.role as string | undefined;
@@ -22,7 +39,7 @@ export async function proxy(req: NextRequest) {
     nextUrl.pathname.startsWith("/client/dashboard") ||
     nextUrl.pathname.startsWith("/client/settings");
 
-  // 1. If a logged-in user visits the auth page, redirect them to their home portal
+  // 2. If a logged-in user visits the auth page, redirect them to their respective portal
   if (isAuthRoute) {
     if (isLoggedIn) {
       if (role && ["FINANCE_ADMIN", "COMMS_ADMIN", "CEO"].includes(role)) {
@@ -36,7 +53,7 @@ export async function proxy(req: NextRequest) {
     return NextResponse.next();
   }
 
-  // 2. If user is NOT logged in, redirect them to client auth
+  // 3. If user is NOT logged in, redirect them to client auth with callbackUrl
   if (!isLoggedIn) {
     if (isAdminRoute || isTalentRoute || isClientRoute) {
       const authUrl = new URL("/client/auth", nextUrl);
@@ -46,7 +63,7 @@ export async function proxy(req: NextRequest) {
     return NextResponse.next();
   }
 
-  // 3. Security: Role-based route enforcement
+  // 4. Role-based portal protection
   if (isLoggedIn) {
     if (
       isAdminRoute &&
@@ -56,6 +73,14 @@ export async function proxy(req: NextRequest) {
     }
     if (isTalentRoute && role !== "TALENT") {
       return NextResponse.redirect(new URL("/client/dashboard", nextUrl));
+    }
+    if (isClientRoute) {
+      if (role && ["FINANCE_ADMIN", "COMMS_ADMIN", "CEO"].includes(role)) {
+        return NextResponse.redirect(new URL("/admin/dashboard", nextUrl));
+      }
+      if (role === "TALENT") {
+        return NextResponse.redirect(new URL("/talent/dashboard", nextUrl));
+      }
     }
   }
 
@@ -73,4 +98,3 @@ export const config = {
     "/client/auth",
   ],
 };
-

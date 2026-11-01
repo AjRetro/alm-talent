@@ -8,7 +8,11 @@ import bcrypt from "bcryptjs"
 export async function requestPasswordReset(email: string) {
   try {
     const cleanEmail = email.toLowerCase().trim()
-    const user = await prisma.user.findUnique({ where: { email: cleanEmail } })
+    const user = await prisma.user.findFirst({
+      where: {
+        email: { equals: cleanEmail, mode: "insensitive" }
+      }
+    })
 
     if (!user) {
       // Security best practice: Don't reveal if an email exists to prevent fishing.

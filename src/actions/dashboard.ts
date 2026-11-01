@@ -15,7 +15,7 @@ export async function getUserProfile() {
     }
 
     // Bypass strict TS check on the Prisma return type
-    const user = await (prisma.user as any).findUnique({
+    const user = await (prisma.user as any).findFirst({
       where: { email: session.user.email },
       include: {
         clientBookings: {

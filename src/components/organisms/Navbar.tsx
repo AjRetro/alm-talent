@@ -21,9 +21,30 @@ export default function Navbar() {
   const isClientLoggedIn = status === "authenticated";
 
   // Dynamically pull real user data from the session
+  const userRole = (session?.user as any)?.role || "CLIENT";
+  const profileHref = 
+    ["CEO", "FINANCE_ADMIN", "COMMS_ADMIN"].includes(userRole) 
+      ? "/admin/dashboard" 
+      : userRole === "TALENT" 
+      ? "/talent/dashboard" 
+      : "/client/dashboard";
+  const profileLabel = 
+    ["CEO", "FINANCE_ADMIN", "COMMS_ADMIN"].includes(userRole) 
+      ? "Admin Center" 
+      : userRole === "TALENT" 
+      ? "Talent Studio" 
+      : "View Profile";
+  const settingsHref = 
+    ["CEO", "FINANCE_ADMIN", "COMMS_ADMIN"].includes(userRole) 
+      ? "/admin/dashboard" 
+      : userRole === "TALENT" 
+      ? "/talent/dashboard" 
+      : "/client/settings";
+
   const user = {
     name: session?.user?.name || "Client",
     email: session?.user?.email || "",
+    role: userRole,
     initials: session?.user?.name 
       ? session.user.name.split(" ").map((n: string) => n[0]).join("").substring(0, 2).toUpperCase() 
       : "U"
@@ -133,13 +154,13 @@ export default function Navbar() {
                           <p className="text-[10px] font-bold text-neutral-500 dark:text-chrome truncate mt-0.5">{user.email}</p>
                         </div>
                         <div className="p-2 flex flex-col gap-0.5">
-                          <Link href="/client/dashboard" onClick={() => setIsProfileOpen(false)} className="w-full text-left px-3 py-2.5 text-xs font-bold text-midnight dark:text-frost hover:bg-black/5 dark:hover:bg-white/5 rounded-xl transition-colors flex items-center gap-3">
-                            <User className="w-4 h-4 text-neutral-500 dark:text-chrome" /> View Profile
+                          <Link href={profileHref} onClick={() => setIsProfileOpen(false)} className="w-full text-left px-3 py-2.5 text-xs font-bold text-midnight dark:text-frost hover:bg-black/5 dark:hover:bg-white/5 rounded-xl transition-colors flex items-center gap-3">
+                            <User className="w-4 h-4 text-neutral-500 dark:text-chrome" /> {profileLabel}
                           </Link>
                           <Link href="/partners" onClick={() => setIsProfileOpen(false)} className="w-full text-left px-3 py-2.5 text-xs font-bold text-midnight dark:text-frost hover:bg-black/5 dark:hover:bg-white/5 rounded-xl transition-colors flex items-center gap-3">
                             <Handshake className="w-4 h-4 text-emerald-600" /> Partnerships & Chat
                           </Link>
-                          <Link href="/client/settings" onClick={() => setIsProfileOpen(false)} className="w-full text-left px-3 py-2.5 text-xs font-bold text-midnight dark:text-frost hover:bg-black/5 dark:hover:bg-white/5 rounded-xl transition-colors flex items-center gap-3">
+                          <Link href={settingsHref} onClick={() => setIsProfileOpen(false)} className="w-full text-left px-3 py-2.5 text-xs font-bold text-midnight dark:text-frost hover:bg-black/5 dark:hover:bg-white/5 rounded-xl transition-colors flex items-center gap-3">
                             <Settings className="w-4 h-4 text-neutral-500 dark:text-chrome" /> Settings
                           </Link>
                         </div>
@@ -233,12 +254,12 @@ export default function Navbar() {
                     {/* Action buttons */}
                     <div className="flex flex-col gap-2">
                       <Link 
-                        href="/client/dashboard" 
+                        href={profileHref} 
                         onClick={() => setMobileMenuOpen(false)} 
                         className="w-full flex items-center gap-3 px-4 py-3.5 min-h-[44px] rounded-xl text-xs font-black uppercase tracking-widest text-midnight dark:text-frost bg-white dark:bg-white/5 border border-black/10 dark:border-white/10 active:scale-98 transition-all shadow-sm hover:bg-black/5 dark:hover:bg-white/10"
                       >
                         <User className="w-4 h-4 text-carbon dark:text-white/60 shrink-0" /> 
-                        <span>View Profile</span>
+                        <span>{profileLabel}</span>
                       </Link>
                       <Link 
                         href="/partners" 
@@ -249,7 +270,7 @@ export default function Navbar() {
                         <span>Partnerships & Chat</span>
                       </Link>
                       <Link 
-                        href="/client/settings" 
+                        href={settingsHref} 
                         onClick={() => setMobileMenuOpen(false)} 
                         className="w-full flex items-center gap-3 px-4 py-3.5 min-h-[44px] rounded-xl text-xs font-black uppercase tracking-widest text-midnight dark:text-frost bg-white dark:bg-white/5 border border-black/10 dark:border-white/10 active:scale-98 transition-all shadow-sm hover:bg-black/5 dark:hover:bg-white/10"
                       >
