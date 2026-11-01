@@ -90,7 +90,14 @@ export async function verifyOTP(email: string, enteredCode: string) {
 export async function verifyLoginAttempt(email: string, pass: string) {
   try {
     const cleanEmail = email.toLowerCase().trim()
-    const user = await prisma.user.findUnique({ where: { email: cleanEmail } })
+    const user = await prisma.user.findFirst({
+      where: {
+        email: {
+          equals: cleanEmail,
+          mode: "insensitive",
+        },
+      },
+    })
 
     if (!user || !user.passwordHash) return { error: "Invalid email or password." }
     const isValid = await bcrypt.compare(pass, user.passwordHash)
@@ -124,7 +131,14 @@ export async function verifyLoginAttempt(email: string, pass: string) {
 export async function resendVerificationOTP(email: string) {
   try {
     const cleanEmail = email.toLowerCase().trim()
-    const user = await prisma.user.findUnique({ where: { email: cleanEmail } })
+    const user = await prisma.user.findFirst({
+      where: {
+        email: {
+          equals: cleanEmail,
+          mode: "insensitive",
+        },
+      },
+    })
 
     if (!user) return { error: "Account not found." }
     if (user.isVerified) return { error: "Account is already verified." }

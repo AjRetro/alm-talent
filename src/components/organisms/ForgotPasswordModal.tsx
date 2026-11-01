@@ -65,7 +65,7 @@ export default function ForgotPasswordModal({ isOpen, onClose }: ForgotPasswordM
     try {
       // --- STEP 1: Request the email ---
       if (forgotStep === 1) {
-        const inputEmail = formData.get("recoveryEmail") as string;
+        const inputEmail = ((formData.get("recoveryEmail") as string) || "").trim().toLowerCase();
         const result = await requestPasswordReset(inputEmail);
         
         if (result?.error) {
@@ -170,8 +170,14 @@ export default function ForgotPasswordModal({ isOpen, onClose }: ForgotPasswordM
                   name="recoveryEmail" 
                   type="email" 
                   required 
+                  autoCapitalize="none"
+                  autoCorrect="off"
+                  spellCheck={false}
+                  onInput={(e) => {
+                    (e.target as HTMLInputElement).value = (e.target as HTMLInputElement).value.toLowerCase();
+                  }}
                   placeholder="client@company.com" 
-                  className="min-h-[48px] bg-frost dark:bg-white/[0.05] border-chrome dark:border-white/10 text-midnight dark:text-white placeholder:text-nickel dark:placeholder:text-white/30 focus:border-midnight dark:focus:border-white/30" 
+                  className="min-h-[48px] bg-frost dark:bg-white/[0.05] border-chrome dark:border-white/10 text-midnight dark:text-white placeholder:text-nickel dark:placeholder:text-white/30 focus:border-midnight dark:focus:border-white/30 lowercase" 
                 />
               </div>
               <Button 

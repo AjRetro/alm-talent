@@ -211,7 +211,13 @@ export default function RosterPage() {
 
             <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.2 }} className="flex items-center gap-4 text-carbon">
               <div className="text-left md:text-right flex-1 md:flex-none">
-                <p className="text-sm font-bold text-midnight">{talents.length} Elite Talents</p>
+                <p className="text-sm font-bold text-midnight">
+                  {isLoading ? (
+                    <span className="inline-block w-24 h-4 bg-black/10 rounded animate-pulse align-middle" />
+                  ) : (
+                    `${talents.length} Elite Talents`
+                  )}
+                </p>
                 <p className="text-[10px] sm:text-xs font-medium uppercase tracking-widest text-midnight/50">Currently Available</p>
               </div>
               <button 
@@ -228,7 +234,15 @@ export default function RosterPage() {
             
             {/* 1. ANIMATED CAROUSEL (Mobile: 350px tall, Desktop: Full height) */}
             <div className="md:col-span-2 md:row-span-2 bg-midnight rounded-[2rem] sm:rounded-[2.5rem] overflow-hidden relative shadow-xl group ring-1 ring-black/5 h-[350px] md:h-full">
-              <div className="absolute inset-0 z-20 pointer-events-none bg-gradient-to-t from-midnight via-transparent to-transparent opacity-90" />
+              {isLoading ? (
+                <div className="absolute inset-0 p-6 sm:p-10 flex flex-col justify-end bg-gradient-to-t from-midnight via-midnight/80 to-midnight/40 animate-pulse">
+                  <div className="h-3 w-32 bg-white/20 rounded-full mb-3" />
+                  <div className="h-8 sm:h-12 w-3/4 bg-white/20 rounded-2xl mb-4" />
+                  <div className="h-3.5 w-44 bg-white/15 rounded-full" />
+                </div>
+              ) : (
+                <>
+                  <div className="absolute inset-0 z-20 pointer-events-none bg-gradient-to-t from-midnight via-transparent to-transparent opacity-90" />
               
               <div className="absolute inset-0 flex transition-transform duration-1000 ease-[cubic-bezier(0.23,1,0.32,1)]" style={{ transform: `translateX(-${(cycleIndex % spotlightTalents.length) * 100}%)` }}>
                 {spotlightTalents.map((talent, i) => (
@@ -252,6 +266,8 @@ export default function RosterPage() {
                 <div className="w-6 sm:w-8 h-px bg-white/50" />
                 <span className="text-white/30 font-black text-lg sm:text-xl leading-none">0{spotlightTalents.length}</span>
               </div>
+                </>
+              )}
             </div>
 
             {/* 2. AGENCY VITALS BOX */}
@@ -317,7 +333,22 @@ export default function RosterPage() {
               </div>
               
               <div className="relative z-10 space-y-2 sm:space-y-3">
-                {leaderboards.map((leader, i) => (
+                {isLoading ? (
+                  [1, 2, 3].map((idx) => (
+                    <div key={idx} className="flex items-center justify-between p-2.5 sm:p-3 rounded-2xl bg-white/5 border border-white/5 animate-pulse">
+                      <div className="flex items-center gap-3 sm:gap-4">
+                        <span className="text-xs sm:text-sm font-black text-white/20">0{idx}</span>
+                        <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-white/10 shrink-0" />
+                        <div className="space-y-1.5">
+                          <div className="h-3 w-28 bg-white/20 rounded" />
+                          <div className="h-2 w-16 bg-white/10 rounded" />
+                        </div>
+                      </div>
+                      <div className="h-4 w-12 bg-white/15 rounded" />
+                    </div>
+                  ))
+                ) : (
+                  leaderboards.map((leader, i) => (
                   <div key={leader.id} className="flex items-center justify-between p-2.5 sm:p-3 rounded-2xl bg-white/5 border border-white/5 hover:bg-white/10 transition-all group">
                     <div className="flex items-center gap-3 sm:gap-4">
                       <span className="text-xs sm:text-sm font-black text-white/20 group-hover:text-white/60">0{i+1}</span>
@@ -332,7 +363,8 @@ export default function RosterPage() {
                       <p className="text-[7px] sm:text-[8px] font-black text-white/30 uppercase">PTS</p>
                     </div>
                   </div>
-                ))}
+                ))
+                )}
               </div>
             </div>
           </div>
@@ -396,7 +428,7 @@ export default function RosterPage() {
              <div className="w-full md:w-[280px] shrink-0">
                 <DateTimePicker 
                   placeholder="Check availability..." onChange={(val) => setDateRange(val as DateRange)} 
-                  className="[&>button]:bg-white/5 [&>button]:border-white/10 [&>button]:text-white [&>button]:h-12 sm:[&>button]:h-14 [&>button]:rounded-xl sm:[&>button]:rounded-2xl"
+                  className="[&>button]:bg-white/5 [&>button]:border-white/10 [&>button]:text-white [&>button]:h-12 sm:[&>button]:h-14 [&>button]:rounded-xl sm:[&>button]:rounded-2xl [&_svg]:text-white/80 hover:[&_svg]:text-white [&_svg]:transition-colors"
                 />
              </div>
           </div>
@@ -460,8 +492,14 @@ export default function RosterPage() {
             {Array.from({ length: 8 }).map((_, i) => (
               <div
                 key={i}
-                className="h-[300px] sm:h-[380px] rounded-[1.8rem] bg-black/5 dark:bg-white/5 border border-black/5 dark:border-white/5 animate-pulse"
-              />
+                className="h-[300px] sm:h-[380px] rounded-[1.8rem] bg-white border border-black/5 shadow-sm p-3 flex flex-col justify-between animate-pulse overflow-hidden"
+              >
+                <div className="w-full flex-1 rounded-[1.4rem] bg-black/5" />
+                <div className="pt-3 pb-1 space-y-2">
+                  <div className="h-3.5 w-3/4 bg-black/10 rounded" />
+                  <div className="h-2.5 w-1/2 bg-black/5 rounded" />
+                </div>
+              </div>
             ))}
           </div>
         ) : sortedTalents.length === 0 ? (

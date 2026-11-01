@@ -21,8 +21,16 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       async authorize(credentials) {
         if (!credentials?.email || !credentials?.password) return null
 
-        const user = await prisma.user.findUnique({
-          where: { email: credentials.email as string },
+        const cleanEmail = (credentials.email as string).trim().toLowerCase()
+
+        // Case-insensitive user lookup to ensure all usernames/emails match reliably
+        const user = await prisma.user.findFirst({
+          where: {
+            email: {
+              equals: cleanEmail,
+              mode: "insensitive",
+            },
+          },
         })
 
         if (!user || !user.passwordHash) return null

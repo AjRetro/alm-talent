@@ -116,7 +116,7 @@ export default function DateTimePicker({
               (variant === "standard" && !range) || (variant === "birthdate" && !date) ? "text-nickel" : "text-midnight"
             )}
           >
-            <CalendarIcon className="mr-3 h-4 w-4 text-midnight/50" />
+            <CalendarIcon className="mr-3 h-4 w-4 shrink-0 opacity-70 group-hover:opacity-100 transition-opacity" />
             <span className="truncate">{getDisplayText()}</span>
           </Button>
         </PopoverTrigger>
