@@ -13,6 +13,7 @@ import {
 import { UploadButton } from "@/utils/uploadthing";
 import { toast } from "sonner";
 import { exportToCSV } from "@/lib/export-utils";
+import { ConfirmActionModal } from "@/components/molecules/ConfirmActionModal";
 
 // --- SERVER ACTIONS ---
 import { 
@@ -54,6 +55,23 @@ export default function TalentDirectMessages() {
   const [isProcessingRequest, setIsProcessingRequest] = useState(false);
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
+
+  // --- CONFIRMATION MODAL STATE ---
+  const [confirmModal, setConfirmModal] = useState<{
+    isOpen: boolean;
+    title: string;
+    description: string;
+    confirmLabel: string;
+    variant: "danger" | "warning" | "info" | "success";
+    onConfirm: () => Promise<void> | void;
+  }>({
+    isOpen: false,
+    title: "",
+    description: "",
+    confirmLabel: "Confirm",
+    variant: "danger",
+    onConfirm: () => {},
+  });
 
   // --- DATA FETCHING ---
   const loadRooms = async (background = false) => {
@@ -155,17 +173,25 @@ export default function TalentDirectMessages() {
 
   const handleDeclineRequest = async () => {
     if (!selectedRoom) return;
-    if (!confirm("Decline and remove this message request?")) return;
-
-    setIsProcessingRequest(true);
-    const res = await declineChatRequest(selectedRoom.id);
-    if (res.success) {
-      setSelectedRoomId(null);
-      await loadRooms();
-    } else {
-      toast.error(res.error || "Failed to decline request.");
-    }
-    setIsProcessingRequest(false);
+    setConfirmModal({
+      isOpen: true,
+      title: "Decline Message Request?",
+      description: "Decline this message request? You won't be able to chat with this client unless they send another request.",
+      confirmLabel: "Decline Request",
+      variant: "danger",
+      onConfirm: async () => {
+        setIsProcessingRequest(true);
+        const res = await declineChatRequest(selectedRoom.id);
+        if (res.success) {
+          setSelectedRoomId(null);
+          await loadRooms();
+          toast.info("Message request declined.");
+        } else {
+          toast.error(res.error || "Failed to decline request.");
+        }
+        setIsProcessingRequest(false);
+      }
+    });
   };
 
   const handleSendMessage = async (e: React.FormEvent) => {
@@ -200,46 +226,63 @@ export default function TalentDirectMessages() {
   };
 
   const handleAcceptBooking = async (bookingId: string) => {
-    if (!confirm("Are you sure you want to accept this booking?")) return;
-    setIsProcessingRequest(true);
-    const res = await acceptBooking(bookingId);
-    if (res.success && res.booking) {
-      await loadRooms();
-      toast.success("Booking Accepted!", {
-        description: "Would you like to draft this event in the Master Calendar?",
-        duration: 8000,
-        action: {
-          label: "Draft Event",
-          onClick: () => {
-            const url = new URL(window.location.origin + "/talent/calendar");
-            url.searchParams.set("draft", "true");
-            url.searchParams.set("bId", bookingId);
-            if (res.booking.date) {
-              const d = new Date(res.booking.date);
-              url.searchParams.set("date", d.toISOString().split("T")[0]);
-              url.searchParams.set("time", d.toTimeString().slice(0, 5));
+    setConfirmModal({
+      isOpen: true,
+      title: "Accept this Booking?",
+      description: "Accept this booking? We'll reserve your availability and alert the client right away.",
+      confirmLabel: "Yes, Accept Booking",
+      variant: "success",
+      onConfirm: async () => {
+        setIsProcessingRequest(true);
+        const res = await acceptBooking(bookingId);
+        if (res.success && res.booking) {
+          await loadRooms();
+          toast.success("Booking Accepted!", {
+            description: "Would you like to draft this event in the Master Calendar?",
+            duration: 8000,
+            action: {
+              label: "Draft Event",
+              onClick: () => {
+                const url = new URL(window.location.origin + "/talent/calendar");
+                url.searchParams.set("draft", "true");
+                url.searchParams.set("bId", bookingId);
+                if (res.booking.date) {
+                  const d = new Date(res.booking.date);
+                  url.searchParams.set("date", d.toISOString().split("T")[0]);
+                  url.searchParams.set("time", d.toTimeString().slice(0, 5));
+                }
+                if (res.booking.location) url.searchParams.set("loc", res.booking.location);
+                router.push(url.toString());
+              }
             }
-            if (res.booking.location) url.searchParams.set("loc", res.booking.location);
-            router.push(url.toString());
-          }
+          });
+        } else {
+          toast.error(res.error || "Failed to accept booking.");
         }
-      });
-    } else {
-      toast.error(res.error || "Failed to accept booking.");
-    }
-    setIsProcessingRequest(false);
+        setIsProcessingRequest(false);
+      }
+    });
   };
 
   const handleDeclineBooking = async (bookingId: string) => {
-    if (!confirm("Are you sure you want to decline this booking?")) return;
-    setIsProcessingRequest(true);
-    const res = await declineBooking(bookingId);
-    if (res.success) {
-      await loadRooms();
-    } else {
-      toast.error(res.error || "Failed to decline booking.");
-    }
-    setIsProcessingRequest(false);
+    setConfirmModal({
+      isOpen: true,
+      title: "Decline this Booking?",
+      description: "Decline this booking? The client will be notified and your calendar will remain open.",
+      confirmLabel: "Decline Booking",
+      variant: "danger",
+      onConfirm: async () => {
+        setIsProcessingRequest(true);
+        const res = await declineBooking(bookingId);
+        if (res.success) {
+          toast.info("Booking request declined.");
+          await loadRooms();
+        } else {
+          toast.error(res.error || "Failed to decline booking.");
+        }
+        setIsProcessingRequest(false);
+      }
+    });
   };
 
   return (
@@ -618,6 +661,16 @@ export default function TalentDirectMessages() {
         </div>
 
       </motion.div>
+
+      <ConfirmActionModal
+        isOpen={confirmModal.isOpen}
+        onClose={() => setConfirmModal((prev) => ({ ...prev, isOpen: false }))}
+        onConfirm={confirmModal.onConfirm}
+        title={confirmModal.title}
+        description={confirmModal.description}
+        confirmLabel={confirmModal.confirmLabel}
+        variant={confirmModal.variant}
+      />
     </motion.div>
   );
 }

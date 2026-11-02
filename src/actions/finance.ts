@@ -28,11 +28,48 @@ export async function getFinancialDashboardData() {
       include: { user: true }
     });
 
-    // 3. Fetch all Ledger entries for tracking
+    // 3. Fetch all Ledger entries for tracking & receipt generation
     const ledgers = await prisma.ledger.findMany({
       include: {
-        event: { select: { name: true } },
-        talent: { include: { user: { select: { name: true } } } }
+        event: {
+          select: {
+            id: true,
+            name: true,
+            date: true,
+            location: true,
+            status: true,
+            creator: {
+              select: {
+                name: true,
+                organization: true,
+                email: true,
+              }
+            },
+            bookings: {
+              select: {
+                client: {
+                  select: {
+                    name: true,
+                    organization: true,
+                    email: true,
+                  }
+                }
+              },
+              take: 1
+            }
+          }
+        },
+        talent: {
+          include: {
+            user: {
+              select: {
+                name: true,
+                email: true,
+                image: true,
+              }
+            }
+          }
+        }
       },
       orderBy: { createdAt: 'desc' }
     });

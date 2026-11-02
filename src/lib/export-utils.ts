@@ -1,4 +1,5 @@
 // src/lib/export-utils.ts
+import { toast } from "sonner";
 /**
  * Universal Client-Side Export Engine for ALM Agency Admin Portal
  * Provides robust RFC-4180 compliant CSV export and executive-styled printable PDF generation.
@@ -106,7 +107,7 @@ export function exportToPDF({
   try {
     const printWindow = window.open("", "_blank");
     if (!printWindow) {
-      alert("Please allow popups to export PDF.");
+      toast.error("Please allow popups to export PDF.");
       return;
     }
 

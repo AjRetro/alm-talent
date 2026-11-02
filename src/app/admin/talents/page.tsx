@@ -14,6 +14,9 @@ import Image from "next/image";
 import { FilterSortBar } from "@/components/molecules/FilterSortBar";
 import { ModuleHeader } from "@/components/organisms/ModuleHeader";
 import { exportToCSV } from "@/lib/export-utils";
+import { TablePagination } from "@/components/molecules/TablePagination";
+import { ConfirmActionModal } from "@/components/molecules/ConfirmActionModal";
+import { usePagination } from "@/hooks/usePagination";
 
 // --- SERVER ACTIONS ---
 import { getTalents, provisionTalent, updateTalent, deleteTalent, toggleTalentStatus } from "@/actions/talents";
@@ -124,6 +127,33 @@ export default function AdminTalentsPage() {
     return result;
   }, [dbTalents, activeTab, searchQuery, sortBy, sortDir]);
 
+  // --- PAGINATION (8 items per page with auto-reset on filters) ---
+  const {
+    currentPage,
+    setCurrentPage,
+    totalPages,
+    totalItems,
+    pageSize,
+    paginatedItems: paginatedTalents,
+  } = usePagination(filteredTalents, 8, [activeTab, searchQuery, sortBy, sortDir]);
+
+  // --- CONFIRMATION MODAL STATE ---
+  const [confirmModal, setConfirmModal] = useState<{
+    isOpen: boolean;
+    title: string;
+    description: string;
+    confirmLabel: string;
+    variant: "danger" | "warning" | "info";
+    onConfirm: () => Promise<void>;
+  }>({
+    isOpen: false,
+    title: "",
+    description: "",
+    confirmLabel: "Confirm",
+    variant: "danger",
+    onConfirm: async () => {},
+  });
+
   // --- HANDLERS ---
   const handleFormChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -176,24 +206,51 @@ export default function AdminTalentsPage() {
     }
   };
 
-  const handleToggleSuspend = async (talentId: string, currentStatus: "Active" | "Suspended") => {
-    const isActive = currentStatus === "Active";
-    const msg = isActive ? "Suspend this account?" : "Reactivate this account?";
-    if (!confirm(msg)) return;
-
-    setIsLoading(true);
-    const res = await toggleTalentStatus(talentId, isActive);
-    if (res.success) await loadTalentData();
-    else { toast.error("Failed to update status."); setIsLoading(false); }
+  const handleToggleSuspend = (talent: TalentData) => {
+    const isActive = talent.status === "Active";
+    setConfirmModal({
+      isOpen: true,
+      title: isActive ? `Suspend ${talent.name}?` : `Reactivate ${talent.name}?`,
+      description: isActive
+        ? `${talent.name} will be hidden from the public client roster and will not receive new booking inquiries until reactivated.`
+        : `${talent.name} will immediately appear on the public roster and become available for client bookings.`,
+      confirmLabel: isActive ? "Yes, Suspend Account" : "Yes, Reactivate",
+      variant: isActive ? "warning" : "info",
+      onConfirm: async () => {
+        setIsLoading(true);
+        const res = await toggleTalentStatus(talent.id, isActive);
+        if (res.success) {
+          toast.success(isActive ? "Account suspended." : "Account reactivated.");
+          await loadTalentData();
+        } else {
+          toast.error("Failed to update status.");
+          setIsLoading(false);
+        }
+        setConfirmModal((prev) => ({ ...prev, isOpen: false }));
+      },
+    });
   };
 
-  const handleDelete = async (talentId: string) => {
-    if (!confirm("Are you sure you want to PERMANENTLY delete this talent? This cannot be undone.")) return;
-    
-    setIsLoading(true);
-    const res = await deleteTalent(talentId);
-    if (res.success) await loadTalentData();
-    else { toast.error(res.error || "Failed to delete."); setIsLoading(false); }
+  const handleDelete = (talent: TalentData) => {
+    setConfirmModal({
+      isOpen: true,
+      title: `Permanently delete ${talent.name}?`,
+      description: `This will permanently erase ${talent.name}'s profile, rates, reviews, and login access. This action cannot be undone.`,
+      confirmLabel: "Yes, Delete Permanently",
+      variant: "danger",
+      onConfirm: async () => {
+        setIsLoading(true);
+        const res = await deleteTalent(talent.id);
+        if (res.success) {
+          toast.success("Talent account deleted.");
+          await loadTalentData();
+        } else {
+          toast.error(res.error || "Failed to delete.");
+          setIsLoading(false);
+        }
+        setConfirmModal((prev) => ({ ...prev, isOpen: false }));
+      },
+    });
   };
 
   const handleExportTalents = () => {
@@ -287,7 +344,7 @@ export default function AdminTalentsPage() {
 
         {/* --- MOBILE CARDS (< md) --- */}
         <div className="md:hidden p-4 space-y-3.5">
-          {filteredTalents.map((talent) => (
+          {paginatedTalents.map((talent) => (
             <div 
               key={talent.id} 
               className="bg-black/[0.02] dark:bg-white/[0.03] border border-black/10 dark:border-white/5 rounded-2xl p-4 flex flex-col gap-3.5 shadow-sm"
@@ -333,13 +390,13 @@ export default function AdminTalentsPage() {
                   <Pencil className="w-3.5 h-3.5" /> Edit
                 </button>
                 <button 
-                  onClick={() => handleToggleSuspend(talent.id, talent.status)} 
+                  onClick={() => handleToggleSuspend(talent)} 
                   className="min-h-[44px] py-2.5 px-2.5 rounded-xl bg-amber-50 dark:bg-amber-950/30 text-amber-600 dark:text-amber-400 border border-amber-200 dark:border-amber-800/40 text-[9px] font-black uppercase tracking-wider flex items-center justify-center gap-1.5 active:scale-95 transition-all shadow-sm"
                 >
                   <Ban className="w-3.5 h-3.5" /> {talent.status === 'Active' ? "Suspend" : "Activate"}
                 </button>
                 <button 
-                  onClick={() => handleDelete(talent.id)} 
+                  onClick={() => handleDelete(talent)} 
                   className="min-h-[44px] py-2.5 px-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/30 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-800/40 text-[9px] font-black uppercase tracking-wider flex items-center justify-center gap-1.5 active:scale-95 transition-all shadow-sm"
                 >
                   <Trash2 className="w-3.5 h-3.5" /> Delete
@@ -362,7 +419,7 @@ export default function AdminTalentsPage() {
               </tr>
             </thead>
             <tbody className="divide-y divide-black/5 dark:divide-white/5">
-              {filteredTalents.map((talent) => (
+              {paginatedTalents.map((talent) => (
                 <tr key={talent.id} className="hover:bg-black/[0.02] dark:hover:bg-white/[0.02] transition-colors group">
                   <td className="px-8 py-4 overflow-hidden">
                     <div className="flex items-center gap-4">
@@ -398,10 +455,10 @@ export default function AdminTalentsPage() {
                       <button onClick={() => handleOpenEdit(talent)} className="w-8 h-8 rounded-lg bg-white dark:bg-midnight/40 border border-black/10 dark:border-white/5 text-blue-600 flex items-center justify-center hover:bg-blue-50 hover:border-blue-200 transition-all shadow-sm dark:shadow-none" title="Edit Profile">
                         <Pencil className="w-3.5 h-3.5" />
                       </button>
-                      <button onClick={() => handleToggleSuspend(talent.id, talent.status)} className="w-8 h-8 rounded-lg bg-white dark:bg-midnight/40 border border-black/10 dark:border-white/5 text-amber-600 flex items-center justify-center hover:bg-amber-50 hover:border-amber-200 transition-all shadow-sm dark:shadow-none" title={talent.status === 'Active' ? "Suspend Account" : "Reactivate"}>
+                      <button onClick={() => handleToggleSuspend(talent)} className="w-8 h-8 rounded-lg bg-white dark:bg-midnight/40 border border-black/10 dark:border-white/5 text-amber-600 flex items-center justify-center hover:bg-amber-50 hover:border-amber-200 transition-all shadow-sm dark:shadow-none" title={talent.status === 'Active' ? "Suspend Account" : "Reactivate"}>
                         <Ban className="w-3.5 h-3.5" />
                       </button>
-                      <button onClick={() => handleDelete(talent.id)} className="w-8 h-8 rounded-lg bg-white dark:bg-midnight/40 border border-black/10 dark:border-white/5 text-rose-600 flex items-center justify-center hover:bg-rose-50 hover:border-rose-200 transition-all shadow-sm dark:shadow-none" title="Delete Account">
+                      <button onClick={() => handleDelete(talent)} className="w-8 h-8 rounded-lg bg-white dark:bg-midnight/40 border border-black/10 dark:border-white/5 text-rose-600 flex items-center justify-center hover:bg-rose-50 hover:border-rose-200 transition-all shadow-sm dark:shadow-none" title="Delete Account">
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
                     </div>
@@ -411,6 +468,16 @@ export default function AdminTalentsPage() {
             </tbody>
           </table>
         </div>
+
+        {/* Table Pagination Bar */}
+        <TablePagination
+          currentPage={currentPage}
+          totalPages={totalPages}
+          totalItems={totalItems}
+          pageSize={pageSize}
+          onPageChange={setCurrentPage}
+          itemLabel="talents"
+        />
 
         {!isLoading && filteredTalents.length === 0 && (
           <div className="p-12 text-center">
@@ -533,6 +600,17 @@ export default function AdminTalentsPage() {
           </>
         )}
       </AnimatePresence>
+
+      <ConfirmActionModal
+        isOpen={confirmModal.isOpen}
+        onClose={() => !(isLoading || isSubmitting) && setConfirmModal((prev) => ({ ...prev, isOpen: false }))}
+        onConfirm={confirmModal.onConfirm}
+        isLoading={isLoading || isSubmitting}
+        title={confirmModal.title}
+        description={confirmModal.description}
+        confirmLabel={confirmModal.confirmLabel}
+        variant={confirmModal.variant}
+      />
 
     </motion.div>
   );

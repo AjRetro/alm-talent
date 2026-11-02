@@ -14,6 +14,7 @@ import {
 // --- SERVER ACTIONS ---
 import { getEvents, createEvent, getSystemTalents, deleteEvent, updateEvent } from "@/actions/events";
 import { exportToCSV } from "@/lib/export-utils";
+import { ConfirmActionModal } from "@/components/molecules/ConfirmActionModal";
 
 // --- TYPESCRIPT DEFINITIONS ---
 type Participant = {
@@ -288,14 +289,40 @@ export default function TalentCalendarPage() {
     setIsDrafting(true);
   };
 
-  const handleDeleteEvent = async (id: string) => {
-    if (!confirm("Are you sure you want to delete this event? This action cannot be undone.")) return;
-    const res = await deleteEvent(id, activeUserId, activeUserRole);
-    if (res.success) {
-      fetchMonthEvents();
-    } else {
-      toast.error(res.error || "Failed to delete event.");
-    }
+  // --- CONFIRMATION MODAL STATE ---
+  const [confirmModal, setConfirmModal] = useState<{
+    isOpen: boolean;
+    title: string;
+    description: string;
+    confirmLabel: string;
+    variant: "danger" | "warning" | "info" | "success";
+    onConfirm: () => Promise<void> | void;
+  }>({
+    isOpen: false,
+    title: "",
+    description: "",
+    confirmLabel: "Confirm",
+    variant: "danger",
+    onConfirm: () => {},
+  });
+
+  const handleDeleteEvent = (id: string, eventTitle?: string) => {
+    setConfirmModal({
+      isOpen: true,
+      title: eventTitle ? `Delete "${eventTitle}"?` : "Delete Event?",
+      description: "Remove this gig from your calendar? You will no longer receive reminders for this event, and this action cannot be undone.",
+      confirmLabel: "Delete Event",
+      variant: "danger",
+      onConfirm: async () => {
+        const res = await deleteEvent(id, activeUserId, activeUserRole);
+        if (res.success) {
+          toast.success("Event deleted from calendar.");
+          fetchMonthEvents();
+        } else {
+          toast.error(res.error || "Failed to delete event.");
+        }
+      }
+    });
   };
 
   const handleExportEvents = () => {
@@ -587,7 +614,7 @@ export default function TalentCalendarPage() {
                             <button onClick={() => handleEditEvent(evt)} aria-label="Edit event" className="p-2 rounded-xl bg-amber-50 dark:bg-amber-500/10 text-amber-600 dark:text-amber-400 hover:bg-amber-500 hover:text-white transition-colors">
                               <Pencil className="w-3.5 h-3.5" />
                             </button>
-                            <button onClick={() => handleDeleteEvent(evt.id)} aria-label="Delete event" className="p-2 rounded-xl bg-rose-50 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400 hover:bg-rose-600 hover:text-white transition-colors">
+                            <button onClick={() => handleDeleteEvent(evt.id, evt.title)} aria-label="Delete event" className="p-2 rounded-xl bg-rose-50 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400 hover:bg-rose-600 hover:text-white transition-colors">
                               <Trash2 className="w-3.5 h-3.5" />
                             </button>
                           </div>
@@ -668,7 +695,7 @@ export default function TalentCalendarPage() {
                         <button onClick={() => handleEditEvent(evt)} aria-label="Edit event" className="p-2 rounded-xl bg-amber-50 dark:bg-amber-500/10 text-amber-600 dark:text-amber-400 hover:bg-amber-500 hover:text-white transition-colors">
                           <Pencil className="w-3.5 h-3.5" />
                         </button>
-                        <button onClick={() => handleDeleteEvent(evt.id)} aria-label="Delete event" className="p-2 rounded-xl bg-rose-50 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400 hover:bg-rose-600 hover:text-white transition-colors">
+                        <button onClick={() => handleDeleteEvent(evt.id, evt.title)} aria-label="Delete event" className="p-2 rounded-xl bg-rose-50 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400 hover:bg-rose-600 hover:text-white transition-colors">
                           <Trash2 className="w-3.5 h-3.5" />
                         </button>
                       </div>
@@ -856,6 +883,16 @@ export default function TalentCalendarPage() {
           </>
         )}
       </AnimatePresence>
+
+      <ConfirmActionModal
+        isOpen={confirmModal.isOpen}
+        onClose={() => setConfirmModal((prev) => ({ ...prev, isOpen: false }))}
+        onConfirm={confirmModal.onConfirm}
+        title={confirmModal.title}
+        description={confirmModal.description}
+        confirmLabel={confirmModal.confirmLabel}
+        variant={confirmModal.variant}
+      />
     </motion.div>
   );
 }

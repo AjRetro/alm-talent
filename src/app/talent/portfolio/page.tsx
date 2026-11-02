@@ -11,6 +11,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { UploadButton } from "@/utils/uploadthing";
 import { toast } from "sonner";
+import { ConfirmActionModal } from "@/components/molecules/ConfirmActionModal";
 
 // --- SERVER ACTIONS ---
 import { getMyProfile, updateMyProfile } from "@/actions/talent-portfolio";
@@ -120,6 +121,37 @@ export default function TalentPortfolio() {
 
   const removeGalleryImage = (indexToRemove: number) => {
     setGallery((prev) => prev.filter((_, index) => index !== indexToRemove));
+  };
+
+  // --- CONFIRMATION MODAL STATE ---
+  const [confirmModal, setConfirmModal] = useState<{
+    isOpen: boolean;
+    title: string;
+    description: string;
+    confirmLabel: string;
+    variant: "danger" | "warning" | "info" | "success";
+    onConfirm: () => Promise<void> | void;
+  }>({
+    isOpen: false,
+    title: "",
+    description: "",
+    confirmLabel: "Confirm",
+    variant: "danger",
+    onConfirm: () => {},
+  });
+
+  const handleConfirmRemoveGalleryImage = (indexToRemove: number) => {
+    setConfirmModal({
+      isOpen: true,
+      title: "Remove Photo from Gallery?",
+      description: "Remove this photo from your portfolio gallery? You can upload a replacement anytime.",
+      confirmLabel: "Remove Photo",
+      variant: "danger",
+      onConfirm: () => {
+        removeGalleryImage(indexToRemove);
+        toast.info("Photo removed from gallery draft. Click 'Save Profile' to finalize.");
+      }
+    });
   };
 
   const handleSaveProfile = async () => {
@@ -309,7 +341,7 @@ export default function TalentPortfolio() {
                     {/* Delete Button Overlay */}
                     <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-sm">
                       <button 
-                        onClick={() => removeGalleryImage(index)}
+                        onClick={() => handleConfirmRemoveGalleryImage(index)}
                         className="bg-rose-500 text-white p-3 rounded-full hover:scale-110 active:scale-95 transition-transform shadow-lg z-10"
                       >
                         <Trash2 className="w-5 h-5" />
@@ -459,6 +491,16 @@ export default function TalentPortfolio() {
           </div>
         )}
       </motion.div>
+
+      <ConfirmActionModal
+        isOpen={confirmModal.isOpen}
+        onClose={() => setConfirmModal((prev) => ({ ...prev, isOpen: false }))}
+        onConfirm={confirmModal.onConfirm}
+        title={confirmModal.title}
+        description={confirmModal.description}
+        confirmLabel={confirmModal.confirmLabel}
+        variant={confirmModal.variant}
+      />
 
     </motion.div>
   );

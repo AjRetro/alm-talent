@@ -17,6 +17,7 @@ import {
 import { talentSearch, TalentSearchResult } from "@/actions/talent-search";
 import { getTalentDashboardData } from "@/actions/talent-dashboard";
 import { updateTalentSettings, getTalentUserProfile } from "@/actions/talent-settings";
+import { ConfirmActionModal } from "@/components/molecules/ConfirmActionModal";
 
 // ─── Sidebar link ─────────────────────────────────────────────────────────────
 function SidebarItem({
@@ -60,7 +61,7 @@ const categoryStyle: Record<string, string> = {
 };
 
 // ─── Sidebar Content Component ──────────────────────────────────────────────────
-const SidebarContent = ({ pathname, setIsSettingsOpen, session, shownName }: any) => {
+const SidebarContent = ({ pathname, setIsSettingsOpen, onLogoutClick, session, shownName }: any) => {
   return (
     <>
       {/* Logo */}
@@ -119,7 +120,7 @@ const SidebarContent = ({ pathname, setIsSettingsOpen, session, shownName }: any
         </div>
 
         <button
-          onClick={() => signOut({ callbackUrl: "/client/auth" })}
+          onClick={onLogoutClick}
           className="w-full flex items-center justify-center gap-2 py-3.5 sm:py-4 min-h-[44px] rounded-xl text-[10px] font-black uppercase tracking-widest text-white/60 hover:text-rose-400 hover:bg-rose-500/10 transition-colors border border-transparent hover:border-rose-500/20 active:scale-98"
         >
           <LogOut size={14} /> Secure Logout
@@ -138,6 +139,7 @@ export default function TalentLayout({ children }: { children: React.ReactNode }
 
   const [isMobileMenuOpen,    setIsMobileMenuOpen]    = useState(false);
   const [isSettingsOpen,      setIsSettingsOpen]      = useState(false);
+  const [isLogoutModalOpen,    setIsLogoutModalOpen]    = useState(false);
   const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
   const [dashboardData,       setDashboardData]       = useState<any>(null);
 
@@ -300,6 +302,7 @@ export default function TalentLayout({ children }: { children: React.ReactNode }
         <SidebarContent 
           pathname={pathname}
           setIsSettingsOpen={setIsSettingsOpen}
+          onLogoutClick={() => setIsLogoutModalOpen(true)}
           session={session}
           shownName={shownName}
         />
@@ -322,6 +325,7 @@ export default function TalentLayout({ children }: { children: React.ReactNode }
               <SidebarContent 
                 pathname={pathname}
                 setIsSettingsOpen={setIsSettingsOpen}
+                onLogoutClick={() => setIsLogoutModalOpen(true)}
                 session={session}
                 shownName={shownName}
               />
@@ -676,7 +680,10 @@ export default function TalentLayout({ children }: { children: React.ReactNode }
                   {isSavingSettings ? <Loader2 className="w-4 h-4 animate-spin" /> : "Save All Changes"}
                 </button>
                 <button
-                  onClick={() => signOut({ callbackUrl: "/client/auth" })}
+                  onClick={() => {
+                    setIsSettingsOpen(false);
+                    setIsLogoutModalOpen(true);
+                  }}
                   className="w-full border border-rose-200 dark:border-rose-500/30 text-rose-500 py-3 rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-rose-50 dark:hover:bg-rose-500/10 transition-colors flex items-center justify-center gap-2"
                 >
                   <LogOut size={12} /> Sign Out
@@ -686,6 +693,21 @@ export default function TalentLayout({ children }: { children: React.ReactNode }
           </>
         )}
       </AnimatePresence>
+
+      <ConfirmActionModal
+        isOpen={isLogoutModalOpen}
+        onClose={() => setIsLogoutModalOpen(false)}
+        onConfirm={async () => {
+          await signOut({ callbackUrl: "/client/auth" });
+        }}
+        title="Ready to head out?"
+        description="You'll need to sign back in with your password to view your bookings and earnings. Any active gigs and chat messages are safe."
+        confirmLabel="Yes, Sign Out"
+        cancelLabel="Stay Logged In"
+        variant="danger"
+        icon={<LogOut className="w-5 h-5 text-rose-600 dark:text-rose-400" />}
+      />
+
     </div>
   );
 }

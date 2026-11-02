@@ -6,6 +6,8 @@ import { useSession } from "next-auth/react";
 import { motion, AnimatePresence, Variants } from "framer-motion";
 import { FilterSortBar } from "@/components/molecules/FilterSortBar";
 import { exportToCSV } from "@/lib/export-utils";
+import { TablePagination } from "@/components/molecules/TablePagination";
+import { usePagination } from "@/hooks/usePagination";
 import {
   FileUp, UploadCloud, CheckCircle2, AlertCircle, 
   Clock, Link as LinkIcon, Image as ImageIcon, X, 
@@ -93,6 +95,16 @@ export default function TalentDeliverables() {
     });
     return result;
   }, [deliverables, delivTab, delivSearch, delivSort, delivSortDir]);
+
+  // --- PAGINATION (8 submission records per page with filter auto-reset) ---
+  const {
+    currentPage,
+    setCurrentPage,
+    totalPages,
+    totalItems,
+    pageSize,
+    paginatedItems: paginatedSubmissions,
+  } = usePagination(submissionLog, 8, [delivTab, delivSearch, delivSort, delivSortDir]);
 
   // --- HANDLERS ---
   const handleExportDeliverables = () => {
@@ -252,7 +264,7 @@ export default function TalentDeliverables() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-black/5 dark:divide-white/10">
-                  {submissionLog.map((log) => (
+                  {paginatedSubmissions.map((log) => (
                     <tr key={log.id} className="hover:bg-black/[0.02] dark:hover:bg-white/[0.02] transition-colors group">
                       <td className="px-6 py-4">
                         <p className="text-sm font-black text-midnight dark:text-white">{log.event.name}</p>
@@ -301,6 +313,14 @@ export default function TalentDeliverables() {
                 </div>
               )}
             </div>
+
+            <TablePagination
+              currentPage={currentPage}
+              totalPages={totalPages}
+              totalItems={totalItems}
+              pageSize={pageSize}
+              onPageChange={setCurrentPage}
+            />
           </motion.div>
         </div>
 
