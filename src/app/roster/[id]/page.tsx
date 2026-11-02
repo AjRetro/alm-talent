@@ -8,7 +8,7 @@ import Link from "next/link";
 import { useParams, useRouter, notFound } from "next/navigation";
 import { DateRange } from "react-day-picker";
 import { 
-  ArrowLeft, Star, CalendarCheck, CheckCircle2, Share2, Sparkles, ArrowRight, 
+  ArrowLeft, Star, CalendarCheck, CheckCircle2, Share2, Check, Sparkles, ArrowRight, 
   Mail, Globe, Music, Quote, X, ThumbsUp, Loader2, Send
 } from "lucide-react"; 
 import { useSession } from "next-auth/react";
@@ -46,6 +46,7 @@ export default function TalentProfilePage() {
   const [description, setDescription] = useState("");
   const [isSubmittingBooking, setIsSubmittingBooking] = useState(false);
   const [activeReviewFilter, setActiveReviewFilter] = useState("Top Reviews"); 
+  const [isCopied, setIsCopied] = useState(false); 
 
   const params = useParams();
   const router = useRouter();
@@ -101,7 +102,7 @@ ${description}`;
 
     const res = await requestBooking({
       clientId: userId,
-      talentProfileId: extendedInfo?.talentId,
+      talentProfileId: extendedInfo?.talentId || talentId,
       eventName,
       eventDate: bookingDateRange.from,
       eventLocation,
@@ -180,6 +181,37 @@ ${description}`;
       return 0; 
     });
 
+  const handleShareTalent = async () => {
+    if (!talent) return;
+    const shareUrl = typeof window !== "undefined" ? window.location.href : "";
+    const shareTitle = `${talent.name} • Verified ALM Talent`;
+    const shareText = `Check out ${talent.name} (${talent.category}) on ALM Talent!`;
+
+    if (typeof navigator !== "undefined" && navigator.share) {
+      try {
+        await navigator.share({
+          title: shareTitle,
+          text: shareText,
+          url: shareUrl,
+        });
+        return;
+      } catch (err: any) {
+        if (err.name === "AbortError") return;
+      }
+    }
+
+    if (typeof navigator !== "undefined" && navigator.clipboard) {
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+        setIsCopied(true);
+        toast.success("Profile link copied to clipboard!");
+        setTimeout(() => setIsCopied(false), 2500);
+      } catch (err) {
+        toast.error("Failed to copy link to clipboard.");
+      }
+    }
+  };
+
   return (
     <>
       <div className="min-h-screen bg-[#fafafa] text-midnight selection:bg-midnight selection:text-white pb-24 lg:pb-0">
@@ -208,8 +240,23 @@ ${description}`;
             {/* Padded the bottom on mobile so text doesn't hide behind the overlapping sheet */}
             <div className="absolute inset-0 p-6 pb-12 lg:p-12 flex flex-col justify-between z-10">
               <div className="flex justify-end mt-16 lg:mt-0">
-                <button className="w-10 h-10 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center hover:bg-white/20 transition-colors group shadow-md">
-                  <Share2 className="w-4 h-4 text-white group-hover:text-amber-400" />
+                <button 
+                  onClick={handleShareTalent}
+                  title={isCopied ? "Link Copied!" : "Share Profile"}
+                  aria-label="Share talent profile"
+                  className="px-3.5 h-10 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex items-center gap-2 hover:bg-white/20 transition-all group shadow-md cursor-pointer active:scale-95"
+                >
+                  {isCopied ? (
+                    <>
+                      <Check className="w-4 h-4 text-emerald-400" />
+                      <span className="text-[11px] font-bold text-emerald-400 tracking-wide">Copied!</span>
+                    </>
+                  ) : (
+                    <>
+                      <Share2 className="w-4 h-4 text-white group-hover:text-amber-400 transition-colors" />
+                      <span className="text-[11px] font-bold text-white/90 group-hover:text-white transition-colors">Share</span>
+                    </>
+                  )}
                 </button>
               </div>
 
@@ -533,23 +580,34 @@ ${description}`;
               animate={{ opacity: 1, scale: 1, y: 0 }} 
               exit={{ opacity: 0, scale: 0.95, y: 20 }} 
               transition={{ type: "spring", damping: 25, stiffness: 300 }}
-              className="bg-white w-full max-w-xl rounded-[2rem] lg:rounded-[2.5rem] p-6 lg:p-10 relative z-10 shadow-2xl max-h-[90vh] overflow-y-auto no-scrollbar"
+              className="bg-white w-full max-w-xl rounded-[2rem] lg:rounded-[2.5rem] relative z-10 shadow-2xl max-h-[90vh] sm:max-h-[85vh] flex flex-col overflow-hidden border border-black/5"
             >
-              <div className="flex justify-between items-start mb-6 lg:mb-8">
+              {/* Sticky / Pinned Header */}
+              <div className="flex justify-between items-start p-6 lg:p-8 pb-4 sm:pb-5 border-b border-black/5 bg-white shrink-0">
                 <div>
+                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500/10 text-amber-700 text-[9px] font-black uppercase tracking-wider mb-1.5">
+                    <Sparkles className="w-3 h-3 text-amber-500" />
+                    Official Booking Request
+                  </div>
                   <h3 className="text-xl lg:text-2xl font-black tracking-tighter text-midnight">Book {talent.name}</h3>
-                  <p className="text-xs lg:text-sm font-medium text-carbon mt-1">Fill out the details below to request a quote.</p>
+                  <p className="text-xs lg:text-sm font-medium text-carbon mt-0.5">Fill out your event details below to initiate instant booking clearance.</p>
                 </div>
-                <button onClick={() => setIsModalOpen(false)} className="w-8 h-8 lg:w-10 lg:h-10 rounded-full bg-black/5 hover:bg-black/10 flex items-center justify-center transition-colors shrink-0">
+                <button 
+                  type="button"
+                  onClick={() => setIsModalOpen(false)} 
+                  className="w-8 h-8 lg:w-10 lg:h-10 rounded-full bg-black/5 hover:bg-black/10 flex items-center justify-center transition-colors shrink-0 cursor-pointer active:scale-95"
+                  aria-label="Close modal"
+                >
                   <X className="w-4 h-4 lg:w-5 lg:h-5 text-midnight" />
                 </button>
               </div>
 
-              <div className="space-y-4 lg:space-y-5">
+              {/* Scrollable Form Body with Visible Scrollbar */}
+              <div className="flex-1 overflow-y-auto p-6 lg:p-8 py-5 space-y-4 lg:space-y-5 scrollbar-thin scrollbar-thumb-black/20 hover:scrollbar-thumb-black/40 scrollbar-track-black/5">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 lg:gap-5">
                   <div className="space-y-1.5 lg:space-y-2">
                     <label className="text-[9px] lg:text-[10px] font-black uppercase tracking-widest text-midnight pl-1">Event Name</label>
-                    <input type="text" value={eventName} onChange={e => setEventName(e.target.value)} placeholder="e.g. Manila Fashion Week" className="w-full bg-[#fafafa] border border-black/10 rounded-xl lg:rounded-2xl px-4 py-3 lg:py-3.5 text-xs lg:text-sm font-medium text-midnight focus:outline-none focus:border-midnight transition-colors" />
+                    <input type="text" value={eventName} onChange={e => setEventName(e.target.value)} placeholder="e.g. Manila Fashion Week 2026" className="w-full bg-[#fafafa] border border-black/10 rounded-xl lg:rounded-2xl px-4 py-3 lg:py-3.5 text-xs lg:text-sm font-medium text-midnight focus:outline-none focus:border-midnight transition-colors" />
                   </div>
                   <div className="space-y-1.5 lg:space-y-2">
                     <label className="text-[9px] lg:text-[10px] font-black uppercase tracking-widest text-midnight pl-1">Event Date (Start - End)</label>
@@ -574,7 +632,7 @@ ${description}`;
                 
                 <div className="space-y-1.5 lg:space-y-2">
                   <label className="text-[9px] lg:text-[10px] font-black uppercase tracking-widest text-midnight pl-1">Venue (Location)</label>
-                  <input type="text" value={eventLocation} onChange={e => setEventLocation(e.target.value)} placeholder="e.g. BGC, Metro Manila" className="w-full bg-[#fafafa] border border-black/10 rounded-xl lg:rounded-2xl px-4 py-3 lg:py-3.5 text-xs lg:text-sm font-medium text-midnight focus:outline-none focus:border-midnight transition-colors" />
+                  <input type="text" value={eventLocation} onChange={e => setEventLocation(e.target.value)} placeholder="e.g. BGC, Metro Manila / Shangri-La" className="w-full bg-[#fafafa] border border-black/10 rounded-xl lg:rounded-2xl px-4 py-3 lg:py-3.5 text-xs lg:text-sm font-medium text-midnight focus:outline-none focus:border-midnight transition-colors" />
                 </div>
 
                 <div className="space-y-1.5 lg:space-y-2">
@@ -583,12 +641,17 @@ ${description}`;
                 </div>
               </div>
 
-              <div className="mt-6 lg:mt-8 pt-5 lg:pt-6 border-t border-black/5 flex flex-col sm:flex-row items-center justify-between gap-4">
+              {/* Sticky / Pinned Action Footer */}
+              <div className="p-6 lg:p-8 py-4 sm:py-5 border-t border-black/5 bg-white shrink-0 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-[0_-4px_20px_rgba(0,0,0,0.03)] z-20">
                 <div className="hidden sm:block text-left">
                   <p className="text-[9px] lg:text-[10px] font-bold uppercase tracking-widest text-carbon">Base Rate</p>
                   <p className="text-base lg:text-lg font-black text-midnight">{talent.rate}<span className="text-[9px] lg:text-[10px] text-carbon">/day</span></p>
                 </div>
-                <button disabled={isSubmittingBooking} onClick={handleBookingSubmit} className="w-full sm:w-auto bg-midnight text-white px-8 py-3.5 lg:py-4 rounded-full font-black uppercase tracking-widest text-[9px] lg:text-[10px] hover:shadow-xl hover:scale-105 disabled:opacity-50 transition-all flex justify-center items-center gap-2">
+                <button 
+                  disabled={isSubmittingBooking} 
+                  onClick={handleBookingSubmit} 
+                  className="w-full sm:w-auto bg-midnight text-white px-8 py-3.5 lg:py-4 rounded-full font-black uppercase tracking-widest text-[9px] lg:text-[10px] hover:shadow-xl hover:scale-105 active:scale-95 disabled:opacity-50 transition-all flex justify-center items-center gap-2 cursor-pointer shadow-lg"
+                >
                   {isSubmittingBooking && <Loader2 className="w-4 h-4 animate-spin" />}
                   Submit Request
                 </button>

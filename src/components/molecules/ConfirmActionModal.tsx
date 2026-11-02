@@ -55,16 +55,18 @@ export function ConfirmActionModal({
     };
   }, [isOpen]);
 
+  const busy = isLoading || internalLoading;
+
   const handleConfirm = async () => {
+    if (busy) return;
     try {
       setInternalLoading(true);
       await onConfirm();
+      onClose();
     } finally {
       setInternalLoading(false);
     }
   };
-
-  const busy = isLoading || internalLoading;
 
   // Variant design tokens
   const variantConfig = {

@@ -250,7 +250,7 @@ export async function handleLocalConcierge(
         imageUrl: talent.images?.[0]?.url || talent.user?.image || "",
       },
       initialData: {
-        eventName: detectedEventType || "Wedding Reception",
+        eventName: detectedEventType || "",
         eventDate: detectedDate || "",
         eventLocation: detectedVenue || "BGC / Taguig",
       },

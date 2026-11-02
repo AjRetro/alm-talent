@@ -172,7 +172,7 @@ export default function TalentDirectMessages() {
   };
 
   const handleDeclineRequest = async () => {
-    if (!selectedRoom) return;
+    if (!selectedRoom || isProcessingRequest) return;
     setConfirmModal({
       isOpen: true,
       title: "Decline Message Request?",
@@ -181,6 +181,7 @@ export default function TalentDirectMessages() {
       variant: "danger",
       onConfirm: async () => {
         setIsProcessingRequest(true);
+        setConfirmModal((prev) => ({ ...prev, isOpen: false }));
         const res = await declineChatRequest(selectedRoom.id);
         if (res.success) {
           setSelectedRoomId(null);
@@ -226,6 +227,7 @@ export default function TalentDirectMessages() {
   };
 
   const handleAcceptBooking = async (bookingId: string) => {
+    if (isProcessingRequest) return;
     setConfirmModal({
       isOpen: true,
       title: "Accept this Booking?",
@@ -234,6 +236,7 @@ export default function TalentDirectMessages() {
       variant: "success",
       onConfirm: async () => {
         setIsProcessingRequest(true);
+        setConfirmModal((prev) => ({ ...prev, isOpen: false }));
         const res = await acceptBooking(bookingId);
         if (res.success && res.booking) {
           await loadRooms();
@@ -265,6 +268,7 @@ export default function TalentDirectMessages() {
   };
 
   const handleDeclineBooking = async (bookingId: string) => {
+    if (isProcessingRequest) return;
     setConfirmModal({
       isOpen: true,
       title: "Decline this Booking?",
@@ -273,6 +277,7 @@ export default function TalentDirectMessages() {
       variant: "danger",
       onConfirm: async () => {
         setIsProcessingRequest(true);
+        setConfirmModal((prev) => ({ ...prev, isOpen: false }));
         const res = await declineBooking(bookingId);
         if (res.success) {
           toast.info("Booking request declined.");
@@ -670,6 +675,7 @@ export default function TalentDirectMessages() {
         description={confirmModal.description}
         confirmLabel={confirmModal.confirmLabel}
         variant={confirmModal.variant}
+        isLoading={isProcessingRequest}
       />
     </motion.div>
   );

@@ -5,6 +5,8 @@ import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
+import { Share2, Check } from "lucide-react";
+import { toast } from "sonner";
 
 const Icons = {
   Star: <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4 text-yellow-400"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>,
@@ -13,6 +15,39 @@ const Icons = {
 
 export function TalentCard({ talent, className = "" }: { talent: any; className?: string }) {
   const [imgError, setImgError] = useState(false);
+  const [isCopied, setIsCopied] = useState(false);
+
+  const handleShare = async (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    const shareUrl = typeof window !== "undefined" ? `${window.location.origin}/roster/${talent.id}` : "";
+    const shareTitle = `${talent.name} • Verified ALM Talent`;
+    const shareText = `Check out ${talent.name} (${talent.category}) on ALM Talent!`;
+
+    if (typeof navigator !== "undefined" && navigator.share) {
+      try {
+        await navigator.share({
+          title: shareTitle,
+          text: shareText,
+          url: shareUrl,
+        });
+        return;
+      } catch (err: any) {
+        if (err.name === "AbortError") return;
+      }
+    }
+
+    if (typeof navigator !== "undefined" && navigator.clipboard) {
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+        setIsCopied(true);
+        toast.success(`Copied link for ${talent.name}!`);
+        setTimeout(() => setIsCopied(false), 2200);
+      } catch {
+        toast.error("Failed to copy link.");
+      }
+    }
+  };
 
   return (
     <Link 
@@ -78,6 +113,27 @@ export function TalentCard({ talent, className = "" }: { talent: any; className?
           {Icons.Star}
           <span className="text-[10px] sm:text-xs font-black text-midnight">{talent.rating}</span>
         </div>
+
+        {/* QUICK SHARE BUTTON */}
+        <button
+          type="button"
+          onClick={handleShare}
+          title={isCopied ? "Link Copied!" : "Share Profile"}
+          aria-label="Share talent profile"
+          className="absolute top-3 left-3 z-40 flex items-center gap-1 px-2 py-1 rounded-full bg-white/90 sm:bg-white/60 sm:backdrop-blur-md border border-white/40 text-midnight shadow-sm opacity-90 sm:opacity-0 group-hover:opacity-100 transition-all hover:bg-white hover:scale-105 active:scale-95 cursor-pointer"
+        >
+          {isCopied ? (
+            <>
+              <Check className="w-3.5 h-3.5 text-emerald-600" />
+              <span className="text-[9px] font-black uppercase tracking-wider text-emerald-600">Copied</span>
+            </>
+          ) : (
+            <>
+              <Share2 className="w-3.5 h-3.5 text-midnight/80" />
+              <span className="hidden sm:inline text-[9px] font-black uppercase tracking-wider text-midnight/80">Share</span>
+            </>
+          )}
+        </button>
 
         {/* INFO OVERLAY */}
         <div className="absolute inset-0 p-4 sm:p-6 lg:p-8 flex flex-col justify-end z-20">

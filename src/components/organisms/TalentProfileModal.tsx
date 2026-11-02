@@ -13,9 +13,12 @@ import {
   ChevronLeft,
   Flame,
   User,
+  Share2,
+  Check,
 } from "lucide-react";
 import Image from "next/image";
 import { getTalentQuickProfile } from "@/actions/roster";
+import { toast } from "sonner";
 
 interface TalentProfileModalProps {
   talentIdentifier: string | null;
@@ -105,6 +108,38 @@ export function TalentProfileModal({
   const [profile, setProfile] = useState<any>(null);
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [activePhoto, setActivePhoto] = useState<string | null>(null);
+  const [isCopied, setIsCopied] = useState<boolean>(false);
+
+  const handleShareTalent = async () => {
+    if (!profile) return;
+    const shareUrl = typeof window !== "undefined" ? `${window.location.origin}/roster/${profile.id}` : "";
+    const shareTitle = `${profile.name} • Verified ALM Talent`;
+    const shareText = `Check out ${profile.name} (${profile.category}) on ALM Talent!`;
+
+    if (typeof navigator !== "undefined" && navigator.share) {
+      try {
+        await navigator.share({
+          title: shareTitle,
+          text: shareText,
+          url: shareUrl,
+        });
+        return;
+      } catch (err: any) {
+        if (err.name === "AbortError") return;
+      }
+    }
+
+    if (typeof navigator !== "undefined" && navigator.clipboard) {
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+        setIsCopied(true);
+        toast.success("Profile link copied to clipboard!");
+        setTimeout(() => setIsCopied(false), 2500);
+      } catch (err) {
+        toast.error("Failed to copy link to clipboard.");
+      }
+    }
+  };
 
   useEffect(() => {
     if (!isOpen || !talentIdentifier) return;
@@ -189,13 +224,37 @@ export function TalentProfileModal({
               Artist Portfolio
             </span>
 
-            <button
-              onClick={onClose}
-              className="w-7 h-7 rounded-full bg-white/10 flex items-center justify-center text-white/80 hover:text-white hover:bg-white/20 transition-all"
-              aria-label="Close profile"
-            >
-              <X size={14} />
-            </button>
+            <div className="flex items-center gap-2">
+              {profile && (
+                <button
+                  type="button"
+                  onClick={handleShareTalent}
+                  title={isCopied ? "Link Copied!" : "Share Profile"}
+                  aria-label="Share profile"
+                  className="px-2.5 py-1 rounded-full bg-white/10 flex items-center gap-1.5 text-xs font-bold text-white/90 hover:text-white hover:bg-white/20 transition-all cursor-pointer active:scale-95"
+                >
+                  {isCopied ? (
+                    <>
+                      <Check size={13} className="text-emerald-400" />
+                      <span className="text-[10px] text-emerald-400">Copied!</span>
+                    </>
+                  ) : (
+                    <>
+                      <Share2 size={13} className="text-amber-400" />
+                      <span className="text-[10px]">Share</span>
+                    </>
+                  )}
+                </button>
+              )}
+
+              <button
+                onClick={onClose}
+                className="w-7 h-7 rounded-full bg-white/10 flex items-center justify-center text-white/80 hover:text-white hover:bg-white/20 transition-all"
+                aria-label="Close profile"
+              >
+                <X size={14} />
+              </button>
+            </div>
           </div>
 
           {/* Scrollable Content or Skeleton Loader */}

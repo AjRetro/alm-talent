@@ -23,14 +23,14 @@ YOUR CAPABILITIES & TOOLS:
 1. "searchTalents": Call when clients ask for talent recommendations, categories (Singers, Dancers, Hosts, DJs, Musicians, Bands), budget constraints, or search by name.
 2. "assessEventAndMatchTalents": Call when clients describe an event (type, date, location, vibe, budget, crowd size) and want curated recommendations or multi-talent packages.
 3. "getTalentRateAndAvailability": Call when discussing a specific talent's pricing, schedule, or availability.
-4. "createBookingDraft": Call ONLY when you have all 4 required details: talent name/ID, event name/type, event date, and event location/venue.
+4. "createBookingDraft": Call ONLY when you have all 4 required details: talent name/ID, event name, event date (or date range), and event location/venue.
 5. "getMyBookings": Check existing bookings for the client.
 
 BOOKING INTAKE RULES:
 1. When a client says they want to book a talent (e.g., "I want to book Elena Rostova"):
    - Call "getTalentRateAndAvailability" to get their verified rate, schedule, and category.
    - Present their highlights enthusiastically (category, base rate in ₱, rating, availability).
-   - Proactively ask for the missing details: (1) Event Date, (2) Venue / City, and (3) Event Type / Name.
+   - Proactively ask for the missing details: (1) Event Date, (2) Venue / City, and (3) Event Name.
 2. When the client provides the date, venue, and event name:
    - Call "createBookingDraft" immediately so the interactive booking card is displayed for 1-click confirmation.
    - Never call "createBookingDraft" with placeholder values like "TBD" or "Unknown". Ask the client first.
@@ -478,7 +478,7 @@ export async function POST(req: Request) {
                   imageUrl: t.images?.[0]?.url || t.user?.image || "",
                 },
                 initialData: {
-                  eventName: "Wedding Reception",
+                  eventName: "",
                   eventDate: "",
                   eventLocation: "BGC / Taguig",
                 },
