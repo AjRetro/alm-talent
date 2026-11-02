@@ -16,9 +16,9 @@ import { globalSearch, GlobalSearchResult } from "@/actions/search";
 import { getAdminDashboardData } from "@/actions/admin-dashboard";
 import { useTheme } from "next-themes";
 import { updateTalentSettings, getTalentUserProfile } from "@/actions/talent-settings";
+import { ConfirmActionModal } from "@/components/molecules/ConfirmActionModal";
 
-
-const Sidebar = ({ pathname, isCEO, isFinance, isComms, setIsSettingsOpen, session, roleDisplay, displayName }: any) => {
+const Sidebar = ({ pathname, isCEO, isFinance, isComms, setIsSettingsOpen, onLogoutClick, session, roleDisplay, displayName }: any) => {
   return (
   
     <>
@@ -89,7 +89,7 @@ const Sidebar = ({ pathname, isCEO, isFinance, isComms, setIsSettingsOpen, sessi
           <Settings className="w-4 h-4 text-white/30 group-hover:text-white transition-colors" />
         </div>
         <button 
-          onClick={() => signOut({ callbackUrl: "/client/auth" })}
+          onClick={onLogoutClick}
           className="w-full flex items-center justify-center gap-2 py-3.5 sm:py-4 min-h-[44px] rounded-xl text-[10px] font-black uppercase tracking-widest text-white/60 hover:text-rose-400 hover:bg-rose-500/10 transition-colors border border-transparent hover:border-rose-500/20 active:scale-98"
         >
           <LogOut size={14} /> Secure Logout
@@ -111,6 +111,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   
   // New States for Settings and Notifications
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+  const [isLogoutModalOpen, setIsLogoutModalOpen] = useState(false);
   const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
   const [dashboardData, setDashboardData] = useState<any>(null);
   const { theme, setTheme } = useTheme();
@@ -269,7 +270,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       </div>
 
       <aside className="hidden lg:flex flex-col w-[280px] bg-midnight/95 backdrop-blur-3xl text-white fixed h-[calc(100vh-32px)] top-4 left-4 z-20 rounded-[1.5rem] sm:rounded-[2rem] shadow-[0_20px_40px_rgba(0,0,0,0.2)] border border-white/10 overflow-hidden">
-        <Sidebar pathname={pathname} isCEO={isCEO} isFinance={isFinance} isComms={isComms} setIsSettingsOpen={setIsSettingsOpen} session={session} roleDisplay={roleDisplay} displayName={displayName} />
+        <Sidebar pathname={pathname} isCEO={isCEO} isFinance={isFinance} isComms={isComms} setIsSettingsOpen={setIsSettingsOpen} onLogoutClick={() => setIsLogoutModalOpen(true)} session={session} roleDisplay={roleDisplay} displayName={displayName} />
       </aside>
 
       <AnimatePresence>
@@ -280,7 +281,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
               <button onClick={() => setIsMobileMenuOpen(false)} className="absolute top-8 right-6 w-10 h-10 bg-white/10 rounded-full flex items-center justify-center text-white hover:bg-white/20 transition-colors">
                 <X size={18} />
               </button>
-              <Sidebar pathname={pathname} isCEO={isCEO} isFinance={isFinance} isComms={isComms} setIsSettingsOpen={setIsSettingsOpen} session={session} roleDisplay={roleDisplay} displayName={displayName} />
+              <Sidebar pathname={pathname} isCEO={isCEO} isFinance={isFinance} isComms={isComms} setIsSettingsOpen={setIsSettingsOpen} onLogoutClick={() => setIsLogoutModalOpen(true)} session={session} roleDisplay={roleDisplay} displayName={displayName} />
             </motion.aside>
           </>
         )}
@@ -609,7 +610,10 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                   {isSavingSettings ? <Loader2 className="w-4 h-4 animate-spin" /> : "Save All Changes"}
                 </button>
                 <button
-                  onClick={() => signOut({ callbackUrl: "/client/auth" })}
+                  onClick={() => {
+                    setIsSettingsOpen(false);
+                    setIsLogoutModalOpen(true);
+                  }}
                   className="w-full border border-rose-200 dark:border-rose-500/30 text-rose-500 py-3 rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-rose-50 dark:hover:bg-rose-500/10 transition-colors flex items-center justify-center gap-2"
                 >
                   <LogOut size={12} /> Sign Out
@@ -619,6 +623,20 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           </>
         )}
       </AnimatePresence>
+
+      <ConfirmActionModal
+        isOpen={isLogoutModalOpen}
+        onClose={() => setIsLogoutModalOpen(false)}
+        onConfirm={async () => {
+          await signOut({ callbackUrl: "/client/auth" });
+        }}
+        title="Ready to head out?"
+        description="You'll need to sign back in with your password to access the Command Center. Any unsaved drafts have been safely preserved."
+        confirmLabel="Yes, Sign Out"
+        cancelLabel="Stay Logged In"
+        variant="danger"
+        icon={<LogOut className="w-5 h-5 text-rose-600 dark:text-rose-400" />}
+      />
 
     </div>
   );

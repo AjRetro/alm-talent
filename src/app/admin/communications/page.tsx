@@ -15,6 +15,9 @@ import { UploadButton } from "@/utils/uploadthing";
 import { FilterSortBar } from "@/components/molecules/FilterSortBar";
 import { ModuleHeader } from "@/components/organisms/ModuleHeader";
 import { exportToCSV } from "@/lib/export-utils";
+import { TablePagination } from "@/components/molecules/TablePagination";
+import { ConfirmActionModal } from "@/components/molecules/ConfirmActionModal";
+import { usePagination } from "@/hooks/usePagination";
 
 // --- SERVER ACTIONS ---
 import { 
@@ -118,11 +121,63 @@ export default function CommunicationsPage() {
     return result;
   }, [partnerships, searchQuery, pipelineTab, pipelineSortBy, pipelineSortDir]);
 
+  // --- PAGINATION (8 partnerships per page with filter auto-reset) ---
+  const {
+    currentPage,
+    setCurrentPage,
+    totalPages,
+    totalItems,
+    pageSize,
+    paginatedItems: paginatedPartnerships,
+  } = usePagination(filteredPartnerships, 8, [pipelineTab, searchQuery, pipelineSortBy, pipelineSortDir]);
+
+  // --- CONFIRMATION MODAL STATE ---
+  const [confirmModal, setConfirmModal] = useState<{
+    isOpen: boolean;
+    title: string;
+    description: string;
+    confirmLabel: string;
+    variant: "danger" | "warning" | "info" | "success";
+    onConfirm: () => Promise<void> | void;
+  }>({
+    isOpen: false,
+    title: "",
+    description: "",
+    confirmLabel: "Confirm",
+    variant: "danger",
+    onConfirm: () => {},
+  });
+
   const handleStatusUpdate = async (id: string, newStatus: any) => {
+    if (newStatus === "REJECTED") {
+      const ptn = partnerships.find((p: any) => p.id === id);
+      const orgName = ptn?.organisation || "this partnership";
+      setConfirmModal({
+        isOpen: true,
+        title: `Decline Proposal from ${orgName}?`,
+        description: "Decline this partnership proposal? The company will be notified that this inquiry is closed.",
+        confirmLabel: "Decline Proposal",
+        variant: "danger",
+        onConfirm: async () => {
+          setIsLoading(true);
+          const res = await updatePartnershipStatus(id, newStatus);
+          if (res.success) {
+            toast.info("Partnership proposal declined.");
+            await loadData();
+          } else {
+            toast.error("Failed to update status");
+          }
+          setIsLoading(false);
+        }
+      });
+      return;
+    }
+
     setIsLoading(true);
     const res = await updatePartnershipStatus(id, newStatus);
     if (res.success) await loadData();
     else toast.error("Failed to update status");
+    setIsLoading(false);
   };
 
   const handleOpenChannel = async (ptnId: string) => {
@@ -345,7 +400,7 @@ export default function CommunicationsPage() {
 
                 {/* Mobile Pipeline Cards (< md) */}
                 <div className="md:hidden p-4 space-y-3.5">
-                  {filteredPartnerships.map(ptn => (
+                  {paginatedPartnerships.map(ptn => (
                     <div 
                       key={ptn.id}
                       className="bg-black/[0.02] dark:bg-white/[0.03] border border-black/10 dark:border-white/5 rounded-2xl p-4 flex flex-col gap-3 shadow-sm"
@@ -417,7 +472,7 @@ export default function CommunicationsPage() {
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-black/5 dark:divide-white/5">
-                      {filteredPartnerships.map(ptn => (
+                      {paginatedPartnerships.map(ptn => (
                         <tr key={ptn.id} className="hover:bg-black/[0.02] dark:hover:bg-white/[0.02] transition-colors group">
                           <td className="px-8 py-4">
                             <p className="text-sm font-black text-midnight dark:text-white truncate">{ptn.organisation}</p>
@@ -487,6 +542,14 @@ export default function CommunicationsPage() {
                     <p className="text-sm font-black text-midnight dark:text-white">No Pipelines Found</p>
                   </div>
                 )}
+
+                <TablePagination
+                  currentPage={currentPage}
+                  totalPages={totalPages}
+                  totalItems={totalItems}
+                  pageSize={pageSize}
+                  onPageChange={setCurrentPage}
+                />
               </div>
             </motion.div>
           )}
@@ -749,6 +812,16 @@ export default function CommunicationsPage() {
           })()}
         </AnimatePresence>
       </div>
+
+      <ConfirmActionModal
+        isOpen={confirmModal.isOpen}
+        onClose={() => setConfirmModal((prev) => ({ ...prev, isOpen: false }))}
+        onConfirm={confirmModal.onConfirm}
+        title={confirmModal.title}
+        description={confirmModal.description}
+        confirmLabel={confirmModal.confirmLabel}
+        variant={confirmModal.variant}
+      />
     </motion.div>
   );
 }

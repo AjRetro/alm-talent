@@ -12,6 +12,7 @@ import { deleteAccount, changePassword } from "@/actions/dashboard";
 import { useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
 import { toast } from "sonner";
+import { ConfirmActionModal } from "@/components/molecules/ConfirmActionModal";
 
 type Tab = "security" | "account";
 
@@ -21,6 +22,8 @@ export default function SettingsPage() {
 
   const [activeTab, setActiveTab] = useState<Tab>("security");
   const [isSaving, setIsSaving] = useState(false);
+  const [deleteModalOpen, setDeleteModalOpen] = useState(false);
+  const [isDeleting, setIsDeleting] = useState(false);
 
   // Password States
   const [currentPassword, setCurrentPassword] = useState("");
@@ -74,20 +77,21 @@ export default function SettingsPage() {
     }
   };
 
-  const handleDeleteAccount = async () => {
-    if (confirm("Are you sure you want to delete your account? This will archive your account for 30 days before permanent deletion.")) {
-      try {
-        const res = await deleteAccount();
-        if (res.success) {
-          toast.success("Account scheduled for deletion.");
-          window.location.href = "/api/auth/signout?callbackUrl=/";
-        } else {
-          toast.error(res.error || "Failed to delete account.");
-          alert(res.error);
-        }
-      } catch {
-        toast.error("Network error deleting account.");
+  const confirmDeleteAccount = async () => {
+    setIsDeleting(true);
+    try {
+      const res = await deleteAccount();
+      if (res.success) {
+        toast.success("Account scheduled for deletion.");
+        window.location.href = "/api/auth/signout?callbackUrl=/";
+      } else {
+        toast.error(res.error || "Failed to delete account.");
       }
+    } catch {
+      toast.error("Network error deleting account.");
+    } finally {
+      setIsDeleting(false);
+      setDeleteModalOpen(false);
     }
   };
 
@@ -219,7 +223,7 @@ export default function SettingsPage() {
                       Your account will be permanently deleted after 30 days unless you contact support to restore it.
                     </p>
                     <button 
-                      onClick={handleDeleteAccount}
+                      onClick={() => setDeleteModalOpen(true)}
                       className="min-h-[44px] bg-rose-500 text-white hover:bg-rose-600 w-full sm:w-auto px-6 py-2.5 rounded-full font-black uppercase tracking-widest text-[9px] transition-colors shadow-sm flex items-center justify-center gap-2 active:scale-95"
                     >
                       <Trash2 className="w-3.5 h-3.5" /> Archive & Delete Account
@@ -232,6 +236,18 @@ export default function SettingsPage() {
           </AnimatePresence>
         </div>
       </div>
+
+      <ConfirmActionModal
+        isOpen={deleteModalOpen}
+        onClose={() => !isDeleting && setDeleteModalOpen(false)}
+        onConfirm={confirmDeleteAccount}
+        isLoading={isDeleting}
+        title="Deactivate Your Account?"
+        description="Are you sure you want to deactivate your account? Your profile and booking history will be archived for 30 days before permanent deletion."
+        confirmLabel="Yes, Schedule Deletion"
+        cancelLabel="Keep Account"
+        variant="danger"
+      />
     </div>
   );
 }

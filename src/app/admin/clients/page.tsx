@@ -14,6 +14,9 @@ import Image from "next/image";
 import { FilterSortBar } from "@/components/molecules/FilterSortBar";
 import { ModuleHeader } from "@/components/organisms/ModuleHeader";
 import { exportToCSV } from "@/lib/export-utils";
+import { TablePagination } from "@/components/molecules/TablePagination";
+import { ConfirmActionModal } from "@/components/molecules/ConfirmActionModal";
+import { usePagination } from "@/hooks/usePagination";
 
 // --- SERVER ACTIONS ---
 import { getClients, provisionClient, updateClient, deleteClient, toggleClientStatus } from "@/actions/clients";
@@ -147,6 +150,33 @@ export default function AdminClientsPage() {
     return result;
   }, [dbClients, activeTab, searchQuery, sortBy, sortDir]);
 
+  // --- PAGINATION (8 items per page with auto-reset on filters) ---
+  const {
+    currentPage,
+    setCurrentPage,
+    totalPages,
+    totalItems,
+    pageSize,
+    paginatedItems: paginatedClients,
+  } = usePagination(filteredClients, 8, [activeTab, searchQuery, sortBy, sortDir]);
+
+  // --- CONFIRMATION MODAL STATE ---
+  const [confirmModal, setConfirmModal] = useState<{
+    isOpen: boolean;
+    title: string;
+    description: string;
+    confirmLabel: string;
+    variant: "danger" | "warning" | "info";
+    onConfirm: () => Promise<void>;
+  }>({
+    isOpen: false,
+    title: "",
+    description: "",
+    confirmLabel: "Confirm",
+    variant: "danger",
+    onConfirm: async () => {},
+  });
+
   // --- HANDLERS ---
   const handleFormChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -202,24 +232,51 @@ export default function AdminClientsPage() {
     }
   };
 
-  const handleToggleSuspend = async (clientId: string, currentStatus: "Active" | "Suspended" | "Pending Verification" | "Archived") => {
-    const isActive = currentStatus === "Active";
-    const msg = isActive ? "Suspend this client account?" : "Reactivate this client account?";
-    if (!confirm(msg)) return;
-
-    setIsLoading(true);
-    const res = await toggleClientStatus(clientId, isActive);
-    if (res.success) await loadClientData();
-    else { toast.error("Failed to update status."); setIsLoading(false); }
+  const handleToggleSuspend = (client: ClientData) => {
+    const isActive = client.status === "Active";
+    setConfirmModal({
+      isOpen: true,
+      title: isActive ? `Suspend ${client.orgType}?` : `Reactivate ${client.orgType}?`,
+      description: isActive
+        ? `${client.orgType} will be temporarily suspended and unable to book talents or log into their portal.`
+        : `${client.orgType} will be reactivated with full booking and portal access.`,
+      confirmLabel: isActive ? "Yes, Suspend Client" : "Yes, Reactivate",
+      variant: isActive ? "warning" : "info",
+      onConfirm: async () => {
+        setIsLoading(true);
+        const res = await toggleClientStatus(client.id, isActive);
+        if (res.success) {
+          toast.success(isActive ? "Client suspended." : "Client reactivated.");
+          await loadClientData();
+        } else {
+          toast.error("Failed to update status.");
+          setIsLoading(false);
+        }
+        setConfirmModal((prev) => ({ ...prev, isOpen: false }));
+      },
+    });
   };
 
-  const handleDelete = async (clientId: string) => {
-    if (!confirm("Are you sure you want to PERMANENTLY delete this client? This cannot be undone.")) return;
-    
-    setIsLoading(true);
-    const res = await deleteClient(clientId);
-    if (res.success) await loadClientData();
-    else { toast.error(res.error || "Failed to delete."); setIsLoading(false); }
+  const handleDelete = (client: ClientData) => {
+    setConfirmModal({
+      isOpen: true,
+      title: `Permanently delete ${client.orgType}?`,
+      description: `This will permanently erase ${client.orgType}'s account, booking history, and contact records. This action cannot be undone.`,
+      confirmLabel: "Yes, Delete Permanently",
+      variant: "danger",
+      onConfirm: async () => {
+        setIsLoading(true);
+        const res = await deleteClient(client.id);
+        if (res.success) {
+          toast.success("Client account deleted.");
+          await loadClientData();
+        } else {
+          toast.error(res.error || "Failed to delete.");
+          setIsLoading(false);
+        }
+        setConfirmModal((prev) => ({ ...prev, isOpen: false }));
+      },
+    });
   };
 
   const handleExportClients = () => {
@@ -313,7 +370,7 @@ export default function AdminClientsPage() {
 
         {/* --- MOBILE CARDS (< md) --- */}
         <div className="md:hidden p-4 space-y-3.5">
-          {filteredClients.map((client) => (
+          {paginatedClients.map((client) => (
             <div 
               key={client.id}
               className="bg-black/[0.02] dark:bg-white/[0.03] border border-black/10 dark:border-white/5 rounded-2xl p-4 flex flex-col gap-3.5 shadow-sm"
@@ -352,13 +409,13 @@ export default function AdminClientsPage() {
                   <Pencil className="w-3.5 h-3.5" /> Edit
                 </button>
                 <button 
-                  onClick={() => handleToggleSuspend(client.id, client.status)} 
+                  onClick={() => handleToggleSuspend(client)} 
                   className="min-h-[44px] py-2.5 px-2.5 rounded-xl bg-amber-50 dark:bg-amber-950/30 text-amber-600 dark:text-amber-400 border border-amber-200 dark:border-amber-800/40 text-[9px] font-black uppercase tracking-wider flex items-center justify-center gap-1.5 active:scale-95 transition-all shadow-sm"
                 >
                   <Ban className="w-3.5 h-3.5" /> {client.status === 'Active' ? "Suspend" : "Activate"}
                 </button>
                 <button 
-                  onClick={() => handleDelete(client.id)} 
+                  onClick={() => handleDelete(client)} 
                   className="min-h-[44px] py-2.5 px-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/30 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-800/40 text-[9px] font-black uppercase tracking-wider flex items-center justify-center gap-1.5 active:scale-95 transition-all shadow-sm"
                 >
                   <Trash2 className="w-3.5 h-3.5" /> Delete
@@ -381,7 +438,7 @@ export default function AdminClientsPage() {
               </tr>
             </thead>
             <tbody className="divide-y divide-black/5 dark:divide-white/5">
-              {filteredClients.map((client) => (
+              {paginatedClients.map((client) => (
                 <tr key={client.id} className="hover:bg-black/[0.02] dark:hover:bg-white/[0.02] transition-colors group">
                   
                   {/* Brand Profile */}
@@ -424,10 +481,10 @@ export default function AdminClientsPage() {
                       <button onClick={() => handleOpenEdit(client)} className="w-8 h-8 rounded-lg bg-white dark:bg-midnight/40 border border-black/10 dark:border-white/5 text-blue-600 flex items-center justify-center hover:bg-blue-50 hover:border-blue-200 transition-all shadow-sm dark:shadow-none" title="Edit Profile">
                         <Pencil className="w-3.5 h-3.5" />
                       </button>
-                      <button onClick={() => handleToggleSuspend(client.id, client.status)} className="w-8 h-8 rounded-lg bg-white dark:bg-midnight/40 border border-black/10 dark:border-white/5 text-amber-600 flex items-center justify-center hover:bg-amber-50 hover:border-amber-200 transition-all shadow-sm dark:shadow-none" title={client.status === 'Active' ? "Suspend Account" : "Reactivate"}>
+                      <button onClick={() => handleToggleSuspend(client)} className="w-8 h-8 rounded-lg bg-white dark:bg-midnight/40 border border-black/10 dark:border-white/5 text-amber-600 flex items-center justify-center hover:bg-amber-50 hover:border-amber-200 transition-all shadow-sm dark:shadow-none" title={client.status === 'Active' ? "Suspend Account" : "Reactivate"}>
                         <Ban className="w-3.5 h-3.5" />
                       </button>
-                      <button onClick={() => handleDelete(client.id)} className="w-8 h-8 rounded-lg bg-white dark:bg-midnight/40 border border-black/10 dark:border-white/5 text-rose-600 flex items-center justify-center hover:bg-rose-50 hover:border-rose-200 transition-all shadow-sm dark:shadow-none" title="Delete Account">
+                      <button onClick={() => handleDelete(client)} className="w-8 h-8 rounded-lg bg-white dark:bg-midnight/40 border border-black/10 dark:border-white/5 text-rose-600 flex items-center justify-center hover:bg-rose-50 hover:border-rose-200 transition-all shadow-sm dark:shadow-none" title="Delete Account">
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
                     </div>
@@ -438,6 +495,16 @@ export default function AdminClientsPage() {
             </tbody>
           </table>
         </div>
+
+        {/* Table Pagination Bar */}
+        <TablePagination
+          currentPage={currentPage}
+          totalPages={totalPages}
+          totalItems={totalItems}
+          pageSize={pageSize}
+          onPageChange={setCurrentPage}
+          itemLabel="clients"
+        />
         
         {!isLoading && filteredClients.length === 0 && (
           <div className="p-12 text-center">
@@ -581,6 +648,17 @@ export default function AdminClientsPage() {
           </>
         )}
       </AnimatePresence>
+
+      <ConfirmActionModal
+        isOpen={confirmModal.isOpen}
+        onClose={() => !isLoading && setConfirmModal((prev) => ({ ...prev, isOpen: false }))}
+        onConfirm={confirmModal.onConfirm}
+        isLoading={isLoading}
+        title={confirmModal.title}
+        description={confirmModal.description}
+        confirmLabel={confirmModal.confirmLabel}
+        variant={confirmModal.variant}
+      />
 
     </motion.div>
   );

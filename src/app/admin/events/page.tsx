@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { ModuleHeader } from "@/components/organisms/ModuleHeader";
 import { exportToCSV } from "@/lib/export-utils";
+import { ConfirmActionModal } from "@/components/molecules/ConfirmActionModal";
 
 // --- SERVER ACTIONS ---
 import { getEvents, createEvent, getSystemTalents, deleteEvent, updateEvent } from "@/actions/events";
@@ -276,14 +277,40 @@ export default function MasterCalendarPage() {
     setIsDrafting(true);
   };
 
-  const handleDeleteEvent = async (id: string) => {
-    if (!confirm("Are you sure you want to delete this event? This action cannot be undone.")) return;
-    const res = await deleteEvent(id, activeUserId, activeUserRole);
-    if (res.success) {
-      fetchMonthEvents();
-    } else {
-      toast.error(res.error || "Failed to delete event.");
-    }
+  // --- CONFIRMATION MODAL STATE ---
+  const [confirmModal, setConfirmModal] = useState<{
+    isOpen: boolean;
+    title: string;
+    description: string;
+    confirmLabel: string;
+    variant: "danger" | "warning" | "info" | "success";
+    onConfirm: () => Promise<void> | void;
+  }>({
+    isOpen: false,
+    title: "",
+    description: "",
+    confirmLabel: "Confirm",
+    variant: "danger",
+    onConfirm: () => {},
+  });
+
+  const handleDeleteEvent = (id: string, eventTitle?: string) => {
+    setConfirmModal({
+      isOpen: true,
+      title: eventTitle ? `Delete "${eventTitle}"?` : "Delete Event?",
+      description: "Remove this event from the calendar? Talents assigned to this date will be unlinked, and this action cannot be undone.",
+      confirmLabel: "Delete Event",
+      variant: "danger",
+      onConfirm: async () => {
+        const res = await deleteEvent(id, activeUserId, activeUserRole);
+        if (res.success) {
+          toast.success("Event deleted from calendar.");
+          fetchMonthEvents();
+        } else {
+          toast.error(res.error || "Failed to delete event.");
+        }
+      }
+    });
   };
 
   const submitEvent = async () => {
@@ -375,7 +402,7 @@ export default function MasterCalendarPage() {
                       <button onClick={() => handleEditEvent(evt)} aria-label="Edit event" className="p-2 rounded-xl bg-blue-50 dark:bg-blue-500/10 text-blue-600 dark:text-blue-400 hover:bg-blue-600 hover:text-white transition-colors">
                         <Pencil className="w-3.5 h-3.5" />
                       </button>
-                      <button onClick={() => handleDeleteEvent(evt.id)} aria-label="Delete event" className="p-2 rounded-xl bg-rose-50 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400 hover:bg-rose-600 hover:text-white transition-colors">
+                      <button onClick={() => handleDeleteEvent(evt.id, evt.title)} aria-label="Delete event" className="p-2 rounded-xl bg-rose-50 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400 hover:bg-rose-600 hover:text-white transition-colors">
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
                     </div>
@@ -798,6 +825,16 @@ export default function MasterCalendarPage() {
           </>
         )}
       </AnimatePresence>
+
+      <ConfirmActionModal
+        isOpen={confirmModal.isOpen}
+        onClose={() => setConfirmModal((prev) => ({ ...prev, isOpen: false }))}
+        onConfirm={confirmModal.onConfirm}
+        title={confirmModal.title}
+        description={confirmModal.description}
+        confirmLabel={confirmModal.confirmLabel}
+        variant={confirmModal.variant}
+      />
     </motion.div>
   );
 }

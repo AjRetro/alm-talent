@@ -13,6 +13,9 @@ import {
 import { ModuleHeader } from "@/components/organisms/ModuleHeader";
 import { FilterSortBar } from "@/components/molecules/FilterSortBar";
 import { exportToCSV } from "@/lib/export-utils";
+import { TablePagination } from "@/components/molecules/TablePagination";
+import { ConfirmActionModal } from "@/components/molecules/ConfirmActionModal";
+import { usePagination } from "@/hooks/usePagination";
 
 // --- SERVER ACTIONS ---
 import { getSystemStaff, updateStaffRole, revokeStaffAccess, createAdminAccount } from "@/actions/staff";
@@ -98,16 +101,69 @@ export default function StaffAccessPage() {
     return result;
   }, [staff, searchQuery, sortBy, sortDir]);
 
+  // --- PAGINATION (8 staff members per page with filter auto-reset) ---
+  const {
+    currentPage,
+    setCurrentPage,
+    totalPages,
+    totalItems,
+    pageSize,
+    paginatedItems: paginatedStaff,
+  } = usePagination(filteredStaff, 8, [roleTab, searchQuery, sortBy, sortDir]);
+
+  // --- CONFIRMATION MODAL STATE ---
+  const [confirmModal, setConfirmModal] = useState<{
+    isOpen: boolean;
+    title: string;
+    description: string;
+    confirmLabel?: string;
+    cancelLabel?: string;
+    variant: "danger" | "warning" | "info" | "success";
+    onConfirm: () => Promise<void> | void;
+  }>({
+    isOpen: false,
+    title: "",
+    description: "",
+    confirmLabel: "Confirm",
+    cancelLabel: "Cancel",
+    variant: "danger",
+    onConfirm: () => {},
+  });
+
   // --- HANDLERS ---
-  const handleRoleChange = async (userId: string, newRole: string) => {
-    setIsProcessing(userId);
-    const res = await updateStaffRole(userId, newRole);
-    if (res.success) {
-      await loadData();
-    } else {
-      toast.error("Failed to update role.");
+  const handleRoleChange = (user: { id: string; name?: string | null; role: string }, newRole: string) => {
+    if (user.id === activeUserId) {
+      return toast.error("You cannot modify your own administrative role.");
     }
-    setIsProcessing(null);
+    if (user.role === newRole) return;
+
+    const userName = user.name || "this user";
+    const roleLabels: Record<string, string> = {
+      CEO: "Chief Executive (CEO)",
+      FINANCE_ADMIN: "Finance Director",
+      COMMS_ADMIN: "Comms Director",
+    };
+    const targetLabel = roleLabels[newRole] || newRole;
+
+    setConfirmModal({
+      isOpen: true,
+      title: `Update Role to ${targetLabel}?`,
+      description: `Are you sure you want to change ${userName}'s administrative role to ${targetLabel}? This will immediately update their operational permissions across the Command Center.`,
+      confirmLabel: "Confirm Role Change",
+      cancelLabel: "Keep Current Role",
+      variant: "warning",
+      onConfirm: async () => {
+        setIsProcessing(user.id);
+        const res = await updateStaffRole(user.id, newRole);
+        if (res.success) {
+          toast.success(`Updated role for ${userName} to ${targetLabel}.`);
+          await loadData();
+        } else {
+          toast.error("Failed to update role.");
+        }
+        setIsProcessing(null);
+      }
+    });
   };
 
   const handleProvisionAccess = async () => {
@@ -131,20 +187,29 @@ export default function StaffAccessPage() {
     setIsProcessing(null);
   };
 
-  const handleRevoke = async (userId: string) => {
-    if (userId === activeUserId) {
+  const handleRevoke = (user: { id: string; name?: string }) => {
+    if (user.id === activeUserId) {
       return toast.error("You cannot revoke your own CEO access. Pass the mantle to someone else first.");
     }
-    if (!confirm("Are you sure you want to revoke admin access for this user? They will be demoted to a standard account.")) return;
-    
-    setIsProcessing(userId);
-    const res = await revokeStaffAccess(userId);
-    if (res.success) {
-      await loadData();
-    } else {
-      toast.error("Failed to revoke access.");
-    }
-    setIsProcessing(null);
+    const userName = user.name || "this user";
+    setConfirmModal({
+      isOpen: true,
+      title: `Revoke Access for ${userName}?`,
+      description: `Revoke administrator privileges for ${userName}? They will lose access to the Command Center immediately and be returned to a standard account.`,
+      confirmLabel: "Revoke Access",
+      variant: "danger",
+      onConfirm: async () => {
+        setIsProcessing(user.id);
+        const res = await revokeStaffAccess(user.id);
+        if (res.success) {
+          toast.success(`Revoked admin privileges for ${userName}.`);
+          await loadData();
+        } else {
+          toast.error("Failed to revoke access.");
+        }
+        setIsProcessing(null);
+      }
+    });
   };
 
   const handleExportStaff = () => {
@@ -322,7 +387,7 @@ export default function StaffAccessPage() {
 
                 {/* Mobile Staff Cards (< md) */}
                 <div className="md:hidden p-4 space-y-3.5">
-                  {filteredStaff.map(user => (
+                  {paginatedStaff.map(user => (
                     <div 
                       key={user.id}
                       className="bg-black/[0.02] dark:bg-white/[0.03] border border-black/10 dark:border-white/5 rounded-2xl p-4 flex flex-col gap-3 shadow-sm"
@@ -347,7 +412,7 @@ export default function StaffAccessPage() {
                         <select 
                           disabled={isProcessing === user.id || user.id === activeUserId}
                           value={user.role}
-                          onChange={(e) => handleRoleChange(user.id, e.target.value)}
+                          onChange={(e) => handleRoleChange(user, e.target.value)}
                           className={`w-full min-h-[44px] text-[10px] font-black uppercase tracking-widest px-3 py-2.5 rounded-xl border outline-none cursor-pointer appearance-none text-center shadow-sm transition-colors ${
                             user.role === "CEO" ? "bg-amber-50 text-amber-700 border-amber-200" :
                             user.role === "FINANCE_ADMIN" ? "bg-emerald-50 text-emerald-700 border-emerald-200" :
@@ -363,7 +428,7 @@ export default function StaffAccessPage() {
 
                       <div className="pt-2 border-t border-black/5 dark:border-white/5">
                         <button 
-                          onClick={() => handleRevoke(user.id)}
+                          onClick={() => handleRevoke(user)}
                           disabled={isProcessing === user.id || user.id === activeUserId}
                           className="w-full min-h-[44px] py-2.5 rounded-xl border border-rose-200 bg-rose-50 dark:bg-rose-950/30 text-rose-600 dark:text-rose-400 text-[9px] font-black uppercase tracking-widest hover:bg-rose-500 hover:text-white transition-all flex items-center justify-center gap-1.5 disabled:opacity-50 active:scale-95 shadow-sm"
                         >
@@ -386,7 +451,7 @@ export default function StaffAccessPage() {
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-black/5">
-                      {filteredStaff.map(user => (
+                      {paginatedStaff.map(user => (
                         <tr key={user.id} className="hover:bg-black/[0.02] transition-colors group">
                           <td className="px-8 py-4">
                             <div className="flex items-center gap-3">
@@ -403,7 +468,7 @@ export default function StaffAccessPage() {
                             <select 
                               disabled={isProcessing === user.id || user.id === activeUserId}
                               value={user.role}
-                              onChange={(e) => handleRoleChange(user.id, e.target.value)}
+                              onChange={(e) => handleRoleChange(user, e.target.value)}
                               className={`text-[9px] font-black uppercase tracking-widest px-4 py-2 rounded-lg border outline-none cursor-pointer appearance-none text-center shadow-sm dark:shadow-none transition-colors ${
                                 user.role === "CEO" ? "bg-amber-50 text-amber-700 border-amber-200 hover:bg-amber-100" :
                                 user.role === "FINANCE_ADMIN" ? "bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100" :
@@ -423,7 +488,7 @@ export default function StaffAccessPage() {
                           </td>
                           <td className="px-8 py-4 text-right">
                             <button 
-                              onClick={() => handleRevoke(user.id)}
+                              onClick={() => handleRevoke(user)}
                               disabled={isProcessing === user.id || user.id === activeUserId}
                               className="px-4 py-2 rounded-xl border border-rose-200 text-rose-600 text-[9px] font-black uppercase tracking-widest hover:bg-rose-500 hover:text-white transition-all inline-flex items-center gap-1.5 whitespace-nowrap shadow-sm dark:shadow-none disabled:opacity-50 disabled:cursor-not-allowed"
                             >
@@ -442,6 +507,14 @@ export default function StaffAccessPage() {
                     </div>
                   )}
                 </div>
+
+                <TablePagination
+                  currentPage={currentPage}
+                  totalPages={totalPages}
+                  totalItems={totalItems}
+                  pageSize={pageSize}
+                  onPageChange={setCurrentPage}
+                />
               </div>
 
             </motion.div>
@@ -608,6 +681,18 @@ export default function StaffAccessPage() {
           </>
         )}
       </AnimatePresence>
+
+      <ConfirmActionModal
+        isOpen={confirmModal.isOpen}
+        onClose={() => !isProcessing && setConfirmModal((prev) => ({ ...prev, isOpen: false }))}
+        onConfirm={confirmModal.onConfirm}
+        isLoading={isProcessing !== null}
+        title={confirmModal.title}
+        description={confirmModal.description}
+        confirmLabel={confirmModal.confirmLabel}
+        cancelLabel={confirmModal.cancelLabel}
+        variant={confirmModal.variant}
+      />
 
     </motion.div>
   );

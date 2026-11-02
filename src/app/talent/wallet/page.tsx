@@ -5,6 +5,8 @@ import { useState, useEffect, useMemo } from "react";
 import { useSession } from "next-auth/react";
 import { motion, AnimatePresence, Variants } from "framer-motion";
 import { FilterSortBar } from "@/components/molecules/FilterSortBar";
+import { TablePagination } from "@/components/molecules/TablePagination";
+import { usePagination } from "@/hooks/usePagination";
 import {
   Wallet, ArrowDownToLine, Receipt, Loader2, 
   CheckCircle2, Clock, Banknote, ShieldCheck,
@@ -82,6 +84,16 @@ export default function TalentWallet() {
     });
     return result;
   }, [ledgers, walletTab, walletSearch, walletSortBy, walletSortDir]);
+
+  // --- PAGINATION (8 ledger entries per page with filter auto-reset) ---
+  const {
+    currentPage,
+    setCurrentPage,
+    totalPages,
+    totalItems,
+    pageSize,
+    paginatedItems: paginatedLedgers,
+  } = usePagination(filteredLedgers, 8, [walletTab, walletSearch, walletSortBy, walletSortDir]);
 
   // --- FINANCIAL MATH ENGINE ---
   const availableToClaim = ledgers.filter(l => l.status === "READY_TO_CLAIM");
@@ -280,7 +292,7 @@ export default function TalentWallet() {
               </tr>
             </thead>
             <tbody className="divide-y divide-black/5 dark:divide-white/10">
-              {filteredLedgers.map((log) => (
+              {paginatedLedgers.map((log) => (
                 <tr key={log.id} className="hover:bg-black/[0.02] dark:hover:bg-white/[0.02] transition-colors group">
                   <td className="px-8 py-5 text-[10px] font-bold text-carbon dark:text-white/60">{new Date(log.createdAt).toLocaleDateString()}</td>
                   <td className="px-6 py-5">
@@ -323,6 +335,14 @@ export default function TalentWallet() {
             </div>
           )}
         </div>
+
+        <TablePagination
+          currentPage={currentPage}
+          totalPages={totalPages}
+          totalItems={totalItems}
+          pageSize={pageSize}
+          onPageChange={setCurrentPage}
+        />
       </motion.div>
 
       {/* =========================================

@@ -13,6 +13,9 @@ import {
 import { ModuleHeader } from "@/components/organisms/ModuleHeader";
 import { FilterSortBar } from "@/components/molecules/FilterSortBar";
 import { exportToCSV } from "@/lib/export-utils";
+import { TablePagination } from "@/components/molecules/TablePagination";
+import { ConfirmActionModal } from "@/components/molecules/ConfirmActionModal";
+import { usePagination } from "@/hooks/usePagination";
 
 // Using the actions we already built in communications!
 import { getPlatformDeliverables, reviewDeliverable, toggleFeaturedDeliverable } from "@/actions/communications";
@@ -99,13 +102,54 @@ export default function ReportReviewerPage() {
     return result;
   }, [deliverables, searchQuery, activeTab, sortBy, sortDir]);
 
-  const handleApproveReport = async (id: string) => {
-    if (!confirm("Are you sure you want to verify this report? This usually clears the talent for escrow payout.")) return;
-    setIsProcessingAction(true);
-    const res = await reviewDeliverable(id, "VERIFIED");
-    if (res.success) await loadData();
-    else toast.error("Failed to verify report.");
-    setIsProcessingAction(false);
+  // --- PAGINATION (8 reports per page with filter auto-reset) ---
+  const {
+    currentPage,
+    setCurrentPage,
+    totalPages,
+    totalItems,
+    pageSize,
+    paginatedItems: paginatedDeliverables,
+  } = usePagination(filteredDeliverables, 8, [activeTab, searchQuery, sortBy, sortDir]);
+
+  // --- CONFIRMATION MODAL STATE ---
+  const [confirmModal, setConfirmModal] = useState<{
+    isOpen: boolean;
+    title: string;
+    description: string;
+    confirmLabel: string;
+    variant: "danger" | "warning" | "info" | "success";
+    onConfirm: () => Promise<void> | void;
+  }>({
+    isOpen: false,
+    title: "",
+    description: "",
+    confirmLabel: "Confirm",
+    variant: "success",
+    onConfirm: () => {},
+  });
+
+  const handleApproveReport = (id: string, talentName?: string) => {
+    setConfirmModal({
+      isOpen: true,
+      title: "Approve Proof of Work?",
+      description: talentName 
+        ? `Approve this submission for ${talentName}? This unlocks the talent's payout in their wallet.`
+        : "Approve this proof of work? This unlocks the talent's payout in their wallet.",
+      confirmLabel: "Yes, Approve Work",
+      variant: "success",
+      onConfirm: async () => {
+        setIsProcessingAction(true);
+        const res = await reviewDeliverable(id, "VERIFIED");
+        if (res.success) {
+          toast.success("Deliverable verified successfully!");
+          await loadData();
+        } else {
+          toast.error("Failed to verify report.");
+        }
+        setIsProcessingAction(false);
+      }
+    });
   };
 
   const handleToggleFeatured = async (deliv: any) => {
@@ -286,7 +330,7 @@ export default function ReportReviewerPage() {
 
         {/* Mobile Deliverable Cards (< md) */}
         <div className="md:hidden p-4 space-y-3.5">
-          {filteredDeliverables.map(deliv => (
+          {paginatedDeliverables.map(deliv => (
             <div 
               key={deliv.id}
               className="bg-black/[0.02] dark:bg-white/[0.03] border border-black/10 dark:border-white/5 rounded-2xl p-4 flex flex-col gap-3.5 shadow-sm"
@@ -352,7 +396,7 @@ export default function ReportReviewerPage() {
                 {deliv.status === "UNDER_REVIEW" && (
                   <>
                     <button 
-                      onClick={() => handleApproveReport(deliv.id)}
+                      onClick={() => handleApproveReport(deliv.id, deliv.talent?.user?.name)}
                       disabled={isProcessingAction}
                       className="flex-1 min-h-[44px] py-2.5 px-3 rounded-xl border border-emerald-200 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 text-[9px] font-black uppercase tracking-widest flex items-center justify-center gap-1 active:scale-95 transition-all shadow-sm"
                     >
@@ -385,7 +429,7 @@ export default function ReportReviewerPage() {
               </tr>
             </thead>
             <tbody className="divide-y divide-black/5 dark:divide-white/5">
-              {filteredDeliverables.map(deliv => (
+              {paginatedDeliverables.map(deliv => (
                 <tr key={deliv.id} className="hover:bg-black/[0.02] dark:hover:bg-white/[0.02] transition-colors group">
                   <td className="px-8 py-4">
                     <div className="flex items-center gap-3">
@@ -451,7 +495,7 @@ export default function ReportReviewerPage() {
                       {deliv.status === "UNDER_REVIEW" && (
                         <>
                           <button 
-                            onClick={() => handleApproveReport(deliv.id)}
+                            onClick={() => handleApproveReport(deliv.id, deliv.talent?.user?.name)}
                             disabled={isProcessingAction}
                             className="px-3 py-1.5 rounded-lg border border-emerald-200 text-emerald-700 text-[9px] font-black uppercase tracking-widest hover:bg-emerald-50 shadow-sm dark:shadow-none transition-all whitespace-nowrap disabled:opacity-50"
                           >
@@ -494,6 +538,14 @@ export default function ReportReviewerPage() {
             )}
           </div>
         )}
+
+        <TablePagination
+          currentPage={currentPage}
+          totalPages={totalPages}
+          totalItems={totalItems}
+          pageSize={pageSize}
+          onPageChange={setCurrentPage}
+        />
       </motion.div>
 
       {/* =========================================
@@ -559,6 +611,16 @@ export default function ReportReviewerPage() {
           </>
         )}
       </AnimatePresence>
+
+      <ConfirmActionModal
+        isOpen={confirmModal.isOpen}
+        onClose={() => setConfirmModal((prev) => ({ ...prev, isOpen: false }))}
+        onConfirm={confirmModal.onConfirm}
+        title={confirmModal.title}
+        description={confirmModal.description}
+        confirmLabel={confirmModal.confirmLabel}
+        variant={confirmModal.variant}
+      />
 
     </motion.div>
   );
