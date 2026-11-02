@@ -128,7 +128,7 @@ export default function GallerySection() {
 
         {/* MOBILE VIEW: High-Fashion Horizontal Swipe Deck (Smooth 60-120fps Native Scroll) */}
         <div className="md:hidden flex flex-col gap-3">
-          <div className="flex overflow-x-auto no-scrollbar snap-x snap-mandatory gap-4 pb-2 -mx-6 px-6">
+          <div className="flex overflow-x-auto no-scrollbar snap-x snap-mandatory gap-4 pb-2 -mx-6 px-6 overscroll-x-contain" style={{ WebkitOverflowScrolling: "touch" }}>
             {galleryItems.map((item) => (
               <div
                 key={item.id}

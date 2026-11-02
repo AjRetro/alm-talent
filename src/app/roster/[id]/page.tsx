@@ -319,7 +319,7 @@ ${description}`;
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 sm:pb-0 -mx-5 px-5 sm:mx-0 sm:px-0">
+                  <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 sm:pb-0 -mx-5 px-5 sm:mx-0 sm:px-0 overscroll-x-contain" style={{ WebkitOverflowScrolling: "touch" }}>
                     {reviewFilters.map(filter => (
                       <button 
                         key={filter}

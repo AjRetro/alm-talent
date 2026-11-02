@@ -557,7 +557,7 @@ export default function RosterPage() {
 
           <div className="relative w-full rounded-xl sm:rounded-2xl overflow-hidden bg-white/5 border border-white/5">
             <button onClick={() => scrollCategories('left')} className="absolute left-0 top-0 bottom-0 w-11 sm:w-12 z-10 flex items-center justify-center bg-gradient-to-r from-midnight to-transparent text-white/50 hover:text-white" aria-label="Scroll categories left"><ChevronLeft size={18}/></button>
-            <div ref={scrollRef} className="flex overflow-x-auto no-scrollbar gap-2 items-center w-full px-12 py-2.5 sm:py-3">
+            <div ref={scrollRef} className="flex overflow-x-auto no-scrollbar gap-2 items-center w-full px-12 py-2.5 sm:py-3 overscroll-x-contain" style={{ WebkitOverflowScrolling: "touch" }}>
               {categories.map((category) => (
                 <button key={category} onClick={() => setActiveCategory(category)}
                   className={`px-4 py-2 sm:px-5 sm:py-2.5 min-h-[44px] flex items-center justify-center rounded-full text-[9px] sm:text-[10px] font-black uppercase tracking-widest transition-all shrink-0 border ${

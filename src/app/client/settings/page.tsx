@@ -126,7 +126,7 @@ export default function SettingsPage() {
       <div className="flex flex-col lg:flex-row gap-6 sm:gap-8 lg:gap-12 items-start">
         
         {/* Sidebar Navigation */}
-        <div className="w-full lg:w-[280px] flex flex-row lg:flex-col gap-2 overflow-x-auto lg:overflow-visible no-scrollbar pb-2 lg:pb-0 shrink-0">
+        <div className="w-full lg:w-[280px] flex flex-row lg:flex-col gap-2 overflow-x-auto lg:overflow-visible no-scrollbar pb-2 lg:pb-0 shrink-0 overscroll-x-contain" style={{ WebkitOverflowScrolling: "touch" }}>
           <div className="hidden lg:block mb-6 px-2">
             <h1 className="text-2xl font-black tracking-tight text-midnight">Settings</h1>
             <p className="text-xs font-medium text-carbon mt-1">Manage your account security.</p>
