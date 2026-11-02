@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 import { UploadButton } from "@/utils/uploadthing";
+import Navbar from "@/components/organisms/Navbar";
 
 // Server Actions
 import { getUserProfile, updateUserProfile, updateProfilePicture } from "@/actions/dashboard";
@@ -110,16 +111,24 @@ export default function ClientDashboard() {
 
   if (!userData) {
     return (
-      <div className="min-h-[80vh] flex flex-col items-center justify-center text-center relative z-10 px-4">
-        <div className="w-16 h-16 bg-rose-500/10 rounded-full flex items-center justify-center text-rose-500 mb-4">
-          <ShieldCheck className="w-8 h-8" />
+      <>
+        <Navbar />
+        <div className="min-h-[80vh] pt-32 flex flex-col items-center justify-center text-center relative z-10 px-4">
+          <div className="w-16 h-16 bg-rose-500/10 rounded-full flex items-center justify-center text-rose-500 mb-4">
+            <ShieldCheck className="w-8 h-8" />
+          </div>
+          <h2 className="text-2xl font-black text-midnight dark:text-frost mb-2">Access Restricted</h2>
+          <p className="text-sm text-carbon dark:text-chrome mb-6 max-w-sm">Please sign in to view your client profile.</p>
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <Link href="/roster" className="bg-black/5 dark:bg-white/10 text-midnight dark:text-frost px-6 py-3 rounded-full font-black uppercase tracking-widest text-[10px] hover:bg-black/10 transition-colors">
+              Browse Roster
+            </Link>
+            <Link href="/client/auth" className="bg-midnight dark:bg-frost text-white dark:text-midnight px-6 py-3 rounded-full font-black uppercase tracking-widest text-[10px] shadow-lg hover:scale-105 transition-all">
+              Sign In
+            </Link>
+          </div>
         </div>
-        <h2 className="text-2xl font-black text-midnight dark:text-frost mb-2">Access Restricted</h2>
-        <p className="text-sm text-carbon dark:text-chrome mb-6 max-w-sm">Please sign in to view your client profile.</p>
-        <Link href="/client/auth" className="bg-midnight dark:bg-frost text-white dark:text-midnight px-6 py-3 rounded-full font-black uppercase tracking-widest text-[10px] shadow-lg">
-          Sign In
-        </Link>
-      </div>
+      </>
     );
   }
 
@@ -128,41 +137,44 @@ export default function ClientDashboard() {
     : "CL";
 
   return (
-    <div className="min-h-screen pt-24 pb-16 px-4 sm:px-6 lg:px-12 max-w-[1440px] mx-auto relative z-10">
-      
-      {/* Top Navigation Bar with Back Button */}
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-        <button
-          type="button"
-          onClick={() => {
-            if (typeof window !== "undefined" && window.history.length > 1) {
-              router.back();
-            } else {
-              router.push("/roster");
-            }
-          }}
-          className="inline-flex items-center gap-2 min-h-[44px] text-[10px] font-black uppercase tracking-widest text-carbon hover:text-midnight transition-all px-4 py-2 bg-white/70 hover:bg-white backdrop-blur-md rounded-full border border-black/5 hover:border-black/10 shadow-sm cursor-pointer active:scale-95"
-          aria-label="Go back to previous page"
-        >
-          <ArrowLeft className="w-4 h-4" /> Back to Previous Page
-        </button>
+    <>
+      <Navbar />
+      <div className="min-h-screen pt-28 pb-16 px-4 sm:px-6 lg:px-12 max-w-[1440px] mx-auto relative z-10">
+        
+        {/* Top Navigation Bar with Direct Links */}
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2">
+            <Link
+              href="/roster"
+              className="inline-flex items-center gap-2 min-h-[44px] text-[10px] font-black uppercase tracking-widest text-carbon hover:text-midnight transition-all px-4 py-2 bg-white/70 hover:bg-white backdrop-blur-md rounded-full border border-black/5 hover:border-black/10 shadow-sm cursor-pointer active:scale-95"
+              aria-label="Return to Talent Roster"
+            >
+              <ArrowLeft className="w-4 h-4" /> Back to Talent Roster
+            </Link>
+            <Link 
+              href="/" 
+              className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[44px] bg-white/50 hover:bg-white backdrop-blur-md rounded-full border border-black/5 hover:border-black/10 text-carbon hover:text-midnight text-[10px] font-black uppercase tracking-widest transition-all shadow-sm"
+            >
+              Home
+            </Link>
+          </div>
 
-        <div className="flex items-center gap-2">
-          <Link 
-            href="/roster" 
-            className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[44px] bg-white/50 hover:bg-white backdrop-blur-md rounded-full border border-black/5 hover:border-black/10 text-midnight text-[10px] font-black uppercase tracking-widest transition-all shadow-sm"
-          >
-            Explore Roster
-          </Link>
-          <Link 
-            href="/client/settings" 
-            className="flex items-center gap-2 px-4 py-2 sm:px-5 sm:py-2.5 min-h-[44px] bg-white/70 hover:bg-white backdrop-blur-md rounded-full border border-black/5 hover:border-black/10 text-midnight text-[9px] sm:text-[10px] font-black uppercase tracking-widest transition-all shadow-sm hover:scale-105 active:scale-95"
-          >
-            <Key className="w-3.5 h-3.5" />
-            <span>Security & Settings</span>
-          </Link>
+          <div className="flex items-center gap-2">
+            <Link 
+              href="/roster" 
+              className="inline-flex items-center gap-1.5 px-5 py-2 min-h-[44px] bg-midnight text-white hover:bg-carbon rounded-full text-[10px] font-black uppercase tracking-widest transition-all shadow-sm hover:scale-105 active:scale-95"
+            >
+              Explore Roster
+            </Link>
+            <Link 
+              href="/client/settings" 
+              className="flex items-center gap-2 px-4 py-2 sm:px-5 sm:py-2.5 min-h-[44px] bg-white/70 hover:bg-white backdrop-blur-md rounded-full border border-black/5 hover:border-black/10 text-midnight text-[9px] sm:text-[10px] font-black uppercase tracking-widest transition-all shadow-sm hover:scale-105 active:scale-95"
+            >
+              <Key className="w-3.5 h-3.5" />
+              <span>Security & Settings</span>
+            </Link>
+          </div>
         </div>
-      </div>
 
       {/* Title Header */}
       <div className="mb-6 sm:mb-8">
@@ -416,6 +428,7 @@ export default function ClientDashboard() {
 
       </div>
     </div>
+    </>
   );
 }
 

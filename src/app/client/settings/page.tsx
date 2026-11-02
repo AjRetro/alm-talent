@@ -13,6 +13,7 @@ import { useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
 import { toast } from "sonner";
 import { ConfirmActionModal } from "@/components/molecules/ConfirmActionModal";
+import Navbar from "@/components/organisms/Navbar";
 
 type Tab = "security" | "account";
 
@@ -37,14 +38,6 @@ export default function SettingsPage() {
       router.push("/client/auth?callbackUrl=/client/settings");
     }
   }, [status, router]);
-
-  const handleBack = () => {
-    if (typeof window !== "undefined" && window.history.length > 1) {
-      router.back();
-    } else {
-      router.push("/client/dashboard");
-    }
-  };
 
   const handlePasswordSave = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -107,25 +100,42 @@ export default function SettingsPage() {
   }
 
   return (
-    <div className="min-h-screen pt-24 pb-16 px-4 sm:px-6 lg:px-12 max-w-[1440px] mx-auto relative z-10 font-sans">
-      
-      {/* Top Navigation Bar with Dynamic Back */}
-      <div className="mb-6 sm:mb-8 flex flex-wrap items-center justify-between gap-3">
-        <button 
-          type="button"
-          onClick={handleBack} 
-          className="inline-flex items-center gap-2 min-h-[44px] text-[10px] font-black uppercase tracking-widest text-carbon hover:text-midnight transition-all px-4 py-2 bg-white/70 hover:bg-white backdrop-blur-md rounded-full border border-black/5 hover:border-black/10 shadow-sm cursor-pointer active:scale-95"
-        >
-          <ArrowLeft className="w-4 h-4" /> Back to Previous Page
-        </button>
+    <>
+      <Navbar />
+      <div className="min-h-screen pt-28 pb-16 px-4 sm:px-6 lg:px-12 max-w-[1440px] mx-auto relative z-10 font-sans">
+        
+        {/* Top Navigation Bar with Direct Links */}
+        <div className="mb-6 sm:mb-8 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2">
+            <Link 
+              href="/client/dashboard" 
+              className="inline-flex items-center gap-2 min-h-[44px] text-[10px] font-black uppercase tracking-widest text-carbon hover:text-midnight transition-all px-4 py-2 bg-white/70 hover:bg-white backdrop-blur-md rounded-full border border-black/5 hover:border-black/10 shadow-sm cursor-pointer active:scale-95"
+            >
+              <ArrowLeft className="w-4 h-4" /> Back to Profile
+            </Link>
+            <Link 
+              href="/roster" 
+              className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[44px] bg-white/50 hover:bg-white backdrop-blur-md rounded-full border border-black/5 hover:border-black/10 text-carbon hover:text-midnight text-[10px] font-black uppercase tracking-widest transition-all shadow-sm"
+            >
+              Explore Roster
+            </Link>
+          </div>
 
-        <Link 
-          href="/client/dashboard" 
-          className="inline-flex items-center gap-2 min-h-[44px] text-[10px] font-black uppercase tracking-widest text-carbon hover:text-midnight transition-all px-4 py-2 bg-white/50 hover:bg-white backdrop-blur-md rounded-full border border-black/5 hover:border-black/10 shadow-sm"
-        >
-          <User className="w-3.5 h-3.5" /> Profile Dashboard
-        </Link>
-      </div>
+          <div className="flex items-center gap-2">
+            <Link 
+              href="/" 
+              className="inline-flex items-center gap-2 min-h-[44px] text-[10px] font-black uppercase tracking-widest text-carbon hover:text-midnight transition-all px-4 py-2 bg-white/50 hover:bg-white backdrop-blur-md rounded-full border border-black/5 hover:border-black/10 shadow-sm"
+            >
+              Home
+            </Link>
+            <Link 
+              href="/client/dashboard" 
+              className="inline-flex items-center gap-2 min-h-[44px] text-[10px] font-black uppercase tracking-widest text-carbon hover:text-midnight transition-all px-4 py-2 bg-white/70 hover:bg-white backdrop-blur-md rounded-full border border-black/5 hover:border-black/10 shadow-sm"
+            >
+              <User className="w-3.5 h-3.5" /> Dashboard
+            </Link>
+          </div>
+        </div>
 
       <div className="flex flex-col lg:flex-row gap-6 sm:gap-8 lg:gap-12 items-start">
         
@@ -249,6 +259,7 @@ export default function SettingsPage() {
         variant="danger"
       />
     </div>
+    </>
   );
 }
 
