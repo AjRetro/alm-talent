@@ -82,6 +82,10 @@ export type BookingDraft = {
   baseRate: number;
   imageUrl?: string;
   eventDate: string;
+  startDate?: string;
+  endDate?: string;
+  startTime?: string;
+  endTime?: string;
   eventLocation: string;
   eventName: string;
   description: string;
@@ -362,7 +366,7 @@ export default function FloatingChat() {
         rating: talent.rating,
       },
       initialData: {
-        eventName: "Wedding Reception",
+        eventName: "",
         eventDate: "",
         eventLocation: "BGC / Taguig",
       },
@@ -383,6 +387,10 @@ export default function FloatingChat() {
       imageUrl?: string;
       eventName: string;
       eventDate: string;
+      startDate?: string;
+      endDate?: string;
+      startTime?: string;
+      endTime?: string;
       eventLocation: string;
       description: string;
     },
@@ -401,6 +409,10 @@ export default function FloatingChat() {
         imageUrl: draft.imageUrl,
         eventName: draft.eventName,
         eventDate: draft.eventDate,
+        startDate: draft.startDate,
+        endDate: draft.endDate,
+        startTime: draft.startTime,
+        endTime: draft.endTime,
         eventLocation: draft.eventLocation,
         description: draft.description,
       },
@@ -568,6 +580,10 @@ export default function FloatingChat() {
         talentId: draft.talentId,
         eventName: draft.eventName,
         eventDate: draft.eventDate,
+        startDate: draft.startDate,
+        endDate: draft.endDate,
+        startTime: draft.startTime,
+        endTime: draft.endTime,
         eventLocation: draft.eventLocation,
         description: draft.description,
       });
@@ -1067,6 +1083,14 @@ export default function FloatingChat() {
                                       {msg.draft.eventDate}
                                     </span>
                                   </div>
+                                  {msg.draft.startTime && msg.draft.endTime && (
+                                    <div className="flex justify-between items-center">
+                                      <span className="text-carbon dark:text-chrome text-[10px] uppercase font-bold">Schedule</span>
+                                      <span className="font-bold text-midnight dark:text-frost">
+                                        {msg.draft.startTime} – {msg.draft.endTime}
+                                      </span>
+                                    </div>
+                                  )}
                                   <div className="flex justify-between items-center">
                                     <span className="text-carbon dark:text-chrome text-[10px] uppercase font-bold">Location</span>
                                     <span className="font-bold text-midnight dark:text-frost flex items-center gap-1 max-w-[180px] truncate">

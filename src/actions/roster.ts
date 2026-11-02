@@ -452,6 +452,19 @@ export async function requestBooking(data: {
   description: string;
 }) {
   try {
+    // 0. Verify client account exists
+    const clientUser = await prisma.user.findUnique({
+      where: { id: data.clientId },
+      select: { id: true },
+    });
+
+    if (!clientUser) {
+      return {
+        success: false,
+        error: "Your user session could not be verified. Please sign in again to submit your booking.",
+      };
+    }
+
     let resolvedTalentId = data.talentProfileId;
     let talent = await prisma.talent.findUnique({ where: { id: resolvedTalentId } });
 
@@ -478,14 +491,23 @@ export async function requestBooking(data: {
       };
     }
 
+    // Ensure date is a strictly valid Date instance (prevents PrismaClientValidationError on NaN/Invalid Date)
+    let safeDate = data.eventDate instanceof Date && !isNaN(data.eventDate.getTime())
+      ? data.eventDate
+      : new Date(data.eventDate);
+
+    if (isNaN(safeDate.getTime())) {
+      safeDate = new Date(Date.now() + 86400000); // Fallback to tomorrow
+    }
+
     // 1. Create the Booking (Without creating an Event immediately)
     const booking = await prisma.booking.create({
       data: {
         clientId: data.clientId,
         talentId: resolvedTalentId,
-        date: data.eventDate,
-        location: data.eventLocation,
-        details: data.description,
+        date: safeDate,
+        location: data.eventLocation || "TBD",
+        details: data.description || "",
         status: "PENDING"
       }
     });

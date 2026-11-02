@@ -71,7 +71,7 @@ export const CONCIERGE_TOOLS: FunctionDeclaration[] = [
   {
     name: "createBookingDraft",
     description:
-      "Create an interactive booking summary draft card for the client to review and confirm. Call this ONLY when you have gathered ALL required details: the talent (name or ID), event name/type, event date, and event location. If any detail is missing, ask the client for it first — do NOT call this tool with placeholder values.",
+      "Create an interactive booking summary draft card for the client to review and confirm. Call this ONLY when you have gathered ALL required details: the talent (name or ID), exact event name, event date (or date range), and venue/location. If any detail is missing, ask the client for it first — do NOT call this tool with placeholder values.",
     parameters: {
       type: SchemaType.OBJECT,
       properties: {
@@ -82,7 +82,7 @@ export const CONCIERGE_TOOLS: FunctionDeclaration[] = [
         eventName: {
           type: SchemaType.STRING,
           description:
-            "Name or purpose of the event (e.g., 'Corporate Annual Gala', 'Wedding Reception', 'Birthday Party')",
+            "Exact name of the event (e.g., 'Manila Fashion Week 2026', 'Miller & Chen Wedding', 'Corporate Annual Gala')",
         },
         eventDate: {
           type: SchemaType.STRING,
