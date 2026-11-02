@@ -1,6 +1,7 @@
 "use server";
 
 import prisma from "@/lib/prisma";
+import { redisGet, redisSet, redisDel, REDIS_KEYS, REDIS_TTL } from "@/lib/redis";
 
 const COLOR_PALETTES = [
   { color: "from-rose-100 via-pink-50 to-teal-100", text: "text-rose-400", border: "border-rose-400" },
@@ -14,6 +15,12 @@ const COLOR_PALETTES = [
 
 export async function getRoster() {
   try {
+    // 1. Read-Through Redis Cache (< 8ms)
+    const cached = await redisGet<{ success: boolean; data: any[] }>(REDIS_KEYS.ROSTER_ALL);
+    if (cached && cached.data && Array.isArray(cached.data) && cached.data.length > 0) {
+      return cached;
+    }
+
     const talents = await prisma.user.findMany({
       where: { 
         role: "TALENT",
@@ -66,7 +73,12 @@ export async function getRoster() {
       };
     });
 
-    return { success: true, data: formatted };
+    const response = { success: true, data: formatted };
+
+    // 2. Populate Redis with 10-minute TTL (fail-open)
+    await redisSet(REDIS_KEYS.ROSTER_ALL, response, REDIS_TTL.ROSTER_ALL);
+
+    return response;
   } catch (error) {
     console.error("Error fetching roster:", error);
     return { success: false, data: [] };
@@ -115,6 +127,12 @@ const CURATED_FALLBACK_EVENTS = [
 
 export async function getRosterEvents() {
   try {
+    // 1. Read-Through Redis Cache (< 8ms)
+    const cached = await redisGet<any[]>(REDIS_KEYS.ROSTER_EVENTS);
+    if (cached && Array.isArray(cached) && cached.length > 0) {
+      return cached;
+    }
+
     const now = new Date();
 
     // 1. Fetch concluded ALM events with deliverables and booked talents
@@ -222,6 +240,9 @@ export async function getRosterEvents() {
       };
     });
 
+    // Populate Redis with 15-minute TTL
+    await redisSet(REDIS_KEYS.ROSTER_EVENTS, mapped, REDIS_TTL.ROSTER_EVENTS);
+
     return mapped;
   } catch (error) {
     console.error("Error fetching roster events:", error);
@@ -231,6 +252,12 @@ export async function getRosterEvents() {
 
 export async function getRosterVitals() {
   try {
+    // 1. Read-Through Redis Cache (< 8ms)
+    const cached = await redisGet<any[]>(REDIS_KEYS.ROSTER_VITALS);
+    if (cached && Array.isArray(cached) && cached.length > 0) {
+      return cached;
+    }
+
     const [talentCount, eventCount, reviewsAgg] = await Promise.all([
       prisma.user.count({ where: { role: "TALENT", isVerified: true } }),
       prisma.event.count(),
@@ -239,12 +266,17 @@ export async function getRosterVitals() {
 
     const avg = reviewsAgg._avg.rating ? reviewsAgg._avg.rating.toFixed(1) : "5.0";
 
-    return [
+    const vitals = [
       { label: "Elite Talents", value: `${talentCount} Talents`, key: "talents" },
       { label: "Overall Rating", value: `${avg} Rating`, key: "rating" },
       { label: "Events Curated", value: `${eventCount} Events`, key: "events" },
       { label: "Fast Booking", value: "< 2 Hours", key: "speed" }
     ];
+
+    // Populate Redis with 10-minute TTL
+    await redisSet(REDIS_KEYS.ROSTER_VITALS, vitals, REDIS_TTL.ROSTER_VITALS);
+
+    return vitals;
   } catch (error) {
     console.error("Error fetching roster vitals:", error);
     return [
@@ -256,8 +288,43 @@ export async function getRosterVitals() {
   }
 }
 
-export async function getTalentDetail(userId: string) {
+export type TalentDetailData = {
+  bio: string;
+  completedEvents: number;
+  talentId: string;
+  socials: {
+    email: string | null;
+    instagram: string | null;
+    tiktok: string | null;
+    twitter: string | null;
+    facebook: string | null;
+    portfolio: string | null;
+  };
+  gallery: { url: string; width: number; height: number }[];
+  reviews: {
+    id: string;
+    author: string;
+    role: string;
+    rating: number;
+    date: string;
+    helpful: number;
+    text: string;
+  }[];
+};
+
+export type TalentDetailResponse =
+  | { success: true; data: TalentDetailData }
+  | { success: false; error: string };
+
+export async function getTalentDetail(userId: string): Promise<TalentDetailResponse> {
   try {
+    // 1. Read-Through Redis Cache (< 8ms)
+    const cacheKey = REDIS_KEYS.TALENT_DETAIL(userId);
+    const cached = await redisGet<TalentDetailResponse>(cacheKey);
+    if (cached && cached.success === true) {
+      return cached;
+    }
+
     const user = await prisma.user.findUnique({
       where: { id: userId, role: "TALENT" },
       include: {
@@ -282,7 +349,7 @@ export async function getTalentDetail(userId: string) {
       where: { talentId: p.id, status: "COMPLETED" }
     });
 
-    return {
+    const response: TalentDetailResponse = {
       success: true,
       data: {
         bio: p.bio || `${user.name} is a premier talent in the ALM Agency network. Known for exceptional professionalism and a commanding presence, they have elevated high-profile campaigns and exclusive events across the region. With a track record of ${p.rating ?? 0} stars over dozens of bookings, they bring unparalleled energy to every project.`,
@@ -312,6 +379,11 @@ export async function getTalentDetail(userId: string) {
         }))
       }
     };
+
+    // 2. Populate Redis with 30-minute TTL
+    await redisSet(cacheKey, response, REDIS_TTL.TALENT_DETAIL);
+
+    return response;
   } catch (error) {
     console.error(error);
     return { success: false, error: "Failed to load talent details" };
@@ -357,10 +429,17 @@ export async function submitReview(talentProfileId: string, authorId: string, ra
       }
     });
 
+    // Invalidate Redis caches: vitals, roster catalog, and specific talent detail
+    await redisDel(
+      REDIS_KEYS.ROSTER_VITALS,
+      REDIS_KEYS.ROSTER_ALL,
+      REDIS_KEYS.TALENT_DETAIL(talentProfileId)
+    );
+
     return { success: true, data: review };
   } catch (error) {
     console.error("Error submitting review:", error);
-    return { success: false, error: "Failed to submit review." };
+    return { success: false, error: "Reviews are reserved for clients who have completed an event with this artist." };
   }
 }
 
@@ -373,14 +452,37 @@ export async function requestBooking(data: {
   description: string;
 }) {
   try {
-    const talent = await prisma.talent.findUnique({ where: { id: data.talentProfileId }});
-    if (!talent) return { success: false, error: "Talent not found" };
+    let resolvedTalentId = data.talentProfileId;
+    let talent = await prisma.talent.findUnique({ where: { id: resolvedTalentId } });
+
+    // Fallback: If caller passed userId or name, resolve to real Talent ID
+    if (!talent) {
+      const alt = await prisma.talent.findFirst({
+        where: {
+          OR: [
+            { userId: resolvedTalentId },
+            { user: { name: { contains: resolvedTalentId, mode: "insensitive" } } },
+          ],
+        },
+      });
+      if (alt) {
+        talent = alt;
+        resolvedTalentId = alt.id;
+      }
+    }
+
+    if (!talent) {
+      return {
+        success: false,
+        error: "We couldn't locate this artist in our verified roster. Please choose an artist from our active catalog.",
+      };
+    }
 
     // 1. Create the Booking (Without creating an Event immediately)
     const booking = await prisma.booking.create({
       data: {
         clientId: data.clientId,
-        talentId: data.talentProfileId,
+        talentId: resolvedTalentId,
         date: data.eventDate,
         location: data.eventLocation,
         details: data.description,
@@ -388,11 +490,11 @@ export async function requestBooking(data: {
       }
     });
 
-    // 3. Ensure a ChatRoom exists between this client and talent
+    // 2. Ensure a ChatRoom exists between this client and talent
     let chatRoom = await prisma.chatRoom.findFirst({
       where: {
         clientId: data.clientId,
-        talentId: data.talentProfileId
+        talentId: resolvedTalentId
       }
     });
 
@@ -400,39 +502,80 @@ export async function requestBooking(data: {
       chatRoom = await prisma.chatRoom.create({
         data: {
           clientId: data.clientId,
-          talentId: data.talentProfileId
+          talentId: resolvedTalentId
         }
       });
     }
 
-    // 4. Send an initial automated message in the chat room about this booking
+    // 3. Send an initial automated message in the chat room about this booking
     await prisma.chatMessage.create({
       data: {
         roomId: chatRoom.id,
         senderId: data.clientId, // Client sends the automated request details
-        text: `✨ New Booking Request ✨
-
-Event: ${data.eventName}
-Location: ${data.eventLocation}
-
-${data.description}`
+        text: `✨ New Booking Request ✨\n\nEvent: ${data.eventName}\nLocation: ${data.eventLocation}\n\n${data.description}`
       }
     });
 
     return { success: true, data: booking };
-  } catch (error) {
+  } catch (error: any) {
     console.error("Error requesting booking:", error);
-    return { success: false, error: "Failed to request booking." };
+    const msg = error?.message || "";
+    if (msg.includes("Unique constraint") || msg.includes("already booked")) {
+      return {
+        success: false,
+        error: "This artist already has an event scheduled on that date. Would you like to check nearby dates or similar artists?",
+      };
+    }
+    return {
+      success: false,
+      error: "We encountered a brief hiccup while recording your booking. Please try again in a moment!",
+    };
   }
 }
 
 // ── Quick Profile Inspector for AI Concierge ─────────────────────────────────
-export async function getTalentQuickProfile(talentIdOrName: string) {
+export type TalentQuickProfileData = {
+  id: string;
+  userId: string;
+  name: string;
+  category: string;
+  baseRate: number;
+  rating: number;
+  reviewsCount: number;
+  bio: string;
+  image: string;
+  gallery: string[];
+  reviews: {
+    id: string;
+    rating: number;
+    comment: string;
+    authorName: string;
+    authorImage: string | null;
+    createdAt: string;
+  }[];
+  score: number;
+};
+
+export type TalentQuickProfileResponse =
+  | { success: true; data: TalentQuickProfileData }
+  | { success: false; error: string };
+
+export async function getTalentQuickProfile(talentIdOrName: string): Promise<TalentQuickProfileResponse> {
   try {
     const q = talentIdOrName.trim();
-    if (!q) return { success: false, error: "No talent identifier provided" };
+    if (!q) {
+      return { success: false, error: "Please provide an artist name to view their profile." };
+    }
 
-    const talent = await prisma.talent.findFirst({
+    // 1. Read-Through Redis Cache (< 8ms)
+    const cacheKey = REDIS_KEYS.TALENT_QUICK(q);
+    const cached = await redisGet<TalentQuickProfileResponse>(cacheKey);
+    if (cached && cached.success === true) {
+      return cached;
+    }
+
+    // 2. Primary lookup: ID, userId, or exact/partial name
+    let talent = await prisma.talent.findFirst({
       where: {
         OR: [
           { id: q },
@@ -452,8 +595,52 @@ export async function getTalentQuickProfile(talentIdOrName: string) {
       },
     });
 
+    // 3. Word-level partial name search
+    if (!talent) {
+      const words = q.split(/\s+/).filter((w) => w.length > 2);
+      if (words.length > 0) {
+        talent = await prisma.talent.findFirst({
+          where: {
+            OR: words.map((w) => ({
+              user: { name: { contains: w, mode: "insensitive" as const } },
+            })),
+          },
+          include: {
+            user: { select: { id: true, name: true, image: true, email: true } },
+            images: { select: { id: true, url: true } },
+            reviews: {
+              take: 4,
+              orderBy: { createdAt: "desc" },
+              include: { author: { select: { name: true, image: true } } },
+            },
+            leaderboardEntry: true,
+          },
+        });
+      }
+    }
+
+    // 4. Category fuzzy search (e.g. client searches "singer" or "host")
+    if (!talent) {
+      talent = await prisma.talent.findFirst({
+        where: {
+          category: { contains: q, mode: "insensitive" },
+        },
+        include: {
+          user: { select: { id: true, name: true, image: true, email: true } },
+          images: { select: { id: true, url: true } },
+          reviews: {
+            take: 4,
+            orderBy: { createdAt: "desc" },
+            include: { author: { select: { name: true, image: true } } },
+          },
+          leaderboardEntry: true,
+        },
+        orderBy: { rating: "desc" },
+      });
+    }
+
     if (talent) {
-      return {
+      const response: TalentQuickProfileResponse = {
         success: true,
         data: {
           id: talent.id,
@@ -477,64 +664,21 @@ export async function getTalentQuickProfile(talentIdOrName: string) {
           score: talent.leaderboardEntry?.score || 95,
         },
       };
+
+      await redisSet(cacheKey, response, REDIS_TTL.TALENT_QUICK);
+      return response;
     }
 
-    // Graceful fallback for demo/offline
+    // Completely purge mock/fake fallback IDs! Return clean friendly NOT FOUND
     return {
-      success: true,
-      data: {
-        id: "fallback-" + q.toLowerCase().replace(/\s+/g, "-"),
-        userId: "user-" + q,
-        name: q,
-        category: "Featured Artist",
-        baseRate: 25000,
-        rating: 4.9,
-        reviewsCount: 18,
-        bio: `${q} is an elite resident performer with ALM Agency, celebrated for delivering exceptional entertainment, bespoke musical arrangements, and captivating audience engagement.`,
-        image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80",
-        gallery: [
-          "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=800&q=80",
-          "https://images.unsplash.com/photo-1465847899084-d164df4dedc6?auto=format&fit=crop&w=800&q=80",
-        ],
-        reviews: [
-          {
-            id: "rev-1",
-            rating: 5,
-            comment: "Absolutely mesmerizing performance. Handled the audience and song requests with total class!",
-            authorName: "Sophia M.",
-            authorImage: null,
-            createdAt: new Date().toISOString(),
-          },
-          {
-            id: "rev-2",
-            rating: 5,
-            comment: "The highlight of our corporate anniversary gala. Worth every peso!",
-            authorName: "David K.",
-            authorImage: null,
-            createdAt: new Date().toISOString(),
-          },
-        ],
-        score: 98,
-      },
+      success: false,
+      error: `We couldn't find an artist matching "${q}". Please browse our verified roster to explore all available talents.`,
     };
   } catch (error) {
     console.error("Error fetching talent quick profile:", error);
     return {
-      success: true,
-      data: {
-        id: "mock-" + talentIdOrName,
-        userId: "user-mock",
-        name: talentIdOrName,
-        category: "Featured Artist",
-        baseRate: 25000,
-        rating: 4.9,
-        reviewsCount: 12,
-        bio: "Premier artist managed exclusively by ALM Agency.",
-        image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80",
-        gallery: [],
-        reviews: [],
-        score: 95,
-      },
+      success: false,
+      error: "We're experiencing a brief connection hiccup. Please refresh in a moment!",
     };
   }
 }

@@ -89,7 +89,7 @@ export default function HallOfFameSection() {
 
         {/* Category Pills: Horizontal swipe rail on mobile, centered flex-wrap on desktop */}
         <div className="relative mb-12 sm:mb-20 px-4 sm:px-0">
-          <div className="flex md:flex-wrap md:justify-center gap-2 overflow-x-auto no-scrollbar snap-x snap-mandatory py-2 px-2 -mx-2">
+          <div className="flex md:flex-wrap md:justify-center gap-2 overflow-x-auto no-scrollbar snap-x snap-mandatory py-2 px-2 -mx-2 overscroll-x-contain" style={{ WebkitOverflowScrolling: "touch" }}>
             {categories.map(cat => (
               <button 
                 key={cat}
@@ -118,7 +118,7 @@ export default function HallOfFameSection() {
           </div>
         ) : (
           <>
-            <div className="flex overflow-x-auto md:overflow-visible no-scrollbar px-6 md:px-0 pb-10 md:pb-20 snap-x snap-mandatory w-full">
+            <div className="flex overflow-x-auto md:overflow-visible no-scrollbar px-6 md:px-0 pb-10 md:pb-20 snap-x snap-mandatory w-full overscroll-x-contain" style={{ WebkitOverflowScrolling: "touch" }}>
               <div className="flex flex-row md:items-end gap-4 sm:gap-6 lg:gap-10 w-max md:w-full mx-auto perspective-1000 pt-10">
                 {topThree[1] && (
                   <div className="order-2 md:order-1 snap-center w-[260px] sm:w-[280px] md:w-1/3">

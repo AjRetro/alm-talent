@@ -197,23 +197,10 @@ async function findTalentByIdOrName(query: string) {
     });
     if (talent) return talent;
   } catch (err) {
-    console.warn("[ChatTools] Database lookup fallback for:", q);
-    if (q.toLowerCase().includes("elena")) {
-      return {
-        id: "fallback-elena",
-        category: "Singer",
-        baseRate: 25000,
-        rating: 4.9,
-        reviewsCount: 24,
-        user: { name: "Elena Rostova", image: "" },
-        images: [],
-        reviews: [],
-        bookings: [],
-      } as any;
-    }
+    console.warn("[ChatTools] Database lookup error for query:", q, err);
   }
 
-  return talent;
+  return null;
 }
 
 // ── Date Availability Checker ──────────────────────────────────────────────

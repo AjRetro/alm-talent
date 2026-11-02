@@ -247,7 +247,7 @@ export default function ClientDashboard() {
             </div>
           </motion.div>
 
-          <div className="flex lg:flex-col items-stretch gap-2 overflow-x-auto lg:overflow-visible no-scrollbar pb-1 lg:pb-0 -mx-4 px-4 sm:mx-0 sm:px-0">
+          <div className="flex lg:flex-col items-stretch gap-2 overflow-x-auto lg:overflow-visible no-scrollbar pb-1 lg:pb-0 -mx-4 px-4 sm:mx-0 sm:px-0 overscroll-x-contain" style={{ WebkitOverflowScrolling: "touch" }}>
             <TabButton icon={<User className="w-3.5 h-3.5 sm:w-4 sm:h-4" />} label="Profile Info" isActive={activeTab === "profile"} onClick={() => setActiveTab("profile")} />
             <TabButton icon={<Calendar className="w-3.5 h-3.5 sm:w-4 sm:h-4" />} label="My Bookings" isActive={activeTab === "bookings"} onClick={() => setActiveTab("bookings")} />
             <Link 

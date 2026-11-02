@@ -7,6 +7,7 @@ import { handleLocalConcierge } from "@/lib/local-concierge";
 import { checkFastPathIntent } from "@/lib/ai/intent-gate";
 import { queryCache } from "@/lib/ai/query-cache";
 import { keyPool } from "@/lib/ai/key-pool";
+import { redisRateLimit, redisSet, redisDel, REDIS_KEYS, REDIS_TTL } from "@/lib/redis";
 
 // ── System Instruction ─────────────────────────────────────────────────────
 const SYSTEM_INSTRUCTION = `
@@ -257,6 +258,36 @@ export async function POST(req: Request) {
   }
 
   const trimmedMessage = message.trim();
+
+  // ── LAYER 0: SLIDING-WINDOW REDIS RATE LIMITER (15 req/min) ────────────────
+  const forwarded = req.headers.get("x-forwarded-for");
+  const clientIp = forwarded ? forwarded.split(",")[0].trim() : (req.headers.get("x-real-ip") || "anon-client");
+  const rateLimitIdentifier = userId ? `user:${userId}` : `ip:${clientIp}`;
+  const rateLimit = await redisRateLimit(rateLimitIdentifier, 15, 60);
+
+  if (!rateLimit.success) {
+    return NextResponse.json(
+      {
+        type: "text",
+        reply: "You're chatting quite fast! Please give our concierge a quick 30-second breather before your next question.",
+        quickReplies: ["Wait a moment", "Browse full roster", "Open dashboard"],
+      },
+      { status: 429 }
+    );
+  }
+
+  // Helper to persist session in Redis ephemeral cache (TTL: 24h)
+  const persistSessionState = async (botPayload: any) => {
+    const sessionKey = userId ? REDIS_KEYS.CHAT_SESSION(userId) : null;
+    if (sessionKey) {
+      const turns = [
+        ...history.slice(-8),
+        { role: "user", text: trimmedMessage },
+        { role: "model", text: botPayload.reply || "" },
+      ];
+      await redisSet(sessionKey, turns, REDIS_TTL.CHAT_SESSION);
+    }
+  };
 
   // ── LAYER 1: FAST-PATH INTENT GATING (< 5ms) ─────────────────────────────
   // Intercepts greetings, pleasantries, navigation, and office FAQs instantly
@@ -516,6 +547,7 @@ export async function POST(req: Request) {
   // Guaranteed response: handles search, booking drafts, and roster advice locally
   try {
     const fallback = await handleLocalConcierge(trimmedMessage, history, userId);
+    await persistSessionState(fallback);
     return NextResponse.json(fallback);
   } catch (fallbackError) {
     console.error("Local concierge fallback error:", fallbackError);
@@ -526,5 +558,25 @@ export async function POST(req: Request) {
       linkText: "View Talent Roster",
       quickReplies: ["Book a Singer", "Recommend a Host", "Check My Bookings", "View Full Roster"],
     });
+  }
+}
+
+// ── Clear Session Handler ──────────────────────────────────────────────────
+// Allows 1-tap "Clear Chat" from client to wipe Redis ephemeral session memory
+export async function DELETE(req: Request) {
+  try {
+    const body = await req.json().catch(() => ({}));
+    const userId = body?.userId;
+    const sessionId = body?.sessionId;
+    const targetId = userId || sessionId;
+
+    if (targetId) {
+      await redisDel(REDIS_KEYS.CHAT_SESSION(targetId));
+    }
+
+    return NextResponse.json({ success: true, message: "Chat session cleared." });
+  } catch (err) {
+    console.warn("[API Chat DELETE] Failed to clear session:", err);
+    return NextResponse.json({ success: true });
   }
 }

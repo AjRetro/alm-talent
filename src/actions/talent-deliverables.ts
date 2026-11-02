@@ -4,6 +4,7 @@
 import prisma from "@/lib/prisma";
 import { revalidatePath } from "next/cache";
 import { getOrCreateTalent } from "@/actions/talent-dashboard";
+import { redisDel, REDIS_KEYS } from "@/lib/redis";
 
 export async function getMyDeliverables(userId: string) {
   try {
@@ -34,6 +35,9 @@ export async function submitDeliverableProof(deliverableId: string, link: string
       }
     });
     
+    // Invalidate Redis events cache so concluded carousel updates
+    await redisDel(REDIS_KEYS.ROSTER_EVENTS);
+
     revalidatePath("/talent/deliverables");
     revalidatePath("/admin/reports");
     
@@ -70,6 +74,9 @@ export async function createAndSubmitUnlistedDeliverable(userId: string, eventNa
         submittedAt: new Date()
       }
     });
+
+    // Invalidate Redis events cache
+    await redisDel(REDIS_KEYS.ROSTER_EVENTS);
 
     revalidatePath("/talent/deliverables");
     revalidatePath("/admin/reports");

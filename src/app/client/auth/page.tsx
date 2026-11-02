@@ -488,7 +488,13 @@ export default function ClientAuthPage() {
                             autoCorrect="off"
                             spellCheck={false}
                             onInput={(e) => {
-                              (e.target as HTMLInputElement).value = (e.target as HTMLInputElement).value.toLowerCase();
+                              const target = e.target as HTMLInputElement;
+                              const start = target.selectionStart;
+                              const end = target.selectionEnd;
+                              target.value = target.value.toLowerCase();
+                              if (start !== null && end !== null) {
+                                target.setSelectionRange(start, end);
+                              }
                             }}
                             placeholder={isLogin ? "name@company.com or username" : "client@company.com"} 
                             className="!bg-white border-chrome focus:border-midnight transition-colors h-11 sm:h-10 text-base sm:text-sm rounded-xl lowercase" 

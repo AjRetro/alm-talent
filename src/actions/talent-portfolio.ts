@@ -4,6 +4,7 @@
 import prisma from "@/lib/prisma";
 import { revalidatePath } from "next/cache";
 import { getOrCreateTalent } from "@/actions/talent-dashboard";
+import { redisDel, REDIS_KEYS } from "@/lib/redis";
 
 export async function getMyProfile(userId: string) {
   try {
@@ -78,6 +79,13 @@ export async function updateMyProfile(userId: string, data: any) {
         });
       }
     }
+
+    // Invalidate Redis caches for this talent and roster
+    await redisDel(
+      REDIS_KEYS.TALENT_DETAIL(userId),
+      REDIS_KEYS.TALENT_DETAIL(talent.id),
+      REDIS_KEYS.ROSTER_ALL
+    );
 
     revalidatePath("/talent/portfolio");
     revalidatePath(`/roster/${talent.id}`);

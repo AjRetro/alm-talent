@@ -319,7 +319,7 @@ ${description}`;
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 sm:pb-0 -mx-5 px-5 sm:mx-0 sm:px-0">
+                  <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 sm:pb-0 -mx-5 px-5 sm:mx-0 sm:px-0 overscroll-x-contain" style={{ WebkitOverflowScrolling: "touch" }}>
                     {reviewFilters.map(filter => (
                       <button 
                         key={filter}
@@ -337,7 +337,8 @@ ${description}`;
                 </div>
                 {userId && (
                   <div className="bg-white border border-black/5 p-5 lg:p-8 rounded-3xl lg:rounded-[2rem] shadow-sm mb-8">
-                    <h4 className="text-sm font-black uppercase tracking-widest text-midnight mb-4">Leave a Review</h4>
+                    <h4 className="text-sm font-black uppercase tracking-widest text-midnight mb-1">Leave a Review</h4>
+                    <p className="text-[11px] text-carbon font-medium mb-4">Verified reviews are available to clients who have completed an event booking with this artist.</p>
                     <div className="flex items-center gap-2 mb-4">
                       {[1, 2, 3, 4, 5].map((star) => (
                         <button key={star} onClick={() => setReviewRating(star)}>

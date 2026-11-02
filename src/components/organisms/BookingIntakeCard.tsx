@@ -416,7 +416,7 @@ export function BookingIntakeCard({
               setValidationError(null);
             }}
             placeholder="Custom event name (e.g. Miller & Chen Nuptials)"
-            className="w-full px-3 py-2 rounded-xl bg-black/[0.02] dark:bg-white/[0.04] border border-black/10 dark:border-white/10 text-xs font-medium text-midnight dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500/50 placeholder:text-carbon/40 dark:placeholder:text-white/30"
+            className="w-full px-3 py-2 rounded-xl bg-black/[0.02] dark:bg-white/[0.04] border border-black/10 dark:border-white/10 text-base sm:text-xs font-medium text-midnight dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500/50 placeholder:text-carbon/40 dark:placeholder:text-white/30 transition-colors"
           />
         </div>
 
@@ -509,7 +509,7 @@ export function BookingIntakeCard({
                   setSelectedDatePreset("");
                   setValidationError(null);
                 }}
-                className="w-full px-3 py-2 rounded-xl bg-black/[0.02] dark:bg-white/[0.04] border border-black/10 dark:border-white/10 text-xs font-bold text-midnight dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500/50 cursor-pointer [color-scheme:light] dark:[color-scheme:dark]"
+                className="w-full px-3 py-2 rounded-xl bg-black/[0.02] dark:bg-white/[0.04] border border-black/10 dark:border-white/10 text-base sm:text-xs font-bold text-midnight dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500/50 cursor-pointer [color-scheme:light] dark:[color-scheme:dark] transition-colors"
               />
             </div>
           ) : (
@@ -555,7 +555,7 @@ export function BookingIntakeCard({
                       }
                       setValidationError(null);
                     }}
-                    className="w-full px-2.5 py-1.5 rounded-xl bg-black/[0.02] dark:bg-white/[0.04] border border-black/10 dark:border-white/10 text-xs font-bold text-midnight dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500/50 cursor-pointer [color-scheme:light] dark:[color-scheme:dark]"
+                    className="w-full px-2.5 py-1.5 rounded-xl bg-black/[0.02] dark:bg-white/[0.04] border border-black/10 dark:border-white/10 text-base sm:text-xs font-bold text-midnight dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500/50 cursor-pointer [color-scheme:light] dark:[color-scheme:dark] transition-colors"
                   />
                 </div>
                 <div>
@@ -570,7 +570,7 @@ export function BookingIntakeCard({
                       setRangeEndDate(e.target.value);
                       setValidationError(null);
                     }}
-                    className="w-full px-2.5 py-1.5 rounded-xl bg-black/[0.02] dark:bg-white/[0.04] border border-black/10 dark:border-white/10 text-xs font-bold text-midnight dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500/50 cursor-pointer [color-scheme:light] dark:[color-scheme:dark]"
+                    className="w-full px-2.5 py-1.5 rounded-xl bg-black/[0.02] dark:bg-white/[0.04] border border-black/10 dark:border-white/10 text-base sm:text-xs font-bold text-midnight dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500/50 cursor-pointer [color-scheme:light] dark:[color-scheme:dark] transition-colors"
                   />
                 </div>
               </div>
@@ -628,7 +628,7 @@ export function BookingIntakeCard({
               setValidationError(null);
             }}
             placeholder="Specific venue (e.g. Shangri-La The Fort Grand Ballroom)"
-            className="w-full px-3 py-2 rounded-xl bg-black/[0.02] dark:bg-white/[0.04] border border-black/10 dark:border-white/10 text-xs font-medium text-midnight dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500/50 placeholder:text-carbon/40 dark:placeholder:text-white/30"
+            className="w-full px-3 py-2 rounded-xl bg-black/[0.02] dark:bg-white/[0.04] border border-black/10 dark:border-white/10 text-base sm:text-xs font-medium text-midnight dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500/50 placeholder:text-carbon/40 dark:placeholder:text-white/30 transition-colors"
           />
         </div>
 
@@ -643,7 +643,7 @@ export function BookingIntakeCard({
             value={specialRequests}
             onChange={(e) => setSpecialRequests(e.target.value)}
             placeholder="e.g. Acoustic songs for ceremony entrance..."
-            className="w-full px-3 py-1.5 rounded-xl bg-black/[0.02] dark:bg-white/[0.04] border border-black/10 dark:border-white/10 text-[11px] font-medium text-midnight dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500/50 placeholder:text-carbon/40 dark:placeholder:text-white/30"
+            className="w-full px-3 py-1.5 rounded-xl bg-black/[0.02] dark:bg-white/[0.04] border border-black/10 dark:border-white/10 text-base sm:text-xs font-medium text-midnight dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500/50 placeholder:text-carbon/40 dark:placeholder:text-white/30 transition-colors"
           />
         </div>
 
