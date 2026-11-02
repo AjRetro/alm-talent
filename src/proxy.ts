@@ -39,7 +39,7 @@ export async function proxy(req: NextRequest) {
     nextUrl.pathname.startsWith("/client/dashboard") ||
     nextUrl.pathname.startsWith("/client/settings");
 
-  // 2. If a logged-in user visits the auth page, redirect them to their respective portal
+  // 2. If a logged-in user visits the auth page, redirect them to their respective portal or roster
   if (isAuthRoute) {
     if (isLoggedIn) {
       if (role && ["FINANCE_ADMIN", "COMMS_ADMIN", "CEO"].includes(role)) {
@@ -48,7 +48,11 @@ export async function proxy(req: NextRequest) {
       if (role === "TALENT") {
         return NextResponse.redirect(new URL("/talent/dashboard", nextUrl));
       }
-      return NextResponse.redirect(new URL("/client/dashboard", nextUrl));
+      const callbackUrl = nextUrl.searchParams.get("callbackUrl");
+      if (callbackUrl && callbackUrl.startsWith("/") && !callbackUrl.startsWith("/client/auth")) {
+        return NextResponse.redirect(new URL(callbackUrl, nextUrl));
+      }
+      return NextResponse.redirect(new URL("/roster", nextUrl));
     }
     return NextResponse.next();
   }
@@ -69,10 +73,10 @@ export async function proxy(req: NextRequest) {
       isAdminRoute &&
       (!role || !["FINANCE_ADMIN", "COMMS_ADMIN", "CEO"].includes(role))
     ) {
-      return NextResponse.redirect(new URL("/client/dashboard", nextUrl));
+      return NextResponse.redirect(new URL("/roster", nextUrl));
     }
     if (isTalentRoute && role !== "TALENT") {
-      return NextResponse.redirect(new URL("/client/dashboard", nextUrl));
+      return NextResponse.redirect(new URL("/roster", nextUrl));
     }
     if (isClientRoute) {
       if (role && ["FINANCE_ADMIN", "COMMS_ADMIN", "CEO"].includes(role)) {

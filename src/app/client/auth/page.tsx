@@ -78,9 +78,9 @@ export default function ClientAuthPage() {
       else if (role === "TALENT") {
         router.replace("/talent/dashboard")
       } 
-      // Default Client Routing
+      // Default Client Routing -> Send to Roster so client can explore & hire talents immediately
       else {
-        router.replace("/client/dashboard") 
+        router.replace("/roster") 
       }
     }
   }, [status, session, router])
