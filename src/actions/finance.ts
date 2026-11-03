@@ -7,20 +7,44 @@ import { revalidatePath } from "next/cache";
 export async function getFinancialDashboardData() {
   try {
     // 1. Fetch Events that STRICTLY DON'T have ledgers yet
-    const pendingEvents = await prisma.event.findMany({
+    // Include all sources of involved talents: bookings, creator, deliverables, and accepted role bids
+    const rawPendingEvents = await prisma.event.findMany({
       where: { ledgers: { none: {} } }, // This ensures only un-billed events show up!
       include: {
         bookings: {
           include: { 
-            talent: { include: { user: true } } 
+            talent: { include: { user: true } },
+            client: true,
           }
         },
-        // Pull the creator to see who drafted it, and check if they are a talent
+        // Pull creator to detect if drafter is a talent
         creator: {
-          include: { talentProfile: true }
+          include: { talentProfile: { include: { user: true } } }
+        },
+        // Pull deliverables to detect performers who submitted proof
+        deliverables: {
+          include: {
+            talent: { include: { user: true } }
+          }
+        },
+        // Pull accepted bids from role tags
+        bids: {
+          where: { status: "ACCEPTED" },
+          include: {
+            talent: { include: { user: true } }
+          }
         }
       },
       orderBy: { date: 'desc' }
+    });
+
+    // Prioritize events that have VERIFIED deliverables (cleared for fee calculation)
+    const pendingEvents = [...rawPendingEvents].sort((a, b) => {
+      const aVerified = a.deliverables.some(d => d.status === "VERIFIED");
+      const bVerified = b.deliverables.some(d => d.status === "VERIFIED");
+      if (aVerified && !bVerified) return -1;
+      if (!aVerified && bVerified) return 1;
+      return new Date(b.date).getTime() - new Date(a.date).getTime();
     });
 
     // 2. Fetch all system talents for the Ad-Hoc Manual Dropdown

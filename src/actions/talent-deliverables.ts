@@ -24,12 +24,28 @@ export async function getMyDeliverables(userId: string) {
   }
 }
 
-export async function submitDeliverableProof(deliverableId: string, link: string) {
+export async function submitDeliverableProof(
+  deliverableId: string, 
+  linkOrPayload: string | { link?: string; attachments?: string[] },
+  optionalAttachments?: string[]
+) {
   try {
+    let link: string | null = null;
+    let attachments: string[] = [];
+
+    if (typeof linkOrPayload === "object" && linkOrPayload !== null) {
+      link = linkOrPayload.link ? linkOrPayload.link.trim() : null;
+      attachments = Array.isArray(linkOrPayload.attachments) ? linkOrPayload.attachments : [];
+    } else {
+      link = linkOrPayload ? String(linkOrPayload).trim() : null;
+      attachments = Array.isArray(optionalAttachments) ? optionalAttachments : [];
+    }
+
     await prisma.deliverable.update({
       where: { id: deliverableId },
       data: {
         link,
+        attachments,
         status: "UNDER_REVIEW",
         submittedAt: new Date()
       }
@@ -48,12 +64,28 @@ export async function submitDeliverableProof(deliverableId: string, link: string
   }
 }
 
-export async function createAndSubmitUnlistedDeliverable(userId: string, eventName: string, link: string) {
+export async function createAndSubmitUnlistedDeliverable(
+  userId: string, 
+  eventName: string, 
+  linkOrPayload: string | { link?: string; attachments?: string[] },
+  optionalAttachments?: string[]
+) {
   try {
     const talent = await getOrCreateTalent(userId);
     if (!talent) return { success: false, error: "Talent profile not found." };
 
-    // Create a dummy completed event so the database relation is satisfied
+    let link: string | null = null;
+    let attachments: string[] = [];
+
+    if (typeof linkOrPayload === "object" && linkOrPayload !== null) {
+      link = linkOrPayload.link ? linkOrPayload.link.trim() : null;
+      attachments = Array.isArray(linkOrPayload.attachments) ? linkOrPayload.attachments : [];
+    } else {
+      link = linkOrPayload ? String(linkOrPayload).trim() : null;
+      attachments = Array.isArray(optionalAttachments) ? optionalAttachments : [];
+    }
+
+    // Create a completed event so the database relation is satisfied
     const newEvent = await prisma.event.create({
       data: {
         name: eventName,
@@ -70,6 +102,7 @@ export async function createAndSubmitUnlistedDeliverable(userId: string, eventNa
         eventId: newEvent.id,
         talentId: talent.id,
         link,
+        attachments,
         status: "UNDER_REVIEW",
         submittedAt: new Date()
       }
