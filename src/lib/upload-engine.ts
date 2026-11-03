@@ -10,12 +10,10 @@
 import { optimizeImage, OptimizeImageOptions } from "./image-optimizer";
 
 export interface UploadResult {
-  success: boolean;
   url: string;
   name: string;
   size: number;
   worker: "direct" | "uploadthing" | "fallback";
-  error?: string;
 }
 
 export interface UploadOptions {
@@ -65,7 +63,6 @@ export async function uploadSingleImage(
       if (data.success && data.url) {
         onProgress?.(100, "Upload completed!");
         return {
-          success: true,
           url: data.url,
           name: data.name || optimized.file.name,
           size: data.size || optimized.compressedSize,
@@ -93,7 +90,6 @@ export async function uploadSingleImage(
       if (finalUrl) {
         onProgress?.(100, "Upload completed via cloud worker!");
         return {
-          success: true,
           url: finalUrl,
           name: uploaded.name,
           size: uploaded.size,
@@ -109,7 +105,6 @@ export async function uploadSingleImage(
   onProgress?.(90, "Finalizing storage...");
   console.info("Using fail-safe inline storage for upload resilience.");
   return {
-    success: true,
     url: optimized.previewUrl,
     name: optimized.file.name,
     size: optimized.compressedSize,
@@ -142,4 +137,3 @@ export async function uploadMultipleImages(
 
   return results;
 }
-
