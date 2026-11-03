@@ -1,0 +1,293 @@
+// ============================================================================
+// ALM T.A.L.E.N.T. — DBML Architecture Schema for dbdiagram.io
+// Paste directly into the editor at https://dbdiagram.io
+// ============================================================================
+
+Project ALM_TALENT {
+  database_type: 'PostgreSQL'
+  Note: 'ALM T.A.L.E.N.T. Production Relational Schema — 100% Cascade & Multi-Role Architecture'
+}
+
+// ── 1. CORE IDENTITY & PROFILES ──────────────────────────────────────────────
+
+Table User [headercolor: #0f172a] {
+  id varchar(36) [pk]
+  name varchar(255) [not null]
+  email varchar(255) [unique, not null]
+  passwordHash text
+  image text
+  role varchar(32) [not null, default: 'CLIENT', note: 'CLIENT, TALENT, FINANCE_ADMIN, COMMS_ADMIN, CEO']
+  isVerified boolean [not null, default: false]
+  organization varchar(255)
+  address text
+  birthdate varchar(32)
+  firstName varchar(100)
+  lastName varchar(100)
+  middleName varchar(100)
+  lifetimeSpend float [not null, default: 0.0]
+  isDeleted boolean [not null, default: false]
+  deletedAt timestamp
+  createdAt timestamp [not null, default: `CURRENT_TIMESTAMP`]
+  updatedAt timestamp [not null, default: `CURRENT_TIMESTAMP`]
+}
+
+Table Talent [headercolor: #312e81] {
+  id varchar(36) [pk]
+  userId varchar(36) [unique, not null]
+  category varchar(64) [not null]
+  bio text
+  baseRate float [not null, default: 0.0]
+  rating float [not null, default: 5.0]
+  reviewsCount int [not null, default: 0]
+  portfolio text
+  instagram varchar(255)
+  facebook varchar(255)
+  twitter varchar(255)
+  tiktok varchar(255)
+  createdAt timestamp [not null, default: `CURRENT_TIMESTAMP`]
+  updatedAt timestamp [not null, default: `CURRENT_TIMESTAMP`]
+}
+
+Table TalentImage [headercolor: #4338ca] {
+  id varchar(36) [pk]
+  talentId varchar(36) [not null]
+  url text [not null]
+  createdAt timestamp [not null, default: `CURRENT_TIMESTAMP`]
+}
+
+Table LeaderboardEntry [headercolor: #b45309] {
+  id varchar(36) [pk]
+  talentId varchar(36) [unique, not null]
+  score float [not null, default: 0.0]
+  rank int
+}
+
+// ── 2. EVENT LOGISTICS & CONTRACTS ───────────────────────────────────────────
+
+Table Event [headercolor: #065f46] {
+  id varchar(36) [pk]
+  name varchar(255) [not null]
+  location text
+  date timestamp [not null]
+  status varchar(32) [not null, default: 'CONFIRMED', note: 'CONFIRMED, ROLE_BIDDING, COMPLETED, CANCELLED']
+  details text
+  createdBy varchar(36) [not null]
+  createdAt timestamp [not null, default: `CURRENT_TIMESTAMP`]
+  updatedAt timestamp [not null, default: `CURRENT_TIMESTAMP`]
+}
+
+Table EventTag [headercolor: #047857] {
+  id varchar(36) [pk]
+  eventId varchar(36) [not null]
+  label varchar(64) [not null]
+  type varchar(32) [not null, note: 'ROLE or TALENT']
+}
+
+Table Bid [headercolor: #d97706] {
+  id varchar(36) [pk]
+  eventId varchar(36) [not null]
+  talentId varchar(36) [not null]
+  role varchar(64) [not null]
+  status varchar(32) [not null, default: 'PENDING', note: 'PENDING, ACCEPTED, REJECTED']
+  createdAt timestamp [not null, default: `CURRENT_TIMESTAMP`]
+}
+
+Table Booking [headercolor: #0f766e] {
+  id varchar(36) [pk]
+  clientId varchar(36) [not null]
+  talentId varchar(36) [not null]
+  eventId varchar(36)
+  date timestamp [not null]
+  location text
+  details text
+  status varchar(32) [not null, default: 'CONFIRMED']
+  createdAt timestamp [not null, default: `CURRENT_TIMESTAMP`]
+  updatedAt timestamp [not null, default: `CURRENT_TIMESTAMP`]
+}
+
+// ── 3. PERFORMANCE VERIFICATION & SETTLEMENT ─────────────────────────────────
+
+Table Deliverable [headercolor: #854d0e] {
+  id varchar(36) [pk]
+  eventId varchar(36) [not null]
+  talentId varchar(36) [not null]
+  link text
+  attachments text
+  status varchar(32) [not null, default: 'AWAITING_DATA', note: 'AWAITING_DATA, UNDER_REVIEW, VERIFIED, REJECTED']
+  feedback text
+  isFeatured boolean [not null, default: false]
+  featuredHeadline varchar(255)
+  submittedAt timestamp [not null, default: `CURRENT_TIMESTAMP`]
+  reviewedAt timestamp
+}
+
+Table Review [headercolor: #c2410c] {
+  id varchar(36) [pk]
+  authorId varchar(36) [not null]
+  talentId varchar(36) [not null]
+  rating int [not null]
+  text text [not null]
+  createdAt timestamp [not null, default: `CURRENT_TIMESTAMP`]
+}
+
+Table Ledger [headercolor: #15803d] {
+  id varchar(36) [pk]
+  eventId varchar(36) [not null]
+  talentId varchar(36) [not null]
+  grossAmount float [not null]
+  agencyPercent float [not null, default: 20.0]
+  agencyAmount float [not null]
+  netPool float [not null]
+  talentShare float [not null]
+  talentPayout float [not null]
+  status varchar(32) [not null, default: 'PROCESSING', note: 'PROCESSING, READY_TO_CLAIM, CLAIMED']
+  createdAt timestamp [not null, default: `CURRENT_TIMESTAMP`]
+  updatedAt timestamp [not null, default: `CURRENT_TIMESTAMP`]
+}
+
+// ── 4. REAL-TIME COMMS & B2B PROPOSALS ───────────────────────────────────────
+
+Table ChatRoom [headercolor: #334155] {
+  id varchar(36) [pk]
+  clientId varchar(36) [not null]
+  talentId varchar(36) [not null]
+  createdAt timestamp [not null, default: `CURRENT_TIMESTAMP`]
+  updatedAt timestamp [not null, default: `CURRENT_TIMESTAMP`]
+}
+
+Table ChatMessage [headercolor: #475569] {
+  id varchar(36) [pk]
+  roomId varchar(36) [not null]
+  senderId varchar(36) [not null]
+  text text [not null]
+  attachment text
+  createdAt timestamp [not null, default: `CURRENT_TIMESTAMP`]
+}
+
+Table Partnership [headercolor: #701a75] {
+  id varchar(36) [pk]
+  clientId varchar(36) [not null]
+  organisation varchar(255) [not null]
+  contactPerson varchar(255) [not null]
+  email varchar(255) [not null]
+  type varchar(32) [not null, default: 'OTHER', note: 'EVENT_SPONSORSHIP, EXCLUSIVE_VENUE, MEDIA_PARTNER, CO_ORGANIZER, OTHER']
+  details text [not null]
+  status varchar(32) [not null, default: 'SUBMITTED', note: 'SUBMITTED, UNDER_REVIEW, ACCEPTED, REJECTED']
+  submittedAt timestamp [not null, default: `CURRENT_TIMESTAMP`]
+}
+
+Table PartnerRoom [headercolor: #86198f] {
+  id varchar(36) [pk]
+  partnershipId varchar(36) [unique, not null]
+  createdAt timestamp [not null, default: `CURRENT_TIMESTAMP`]
+  updatedAt timestamp [not null, default: `CURRENT_TIMESTAMP`]
+}
+
+Table PartnerMessage [headercolor: #a21caf] {
+  id varchar(36) [pk]
+  roomId varchar(36) [not null]
+  senderId varchar(36) [not null]
+  text text
+  fileUrl text
+  fileName varchar(255)
+  createdAt timestamp [not null, default: `CURRENT_TIMESTAMP`]
+}
+
+Table Notification [headercolor: #1e293b] {
+  id varchar(36) [pk]
+  userId varchar(36) [not null]
+  title varchar(255) [not null]
+  message text [not null]
+  type varchar(64) [not null]
+  link text
+  read boolean [not null, default: false]
+  createdAt timestamp [not null, default: `CURRENT_TIMESTAMP`]
+}
+
+Table VerificationCode [headercolor: #64748b] {
+  id varchar(36) [pk]
+  email varchar(255) [not null]
+  code varchar(32) [not null]
+  expiresAt timestamp [not null]
+  createdAt timestamp [not null, default: `CURRENT_TIMESTAMP`]
+}
+
+// ── 5. CARDINALITY & RELATIONSHIPS ──────────────────────────────────────────
+
+// 1:1 Identity Profile
+Ref: Talent.userId - User.id [delete: cascade]
+
+// 1:N Talent Media Gallery
+Ref: TalentImage.talentId > Talent.id [delete: cascade]
+
+// 1:N Event Creator & Tagging
+Ref: Event.createdBy > User.id [delete: cascade]
+Ref: EventTag.eventId > Event.id [delete: cascade]
+
+// 1:N Bidding System
+Ref: Bid.eventId > Event.id [delete: cascade]
+Ref: Bid.talentId > Talent.id [delete: cascade]
+
+// 1:N Bookings
+Ref: Booking.clientId > User.id [delete: cascade]
+Ref: Booking.talentId > Talent.id [delete: cascade]
+Ref: Booking.eventId > Event.id [delete: set null]
+
+// 1:N Deliverables & Reviews
+Ref: Deliverable.eventId > Event.id [delete: cascade]
+Ref: Deliverable.talentId > Talent.id [delete: cascade]
+Ref: Review.authorId > User.id [delete: cascade]
+Ref: Review.talentId > Talent.id [delete: cascade]
+
+// 1:N Ledger Settlements
+Ref: Ledger.eventId > Event.id [delete: cascade]
+Ref: Ledger.talentId > Talent.id [delete: cascade]
+
+// 1:N Messaging & Chat
+Ref: ChatRoom.clientId > User.id [delete: cascade]
+Ref: ChatRoom.talentId > Talent.id [delete: cascade]
+Ref: ChatMessage.roomId > ChatRoom.id [delete: cascade]
+Ref: ChatMessage.senderId > User.id [delete: cascade]
+
+// 1:1 & 1:N Partnerships
+Ref: Partnership.clientId > User.id [delete: cascade]
+Ref: PartnerRoom.partnershipId - Partnership.id [delete: cascade]
+Ref: PartnerMessage.roomId > PartnerRoom.id [delete: cascade]
+Ref: PartnerMessage.senderId > User.id
+
+// 1:1 Leaderboard & 1:N Notifications
+Ref: LeaderboardEntry.talentId - Talent.id [delete: cascade]
+Ref: Notification.userId > User.id [delete: cascade]
+
+// ── 6. VISUAL TABLE GROUPS ──────────────────────────────────────────────────
+
+TableGroup Core_Identity {
+  User
+  Talent
+  TalentImage
+  LeaderboardEntry
+}
+
+TableGroup Logistics_and_Contracts {
+  Event
+  EventTag
+  Bid
+  Booking
+}
+
+TableGroup Verification_and_Settlement {
+  Deliverable
+  Review
+  Ledger
+}
+
+TableGroup Collaboration_and_B2B {
+  ChatRoom
+  ChatMessage
+  Partnership
+  PartnerRoom
+  PartnerMessage
+  Notification
+  VerificationCode
+}
+

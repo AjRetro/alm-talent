@@ -1,0 +1,355 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="UMLComponentDiagram" name="UML Component Diagram">
+    <mxGraphModel dx="1600" dy="1100" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" background="#ffffff">
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+    <mxCell id="hdr_bg" value="" style="rounded=1;arcSize=4;fillColor=#0f172a;strokeColor=#1e293b;shadow=1;" vertex="1" parent="1">
+      <mxGeometry x="60" y="20" width="1534" height="70" as="geometry" />
+    </mxCell>
+    <mxCell id="hdr_title" value="ALM T.A.L.E.N.T. — UML Component Architecture Diagram" style="text;html=1;align=left;verticalAlign=middle;fontSize=20;fontStyle=1;fontColor=#ffffff;spacingLeft=20;" vertex="1" parent="1">
+      <mxGeometry x="70" y="27" width="950" height="32" as="geometry" />
+    </mxCell>
+    <mxCell id="hdr_sub" value="Three-Tier Subsystem Wiring: Presentation UI Organisms, Business Logic Services, Persistence Broker &amp;amp; External Cloud Integrations" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontColor=#94a3b8;spacingLeft=20;" vertex="1" parent="1">
+      <mxGeometry x="70" y="55" width="1100" height="24" as="geometry" />
+    </mxCell>
+    <mxCell id="hdr_badge" value="UML 2.5 COMPONENT MODEL" style="rounded=1;arcSize=20;fillColor=#3b82f6;strokeColor=none;fontSize=11;fontStyle=1;fontColor=#ffffff;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="1350" y="38" width="220" height="32" as="geometry" />
+    </mxCell>
+    <mxCell id="sub_pres" value="" style="swimlane;startSize=40;fillColor=#f0f9ff;strokeColor=#0284c7;strokeWidth=2;rounded=1;arcSize=4;shadow=1;collapsible=0;html=1;" vertex="1" parent="1">
+      <mxGeometry x="60" y="105" width="1534" height="235" as="geometry" />
+    </mxCell>
+    <mxCell id="sub_pres_title" value="&lt;b style=&apos;font-size:13px;color:#0f172a;&apos;&gt;PRESENTATION COMPONENT TIER — Client UI Layer (React 19 &amp; Next.js App Router)&lt;/b&gt;&lt;br/&gt;&lt;span style=&apos;font-size:10px;color:#64748b;&apos;&gt;Modular Client &amp; Server Organisms • Tailwind CSS • Framer Motion • Realtime State&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;html=1;" vertex="1" parent="sub_pres">
+      <mxGeometry x="10" y="0" width="1514" height="40" as="geometry" />
+    </mxCell>
+    <mxCell id="sub_logic" value="" style="swimlane;startSize=40;fillColor=#f5f3ff;strokeColor=#6366f1;strokeWidth=2;rounded=1;arcSize=4;shadow=1;collapsible=0;html=1;" vertex="1" parent="1">
+      <mxGeometry x="60" y="365" width="1534" height="260" as="geometry" />
+    </mxCell>
+    <mxCell id="sub_logic_title" value="&lt;b style=&apos;font-size:13px;color:#0f172a;&apos;&gt;APPLICATION SERVICES TIER — Domain Business Logic (Server Actions &amp; Route Handlers)&lt;/b&gt;&lt;br/&gt;&lt;span style=&apos;font-size:10px;color:#64748b;&apos;&gt;Concurrent Validation • Bifurcated Routing • Multi-Worker Compression • 100% Split Escrow&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;html=1;" vertex="1" parent="sub_logic">
+      <mxGeometry x="10" y="0" width="1514" height="40" as="geometry" />
+    </mxCell>
+    <mxCell id="sub_persist" value="" style="swimlane;startSize=40;fillColor=#ecfdf5;strokeColor=#059669;strokeWidth=2;rounded=1;arcSize=4;shadow=1;collapsible=0;html=1;" vertex="1" parent="1">
+      <mxGeometry x="60" y="650" width="940" height="260" as="geometry" />
+    </mxCell>
+    <mxCell id="sub_persist_title" value="&lt;b style=&apos;font-size:13px;color:#0f172a;&apos;&gt;PERSISTENCE COMPONENT TIER — Data Access &amp; Storage Layer&lt;/b&gt;&lt;br/&gt;&lt;span style=&apos;font-size:10px;color:#64748b;&apos;&gt;Prisma ORM Client • PostgreSQL 16+ Relational Engine • Multi-Worker Blob Store&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;html=1;" vertex="1" parent="sub_persist">
+      <mxGeometry x="10" y="0" width="920" height="40" as="geometry" />
+    </mxCell>
+    <mxCell id="sub_ext" value="" style="swimlane;startSize=40;fillColor=#fffbeb;strokeColor=#d97706;strokeWidth=2;rounded=1;arcSize=4;shadow=1;collapsible=0;html=1;" vertex="1" parent="1">
+      <mxGeometry x="1025" y="650" width="569" height="260" as="geometry" />
+    </mxCell>
+    <mxCell id="sub_ext_title" value="&lt;b style=&apos;font-size:13px;color:#0f172a;&apos;&gt;EXTERNAL SERVICES &amp; CLOUD INTEGRATION TIER&lt;/b&gt;&lt;br/&gt;&lt;span style=&apos;font-size:10px;color:#64748b;&apos;&gt;Google Gemini 1.5 AI Pipeline • Cloudflare R2 / S3 CDN • Resend SMTP Gateway&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;html=1;" vertex="1" parent="sub_ext">
+      <mxGeometry x="10" y="0" width="549" height="40" as="geometry" />
+    </mxCell>
+    <mxCell id="comp_roster" value="" style="rounded=1;arcSize=6;fillColor=#ffffff;strokeColor=#0284c7;strokeWidth=2;shadow=1;html=1;" vertex="1" parent="1">
+      <mxGeometry x="84" y="155" width="232" height="165" as="geometry" />
+    </mxCell>
+    <mxCell id="comp_roster_hdr" value="" style="rounded=1;arcSize=8;fillColor=#0284c7;strokeColor=none;" vertex="1" parent="comp_roster">
+      <mxGeometry x="0" y="0" width="232" height="32" as="geometry" />
+    </mxCell>
+    <mxCell id="comp_roster_txt" value="&lt;span style=&apos;font-size:9px;color:#cbd5e1;letter-spacing:1px;&apos;&gt;&amp;laquo;component&amp;raquo; UI ORGANISM&lt;/span&gt;&lt;br/&gt;&lt;b style=&apos;font-size:12px;color:#ffffff;&apos;&gt;PublicRosterCatalogue&lt;/b&gt;" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;html=1;" vertex="1" parent="comp_roster_hdr">
+      <mxGeometry x="0" y="0" width="232" height="32" as="geometry" />
+    </mxCell>
+    <mxCell id="comp_roster_body" value="&lt;div style=&apos;font-size:10px;color:#334155;line-height:1.4;&apos;&gt;&amp;bull; TalentCardGrid &amp; FilterTabs&lt;br/&gt;&amp;bull; CategoryPillSelector&lt;br/&gt;&amp;bull; ProfileHeroShowcase&lt;br/&gt;&amp;bull; VerifiedReviewStrip&lt;br/&gt;&lt;/div&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;spacingRight=6;html=1;" vertex="1" parent="comp_roster">
+      <mxGeometry x="0" y="34" width="232" height="80" as="geometry" />
+    </mxCell>
+    <mxCell id="comp_roster_intf" value="&lt;div style=&apos;font-size:9px;color:#64748b;border-top:1px solid #e2e8f0;padding-top:2px;&apos;&gt;&lt;b style=&apos;color:#059669;&apos;&gt;Prov:&lt;/b&gt; IRosterDisplay&lt;br/&gt;&lt;b style=&apos;color:#d97706;&apos;&gt;Req:&lt;/b&gt; IAuthSession, IRosterQuery&lt;/div&gt;" style="text;strokeColor=none;fillColor=#f8fafc;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;rounded=1;arcSize=4;html=1;" vertex="1" parent="comp_roster">
+      <mxGeometry x="2" y="117" width="228" height="44" as="geometry" />
+    </mxCell>
+    <mxCell id="comp_floating_chat" value="" style="rounded=1;arcSize=6;fillColor=#ffffff;strokeColor=#0284c7;strokeWidth=2;shadow=1;html=1;" vertex="1" parent="1">
+      <mxGeometry x="344" y="155" width="232" height="165" as="geometry" />
+    </mxCell>
+    <mxCell id="comp_floating_chat_hdr" value="" style="rounded=1;arcSize=8;fillColor=#0284c7;strokeColor=none;" vertex="1" parent="comp_floating_chat">
+      <mxGeometry x="0" y="0" width="232" height="32" as="geometry" />
+    </mxCell>
+    <mxCell id="comp_floating_chat_txt" value="&lt;span style=&apos;font-size:9px;color:#cbd5e1;letter-spacing:1px;&apos;&gt;&amp;laquo;component&amp;raquo; AI CONCIERGE UI&lt;/span&gt;&lt;br/&gt;&lt;b style=&apos;font-size:12px;color:#ffffff;&apos;&gt;FloatingChat&lt;/b&gt;" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;html=1;" vertex="1" parent="comp_floating_chat_hdr">
+      <mxGeometry x="0" y="0" width="232" height="32" as="geometry" />
+    </mxCell>
+    <mxCell id="comp_floating_chat_body" value="&lt;div style=&apos;font-size:10px;color:#334155;line-height:1.4;&apos;&gt;&amp;bull; MarkdownStreamViewer&lt;br/&gt;&amp;bull; QuickRepliesCluster&lt;br/&gt;&amp;bull; ClearConversationAction&lt;br/&gt;&amp;bull; ResponsiveDrawerController&lt;br/&gt;&lt;/div&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;spacingRight=6;html=1;" vertex="1" parent="comp_floating_chat">
+      <mxGeometry x="0" y="34" width="232" height="80" as="geometry" />
+    </mxCell>
+    <mxCell id="comp_floating_chat_intf" value="&lt;div style=&apos;font-size:9px;color:#64748b;border-top:1px solid #e2e8f0;padding-top:2px;&apos;&gt;&lt;b style=&apos;color:#059669;&apos;&gt;Prov:&lt;/b&gt; IChatInteraction&lt;br/&gt;&lt;b style=&apos;color:#d97706;&apos;&gt;Req:&lt;/b&gt; IRAGConciergeService&lt;/div&gt;" style="text;strokeColor=none;fillColor=#f8fafc;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;rounded=1;arcSize=4;html=1;" vertex="1" parent="comp_floating_chat">
+      <mxGeometry x="2" y="117" width="228" height="44" as="geometry" />
+    </mxCell>
+    <mxCell id="comp_booking_card" value="" style="rounded=1;arcSize=6;fillColor=#ffffff;strokeColor=#0284c7;strokeWidth=2;shadow=1;html=1;" vertex="1" parent="1">
+      <mxGeometry x="604" y="155" width="232" height="165" as="geometry" />
+    </mxCell>
+    <mxCell id="comp_booking_card_hdr" value="" style="rounded=1;arcSize=8;fillColor=#0284c7;strokeColor=none;" vertex="1" parent="comp_booking_card">
+      <mxGeometry x="0" y="0" width="232" height="32" as="geometry" />
+    </mxCell>
+    <mxCell id="comp_booking_card_txt" value="&lt;span style=&apos;font-size:9px;color:#cbd5e1;letter-spacing:1px;&apos;&gt;&amp;laquo;component&amp;raquo; 3-STEP WIDGET&lt;/span&gt;&lt;br/&gt;&lt;b style=&apos;font-size:12px;color:#ffffff;&apos;&gt;BookingIntakeCard&lt;/b&gt;" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;html=1;" vertex="1" parent="comp_booking_card_hdr">
+      <mxGeometry x="0" y="0" width="232" height="32" as="geometry" />
+    </mxCell>
+    <mxCell id="comp_booking_card_body" value="&lt;div style=&apos;font-size:10px;color:#334155;line-height:1.4;&apos;&gt;&amp;bull; DateRangeCalendarPicker&lt;br/&gt;&amp;bull; MultiDaySpanCalculator&lt;br/&gt;&amp;bull; DynamicBudgetInput&lt;br/&gt;&amp;bull; LiveSummaryPreview&lt;br/&gt;&lt;/div&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;spacingRight=6;html=1;" vertex="1" parent="comp_booking_card">
+      <mxGeometry x="0" y="34" width="232" height="80" as="geometry" />
+    </mxCell>
+    <mxCell id="comp_booking_card_intf" value="&lt;div style=&apos;font-size:9px;color:#64748b;border-top:1px solid #e2e8f0;padding-top:2px;&apos;&gt;&lt;b style=&apos;color:#059669;&apos;&gt;Prov:&lt;/b&gt; IBookingIntake&lt;br/&gt;&lt;b style=&apos;color:#d97706;&apos;&gt;Req:&lt;/b&gt; IValidationService&lt;/div&gt;" style="text;strokeColor=none;fillColor=#f8fafc;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;rounded=1;arcSize=4;html=1;" vertex="1" parent="comp_booking_card">
+      <mxGeometry x="2" y="117" width="228" height="44" as="geometry" />
+    </mxCell>
+    <mxCell id="comp_master_calendar" value="" style="rounded=1;arcSize=6;fillColor=#ffffff;strokeColor=#0284c7;strokeWidth=2;shadow=1;html=1;" vertex="1" parent="1">
+      <mxGeometry x="864" y="155" width="232" height="165" as="geometry" />
+    </mxCell>
+    <mxCell id="comp_master_calendar_hdr" value="" style="rounded=1;arcSize=8;fillColor=#0284c7;strokeColor=none;" vertex="1" parent="comp_master_calendar">
+      <mxGeometry x="0" y="0" width="232" height="32" as="geometry" />
+    </mxCell>
+    <mxCell id="comp_master_calendar_txt" value="&lt;span style=&apos;font-size:9px;color:#cbd5e1;letter-spacing:1px;&apos;&gt;&amp;laquo;component&amp;raquo; OPERATIONS GRID&lt;/span&gt;&lt;br/&gt;&lt;b style=&apos;font-size:12px;color:#ffffff;&apos;&gt;MasterCalendar&lt;/b&gt;" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;html=1;" vertex="1" parent="comp_master_calendar_hdr">
+      <mxGeometry x="0" y="0" width="232" height="32" as="geometry" />
+    </mxCell>
+    <mxCell id="comp_master_calendar_body" value="&lt;div style=&apos;font-size:10px;color:#334155;line-height:1.4;&apos;&gt;&amp;bull; UniversalDrafterModal&lt;br/&gt;&amp;bull; @talent Direct Autocomplete&lt;br/&gt;&amp;bull; @role Broadcast Classifier&lt;br/&gt;&amp;bull; AntiOverlapDateHighlighter&lt;br/&gt;&lt;/div&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;spacingRight=6;html=1;" vertex="1" parent="comp_master_calendar">
+      <mxGeometry x="0" y="34" width="232" height="80" as="geometry" />
+    </mxCell>
+    <mxCell id="comp_master_calendar_intf" value="&lt;div style=&apos;font-size:9px;color:#64748b;border-top:1px solid #e2e8f0;padding-top:2px;&apos;&gt;&lt;b style=&apos;color:#059669;&apos;&gt;Prov:&lt;/b&gt; IScheduleView&lt;br/&gt;&lt;b style=&apos;color:#d97706;&apos;&gt;Req:&lt;/b&gt; ITaggingParserService&lt;/div&gt;" style="text;strokeColor=none;fillColor=#f8fafc;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;rounded=1;arcSize=4;html=1;" vertex="1" parent="comp_master_calendar">
+      <mxGeometry x="2" y="117" width="228" height="44" as="geometry" />
+    </mxCell>
+    <mxCell id="comp_report_reviewer" value="" style="rounded=1;arcSize=6;fillColor=#ffffff;strokeColor=#0284c7;strokeWidth=2;shadow=1;html=1;" vertex="1" parent="1">
+      <mxGeometry x="1124" y="155" width="232" height="165" as="geometry" />
+    </mxCell>
+    <mxCell id="comp_report_reviewer_hdr" value="" style="rounded=1;arcSize=8;fillColor=#0284c7;strokeColor=none;" vertex="1" parent="comp_report_reviewer">
+      <mxGeometry x="0" y="0" width="232" height="32" as="geometry" />
+    </mxCell>
+    <mxCell id="comp_report_reviewer_txt" value="&lt;span style=&apos;font-size:9px;color:#cbd5e1;letter-spacing:1px;&apos;&gt;&amp;laquo;component&amp;raquo; DESKTOP ORGANISM&lt;/span&gt;&lt;br/&gt;&lt;b style=&apos;font-size:12px;color:#ffffff;&apos;&gt;ReportReviewerTable&lt;/b&gt;" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;html=1;" vertex="1" parent="comp_report_reviewer_hdr">
+      <mxGeometry x="0" y="0" width="232" height="32" as="geometry" />
+    </mxCell>
+    <mxCell id="comp_report_reviewer_body" value="&lt;div style=&apos;font-size:10px;color:#334155;line-height:1.4;&apos;&gt;&amp;bull; DesktopGrid (min-w-1150px)&lt;br/&gt;&amp;bull; ExternalProofClipboardCopy&lt;br/&gt;&amp;bull; ThumbnailStrip &amp; Lightbox&lt;br/&gt;&amp;bull; Approve / Reject Modals&lt;br/&gt;&lt;/div&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;spacingRight=6;html=1;" vertex="1" parent="comp_report_reviewer">
+      <mxGeometry x="0" y="34" width="232" height="80" as="geometry" />
+    </mxCell>
+    <mxCell id="comp_report_reviewer_intf" value="&lt;div style=&apos;font-size:9px;color:#64748b;border-top:1px solid #e2e8f0;padding-top:2px;&apos;&gt;&lt;b style=&apos;color:#059669;&apos;&gt;Prov:&lt;/b&gt; IReportReview&lt;br/&gt;&lt;b style=&apos;color:#d97706;&apos;&gt;Req:&lt;/b&gt; IUploadProofService&lt;/div&gt;" style="text;strokeColor=none;fillColor=#f8fafc;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;rounded=1;arcSize=4;html=1;" vertex="1" parent="comp_report_reviewer">
+      <mxGeometry x="2" y="117" width="228" height="44" as="geometry" />
+    </mxCell>
+    <mxCell id="comp_tf_calculator" value="" style="rounded=1;arcSize=6;fillColor=#ffffff;strokeColor=#0284c7;strokeWidth=2;shadow=1;html=1;" vertex="1" parent="1">
+      <mxGeometry x="1384" y="155" width="186" height="165" as="geometry" />
+    </mxCell>
+    <mxCell id="comp_tf_calculator_hdr" value="" style="rounded=1;arcSize=8;fillColor=#0284c7;strokeColor=none;" vertex="1" parent="comp_tf_calculator">
+      <mxGeometry x="0" y="0" width="186" height="32" as="geometry" />
+    </mxCell>
+    <mxCell id="comp_tf_calculator_txt" value="&lt;span style=&apos;font-size:9px;color:#cbd5e1;letter-spacing:1px;&apos;&gt;&amp;laquo;component&amp;raquo; FINANCE HUB UI&lt;/span&gt;&lt;br/&gt;&lt;b style=&apos;font-size:12px;color:#ffffff;&apos;&gt;TFCalculatorEngine&lt;/b&gt;" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;html=1;" vertex="1" parent="comp_tf_calculator_hdr">
+      <mxGeometry x="0" y="0" width="186" height="32" as="geometry" />
+    </mxCell>
+    <mxCell id="comp_tf_calculator_body" value="&lt;div style=&apos;font-size:10px;color:#334155;line-height:1.4;&apos;&gt;&amp;bull; EventSelectionAutoLoader&lt;br/&gt;&amp;bull; 100% Split Dynamic Sliders&lt;br/&gt;&amp;bull; Remainder Penny Arbiter&lt;br/&gt;&amp;bull; 1-Click Payout Release&lt;br/&gt;&lt;/div&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;spacingRight=6;html=1;" vertex="1" parent="comp_tf_calculator">
+      <mxGeometry x="0" y="34" width="186" height="80" as="geometry" />
+    </mxCell>
+    <mxCell id="comp_tf_calculator_intf" value="&lt;div style=&apos;font-size:9px;color:#64748b;border-top:1px solid #e2e8f0;padding-top:2px;&apos;&gt;&lt;b style=&apos;color:#059669;&apos;&gt;Prov:&lt;/b&gt; ITFManagement&lt;br/&gt;&lt;b style=&apos;color:#d97706;&apos;&gt;Req:&lt;/b&gt; ISplitSettlementService&lt;/div&gt;" style="text;strokeColor=none;fillColor=#f8fafc;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;rounded=1;arcSize=4;html=1;" vertex="1" parent="comp_tf_calculator">
+      <mxGeometry x="2" y="117" width="182" height="44" as="geometry" />
+    </mxCell>
+    <mxCell id="comp_auth_guardian" value="" style="rounded=1;arcSize=6;fillColor=#ffffff;strokeColor=#6366f1;strokeWidth=2;shadow=1;html=1;" vertex="1" parent="1">
+      <mxGeometry x="84" y="420" width="232" height="185" as="geometry" />
+    </mxCell>
+    <mxCell id="comp_auth_guardian_hdr" value="" style="rounded=1;arcSize=8;fillColor=#6366f1;strokeColor=none;" vertex="1" parent="comp_auth_guardian">
+      <mxGeometry x="0" y="0" width="232" height="32" as="geometry" />
+    </mxCell>
+    <mxCell id="comp_auth_guardian_txt" value="&lt;span style=&apos;font-size:9px;color:#cbd5e1;letter-spacing:1px;&apos;&gt;&amp;laquo;component&amp;raquo; SECURITY MODULE&lt;/span&gt;&lt;br/&gt;&lt;b style=&apos;font-size:12px;color:#ffffff;&apos;&gt;AuthSessionGuardian&lt;/b&gt;" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;html=1;" vertex="1" parent="comp_auth_guardian_hdr">
+      <mxGeometry x="0" y="0" width="232" height="32" as="geometry" />
+    </mxCell>
+    <mxCell id="comp_auth_guardian_body" value="&lt;div style=&apos;font-size:10px;color:#334155;line-height:1.4;&apos;&gt;&amp;bull; NextAuth JWT Token Broker&lt;br/&gt;&amp;bull; 5-Role RBAC Enforcer&lt;br/&gt;&amp;bull; Salted BCRYPT Hasher&lt;br/&gt;&amp;bull; Session Heartbeat Guard&lt;br/&gt;&lt;/div&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;spacingRight=6;html=1;" vertex="1" parent="comp_auth_guardian">
+      <mxGeometry x="0" y="34" width="232" height="80" as="geometry" />
+    </mxCell>
+    <mxCell id="comp_auth_guardian_intf" value="&lt;div style=&apos;font-size:9px;color:#64748b;border-top:1px solid #e2e8f0;padding-top:2px;&apos;&gt;&lt;b style=&apos;color:#059669;&apos;&gt;Prov:&lt;/b&gt; IAuthSession&lt;br/&gt;&lt;b style=&apos;color:#d97706;&apos;&gt;Req:&lt;/b&gt; IPersistenceStore&lt;/div&gt;" style="text;strokeColor=none;fillColor=#f8fafc;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;rounded=1;arcSize=4;html=1;" vertex="1" parent="comp_auth_guardian">
+      <mxGeometry x="2" y="137" width="228" height="44" as="geometry" />
+    </mxCell>
+    <mxCell id="comp_rag_engine" value="" style="rounded=1;arcSize=6;fillColor=#ffffff;strokeColor=#6366f1;strokeWidth=2;shadow=1;html=1;" vertex="1" parent="1">
+      <mxGeometry x="344" y="420" width="232" height="185" as="geometry" />
+    </mxCell>
+    <mxCell id="comp_rag_engine_hdr" value="" style="rounded=1;arcSize=8;fillColor=#6366f1;strokeColor=none;" vertex="1" parent="comp_rag_engine">
+      <mxGeometry x="0" y="0" width="232" height="32" as="geometry" />
+    </mxCell>
+    <mxCell id="comp_rag_engine_txt" value="&lt;span style=&apos;font-size:9px;color:#cbd5e1;letter-spacing:1px;&apos;&gt;&amp;laquo;component&amp;raquo; INTELLIGENCE CORE&lt;/span&gt;&lt;br/&gt;&lt;b style=&apos;font-size:12px;color:#ffffff;&apos;&gt;AIConciergeRAGEngine&lt;/b&gt;" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;html=1;" vertex="1" parent="comp_rag_engine_hdr">
+      <mxGeometry x="0" y="0" width="232" height="32" as="geometry" />
+    </mxCell>
+    <mxCell id="comp_rag_engine_body" value="&lt;div style=&apos;font-size:10px;color:#334155;line-height:1.4;&apos;&gt;&amp;bull; Contextual Prompt Assembler&lt;br/&gt;&amp;bull; Roster Vector Extractor&lt;br/&gt;&amp;bull; Streaming Chunk Multiplexer&lt;br/&gt;&amp;bull; Intake Form Synthesizer&lt;br/&gt;&lt;/div&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;spacingRight=6;html=1;" vertex="1" parent="comp_rag_engine">
+      <mxGeometry x="0" y="34" width="232" height="80" as="geometry" />
+    </mxCell>
+    <mxCell id="comp_rag_engine_intf" value="&lt;div style=&apos;font-size:9px;color:#64748b;border-top:1px solid #e2e8f0;padding-top:2px;&apos;&gt;&lt;b style=&apos;color:#059669;&apos;&gt;Prov:&lt;/b&gt; IRAGConciergeService&lt;br/&gt;&lt;b style=&apos;color:#d97706;&apos;&gt;Req:&lt;/b&gt; IGeminiAPI, IPersistenceStore&lt;/div&gt;" style="text;strokeColor=none;fillColor=#f8fafc;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;rounded=1;arcSize=4;html=1;" vertex="1" parent="comp_rag_engine">
+      <mxGeometry x="2" y="137" width="228" height="44" as="geometry" />
+    </mxCell>
+    <mxCell id="comp_validation_mod" value="" style="rounded=1;arcSize=6;fillColor=#ffffff;strokeColor=#6366f1;strokeWidth=2;shadow=1;html=1;" vertex="1" parent="1">
+      <mxGeometry x="604" y="420" width="232" height="185" as="geometry" />
+    </mxCell>
+    <mxCell id="comp_validation_mod_hdr" value="" style="rounded=1;arcSize=8;fillColor=#6366f1;strokeColor=none;" vertex="1" parent="comp_validation_mod">
+      <mxGeometry x="0" y="0" width="232" height="32" as="geometry" />
+    </mxCell>
+    <mxCell id="comp_validation_mod_txt" value="&lt;span style=&apos;font-size:9px;color:#cbd5e1;letter-spacing:1px;&apos;&gt;&amp;laquo;component&amp;raquo; ARBITRATION ENGINE&lt;/span&gt;&lt;br/&gt;&lt;b style=&apos;font-size:12px;color:#ffffff;&apos;&gt;ConcurrentValidation&lt;/b&gt;" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;html=1;" vertex="1" parent="comp_validation_mod_hdr">
+      <mxGeometry x="0" y="0" width="232" height="32" as="geometry" />
+    </mxCell>
+    <mxCell id="comp_validation_mod_body" value="&lt;div style=&apos;font-size:10px;color:#334155;line-height:1.4;&apos;&gt;&amp;bull; Anti-Double Booking Guard&lt;br/&gt;&amp;bull; Multi-Date Conflict Detector&lt;br/&gt;&amp;bull; Realtime Availability Indexer&lt;br/&gt;&amp;bull; Atomic Slot Reservation&lt;br/&gt;&lt;/div&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;spacingRight=6;html=1;" vertex="1" parent="comp_validation_mod">
+      <mxGeometry x="0" y="34" width="232" height="80" as="geometry" />
+    </mxCell>
+    <mxCell id="comp_validation_mod_intf" value="&lt;div style=&apos;font-size:9px;color:#64748b;border-top:1px solid #e2e8f0;padding-top:2px;&apos;&gt;&lt;b style=&apos;color:#059669;&apos;&gt;Prov:&lt;/b&gt; IValidationService&lt;br/&gt;&lt;b style=&apos;color:#d97706;&apos;&gt;Req:&lt;/b&gt; IPersistenceStore&lt;/div&gt;" style="text;strokeColor=none;fillColor=#f8fafc;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;rounded=1;arcSize=4;html=1;" vertex="1" parent="comp_validation_mod">
+      <mxGeometry x="2" y="137" width="228" height="44" as="geometry" />
+    </mxCell>
+    <mxCell id="comp_tagging_parser" value="" style="rounded=1;arcSize=6;fillColor=#ffffff;strokeColor=#6366f1;strokeWidth=2;shadow=1;html=1;" vertex="1" parent="1">
+      <mxGeometry x="864" y="420" width="232" height="185" as="geometry" />
+    </mxCell>
+    <mxCell id="comp_tagging_parser_hdr" value="" style="rounded=1;arcSize=8;fillColor=#6366f1;strokeColor=none;" vertex="1" parent="comp_tagging_parser">
+      <mxGeometry x="0" y="0" width="232" height="32" as="geometry" />
+    </mxCell>
+    <mxCell id="comp_tagging_parser_txt" value="&lt;span style=&apos;font-size:9px;color:#cbd5e1;letter-spacing:1px;&apos;&gt;&amp;laquo;component&amp;raquo; EVENT ROUTER&lt;/span&gt;&lt;br/&gt;&lt;b style=&apos;font-size:12px;color:#ffffff;&apos;&gt;BifurcatedTagParser&lt;/b&gt;" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;html=1;" vertex="1" parent="comp_tagging_parser_hdr">
+      <mxGeometry x="0" y="0" width="232" height="32" as="geometry" />
+    </mxCell>
+    <mxCell id="comp_tagging_parser_body" value="&lt;div style=&apos;font-size:10px;color:#334155;line-height:1.4;&apos;&gt;&amp;bull; Direct @talent Extractor&lt;br/&gt;&amp;bull; Open @role Bidding Router&lt;br/&gt;&amp;bull; Event State Machine Guard&lt;br/&gt;&amp;bull; Notification Fan-Out Pipeline&lt;br/&gt;&lt;/div&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;spacingRight=6;html=1;" vertex="1" parent="comp_tagging_parser">
+      <mxGeometry x="0" y="34" width="232" height="80" as="geometry" />
+    </mxCell>
+    <mxCell id="comp_tagging_parser_intf" value="&lt;div style=&apos;font-size:9px;color:#64748b;border-top:1px solid #e2e8f0;padding-top:2px;&apos;&gt;&lt;b style=&apos;color:#059669;&apos;&gt;Prov:&lt;/b&gt; ITaggingParserService&lt;br/&gt;&lt;b style=&apos;color:#d97706;&apos;&gt;Req:&lt;/b&gt; IPersistenceStore, INotificationService&lt;/div&gt;" style="text;strokeColor=none;fillColor=#f8fafc;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;rounded=1;arcSize=4;html=1;" vertex="1" parent="comp_tagging_parser">
+      <mxGeometry x="2" y="137" width="228" height="44" as="geometry" />
+    </mxCell>
+    <mxCell id="comp_upload_engine" value="" style="rounded=1;arcSize=6;fillColor=#ffffff;strokeColor=#6366f1;strokeWidth=2;shadow=1;html=1;" vertex="1" parent="1">
+      <mxGeometry x="1124" y="420" width="232" height="185" as="geometry" />
+    </mxCell>
+    <mxCell id="comp_upload_engine_hdr" value="" style="rounded=1;arcSize=8;fillColor=#6366f1;strokeColor=none;" vertex="1" parent="comp_upload_engine">
+      <mxGeometry x="0" y="0" width="232" height="32" as="geometry" />
+    </mxCell>
+    <mxCell id="comp_upload_engine_txt" value="&lt;span style=&apos;font-size:9px;color:#cbd5e1;letter-spacing:1px;&apos;&gt;&amp;laquo;component&amp;raquo; PIPELINE ENGINE&lt;/span&gt;&lt;br/&gt;&lt;b style=&apos;font-size:12px;color:#ffffff;&apos;&gt;MultiWorkerUpload&lt;/b&gt;" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;html=1;" vertex="1" parent="comp_upload_engine_hdr">
+      <mxGeometry x="0" y="0" width="232" height="32" as="geometry" />
+    </mxCell>
+    <mxCell id="comp_upload_engine_body" value="&lt;div style=&apos;font-size:10px;color:#334155;line-height:1.4;&apos;&gt;&amp;bull; Worker 1: Native API (&lt;250ms)&lt;br/&gt;&amp;bull; Worker 2: Cloud CDN Fallback&lt;br/&gt;&amp;bull; Worker 3: Inline WebP Engine&lt;br/&gt;&amp;bull; Proof Link Whitelist Check&lt;br/&gt;&lt;/div&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;spacingRight=6;html=1;" vertex="1" parent="comp_upload_engine">
+      <mxGeometry x="0" y="34" width="232" height="80" as="geometry" />
+    </mxCell>
+    <mxCell id="comp_upload_engine_intf" value="&lt;div style=&apos;font-size:9px;color:#64748b;border-top:1px solid #e2e8f0;padding-top:2px;&apos;&gt;&lt;b style=&apos;color:#059669;&apos;&gt;Prov:&lt;/b&gt; IUploadProofService&lt;br/&gt;&lt;b style=&apos;color:#d97706;&apos;&gt;Req:&lt;/b&gt; IMediaStore, IPersistenceStore&lt;/div&gt;" style="text;strokeColor=none;fillColor=#f8fafc;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;rounded=1;arcSize=4;html=1;" vertex="1" parent="comp_upload_engine">
+      <mxGeometry x="2" y="137" width="228" height="44" as="geometry" />
+    </mxCell>
+    <mxCell id="comp_split_engine" value="" style="rounded=1;arcSize=6;fillColor=#ffffff;strokeColor=#6366f1;strokeWidth=2;shadow=1;html=1;" vertex="1" parent="1">
+      <mxGeometry x="1384" y="420" width="186" height="185" as="geometry" />
+    </mxCell>
+    <mxCell id="comp_split_engine_hdr" value="" style="rounded=1;arcSize=8;fillColor=#6366f1;strokeColor=none;" vertex="1" parent="comp_split_engine">
+      <mxGeometry x="0" y="0" width="186" height="32" as="geometry" />
+    </mxCell>
+    <mxCell id="comp_split_engine_txt" value="&lt;span style=&apos;font-size:9px;color:#cbd5e1;letter-spacing:1px;&apos;&gt;&amp;laquo;component&amp;raquo; FINANCIAL MATH&lt;/span&gt;&lt;br/&gt;&lt;b style=&apos;font-size:12px;color:#ffffff;&apos;&gt;SplitAllocationEngine&lt;/b&gt;" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;html=1;" vertex="1" parent="comp_split_engine_hdr">
+      <mxGeometry x="0" y="0" width="186" height="32" as="geometry" />
+    </mxCell>
+    <mxCell id="comp_split_engine_body" value="&lt;div style=&apos;font-size:10px;color:#334155;line-height:1.4;&apos;&gt;&amp;bull; 20% Agency Cut Isolation&lt;br/&gt;&amp;bull; 80% Net Pool Proportioner&lt;br/&gt;&amp;bull; Strict Check: Σ Split = 100%&lt;br/&gt;&amp;bull; READY_TO_CLAIM Escrow Lock&lt;br/&gt;&lt;/div&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;spacingRight=6;html=1;" vertex="1" parent="comp_split_engine">
+      <mxGeometry x="0" y="34" width="186" height="80" as="geometry" />
+    </mxCell>
+    <mxCell id="comp_split_engine_intf" value="&lt;div style=&apos;font-size:9px;color:#64748b;border-top:1px solid #e2e8f0;padding-top:2px;&apos;&gt;&lt;b style=&apos;color:#059669;&apos;&gt;Prov:&lt;/b&gt; ISplitSettlementService&lt;br/&gt;&lt;b style=&apos;color:#d97706;&apos;&gt;Req:&lt;/b&gt; IPersistenceStore&lt;/div&gt;" style="text;strokeColor=none;fillColor=#f8fafc;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;rounded=1;arcSize=4;html=1;" vertex="1" parent="comp_split_engine">
+      <mxGeometry x="2" y="137" width="182" height="44" as="geometry" />
+    </mxCell>
+    <mxCell id="comp_prisma_orm" value="" style="rounded=1;arcSize=6;fillColor=#ffffff;strokeColor=#059669;strokeWidth=2;shadow=1;html=1;" vertex="1" parent="1">
+      <mxGeometry x="84" y="705" width="275" height="185" as="geometry" />
+    </mxCell>
+    <mxCell id="comp_prisma_orm_hdr" value="" style="rounded=1;arcSize=8;fillColor=#059669;strokeColor=none;" vertex="1" parent="comp_prisma_orm">
+      <mxGeometry x="0" y="0" width="275" height="32" as="geometry" />
+    </mxCell>
+    <mxCell id="comp_prisma_orm_txt" value="&lt;span style=&apos;font-size:9px;color:#cbd5e1;letter-spacing:1px;&apos;&gt;&amp;laquo;component&amp;raquo; DATA BROKER&lt;/span&gt;&lt;br/&gt;&lt;b style=&apos;font-size:12px;color:#ffffff;&apos;&gt;PrismaORMClient&lt;/b&gt;" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;html=1;" vertex="1" parent="comp_prisma_orm_hdr">
+      <mxGeometry x="0" y="0" width="275" height="32" as="geometry" />
+    </mxCell>
+    <mxCell id="comp_prisma_orm_body" value="&lt;div style=&apos;font-size:10px;color:#334155;line-height:1.4;&apos;&gt;&amp;bull; Type-Safe Model Client&lt;br/&gt;&amp;bull; PostgreSQL Connection Pool&lt;br/&gt;&amp;bull; Atomic $transaction Engine&lt;br/&gt;&amp;bull; Cascade Deletion Safeguards&lt;br/&gt;&lt;/div&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;spacingRight=6;html=1;" vertex="1" parent="comp_prisma_orm">
+      <mxGeometry x="0" y="34" width="275" height="80" as="geometry" />
+    </mxCell>
+    <mxCell id="comp_prisma_orm_intf" value="&lt;div style=&apos;font-size:9px;color:#64748b;border-top:1px solid #e2e8f0;padding-top:2px;&apos;&gt;&lt;b style=&apos;color:#059669;&apos;&gt;Prov:&lt;/b&gt; IPersistenceStore&lt;br/&gt;&lt;b style=&apos;color:#d97706;&apos;&gt;Req:&lt;/b&gt; ISQLDatabaseConnection&lt;/div&gt;" style="text;strokeColor=none;fillColor=#f8fafc;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;rounded=1;arcSize=4;html=1;" vertex="1" parent="comp_prisma_orm">
+      <mxGeometry x="2" y="137" width="271" height="44" as="geometry" />
+    </mxCell>
+    <mxCell id="comp_postgres_db" value="" style="rounded=1;arcSize=6;fillColor=#ffffff;strokeColor=#059669;strokeWidth=2;shadow=1;html=1;" vertex="1" parent="1">
+      <mxGeometry x="384" y="705" width="285" height="185" as="geometry" />
+    </mxCell>
+    <mxCell id="comp_postgres_db_hdr" value="" style="rounded=1;arcSize=8;fillColor=#059669;strokeColor=none;" vertex="1" parent="comp_postgres_db">
+      <mxGeometry x="0" y="0" width="285" height="32" as="geometry" />
+    </mxCell>
+    <mxCell id="comp_postgres_db_txt" value="&lt;span style=&apos;font-size:9px;color:#cbd5e1;letter-spacing:1px;&apos;&gt;&amp;laquo;component&amp;raquo; PRIMARY DATABASE&lt;/span&gt;&lt;br/&gt;&lt;b style=&apos;font-size:12px;color:#ffffff;&apos;&gt;PostgreSQLRelationalDB&lt;/b&gt;" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;html=1;" vertex="1" parent="comp_postgres_db_hdr">
+      <mxGeometry x="0" y="0" width="285" height="32" as="geometry" />
+    </mxCell>
+    <mxCell id="comp_postgres_db_body" value="&lt;div style=&apos;font-size:10px;color:#334155;line-height:1.4;&apos;&gt;&amp;bull; PostgreSQL 16+ Engine (:5432)&lt;br/&gt;&amp;bull; 18 Production Relational Tables&lt;br/&gt;&amp;bull; B-Tree Performance Indexes&lt;br/&gt;&amp;bull; Foreign Key Constraints&lt;br/&gt;&lt;/div&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;spacingRight=6;html=1;" vertex="1" parent="comp_postgres_db">
+      <mxGeometry x="0" y="34" width="285" height="80" as="geometry" />
+    </mxCell>
+    <mxCell id="comp_postgres_db_intf" value="&lt;div style=&apos;font-size:9px;color:#64748b;border-top:1px solid #e2e8f0;padding-top:2px;&apos;&gt;&lt;b style=&apos;color:#059669;&apos;&gt;Prov:&lt;/b&gt; ISQLDatabaseConnection&lt;br/&gt;&lt;b style=&apos;color:#d97706;&apos;&gt;Req:&lt;/b&gt; None&lt;/div&gt;" style="text;strokeColor=none;fillColor=#f8fafc;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;rounded=1;arcSize=4;html=1;" vertex="1" parent="comp_postgres_db">
+      <mxGeometry x="2" y="137" width="281" height="44" as="geometry" />
+    </mxCell>
+    <mxCell id="comp_blob_storage" value="" style="rounded=1;arcSize=6;fillColor=#ffffff;strokeColor=#059669;strokeWidth=2;shadow=1;html=1;" vertex="1" parent="1">
+      <mxGeometry x="694" y="705" width="280" height="185" as="geometry" />
+    </mxCell>
+    <mxCell id="comp_blob_storage_hdr" value="" style="rounded=1;arcSize=8;fillColor=#059669;strokeColor=none;" vertex="1" parent="comp_blob_storage">
+      <mxGeometry x="0" y="0" width="280" height="32" as="geometry" />
+    </mxCell>
+    <mxCell id="comp_blob_storage_txt" value="&lt;span style=&apos;font-size:9px;color:#cbd5e1;letter-spacing:1px;&apos;&gt;&amp;laquo;component&amp;raquo; FILE STORAGE&lt;/span&gt;&lt;br/&gt;&lt;b style=&apos;font-size:12px;color:#ffffff;&apos;&gt;MediaStorageProvider&lt;/b&gt;" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;html=1;" vertex="1" parent="comp_blob_storage_hdr">
+      <mxGeometry x="0" y="0" width="280" height="32" as="geometry" />
+    </mxCell>
+    <mxCell id="comp_blob_storage_body" value="&lt;div style=&apos;font-size:10px;color:#334155;line-height:1.4;&apos;&gt;&amp;bull; Local Path (/public/uploads)&lt;br/&gt;&amp;bull; WebP Compressed Blob Store&lt;br/&gt;&amp;bull; MIME &amp; Security Check&lt;br/&gt;&amp;bull; Static Cache-Control Engine&lt;br/&gt;&lt;/div&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;spacingRight=6;html=1;" vertex="1" parent="comp_blob_storage">
+      <mxGeometry x="0" y="34" width="280" height="80" as="geometry" />
+    </mxCell>
+    <mxCell id="comp_blob_storage_intf" value="&lt;div style=&apos;font-size:9px;color:#64748b;border-top:1px solid #e2e8f0;padding-top:2px;&apos;&gt;&lt;b style=&apos;color:#059669;&apos;&gt;Prov:&lt;/b&gt; IMediaStore&lt;br/&gt;&lt;b style=&apos;color:#d97706;&apos;&gt;Req:&lt;/b&gt; None&lt;/div&gt;" style="text;strokeColor=none;fillColor=#f8fafc;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;rounded=1;arcSize=4;html=1;" vertex="1" parent="comp_blob_storage">
+      <mxGeometry x="2" y="137" width="276" height="44" as="geometry" />
+    </mxCell>
+    <mxCell id="comp_gemini_api" value="" style="rounded=1;arcSize=6;fillColor=#ffffff;strokeColor=#d97706;strokeWidth=2;shadow=1;html=1;" vertex="1" parent="1">
+      <mxGeometry x="1045" y="705" width="250" height="185" as="geometry" />
+    </mxCell>
+    <mxCell id="comp_gemini_api_hdr" value="" style="rounded=1;arcSize=8;fillColor=#d97706;strokeColor=none;" vertex="1" parent="comp_gemini_api">
+      <mxGeometry x="0" y="0" width="250" height="32" as="geometry" />
+    </mxCell>
+    <mxCell id="comp_gemini_api_txt" value="&lt;span style=&apos;font-size:9px;color:#cbd5e1;letter-spacing:1px;&apos;&gt;&amp;laquo;component&amp;raquo; EXTERNAL COGNITION&lt;/span&gt;&lt;br/&gt;&lt;b style=&apos;font-size:12px;color:#ffffff;&apos;&gt;Gemini1.5AIProvider&lt;/b&gt;" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;html=1;" vertex="1" parent="comp_gemini_api_hdr">
+      <mxGeometry x="0" y="0" width="250" height="32" as="geometry" />
+    </mxCell>
+    <mxCell id="comp_gemini_api_body" value="&lt;div style=&apos;font-size:10px;color:#334155;line-height:1.4;&apos;&gt;&amp;bull; gemini-1.5-flash Endpoint&lt;br/&gt;&amp;bull; Generative Language REST API&lt;br/&gt;&amp;bull; Dynamic RAG Context Ingest&lt;br/&gt;&amp;bull; Server-Sent Events (SSE)&lt;br/&gt;&lt;/div&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;spacingRight=6;html=1;" vertex="1" parent="comp_gemini_api">
+      <mxGeometry x="0" y="34" width="250" height="80" as="geometry" />
+    </mxCell>
+    <mxCell id="comp_gemini_api_intf" value="&lt;div style=&apos;font-size:9px;color:#64748b;border-top:1px solid #e2e8f0;padding-top:2px;&apos;&gt;&lt;b style=&apos;color:#059669;&apos;&gt;Prov:&lt;/b&gt; IGeminiAPI&lt;br/&gt;&lt;b style=&apos;color:#d97706;&apos;&gt;Req:&lt;/b&gt; None&lt;/div&gt;" style="text;strokeColor=none;fillColor=#f8fafc;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;rounded=1;arcSize=4;html=1;" vertex="1" parent="comp_gemini_api">
+      <mxGeometry x="2" y="137" width="246" height="44" as="geometry" />
+    </mxCell>
+    <mxCell id="comp_cdn_smtp" value="" style="rounded=1;arcSize=6;fillColor=#ffffff;strokeColor=#d97706;strokeWidth=2;shadow=1;html=1;" vertex="1" parent="1">
+      <mxGeometry x="1320" y="705" width="250" height="185" as="geometry" />
+    </mxCell>
+    <mxCell id="comp_cdn_smtp_hdr" value="" style="rounded=1;arcSize=8;fillColor=#d97706;strokeColor=none;" vertex="1" parent="comp_cdn_smtp">
+      <mxGeometry x="0" y="0" width="250" height="32" as="geometry" />
+    </mxCell>
+    <mxCell id="comp_cdn_smtp_txt" value="&lt;span style=&apos;font-size:9px;color:#cbd5e1;letter-spacing:1px;&apos;&gt;&amp;laquo;component&amp;raquo; EXTERNAL INFRA&lt;/span&gt;&lt;br/&gt;&lt;b style=&apos;font-size:12px;color:#ffffff;&apos;&gt;CloudGatewayServices&lt;/b&gt;" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;html=1;" vertex="1" parent="comp_cdn_smtp_hdr">
+      <mxGeometry x="0" y="0" width="250" height="32" as="geometry" />
+    </mxCell>
+    <mxCell id="comp_cdn_smtp_body" value="&lt;div style=&apos;font-size:10px;color:#334155;line-height:1.4;&apos;&gt;&amp;bull; Cloudflare R2 / S3 CDN Fallback&lt;br/&gt;&amp;bull; Resend SMTP Email Engine&lt;br/&gt;&amp;bull; Edge CDN Geodistribution&lt;br/&gt;&amp;bull; Webhook Event Relay&lt;br/&gt;&lt;/div&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;spacingRight=6;html=1;" vertex="1" parent="comp_cdn_smtp">
+      <mxGeometry x="0" y="34" width="250" height="80" as="geometry" />
+    </mxCell>
+    <mxCell id="comp_cdn_smtp_intf" value="&lt;div style=&apos;font-size:9px;color:#64748b;border-top:1px solid #e2e8f0;padding-top:2px;&apos;&gt;&lt;b style=&apos;color:#059669;&apos;&gt;Prov:&lt;/b&gt; INotificationService, ICDNProvider&lt;br/&gt;&lt;b style=&apos;color:#d97706;&apos;&gt;Req:&lt;/b&gt; None&lt;/div&gt;" style="text;strokeColor=none;fillColor=#f8fafc;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;rounded=1;arcSize=4;html=1;" vertex="1" parent="comp_cdn_smtp">
+      <mxGeometry x="2" y="137" width="246" height="44" as="geometry" />
+    </mxCell>
+    <mxCell id="c_roster_auth" value="«use» IAuthSession" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0284c7;strokeWidth=2;fontColor=#0284c7;fontSize=9;fontStyle=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="comp_roster" target="comp_auth_guardian">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="c_chat_rag" value="«use» IRAGConcierge" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0284c7;strokeWidth=2;fontColor=#0284c7;fontSize=9;fontStyle=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="comp_floating_chat" target="comp_rag_engine">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="c_booking_val" value="«use» IValidation" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0284c7;strokeWidth=2;fontColor=#0284c7;fontSize=9;fontStyle=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="comp_booking_card" target="comp_validation_mod">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="c_cal_tag" value="«use» ITaggingParser" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0284c7;strokeWidth=2;fontColor=#0284c7;fontSize=9;fontStyle=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="comp_master_calendar" target="comp_tagging_parser">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="c_rep_upload" value="«use» IUploadProof" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0284c7;strokeWidth=2;fontColor=#0284c7;fontSize=9;fontStyle=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="comp_report_reviewer" target="comp_upload_engine">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="c_calc_split" value="«use» ISplitSettlement" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0284c7;strokeWidth=2;fontColor=#0284c7;fontSize=9;fontStyle=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="comp_tf_calculator" target="comp_split_engine">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="c_auth_prisma" value="«verify»" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#6366f1;strokeWidth=2;fontColor=#6366f1;fontSize=9;fontStyle=1;dashed=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.3;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="comp_auth_guardian" target="comp_prisma_orm">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="c_rag_prisma" value="«query»" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#6366f1;strokeWidth=2;fontColor=#6366f1;fontSize=9;fontStyle=1;dashed=1;exitX=0.3;exitY=1;exitDx=0;exitDy=0;entryX=0.7;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="comp_rag_engine" target="comp_prisma_orm">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="c_val_prisma" value="«lock slot»" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#6366f1;strokeWidth=2;fontColor=#6366f1;fontSize=9;fontStyle=1;dashed=1;exitX=0.2;exitY=1;exitDx=0;exitDy=0;entryX=0.9;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="comp_validation_mod" target="comp_prisma_orm">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="c_tag_prisma" value="«save event»" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#6366f1;strokeWidth=2;fontColor=#6366f1;fontSize=9;fontStyle=1;dashed=1;exitX=0.2;exitY=1;exitDx=0;exitDy=0;entryX=0.95;entryY=0.2;entryDx=0;entryDy=0;" edge="1" parent="1" source="comp_tagging_parser" target="comp_prisma_orm">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="c_split_prisma" value="«transact ledger»" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#6366f1;strokeWidth=2;fontColor=#6366f1;fontSize=9;fontStyle=1;dashed=1;exitX=0.2;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="comp_split_engine" target="comp_prisma_orm">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="c_upload_blob" value="«write WebP»" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#6366f1;strokeWidth=2;fontColor=#6366f1;fontSize=9;fontStyle=1;exitX=0.3;exitY=1;exitDx=0;exitDy=0;entryX=0.7;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="comp_upload_engine" target="comp_blob_storage">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="c_upload_cdn" value="«sync CDN»" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#6366f1;strokeWidth=2;fontColor=#6366f1;fontSize=9;fontStyle=1;dashed=1;exitX=0.8;exitY=1;exitDx=0;exitDy=0;entryX=0.3;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="comp_upload_engine" target="comp_cdn_smtp">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="c_rag_gemini" value="HTTPS / TLS 1.3 Streaming" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#d97706;strokeWidth=2;fontColor=#d97706;fontSize=9;fontStyle=1;exitX=0.8;exitY=1;exitDx=0;exitDy=0;entryX=0.3;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="comp_rag_engine" target="comp_gemini_api">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="c_tag_smtp" value="«dispatch alerts»" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#d97706;strokeWidth=2;fontColor=#d97706;fontSize=9;fontStyle=1;dashed=1;exitX=0.7;exitY=1;exitDx=0;exitDy=0;entryX=0.7;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="comp_tagging_parser" target="comp_cdn_smtp">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="c_prisma_postgres" value="TCP/IP :5432 Pool" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#059669;strokeWidth=2;fontColor=#059669;fontSize=9;fontStyle=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="comp_prisma_orm" target="comp_postgres_db">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="ftr_bg" value="" style="rounded=1;arcSize=4;fillColor=#0f172a;strokeColor=#1e293b;shadow=1;" vertex="1" parent="1">
+      <mxGeometry x="60" y="935" width="1534" height="65" as="geometry" />
+    </mxCell>
+    <mxCell id="ftr_txt" value="&lt;b style=&apos;color:#38bdf8;font-size:12px;&apos;&gt;UML COMPONENT DESIGN GUARANTEES:&lt;/b&gt; &lt;span style=&apos;color:#cbd5e1;font-size:11px;&apos;&gt;&amp;bull; &lt;b&gt;Strict Layer Separation&lt;/b&gt;: Presentation organisms communicate exclusively through Server Actions &amp;amp; Route Handlers &amp;bull; &lt;b&gt;End-to-End Type Safety&lt;/b&gt;: Enforced via TypeScript and Prisma ORM Client &amp;bull; &lt;b&gt;Transactional Integrity&lt;/b&gt;: Escrow settlements and concurrent date slot locks execute in atomic PostgreSQL transactions &amp;bull; &lt;b&gt;Graceful Fallback&lt;/b&gt;: Multi-worker media pipeline falls back across local WebP, direct API, and cloud CDN storage.&lt;/span&gt;" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=16;spacingRight=16;whiteSpace=wrap;" vertex="1" parent="ftr_bg">
+      <mxGeometry x="0" y="0" width="1534" height="65" as="geometry" />
+    </mxCell>
+  </root>
+</mxGraphModel>
+  </diagram>
+</mxfile>

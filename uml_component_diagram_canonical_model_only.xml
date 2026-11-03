@@ -1,0 +1,40 @@
+<mxGraphModel dx="1200" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1140" pageHeight="450" background="#ffffff">
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+    <mxCell id="p1_c1" value="&lt;p style=&quot;margin:0px;text-align:center;&quot;&gt;&lt;span style=&quot;font-size:11px;&quot;&gt;&amp;laquo;component&amp;raquo;&lt;/span&gt;&lt;br&gt;&lt;b style=&quot;font-size:13px;&quot;&gt;Presentation Component&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;color:#475569;&quot;&gt;(Client UI Layer / Next.js)&lt;/span&gt;&lt;/p&gt;" style="shape=component;whiteSpace=wrap;html=1;rounded=0;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;verticalAlign=middle;align=center;" vertex="1" parent="1">
+      <mxGeometry x="60" y="110" width="220" height="120" as="geometry" />
+    </mxCell>
+    <mxCell id="p1_c2" value="&lt;p style=&quot;margin:0px;text-align:center;&quot;&gt;&lt;span style=&quot;font-size:11px;&quot;&gt;&amp;laquo;component&amp;raquo;&lt;/span&gt;&lt;br&gt;&lt;b style=&quot;font-size:13px;&quot;&gt;Business Logic Component&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;color:#475569;&quot;&gt;(Application Services Layer)&lt;/span&gt;&lt;/p&gt;" style="shape=component;whiteSpace=wrap;html=1;rounded=0;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;verticalAlign=middle;align=center;" vertex="1" parent="1">
+      <mxGeometry x="460" y="110" width="220" height="120" as="geometry" />
+    </mxCell>
+    <mxCell id="p1_c3" value="&lt;p style=&quot;margin:0px;text-align:center;&quot;&gt;&lt;span style=&quot;font-size:11px;&quot;&gt;&amp;laquo;component&amp;raquo;&lt;/span&gt;&lt;br&gt;&lt;b style=&quot;font-size:13px;&quot;&gt;Persistence Component&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;color:#475569;&quot;&gt;(Data Access &amp;amp; Storage Layer)&lt;/span&gt;&lt;/p&gt;" style="shape=component;whiteSpace=wrap;html=1;rounded=0;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;verticalAlign=middle;align=center;" vertex="1" parent="1">
+      <mxGeometry x="860" y="110" width="220" height="120" as="geometry" />
+    </mxCell>
+    <mxCell id="p1_line_c1_ball" value="" style="endArrow=none;html=1;strokeColor=#000000;strokeWidth=1.5;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="p1_c1" target="p1_ball1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="p1_ball1" value="" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;" vertex="1" parent="1">
+      <mxGeometry x="352" y="163" width="14" height="14" as="geometry" />
+    </mxCell>
+    <mxCell id="p1_line_socket1_c2" value="REST API" style="startArrow=halfCircle;startFill=0;startSize=9;endArrow=none;html=1;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontSize=11;fontStyle=0;labelPosition=center;verticalLabelPosition=top;align=center;verticalAlign=bottom;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" target="p1_c2">
+      <mxGeometry x="-0.15" y="-2" relative="1" as="geometry">
+        <mxPoint x="360" y="170" as="sourcePoint" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="p1_line_c2_ball" value="" style="endArrow=none;html=1;strokeColor=#000000;strokeWidth=1.5;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="p1_c2" target="p1_ball2">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="p1_ball2" value="" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;" vertex="1" parent="1">
+      <mxGeometry x="752" y="163" width="14" height="14" as="geometry" />
+    </mxCell>
+    <mxCell id="p1_line_socket2_c3" value="Data Access" style="startArrow=halfCircle;startFill=0;startSize=9;endArrow=classic;endFill=1;html=1;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontSize=11;fontStyle=0;labelPosition=center;verticalLabelPosition=top;align=center;verticalAlign=bottom;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" target="p1_c3">
+      <mxGeometry x="-0.15" y="-2" relative="1" as="geometry">
+        <mxPoint x="760" y="170" as="sourcePoint" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="p1_caption" value="Figure 10. UML Component Diagram" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=17;fontStyle=2;fontColor=#000000;fontFamily=Times New Roman,Arial,sans-serif;" vertex="1" parent="1">
+      <mxGeometry x="60" y="290" width="1020" height="40" as="geometry" />
+    </mxCell>
+  </root>
+</mxGraphModel>

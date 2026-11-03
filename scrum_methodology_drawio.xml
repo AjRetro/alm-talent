@@ -1,0 +1,143 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="AgileScrumMethodology" name="Agile Scrum SDLC Methodology">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Title Header -->
+        <mxCell id="title" value="ALM T.A.L.E.N.T. — Agile Scrum SDLC Framework" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=22;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="84" y="20" width="1000" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="Iterative 14-Week Development Cadence &amp; Continuous Value Delivery Engine" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=13;fontColor=#64748B;" vertex="1" parent="1">
+          <mxGeometry x="84" y="55" width="1000" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- Phase 1: Product Backlog Refinement -->
+        <mxCell id="box_backlog" value="&lt;b&gt;1. PRODUCT BACKLOG REFINEMENT&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#B45309&quot; style=&quot;font-size: 11px;&quot;&gt;(Requirements Elicitation &amp;amp; Business Value Prioritization)&lt;/font&gt;" style="swimlane;whiteSpace=wrap;html=1;fillColor=#FFFBEB;strokeColor=#F59E0B;strokeWidth=2;fontColor=#78350F;fontSize=13;startSize=45;rounded=1;arcSize=10;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="84" y="100" width="280" height="420" as="geometry" />
+        </mxCell>
+
+        <mxCell id="item_bl_1" value="&lt;b&gt;Stakeholder Elicitation&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 11px; color: #475569;&quot;&gt;Interviews with ALM Executives, Booking Managers &amp;amp; Talents&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#FDE68A;strokeWidth=1.5;align=left;spacingLeft=10;spacingRight=8;" vertex="1" parent="box_backlog">
+          <mxGeometry x="15" y="55" width="250" height="48" as="geometry" />
+        </mxCell>
+
+        <mxCell id="item_bl_2" value="&lt;b&gt;Epics &amp;amp; User Stories&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 11px; color: #475569;&quot;&gt;Persona requirements formulated with strict Acceptance Criteria&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#FDE68A;strokeWidth=1.5;align=left;spacingLeft=10;spacingRight=8;" vertex="1" parent="box_backlog">
+          <mxGeometry x="15" y="112" width="250" height="48" as="geometry" />
+        </mxCell>
+
+        <mxCell id="item_bl_3" value="&lt;b&gt;Prioritized Sprint Backlog&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 11px; color: #475569;&quot;&gt;&amp;bull; Sprint 1: Client Storefront &amp;amp; AI&lt;br&gt;&amp;bull; Sprint 2: Master Calendar &amp;amp; Tags&lt;br&gt;&amp;bull; Sprint 3: Deliverables &amp;amp; TF Calc&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#FDE68A;strokeWidth=1.5;align=left;spacingLeft=10;spacingRight=8;" vertex="1" parent="box_backlog">
+          <mxGeometry x="15" y="170" width="250" height="75" as="geometry" />
+        </mxCell>
+
+        <mxCell id="item_bl_4" value="&lt;b&gt;Definition of Done (DoD)&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 11px; color: #475569;&quot;&gt;Zero TypeScript errors, 100% split validation &amp;amp; responsive layout&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#FDE68A;strokeWidth=1.5;align=left;spacingLeft=10;spacingRight=8;" vertex="1" parent="box_backlog">
+          <mxGeometry x="15" y="255" width="250" height="48" as="geometry" />
+        </mxCell>
+
+        <mxCell id="item_bl_5" value="&lt;b&gt;Sprint Planning Session&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 11px; color: #475569;&quot;&gt;Task allocation &amp;amp; architectural blueprint alignment&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=1.5;fontColor=#92400E;align=center;verticalAlign=middle;" vertex="1" parent="box_backlog">
+          <mxGeometry x="15" y="315" width="250" height="42" as="geometry" />
+        </mxCell>
+
+        <!-- Phase 2: The Core Sprint Cycle Container -->
+        <mxCell id="box_sprint" value="&lt;b&gt;2. CORE SPRINT CYCLE (2-WEEK ITERATIVE CADENCE)&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#1D4ED8&quot; style=&quot;font-size: 11px;&quot;&gt;(Iterative Implementation, Peer Review &amp;amp; Verification)&lt;/font&gt;" style="swimlane;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=2;fontColor=#1E3A8A;fontSize=13;startSize=45;rounded=1;arcSize=10;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="414" y="100" width="410" height="420" as="geometry" />
+        </mxCell>
+
+        <!-- Sprint Cycle Sub-Cards -->
+        <mxCell id="sp_step_1" value="&lt;b&gt;Sprint Execution &amp;amp; Coding&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 11px; color: #475569;&quot;&gt;Next.js App Router, Tailwind UI &amp;amp; Prisma ORM schema mutations&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#93C5FD;strokeWidth=1.5;align=center;verticalAlign=middle;" vertex="1" parent="box_sprint">
+          <mxGeometry x="25" y="60" width="360" height="48" as="geometry" />
+        </mxCell>
+
+        <mxCell id="sp_step_2" value="&lt;b&gt;Daily Standup &amp;amp; Progress Sync&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 11px; color: #475569;&quot;&gt;Identify blockers, sync API contracts &amp;amp; rebalance workloads&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#93C5FD;strokeWidth=1.5;align=center;verticalAlign=middle;" vertex="1" parent="box_sprint">
+          <mxGeometry x="25" y="130" width="360" height="48" as="geometry" />
+        </mxCell>
+
+        <mxCell id="sp_step_3" value="&lt;b&gt;Black-Box Testing &amp;amp; Stress Checks&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 11px; color: #475569;&quot;&gt;Test schedule overlap collisions &amp;amp; non-100% financial splits&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#93C5FD;strokeWidth=1.5;align=center;verticalAlign=middle;" vertex="1" parent="box_sprint">
+          <mxGeometry x="25" y="200" width="360" height="48" as="geometry" />
+        </mxCell>
+
+        <mxCell id="sp_step_4" value="&lt;b&gt;Sprint Review &amp;amp; Stakeholder Demo&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 11px; color: #475569;&quot;&gt;Live demo to ALM management &amp;amp; formal SUS usability feedback&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#93C5FD;strokeWidth=1.5;align=center;verticalAlign=middle;" vertex="1" parent="box_sprint">
+          <mxGeometry x="25" y="270" width="360" height="48" as="geometry" />
+        </mxCell>
+
+        <mxCell id="sp_step_5" value="&lt;b&gt;Sprint Retrospective&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 11px; color: #475569;&quot;&gt;Evaluate sprint velocity, inspect bottlenecks &amp;amp; tune process&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;strokeWidth=1.5;fontColor=#1E40AF;align=center;verticalAlign=middle;" vertex="1" parent="box_sprint">
+          <mxGeometry x="25" y="340" width="360" height="48" as="geometry" />
+        </mxCell>
+
+        <!-- Phase 3: Potentially Shippable Increment Container -->
+        <mxCell id="box_output" value="&lt;b&gt;3. SHIPPABLE INCREMENT&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#047857&quot; style=&quot;font-size: 11px;&quot;&gt;(Verified Working Software &amp;amp; Milestones)&lt;/font&gt;" style="swimlane;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=2;fontColor=#064E3B;fontSize=13;startSize=45;rounded=1;arcSize=10;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="874" y="100" width="280" height="420" as="geometry" />
+        </mxCell>
+
+        <mxCell id="item_out_1" value="&lt;b&gt;Sprint 1 Increment&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 11px; color: #475569;&quot;&gt;Live Public Roster, AI Concierge 3-Step Intake &amp;amp; Client Auth&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#A7F3D0;strokeWidth=1.5;align=left;spacingLeft=10;spacingRight=8;" vertex="1" parent="box_output">
+          <mxGeometry x="15" y="55" width="250" height="48" as="geometry" />
+        </mxCell>
+
+        <mxCell id="item_out_2" value="&lt;b&gt;Sprint 2 Increment&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 11px; color: #475569;&quot;&gt;Master Calendar, Universal Drafter, Conflict Check &amp;amp; Tags (@role)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#A7F3D0;strokeWidth=1.5;align=left;spacingLeft=10;spacingRight=8;" vertex="1" parent="box_output">
+          <mxGeometry x="15" y="112" width="250" height="48" as="geometry" />
+        </mxCell>
+
+        <mxCell id="item_out_3" value="&lt;b&gt;Sprint 3 Increment&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 11px; color: #475569;&quot;&gt;Dual Deliverable Pipeline, Report Lightbox &amp;amp; 100% TF Calculator&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#A7F3D0;strokeWidth=1.5;align=left;spacingLeft=10;spacingRight=8;" vertex="1" parent="box_output">
+          <mxGeometry x="15" y="170" width="250" height="48" as="geometry" />
+        </mxCell>
+
+        <mxCell id="item_out_4" value="&lt;b&gt;End-to-End System Release&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 11px; color: #475569;&quot;&gt;Hardened production build (next build), verified SUS &amp;ge; 80&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#A7F3D0;strokeWidth=1.5;align=left;spacingLeft=10;spacingRight=8;" vertex="1" parent="box_output">
+          <mxGeometry x="15" y="228" width="250" height="48" as="geometry" />
+        </mxCell>
+
+        <mxCell id="item_out_5" value="&lt;b&gt;Final Oral Defense &amp;amp; Handover&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 11px; color: #475569;&quot;&gt;Hardbound documentation, live demonstration &amp;amp; agency sign-off&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#059669;strokeWidth=1.5;fontColor=#065F46;align=center;verticalAlign=middle;" vertex="1" parent="box_output">
+          <mxGeometry x="15" y="315" width="250" height="42" as="geometry" />
+        </mxCell>
+
+        <!-- Connectors -->
+        <!-- Backlog to Sprint Execution -->
+        <mxCell id="edge_bl_to_sprint" value="Sprint Backlog" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#D97706;strokeWidth=2;fontColor=#92400E;fontSize=11;fontStyle=1;" edge="1" parent="1" source="item_bl_5" target="sp_step_1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="385" y="436" />
+              <mxPoint x="385" y="184" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Internal Sprint Flow -->
+        <mxCell id="edge_sp1_sp2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563EB;strokeWidth=2;" edge="1" parent="box_sprint" source="sp_step_1" target="sp_step_2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="edge_sp2_sp3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563EB;strokeWidth=2;" edge="1" parent="box_sprint" source="sp_step_2" target="sp_step_3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="edge_sp3_sp4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563EB;strokeWidth=2;" edge="1" parent="box_sprint" source="sp_step_3" target="sp_step_4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="edge_sp4_sp5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563EB;strokeWidth=2;" edge="1" parent="box_sprint" source="sp_step_4" target="sp_step_5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Sprint Review to Shippable Increment -->
+        <mxCell id="edge_sprint_to_output" value="Shippable Feature Release" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#059669;strokeWidth=2;fontColor=#065F46;fontSize=11;fontStyle=1;" edge="1" parent="1" source="sp_step_4" target="item_out_4">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="850" y="394" />
+              <mxPoint x="850" y="352" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Feedback: Sprint Retrospective back to Product Backlog / Sprint Planning -->
+        <mxCell id="edge_retro_feedback" value="Sprint Retrospective Tuning &amp;amp; Backlog Re-prioritization" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=1;entryDx=0;entryDy=0;strokeColor=#7C3AED;strokeWidth=2;strokeDasharray=5 5;fontColor=#6D28D9;fontSize=11;fontStyle=1;" edge="1" parent="1" source="sp_step_5" target="box_backlog">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="619" y="550" />
+              <mxPoint x="224" y="550" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
