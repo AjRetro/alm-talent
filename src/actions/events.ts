@@ -3,6 +3,7 @@
 
 import prisma from "@/lib/prisma"; 
 import { revalidatePath } from "next/cache";
+import { matchTalentCategoryToRole } from "@/lib/event-constants";
 
 export async function getEvents(month: number, year: number) {
   try {
@@ -21,7 +22,17 @@ export async function getEvents(month: number, year: number) {
           include: { talent: { include: { user: true } } }
         },
         tags: true, 
-        creator: { select: { name: true } } // <-- ADDED: Fetches the creator's name
+        creator: { select: { id: true, name: true, role: true } },
+        bids: {
+          include: {
+            talent: {
+              include: {
+                user: true
+              }
+            }
+          },
+          orderBy: { createdAt: "desc" }
+        }
       },
       orderBy: { date: 'asc' }
     });
@@ -37,7 +48,19 @@ export async function getSystemTalents() {
   try {
     const users = await prisma.user.findMany({
       where: { role: "TALENT" },
-      select: { id: true, name: true, image: true }
+      select: {
+        id: true,
+        name: true,
+        image: true,
+        talentProfile: {
+          select: {
+            id: true,
+            category: true,
+            baseRate: true,
+            rating: true
+          }
+        }
+      }
     });
     return { success: true, data: users };
   } catch (error) {
@@ -50,6 +73,14 @@ export async function createEvent(formData: any, creatorId: string) {
   try {
     const startDateTime = new Date(`${formData.startDate}T${formData.startTime}`);
     
+    // 1. Check if creator is a registered TALENT
+    const creatorUser = await prisma.user.findUnique({
+      where: { id: creatorId },
+      include: { talentProfile: true }
+    });
+    const isTalentDrafter = creatorUser?.role === "TALENT" || !!creatorUser?.talentProfile;
+
+    // 2. Format bookings for direct tags
     const directTags = formData.tags.filter((t: any) => t.type === "direct");
     const formattedBookings = await Promise.all(directTags.map(async (t: any) => {
       let talentProfile = await prisma.talent.findUnique({ where: { userId: t.id } });
@@ -66,12 +97,28 @@ export async function createEvent(formData: any, creatorId: string) {
       };
     }));
 
+    // 3. AUTO-INCLUDE DRAFTER IF AND ONLY IF THEY ARE A TALENT
+    if (isTalentDrafter && creatorUser?.talentProfile) {
+      const drafterTalentId = creatorUser.talentProfile.id;
+      const alreadyIncluded = formattedBookings.some(b => b.talentId === drafterTalentId);
+      if (!alreadyIncluded) {
+        formattedBookings.unshift({
+          talentId: drafterTalentId,
+          clientId: creatorId,
+          date: startDateTime,
+          status: "CONFIRMED"
+        });
+      }
+    }
+
+    const hasRoleTags = formData.tags.some((t: any) => t.type === "role");
+
     const newEvent = await prisma.event.create({
       data: {
         name: formData.name,
         location: formData.location,
         date: startDateTime,
-        status: formData.tags.some((t: any) => t.type === "role") ? "ROLE_BIDDING" : "CONFIRMED", 
+        status: hasRoleTags ? "ROLE_BIDDING" : "CONFIRMED", 
         createdBy: creatorId, 
         bookings: { create: formattedBookings },
         tags: {
@@ -90,7 +137,59 @@ export async function createEvent(formData: any, creatorId: string) {
       });
     }
 
+    // 4. DISPATCH DIRECT NOTIFICATIONS TO TAGGED TALENTS (zero accept/reject required)
+    const formattedDate = startDateTime.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+    await Promise.all(directTags.map(async (t: any) => {
+      if (t.id === creatorId) return;
+      try {
+        await prisma.notification.create({
+          data: {
+            userId: t.id,
+            title: `Assigned to Event: ${formData.name}`,
+            message: `${creatorUser?.name || "The organizer"} added you to ${formData.name} on ${formattedDate}${formData.location ? ` at ${formData.location}` : ""}.`,
+            type: "EVENT_DIRECT_TAG",
+            link: `/talent/calendar?eventId=${newEvent.id}`,
+          }
+        });
+      } catch (err) {
+        console.warn("Could not dispatch direct tag notification:", err);
+      }
+    }));
+
+    // 5. DISPATCH ROLE BROADCAST NOTIFICATIONS
+    const roleTags = formData.tags.filter((t: any) => t.type === "role");
+    if (roleTags.length > 0) {
+      try {
+        const allTalents = await prisma.talent.findMany({
+          include: { user: true }
+        });
+
+        for (const roleTag of roleTags) {
+          const roleValue = roleTag.value;
+          const matchingTalents = allTalents.filter(talent => 
+            matchTalentCategoryToRole(roleValue, talent.category)
+          );
+
+          for (const match of matchingTalents) {
+            if (match.userId === creatorId) continue;
+            await prisma.notification.create({
+              data: {
+                userId: match.userId,
+                title: `Casting Call: Finding ${roleValue} for ${formData.name}`,
+                message: `${creatorUser?.name || "An organizer"} is looking for a ${roleValue} on ${formattedDate}${formData.location ? ` at ${formData.location}` : ""}. Tap to show interest!`,
+                type: "ROLE_BROADCAST",
+                link: `/talent/calendar?biddingEventId=${newEvent.id}`,
+              }
+            });
+          }
+        }
+      } catch (err) {
+        console.warn("Could not broadcast role notifications:", err);
+      }
+    }
+
     revalidatePath("/admin/events");
+    revalidatePath("/talent/calendar");
     return { success: true, data: newEvent };
   } catch (error) {
     console.error("Error creating event:", error);
@@ -109,6 +208,7 @@ export async function deleteEvent(eventId: string, userId: string, userRole: str
 
     await prisma.event.delete({ where: { id: eventId } });
     revalidatePath("/admin/events");
+    revalidatePath("/talent/calendar");
     return { success: true };
   } catch (error) {
     console.error("Error deleting event:", error);
@@ -118,7 +218,10 @@ export async function deleteEvent(eventId: string, userId: string, userRole: str
 
 export async function updateEvent(eventId: string, formData: any, userId: string, userRole: string) {
   try {
-    const event = await prisma.event.findUnique({ where: { id: eventId } });
+    const event = await prisma.event.findUnique({
+      where: { id: eventId },
+      include: { creator: { include: { talentProfile: true } } }
+    });
     if (!event) return { success: false, error: "Event not found." };
 
     if (event.createdBy !== userId && userRole !== "CEO") {
@@ -134,6 +237,22 @@ export async function updateEvent(eventId: string, formData: any, userId: string
       return { talentId: talentProfile.id, clientId: userId, date: startDateTime, status: "CONFIRMED" };
     }));
 
+    // Check if original creator was a talent; if so, preserve them
+    const originalCreatorIsTalent = event.creator?.role === "TALENT" || !!event.creator?.talentProfile;
+    if (originalCreatorIsTalent && event.creator?.talentProfile) {
+      const drafterTalentId = event.creator.talentProfile.id;
+      if (!formattedBookings.some(b => b.talentId === drafterTalentId)) {
+        formattedBookings.unshift({
+          talentId: drafterTalentId,
+          clientId: event.createdBy,
+          date: startDateTime,
+          status: "CONFIRMED"
+        });
+      }
+    }
+
+    const hasRoleTags = formData.tags.some((t: any) => t.type === "role");
+
     await prisma.$transaction([
       prisma.booking.deleteMany({ where: { eventId } }),
       prisma.eventTag.deleteMany({ where: { eventId } }),
@@ -143,7 +262,7 @@ export async function updateEvent(eventId: string, formData: any, userId: string
           name: formData.name,
           location: formData.location,
           date: startDateTime,
-          status: formData.tags.some((t: any) => t.type === "role") ? "ROLE_BIDDING" : "CONFIRMED",
+          status: hasRoleTags ? "ROLE_BIDDING" : "CONFIRMED",
           bookings: { create: formattedBookings },
           tags: {
             create: formData.tags.filter((t: any) => t.type === "role").map((t: any) => ({
@@ -156,9 +275,172 @@ export async function updateEvent(eventId: string, formData: any, userId: string
     ]);
 
     revalidatePath("/admin/events");
+    revalidatePath("/talent/calendar");
     return { success: true };
   } catch (error) {
     console.error("Error updating event:", error);
     return { success: false, error: "Failed to update event." };
+  }
+}
+
+/**
+ * Talent expresses interest in an event with open role tags
+ */
+export async function showInterestInEvent(eventId: string, talentId: string, role: string) {
+  try {
+    const event = await prisma.event.findUnique({
+      where: { id: eventId },
+      include: { creator: true }
+    });
+    if (!event) return { success: false, error: "Event not found" };
+
+    const talent = await prisma.talent.findUnique({
+      where: { id: talentId },
+      include: { user: true }
+    });
+    if (!talent) return { success: false, error: "Talent profile not found" };
+
+    // Check if bid already exists
+    const existingBid = await prisma.bid.findFirst({
+      where: { eventId, talentId }
+    });
+
+    if (existingBid) {
+      if (existingBid.status === "PENDING") {
+        return { success: true, message: "Interest already submitted!" };
+      }
+      // Re-activate if previously rejected
+      await prisma.bid.update({
+        where: { id: existingBid.id },
+        data: { status: "PENDING", role }
+      });
+    } else {
+      await prisma.bid.create({
+        data: {
+          eventId,
+          talentId,
+          role,
+          status: "PENDING"
+        }
+      });
+    }
+
+    // Notify event creator
+    if (event.createdBy && event.createdBy !== talent.userId) {
+      await prisma.notification.create({
+        data: {
+          userId: event.createdBy,
+          title: `${talent.user.name} applied for ${event.name}`,
+          message: `${talent.user.name} showed interest in joining ${event.name} as ${role}. Tap to review and accept/decline.`,
+          type: "BID_INTEREST",
+          link: `/talent/calendar?eventId=${eventId}`,
+        }
+      });
+    }
+
+    revalidatePath("/talent/calendar");
+    revalidatePath("/admin/events");
+    return { success: true, message: "Interest submitted! The organizer has been notified." };
+  } catch (error: any) {
+    console.error("Error submitting interest:", error);
+    return { success: false, error: error?.message || "Failed to show interest" };
+  }
+}
+
+/**
+ * Event creator accepts an interested talent's bid
+ */
+export async function acceptTalentBid(bidId: string, eventId: string) {
+  try {
+    const bid = await prisma.bid.findUnique({
+      where: { id: bidId },
+      include: { talent: { include: { user: true } }, event: true }
+    });
+    if (!bid) return { success: false, error: "Bid not found" };
+
+    const event = bid.event;
+
+    // 1. Mark bid as ACCEPTED
+    await prisma.bid.update({
+      where: { id: bidId },
+      data: { status: "ACCEPTED" }
+    });
+
+    // 2. Create confirmed Booking for the talent
+    const existingBooking = await prisma.booking.findFirst({
+      where: { eventId, talentId: bid.talentId }
+    });
+
+    if (!existingBooking) {
+      await prisma.booking.create({
+        data: {
+          eventId,
+          talentId: bid.talentId,
+          clientId: event.createdBy,
+          date: event.date,
+          status: "CONFIRMED"
+        }
+      });
+    }
+
+    // 3. Mark event as CONFIRMED if all bids are reviewed or role filled
+    await prisma.event.update({
+      where: { id: eventId },
+      data: { status: "CONFIRMED" }
+    });
+
+    // 4. Notify accepted talent
+    await prisma.notification.create({
+      data: {
+        userId: bid.talent.userId,
+        title: `You're Confirmed for ${event.name}! 🎉`,
+        message: `Your application for ${event.name} as ${bid.role} was accepted. You are now officially booked!`,
+        type: "BID_ACCEPTED",
+        link: `/talent/calendar?eventId=${eventId}`,
+      }
+    });
+
+    revalidatePath("/talent/calendar");
+    revalidatePath("/admin/events");
+    return { success: true, message: `${bid.talent.user.name} has been confirmed for the event!` };
+  } catch (error: any) {
+    console.error("Error accepting talent bid:", error);
+    return { success: false, error: error?.message || "Failed to accept talent" };
+  }
+}
+
+/**
+ * Event creator rejects an interested talent's bid
+ */
+export async function rejectTalentBid(bidId: string) {
+  try {
+    const bid = await prisma.bid.findUnique({
+      where: { id: bidId },
+      include: { talent: { include: { user: true } }, event: true }
+    });
+    if (!bid) return { success: false, error: "Bid not found" };
+
+    await prisma.bid.update({
+      where: { id: bidId },
+      data: { status: "REJECTED" }
+    });
+
+    // Notify talent
+    await prisma.notification.create({
+      data: {
+        userId: bid.talent.userId,
+        title: `Update regarding ${bid.event.name}`,
+        message: `Thank you for showing interest in ${bid.event.name}. Another talent was selected for the ${bid.role} role.`,
+        type: "BID_REJECTED",
+        link: `/talent/calendar`,
+      }
+    });
+
+    revalidatePath("/talent/calendar");
+    revalidatePath("/admin/events");
+    return { success: true, message: "Applicant declined." };
+  } catch (error: any) {
+    console.error("Error rejecting bid:", error);
+    return { success: false, error: error?.message || "Failed to decline applicant" };
   }
 }

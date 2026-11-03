@@ -125,12 +125,45 @@ export async function getTalentDashboardData(userId?: string) {
     // =========================================================
     const tasks: {
       id: string;
-      category: "TO UPLOAD" | "REVISION" | "VENUE PICKUP" | "CHAT REQUEST" | "PORTFOLIO";
+      category: string;
       title: string;
       desc: string;
       urgent: boolean;
       href: string;
     }[] = [];
+
+    // Query Live System Notifications
+    if (userId) {
+      try {
+        const liveNotifs = await prisma.notification.findMany({
+          where: { userId, read: false },
+          orderBy: { createdAt: "desc" },
+          take: 10,
+        });
+
+        liveNotifs.forEach((n) => {
+          tasks.push({
+            id: `notif-${n.id}`,
+            category:
+              n.type === "EVENT_DIRECT_TAG"
+                ? "ASSIGNED GIG"
+                : n.type === "ROLE_BROADCAST"
+                ? "OPEN CASTING"
+                : n.type === "BID_ACCEPTED"
+                ? "CONFIRMED GIG"
+                : n.type === "BID_INTEREST"
+                ? "NEW APPLICANT"
+                : "NOTIFICATION",
+            title: n.title,
+            desc: n.message,
+            urgent: n.type === "EVENT_DIRECT_TAG" || n.type === "BID_ACCEPTED",
+            href: n.link || "/talent/calendar",
+          });
+        });
+      } catch (err) {
+        console.warn("Could not fetch live notifications:", err);
+      }
+    }
 
     // Task A: Rejected Deliverables requiring revision
     (talent.deliverables || [])

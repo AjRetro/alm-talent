@@ -1,16 +1,16 @@
 // src/app/client/dashboard/page.tsx
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   User, Calendar, Edit3, MapPin, Building2, 
-  Mail, ShieldCheck, Camera, Clock, ArrowLeft, ArrowRight, Key, Handshake
+  Mail, ShieldCheck, Camera, Clock, ArrowLeft, ArrowRight, Key, Handshake, Loader2
 } from "lucide-react";
 import Image from "next/image";
-import { UploadButton } from "@/utils/uploadthing";
+import { uploadSingleImage } from "@/lib/upload-engine";
 import Navbar from "@/components/organisms/Navbar";
 
 // Server Actions
@@ -31,12 +31,37 @@ export default function ClientDashboard() {
   // Edit States
   const [isEditing, setIsEditing] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
+  const [isUploadingPhoto, setIsUploadingPhoto] = useState(false);
+  const avatarInputRef = useRef<HTMLInputElement>(null);
   
   // Form Fields
   const [editName, setEditName] = useState("");
   const [editOrg, setEditOrg] = useState("");
   const [editAddress, setEditAddress] = useState("");
   const [editBirthdate, setEditBirthdate] = useState("");
+
+  const handleAvatarChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setIsUploadingPhoto(true);
+    try {
+      const res = await uploadSingleImage(file, { endpoint: "avatarUploader" });
+      if (res.url) {
+        const result = await updateProfilePicture(res.url);
+        if (result?.success) {
+          setUserData((prev: any) => ({ ...prev, image: res.url }));
+          toast.success("Profile photo updated!");
+        } else {
+          toast.error(result?.error || "Failed to update profile picture.");
+        }
+      }
+    } catch (err: any) {
+      toast.error(`Upload error: ${err.message}`);
+    } finally {
+      setIsUploadingPhoto(false);
+      if (e.target) e.target.value = "";
+    }
+  };
 
   useEffect(() => {
     setMounted(true);
@@ -206,35 +231,27 @@ export default function ClientDashboard() {
                 )}
                 
                 <div className="absolute -bottom-2 -right-2">
-                  <UploadButton
-                    endpoint="avatarUploader"
-                    onClientUploadComplete={async (res) => {
-                      if (res && res[0]) {
-                        const url = res[0].url;
-                        const result = await updateProfilePicture(url);
-                        if (result?.success) {
-                          setUserData((prev: any) => ({ ...prev, image: url }));
-                          toast.success("Profile photo updated!");
-                        } else {
-                          toast.error(result?.error || "Failed to update profile picture.");
-                        }
-                      }
-                    }}
-                    onUploadError={(error: Error) => {
-                      console.error("Upload error:", error);
-                      toast.error(`Upload error: ${error.message}`);
-                    }}
-                    appearance={{
-                      button: "w-8 h-8 sm:w-10 sm:h-10 bg-white text-midnight rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-transform p-0 outline-none focus-within:ring-0 after:hidden",
-                      allowedContent: "hidden",
-                    }}
-                    content={{
-                      button({ ready, isUploading }) {
-                        if (isUploading) return <div className="w-4 h-4 border-2 border-midnight/20 border-t-midnight rounded-full animate-spin"></div>;
-                        return <Camera className="w-4 h-4 text-midnight" />;
-                      }
-                    }}
+                  <input
+                    type="file"
+                    ref={avatarInputRef}
+                    accept="image/*"
+                    onChange={handleAvatarChange}
+                    className="hidden"
                   />
+                  <button
+                    type="button"
+                    onClick={() => !isUploadingPhoto && avatarInputRef.current?.click()}
+                    disabled={isUploadingPhoto}
+                    title="Change profile photo"
+                    aria-label="Change profile photo"
+                    className="w-8 h-8 sm:w-10 sm:h-10 bg-white text-midnight rounded-full flex items-center justify-center shadow-lg hover:scale-110 active:scale-95 transition-all p-0 border border-black/10 cursor-pointer"
+                  >
+                    {isUploadingPhoto ? (
+                      <Loader2 className="w-4 h-4 text-midnight animate-spin" />
+                    ) : (
+                      <Camera className="w-4 h-4 text-midnight" />
+                    )}
+                  </button>
                 </div>
               </div>
 

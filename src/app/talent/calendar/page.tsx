@@ -12,7 +12,17 @@ import {
 } from "lucide-react";
 
 // --- SERVER ACTIONS ---
-import { getEvents, createEvent, getSystemTalents, deleteEvent, updateEvent } from "@/actions/events";
+import { 
+  getEvents, 
+  createEvent, 
+  getSystemTalents, 
+  deleteEvent, 
+  updateEvent,
+  showInterestInEvent,
+  acceptTalentBid,
+  rejectTalentBid
+} from "@/actions/events";
+import { SYSTEM_ROLE_TAGS, getRoleDisplayLabel, matchTalentCategoryToRole } from "@/lib/event-constants";
 import { exportToCSV } from "@/lib/export-utils";
 import { ConfirmActionModal } from "@/components/molecules/ConfirmActionModal";
 
@@ -34,7 +44,9 @@ type CalendarEvent = {
   involved: Participant[];
   rawDate: Date;
   createdBy: string;
-  creatorName: string; 
+  creatorName: string;
+  tags?: { id: string; label: string; type: string }[];
+  bids?: any[];
 };
 
 // --- ANIMATION VARIANTS ---
@@ -116,6 +128,12 @@ export default function TalentCalendarPage() {
   const [showSuggestions, setShowSuggestions] = useState(false);
   const [suggestionQuery, setSuggestionQuery] = useState("");
   const [availableSuggestions, setAvailableSuggestions] = useState<any[]>([]);
+  const [myTalentProfile, setMyTalentProfile] = useState<any>(null);
+
+  // --- REVIEW APPLICANTS & INTEREST STATES ---
+  const [reviewEvent, setReviewEvent] = useState<CalendarEvent | null>(null);
+  const [isActioningBid, setIsActioningBid] = useState<string | null>(null);
+  const [isSubmittingInterest, setIsSubmittingInterest] = useState<string | null>(null);
 
   // --- LOAD SYSTEM TALENTS ON MOUNT ---
   useEffect(() => {
@@ -126,26 +144,35 @@ export default function TalentCalendarPage() {
           id: user.id,
           type: "talent",
           value: user.name,
+          talentProfileId: user.talentProfile?.id,
+          category: user.talentProfile?.category,
+          baseRate: user.talentProfile?.baseRate,
           img: user.image || "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=50&q=80"
         }));
-        
-        const defaultRoles = [
-          { id: "r1", type: "role", value: "singer" },
-          { id: "r2", type: "role", value: "host" },
-          { id: "r3", type: "role", value: "dj" },
-          { id: "r4", type: "role", value: "coordinator" },
-          { id: "r5", type: "role", value: "brand_ambassador" }
-        ];
 
-        setAvailableSuggestions([...mappedTalents, ...defaultRoles]);
+        const mine = mappedTalents.find((t: any) => t.id === activeUserId);
+        if (mine) setMyTalentProfile(mine);
+        
+        const roleSuggestions = SYSTEM_ROLE_TAGS.map(r => ({
+          id: r.id,
+          type: "role",
+          value: r.value,
+          label: r.label,
+          category: r.category
+        }));
+
+        setAvailableSuggestions([...mappedTalents, ...roleSuggestions]);
       }
     }
     loadTalents();
-  }, []);
+  }, [activeUserId]);
 
   const filteredSuggestions = useMemo(() => {
     if (!suggestionQuery) return availableSuggestions;
-    return availableSuggestions.filter(s => s.value.toLowerCase().includes(suggestionQuery.toLowerCase()));
+    const q = suggestionQuery.toLowerCase();
+    return availableSuggestions.filter(s => 
+      s.value.toLowerCase().includes(q) || (s.label && s.label.toLowerCase().includes(q))
+    );
   }, [suggestionQuery, availableSuggestions]);
 
   // --- DYNAMIC CALENDAR CALCULATIONS ---
@@ -182,10 +209,10 @@ export default function TalentCalendarPage() {
           if (evt.bookings) {
             evt.bookings.forEach((b: any) => {
               involved.push({ 
-                id: b.talent?.userId,
+                id: b.talent?.userId || b.talent?.id,
                 type: "talent", 
-                name: b.talent?.user?.name || "Unknown Talent",
-                img: b.talent?.user?.image 
+                name: b.talent?.user?.name || "Confirmed Talent",
+                img: b.talent?.user?.image || "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=50&q=80"
               });
             });
           }
@@ -195,17 +222,22 @@ export default function TalentCalendarPage() {
             });
           }
 
+          const roleTags = (evt.tags || []).filter((t: any) => t.type === "ROLE");
+          const isBidding = evt.status === "ROLE_BIDDING" || roleTags.length > 0;
+
           return {
             id: evt.id,
             title: evt.name,
             time: new Date(evt.date).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
             location: evt.location || "TBA",
-            type: evt.status === "ROLE_BIDDING" ? "bidding" : evt.status === "CONFIRMED" ? "direct" : "mixed",
-            status: evt.status === "CONFIRMED" ? "confirmed" : evt.status === "ROLE_BIDDING" ? "action_needed" : "pending",
+            type: isBidding ? "bidding" : evt.status === "CONFIRMED" ? "direct" : "mixed",
+            status: evt.status === "CONFIRMED" ? "confirmed" : isBidding ? "action_needed" : "pending",
             involved: involved,
             rawDate: new Date(evt.date),
             createdBy: evt.createdBy,
-            creatorName: evt.creator?.name || "System Admin"
+            creatorName: evt.creator?.name || "System Admin",
+            tags: evt.tags || [],
+            bids: evt.bids || []
           };
         });
         setDbEvents(mappedEvents);
@@ -287,6 +319,75 @@ export default function TalentCalendarPage() {
     })));
 
     setIsDrafting(true);
+  };
+
+  // --- CASTING & BIDDING HANDLERS ---
+  const handleShowInterest = async (evt: CalendarEvent) => {
+    if (!myTalentProfile?.talentProfileId) {
+      toast.error("Talent profile required to apply for open roles.");
+      return;
+    }
+    const roleTag = evt.tags?.find(t => t.type === "ROLE")?.label || "talent";
+    setIsSubmittingInterest(evt.id);
+    try {
+      const res = await showInterestInEvent(evt.id, myTalentProfile.talentProfileId, roleTag);
+      if (res.success) {
+        toast.success(res.message || "Interest registered!", {
+          description: `Applied for @${roleTag} on ${evt.title}`
+        });
+        await fetchMonthEvents();
+      } else {
+        toast.error(res.error || "Failed to show interest.");
+      }
+    } catch (err: any) {
+      toast.error(err.message || "Failed to submit interest.");
+    } finally {
+      setIsSubmittingInterest(null);
+    }
+  };
+
+  const handleAcceptBid = async (bidId: string, eventId: string) => {
+    setIsActioningBid(bidId);
+    try {
+      const res = await acceptTalentBid(bidId, eventId);
+      if (res.success) {
+        toast.success(res.message || "Talent accepted!");
+        await fetchMonthEvents();
+        // Update local reviewEvent
+        setReviewEvent(prev => prev ? {
+          ...prev,
+          status: "confirmed",
+          bids: prev.bids?.map(b => b.id === bidId ? { ...b, status: "ACCEPTED" } : b)
+        } : null);
+      } else {
+        toast.error(res.error || "Failed to accept talent.");
+      }
+    } catch (err: any) {
+      toast.error(err.message || "Failed to accept talent.");
+    } finally {
+      setIsActioningBid(null);
+    }
+  };
+
+  const handleRejectBid = async (bidId: string) => {
+    setIsActioningBid(bidId);
+    try {
+      const res = await rejectTalentBid(bidId);
+      if (res.success) {
+        toast.success(res.message || "Applicant declined.");
+        await fetchMonthEvents();
+        setReviewEvent(prev => prev ? {
+          ...prev,
+          bids: prev.bids?.map(b => b.id === bidId ? { ...b, status: "REJECTED" } : b)
+        } : null);
+      } else {
+        toast.error(res.error || "Failed to decline applicant.");
+      }
+    } catch (err: any) {
+      toast.error(err.message || "Failed to decline applicant.");
+    } finally {
+      setIsActioningBid(null);
+    }
   };
 
   // --- CONFIRMATION MODAL STATE ---
@@ -594,13 +695,17 @@ export default function TalentCalendarPage() {
                     <div key={evt.id} className="bg-white dark:bg-white/5 rounded-2xl p-4 border border-black/10 dark:border-white/10 shadow-sm flex flex-col gap-3">
                       <div className="flex items-start justify-between gap-3">
                         <div className="min-w-0 flex-1">
-                          <div className="flex items-center gap-2 mb-1">
-                            <span className={`inline-flex px-2 py-0.5 rounded-md text-[8.5px] font-black uppercase tracking-wider ${
-                              evt.status === "confirmed" ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-400" :
-                              "bg-amber-50 text-amber-700 dark:bg-amber-500/10 dark:text-amber-400"
-                            }`}>
-                              {evt.status === "confirmed" ? "Confirmed" : "Looking for Talent"}
-                            </span>
+                          <div className="flex items-center gap-2 mb-1 flex-wrap">
+                            {evt.status === "action_needed" || evt.type === "bidding" || (evt.tags && evt.tags.some(t => t.type === "ROLE")) ? (
+                              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[8.5px] font-black uppercase tracking-wider bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/30 shadow-sm animate-pulse">
+                                <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
+                                Finding {evt.tags?.filter(t => t.type === "ROLE").map(t => getRoleDisplayLabel(t.label)).join(", ") || "Talent"}
+                              </span>
+                            ) : (
+                              <span className="inline-flex px-2 py-0.5 rounded-md text-[8.5px] font-black uppercase tracking-wider bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-400">
+                                Confirmed
+                              </span>
+                            )}
                             <span className="text-[10px] font-bold text-amber-600 dark:text-amber-400">{evt.time}</span>
                           </div>
                           <h4 className="text-sm font-black text-midnight dark:text-white leading-snug">{evt.title}</h4>
@@ -631,6 +736,64 @@ export default function TalentCalendarPage() {
                           ))}
                         </div>
                       )}
+
+                      {/* Drafter / Owner Review Applicants Trigger */}
+                      {isOwnerOrAdmin && evt.bids && evt.bids.length > 0 && (
+                        <button
+                          onClick={() => setReviewEvent(evt)}
+                          className="w-full mt-1 py-2 px-3 rounded-xl bg-midnight dark:bg-white text-white dark:text-midnight text-[10px] font-black uppercase tracking-widest hover:bg-amber-400 dark:hover:bg-amber-400 hover:text-midnight transition-all flex items-center justify-between cursor-pointer"
+                        >
+                          <span className="flex items-center gap-1.5">
+                            <Users className="w-3.5 h-3.5 text-amber-400 dark:text-amber-600" />
+                            Interested Talents
+                          </span>
+                          <span className="bg-amber-400 text-midnight px-2 py-0.5 rounded-full text-[9px] font-black">
+                            {evt.bids.filter((b: any) => b.status === "PENDING").length} Pending ({evt.bids.length})
+                          </span>
+                        </button>
+                      )}
+
+                      {/* Non-Owner Talents: Show Interest Action & Status */}
+                      {!isOwnerOrAdmin && (() => {
+                        const isBiddingEvent = evt.status === "action_needed" || evt.type === "bidding" || (evt.tags && evt.tags.some(t => t.type === "ROLE"));
+                        const myBid = evt.bids?.find((b: any) => b.talent?.userId === activeUserId || (myTalentProfile && b.talentId === myTalentProfile.talentProfileId));
+
+                        if (myBid?.status === "ACCEPTED") {
+                          return (
+                            <div className="mt-1 p-2 rounded-xl bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/20 flex items-center gap-2 text-emerald-700 dark:text-emerald-400 text-[10px] font-black">
+                              <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                              <span>You are confirmed for this gig!</span>
+                            </div>
+                          );
+                        }
+
+                        if (myBid?.status === "PENDING") {
+                          return (
+                            <div className="mt-1 p-2 rounded-xl bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/20 flex items-center gap-2 text-amber-700 dark:text-amber-400 text-[10px] font-black">
+                              <Clock className="w-3.5 h-3.5 shrink-0" />
+                              <span>Interest Registered (Pending Review)</span>
+                            </div>
+                          );
+                        }
+
+                        if (isBiddingEvent) {
+                          return (
+                            <button
+                              onClick={() => handleShowInterest(evt)}
+                              disabled={isSubmittingInterest === evt.id}
+                              className="w-full mt-1 py-2.5 px-3 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 text-midnight text-[10px] font-black uppercase tracking-widest hover:scale-[1.01] active:scale-[0.98] transition-all flex items-center justify-center gap-1.5 shadow-md shadow-amber-500/20 cursor-pointer disabled:opacity-50"
+                            >
+                              {isSubmittingInterest === evt.id ? (
+                                <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                              ) : (
+                                <Sparkles className="w-3.5 h-3.5" />
+                              )}
+                              Show Interest in this Gig
+                            </button>
+                          );
+                        }
+                        return null;
+                      })()}
                     </div>
                   );
                 })
@@ -675,13 +838,17 @@ export default function TalentCalendarPage() {
                 <div key={evt.id} className="bg-black/[0.02] dark:bg-white/[0.03] border border-black/10 dark:border-white/10 rounded-2xl p-4 flex flex-col gap-3 shadow-sm">
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0 flex-1">
-                      <div className="flex items-center gap-2 mb-1">
-                        <span className={`inline-flex px-2 py-0.5 rounded-md text-[8.5px] font-black uppercase tracking-wider ${
-                          evt.status === "confirmed" ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-400" :
-                          "bg-amber-50 text-amber-700 dark:bg-amber-500/10 dark:text-amber-400"
-                        }`}>
-                          {evt.status === "confirmed" ? "Confirmed" : "Looking for Talent"}
-                        </span>
+                      <div className="flex items-center gap-2 mb-1 flex-wrap">
+                        {evt.status === "action_needed" || evt.type === "bidding" || (evt.tags && evt.tags.some(t => t.type === "ROLE")) ? (
+                          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[8.5px] font-black uppercase tracking-wider bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/30 shadow-sm animate-pulse">
+                            <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
+                            Finding {evt.tags?.filter(t => t.type === "ROLE").map(t => getRoleDisplayLabel(t.label)).join(", ") || "Talent"}
+                          </span>
+                        ) : (
+                          <span className="inline-flex px-2 py-0.5 rounded-md text-[8.5px] font-black uppercase tracking-wider bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-400">
+                            Confirmed
+                          </span>
+                        )}
                         <span className="text-[10px] font-bold text-amber-600 dark:text-amber-400">{evt.time}</span>
                       </div>
                       <h4 className="text-sm font-black text-midnight dark:text-white leading-snug">{evt.title}</h4>
@@ -712,6 +879,64 @@ export default function TalentCalendarPage() {
                       ))}
                     </div>
                   )}
+
+                  {/* Drafter / Owner Review Applicants Trigger */}
+                  {isOwnerOrAdmin && evt.bids && evt.bids.length > 0 && (
+                    <button
+                      onClick={() => setReviewEvent(evt)}
+                      className="w-full mt-1 py-2 px-3 rounded-xl bg-midnight dark:bg-white text-white dark:text-midnight text-[10px] font-black uppercase tracking-widest hover:bg-amber-400 dark:hover:bg-amber-400 hover:text-midnight transition-all flex items-center justify-between cursor-pointer"
+                    >
+                      <span className="flex items-center gap-1.5">
+                        <Users className="w-3.5 h-3.5 text-amber-400 dark:text-amber-600" />
+                        Interested Talents
+                      </span>
+                      <span className="bg-amber-400 text-midnight px-2 py-0.5 rounded-full text-[9px] font-black">
+                        {evt.bids.filter((b: any) => b.status === "PENDING").length} Pending ({evt.bids.length})
+                      </span>
+                    </button>
+                  )}
+
+                  {/* Non-Owner Talents: Show Interest Action & Status */}
+                  {!isOwnerOrAdmin && (() => {
+                    const isBiddingEvent = evt.status === "action_needed" || evt.type === "bidding" || (evt.tags && evt.tags.some(t => t.type === "ROLE"));
+                    const myBid = evt.bids?.find((b: any) => b.talent?.userId === activeUserId || (myTalentProfile && b.talentId === myTalentProfile.talentProfileId));
+
+                    if (myBid?.status === "ACCEPTED") {
+                      return (
+                        <div className="mt-1 p-2 rounded-xl bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/20 flex items-center gap-2 text-emerald-700 dark:text-emerald-400 text-[10px] font-black">
+                          <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                          <span>You are confirmed for this gig!</span>
+                        </div>
+                      );
+                    }
+
+                    if (myBid?.status === "PENDING") {
+                      return (
+                        <div className="mt-1 p-2 rounded-xl bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/20 flex items-center gap-2 text-amber-700 dark:text-amber-400 text-[10px] font-black">
+                          <Clock className="w-3.5 h-3.5 shrink-0" />
+                          <span>Interest Registered (Pending Review)</span>
+                        </div>
+                      );
+                    }
+
+                    if (isBiddingEvent) {
+                      return (
+                        <button
+                          onClick={() => handleShowInterest(evt)}
+                          disabled={isSubmittingInterest === evt.id}
+                          className="w-full mt-1 py-2.5 px-3 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 text-midnight text-[10px] font-black uppercase tracking-widest hover:scale-[1.01] active:scale-[0.98] transition-all flex items-center justify-center gap-1.5 shadow-md shadow-amber-500/20 cursor-pointer disabled:opacity-50"
+                        >
+                          {isSubmittingInterest === evt.id ? (
+                            <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                          ) : (
+                            <Sparkles className="w-3.5 h-3.5" />
+                          )}
+                          Show Interest in this Gig
+                        </button>
+                      );
+                    }
+                    return null;
+                  })()}
                 </div>
               );
             })
@@ -807,6 +1032,14 @@ export default function TalentCalendarPage() {
                   </p>
                   
                   <div className="bg-black/[0.03] dark:bg-white/5 border border-black/10 dark:border-white/10 rounded-2xl p-3 min-h-[120px] shadow-sm focus-within:bg-white dark:focus-within:bg-white/10 focus-within:border-amber-400 dark:focus-within:border-amber-500 focus-within:ring-4 focus-within:ring-amber-500/10 transition-all cursor-text flex flex-wrap gap-2 items-start content-start relative">
+                    {/* Auto-included Drafter Badge for Talents */}
+                    {(activeUserRole === "TALENT" || myTalentProfile) && (
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[10px] font-black uppercase tracking-widest shadow-sm border bg-amber-500/10 text-amber-700 dark:text-amber-400 border-amber-500/30">
+                        <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse" />
+                        You (Event Lead / Drafter)
+                      </span>
+                    )}
+
                     <AnimatePresence>
                       {tags.map(tag => (
                         <motion.span 
@@ -838,7 +1071,7 @@ export default function TalentCalendarPage() {
                         {showSuggestions && (
                           <motion.div 
                             initial={{ opacity: 0, y: 5 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 5 }}
-                            className="absolute top-full left-0 mt-2 w-64 bg-white dark:bg-midnight rounded-2xl shadow-[0_10px_40px_rgba(0,0,0,0.1)] border border-black/10 dark:border-white/10 overflow-hidden z-50 max-h-[200px] overflow-y-auto custom-scrollbar"
+                            className="absolute top-full left-0 mt-2 w-72 bg-white dark:bg-midnight rounded-2xl shadow-[0_10px_40px_rgba(0,0,0,0.15)] border border-black/10 dark:border-white/10 overflow-hidden z-50 max-h-[240px] overflow-y-auto custom-scrollbar"
                           >
                             {filteredSuggestions.length > 0 ? (
                               filteredSuggestions.map((sug, i) => (
@@ -847,13 +1080,17 @@ export default function TalentCalendarPage() {
                                   className="px-4 py-3 flex items-center gap-3 hover:bg-black/5 dark:hover:bg-white/5 cursor-pointer transition-colors border-b border-black/5 dark:border-white/5 last:border-0"
                                 >
                                   {sug.type === "talent" ? (
-                                    <img src={sug.img} className="w-6 h-6 rounded-full object-cover border border-black/10 dark:border-white/10" alt="" />
+                                    <img src={sug.img} className="w-7 h-7 rounded-full object-cover border border-black/10 dark:border-white/10 shrink-0" alt="" />
                                   ) : (
-                                    <div className="w-6 h-6 rounded-full bg-amber-50 dark:bg-amber-500/10 border border-amber-100 dark:border-amber-500/20 flex items-center justify-center text-amber-600 dark:text-amber-400"><AtSign className="w-3 h-3" /></div>
+                                    <div className="w-7 h-7 rounded-full bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-600 dark:text-amber-400 font-bold text-xs shrink-0">@</div>
                                   )}
-                                  <div>
-                                    <p className="text-xs font-black text-midnight dark:text-white">{sug.value}</p>
-                                    <p className="text-[8px] font-black uppercase tracking-widest text-carbon/60 dark:text-white/50">{sug.type === "talent" ? "Direct Booking" : "Global Bid"}</p>
+                                  <div className="min-w-0 flex-1">
+                                    <p className="text-xs font-black text-midnight dark:text-white truncate">
+                                      {sug.type === "role" ? `@${sug.value}` : sug.value}
+                                    </p>
+                                    <p className="text-[8px] font-black uppercase tracking-widest text-carbon/60 dark:text-white/50 truncate">
+                                      {sug.type === "talent" ? "Direct Booking" : `Open Role: ${sug.label || sug.category}`}
+                                    </p>
                                   </div>
                                 </div>
                               ))
@@ -874,10 +1111,113 @@ export default function TalentCalendarPage() {
                 <button 
                   onClick={submitEvent}
                   disabled={isSubmitting}
-                  className="w-full bg-midnight dark:bg-white text-white dark:text-midnight py-4 rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-carbon dark:hover:bg-amber-400 dark:hover:text-midnight hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-2 shadow-xl shadow-midnight/20 disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="w-full bg-midnight dark:bg-white text-white dark:text-midnight py-4 rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-carbon dark:hover:bg-amber-400 dark:hover:text-midnight hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-2 shadow-xl shadow-midnight/20 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
                 >
                   {isSubmitting ? <Loader2 className="w-4 h-4 animate-spin" /> : editingEventId ? <>Save Changes <Send className="w-4 h-4" /></> : <>Deploy Event & Notify <Send className="w-4 h-4" /></>}
                 </button>
+              </div>
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
+
+      {/* =========================================
+          REVIEW APPLICANTS / INTERESTED TALENTS MODAL
+          ========================================= */}
+      <AnimatePresence>
+        {reviewEvent && (
+          <>
+            <motion.div
+              initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+              onClick={() => setReviewEvent(null)}
+              className="fixed inset-0 bg-midnight/70 dark:bg-black/80 backdrop-blur-md z-50 cursor-pointer"
+            />
+            <motion.div
+              initial={{ scale: 0.95, opacity: 0, y: 20 }}
+              animate={{ scale: 1, opacity: 1, y: 0 }}
+              exit={{ scale: 0.95, opacity: 0, y: 20 }}
+              className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[92vw] max-w-lg bg-white dark:bg-midnight rounded-[2.5rem] shadow-2xl z-50 flex flex-col overflow-hidden border border-black/10 dark:border-white/10 max-h-[85vh]"
+            >
+              <div className="p-6 border-b border-black/10 dark:border-white/10 flex items-center justify-between shrink-0 bg-gradient-to-r from-amber-500/10 via-transparent to-transparent">
+                <div>
+                  <div className="flex items-center gap-2 mb-1">
+                    <span className="px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/20">
+                      Casting Review
+                    </span>
+                    <span className="text-[10px] font-bold text-carbon/60 dark:text-white/50">
+                      {reviewEvent.bids?.length || 0} applicants
+                    </span>
+                  </div>
+                  <h3 className="text-xl font-black text-midnight dark:text-white tracking-tight">
+                    {reviewEvent.title}
+                  </h3>
+                </div>
+                <button onClick={() => setReviewEvent(null)} className="w-8 h-8 rounded-full bg-black/5 dark:bg-white/5 flex items-center justify-center hover:bg-black/10 dark:hover:bg-white/10 transition-colors cursor-pointer">
+                  <X className="w-4 h-4 text-midnight dark:text-white" />
+                </button>
+              </div>
+
+              <div className="p-6 overflow-y-auto custom-scrollbar space-y-3 flex-1">
+                {reviewEvent.bids && reviewEvent.bids.length > 0 ? (
+                  reviewEvent.bids.map((bid: any) => (
+                    <div key={bid.id} className="p-4 rounded-2xl bg-black/[0.02] dark:bg-white/[0.03] border border-black/10 dark:border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                      <div className="flex items-center gap-3">
+                        <img
+                          src={bid.talent?.user?.image || "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80"}
+                          alt=""
+                          className="w-11 h-11 rounded-2xl object-cover border border-black/10 dark:border-white/10 shrink-0"
+                        />
+                        <div>
+                          <h4 className="text-sm font-black text-midnight dark:text-white leading-tight">
+                            {bid.talent?.user?.name || "Applicant"}
+                          </h4>
+                          <p className="text-[10px] font-bold text-carbon/60 dark:text-white/50 mt-0.5">
+                            Applied for: <span className="text-amber-600 dark:text-amber-400 font-black">@{bid.role}</span>
+                            {bid.talent?.category ? ` • ${bid.talent.category}` : ""}
+                          </p>
+                          <div className="flex items-center gap-2 mt-1">
+                            <span className={`text-[8.5px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full ${
+                              bid.status === "ACCEPTED" ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20" :
+                              bid.status === "REJECTED" ? "bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20" :
+                              "bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20"
+                            }`}>
+                              {bid.status}
+                            </span>
+                            {bid.talent?.baseRate && (
+                              <span className="text-[9px] font-black text-carbon/80 dark:text-white/70">
+                                ₱{bid.talent.baseRate.toLocaleString()}/day
+                              </span>
+                            )}
+                          </div>
+                        </div>
+                      </div>
+
+                      {bid.status === "PENDING" && (
+                        <div className="flex items-center gap-2 shrink-0">
+                          <button
+                            onClick={() => handleAcceptBid(bid.id, reviewEvent.id)}
+                            disabled={isActioningBid === bid.id}
+                            className="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-[10px] font-black uppercase tracking-wider transition-all flex items-center gap-1 shadow-sm disabled:opacity-50 cursor-pointer"
+                          >
+                            {isActioningBid === bid.id ? <Loader2 className="w-3 h-3 animate-spin" /> : <CheckCircle2 className="w-3.5 h-3.5" />}
+                            Accept
+                          </button>
+                          <button
+                            onClick={() => handleRejectBid(bid.id)}
+                            disabled={isActioningBid === bid.id}
+                            className="px-3 py-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 dark:text-rose-400 text-[10px] font-black uppercase tracking-wider transition-all flex items-center gap-1 disabled:opacity-50 cursor-pointer"
+                          >
+                            Decline
+                          </button>
+                        </div>
+                      )}
+                    </div>
+                  ))
+                ) : (
+                  <p className="text-center py-8 text-xs font-bold text-carbon/60 dark:text-white/50">
+                    No applicants have shown interest yet.
+                  </p>
+                )}
               </div>
             </motion.div>
           </>

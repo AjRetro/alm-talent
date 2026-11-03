@@ -1,7 +1,7 @@
 "use client";
 import { toast } from "sonner";
 
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, useRef } from "react";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence, Variants } from "framer-motion";
@@ -11,7 +11,7 @@ import {
   MoreHorizontal, Loader2, ShieldAlert, Paperclip, FileText, X,
   ChevronLeft, Download
 } from "lucide-react";
-import { UploadButton } from "@/utils/uploadthing";
+import { uploadSingleImage } from "@/lib/upload-engine";
 import { FilterSortBar } from "@/components/molecules/FilterSortBar";
 import { ModuleHeader } from "@/components/organisms/ModuleHeader";
 import { exportToCSV } from "@/lib/export-utils";
@@ -80,6 +80,27 @@ export default function CommunicationsPage() {
   const [isSendingPartner, setIsSendingPartner] = useState(false);
   const [pendingFile, setPendingFile] = useState<{ url: string; name: string } | null>(null);
   const [isUploading, setIsUploading] = useState(false);
+  const partnerFileInputRef = useRef<HTMLInputElement>(null);
+
+  const handlePartnerFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setIsUploading(true);
+    try {
+      const res = await uploadSingleImage(file, { endpoint: "partnerChatUploader" });
+      if (res.success && res.url) {
+        setPendingFile({ url: res.url, name: file.name });
+        toast.success("Attachment ready to send!");
+      } else {
+        toast.error(res.error || "Upload failed");
+      }
+    } catch (err: any) {
+      toast.error(err.message || "Upload failed");
+    } finally {
+      setIsUploading(false);
+      if (partnerFileInputRef.current) partnerFileInputRef.current.value = "";
+    }
+  };
 
   // --- DATA FETCHING ---
   const loadData = async () => {
@@ -783,21 +804,22 @@ export default function CommunicationsPage() {
                       <div className="flex gap-2">
                         {/* Upload button */}
                         <div className="relative shrink-0">
-                          <div className="w-12 h-12 bg-black/5 dark:bg-white/5 rounded-2xl flex items-center justify-center border border-black/10 dark:border-white/10 hover:bg-black/10 transition-colors cursor-pointer">
+                          <input
+                            type="file"
+                            ref={partnerFileInputRef}
+                            onChange={handlePartnerFileUpload}
+                            accept="image/*,application/pdf"
+                            className="hidden"
+                          />
+                          <button
+                            type="button"
+                            onClick={() => partnerFileInputRef.current?.click()}
+                            disabled={isUploading}
+                            title="Attach File"
+                            className="w-12 h-12 bg-black/5 dark:bg-white/5 rounded-2xl flex items-center justify-center border border-black/10 dark:border-white/10 hover:bg-black/10 transition-colors cursor-pointer disabled:opacity-50"
+                          >
                             {isUploading ? <Loader2 className="w-4 h-4 animate-spin text-midnight dark:text-white" /> : <Paperclip className="w-4 h-4 text-carbon dark:text-white/60" />}
-                          </div>
-                          <div className="absolute inset-0 opacity-0 overflow-hidden">
-                            <UploadButton
-                              endpoint="partnerChatUploader"
-                              onUploadBegin={() => setIsUploading(true)}
-                              onClientUploadComplete={(res) => {
-                                setIsUploading(false);
-                                if (res?.[0]) setPendingFile({ url: res[0].url, name: res[0].name });
-                              }}
-                              onUploadError={() => setIsUploading(false)}
-                              className="ut-button:h-full ut-button:w-full ut-button:opacity-0 ut-allowed-content:hidden"
-                            />
-                          </div>
+                          </button>
                         </div>
                         <input type="text" value={partnerInput} onChange={e => setPartnerInput(e.target.value)} onKeyDown={e => e.key === "Enter" && handleSendPartnerMessage()} placeholder={pendingFile ? "Add a caption..." : "Message partner..."} className="flex-1 bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 rounded-2xl py-3 px-4 text-sm font-medium text-midnight dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition-all" />
                         <button onClick={handleSendPartnerMessage} disabled={isSendingPartner || isUploading || (!partnerInput.trim() && !pendingFile)} className="w-12 h-12 bg-blue-600 rounded-2xl flex items-center justify-center text-white hover:bg-blue-700 hover:scale-105 transition-all shadow-lg disabled:opacity-50">

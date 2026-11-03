@@ -19,7 +19,8 @@ import {
   getPartnerMessages, 
   sendPartnerMessage 
 } from "@/actions/communications";
-import { UploadButton } from "@/utils/uploadthing";
+import { uploadSingleImage } from "@/lib/upload-engine";
+import { toast } from "sonner";
 
 const trustedBrands = [
   "Vogue", "L'Oreal", "Netflix", "Spotify", "SMX", 
@@ -130,6 +131,26 @@ export default function PartnershipPage() {
   const [pendingFile, setPendingFile] = useState<{ url: string; name: string } | null>(null);
   const [isUploading, setIsUploading] = useState(false);
   const bottomRef = useRef<HTMLDivElement>(null);
+  const partnerFileInputRef = useRef<HTMLInputElement>(null);
+
+  const handlePartnerFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setIsUploading(true);
+    try {
+      const res = await uploadSingleImage(file, { endpoint: "partnerChatUploader" });
+      if (res.success && res.url) {
+        setPendingFile({ url: res.url, name: file.name });
+      } else {
+        toast.error(res.error || "Upload failed");
+      }
+    } catch (err: any) {
+      toast.error(err.message || "Upload failed");
+    } finally {
+      setIsUploading(false);
+      if (partnerFileInputRef.current) partnerFileInputRef.current.value = "";
+    }
+  };
 
   // Form State
   const [formStatus, setFormStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
@@ -492,26 +513,25 @@ export default function PartnershipPage() {
                         <form onSubmit={handleSendMessage} className="p-4 sm:p-6 border-t border-white/10 flex items-center gap-3 shrink-0 bg-black/10">
                           {/* File Upload Picker Button */}
                           <div className="relative shrink-0">
-                            <div className="w-11 h-11 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center hover:bg-white/20 transition-colors cursor-pointer">
+                            <input
+                              type="file"
+                              ref={partnerFileInputRef}
+                              onChange={handlePartnerFileUpload}
+                              accept="image/*,application/pdf"
+                              className="hidden"
+                            />
+                            <button
+                              type="button"
+                              onClick={() => partnerFileInputRef.current?.click()}
+                              disabled={isUploading}
+                              title="Attach File"
+                              className="w-11 h-11 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center hover:bg-white/20 transition-colors cursor-pointer disabled:opacity-50"
+                            >
                               {isUploading 
                                 ? <Loader2 className="w-4 h-4 text-white animate-spin" />
                                 : <Paperclip className="w-4 h-4 text-white/60" />
                               }
-                            </div>
-                            <div className="absolute inset-0 opacity-0 overflow-hidden cursor-pointer">
-                              <UploadButton
-                                endpoint="partnerChatUploader"
-                                onUploadBegin={() => setIsUploading(true)}
-                                onClientUploadComplete={(res) => {
-                                  setIsUploading(false);
-                                  if (res?.[0]) {
-                                    setPendingFile({ url: res[0].url, name: res[0].name });
-                                  }
-                                }}
-                                onUploadError={() => setIsUploading(false)}
-                                className="ut-button:h-full ut-button:w-full ut-button:opacity-0 ut-allowed-content:hidden"
-                              />
-                            </div>
+                            </button>
                           </div>
 
                           <input

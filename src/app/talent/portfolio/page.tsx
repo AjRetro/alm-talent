@@ -9,7 +9,7 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { UploadButton } from "@/utils/uploadthing";
+import { uploadSingleImage, uploadMultipleImages } from "@/lib/upload-engine";
 import { toast } from "sonner";
 import { ConfirmActionModal } from "@/components/molecules/ConfirmActionModal";
 
@@ -38,6 +38,8 @@ export default function TalentPortfolio() {
   const [profileImage, setProfileImage] = useState<string | null>(null);
   const [isUploadingAvatar, setIsUploadingAvatar] = useState(false);
   const [isUploadingGallery, setIsUploadingGallery] = useState(false);
+  const avatarInputRef = useRef<HTMLInputElement>(null);
+  const galleryInputRef = useRef<HTMLInputElement>(null);
   const [gallery, setGallery] = useState<string[]>([]);
   const [reviews, setReviews] = useState<any[]>([]);
   const [formData, setFormData] = useState({
@@ -92,31 +94,56 @@ export default function TalentPortfolio() {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  // Convert uploaded image to Base64 so we can save it directly to the database
-  const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>, type: "profile" | "gallery") => {
+  // Multi-API load balanced upload handlers with client-side compression
+  const handleAvatarFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
+    setIsUploadingAvatar(true);
+    try {
+      const res = await uploadSingleImage(file, {
+        endpoint: "avatarUploader"
+      });
+      if (res.url) {
+        setProfileImage(res.url);
+        toast.success("Avatar uploaded and optimized!");
+      }
+    } catch (err: any) {
+      toast.error(`Upload error: ${err.message}`);
+    } finally {
+      setIsUploadingAvatar(false);
+      if (e.target) e.target.value = "";
+    }
+  };
 
-    // Optional: Check file size (e.g., limit to 2MB to save DB space)
-    if (file.size > 2 * 1024 * 1024) {
-      toast.error("Image is too large! Please upload a file smaller than 2MB.");
+  const handleGalleryFilesChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = Array.from(e.target.files || []);
+    if (files.length === 0) return;
+    const remainingSlots = 6 - gallery.length;
+    if (remainingSlots <= 0) {
+      toast.error("You can only have up to 6 gallery pictures.");
       return;
     }
+    const filesToUpload = files.slice(0, remainingSlots);
+    if (files.length > remainingSlots) {
+      toast.info(`Processing first ${remainingSlots} images to meet the 6-photo limit.`);
+    }
 
-    const reader = new FileReader();
-    reader.onloadend = () => {
-      const base64String = reader.result as string;
-      if (type === "profile") {
-        setProfileImage(base64String);
-      } else if (type === "gallery") {
-        if (gallery.length >= 6) {
-          toast.error("You can only upload up to 6 gallery images.");
-          return;
-        }
-        setGallery((prev) => [...prev, base64String]);
+    setIsUploadingGallery(true);
+    try {
+      const results = await uploadMultipleImages(filesToUpload, {
+        endpoint: "galleryUploader"
+      });
+      const newUrls = results.map(r => r.url).filter(Boolean);
+      if (newUrls.length > 0) {
+        setGallery(prev => [...prev, ...newUrls].slice(0, 6));
+        toast.success(`Uploaded and optimized ${newUrls.length} image(s)!`);
       }
-    };
-    reader.readAsDataURL(file);
+    } catch (err: any) {
+      toast.error(`Gallery upload error: ${err.message}`);
+    } finally {
+      setIsUploadingGallery(false);
+      if (e.target) e.target.value = "";
+    }
   };
 
   const removeGalleryImage = (indexToRemove: number) => {
@@ -186,7 +213,7 @@ export default function TalentPortfolio() {
         </div>
       )}
 
-      {/* Removed old hidden file inputs since we are using UploadButton now */}
+      {/* Direct accessible file inputs are wired to ref buttons */}
 
       {/* =========================================
           HEADER 
@@ -225,8 +252,19 @@ export default function TalentPortfolio() {
               
               {/* Profile Picture Uploader */}
               <div className="flex flex-col items-center gap-3 shrink-0">
-                <div 
-                  className="w-32 h-32 rounded-full border-4 border-amber-100 dark:border-amber-500/30 overflow-hidden relative group shadow-lg bg-black/5 dark:bg-white/5 flex items-center justify-center"
+                <input 
+                  type="file" 
+                  ref={avatarInputRef} 
+                  accept="image/*" 
+                  onChange={handleAvatarFileChange} 
+                  className="hidden" 
+                />
+                <button
+                  type="button"
+                  onClick={() => !isUploadingAvatar && avatarInputRef.current?.click()}
+                  disabled={isUploadingAvatar}
+                  aria-label="Upload avatar"
+                  className="w-32 h-32 rounded-full border-4 border-amber-100 dark:border-amber-500/30 overflow-hidden relative group shadow-lg bg-black/5 dark:bg-white/5 flex items-center justify-center cursor-pointer active:scale-95 transition-transform"
                 >
                   {profileImage ? (
                     <img src={profileImage} alt="Profile" className="w-full h-full object-cover" />
@@ -234,37 +272,18 @@ export default function TalentPortfolio() {
                     <UserCircle className="w-12 h-12 text-carbon/40 dark:text-white/40" />
                   )}
                   
-                  {/* Hover Overlay */}
-                  <div className={`absolute inset-0 bg-black/40 transition-opacity flex items-center justify-center backdrop-blur-[2px] ${isUploadingAvatar ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`}>
+                  {/* Hover/Tap Overlay */}
+                  <div className={`absolute inset-0 bg-black/40 transition-opacity flex items-center justify-center backdrop-blur-[2px] ${isUploadingAvatar ? 'opacity-100' : 'opacity-0 sm:group-hover:opacity-100'}`}>
                     {isUploadingAvatar ? (
-                      <Loader2 className="w-6 h-6 text-white animate-spin pointer-events-none" />
+                      <Loader2 className="w-6 h-6 text-white animate-spin" />
                     ) : (
-                      <Camera className="w-6 h-6 text-white pointer-events-none" />
+                      <div className="flex flex-col items-center gap-1">
+                        <Camera className="w-6 h-6 text-white" />
+                        <span className="text-[8px] font-bold uppercase tracking-wider text-white sm:hidden">Change</span>
+                      </div>
                     )}
-                    
-                    {/* Invisible UploadThing Button Layer */}
-                    <div className="absolute inset-0 z-10 overflow-hidden opacity-0">
-                      <UploadButton
-                        endpoint="avatarUploader"
-                        onUploadBegin={() => setIsUploadingAvatar(true)}
-                        onClientUploadComplete={(res) => {
-                          setIsUploadingAvatar(false);
-                          if (res && res.length > 0) {
-                            setProfileImage(res[0].url);
-                          }
-                        }}
-                        onUploadError={(error: Error) => {
-                          setIsUploadingAvatar(false);
-                          toast.error(`Upload Failed: ${error.message}`);
-                        }}
-                        appearance={{
-                          button: "w-full h-full px-10 py-10 cursor-pointer scale-150",
-                          allowedContent: "hidden"
-                        }}
-                      />
-                    </div>
                   </div>
-                </div>
+                </button>
                 <p className="text-[9px] font-black uppercase tracking-widest text-carbon dark:text-white/60 text-center">Main Avatar</p>
               </div>
 
@@ -355,47 +374,26 @@ export default function TalentPortfolio() {
               {gallery.length < 6 && (
                 <motion.div 
                   layout
-                  className="aspect-[4/5] relative rounded-2xl border-2 border-dashed border-amber-200 dark:border-amber-500/30 bg-amber-50/50 dark:bg-amber-500/10 hover:bg-amber-100/50 dark:hover:bg-amber-500/20 flex flex-col items-center justify-center gap-2 transition-colors group overflow-hidden"
+                  onClick={() => !isUploadingGallery && galleryInputRef.current?.click()}
+                  className="aspect-[4/5] relative rounded-2xl border-2 border-dashed border-amber-200 dark:border-amber-500/30 bg-amber-50/50 dark:bg-amber-500/10 hover:bg-amber-100/50 dark:hover:bg-amber-500/20 flex flex-col items-center justify-center gap-2 transition-all group overflow-hidden cursor-pointer active:scale-98"
                 >
-                  <div className="absolute inset-0 z-10 opacity-0 overflow-hidden flex items-center justify-center">
-                    <UploadButton
-                      endpoint="galleryUploader"
-                      onBeforeUploadBegin={(files) => {
-                        const remainingSlots = 6 - gallery.length;
-                        if (files.length > remainingSlots) {
-                          toast.error(`You can only upload up to 6 pictures in total. We will only process the first ${remainingSlots} images.`);
-                          setIsUploadingGallery(true);
-                          return files.slice(0, remainingSlots);
-                        }
-                        setIsUploadingGallery(true);
-                        return files;
-                      }}
-                      onClientUploadComplete={(res) => {
-                        setIsUploadingGallery(false);
-                        if (res && res.length > 0) {
-                          const newUrls = res.map((f) => f.url);
-                          setGallery((prev) => {
-                            const combined = [...prev, ...newUrls];
-                            return combined.slice(0, 6);
-                          });
-                        }
-                      }}
-                      onUploadError={(error: Error) => {
-                        setIsUploadingGallery(false);
-                        toast.error(`Upload Failed: ${error.message}`);
-                      }}
-                      appearance={{
-                        button: "w-full h-full cursor-pointer scale-150",
-                        allowedContent: "hidden"
-                      }}
-                    />
-                  </div>
+                  <input
+                    type="file"
+                    ref={galleryInputRef}
+                    accept="image/*"
+                    multiple
+                    onChange={handleGalleryFilesChange}
+                    className="hidden"
+                  />
                   
                   <div className="w-10 h-10 rounded-full bg-amber-100 dark:bg-amber-500/20 text-amber-500 dark:text-amber-400 flex items-center justify-center group-hover:scale-110 transition-transform pointer-events-none relative z-0">
                     {isUploadingGallery ? <Loader2 className="w-5 h-5 animate-spin" /> : <Plus className="w-5 h-5" />}
                   </div>
                   <span className="text-[10px] font-black uppercase tracking-widest text-amber-700 dark:text-amber-400 pointer-events-none">
-                    {isUploadingGallery ? "Uploading..." : "Add Photo"}
+                    {isUploadingGallery ? "Optimizing & Uploading..." : "Add Photo"}
+                  </span>
+                  <span className="text-[8px] font-bold text-carbon/60 dark:text-white/40 uppercase tracking-widest pointer-events-none">
+                    {6 - gallery.length} slot(s) open
                   </span>
                 </motion.div>
               )}

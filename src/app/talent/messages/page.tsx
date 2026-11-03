@@ -10,7 +10,7 @@ import {
   XCircle, Clock, ShieldAlert, User, Sparkles, 
   Loader2, Inbox, ShieldCheck, FileIcon, ExternalLink, ChevronLeft, Download
 } from "lucide-react";
-import { UploadButton } from "@/utils/uploadthing";
+import { uploadSingleImage } from "@/lib/upload-engine";
 import { toast } from "sonner";
 import { exportToCSV } from "@/lib/export-utils";
 import { ConfirmActionModal } from "@/components/molecules/ConfirmActionModal";
@@ -55,6 +55,7 @@ export default function TalentDirectMessages() {
   const [isProcessingRequest, setIsProcessingRequest] = useState(false);
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   // --- CONFIRMATION MODAL STATE ---
   const [confirmModal, setConfirmModal] = useState<{
@@ -212,18 +213,31 @@ export default function TalentDirectMessages() {
     setIsSending(false);
   };
 
-  const handleFileUpload = async (res: any) => {
-    setIsUploading(false);
-    if (!selectedRoom || !userId || !res || res.length === 0) return;
-    setIsSending(true);
-    const fileUrl = res[0].url;
-    const response = await sendTalentMessage(selectedRoom.id, userId, "📎 Attached File", fileUrl);
-    if (response.success) {
-      await loadRooms(true);
-    } else {
-      toast.error("Failed to send file.");
+  const handleFileInputChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file || !selectedRoom || !userId) return;
+    setIsUploading(true);
+    try {
+      const uploadRes = await uploadSingleImage(file, { endpoint: "attachmentUploader" });
+      if (uploadRes.success && uploadRes.url) {
+        setIsSending(true);
+        const response = await sendTalentMessage(selectedRoom.id, userId, "📎 Attached File", uploadRes.url);
+        if (response.success) {
+          await loadRooms(true);
+          toast.success("File attached successfully!");
+        } else {
+          toast.error("Failed to send file.");
+        }
+        setIsSending(false);
+      } else {
+        toast.error(uploadRes.error || "Failed to upload file.");
+      }
+    } catch (err: any) {
+      toast.error(err.message || "Upload failed");
+    } finally {
+      setIsUploading(false);
+      if (fileInputRef.current) fileInputRef.current.value = "";
     }
-    setIsSending(false);
   };
 
   const handleAcceptBooking = async (bookingId: string) => {
@@ -573,23 +587,26 @@ export default function TalentDirectMessages() {
                   className="p-4 bg-white dark:bg-midnight border-t border-black/5 dark:border-white/10 flex items-center gap-3 shrink-0"
                 >
                   <div className="shrink-0">
-                    <UploadButton
-                      endpoint="attachmentUploader"
-                      onUploadBegin={() => setIsUploading(true)}
-                      onClientUploadComplete={handleFileUpload}
-                      onUploadError={(error: Error) => {
-                        setIsUploading(false);
-                        toast.error(`ERROR! ${error.message}`);
-                      }}
-                      appearance={{
-                        button: "w-12 h-[52px] min-w-0 px-0 rounded-xl bg-black/10 dark:bg-white/10 hover:bg-black/20 dark:hover:bg-white/20 !text-midnight dark:!text-white border border-black/10 dark:border-white/10 shadow-sm transition-all flex items-center justify-center disabled:opacity-50",
-                        container: "min-w-0 p-0 m-0",
-                        allowedContent: "hidden"
-                      }}
-                      content={{
-                        button: isUploading ? <Loader2 className="w-5 h-5 animate-spin text-midnight dark:text-white" /> : <FileIcon className="w-5 h-5 text-midnight dark:text-white" />
-                      }}
+                    <input
+                      type="file"
+                      ref={fileInputRef}
+                      onChange={handleFileInputChange}
+                      accept="image/*,application/pdf"
+                      className="hidden"
                     />
+                    <button
+                      type="button"
+                      onClick={() => fileInputRef.current?.click()}
+                      disabled={isUploading || isSending}
+                      title="Attach Image or Document"
+                      className="w-12 h-[52px] min-w-0 px-0 rounded-xl bg-black/10 dark:bg-white/10 hover:bg-black/20 dark:hover:bg-white/20 text-midnight dark:text-white border border-black/10 dark:border-white/10 shadow-sm transition-all flex items-center justify-center disabled:opacity-50 cursor-pointer"
+                    >
+                      {isUploading ? (
+                        <Loader2 className="w-5 h-5 animate-spin text-amber-500" />
+                      ) : (
+                        <FileIcon className="w-5 h-5 text-midnight dark:text-white" />
+                      )}
+                    </button>
                   </div>
                   <form onSubmit={handleSendMessage} className="flex-1 flex items-center gap-3">
                     <input

@@ -91,6 +91,7 @@ model User {
   createdEvents  Event[]
   chatRooms      ChatRoom[]
   partnerships   Partnership[]
+  notifications  Notification[]
 }
 
 model Talent {
@@ -318,4 +319,20 @@ model VerificationCode {
   createdAt DateTime @default(now())
 
   @@unique([email, code])
+}
+
+model Notification {
+  id        String   @id @default(cuid())
+  userId    String
+  title     String
+  message   String
+  type      String   // EVENT_DIRECT_TAG, ROLE_BROADCAST, BID_INTEREST, BID_ACCEPTED, BID_REJECTED
+  link      String?
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, read])
+  @@index([userId, createdAt])
 }
