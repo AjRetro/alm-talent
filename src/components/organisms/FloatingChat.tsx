@@ -23,6 +23,7 @@ import {
   Zap,
   RotateCcw,
   User,
+  Loader2,
 } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
@@ -31,7 +32,7 @@ import { toast } from "sonner";
 
 import { getClientChatRooms, sendClientMessage } from "@/actions/client-messages";
 import { executeChatBooking } from "@/actions/chat-booking";
-import { UploadButton } from "@/utils/uploadthing";
+import { uploadSingleImage } from "@/lib/upload-engine";
 import FormattedMessage from "@/components/atoms/FormattedMessage";
 import { BookingIntakeCard, BookingIntakeTalent, BookingIntakeInitialData } from "./BookingIntakeCard";
 import { TalentProfileModal } from "./TalentProfileModal";
@@ -222,7 +223,9 @@ export default function FloatingChat() {
   const [selectedRoomId, setSelectedRoomId] = useState<string | null>(null);
   const [talentMessageText, setTalentMessageText] = useState("");
   const [isSendingTalent, setIsSendingTalent] = useState(false);
+  const [isUploadingTalentFile, setIsUploadingTalentFile] = useState(false);
   const talentMessagesEndRef = useRef<HTMLDivElement>(null);
+  const talentFileInputRef = useRef<HTMLInputElement>(null);
 
   const loadRooms = async (background = false) => {
     if (status !== "authenticated") return;
@@ -314,7 +317,7 @@ export default function FloatingChat() {
           const withIds = ensureMessageIds(parsed as Message[]);
           withIds.forEach((m) => animatedIdsRef.current.add(m.id));
           setMessages(withIds);
-        } catch {}
+        } catch { }
       }
     };
     window.addEventListener("storage", handleStorage);
@@ -348,7 +351,7 @@ export default function FloatingChat() {
     setMessages(newMessages);
     try {
       localStorage.setItem("alm_chat_history", JSON.stringify(newMessages));
-    } catch {}
+    } catch { }
   }, []);
 
   const handleOpenBookingIntake = useCallback((talent: BookingIntakeTalent) => {
@@ -373,7 +376,7 @@ export default function FloatingChat() {
     };
     setMessages((prev) => {
       const next = [...prev, intakeMsg];
-      try { localStorage.setItem("alm_chat_history", JSON.stringify(next)); } catch {}
+      try { localStorage.setItem("alm_chat_history", JSON.stringify(next)); } catch { }
       return next;
     });
   }, []);
@@ -427,7 +430,7 @@ export default function FloatingChat() {
       } else {
         next = [...prev, draftMsg];
       }
-      try { localStorage.setItem("alm_chat_history", JSON.stringify(next)); } catch {}
+      try { localStorage.setItem("alm_chat_history", JSON.stringify(next)); } catch { }
       return next;
     });
   }, []);
@@ -620,7 +623,7 @@ export default function FloatingChat() {
         };
 
         const next = [...updated, successMessage];
-        try { localStorage.setItem("alm_chat_history", JSON.stringify(next)); } catch {}
+        try { localStorage.setItem("alm_chat_history", JSON.stringify(next)); } catch { }
         return next;
       });
 
@@ -660,18 +663,34 @@ export default function FloatingChat() {
     setIsSendingTalent(false);
   };
 
-  const handleTalentFileUpload = async (res: any) => {
-    if (!selectedRoomId || !res || res.length === 0) return;
+  const handleTalentFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file || !selectedRoomId) return;
     const userId = (session?.user as any)?.id;
     if (!userId) return;
 
-    setIsSendingTalent(true);
-    const fileUrl = res[0].url;
-    const response = await sendClientMessage(selectedRoomId, userId, "📎 Attached File", fileUrl);
-    if (response.success) {
-      await loadRooms(true);
+    setIsUploadingTalentFile(true);
+    try {
+      const uploadRes = await uploadSingleImage(file, { endpoint: "attachmentUploader" });
+      if (uploadRes.success && uploadRes.url) {
+        setIsSendingTalent(true);
+        const response = await sendClientMessage(selectedRoomId, userId, "📎 Attached File", uploadRes.url);
+        if (response.success) {
+          await loadRooms(true);
+          toast.success("File sent!");
+        } else {
+          toast.error("Failed to send message.");
+        }
+        setIsSendingTalent(false);
+      } else {
+        toast.error(uploadRes.error || "Upload failed");
+      }
+    } catch (err: any) {
+      toast.error(err.message || "Upload failed");
+    } finally {
+      setIsUploadingTalentFile(false);
+      if (talentFileInputRef.current) talentFileInputRef.current.value = "";
     }
-    setIsSendingTalent(false);
   };
 
   // Get the latest bot message's quick replies for the bottom bar
@@ -712,7 +731,7 @@ export default function FloatingChat() {
       method: "DELETE",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ userId }),
-    }).catch(() => {});
+    }).catch(() => { });
 
     toast.success("Chat cleared. Ready for a new event inquiry!");
   }, [resetChatMemory, session]);
@@ -836,21 +855,19 @@ export default function FloatingChat() {
                 <div className="flex bg-white/10 dark:bg-white/5 rounded-xl p-1 gap-1">
                   <button
                     onClick={() => setActiveTab("concierge")}
-                    className={`flex-1 flex items-center justify-center gap-2 py-2 rounded-lg text-[10px] font-black uppercase tracking-widest transition-all ${
-                      activeTab === "concierge"
+                    className={`flex-1 flex items-center justify-center gap-2 py-2 rounded-lg text-[10px] font-black uppercase tracking-widest transition-all ${activeTab === "concierge"
                         ? "bg-white dark:bg-white/15 text-midnight dark:text-frost shadow-sm"
                         : "text-white/70 hover:text-white hover:bg-white/5"
-                    }`}
+                      }`}
                   >
                     <Bot size={13} /> Concierge
                   </button>
                   <button
                     onClick={() => setActiveTab("talents")}
-                    className={`flex-1 flex items-center justify-center gap-2 py-2 rounded-lg text-[10px] font-black uppercase tracking-widest transition-all ${
-                      activeTab === "talents"
+                    className={`flex-1 flex items-center justify-center gap-2 py-2 rounded-lg text-[10px] font-black uppercase tracking-widest transition-all ${activeTab === "talents"
                         ? "bg-white dark:bg-white/15 text-midnight dark:text-frost shadow-sm"
                         : "text-white/70 hover:text-white hover:bg-white/5"
-                    }`}
+                      }`}
                   >
                     <Users size={13} /> My Talents
                     {clientRooms.length > 0 && (
@@ -1036,11 +1053,10 @@ export default function FloatingChat() {
                                       Booking Summary Draft
                                     </span>
                                   </div>
-                                  <span className={`text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full ${
-                                    msg.isConfirmed
+                                  <span className={`text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full ${msg.isConfirmed
                                       ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
                                       : "bg-amber-500/10 text-amber-600 dark:text-amber-400"
-                                  }`}>
+                                    }`}>
                                     {msg.isConfirmed ? "Confirmed" : "Pending Confirmation"}
                                   </span>
                                 </div>
@@ -1219,13 +1235,12 @@ export default function FloatingChat() {
                                         </p>
                                       </div>
                                       <span
-                                        className={`text-[8px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full ${
-                                          b.status === "CONFIRMED"
+                                        className={`text-[8px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full ${b.status === "CONFIRMED"
                                             ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
                                             : b.status === "PENDING"
-                                            ? "bg-amber-500/10 text-amber-600 dark:text-amber-400"
-                                            : "bg-black/5 text-carbon dark:text-chrome"
-                                        }`}
+                                              ? "bg-amber-500/10 text-amber-600 dark:text-amber-400"
+                                              : "bg-black/5 text-carbon dark:text-chrome"
+                                          }`}
                                       >
                                         {b.status}
                                       </span>
@@ -1447,11 +1462,10 @@ export default function FloatingChat() {
                         return (
                           <div key={msg.id} className={`flex ${isMe ? "justify-end" : "justify-start"}`}>
                             <div
-                              className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-xs whitespace-pre-wrap ${
-                                isMe
+                              className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-xs whitespace-pre-wrap ${isMe
                                   ? "bg-midnight dark:bg-frost text-white dark:text-midnight rounded-br-sm shadow-md font-medium"
                                   : "bg-white dark:bg-white/5 text-midnight dark:text-frost border border-black/5 dark:border-white/10 shadow-sm rounded-bl-sm font-medium"
-                              }`}
+                                }`}
                             >
                               <p>{msg.text}</p>
                               {msg.attachment && (
@@ -1474,20 +1488,22 @@ export default function FloatingChat() {
                     {/* Direct Chat Input — Phase 1.4: text-base on mobile */}
                     {selectedRoom?.isAccepted ? (
                       <div className="shrink-0 border-t border-black/5 dark:border-white/10 bg-white dark:bg-[#121215] p-3 flex gap-2 items-center">
-                        <UploadButton
-                          endpoint="attachmentUploader"
-                          onClientUploadComplete={handleTalentFileUpload}
-                          onUploadError={() => {
-                            toast.error("Upload failed");
-                          }}
-                          appearance={{
-                            button:
-                              "w-9 h-9 min-w-0 px-0 rounded-xl bg-amber-400 hover:bg-amber-500 text-midnight transition-colors after:hidden flex items-center justify-center font-bold text-sm",
-                            container: "min-w-0 p-0 m-0",
-                            allowedContent: "hidden",
-                          }}
-                          content={{ button: "+" }}
+                        <input
+                          type="file"
+                          ref={talentFileInputRef}
+                          onChange={handleTalentFileChange}
+                          accept="image/*,application/pdf"
+                          className="hidden"
                         />
+                        <button
+                          type="button"
+                          onClick={() => talentFileInputRef.current?.click()}
+                          disabled={isUploadingTalentFile || isSendingTalent}
+                          title="Attach File"
+                          className="w-9 h-9 min-w-0 px-0 rounded-xl bg-amber-400 hover:bg-amber-500 text-midnight transition-colors flex items-center justify-center font-bold text-sm cursor-pointer disabled:opacity-50"
+                        >
+                          {isUploadingTalentFile ? <Loader2 className="w-4 h-4 animate-spin text-midnight" /> : "+"}
+                        </button>
                         <form onSubmit={handleSendTalentMessage} className="flex-1 flex gap-2">
                           <input
                             type="text"
