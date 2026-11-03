@@ -9,7 +9,7 @@ import {
   Wallet, Star, Zap, Calculator, FileText, BarChart3, Search, 
   ChevronDown, Download, TrendingUp, Banknote, 
   UserPlus, Loader2, X, AlertCircle, Lock, CheckCircle2, Clock, 
-  Eye, ArrowRight, ShieldCheck, Activity, DollarSign, Calendar
+  Eye, ArrowRight, ShieldCheck, Activity, DollarSign, Calendar, Sparkles
 } from "lucide-react";
 import { ModuleHeader } from "@/components/organisms/ModuleHeader";
 import { exportToCSV, exportToPDF } from "@/lib/export-utils";
@@ -77,6 +77,10 @@ export default function FinancialOperationsPage() {
   const [talents, setTalents] = useState<{ id: string; talentId: string; name: string; role: string; share: number }[]>([]);
   const [isAuthorizing, setIsAuthorizing] = useState(false);
   const [isStatusUpdating, setIsStatusUpdating] = useState(false);
+
+  const selectedEvent = useMemo(() => {
+    return events?.find(e => e.id === selectedEventId) || null;
+  }, [events, selectedEventId]);
 
   // Math Engine
   const agencyCut = grossRevenue * (agencyRetainer / 100);
@@ -245,7 +249,7 @@ export default function FinancialOperationsPage() {
             uniqueTalents.set(b.talent.id, {
               talentId: b.talent.id,
               name: b.talent.user?.name || "Unknown Talent",
-              role: "Tagged Talent"
+              role: "Booked / Tagged Talent"
             });
           }
         });
@@ -263,15 +267,49 @@ export default function FinancialOperationsPage() {
         }
       }
 
+      // 3. Add performers who submitted deliverables (e.g. unlisted/direct deliverables)
+      if (event.deliverables && event.deliverables.length > 0) {
+        event.deliverables.forEach((d: any) => {
+          if (d.talent && !uniqueTalents.has(d.talent.id)) {
+            uniqueTalents.set(d.talent.id, {
+              talentId: d.talent.id,
+              name: d.talent.user?.name || "Deliverable Submitter",
+              role: d.status === "VERIFIED" ? "Verified Performer" : "Deliverable Submitter"
+            });
+          }
+        });
+      }
+
+      // 4. Add accepted role bidders
+      if (event.bids && event.bids.length > 0) {
+        event.bids.forEach((bid: any) => {
+          if (bid.talent && !uniqueTalents.has(bid.talent.id)) {
+            uniqueTalents.set(bid.talent.id, {
+              talentId: bid.talent.id,
+              name: bid.talent.user?.name || "Role Talent",
+              role: bid.role ? `Role Tag (${bid.role})` : "Accepted Role Bid"
+            });
+          }
+        });
+      }
+
       const talentArray = Array.from(uniqueTalents.values());
-      const sharePerPerson = talentArray.length > 0 ? (100 / talentArray.length) : 0;
+      const count = talentArray.length;
+      
+      // Calculate balanced integer percentage shares that sum to EXACTLY 100%
+      let shares: number[] = [];
+      if (count > 0) {
+        const base = Math.floor(100 / count);
+        const remainder = 100 - (base * count);
+        shares = talentArray.map((_, idx) => idx === 0 ? base + remainder : base);
+      }
       
       setTalents(talentArray.map((t: any, i: number) => ({ 
         id: `t-${Date.now()}-${i}`, 
         talentId: t.talentId,
         name: t.name, 
         role: t.role, 
-        share: Math.round(sharePerPerson) 
+        share: shares[i] || 0
       })));
     }
   }, [selectedEventId, events]);
@@ -326,6 +364,7 @@ export default function FinancialOperationsPage() {
       onConfirm: async () => {
         setIsAuthorizing(true);
         try {
+          const isDeliverableApproved = eventObj?.deliverables?.some((d: any) => d.status === "VERIFIED");
           const payload = (talents || []).map(t => ({
             eventId: selectedEventId,
             talentId: t.talentId,
@@ -335,7 +374,7 @@ export default function FinancialOperationsPage() {
             netPool: netPool,
             talentShare: t.share,
             talentPayout: netPool * (t.share / 100),
-            status: "PROCESSING" as const
+            status: isDeliverableApproved ? ("READY_TO_CLAIM" as const) : ("PROCESSING" as const)
           }));
 
           const res = await authorizeLedgerSetup(payload);
@@ -578,7 +617,14 @@ export default function FinancialOperationsPage() {
 
                   <div className="space-y-4">
                     <div className="space-y-1.5">
-                      <label className="text-[10px] font-black uppercase tracking-widest text-carbon dark:text-white/60">Select Un-Billed Event</label>
+                      <div className="flex items-center justify-between">
+                        <label className="text-[10px] font-black uppercase tracking-widest text-carbon dark:text-white/60">Select Un-Billed Event</label>
+                        {selectedEvent?.deliverables?.some((d: any) => d.status === "VERIFIED") && (
+                          <span className="text-[9px] font-black uppercase tracking-wider text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 px-2 py-0.5 rounded-full border border-emerald-200 dark:border-emerald-800 flex items-center gap-1">
+                            <Sparkles className="w-2.5 h-2.5" /> Deliverable Approved
+                          </span>
+                        )}
+                      </div>
                       <div className="relative">
                         <select 
                           value={selectedEventId} 
@@ -586,14 +632,30 @@ export default function FinancialOperationsPage() {
                           className="w-full bg-black/[0.03] dark:bg-white/[0.05] border border-black/10 dark:border-white/10 rounded-xl py-3.5 px-4 pr-10 text-xs font-bold text-midnight dark:text-white outline-none focus:ring-4 focus:ring-black/5 dark:focus:ring-white/5 shadow-sm dark:shadow-none transition-colors cursor-pointer appearance-none"
                         >
                           <option value="" disabled className="bg-white dark:bg-midnight text-midnight dark:text-white">Choose an event awaiting billing...</option>
-                          {events?.map((e) => (
-                            <option key={e.id} value={e.id} className="bg-white dark:bg-midnight text-midnight dark:text-white">
-                              {e.name} ({new Date(e.date).toLocaleDateString()})
-                            </option>
-                          ))}
+                          {events?.map((e) => {
+                            const isDeliverableApproved = e.deliverables?.some((d: any) => d.status === "VERIFIED");
+                            return (
+                              <option key={e.id} value={e.id} className="bg-white dark:bg-midnight text-midnight dark:text-white font-medium">
+                                {isDeliverableApproved ? "⚡ [Approved Deliverable] " : ""}{e.name} ({new Date(e.date).toLocaleDateString()})
+                              </option>
+                            );
+                          })}
                         </select>
                         <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-carbon dark:text-white/60 pointer-events-none" />
                       </div>
+
+                      {/* Callout banner if selected event has approved deliverable */}
+                      {selectedEvent?.deliverables?.some((d: any) => d.status === "VERIFIED") && (
+                        <div className="p-3 bg-emerald-50/80 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/50 rounded-xl flex items-start gap-2.5 text-emerald-800 dark:text-emerald-300 text-xs mt-2 shadow-xs">
+                          <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-emerald-600 dark:text-emerald-400" />
+                          <div>
+                            <p className="font-black text-[11px] uppercase tracking-wide">Proof of Work Verified</p>
+                            <p className="text-[10px] font-medium opacity-90 mt-0.5 leading-relaxed">
+                              Deliverable was approved by Comms Director. All {talents.length} involved talent(s) have been auto-populated below with balanced fee shares.
+                            </p>
+                          </div>
+                        </div>
+                      )}
                     </div>
 
                     <div className="space-y-1.5">

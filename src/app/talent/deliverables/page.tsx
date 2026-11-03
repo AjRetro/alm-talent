@@ -11,8 +11,9 @@ import { usePagination } from "@/hooks/usePagination";
 import {
   FileUp, UploadCloud, CheckCircle2, AlertCircle, 
   Clock, Link as LinkIcon, Image as ImageIcon, X, 
-  Plus, RefreshCw, Send, ShieldAlert, Calendar, MessageSquare, Loader2, Download
+  Plus, RefreshCw, Send, ShieldAlert, Calendar, MessageSquare, Loader2, Download, Trash2
 } from "lucide-react";
+import { uploadMultipleImages } from "@/lib/upload-engine";
 
 // --- SERVER ACTIONS ---
 import { 
@@ -42,8 +43,10 @@ export default function TalentDeliverables() {
   const [selectedDeliverable, setSelectedDeliverable] = useState<any | null>(null);
   
   // Form State
-  const [submissionType, setSubmissionType] = useState<"link" | "upload">("link");
   const [linkInput, setLinkInput] = useState("");
+  const [attachments, setAttachments] = useState<string[]>([]);
+  const [isUploading, setIsUploading] = useState(false);
+  const [uploadProgress, setUploadProgress] = useState<{ percent: number; status: string } | null>(null);
   const [unlistedEventName, setUnlistedEventName] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [delivSearch, setDelivSearch] = useState("");
@@ -127,31 +130,103 @@ export default function TalentDeliverables() {
   const openSubmitModal = (deliverable?: any) => {
     setSelectedDeliverable(deliverable || null); 
     setLinkInput(deliverable?.link || "");
+    setAttachments(deliverable?.attachments && Array.isArray(deliverable.attachments) ? deliverable.attachments : []);
     setUnlistedEventName("");
-    setSubmissionType("link");
     setIsSubmitModalOpen(true);
+  };
+
+  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = e.target.files;
+    if (!files || files.length === 0) return;
+
+    const validFiles = Array.from(files).filter(f => f.type.startsWith("image/"));
+    if (validFiles.length === 0) {
+      toast.error("Please select valid image files (.png, .jpg, .webp, .heic).");
+      return;
+    }
+
+    setIsUploading(true);
+    setUploadProgress({ percent: 10, status: "Preparing image optimization..." });
+
+    try {
+      const results = await uploadMultipleImages(validFiles, {
+        endpoint: "galleryUploader",
+        onProgress: (percent, status) => {
+          setUploadProgress({ percent, status });
+        },
+      });
+
+      const successfulUrls = results.filter(r => r.success && r.url).map(r => r.url);
+      if (successfulUrls.length > 0) {
+        setAttachments(prev => [...prev, ...successfulUrls]);
+        toast.success(`${successfulUrls.length} image(s) uploaded successfully!`);
+      } else {
+        toast.error("Failed to upload images. Please check your network and try again.");
+      }
+    } catch (err: any) {
+      console.error("Deliverable image upload error:", err);
+      toast.error(err?.message || "Failed to upload images.");
+    } finally {
+      setIsUploading(false);
+      setUploadProgress(null);
+      e.target.value = "";
+    }
+  };
+
+  const removeAttachment = (indexToRemove: number) => {
+    setAttachments(prev => prev.filter((_, idx) => idx !== indexToRemove));
   };
 
   const handleSubmit = async () => {
     if (!userId) return;
     
-    const finalLink = submissionType === "link" ? linkInput : "File Attachments Uploaded";
-    
-    if (selectedDeliverable) {
-      // It's an existing deliverable (either AWAITING_DATA or REJECTED)
-      if (!finalLink.trim()) return toast.error("Please provide a link to your proof of work.");
-      setIsSubmitting(true);
-      await submitDeliverableProof(selectedDeliverable.id, finalLink);
-    } else {
-      // It's an Unlisted Event
-      if (!unlistedEventName.trim() || !finalLink.trim()) return toast.error("Please provide the event name and a link.");
-      setIsSubmitting(true);
-      await createAndSubmitUnlistedDeliverable(userId, unlistedEventName, finalLink);
+    const cleanLink = linkInput.trim();
+    const hasLink = Boolean(cleanLink);
+    const hasImages = attachments.length > 0;
+
+    if (!hasLink && !hasImages) {
+      return toast.error("Please provide an external link (Google Drive, Facebook, etc.) or upload at least one image.");
     }
 
-    setIsSubmitting(false);
-    setIsSubmitModalOpen(false);
-    loadData(); // Refresh the board
+    if (!selectedDeliverable && !unlistedEventName.trim()) {
+      return toast.error("Please provide the unlisted event name.");
+    }
+
+    setIsSubmitting(true);
+    try {
+      if (selectedDeliverable) {
+        // Existing deliverable (either AWAITING_DATA or REJECTED)
+        const res = await submitDeliverableProof(selectedDeliverable.id, {
+          link: cleanLink,
+          attachments,
+        });
+        if (res.success) {
+          toast.success("Proof of work submitted successfully for review!");
+          setIsSubmitModalOpen(false);
+          await loadData();
+        } else {
+          toast.error(res.error || "Failed to submit proof.");
+        }
+      } else {
+        // Unlisted Event
+        const res = await createAndSubmitUnlistedDeliverable(userId, unlistedEventName.trim(), {
+          link: cleanLink,
+          attachments,
+        });
+        if (res.success) {
+          toast.success("Unlisted deliverable created and submitted for review!");
+          setIsSubmitModalOpen(false);
+          await loadData();
+        } else {
+          toast.error(res.error || "Failed to submit unlisted deliverable.");
+        }
+      }
+    } catch (error: any) {
+      console.error("Submission error:", error);
+      toast.error(error?.message || "Failed to submit deliverable.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -268,9 +343,21 @@ export default function TalentDeliverables() {
                     <tr key={log.id} className="hover:bg-black/[0.02] dark:hover:bg-white/[0.02] transition-colors group">
                       <td className="px-6 py-4">
                         <p className="text-sm font-black text-midnight dark:text-white">{log.event.name}</p>
-                        <p className="text-[9px] font-bold text-carbon dark:text-white/60 uppercase tracking-widest mt-0.5">
-                          {log.link ? "Direct Link" : "File Upload"} Submission
-                        </p>
+                        <div className="flex items-center gap-2 mt-0.5">
+                          {log.link && (
+                            <span className="text-[9px] font-bold text-carbon dark:text-white/60 uppercase tracking-widest flex items-center gap-1">
+                              <LinkIcon className="w-2.5 h-2.5 text-blue-500" /> Link
+                            </span>
+                          )}
+                          {log.attachments && log.attachments.length > 0 && (
+                            <span className="text-[9px] font-bold text-purple-600 dark:text-purple-400 uppercase tracking-widest flex items-center gap-1">
+                              <ImageIcon className="w-2.5 h-2.5" /> {log.attachments.length} {log.attachments.length === 1 ? "Image" : "Images"}
+                            </span>
+                          )}
+                          {!log.link && (!log.attachments || log.attachments.length === 0) && (
+                            <span className="text-[9px] font-bold text-carbon/40 italic">Pending Media</span>
+                          )}
+                        </div>
                         
                         {log.status === "REJECTED" && log.feedback && (
                           <div className="mt-2 flex items-start gap-1.5 p-2 bg-rose-50 dark:bg-rose-500/10 border border-rose-100 dark:border-rose-500/20 rounded-lg text-[9px] font-medium text-rose-700 dark:text-rose-400 leading-relaxed max-w-[250px]">
@@ -288,18 +375,29 @@ export default function TalentDeliverables() {
                         <StatusBadge status={log.status} />
                       </td>
                       <td className="px-6 py-4 text-right">
-                        {log.status === "REJECTED" ? (
-                          <button 
-                            onClick={() => openSubmitModal(log)}
-                            className="bg-rose-50 dark:bg-rose-500/10 hover:bg-rose-500 text-rose-600 dark:text-rose-400 hover:text-white border border-rose-200 dark:border-rose-500/20 px-3 py-1.5 rounded-lg text-[9px] font-black uppercase tracking-widest transition-all shadow-sm inline-flex items-center gap-1.5"
-                          >
-                            <RefreshCw className="w-3 h-3" /> Fix
-                          </button>
-                        ) : log.link ? (
-                          <a href={log.link} target="_blank" rel="noreferrer" className="text-carbon dark:text-white/60 hover:text-midnight dark:hover:text-white p-2 transition-colors inline-block" title="View Submission">
-                            <LinkIcon className="w-4 h-4" />
-                          </a>
-                        ) : null}
+                        <div className="flex items-center justify-end gap-1.5">
+                          {log.status === "REJECTED" ? (
+                            <button 
+                              onClick={() => openSubmitModal(log)}
+                              className="bg-rose-50 dark:bg-rose-500/10 hover:bg-rose-500 text-rose-600 dark:text-rose-400 hover:text-white border border-rose-200 dark:border-rose-500/20 px-3 py-1.5 rounded-lg text-[9px] font-black uppercase tracking-widest transition-all shadow-sm inline-flex items-center gap-1.5"
+                            >
+                              <RefreshCw className="w-3 h-3" /> Fix
+                            </button>
+                          ) : (
+                            <>
+                              {log.link && (
+                                <a href={log.link} target="_blank" rel="noreferrer" className="text-carbon dark:text-white/60 hover:text-midnight dark:hover:text-white p-2 transition-colors inline-block" title="View External Link">
+                                  <LinkIcon className="w-4 h-4" />
+                                </a>
+                              )}
+                              {log.attachments && log.attachments.length > 0 && (
+                                <span className="inline-flex items-center gap-1 text-[9px] font-black uppercase tracking-wider text-purple-600 dark:text-purple-400 bg-purple-50 dark:bg-purple-950/40 px-2 py-1 rounded-md border border-purple-200 dark:border-purple-800">
+                                  <ImageIcon className="w-3 h-3" /> {log.attachments.length}
+                                </span>
+                              )}
+                            </>
+                          )}
+                        </div>
                       </td>
                     </tr>
                   ))}
@@ -356,7 +454,7 @@ export default function TalentDeliverables() {
                 </button>
               </div>
 
-              <div className="flex-1 overflow-y-auto custom-scrollbar p-8 space-y-6">
+              <div className="flex-1 overflow-y-auto custom-scrollbar p-6 sm:p-8 space-y-6">
                 
                 {/* Event Context */}
                 <div className="space-y-4">
@@ -387,60 +485,115 @@ export default function TalentDeliverables() {
 
                 <div className="h-px bg-black/5 dark:bg-white/10 w-full"></div>
 
-                {/* Submission Type Toggle */}
-                <div className="flex bg-black/[0.03] dark:bg-white/5 border border-black/10 dark:border-white/10 p-1.5 rounded-xl shadow-sm">
-                  <button 
-                    onClick={() => setSubmissionType("link")}
-                    className={`flex-1 py-2.5 rounded-lg text-[10px] font-black uppercase tracking-widest transition-all flex items-center justify-center gap-2 ${submissionType === "link" ? "bg-white dark:bg-white/10 text-midnight dark:text-white shadow-sm border border-black/5 dark:border-white/5" : "text-carbon dark:text-white/50 hover:text-midnight dark:hover:text-white"}`}
-                  >
-                    <LinkIcon className="w-3.5 h-3.5" /> Direct Link
-                  </button>
-                  <button 
-                    onClick={() => setSubmissionType("upload")}
-                    className={`flex-1 py-2.5 rounded-lg text-[10px] font-black uppercase tracking-widest transition-all flex items-center justify-center gap-2 ${submissionType === "upload" ? "bg-white dark:bg-white/10 text-midnight dark:text-white shadow-sm border border-black/5 dark:border-white/5" : "text-carbon dark:text-white/50 hover:text-midnight dark:hover:text-white"}`}
-                  >
-                    <ImageIcon className="w-3.5 h-3.5" /> Media Files
-                  </button>
+                {/* Section 1: External Proof Link */}
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between">
+                    <label className="text-[9px] font-black uppercase tracking-widest text-carbon dark:text-white/60 block ml-1">
+                      1. External Resource Link (Google Drive, FB, Cloud)
+                    </label>
+                    <span className="text-[9px] font-bold text-carbon/40">Optional if photos uploaded</span>
+                  </div>
+                  <div className="relative">
+                    <LinkIcon className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-carbon/50 dark:text-white/40" />
+                    <input 
+                      type="url" 
+                      value={linkInput}
+                      onChange={(e) => setLinkInput(e.target.value)}
+                      placeholder="e.g. https://drive.google.com/... or Facebook Post URL" 
+                      className="w-full bg-black/[0.03] dark:bg-white/5 border border-black/10 dark:border-white/10 rounded-xl py-3 pl-11 pr-4 text-xs font-bold text-midnight dark:text-white focus:bg-white dark:focus:bg-white/10 focus:border-amber-400 dark:focus:border-amber-500 focus:ring-4 focus:ring-amber-500/10 transition-all outline-none shadow-sm" 
+                    />
+                  </div>
+                  <p className="text-[8.5px] font-medium text-carbon/50 dark:text-white/40 ml-1">
+                    For Google Drive or Dropbox links, ensure access permissions are set to &quot;Anyone with the link can view&quot;.
+                  </p>
                 </div>
 
-                {/* Dynamic Input Area */}
-                <AnimatePresence mode="wait">
-                  {submissionType === "link" ? (
-                    <motion.div key="link" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }}>
-                      <label className="text-[9px] font-black uppercase tracking-widest text-carbon dark:text-white/60 block mb-1.5 ml-1">External Resource URL</label>
-                      <div className="relative">
-                        <LinkIcon className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-carbon/50 dark:text-white/40" />
-                        <input 
-                          type="url" 
-                          value={linkInput}
-                          onChange={(e) => setLinkInput(e.target.value)}
-                          placeholder="e.g. Google Drive, Facebook, DropBox link..." 
-                          className="w-full bg-black/[0.03] dark:bg-white/5 border border-black/10 dark:border-white/10 rounded-xl py-3.5 pl-11 pr-4 text-sm font-bold text-midnight dark:text-white focus:bg-white dark:focus:bg-white/10 focus:border-amber-400 dark:focus:border-amber-500 focus:ring-4 focus:ring-amber-500/10 transition-all outline-none shadow-sm" 
-                        />
+                {/* Section 2: Direct Picture / Screenshot Uploads */}
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between">
+                    <label className="text-[9px] font-black uppercase tracking-widest text-carbon dark:text-white/60 block ml-1">
+                      2. Direct Photos / Deliverable Screenshots
+                    </label>
+                    <span className="text-[9px] font-bold text-purple-600 dark:text-purple-400">
+                      {attachments.length} {attachments.length === 1 ? "Image" : "Images"} Attached
+                    </span>
+                  </div>
+
+                  {/* Upload Drop Zone / Button */}
+                  <label className="border-2 border-dashed border-black/10 dark:border-white/20 rounded-2xl p-5 flex flex-col items-center justify-center bg-black/[0.02] dark:bg-white/[0.02] hover:bg-amber-50/50 dark:hover:bg-amber-500/10 hover:border-amber-400 dark:hover:border-amber-500/50 transition-all cursor-pointer group relative">
+                    <input 
+                      type="file" 
+                      multiple 
+                      accept="image/*"
+                      onChange={handleFileUpload}
+                      disabled={isUploading}
+                      className="sr-only" 
+                    />
+                    {isUploading ? (
+                      <div className="flex flex-col items-center gap-2 py-2">
+                        <Loader2 className="w-7 h-7 text-amber-500 animate-spin" />
+                        <p className="text-xs font-bold text-midnight dark:text-white">
+                          {uploadProgress?.status || "Uploading images..."}
+                        </p>
+                        {uploadProgress && (
+                          <div className="w-48 bg-black/10 dark:bg-white/10 rounded-full h-1.5 overflow-hidden mt-1">
+                            <div 
+                              className="bg-amber-500 h-full transition-all duration-300"
+                              style={{ width: `${uploadProgress.percent}%` }}
+                            />
+                          </div>
+                        )}
                       </div>
-                      <p className="text-[9px] font-bold text-carbon/60 dark:text-white/50 mt-2 ml-1 leading-relaxed">Ensure link permissions are set to "Anyone with the link can view".</p>
-                    </motion.div>
-                  ) : (
-                    <motion.div key="upload" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }}>
-                      <label className="text-[9px] font-black uppercase tracking-widest text-carbon dark:text-white/60 block mb-1.5 ml-1">Upload Attachments</label>
-                      <div className="border-2 border-dashed border-black/10 dark:border-white/20 rounded-2xl p-8 flex flex-col items-center justify-center bg-black/[0.02] dark:bg-white/[0.02] hover:bg-amber-50/50 dark:hover:bg-amber-500/10 hover:border-amber-300 dark:hover:border-amber-500/50 transition-colors cursor-pointer group">
-                        <UploadCloud className="w-8 h-8 text-carbon/50 dark:text-white/30 mb-3 group-hover:text-amber-500 transition-colors" />
-                        <p className="text-xs font-black text-midnight dark:text-white text-center">Click to browse or drag media here</p>
-                        <p className="text-[9px] font-bold text-carbon/60 dark:text-white/50 uppercase tracking-widest mt-1 text-center">Cloud storage integration required for direct uploads.</p>
-                      </div>
-                    </motion.div>
+                    ) : (
+                      <>
+                        <UploadCloud className="w-7 h-7 text-carbon/50 dark:text-white/30 mb-2 group-hover:text-amber-500 transition-colors group-hover:scale-110" />
+                        <p className="text-xs font-black text-midnight dark:text-white text-center">
+                          Click to upload or drag & drop pictures
+                        </p>
+                        <p className="text-[8.5px] font-bold text-carbon/50 dark:text-white/40 uppercase tracking-widest mt-1 text-center">
+                          Supports PNG, JPG, WEBP • Max 10MB per photo
+                        </p>
+                      </>
+                    )}
+                  </label>
+
+                  {/* Staged Photo Previews with Delete */}
+                  {attachments.length > 0 && (
+                    <div className="grid grid-cols-3 sm:grid-cols-4 gap-2.5 pt-1">
+                      {attachments.map((url, idx) => (
+                        <div 
+                          key={idx}
+                          className="relative aspect-square rounded-xl overflow-hidden border border-black/10 dark:border-white/10 shadow-xs group/img"
+                        >
+                          <img src={url} alt={`Proof ${idx + 1}`} className="w-full h-full object-cover" />
+                          <button
+                            type="button"
+                            onClick={() => removeAttachment(idx)}
+                            className="absolute top-1 right-1 w-6 h-6 rounded-full bg-rose-600/90 hover:bg-rose-700 text-white flex items-center justify-center opacity-0 group-hover/img:opacity-100 transition-opacity shadow-md"
+                            title="Remove Photo"
+                          >
+                            <X className="w-3.5 h-3.5" />
+                          </button>
+                        </div>
+                      ))}
+                    </div>
                   )}
-                </AnimatePresence>
+                </div>
+
               </div>
 
               {/* Action Footer */}
               <div className="p-6 bg-white dark:bg-midnight border-t border-black/10 dark:border-white/10 shrink-0">
                 <button 
                   onClick={handleSubmit}
-                  disabled={isSubmitting}
+                  disabled={isSubmitting || isUploading}
                   className="w-full bg-midnight dark:bg-white text-white dark:text-midnight py-4 rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-amber-400 dark:hover:bg-amber-400 hover:text-midnight transition-all flex items-center justify-center gap-2 shadow-xl shadow-midnight/20 disabled:opacity-50"
                 >
-                  {isSubmitting ? <Loader2 className="w-4 h-4 animate-spin" /> : <>Submit for Approval <Send className="w-4 h-4" /></>}
+                  {isSubmitting ? (
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                  ) : (
+                    <>Submit for Approval <Send className="w-4 h-4" /></>
+                  )}
                 </button>
               </div>
             </motion.div>

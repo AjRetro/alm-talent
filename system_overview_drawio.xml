@@ -1,0 +1,132 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="SystemOverview" name="System Overview Architecture">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Title -->
+        <mxCell id="title" value="ALM T.A.L.E.N.T. — High-Level System Architecture &amp; Overview" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=22;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="84" y="20" width="1000" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="Total Automated Logistics and Engagement Nexus for Talents | Next.js Full-Stack Architecture" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=13;fontColor=#64748B;" vertex="1" parent="1">
+          <mxGeometry x="84" y="55" width="1000" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- Top Block: Enterprise Platform Master Node -->
+        <mxCell id="top_platform" value="&lt;div style=&quot;font-size: 16px; font-weight: bold; margin-bottom: 4px;&quot;&gt;ALM T.A.L.E.N.T. PLATFORM&lt;/div&gt;&lt;div style=&quot;font-size: 12px; font-weight: normal; opacity: 0.9;&quot;&gt;Enterprise Cloud Application (Next.js App Router &amp;bull; TypeScript &amp;bull; Tailwind CSS &amp;bull; Modular Architecture)&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1E293B;strokeColor=#0F172A;strokeWidth=2;fontColor=#FFFFFF;shadow=1;arcSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="284" y="95" width="600" height="65" as="geometry" />
+        </mxCell>
+
+        <!-- Portals Container Left: Public Client Engagement Portal -->
+        <mxCell id="public_portal_box" value="&lt;b&gt;PUBLIC CLIENT ENGAGEMENT PORTAL&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#0369A1&quot; style=&quot;font-size: 11px;&quot;&gt;(Unrestricted Public &amp;amp; Authenticated Client Access)&lt;/font&gt;" style="swimlane;whiteSpace=wrap;html=1;fillColor=#F0F9FF;strokeColor=#0284C7;strokeWidth=2;fontColor=#0C4A6E;fontSize=14;startSize=50;rounded=1;arcSize=8;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="84" y="200" width="460" height="260" as="geometry" />
+        </mxCell>
+
+        <mxCell id="pub_feat_1" value="&lt;b&gt;Searchable Talent Roster&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 11px; color: #475569;&quot;&gt;Dynamic profiles, media galleries, rates &amp;amp; verified reviews&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#BAE6FD;strokeWidth=1.5;align=left;spacingLeft=12;spacingRight=10;" vertex="1" parent="public_portal_box">
+          <mxGeometry x="20" y="60" width="420" height="42" as="geometry" />
+        </mxCell>
+
+        <mxCell id="pub_feat_2" value="&lt;b&gt;Hall of Fame Leaderboard&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 11px; color: #475569;&quot;&gt;Multi-variable Power Score (event volume &amp;amp; customer ratings)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#BAE6FD;strokeWidth=1.5;align=left;spacingLeft=12;spacingRight=10;" vertex="1" parent="public_portal_box">
+          <mxGeometry x="20" y="108" width="420" height="42" as="geometry" />
+        </mxCell>
+
+        <mxCell id="pub_feat_3" value="&lt;b&gt;AI Concierge Chatbot &amp;amp; 3-Step Booking Card&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 11px; color: #475569;&quot;&gt;Interactive date-range calendar picker, budget &amp;amp; history clearing&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#BAE6FD;strokeWidth=1.5;align=left;spacingLeft=12;spacingRight=10;" vertex="1" parent="public_portal_box">
+          <mxGeometry x="20" y="156" width="420" height="42" as="geometry" />
+        </mxCell>
+
+        <mxCell id="pub_feat_4" value="&lt;b&gt;Client Account &amp;amp; Inquiry Management&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 11px; color: #475569;&quot;&gt;Direct booking tracking, chat channels &amp;amp; corporate proposals&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#BAE6FD;strokeWidth=1.5;align=left;spacingLeft=12;spacingRight=10;" vertex="1" parent="public_portal_box">
+          <mxGeometry x="20" y="204" width="420" height="42" as="geometry" />
+        </mxCell>
+
+        <!-- Portals Container Right: Internal Operations Portal -->
+        <mxCell id="internal_portal_box" value="&lt;b&gt;INTERNAL OPERATIONS PORTAL&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#4F46E5&quot; style=&quot;font-size: 11px;&quot;&gt;(Strict Role-Based Access Control / RBAC Hierarchy)&lt;/font&gt;" style="swimlane;whiteSpace=wrap;html=1;fillColor=#EEF2FF;strokeColor=#6366F1;strokeWidth=2;fontColor=#312E81;fontSize=14;startSize=50;rounded=1;arcSize=8;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="624" y="200" width="460" height="260" as="geometry" />
+        </mxCell>
+
+        <mxCell id="int_feat_1" value="&lt;b&gt;Talent Workspace&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 11px; color: #475569;&quot;&gt;Calendar schedule, gig interest bids, dual deliverables &amp;amp; wallet&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#C7D2FE;strokeWidth=1.5;align=left;spacingLeft=12;spacingRight=10;" vertex="1" parent="internal_portal_box">
+          <mxGeometry x="20" y="60" width="420" height="42" as="geometry" />
+        </mxCell>
+
+        <mxCell id="int_feat_2" value="&lt;b&gt;Admin &amp;mdash; Communications Hub&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 11px; color: #475569;&quot;&gt;Report Reviewer lightbox verification, partners &amp;amp; leaderboard tuning&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#C7D2FE;strokeWidth=1.5;align=left;spacingLeft=12;spacingRight=10;" vertex="1" parent="internal_portal_box">
+          <mxGeometry x="20" y="108" width="420" height="42" as="geometry" />
+        </mxCell>
+
+        <mxCell id="int_feat_3" value="&lt;b&gt;Admin &amp;mdash; Finance Hub (TF Calculator)&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 11px; color: #475569;&quot;&gt;Dynamic TF Calculator, 100% split validation &amp;amp; escrow clearance&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#C7D2FE;strokeWidth=1.5;align=left;spacingLeft=12;spacingRight=10;" vertex="1" parent="internal_portal_box">
+          <mxGeometry x="20" y="156" width="420" height="42" as="geometry" />
+        </mxCell>
+
+        <mxCell id="int_feat_4" value="&lt;b&gt;Executive (CEO) Command Center&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 11px; color: #475569;&quot;&gt;Consolidated revenue margins, global audit logs &amp;amp; user governance&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#C7D2FE;strokeWidth=1.5;align=left;spacingLeft=12;spacingRight=10;" vertex="1" parent="internal_portal_box">
+          <mxGeometry x="20" y="204" width="420" height="42" as="geometry" />
+        </mxCell>
+
+        <!-- Bottom Block: Unified Data & Logistics Engine -->
+        <mxCell id="engine_box" value="&lt;b&gt;UNIFIED DATA &amp;amp; LOGISTICS ENGINE&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#047857&quot; style=&quot;font-size: 12px;&quot;&gt;(Core Backend Services, Validation Engines &amp;amp; Normalized Database Layer)&lt;/font&gt;" style="swimlane;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=2;fontColor=#064E3B;fontSize=14;startSize=50;rounded=1;arcSize=8;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="84" y="500" width="1000" height="240" as="geometry" />
+        </mxCell>
+
+        <!-- Engine Cards Grid -->
+        <mxCell id="eng_1" value="&lt;b&gt;Universal Event Drafter &amp;amp; Master Calendar&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 11px; color: #475569;&quot;&gt;Centralized multi-role scheduling, venue dispatch &amp;amp; lifecycle color coding&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#A7F3D0;strokeWidth=1.5;align=center;verticalAlign=middle;" vertex="1" parent="engine_box">
+          <mxGeometry x="20" y="60" width="300" height="52" as="geometry" />
+        </mxCell>
+
+        <mxCell id="eng_2" value="&lt;b&gt;Bifurcated Tagging Engine&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 11px; color: #475569;&quot;&gt;Drafter auto-inclusion, @talent direct auto-assign &amp;amp; @role broadcast bidding&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#A7F3D0;strokeWidth=1.5;align=center;verticalAlign=middle;" vertex="1" parent="engine_box">
+          <mxGeometry x="350" y="60" width="300" height="52" as="geometry" />
+        </mxCell>
+
+        <mxCell id="eng_3" value="&lt;b&gt;Concurrent Schedule Validation&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 11px; color: #475569;&quot;&gt;Deterministic time-interval collision checking preventing double-bookings&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#A7F3D0;strokeWidth=1.5;align=center;verticalAlign=middle;" vertex="1" parent="engine_box">
+          <mxGeometry x="680" y="60" width="300" height="52" as="geometry" />
+        </mxCell>
+
+        <mxCell id="eng_4" value="&lt;b&gt;Dual-Input Accomplishment Pipeline&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 11px; color: #475569;&quot;&gt;Direct multi-worker WebP image upload + external cloud drive repositories&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#A7F3D0;strokeWidth=1.5;align=center;verticalAlign=middle;" vertex="1" parent="engine_box">
+          <mxGeometry x="20" y="122" width="300" height="52" as="geometry" />
+        </mxCell>
+
+        <mxCell id="eng_5" value="&lt;b&gt;Dynamic TF Calculator Engine&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 11px; color: #475569;&quot;&gt;100% split constraint validation &amp;amp; non-divisible integer remainder balancing&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#A7F3D0;strokeWidth=1.5;align=center;verticalAlign=middle;" vertex="1" parent="engine_box">
+          <mxGeometry x="350" y="122" width="300" height="52" as="geometry" />
+        </mxCell>
+
+        <mxCell id="eng_6" value="&lt;b&gt;Report Reviewer &amp;amp; Lightbox Modal&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 11px; color: #475569;&quot;&gt;Administrative proof inspection, 1-click URL copy, approve &amp;amp; revision loop&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#A7F3D0;strokeWidth=1.5;align=center;verticalAlign=middle;" vertex="1" parent="engine_box">
+          <mxGeometry x="680" y="122" width="300" height="52" as="geometry" />
+        </mxCell>
+
+        <!-- Database Foundation Bar -->
+        <mxCell id="db_layer" value="&lt;b&gt;Normalized Relational Database Layer&lt;/b&gt; &amp;mdash; PostgreSQL Database &amp;bull; Prisma ORM (Type-Safe Schema &amp;bull; ACID Compliance &amp;bull; Relational Integrity)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0F172A;strokeColor=#059669;strokeWidth=1.5;fontColor=#FFFFFF;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="engine_box">
+          <mxGeometry x="20" y="184" width="960" height="42" as="geometry" />
+        </mxCell>
+
+        <!-- Connectors -->
+        <!-- Top to Public -->
+        <mxCell id="edge_top_to_public" value="Public Traffic &amp;amp; Client Intake" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#0284C7;strokeWidth=2;fontColor=#0369A1;fontSize=11;fontStyle=1;" edge="1" parent="1" source="top_platform" target="public_portal_box">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="430" y="175" />
+              <mxPoint x="314" y="175" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Top to Internal -->
+        <mxCell id="edge_top_to_internal" value="RBAC Authenticated Access" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#6366F1;strokeWidth=2;fontColor=#4338CA;fontSize=11;fontStyle=1;" edge="1" parent="1" source="top_platform" target="internal_portal_box">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="738" y="175" />
+              <mxPoint x="854" y="175" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Public to Engine -->
+        <mxCell id="edge_public_to_engine" value="Booking Inquiries &amp;amp; Client Requests" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.25;entryY=0;entryDx=0;entryDy=0;strokeColor=#0284C7;strokeWidth=2;fontColor=#0369A1;fontSize=11;fontStyle=1;" edge="1" parent="1" source="public_portal_box" target="engine_box">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Internal to Engine -->
+        <mxCell id="edge_internal_to_engine" value="Logistics Mutations &amp;amp; Financial Ledger Settlement" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.75;entryY=0;entryDx=0;entryDy=0;strokeColor=#6366F1;strokeWidth=2;fontColor=#4338CA;fontSize=11;fontStyle=1;" edge="1" parent="1" source="internal_portal_box" target="engine_box">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

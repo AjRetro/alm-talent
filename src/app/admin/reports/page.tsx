@@ -619,14 +619,14 @@ export default function ReportReviewerPage() {
 
         {/* Desktop Deliverable Table (>= md) */}
         <div className="hidden md:block overflow-x-auto custom-scrollbar">
-          <table className="w-full text-left border-collapse min-w-[950px] table-fixed">
+          <table className="w-full text-left border-collapse min-w-[1150px] table-fixed">
             <thead className="bg-black/[0.02] backdrop-blur-md">
               <tr className="border-b border-black/10 dark:border-white/5">
-                <th className="px-6 py-5 text-[10px] font-black uppercase tracking-widest text-carbon dark:text-white/60 w-[22%]">Talent</th>
-                <th className="px-6 py-5 text-[10px] font-black uppercase tracking-widest text-carbon dark:text-white/60 w-[22%]">Event Context</th>
-                <th className="px-6 py-5 text-[10px] font-black uppercase tracking-widest text-carbon dark:text-white/60 w-[28%]">Deliverable Proof</th>
-                <th className="px-6 py-5 text-[10px] font-black uppercase tracking-widest text-carbon dark:text-white/60 w-[13%]">Status</th>
-                <th className="px-6 py-5 text-[10px] font-black uppercase tracking-widest text-carbon dark:text-white/60 text-right w-[15%]">Actions</th>
+                <th className="px-4 py-5 text-[10px] font-black uppercase tracking-widest text-carbon dark:text-white/60 w-[18%] min-w-[170px]">Talent</th>
+                <th className="px-4 py-5 text-[10px] font-black uppercase tracking-widest text-carbon dark:text-white/60 w-[18%] min-w-[170px]">Event Context</th>
+                <th className="px-4 py-5 text-[10px] font-black uppercase tracking-widest text-carbon dark:text-white/60 w-[24%] min-w-[220px]">Deliverable Proof</th>
+                <th className="px-4 py-5 text-[10px] font-black uppercase tracking-widest text-carbon dark:text-white/60 w-[18%] min-w-[170px]">Status</th>
+                <th className="px-4 py-5 text-[10px] font-black uppercase tracking-widest text-carbon dark:text-white/60 text-right w-[22%] min-w-[220px]">Actions</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-black/5 dark:divide-white/5">
@@ -639,7 +639,7 @@ export default function ReportReviewerPage() {
                 return (
                   <tr key={deliv.id} className="hover:bg-black/[0.02] dark:hover:bg-white/[0.02] transition-colors group">
                     {/* Talent Column */}
-                    <td className="px-6 py-4">
+                    <td className="px-4 py-4">
                       <div className="flex items-center gap-3">
                         <div className="w-9 h-9 rounded-full border border-black/10 dark:border-white/5 overflow-hidden shrink-0 shadow-sm">
                           {deliv.talent?.user?.image ? (
@@ -660,7 +660,7 @@ export default function ReportReviewerPage() {
                     </td>
 
                     {/* Event Column */}
-                    <td className="px-6 py-4">
+                    <td className="px-4 py-4">
                       <p className="text-xs font-black text-midnight dark:text-white truncate">{deliv.event?.name || "Unlisted Event"}</p>
                       {deliv.event?.location && (
                         <p className="text-[10px] font-bold text-carbon/60 dark:text-white/50 mt-0.5 truncate">{deliv.event.location}</p>
@@ -673,7 +673,7 @@ export default function ReportReviewerPage() {
                     </td>
 
                     {/* Deliverable Proof: Links + Image Gallery */}
-                    <td className="px-6 py-4">
+                    <td className="px-4 py-4">
                       <div className="flex flex-col gap-2">
                         {/* Working Link Button + 1-Click Copy */}
                         {safeLink ? (
@@ -755,9 +755,9 @@ export default function ReportReviewerPage() {
                     </td>
 
                     {/* Status Column */}
-                    <td className="px-6 py-4">
-                      <div className="flex flex-col gap-1.5 items-start">
-                        <span className={`inline-flex px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest border shadow-xs whitespace-nowrap ${
+                    <td className="px-4 py-4">
+                      <div className="flex flex-col gap-1.5 items-start shrink-0 min-w-[150px]">
+                        <span className={`inline-flex px-2.5 py-1 rounded-full text-[8.5px] font-black uppercase tracking-wider border shadow-xs whitespace-nowrap shrink-0 ${
                           deliv.status === "VERIFIED" ? "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-400" :
                           deliv.status === "UNDER_REVIEW" ? "bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/40 dark:text-amber-400" :
                           deliv.status === "REJECTED" ? "bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-950/40 dark:text-rose-400" :
@@ -767,7 +767,7 @@ export default function ReportReviewerPage() {
                         </span>
 
                         {deliv.status === "REJECTED" && deliv.feedback && (
-                          <div className="max-w-[180px] text-[10px] text-rose-600 dark:text-rose-400 font-medium truncate" title={deliv.feedback}>
+                          <div className="max-w-[160px] text-[9.5px] text-rose-600 dark:text-rose-400 font-medium line-clamp-2 leading-tight break-words" title={deliv.feedback}>
                             Reason: {deliv.feedback}
                           </div>
                         )}
@@ -775,14 +775,14 @@ export default function ReportReviewerPage() {
                     </td>
 
                     {/* Actions Column */}
-                    <td className="px-6 py-4 text-right">
-                      <div className="flex justify-end items-center gap-1.5">
+                    <td className="px-4 py-4 text-right">
+                      <div className="flex justify-end items-center gap-1.5 shrink-0 flex-nowrap min-w-[210px]">
                         {/* Visual Mastery Showcase Toggle */}
                         <button 
                           onClick={() => handleToggleFeatured(deliv)}
                           disabled={isProcessingAction || !deliv.attachments || deliv.attachments.length === 0}
                           title={!deliv.attachments || deliv.attachments.length === 0 ? "Deliverable must have an uploaded image to feature on Visual Mastery" : "Toggle Showcase on Landing Page"}
-                          className={`px-2.5 py-1.5 rounded-lg border text-[9px] font-black uppercase tracking-widest transition-all flex items-center gap-1 whitespace-nowrap disabled:opacity-40 disabled:cursor-not-allowed ${
+                          className={`px-2 py-1.5 rounded-lg border text-[8.5px] font-black uppercase tracking-wider transition-all flex items-center gap-1 whitespace-nowrap shrink-0 disabled:opacity-40 disabled:cursor-not-allowed ${
                             deliv.isFeatured 
                               ? "bg-amber-500 text-white border-amber-600 shadow-md shadow-amber-500/20" 
                               : "bg-white hover:bg-black/5 text-midnight dark:text-white border-black/10 dark:border-white/10"
@@ -797,14 +797,14 @@ export default function ReportReviewerPage() {
                             <button 
                               onClick={() => handleApproveReport(deliv.id, deliv.talent?.user?.name, deliv.event?.name)}
                               disabled={isProcessingAction}
-                              className="px-2.5 py-1.5 rounded-lg border border-emerald-300 bg-emerald-500 hover:bg-emerald-600 text-white text-[9px] font-black uppercase tracking-widest shadow-sm transition-all whitespace-nowrap disabled:opacity-50"
+                              className="px-2.5 py-1.5 rounded-lg border border-emerald-300 bg-emerald-500 hover:bg-emerald-600 text-white text-[8.5px] font-black uppercase tracking-wider shadow-sm transition-all whitespace-nowrap shrink-0 disabled:opacity-50"
                             >
                               Approve
                             </button>
                             <button 
                               onClick={() => openRejectModal(deliv.id, deliv.event?.name)}
                               disabled={isProcessingAction}
-                              className="px-2.5 py-1.5 rounded-lg border border-rose-300 text-rose-700 dark:text-rose-400 text-[9px] font-black uppercase tracking-widest hover:bg-rose-50 dark:hover:bg-rose-950/40 shadow-sm transition-all whitespace-nowrap disabled:opacity-50"
+                              className="px-2.5 py-1.5 rounded-lg border border-rose-300 text-rose-700 dark:text-rose-400 text-[8.5px] font-black uppercase tracking-wider hover:bg-rose-50 dark:hover:bg-rose-950/40 shadow-sm transition-all whitespace-nowrap shrink-0 disabled:opacity-50"
                             >
                               Reject
                             </button>

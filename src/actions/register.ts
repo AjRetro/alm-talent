@@ -103,7 +103,7 @@ export async function verifyLoginAttempt(email: string, pass: string) {
     const isValid = await bcrypt.compare(pass, user.passwordHash)
     if (!isValid) return { error: "Invalid email or password." }
 
-    if (user.isVerified) return { success: true, isVerified: true }
+    if (user.isVerified) return { success: true, isVerified: true, role: user.role }
 
     const otpCode = Math.floor(100000 + Math.random() * 900000).toString()
     const expiresAt = new Date(Date.now() + 10 * 60 * 1000)

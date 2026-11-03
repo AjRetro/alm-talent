@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useState, useEffect, useRef } from "react"
 import { signIn, useSession } from "next-auth/react"
 import { useRouter } from "next/navigation"
 import Image from "next/image"
@@ -24,6 +24,9 @@ import LegalAgreementModal, { type LegalTab } from "@/components/organisms/Legal
 import DateTimePicker from "@/components/molecules/DateTimePicker"
 import AnimatedCheckmark from "@/components/atoms/AnimatedCheckmark"
 import DispatchingMail from "@/components/molecules/DispatchingMail"
+import { useRememberedEmails } from "@/hooks/useRememberedEmails"
+import RememberedEmailInput from "@/components/molecules/RememberedEmailInput"
+import RememberMeCheckbox from "@/components/atoms/RememberMeCheckbox"
 
 export default function ClientAuthPage() {
   const router = useRouter()
@@ -31,6 +34,31 @@ export default function ClientAuthPage() {
   
   const [isLogin, setIsLogin] = useState(true)
   const [error, setError] = useState("")
+  
+  // --- REMEMBERED EMAIL & CREDENTIALS STORAGE ---
+  const { rememberedAccounts, saveEmail, removeEmail } = useRememberedEmails()
+  const [emailValue, setEmailValue] = useState("")
+  const [rememberEmail, setRememberEmail] = useState(true)
+  const [isAdminPortal, setIsAdminPortal] = useState(false)
+  const passwordRef = useRef<HTMLInputElement>(null)
+
+  // Detect if arriving from an internal admin/operations callback route
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      const params = new URLSearchParams(window.location.search)
+      const callback = params.get("callbackUrl") || ""
+      if (callback.startsWith("/admin")) {
+        setIsAdminPortal(true)
+      }
+    }
+  }, [])
+
+  // Auto-fill most recently saved email on initial load if available
+  useEffect(() => {
+    if (rememberedAccounts.length > 0 && !emailValue) {
+      setEmailValue(rememberedAccounts[0].email)
+    }
+  }, [rememberedAccounts, emailValue])
   
   // --- LOADING & ANIMATION STATES ---
   const [loading, setLoading] = useState(false)
@@ -122,7 +150,7 @@ export default function ClientAuthPage() {
     setLoading(true)
 
     const formData = new FormData(e.currentTarget)
-    const email = ((formData.get("email") as string) || "").trim().toLowerCase()
+    const email = (emailValue || (formData.get("email") as string) || "").trim().toLowerCase()
     formData.set("email", email)
     const password = formData.get("password") as string
 
@@ -157,6 +185,13 @@ export default function ClientAuthPage() {
         setError("Invalid email or password.")
         setLoading(false)
       } else {
+        // SECURITY GATE: Only persist email upon successful, verified authentication
+        if (rememberEmail) {
+          saveEmail(email, check?.role)
+        } else {
+          removeEmail(email)
+        }
+
         localStorage.setItem("devClientAuth", "true")
         window.dispatchEvent(new Event("auth-change"))
         
@@ -221,6 +256,13 @@ export default function ClientAuthPage() {
         setIsLogin(true)
         setLoading(false)
       } else {
+        // SECURITY GATE: Only persist email upon successful, verified authentication
+        if (rememberEmail) {
+          saveEmail(pendingEmail)
+        } else {
+          removeEmail(pendingEmail)
+        }
+
         localStorage.setItem("devClientAuth", "true")
         window.dispatchEvent(new Event("auth-change"))
 
@@ -421,8 +463,18 @@ export default function ClientAuthPage() {
 
                     <div className="p-6 sm:p-10">
                       <div className="mb-6 sm:mb-8 text-center">
+                        {isLogin && isAdminPortal && (
+                          <motion.div
+                            initial={{ opacity: 0, y: -4 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-900 text-white text-[10px] font-bold tracking-wider uppercase mb-2.5 shadow-sm"
+                          >
+                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                            Operations Portal Sign In
+                          </motion.div>
+                        )}
                         <h2 className="text-2xl sm:text-3xl font-black text-midnight tracking-tight mb-1.5 sm:mb-2">{isLogin ? "Log In" : "Create Account"}</h2>
-                        <p className="text-xs font-medium text-nickel">{isLogin ? "Enter your credentials to securely book talent." : "Register to request availability and quotes."}</p>
+                        <p className="text-xs font-medium text-nickel">{isLogin ? (isAdminPortal ? "Sign in with your administrative credentials." : "Enter your credentials to securely book talent.") : "Register to request availability and quotes."}</p>
                       </div>
 
                       <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
@@ -480,25 +532,36 @@ export default function ClientAuthPage() {
                           <label className="block text-[10px] font-bold text-carbon uppercase tracking-wider mb-1.5">
                             {isLogin ? "Email or Username" : "Email Address"}
                           </label>
-                          <Input 
-                            name="email" 
-                            type={isLogin ? "text" : "email"} 
-                            required 
-                            autoCapitalize="none"
-                            autoCorrect="off"
-                            spellCheck={false}
-                            onInput={(e) => {
-                              const target = e.target as HTMLInputElement;
-                              const start = target.selectionStart;
-                              const end = target.selectionEnd;
-                              target.value = target.value.toLowerCase();
-                              if (start !== null && end !== null) {
-                                target.setSelectionRange(start, end);
-                              }
-                            }}
-                            placeholder={isLogin ? "name@company.com or username" : "client@company.com"} 
-                            className="!bg-white border-chrome focus:border-midnight transition-colors h-11 sm:h-10 text-base sm:text-sm rounded-xl lowercase" 
-                          />
+                          {isLogin ? (
+                            <RememberedEmailInput
+                              value={emailValue}
+                              onChange={setEmailValue}
+                              rememberedAccounts={rememberedAccounts}
+                              onSelectAccount={(account) => {
+                                setEmailValue(account.email)
+                                setRememberEmail(true)
+                              }}
+                              onRemoveAccount={removeEmail}
+                              passwordInputRef={passwordRef}
+                              name="email"
+                              id="login-email-input"
+                              placeholder="name@company.com or username"
+                              required
+                            />
+                          ) : (
+                            <Input 
+                              name="email" 
+                              type="email" 
+                              required 
+                              autoCapitalize="none"
+                              autoCorrect="off"
+                              spellCheck={false}
+                              value={emailValue}
+                              onChange={(e) => setEmailValue(e.target.value.toLowerCase())}
+                              placeholder="client@company.com" 
+                              className="!bg-white border-chrome focus:border-midnight transition-colors h-11 sm:h-10 text-base sm:text-sm rounded-xl lowercase" 
+                            />
+                          )}
                         </div>
 
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -506,7 +569,7 @@ export default function ClientAuthPage() {
                             <div className={isLogin ? "md:col-span-2" : ""}>
                               <label className="block text-[10px] font-bold text-carbon uppercase tracking-wider mb-1.5">Password</label>
                               <div className="relative">
-                                <Input name="password" type={showPassword ? "text" : "password"} required placeholder="••••••••" className="!bg-white border-chrome focus:border-midnight transition-colors pr-10 [&::-ms-reveal]:hidden [&::-webkit-reveal]:hidden h-11 sm:h-10 text-base sm:text-sm rounded-xl" />
+                                <Input ref={passwordRef} name="password" type={showPassword ? "text" : "password"} required placeholder="••••••••" className="!bg-white border-chrome focus:border-midnight transition-colors pr-10 [&::-ms-reveal]:hidden [&::-webkit-reveal]:hidden h-11 sm:h-10 text-base sm:text-sm rounded-xl" />
                                 <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-3 top-1/2 -translate-y-1/2 text-nickel hover:text-midnight transition-colors focus:outline-none p-1">{showPassword ? Icons.EyeOff : Icons.Eye}</button>
                               </div>
                             </div>
@@ -530,8 +593,14 @@ export default function ClientAuthPage() {
                         </div>
 
                         {isLogin ? (
-                          <div className="flex justify-end pt-1">
-                            <button type="button" onClick={() => setForgotOpen(true)} className="text-xs sm:text-[11px] font-bold text-carbon hover:text-midnight hover:underline transition-colors py-1">Forgot password?</button>
+                          <div className="flex items-center justify-between gap-2 pt-1">
+                            <RememberMeCheckbox
+                              id="remember-email-login"
+                              checked={rememberEmail}
+                              onChange={setRememberEmail}
+                              label="Remember my email"
+                            />
+                            <button type="button" onClick={() => setForgotOpen(true)} className="text-xs sm:text-[11px] font-bold text-carbon hover:text-midnight hover:underline transition-colors py-1 shrink-0">Forgot password?</button>
                           </div>
                         ) : (
                           <div className="pt-2 space-y-3">

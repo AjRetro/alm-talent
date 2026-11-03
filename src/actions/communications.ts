@@ -145,8 +145,20 @@ export async function reviewDeliverable(id: string, status: "VERIFIED" | "REJECT
     await redisDel(REDIS_KEYS.ROSTER_EVENTS);
 
     // Notify talent and update escrow ledger if approved
-    if (deliverable.talent?.userId) {
-      if (status === "VERIFIED") {
+    if (status === "VERIFIED") {
+      // 1. Mark Event and Bookings as COMPLETED for financial settlement
+      await prisma.event.update({
+        where: { id: deliverable.eventId },
+        data: { status: "COMPLETED" },
+      });
+
+      await prisma.booking.updateMany({
+        where: { eventId: deliverable.eventId },
+        data: { status: "COMPLETED" },
+      });
+
+      // 2. Notify talent
+      if (deliverable.talent?.userId) {
         await prisma.notification.create({
           data: {
             userId: deliverable.talent.userId,
@@ -156,32 +168,32 @@ export async function reviewDeliverable(id: string, status: "VERIFIED" | "REJECT
             link: "/talent/deliverables",
           },
         });
+      }
 
-        // Automatically unlock escrow ledger to READY_TO_CLAIM if currently PROCESSING
-        const pendingLedger = await prisma.ledger.findFirst({
-          where: {
-            eventId: deliverable.eventId,
-            talentId: deliverable.talentId,
-            status: "PROCESSING",
-          },
-        });
-        if (pendingLedger) {
-          await prisma.ledger.update({
-            where: { id: pendingLedger.id },
-            data: { status: "READY_TO_CLAIM" },
-          });
-        }
-      } else if (status === "REJECTED") {
-        await prisma.notification.create({
-          data: {
-            userId: deliverable.talent.userId,
-            title: "Deliverable Revision Required ⚠️",
-            message: `Admin requested a revision on "${deliverable.event?.name || 'Event'}": "${feedback ? feedback.trim() : 'Please update and resubmit your deliverable proof.'}"`,
-            type: "DELIVERABLE_REJECTED",
-            link: "/talent/deliverables",
-          },
+      // 3. Automatically unlock escrow ledger to READY_TO_CLAIM if currently PROCESSING
+      const pendingLedger = await prisma.ledger.findFirst({
+        where: {
+          eventId: deliverable.eventId,
+          talentId: deliverable.talentId,
+          status: "PROCESSING",
+        },
+      });
+      if (pendingLedger) {
+        await prisma.ledger.update({
+          where: { id: pendingLedger.id },
+          data: { status: "READY_TO_CLAIM" },
         });
       }
+    } else if (status === "REJECTED" && deliverable.talent?.userId) {
+      await prisma.notification.create({
+        data: {
+          userId: deliverable.talent.userId,
+          title: "Deliverable Revision Required ⚠️",
+          message: `Admin requested a revision on "${deliverable.event?.name || 'Event'}": "${feedback ? feedback.trim() : 'Please update and resubmit your deliverable proof.'}"`,
+          type: "DELIVERABLE_REJECTED",
+          link: "/talent/deliverables",
+        },
+      });
     }
     
     // Refresh both the admin view, financial ledger, and the talent's portal
