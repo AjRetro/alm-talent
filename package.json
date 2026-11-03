@@ -9,7 +9,8 @@
     "lint": "eslint",
     "postinstall": "prisma generate",
     "seed:demo": "tsx --env-file=.env prisma/seed-demo.ts",
-    "seed:accounts": "tsx --env-file=.env prisma/seed-accounts.ts"
+    "seed:accounts": "tsx --env-file=.env prisma/seed-accounts.ts",
+    "seed:talent-demo": "tsx --env-file=.env prisma/seed-talent-demo-data.ts"
   },
   "dependencies": {
     "@auth/prisma-adapter": "^2.11.2",

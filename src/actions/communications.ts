@@ -3,6 +3,7 @@
 
 import prisma from "@/lib/prisma"; 
 import { revalidatePath } from "next/cache";
+import { redisDel, REDIS_KEYS } from "@/lib/redis";
 
 // --- PIPELINE MATRIX ACTIONS ---
 
@@ -92,10 +93,31 @@ export async function getPlatformDeliverables() {
   try {
     const deliverables = await prisma.deliverable.findMany({
       include: {
-        event: { select: { name: true, date: true } },
-        talent: { include: { user: { select: { name: true, image: true } } } }
+        event: {
+          select: {
+            id: true,
+            name: true,
+            date: true,
+            location: true,
+            details: true,
+            status: true,
+          },
+        },
+        talent: {
+          include: {
+            user: {
+              select: {
+                id: true,
+                name: true,
+                email: true,
+                image: true,
+                organization: true,
+              },
+            },
+          },
+        },
       },
-      orderBy: { submittedAt: 'desc' }
+      orderBy: { submittedAt: 'desc' },
     });
     return { success: true, data: deliverables };
   } catch (error) {
@@ -106,18 +128,70 @@ export async function getPlatformDeliverables() {
 
 export async function reviewDeliverable(id: string, status: "VERIFIED" | "REJECTED", feedback?: string) {
   try {
-    await prisma.deliverable.update({
+    const deliverable = await prisma.deliverable.update({
       where: { id },
       data: { 
         status, 
-        feedback: feedback || null,
-        reviewedAt: new Date()
-      }
+        feedback: feedback ? feedback.trim() : null,
+        reviewedAt: new Date(),
+      },
+      include: {
+        event: { select: { id: true, name: true } },
+        talent: { select: { id: true, userId: true } },
+      },
     });
+
+    // Invalidate Redis events cache so concluded carousel updates immediately
+    await redisDel(REDIS_KEYS.ROSTER_EVENTS);
+
+    // Notify talent and update escrow ledger if approved
+    if (deliverable.talent?.userId) {
+      if (status === "VERIFIED") {
+        await prisma.notification.create({
+          data: {
+            userId: deliverable.talent.userId,
+            title: "Deliverable Approved! 🎉",
+            message: `Your proof of work for "${deliverable.event?.name || 'Event'}" was approved by Admin. Your payout is now moving forward!`,
+            type: "DELIVERABLE_APPROVED",
+            link: "/talent/deliverables",
+          },
+        });
+
+        // Automatically unlock escrow ledger to READY_TO_CLAIM if currently PROCESSING
+        const pendingLedger = await prisma.ledger.findFirst({
+          where: {
+            eventId: deliverable.eventId,
+            talentId: deliverable.talentId,
+            status: "PROCESSING",
+          },
+        });
+        if (pendingLedger) {
+          await prisma.ledger.update({
+            where: { id: pendingLedger.id },
+            data: { status: "READY_TO_CLAIM" },
+          });
+        }
+      } else if (status === "REJECTED") {
+        await prisma.notification.create({
+          data: {
+            userId: deliverable.talent.userId,
+            title: "Deliverable Revision Required ⚠️",
+            message: `Admin requested a revision on "${deliverable.event?.name || 'Event'}": "${feedback ? feedback.trim() : 'Please update and resubmit your deliverable proof.'}"`,
+            type: "DELIVERABLE_REJECTED",
+            link: "/talent/deliverables",
+          },
+        });
+      }
+    }
     
-    // Refresh both the admin view and the talent's portal so they see the update!
+    // Refresh both the admin view, financial ledger, and the talent's portal
     revalidatePath("/admin/reports");
+    revalidatePath("/admin/finance");
     revalidatePath("/talent/deliverables"); 
+    revalidatePath("/talent/wallet");
+    revalidatePath("/talent/dashboard");
+    revalidatePath("/roster");
+    revalidatePath("/");
     
     return { success: true };
   } catch (error) {
