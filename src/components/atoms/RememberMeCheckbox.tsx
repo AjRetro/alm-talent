@@ -30,8 +30,8 @@ export default function RememberMeCheckbox({
         onClick={() => !disabled && onChange(!checked)}
         className={`relative w-4 h-4 rounded-[5px] flex items-center justify-center transition-all duration-200 cursor-pointer shrink-0 border ${
           checked
-            ? "bg-midnight dark:bg-white border-midnight dark:border-white shadow-sm"
-            : "bg-white/80 dark:bg-midnight/80 border-chrome dark:border-white/20 group-hover:border-midnight/50 dark:group-hover:border-white/50"
+            ? "bg-gold border-gold text-white shadow-sm"
+            : "bg-white border-stone group-hover:border-gold"
         } ${disabled ? "opacity-50 cursor-not-allowed" : "active:scale-95"}`}
       >
         <AnimatePresence initial={false}>

@@ -16,12 +16,12 @@ export function BookingStepProgress({ currentStep, className = "" }: BookingStep
   ];
 
   return (
-    <div className={`w-full py-1.5 px-2 bg-black/[0.03] dark:bg-white/[0.03] rounded-2xl border border-black/5 dark:border-white/5 ${className}`}>
+    <div className={`w-full py-1.5 px-2 bg-stone/20 dark:bg-white/[0.03] rounded-2xl border border-stone/50 dark:border-white/10 ${className}`}>
       <div className="flex items-center justify-between relative">
         {/* Connecting Line */}
-        <div className="absolute left-6 right-6 top-3.5 -translate-y-1/2 h-[2px] bg-black/10 dark:bg-white/10 z-0">
+        <div className="absolute left-6 right-6 top-3.5 -translate-y-1/2 h-[2px] bg-stone/60 dark:bg-white/10 z-0">
           <div
-            className="h-full bg-gradient-to-r from-emerald-500 to-amber-500 transition-all duration-500 ease-out"
+            className="h-full bg-gold transition-all duration-500 ease-out"
             style={{
               width: currentStep === 1 ? "0%" : currentStep === 2 ? "50%" : "100%",
             }}
@@ -36,12 +36,12 @@ export function BookingStepProgress({ currentStep, className = "" }: BookingStep
           return (
             <div key={step.number} className="flex flex-col items-center relative z-10">
               <div
-                className={`w-7 h-7 rounded-full flex items-center justify-center text-[10px] font-black transition-all duration-300 shadow-sm ${
+                className={`w-7 h-7 rounded-full flex items-center justify-center text-[10px] font-bold transition-all duration-300 shadow-sm ${
                   isCompleted
-                    ? "bg-emerald-500 text-white shadow-emerald-500/20"
+                    ? "bg-gold text-white shadow-gold/20"
                     : isCurrent
-                    ? "bg-gradient-to-tr from-amber-500 to-yellow-400 text-midnight ring-4 ring-amber-500/20 scale-105 font-black"
-                    : "bg-white dark:bg-midnight text-carbon/40 dark:text-white/30 border border-black/10 dark:border-white/10"
+                    ? "bg-charcoal text-white ring-4 ring-gold/25 scale-105 font-bold"
+                    : "bg-surface dark:bg-charcoal text-charcoal/40 dark:text-white/40 border border-stone dark:border-white/10"
                 }`}
               >
                 {isCompleted ? (
@@ -55,12 +55,12 @@ export function BookingStepProgress({ currentStep, className = "" }: BookingStep
                 )}
               </div>
               <span
-                className={`text-[8.5px] uppercase font-black tracking-wider mt-1 transition-colors ${
+                className={`text-[8.5px] uppercase font-bold tracking-wider mt-1 transition-colors ${
                   isCurrent
-                    ? "text-amber-600 dark:text-amber-400 font-black"
+                    ? "text-charcoal dark:text-white font-extrabold"
                     : isCompleted
-                    ? "text-emerald-600 dark:text-emerald-400"
-                    : "text-carbon/40 dark:text-white/30"
+                    ? "text-gold font-bold"
+                    : "text-charcoal/40 dark:text-white/40"
                 }`}
               >
                 {step.label}
@@ -72,4 +72,3 @@ export function BookingStepProgress({ currentStep, className = "" }: BookingStep
     </div>
   );
 }
-

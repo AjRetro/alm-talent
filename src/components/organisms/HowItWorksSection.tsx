@@ -20,7 +20,7 @@ export default function HowItWorksSection() {
             <div className="h-2 w-24 bg-white/20 rounded-full"></div>
           </div>
           <div className="flex gap-4">
-            <div className="w-12 h-12 rounded-full bg-gradient-to-br from-amber-200 to-orange-400 shrink-0 border-2 border-white/10"></div>
+            <div className="w-12 h-12 rounded-full bg-gradient-to-br from-gold to-gold-hover shrink-0 border-2 border-white/10"></div>
             <div className="flex flex-col justify-center gap-2 flex-1">
               <div className="h-3 w-32 bg-white/80 rounded-full"></div>
               <div className="h-2 w-16 bg-white/40 rounded-full"></div>
@@ -39,9 +39,9 @@ export default function HowItWorksSection() {
       visual: (
         <div className="flex flex-col items-center justify-center h-full gap-4 text-center">
           <div className="relative">
-            <div className="absolute inset-0 bg-emerald-400/20 blur-xl rounded-full animate-pulse"></div>
-            <div className="w-16 h-16 bg-emerald-400/10 border border-emerald-400/30 rounded-full flex items-center justify-center relative z-10">
-              <ShieldCheck className="w-8 h-8 text-emerald-400" />
+            <div className="absolute inset-0 bg-gold/20 blur-xl rounded-full animate-pulse"></div>
+            <div className="w-16 h-16 bg-gold-tint border border-gold-border rounded-full flex items-center justify-center relative z-10">
+              <ShieldCheck className="w-8 h-8 text-gold" />
             </div>
           </div>
           <div>
@@ -60,7 +60,7 @@ export default function HowItWorksSection() {
           <div className="flex items-center justify-center gap-1">
             {[1, 2, 3, 4, 5].map((star) => (
               <motion.div key={star} initial={{ opacity: 0, scale: 0 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: star * 0.1 }}>
-                <Star className="w-8 h-8 text-yellow-400 fill-current drop-shadow-[0_0_8px_rgba(251,191,36,0.6)]" />
+                <Star className="w-8 h-8 text-gold fill-gold drop-shadow-[0_0_8px_rgba(184,145,70,0.4)]" />
               </motion.div>
             ))}
           </div>
@@ -78,8 +78,8 @@ export default function HowItWorksSection() {
       
       {/* Background glow effects - Desktop full blur, Mobile lightweight radial shader */}
       <div className="hidden md:block pointer-events-none">
-        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-blue-600/10 rounded-full blur-[120px] -translate-y-1/2 translate-x-1/3"></div>
-        <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-purple-600/10 rounded-full blur-[120px] translate-y-1/3 -translate-x-1/3"></div>
+        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-gold/5 rounded-full blur-[120px] -translate-y-1/2 translate-x-1/3"></div>
+        <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-charcoal/5 rounded-full blur-[120px] translate-y-1/3 -translate-x-1/3"></div>
       </div>
       <div className="md:hidden absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_80%_0%,rgba(37,99,235,0.08)_0%,transparent_50%)]"></div>
 

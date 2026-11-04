@@ -139,7 +139,7 @@ export default function ClientDashboard() {
       <>
         <Navbar />
         <div className="min-h-[80vh] pt-32 flex flex-col items-center justify-center text-center relative z-10 px-4">
-          <div className="w-16 h-16 bg-rose-500/10 rounded-full flex items-center justify-center text-rose-500 mb-4">
+          <div className="w-16 h-16 bg-terracotta-tint rounded-full flex items-center justify-center text-terracotta border border-terracotta-border mb-4">
             <ShieldCheck className="w-8 h-8" />
           </div>
           <h2 className="text-2xl font-black text-midnight dark:text-frost mb-2">Access Restricted</h2>
@@ -259,7 +259,7 @@ export default function ClientDashboard() {
               <p className="text-xs sm:text-sm font-medium text-white/60 mt-1">{userData.organization || "Private Client"}</p>
               
               <div className="mt-3 sm:mt-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/10 text-white/80 text-[8px] sm:text-[9px] font-black uppercase tracking-widest">
-                <ShieldCheck className="w-3 h-3 text-emerald-400" />
+                <ShieldCheck className="w-3 h-3 text-gold" />
                 <span>Verified Client</span>
               </div>
 
@@ -281,9 +281,9 @@ export default function ClientDashboard() {
             <TabButton icon={<Calendar className="w-3.5 h-3.5 sm:w-4 sm:h-4" />} label="My Bookings" isActive={activeTab === "bookings"} onClick={() => setActiveTab("bookings")} />
             <Link 
               href="/partners" 
-              className="flex items-center gap-3 px-5 py-3.5 rounded-2xl text-[10px] sm:text-xs font-black uppercase tracking-wider text-emerald-800 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/40 hover:bg-emerald-100 dark:hover:bg-emerald-900/50 border border-emerald-200 dark:border-emerald-800/50 transition-all shrink-0 mt-2"
+              className="flex items-center gap-3 px-5 py-3.5 rounded-2xl text-[10px] sm:text-xs font-black uppercase tracking-wider text-gold bg-gold-tint hover:bg-gold-tint/80 border border-gold-border transition-all shrink-0 mt-2"
             >
-              <Handshake className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+              <Handshake className="w-4 h-4 text-gold shrink-0" />
               <span>Partnership & Chat</span>
             </Link>
           </div>
@@ -313,7 +313,7 @@ export default function ClientDashboard() {
                         setEditOrg(userData.organization || "");
                         setEditAddress(userData.address || "");
                         setEditBirthdate(userData.birthdate || "");
-                      }} className="flex items-center justify-center gap-2 px-5 py-2.5 sm:px-6 sm:py-3 bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 rounded-full text-[9px] sm:text-[10px] font-black uppercase tracking-widest hover:bg-rose-100 dark:hover:bg-rose-900/50 transition-colors shrink-0">
+                      }} className="flex items-center justify-center gap-2 px-5 py-2.5 sm:px-6 sm:py-3 bg-terracotta-tint text-terracotta border border-terracotta-border rounded-full text-[9px] sm:text-[10px] font-black uppercase tracking-widest hover:bg-terracotta hover:text-white transition-colors shrink-0">
                         Cancel
                       </button>
                     )}
@@ -409,8 +409,8 @@ export default function ClientDashboard() {
                           <div>
                             <div className="flex items-center gap-2 mb-1.5 sm:mb-2">
                               <span className={`text-[8px] sm:text-[9px] font-black uppercase tracking-widest px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full ${
-                                booking.status === "CONFIRMED" ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400" : 
-                                booking.status === "PENDING" ? "bg-amber-500/10 text-amber-600 dark:text-amber-400" : "bg-black/5 dark:bg-white/10 text-carbon dark:text-chrome"
+                                booking.status === "CONFIRMED" ? "bg-gold-tint text-gold border border-gold-border" : 
+                                booking.status === "PENDING" ? "bg-stone/30 text-charcoal border border-stone" : "bg-black/5 dark:bg-white/10 text-carbon dark:text-chrome"
                               }`}>
                                 {booking.status}
                               </span>

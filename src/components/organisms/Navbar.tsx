@@ -112,7 +112,7 @@ export default function Navbar() {
           
           <Link href="/" className="flex items-center gap-1.5 group">
             <div className="flex items-baseline gap-1.5 font-bold tracking-tighter text-midnight">
-              <span className="font-serif italic text-xl tracking-tight text-midnight dark:text-frost group-hover:text-black dark:group-hover:text-white transition-colors">ALM</span>
+              <span className="font-heading font-black text-xl tracking-tight text-midnight dark:text-frost group-hover:text-gold transition-colors">ALM</span>
               <span className="text-[10px] uppercase tracking-[0.2em] text-nickel dark:text-chrome font-black group-hover:text-midnight dark:group-hover:text-frost transition-colors hidden sm:block">Agency</span>
             </div>
           </Link>
@@ -158,15 +158,15 @@ export default function Navbar() {
                             <User className="w-4 h-4 text-neutral-500 dark:text-chrome" /> {profileLabel}
                           </Link>
                           <Link href="/partners" onClick={() => setIsProfileOpen(false)} className="w-full text-left px-3 py-2.5 text-xs font-bold text-midnight dark:text-frost hover:bg-black/5 dark:hover:bg-white/5 rounded-xl transition-colors flex items-center gap-3">
-                            <Handshake className="w-4 h-4 text-emerald-600" /> Partnerships & Chat
+                            <Handshake className="w-4 h-4 text-gold" /> Partnerships & Chat
                           </Link>
                           <Link href={settingsHref} onClick={() => setIsProfileOpen(false)} className="w-full text-left px-3 py-2.5 text-xs font-bold text-midnight dark:text-frost hover:bg-black/5 dark:hover:bg-white/5 rounded-xl transition-colors flex items-center gap-3">
                             <Settings className="w-4 h-4 text-neutral-500 dark:text-chrome" /> Settings
                           </Link>
                         </div>
                         <div className="p-2 border-t border-black/5 dark:border-white/5">
-                          <button onClick={handleLogout} className="w-full text-left px-3 py-2.5 text-xs font-bold text-rose-600 hover:bg-rose-50 rounded-xl transition-colors flex items-center gap-3">
-                            <LogOut className="w-4 h-4 text-rose-500" /> Log Out
+                          <button onClick={handleLogout} className="w-full text-left px-3 py-2.5 text-xs font-bold text-terracotta hover:bg-terracotta-tint rounded-xl transition-colors flex items-center gap-3">
+                            <LogOut className="w-4 h-4 text-terracotta" /> Log Out
                           </button>
                         </div>
                       </motion.div>
@@ -208,7 +208,7 @@ export default function Navbar() {
               {/* Header */}
               <div className="flex justify-between items-center mb-8 pt-2 shrink-0">
                 <Link href="/" onClick={() => setMobileMenuOpen(false)} className="flex items-baseline gap-1.5 font-bold tracking-tighter text-midnight">
-                  <span className="font-serif italic text-2xl tracking-tight text-midnight dark:text-frost">ALM</span>
+                  <span className="font-heading font-black text-2xl tracking-tight text-midnight dark:text-frost">ALM</span>
                   <span className="text-[10px] uppercase tracking-[0.2em] text-nickel dark:text-chrome font-black">Agency</span>
                 </Link>
                 <button 
@@ -266,7 +266,7 @@ export default function Navbar() {
                         onClick={() => setMobileMenuOpen(false)} 
                         className="w-full flex items-center gap-3 px-4 py-3.5 min-h-[44px] rounded-xl text-xs font-black uppercase tracking-widest text-midnight dark:text-frost bg-white dark:bg-white/5 border border-black/10 dark:border-white/10 active:scale-98 transition-all shadow-sm hover:bg-black/5 dark:hover:bg-white/10"
                       >
-                        <Handshake className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" /> 
+                        <Handshake className="w-4 h-4 text-gold shrink-0" /> 
                         <span>Partnerships & Chat</span>
                       </Link>
                       <Link 
@@ -281,9 +281,9 @@ export default function Navbar() {
                       {/* Secure Log Out Button */}
                       <button 
                         onClick={handleLogout} 
-                        className="w-full flex items-center justify-center gap-2.5 px-4 py-3.5 min-h-[48px] rounded-xl text-xs font-black uppercase tracking-widest text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800/50 hover:bg-rose-100 dark:hover:bg-rose-950/60 active:scale-98 transition-all shadow-sm mt-1"
+                        className="w-full flex items-center justify-center gap-2.5 px-4 py-3.5 min-h-[48px] rounded-xl text-xs font-black uppercase tracking-widest text-terracotta bg-terracotta-tint border border-terracotta-border hover:bg-terracotta-tint/80 active:scale-98 transition-all shadow-sm mt-1"
                       >
-                        <LogOut className="w-4 h-4 text-rose-500 shrink-0" /> 
+                        <LogOut className="w-4 h-4 text-terracotta shrink-0" /> 
                         <span>Log Out</span>
                       </button>
                     </div>

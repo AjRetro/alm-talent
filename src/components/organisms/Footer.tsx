@@ -24,7 +24,7 @@ const Icons = {
 
 export default function Footer() {
   return (
-    <footer className="bg-midnight pt-20 pb-8 px-6 relative z-10 w-full mt-auto overflow-hidden">
+    <footer className="bg-charcoal pt-20 pb-8 px-6 relative z-10 w-full mt-auto overflow-hidden">
       
       {/* --- IMMERSIVE DOT BACKGROUND START --- */}
       <div className="absolute inset-0 z-0 pointer-events-none">
@@ -43,7 +43,7 @@ export default function Footer() {
         <motion.div
           animate={{ x: [0, 30, 0], y: [0, 20, 0] }}
           transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute -top-[20%] -right-[10%] w-[500px] h-[500px] bg-blue-500/5 rounded-full blur-[120px]"
+          className="absolute -top-[20%] -right-[10%] w-[500px] h-[500px] bg-gold/5 rounded-full blur-[120px]"
         />
         <motion.div
           animate={{ x: [0, -30, 0], y: [0, -20, 0] }}
@@ -51,7 +51,7 @@ export default function Footer() {
           className="absolute -bottom-[20%] -left-[10%] w-[500px] h-[500px] bg-white/5 rounded-full blur-[120px]"
         />
         
-        <div className="absolute top-0 left-0 w-full h-32 bg-gradient-to-b from-midnight to-transparent z-0" />
+        <div className="absolute top-0 left-0 w-full h-32 bg-gradient-to-b from-charcoal to-transparent z-0" />
       </div>
       {/* --- IMMERSIVE DOT BACKGROUND END --- */}
 
@@ -122,7 +122,7 @@ export default function Footer() {
               <DialogTrigger className="hover:text-white transition-colors outline-none">
                 Privacy Policy
               </DialogTrigger>
-              <DialogContent className="bg-frost text-midnight border-chrome sm:max-w-[600px]">
+              <DialogContent className="bg-surface text-charcoal border-stone sm:max-w-[600px]">
                 <DialogHeader>
                   <DialogTitle className="text-2xl font-black">Privacy Policy</DialogTitle>
                   <DialogDescription className="text-nickel font-medium">
@@ -155,7 +155,7 @@ export default function Footer() {
               <DialogTrigger className="hover:text-white transition-colors outline-none">
                 Terms of Service
               </DialogTrigger>
-              <DialogContent className="bg-frost text-midnight border-chrome sm:max-w-[600px]">
+              <DialogContent className="bg-surface text-charcoal border-stone sm:max-w-[600px]">
                 <DialogHeader>
                   <DialogTitle className="text-2xl font-black">Terms of Service</DialogTitle>
                   <DialogDescription className="text-nickel font-medium">

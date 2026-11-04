@@ -30,7 +30,7 @@ function parseInline(text: string): React.ReactNode[] {
     if (token.startsWith("**") && token.endsWith("**")) {
       const inner = token.slice(2, -2);
       parts.push(
-        <strong key={`b-${key++}`} className="font-bold text-midnight dark:text-frost">
+        <strong key={`b-${key++}`} className="font-bold text-charcoal">
           {inner}
         </strong>
       );
@@ -49,7 +49,7 @@ function parseInline(text: string): React.ReactNode[] {
       parts.push(
         <code
           key={`c-${key++}`}
-          className="rounded bg-black/5 dark:bg-white/10 px-1 py-0.5 font-mono text-[11px] font-semibold text-emerald-600 dark:text-emerald-400"
+          className="rounded bg-stone/30 px-1 py-0.5 font-mono text-[11px] font-semibold text-gold"
         >
           {inner}
         </code>
@@ -80,7 +80,7 @@ function renderPlainText(text: string, baseKey: number): React.ReactNode {
             return (
               <span
                 key={`curr-${sIdx}`}
-                className="font-bold text-emerald-600 dark:text-emerald-400"
+                className="font-bold text-gold"
               >
                 {seg}
               </span>
@@ -116,7 +116,7 @@ export default function FormattedMessage({ content, className = "" }: FormattedM
       elements.push(
         <hr
           key={`hr-${i}`}
-          className="my-2.5 border-black/10 dark:border-white/10"
+          className="my-2.5 border-stone"
         />
       );
       continue;
@@ -129,7 +129,7 @@ export default function FormattedMessage({ content, className = "" }: FormattedM
       elements.push(
         <h4
           key={`h-${i}`}
-          className="font-black text-xs text-midnight dark:text-frost uppercase tracking-wider mt-3 mb-1 flex items-center gap-1.5"
+          className="font-heading font-bold text-xs text-charcoal uppercase tracking-wider mt-3 mb-1 flex items-center gap-1.5"
         >
           {parseInline(headerText)}
         </h4>
@@ -143,8 +143,8 @@ export default function FormattedMessage({ content, className = "" }: FormattedM
       const bulletText = bulletMatch[2];
       elements.push(
         <div key={`bl-${i}`} className="flex items-start gap-2 my-1 text-xs leading-relaxed">
-          <span className="text-emerald-500 font-bold shrink-0 mt-0.5">•</span>
-          <span className="flex-1 text-midnight dark:text-frost/95">{parseInline(bulletText)}</span>
+          <span className="text-gold font-bold shrink-0 mt-0.5">•</span>
+          <span className="flex-1 text-charcoal">{parseInline(bulletText)}</span>
         </div>
       );
       continue;
@@ -157,10 +157,10 @@ export default function FormattedMessage({ content, className = "" }: FormattedM
       const itemText = numberedMatch[2];
       elements.push(
         <div key={`nl-${i}`} className="flex items-start gap-2 my-1 text-xs leading-relaxed">
-          <span className="w-4 h-4 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-[10px] font-black flex items-center justify-center shrink-0 mt-0.5">
+          <span className="w-4 h-4 rounded-full bg-gold-tint text-gold text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">
             {num}
           </span>
-          <span className="flex-1 text-midnight dark:text-frost/95">{parseInline(itemText)}</span>
+          <span className="flex-1 text-charcoal">{parseInline(itemText)}</span>
         </div>
       );
       continue;
@@ -172,7 +172,7 @@ export default function FormattedMessage({ content, className = "" }: FormattedM
       elements.push(
         <div
           key={`bq-${i}`}
-          className="border-l-2 border-emerald-500/50 pl-2.5 py-0.5 my-1.5 italic text-xs text-carbon dark:text-chrome bg-emerald-500/5 rounded-r"
+          className="border-l-2 border-gold/50 pl-2.5 py-0.5 my-1.5 italic text-xs text-charcoal-muted bg-gold-tint/40 rounded-r"
         >
           {parseInline(quoteText)}
         </div>
@@ -182,7 +182,7 @@ export default function FormattedMessage({ content, className = "" }: FormattedM
 
     // 7. Regular paragraph
     elements.push(
-      <p key={`p-${i}`} className="leading-relaxed text-xs my-0.5 font-medium text-midnight dark:text-frost/95">
+      <p key={`p-${i}`} className="leading-relaxed text-xs my-0.5 font-medium text-charcoal">
         {parseInline(line)}
       </p>
     );
@@ -190,4 +190,3 @@ export default function FormattedMessage({ content, className = "" }: FormattedM
 
   return <div className={`space-y-0.5 ${className}`}>{elements}</div>;
 }
-

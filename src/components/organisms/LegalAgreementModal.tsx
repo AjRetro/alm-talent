@@ -62,7 +62,7 @@ export default function LegalAgreementModal({
         <div className="shrink-0 p-5 sm:p-6 border-b border-black/5 dark:border-white/10 bg-frost/50 dark:bg-white/[0.02]">
           <div className="flex items-center justify-between gap-4 mb-4">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-2xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center border border-emerald-500/20">
+              <div className="w-10 h-10 rounded-2xl bg-gold-tint text-gold flex items-center justify-center border border-gold-border">
                 <ShieldCheck size={20} />
               </div>
               <div>
@@ -128,7 +128,7 @@ export default function LegalAgreementModal({
           {/* TAB 1: TERMS OF SERVICE */}
           {activeTab === "terms" && (
             <div className="space-y-6">
-              <div className="p-4 rounded-2xl bg-emerald-500/5 dark:bg-emerald-400/5 border border-emerald-500/20 text-xs text-emerald-800 dark:text-emerald-300">
+              <div className="p-4 rounded-2xl bg-gold-tint/40 border border-gold-border text-xs text-charcoal">
                 <span className="font-bold">Effective Date:</span> {new Date().toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })} · Document ID: ALM-TOS-2026
               </div>
 
@@ -187,8 +187,8 @@ export default function LegalAgreementModal({
           {/* TAB 2: PRIVACY POLICY */}
           {activeTab === "privacy" && (
             <div className="space-y-6">
-              <div className="p-4 rounded-2xl bg-blue-500/5 dark:bg-blue-400/5 border border-blue-500/20 text-xs text-blue-800 dark:text-blue-300 flex items-start gap-2.5">
-                <ShieldCheck size={16} className="shrink-0 mt-0.5 text-blue-600 dark:text-blue-400" />
+              <div className="p-4 rounded-2xl bg-stone/30 border border-stone text-xs text-charcoal flex items-start gap-2.5">
+                <ShieldCheck size={16} className="shrink-0 mt-0.5 text-charcoal" />
                 <span>
                   <strong>Data Privacy Act of 2012 (RA 10173):</strong> ALM Agency complies fully with Philippine and international privacy laws regarding the protection and handling of your personal information.
                 </span>
@@ -245,8 +245,8 @@ export default function LegalAgreementModal({
           {/* TAB 3: BOOKING & ESCROW DISCLOSURE */}
           {activeTab === "disclosure" && (
             <div className="space-y-6">
-              <div className="p-4 rounded-2xl bg-amber-500/5 dark:bg-amber-400/5 border border-amber-500/20 text-xs text-amber-800 dark:text-amber-300 flex items-start gap-2.5">
-                <AlertCircle size={16} className="shrink-0 mt-0.5 text-amber-600 dark:text-amber-400" />
+              <div className="p-4 rounded-2xl bg-gold-tint/40 border border-gold-border text-xs text-charcoal flex items-start gap-2.5">
+                <AlertCircle size={16} className="shrink-0 mt-0.5 text-gold" />
                 <span>
                   <strong>Important Booking Disclosure:</strong> Please review payment milestones and cancellation fee tiers before confirming talent reservations.
                 </span>
@@ -276,15 +276,15 @@ export default function LegalAgreementModal({
                 </h4>
                 <ul className="text-xs sm:text-sm text-carbon dark:text-chrome font-medium space-y-2">
                   <li className="flex items-start gap-2">
-                    <CheckCircle2 size={14} className="text-emerald-500 shrink-0 mt-0.5" />
+                    <CheckCircle2 size={14} className="text-gold shrink-0 mt-0.5" />
                     <span><strong>More than 30 days prior:</strong> Full refund minus a 10% administrative processing fee.</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <CheckCircle2 size={14} className="text-amber-500 shrink-0 mt-0.5" />
+                    <CheckCircle2 size={14} className="text-gold shrink-0 mt-0.5" />
                     <span><strong>14 to 30 days prior:</strong> 50% deposit retained; any advance balance payments fully refunded.</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <CheckCircle2 size={14} className="text-rose-500 shrink-0 mt-0.5" />
+                    <CheckCircle2 size={14} className="text-terracotta shrink-0 mt-0.5" />
                     <span><strong>Less than 14 days prior:</strong> 100% of the deposit is non-refundable due to talent schedule exclusivity lock.</span>
                   </li>
                 </ul>
@@ -323,7 +323,7 @@ export default function LegalAgreementModal({
                   onAccept();
                   onClose();
                 }}
-                className="flex-1 sm:flex-none px-5 py-2.5 rounded-xl bg-midnight dark:bg-frost text-white dark:text-midnight hover:bg-black dark:hover:bg-white text-xs font-black uppercase tracking-wider transition-all shadow-md flex items-center justify-center gap-1.5"
+                className="flex-1 sm:flex-none px-5 py-2.5 rounded-xl bg-charcoal text-white hover:bg-black hover:bg-black dark:hover:bg-white text-xs font-black uppercase tracking-wider transition-all shadow-md flex items-center justify-center gap-1.5"
               >
                 <CheckCircle2 size={14} /> I Understand & Agree
               </button>

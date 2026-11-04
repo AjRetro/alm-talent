@@ -61,8 +61,8 @@ export default function HallOfFameSection() {
       
       {/* DESKTOP BLUR GLOW (100% Intact on Desktop) */}
       <div className="hidden md:block pointer-events-none">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[800px] bg-amber-500/5 rounded-full blur-[150px] mix-blend-screen"></div>
-        <div className="absolute bottom-0 right-0 w-[600px] h-[600px] bg-blue-600/5 rounded-full blur-[150px] mix-blend-screen"></div>
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[800px] bg-gold/5 rounded-full blur-[150px] mix-blend-screen"></div>
+        <div className="absolute bottom-0 right-0 w-[600px] h-[600px] bg-gold/5 rounded-full blur-[150px] mix-blend-screen"></div>
       </div>
       {/* MOBILE ZERO-LAG RADIAL SHADER */}
       <div className="md:hidden absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_50%_10%,rgba(245,158,11,0.06)_0%,transparent_60%)]"></div>
@@ -76,11 +76,11 @@ export default function HallOfFameSection() {
           className="text-center mb-12 sm:mb-16 px-6 sm:px-0"
         >
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-white/10 bg-white/5 backdrop-blur-md mb-6 shadow-lg">
-            <Trophy className="w-4 h-4 text-amber-400 drop-shadow-[0_0_10px_rgba(251,191,36,0.8)]" />
+            <Trophy className="w-4 h-4 text-gold drop-shadow-[0_0_10px_rgba(184,145,70,0.5)]" />
             <span className="text-[10px] font-black uppercase tracking-widest text-white">The Apex Tier</span>
           </div>
           <h2 className="text-4xl sm:text-5xl lg:text-7xl font-black tracking-tighter leading-none mb-6 uppercase drop-shadow-[0_0_40px_rgba(251,191,36,0.2)]">
-            Hall of <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-yellow-400 to-amber-600">Fame.</span>
+            Hall of <span className="text-transparent bg-clip-text bg-gradient-to-r from-gold via-gold-hover to-gold">Fame.</span>
           </h2>
           <p className="text-white/50 max-w-xl mx-auto font-medium text-sm sm:text-base">
             The definitive ranking of our most requested, highest-rated, and flawlessly executed event professionals.
@@ -96,7 +96,7 @@ export default function HallOfFameSection() {
                 onClick={() => setActiveCategory(cat)}
                 className={`px-4 sm:px-6 py-2.5 text-[10px] sm:text-xs font-black uppercase tracking-widest rounded-full transition-all duration-300 shrink-0 snap-center min-h-[40px] ${
                   activeCategory === cat 
-                    ? "bg-white text-midnight shadow-[0_0_20px_rgba(255,255,255,0.4)] scale-105 ring-2 ring-amber-400/50" 
+                    ? "bg-white text-midnight shadow-[0_0_20px_rgba(255,255,255,0.4)] scale-105 ring-2 ring-gold/50" 
                     : "bg-white/5 text-white/50 hover:bg-white/10 hover:text-white border border-white/5"
                 }`}
               >
@@ -108,7 +108,7 @@ export default function HallOfFameSection() {
 
         {loading ? (
           <div className="flex justify-center py-20">
-            <Loader2 className="w-10 h-10 animate-spin text-amber-500" />
+            <Loader2 className="w-10 h-10 animate-spin text-gold" />
           </div>
         ) : filtered.length === 0 ? (
           <div className="text-center py-20 px-6">
@@ -220,13 +220,13 @@ function PodiumCard({ talent, rank, themeColor, borderColor, isCenter = false, d
           
           <div className={`absolute ${badgeSize} bg-midnight border-2 ${borderColor} rounded-full flex items-center justify-center shadow-[0_0_30px_rgba(0,0,0,0.5)] z-50 transition-transform duration-500 group-hover:scale-110 group-hover:rotate-3`}>
             {rank === 1 ? (
-              <Crown className={`${iconSize} text-yellow-400 fill-current drop-shadow-[0_0_8px_rgba(251,191,36,0.8)]`} />
+              <Crown className={`${iconSize} text-gold fill-gold drop-shadow-[0_0_8px_rgba(184,145,70,0.5)]`} />
             ) : (
               <span className={`font-black ${iconSize} drop-shadow-md ${themeColor}`}>#{rank}</span>
             )}
           </div>
 
-          {rank === 1 && <div className="absolute -top-10 w-32 h-32 bg-yellow-400/20 rounded-full blur-[40px] pointer-events-none animate-pulse"></div>}
+          {rank === 1 && <div className="absolute -top-10 w-32 h-32 bg-gold/20 rounded-full blur-[40px] pointer-events-none animate-pulse"></div>}
           
           <div className={`relative ${avatarSize} rounded-full ${marginTop} mb-4 md:mb-6 overflow-hidden border-4 ${borderColor} z-20 transition-transform duration-500 group-hover:scale-110 shrink-0 shadow-xl`}>
             {talent.image ? (

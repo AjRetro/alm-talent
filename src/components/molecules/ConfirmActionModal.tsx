@@ -68,27 +68,27 @@ export function ConfirmActionModal({
     }
   };
 
-  // Variant design tokens
+  // 4-Color Luxury Variant tokens
   const variantConfig = {
     danger: {
-      iconBg: "bg-rose-50 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-200 dark:border-rose-500/20",
+      iconBg: "bg-terracotta-tint text-terracotta border-terracotta-border",
       defaultIcon: <AlertTriangle className="w-5 h-5" />,
-      confirmBtn: "bg-rose-600 hover:bg-rose-700 text-white shadow-lg shadow-rose-600/25 border-transparent",
+      confirmBtn: "bg-terracotta hover:bg-terracotta/90 text-white shadow-lg shadow-terracotta/25 border-transparent",
     },
     warning: {
-      iconBg: "bg-amber-50 dark:bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-200 dark:border-amber-500/20",
+      iconBg: "bg-gold-tint text-gold border-gold-border",
       defaultIcon: <AlertCircle className="w-5 h-5" />,
-      confirmBtn: "bg-amber-600 hover:bg-amber-700 text-white shadow-lg shadow-amber-600/25 border-transparent",
+      confirmBtn: "bg-charcoal hover:bg-black text-white shadow-lg shadow-charcoal/25 border-transparent",
     },
     info: {
-      iconBg: "bg-blue-50 dark:bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-200 dark:border-blue-500/20",
+      iconBg: "bg-stone/30 text-charcoal border-stone",
       defaultIcon: <Info className="w-5 h-5" />,
-      confirmBtn: "bg-midnight dark:bg-white text-white dark:text-midnight hover:bg-carbon dark:hover:bg-white/90 shadow-lg shadow-midnight/20 border-transparent",
+      confirmBtn: "bg-charcoal hover:bg-black text-white shadow-lg shadow-charcoal/20 border-transparent",
     },
     success: {
-      iconBg: "bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-200 dark:border-emerald-500/20",
+      iconBg: "bg-gold-tint text-gold border-gold-border",
       defaultIcon: <CheckCircle2 className="w-5 h-5" />,
-      confirmBtn: "bg-emerald-600 hover:bg-emerald-700 text-white shadow-lg shadow-emerald-600/25 border-transparent",
+      confirmBtn: "bg-gold hover:bg-gold-hover text-white shadow-lg shadow-gold/25 border-transparent",
     },
   }[variant];
 
@@ -102,7 +102,7 @@ export function ConfirmActionModal({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={busy ? undefined : onClose}
-            className="fixed inset-0 bg-midnight/70 dark:bg-black/80 backdrop-blur-md"
+            className="fixed inset-0 bg-charcoal/70 backdrop-blur-md"
           />
 
           {/* Modal Card */}
@@ -115,13 +115,13 @@ export function ConfirmActionModal({
             animate={{ scale: 1, opacity: 1, y: 0 }}
             exit={{ scale: 0.95, opacity: 0, y: 10 }}
             transition={{ type: "spring", damping: 25, stiffness: 320 }}
-            className="relative w-full max-w-md bg-white dark:bg-midnight rounded-[1.8rem] sm:rounded-[2.2rem] p-6 sm:p-8 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.35)] border border-black/10 dark:border-white/10 z-10 overflow-hidden"
+            className="relative w-full max-w-md bg-surface rounded-[1.8rem] sm:rounded-[2.2rem] p-6 sm:p-8 shadow-[0_25px_60px_-15px_rgba(20,20,19,0.35)] border border-stone z-10 overflow-hidden"
           >
             {/* Top Close Button */}
             <button
               onClick={busy ? undefined : onClose}
               disabled={busy}
-              className="absolute top-5 right-5 w-8 h-8 rounded-full bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-midnight dark:text-white flex items-center justify-center transition-colors disabled:opacity-40"
+              className="absolute top-5 right-5 w-8 h-8 rounded-full bg-stone/20 hover:bg-stone/40 text-charcoal flex items-center justify-center transition-colors disabled:opacity-40"
               aria-label="Close dialog"
             >
               <X className="w-4 h-4" />
@@ -137,17 +137,17 @@ export function ConfirmActionModal({
               <div className="min-w-0 pt-0.5">
                 <h3
                   id="confirm-modal-title"
-                  className="text-base sm:text-lg font-black text-midnight dark:text-white tracking-tight leading-snug"
+                  className="font-heading text-base sm:text-lg font-bold text-charcoal tracking-tight leading-snug"
                 >
                   {title}
                 </h3>
               </div>
             </div>
 
-            {/* Description (Non-tech friendly explanation) */}
+            {/* Description */}
             <p
               id="confirm-modal-description"
-              className="text-xs sm:text-sm text-carbon dark:text-white/70 leading-relaxed font-medium mb-6"
+              className="text-xs sm:text-sm text-charcoal-muted leading-relaxed font-medium mb-6"
             >
               {description}
             </p>
@@ -158,7 +158,7 @@ export function ConfirmActionModal({
                 type="button"
                 onClick={onClose}
                 disabled={busy}
-                className="w-full min-h-[44px] py-3 px-4 rounded-xl text-[10px] font-black uppercase tracking-widest text-carbon dark:text-white/70 hover:text-midnight dark:hover:text-white bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 border border-black/5 dark:border-white/5 transition-all flex items-center justify-center disabled:opacity-50 active:scale-98"
+                className="w-full min-h-[44px] py-3 px-4 rounded-xl text-[10px] font-bold uppercase tracking-widest text-charcoal-muted hover:text-charcoal bg-stone/20 hover:bg-stone/40 border border-stone transition-all flex items-center justify-center disabled:opacity-50 active:scale-98"
               >
                 {cancelLabel}
               </button>
@@ -167,7 +167,7 @@ export function ConfirmActionModal({
                 type="button"
                 onClick={handleConfirm}
                 disabled={busy}
-                className={`w-full min-h-[44px] py-3 px-4 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all flex items-center justify-center gap-2 active:scale-98 disabled:opacity-50 disabled:cursor-not-allowed ${variantConfig.confirmBtn}`}
+                className={`w-full min-h-[44px] py-3 px-4 rounded-xl text-[10px] font-bold uppercase tracking-widest transition-all flex items-center justify-center gap-2 active:scale-98 disabled:opacity-50 disabled:cursor-not-allowed ${variantConfig.confirmBtn}`}
               >
                 {busy ? (
                   <>
@@ -185,4 +185,3 @@ export function ConfirmActionModal({
     </AnimatePresence>
   );
 }
-

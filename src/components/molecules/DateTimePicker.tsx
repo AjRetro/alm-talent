@@ -3,7 +3,7 @@
 
 import * as React from "react"
 import { format, getDaysInMonth, differenceInDays, startOfToday } from "date-fns"
-import { Calendar as CalendarIcon, ChevronLeft, Clock } from "lucide-react"
+import { Calendar as CalendarIcon, ChevronLeft } from "lucide-react"
 import { DateRange } from "react-day-picker"
 import { motion, AnimatePresence } from "framer-motion"
 
@@ -38,7 +38,6 @@ export default function DateTimePicker({
   // --- CONFIRMED STATE ---
   const [date, setDate] = React.useState<Date | undefined>(undefined)
   const [range, setRange] = React.useState<DateRange | undefined>(undefined)
-  const [time, setTime] = React.useState<string>("12:00")
 
   // --- INTERNAL POPOVER STATE (Prevents auto-closing) ---
   const [tempRange, setTempRange] = React.useState<DateRange | undefined>(undefined)
@@ -114,32 +113,32 @@ export default function DateTimePicker({
           <Button
             variant="outline"
             className={cn(
-              "w-full justify-start text-left font-medium rounded-xl h-12 bg-white/80 border-black/10 hover:border-black/20 focus:outline-none focus:ring-1 focus:ring-midnight transition-all px-4 text-sm shadow-sm",
-              (variant === "standard" && !range) || (variant === "birthdate" && !date) ? "text-nickel" : "text-midnight"
+              "w-full justify-start text-left font-medium rounded-xl h-12 bg-surface border-stone hover:border-gold/40 focus:outline-none focus:ring-1 focus:ring-gold transition-all px-4 text-sm shadow-sm",
+              (variant === "standard" && !range) || (variant === "birthdate" && !date) ? "text-charcoal-muted" : "text-charcoal"
             )}
           >
-            <CalendarIcon className="mr-3 h-4 w-4 shrink-0 opacity-70 group-hover:opacity-100 transition-opacity" />
+            <CalendarIcon className="mr-3 h-4 w-4 shrink-0 opacity-70 group-hover:opacity-100 transition-opacity text-gold" />
             <span className="truncate">{getDisplayText()}</span>
           </Button>
         </PopoverTrigger>
         
         <PopoverContent 
-          className="w-auto p-0 rounded-[2rem] bg-white/95 backdrop-blur-xl border border-black/5 shadow-[0_40px_80px_-20px_rgba(0,0,0,0.15)] z-50 overflow-hidden" 
+          className="w-auto p-0 rounded-[2rem] bg-surface backdrop-blur-xl border border-stone shadow-[0_40px_80px_-20px_rgba(20,20,19,0.15)] z-50 overflow-hidden" 
           align="start"
         >
           {variant === "birthdate" ? (
-            /* --- BIRTHDATE FLOW (Untouched) --- */
+            /* --- BIRTHDATE FLOW --- */
             <div className="flex flex-col h-[340px] w-[300px] sm:w-[320px] p-5">
-              <div className="flex items-center justify-between mb-4 pb-2 border-b border-chrome/40 text-xs font-black uppercase tracking-widest text-carbon">
+              <div className="flex items-center justify-between mb-4 pb-2 border-b border-stone/60 text-xs font-bold uppercase tracking-widest text-charcoal">
                 <button 
                   type="button"
                   disabled={currentView === "year"}
                   onClick={() => setCurrentView(currentView === "day" ? "month" : "year")}
-                  className="flex items-center gap-1 hover:text-midnight transition-colors disabled:opacity-0"
+                  className="flex items-center gap-1 hover:text-gold transition-colors disabled:opacity-0"
                 >
                   <ChevronLeft className="w-3 h-3" /> Back
                 </button>
-                <span>
+                <span className="font-heading">
                   {currentView === "year" && "Select Birth Year"}
                   {currentView === "month" && `${selectedYear}`}
                   {currentView === "day" && `${MONTHS[selectedMonth]} ${selectedYear}`}
@@ -152,7 +151,7 @@ export default function DateTimePicker({
                   {currentView === "year" && (
                     <motion.div key="years" initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 10 }} className="grid grid-cols-3 gap-2">
                       {years.map((y) => (
-                        <button key={y} type="button" onClick={() => { setSelectedYear(y); setCurrentView("month"); }} className={cn("py-3 rounded-xl text-sm font-bold transition-all", selectedYear === y ? "bg-midnight text-white shadow-md" : "bg-frost hover:bg-chrome/30 text-midnight")}>
+                        <button key={y} type="button" onClick={() => { setSelectedYear(y); setCurrentView("month"); }} className={cn("py-3 rounded-xl text-sm font-bold transition-all", selectedYear === y ? "bg-charcoal text-white shadow-md" : "bg-stone/20 hover:bg-stone/40 text-charcoal")}>
                           {y}
                         </button>
                       ))}
@@ -161,7 +160,7 @@ export default function DateTimePicker({
                   {currentView === "month" && (
                     <motion.div key="months" initial={{ opacity: 0, x: 10 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 10 }} className="grid grid-cols-3 gap-2 pt-2">
                       {MONTHS.map((m, idx) => (
-                        <button key={m} type="button" onClick={() => { setSelectedMonth(idx); setCurrentView("day"); }} className={cn("py-4 rounded-xl text-sm font-bold transition-all", selectedMonth === idx && date?.getFullYear() === selectedYear ? "bg-midnight text-white shadow-md" : "bg-frost hover:bg-chrome/30 text-midnight")}>
+                        <button key={m} type="button" onClick={() => { setSelectedMonth(idx); setCurrentView("day"); }} className={cn("py-4 rounded-xl text-sm font-bold transition-all", selectedMonth === idx && date?.getFullYear() === selectedYear ? "bg-charcoal text-white shadow-md" : "bg-stone/20 hover:bg-stone/40 text-charcoal")}>
                           {m}
                         </button>
                       ))}
@@ -177,7 +176,7 @@ export default function DateTimePicker({
                             setDate(newDate); 
                             setIsOpen(false); 
                             if(onChange) onChange(newDate); 
-                          }} className={cn("aspect-square flex items-center justify-center rounded-xl text-sm font-bold transition-all", isSelected ? "bg-midnight text-white shadow-md" : "bg-frost hover:bg-chrome/30 text-midnight")}>
+                          }} className={cn("aspect-square flex items-center justify-center rounded-xl text-sm font-bold transition-all", isSelected ? "bg-charcoal text-white shadow-md" : "bg-stone/20 hover:bg-stone/40 text-charcoal")}>
                             {d}
                           </button>
                         )
@@ -192,12 +191,12 @@ export default function DateTimePicker({
             <div className="flex flex-col min-w-[280px]">
               
               {/* Range Status Header */}
-              <div className="px-5 pt-3.5 pb-2.5 border-b border-black/5 dark:border-white/5 flex items-center justify-between bg-black/[0.02] dark:bg-white/[0.02]">
+              <div className="px-5 pt-3.5 pb-2.5 border-b border-stone/60 flex items-center justify-between bg-stone/20">
                 <div>
-                  <span className="text-[9px] font-black uppercase tracking-wider text-carbon/60 dark:text-white/50 block">
+                  <span className="text-[9px] font-bold uppercase tracking-wider text-charcoal-muted block">
                     Availability Range
                   </span>
-                  <span className="text-xs font-bold text-midnight dark:text-white">
+                  <span className="text-xs font-bold text-charcoal">
                     {tempRange?.from ? (
                       <>
                         {format(tempRange.from, "MMM d")}
@@ -209,7 +208,7 @@ export default function DateTimePicker({
                   </span>
                 </div>
                 {tempRange?.from && tempRange?.to && (
-                  <span className="text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                  <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-gold-tint text-gold border border-gold-border">
                     {differenceInDays(tempRange.to, tempRange.from) + 1} {differenceInDays(tempRange.to, tempRange.from) === 0 ? "Day" : "Days"}
                   </span>
                 )}
@@ -227,16 +226,16 @@ export default function DateTimePicker({
               </div>
 
               {/* ACTION FOOTER */}
-              <div className="flex items-center justify-between px-4 py-3 border-t border-black/5 dark:border-white/5 bg-[#fafafa]/50 dark:bg-white/[0.02] mt-1">
+              <div className="flex items-center justify-between px-4 py-3 border-t border-stone/60 bg-stone/10 mt-1">
                 <button 
                   onClick={handleClear}
-                  className="text-[10px] font-black uppercase tracking-widest text-nickel hover:text-midnight transition-colors px-2 py-1"
+                  className="text-[10px] font-bold uppercase tracking-widest text-charcoal-muted hover:text-charcoal transition-colors px-2 py-1"
                 >
                   Clear
                 </button>
                 <button 
                   onClick={handleApply}
-                  className="px-5 py-2.5 bg-midnight dark:bg-white text-white dark:text-midnight text-[10px] font-black uppercase tracking-widest rounded-full hover:shadow-lg transition-all hover:bg-black dark:hover:bg-neutral-100 hover:-translate-y-0.5 shadow-sm"
+                  className="px-5 py-2.5 bg-charcoal text-white text-[10px] font-bold uppercase tracking-widest rounded-full hover:shadow-lg transition-all hover:bg-black hover:-translate-y-0.5 shadow-sm"
                 >
                   {getApplyButtonText()}
                 </button>

@@ -278,12 +278,12 @@ ${description}`;
                 >
                   {isCopied ? (
                     <>
-                      <Check className="w-4 h-4 text-emerald-400" />
-                      <span className="text-[11px] font-bold text-emerald-400 tracking-wide">Copied!</span>
+                      <Check className="w-4 h-4 text-gold" />
+                      <span className="text-[11px] font-bold text-gold tracking-wide">Copied!</span>
                     </>
                   ) : (
                     <>
-                      <Share2 className="w-4 h-4 text-white group-hover:text-amber-400 transition-colors" />
+                      <Share2 className="w-4 h-4 text-white group-hover:text-gold transition-colors" />
                       <span className="text-[11px] font-bold text-white/90 group-hover:text-white transition-colors">Share</span>
                     </>
                   )}
@@ -292,7 +292,7 @@ ${description}`;
 
               <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
                 <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/20 backdrop-blur-md border border-white/20 mb-3 lg:mb-4 shadow-sm">
-                  <Sparkles className="w-3 h-3 text-yellow-400" />
+                  <Sparkles className="w-3 h-3 text-gold" />
                   <span className="text-[9px] font-black uppercase tracking-[0.2em] text-white">{talent.category}</span>
                 </div>
                 {/* Scaled down text for mobile */}
@@ -302,10 +302,10 @@ ${description}`;
                 
                 <div className="flex items-center gap-3 lg:gap-4 flex-wrap">
                   <div className="flex items-center gap-1.5 text-white/90 text-xs lg:text-sm font-bold bg-white/10 backdrop-blur-md px-3 lg:px-4 py-2 rounded-xl border border-white/10">
-                    <Star className="w-3.5 h-3.5 text-yellow-400 fill-current" /> {talent.rating} Rating
+                    <Star className="w-3.5 h-3.5 text-gold fill-current" /> {talent.rating} Rating
                   </div>
                   <div className="flex items-center gap-1.5 text-white/90 text-xs lg:text-sm font-bold bg-white/10 backdrop-blur-md px-3 lg:px-4 py-2 rounded-xl border border-white/10">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" /> {info.completedEvents} Bookings
+                    <CheckCircle2 className="w-3.5 h-3.5 text-gold" /> {info.completedEvents} Bookings
                   </div>
                 </div>
               </motion.div>
@@ -390,9 +390,9 @@ ${description}`;
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
                   <div className="flex items-center gap-3">
                     <h3 className="text-xl lg:text-2xl font-black tracking-tighter text-midnight">Client Reviews</h3>
-                    <div className="flex items-center gap-1 bg-yellow-400/10 px-2 py-1 rounded-lg">
-                      <Star className="w-3.5 h-3.5 text-yellow-500 fill-current" />
-                      <span className="text-xs font-black text-yellow-600">{talent.rating}</span>
+                    <div className="flex items-center gap-1 bg-gold-tint px-2 py-1 rounded-lg">
+                      <Star className="w-3.5 h-3.5 text-gold fill-current" />
+                      <span className="text-xs font-black text-gold">{talent.rating}</span>
                     </div>
                   </div>
 
@@ -419,7 +419,7 @@ ${description}`;
                     <div className="flex items-center gap-2 mb-4">
                       {[1, 2, 3, 4, 5].map((star) => (
                         <button key={star} onClick={() => setReviewRating(star)}>
-                          <Star className={`w-5 h-5 ${reviewRating >= star ? "text-yellow-400 fill-current" : "text-black/10"}`} />
+                          <Star className={`w-5 h-5 ${reviewRating >= star ? "text-gold fill-current" : "text-black/10"}`} />
                         </button>
                       ))}
                     </div>
@@ -459,7 +459,7 @@ ${description}`;
                           <div className="flex items-center justify-between mb-3 relative z-10">
                             <div className="flex gap-1">
                               {[...Array(review.rating)].map((_, i) => (
-                                <Star key={i} className="w-3.5 h-3.5 text-yellow-400 fill-current" />
+                                <Star key={i} className="w-3.5 h-3.5 text-gold fill-current" />
                               ))}
                             </div>
                           </div>
@@ -615,8 +615,8 @@ ${description}`;
               {/* Sticky / Pinned Header */}
               <div className="flex justify-between items-start p-6 lg:p-8 pb-4 sm:pb-5 border-b border-black/5 bg-white shrink-0">
                 <div>
-                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500/10 text-amber-700 text-[9px] font-black uppercase tracking-wider mb-1.5">
-                    <Sparkles className="w-3 h-3 text-amber-500" />
+                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-gold/10 text-gold-hover text-[9px] font-black uppercase tracking-wider mb-1.5">
+                    <Sparkles className="w-3 h-3 text-gold" />
                     Official Booking Request
                   </div>
                   <h3 className="text-xl lg:text-2xl font-black tracking-tighter text-midnight">Book {talent.name}</h3>
@@ -654,7 +654,7 @@ ${description}`;
                     <label className="text-[9px] lg:text-[10px] font-black uppercase tracking-widest text-midnight pl-1 flex items-center justify-between">
                       <span>Start Time</span>
                       {isStartDateToday && (
-                        <span className="text-[9px] text-amber-600 font-bold normal-case">
+                        <span className="text-[9px] text-gold font-bold normal-case">
                           Min: {currentHHmm}
                         </span>
                       )}

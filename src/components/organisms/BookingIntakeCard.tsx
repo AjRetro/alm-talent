@@ -389,7 +389,7 @@ export function BookingIntakeCard({
       initial={{ opacity: 0, y: 15, scale: 0.98 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
       transition={{ type: "spring", stiffness: 350, damping: 26 }}
-      className="rounded-2xl sm:rounded-3xl p-4 sm:p-5 bg-white dark:bg-midnight/95 backdrop-blur-xl border-2 border-amber-500/40 dark:border-amber-400/40 shadow-xl shadow-amber-500/10 space-y-3.5 max-w-full overflow-hidden"
+      className="rounded-2xl sm:rounded-3xl p-4 sm:p-5 bg-white dark:bg-surface backdrop-blur-xl border-2 border-gold-border shadow-xl shadow-gold/5 space-y-3.5 max-w-full overflow-hidden"
     >
       {/* ── 0. STEP PROGRESS INDICATOR ──────────────────────────── */}
       <BookingStepProgress currentStep={1} />
@@ -398,11 +398,11 @@ export function BookingIntakeCard({
       <div className="flex items-center justify-between border-b border-black/5 dark:border-white/10 pb-3">
         <div className="flex items-center gap-3 min-w-0">
           {talent.imageUrl ? (
-            <div className="w-11 h-11 rounded-full overflow-hidden relative border-2 border-amber-400 shrink-0 shadow-sm">
+            <div className="w-11 h-11 rounded-full overflow-hidden relative border-2 border-gold shrink-0 shadow-sm">
               <Image src={talent.imageUrl} alt={talent.name} fill className="object-cover" />
             </div>
           ) : (
-            <div className="w-11 h-11 rounded-full bg-gradient-to-br from-amber-400 to-orange-500 text-white flex items-center justify-center text-sm font-black shrink-0 shadow-sm">
+            <div className="w-11 h-11 rounded-full bg-gradient-to-br from-charcoal to-charcoal-light text-white flex items-center justify-center text-sm font-black shrink-0 shadow-sm">
               {talent.name.charAt(0)}
             </div>
           )}
@@ -412,7 +412,7 @@ export function BookingIntakeCard({
               <h4 className="text-xs sm:text-sm font-black text-midnight dark:text-white truncate">
                 {talent.name}
               </h4>
-              <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" title="Verified Roster Artist" />
+              <span className="w-2 h-2 rounded-full bg-gold shrink-0" title="Verified Roster Artist" />
             </div>
             <div className="flex items-center gap-2 mt-0.5">
               <span className="text-[10px] font-bold text-carbon/70 dark:text-white/60 uppercase tracking-wider">
@@ -422,7 +422,7 @@ export function BookingIntakeCard({
                 <button
                   type="button"
                   onClick={() => onViewProfile(talent)}
-                  className="text-[9px] font-black uppercase tracking-wider text-amber-600 dark:text-amber-400 hover:underline flex items-center gap-0.5"
+                  className="text-[9px] font-black uppercase tracking-wider text-gold hover:underline flex items-center gap-0.5"
                 >
                   <User size={10} /> View Profile
                 </button>
@@ -435,7 +435,7 @@ export function BookingIntakeCard({
           <p className="text-[9px] font-black uppercase tracking-widest text-carbon/50 dark:text-white/50">
             Base Rate
           </p>
-          <p className="text-xs sm:text-sm font-black text-emerald-600 dark:text-emerald-400">
+          <p className="text-xs sm:text-sm font-black text-gold">
             ₱{talent.baseRate?.toLocaleString() || "0"}
           </p>
         </div>
@@ -449,7 +449,7 @@ export function BookingIntakeCard({
               ? "All 4 details ready for reservation draft!"
               : `Step 1 Progress: ${completedCount} of 4 fields ready`}
           </span>
-          <span className={completedCount === 4 ? "text-emerald-600 dark:text-emerald-400 font-black" : "text-amber-600 dark:text-amber-400 font-bold"}>
+          <span className={completedCount === 4 ? "text-gold font-black" : "text-gold font-bold"}>
             {progressPercent}% Complete
           </span>
         </div>
@@ -458,8 +458,8 @@ export function BookingIntakeCard({
           <motion.div
             className={`h-full transition-all duration-300 rounded-full ${
               completedCount === 4
-                ? "bg-gradient-to-r from-emerald-500 to-teal-400"
-                : "bg-gradient-to-r from-amber-500 to-yellow-400"
+                ? "bg-gradient-to-r from-gold to-gold-hover"
+                : "bg-gradient-to-r from-gold to-gold-hover"
             }`}
             initial={{ width: 0 }}
             animate={{ width: `${progressPercent}%` }}
@@ -470,28 +470,28 @@ export function BookingIntakeCard({
         <div className="flex items-center gap-1.5 pt-0.5 flex-wrap">
           <span className={`px-2 py-0.5 rounded-md text-[8.5px] font-bold uppercase tracking-wider flex items-center gap-1 transition-colors ${
             hasEventName
-              ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20"
+              ? "bg-gold-tint text-charcoal border border-gold-border"
               : "bg-black/5 dark:bg-white/5 text-carbon/40 dark:text-white/30"
           }`}>
             {hasEventName ? "✓ Event Name" : "○ Event Name"}
           </span>
           <span className={`px-2 py-0.5 rounded-md text-[8.5px] font-bold uppercase tracking-wider flex items-center gap-1 transition-colors ${
             hasDate
-              ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20"
+              ? "bg-gold-tint text-charcoal border border-gold-border"
               : "bg-black/5 dark:bg-white/5 text-carbon/40 dark:text-white/30"
           }`}>
             {hasDate ? "✓ Date" : "○ Date"}
           </span>
           <span className={`px-2 py-0.5 rounded-md text-[8.5px] font-bold uppercase tracking-wider flex items-center gap-1 transition-colors ${
             hasTime
-              ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20"
+              ? "bg-gold-tint text-charcoal border border-gold-border"
               : "bg-black/5 dark:bg-white/5 text-carbon/40 dark:text-white/30"
           }`}>
             {hasTime ? "✓ Time" : "○ Time"}
           </span>
           <span className={`px-2 py-0.5 rounded-md text-[8.5px] font-bold uppercase tracking-wider flex items-center gap-1 transition-colors ${
             hasLocation
-              ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20"
+              ? "bg-gold-tint text-charcoal border border-gold-border"
               : "bg-black/5 dark:bg-white/5 text-carbon/40 dark:text-white/30"
           }`}>
             {hasLocation ? "✓ Venue" : "○ Venue"}
@@ -506,10 +506,10 @@ export function BookingIntakeCard({
         <div className="space-y-1.5">
           <label className="text-[10px] font-black uppercase tracking-wider text-carbon dark:text-white/70 flex items-center justify-between">
             <span className="flex items-center gap-1.5">
-              <Sparkles className="w-3 h-3 text-amber-500" />
+              <Sparkles className="w-3 h-3 text-gold" />
               1. Event Name
             </span>
-            <span className="text-[9px] text-amber-600 dark:text-amber-400 font-bold lowercase">required</span>
+            <span className="text-[9px] text-gold font-bold lowercase">required</span>
           </label>
 
           <input
@@ -520,7 +520,7 @@ export function BookingIntakeCard({
               setValidationError(null);
             }}
             placeholder="e.g. Manila Fashion Week 2026 / Miller & Chen Wedding"
-            className="w-full px-3 py-2.5 rounded-xl bg-black/[0.02] dark:bg-white/[0.04] border border-black/10 dark:border-white/10 text-xs font-bold text-midnight dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500/50 placeholder:text-carbon/40 dark:placeholder:text-white/30 transition-colors shadow-sm"
+            className="w-full px-3 py-2.5 rounded-xl bg-black/[0.02] dark:bg-white/[0.04] border border-black/10 dark:border-white/10 text-xs font-bold text-midnight dark:text-white focus:outline-none focus:ring-2 focus:ring-gold/50 placeholder:text-carbon/40 dark:placeholder:text-white/30 transition-colors shadow-sm"
           />
 
           {/* Quick inspiration chips */}
@@ -535,8 +535,8 @@ export function BookingIntakeCard({
                 }}
                 className={`px-2 py-1 rounded-lg text-[9.5px] font-bold transition-all border flex items-center gap-1 ${
                   eventName === preset.label
-                    ? "bg-amber-500 text-midnight border-amber-500 shadow-sm font-black"
-                    : "bg-black/[0.02] dark:bg-white/[0.04] text-midnight dark:text-white border-black/5 dark:border-white/10 hover:border-amber-300"
+                    ? "bg-gold text-white border-gold shadow-sm font-black"
+                    : "bg-black/[0.02] dark:bg-white/[0.04] text-midnight dark:text-white border-black/5 dark:border-white/10 hover:border-gold-border"
                 }`}
               >
                 <span>{preset.icon}</span>
@@ -550,7 +550,7 @@ export function BookingIntakeCard({
         <div className="space-y-2">
           <div className="flex items-center justify-between">
             <label className="text-[10px] font-black uppercase tracking-wider text-carbon dark:text-white/70 flex items-center gap-1.5">
-              <CalendarIcon className="w-3 h-3 text-amber-500" />
+              <CalendarIcon className="w-3 h-3 text-gold" />
               <span>2. Event Date (Start – End)</span>
             </label>
 
@@ -579,7 +579,7 @@ export function BookingIntakeCard({
                 }}
                 className={`px-2.5 py-1 rounded-md transition-all ${
                   isRangeMode
-                    ? "bg-amber-500 text-midnight shadow-sm font-black"
+                    ? "bg-gold text-white shadow-sm font-black"
                     : "text-carbon/60 dark:text-white/60 hover:text-midnight"
                 }`}
               >
@@ -593,38 +593,38 @@ export function BookingIntakeCard({
             <button
               type="button"
               onClick={() => handleSelectDatePreset("this_sat")}
-              className="py-1 px-1 rounded-lg text-[9px] font-black uppercase tracking-wider border bg-black/[0.02] dark:bg-white/[0.04] text-midnight dark:text-white border-black/5 dark:border-white/10 hover:border-amber-300 text-center"
+              className="py-1 px-1 rounded-lg text-[9px] font-black uppercase tracking-wider border bg-black/[0.02] dark:bg-white/[0.04] text-midnight dark:text-white border-black/5 dark:border-white/10 hover:border-gold-border text-center"
             >
               This Sat
             </button>
             <button
               type="button"
               onClick={() => handleSelectDatePreset("next_weekend")}
-              className="py-1 px-1 rounded-lg text-[9px] font-black uppercase tracking-wider border bg-black/[0.02] dark:bg-white/[0.04] text-midnight dark:text-white border-black/5 dark:border-white/10 hover:border-amber-300 text-center"
+              className="py-1 px-1 rounded-lg text-[9px] font-black uppercase tracking-wider border bg-black/[0.02] dark:bg-white/[0.04] text-midnight dark:text-white border-black/5 dark:border-white/10 hover:border-gold-border text-center"
             >
               Next Wknd
             </button>
             <button
               type="button"
               onClick={() => handleSelectDatePreset("3_days")}
-              className="py-1 px-1 rounded-lg text-[9px] font-black uppercase tracking-wider border bg-black/[0.02] dark:bg-white/[0.04] text-midnight dark:text-white border-black/5 dark:border-white/10 hover:border-amber-300 text-center"
+              className="py-1 px-1 rounded-lg text-[9px] font-black uppercase tracking-wider border bg-black/[0.02] dark:bg-white/[0.04] text-midnight dark:text-white border-black/5 dark:border-white/10 hover:border-gold-border text-center"
             >
               3-Day Fest
             </button>
             <button
               type="button"
               onClick={() => setShowCalendarGrid((prev) => !prev)}
-              className="py-1 px-1 rounded-lg text-[9px] font-black uppercase tracking-wider border bg-amber-500/10 text-amber-700 dark:text-amber-300 border-amber-500/20 hover:bg-amber-500/20 text-center"
+              className="py-1 px-1 rounded-lg text-[9px] font-black uppercase tracking-wider border bg-gold-tint text-charcoal dark:text-gold border-gold-border hover:bg-gold-tint text-center"
             >
               {showCalendarGrid ? "Hide Grid" : "Show Grid"}
             </button>
           </div>
 
           {/* Live Range Status Header */}
-          <div className="p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-between text-xs">
+          <div className="p-2.5 rounded-xl bg-gold-tint border border-gold-border flex items-center justify-between text-xs">
             <div className="flex items-center gap-1.5 min-w-0">
-              <CalendarIcon className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 shrink-0" />
-              <span className="font-bold text-amber-950 dark:text-amber-200 truncate">
+              <CalendarIcon className="w-3.5 h-3.5 text-gold shrink-0" />
+              <span className="font-bold text-charcoal truncate">
                 {isRangeMode && startDate.getTime() !== endDate.getTime() ? (
                   <>
                     {formatHumanDate(startDate)} → {formatHumanDate(endDate)}
@@ -634,7 +634,7 @@ export function BookingIntakeCard({
                 )}
               </span>
             </div>
-            <span className="font-black px-2 py-0.5 rounded-md bg-amber-500 text-midnight text-[9px] uppercase tracking-wider shrink-0 shadow-sm">
+            <span className="font-black px-2 py-0.5 rounded-md bg-gold text-white text-[9px] uppercase tracking-wider shrink-0 shadow-sm">
               {isRangeMode && daysSelected > 1 ? `${daysSelected}-Day Event` : "1-Day Event"}
             </span>
           </div>
@@ -701,20 +701,20 @@ export function BookingIntakeCard({
                       dayDate > startDate &&
                       dayDate < endDate;
 
-                    let cellStyle = "text-midnight dark:text-white hover:bg-amber-100 dark:hover:bg-amber-500/20";
+                    let cellStyle = "text-midnight dark:text-white hover:bg-gold-tint";
 
                     if (!isCurrentMonth) {
                       cellStyle = "text-carbon/20 dark:text-white/20";
                     } else if (isPast) {
                       cellStyle = "opacity-25 pointer-events-none cursor-not-allowed";
                     } else if (isStart && isEnd) {
-                      cellStyle = "bg-amber-500 text-midnight font-black shadow-sm rounded-xl";
+                      cellStyle = "bg-gold text-white font-black shadow-sm rounded-xl";
                     } else if (isStart) {
-                      cellStyle = "bg-amber-500 text-midnight font-black shadow-sm rounded-l-xl";
+                      cellStyle = "bg-gold text-white font-black shadow-sm rounded-l-xl";
                     } else if (isEnd) {
-                      cellStyle = "bg-amber-500 text-midnight font-black shadow-sm rounded-r-xl";
+                      cellStyle = "bg-gold text-white font-black shadow-sm rounded-r-xl";
                     } else if (inRange) {
-                      cellStyle = "bg-amber-500/20 text-amber-950 dark:text-amber-200 font-bold rounded-none";
+                      cellStyle = "bg-gold-tint text-charcoal font-bold rounded-none";
                     }
 
                     return (
@@ -739,10 +739,10 @@ export function BookingIntakeCard({
         <div className="space-y-1.5">
           <label className="text-[10px] font-black uppercase tracking-wider text-carbon dark:text-white/70 flex items-center justify-between">
             <span className="flex items-center gap-1.5">
-              <Clock className="w-3 h-3 text-amber-500" />
+              <Clock className="w-3 h-3 text-gold" />
               3. Event Schedule (Time)
             </span>
-            <span className="text-[9px] text-amber-600 dark:text-amber-400 font-bold lowercase">required</span>
+            <span className="text-[9px] text-gold font-bold lowercase">required</span>
           </label>
 
           {/* Quick Schedule Presets */}
@@ -766,8 +766,8 @@ export function BookingIntakeCard({
                     isPastPreset
                       ? "opacity-30 cursor-not-allowed bg-black/[0.02] dark:bg-white/[0.02] border-black/5 dark:border-white/5 line-through text-carbon/40 dark:text-white/30"
                       : selectedTimePreset === t.label
-                      ? "bg-amber-500 text-midnight border-amber-500 shadow-sm"
-                      : "bg-black/[0.02] dark:bg-white/[0.04] text-midnight dark:text-white border-black/5 dark:border-white/10 hover:border-amber-300"
+                      ? "bg-gold text-white border-gold shadow-sm"
+                      : "bg-black/[0.02] dark:bg-white/[0.04] text-midnight dark:text-white border-black/5 dark:border-white/10 hover:border-gold-border"
                   }`}
                 >
                   {t.label.split(" ")[0]}
@@ -795,7 +795,7 @@ export function BookingIntakeCard({
                   setStartTime(val);
                   setSelectedTimePreset("");
                 }}
-                className="w-full px-2.5 py-1.5 rounded-xl bg-black/[0.02] dark:bg-white/[0.04] border border-black/10 dark:border-white/10 text-xs font-bold text-midnight dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500/50 [color-scheme:light] dark:[color-scheme:dark] transition-colors"
+                className="w-full px-2.5 py-1.5 rounded-xl bg-black/[0.02] dark:bg-white/[0.04] border border-black/10 dark:border-white/10 text-xs font-bold text-midnight dark:text-white focus:outline-none focus:ring-2 focus:ring-gold/50 [color-scheme:light] dark:[color-scheme:dark] transition-colors"
               />
             </div>
             <div>
@@ -810,7 +810,7 @@ export function BookingIntakeCard({
                   setSelectedTimePreset("");
                   setValidationError(null);
                 }}
-                className="w-full px-2.5 py-1.5 rounded-xl bg-black/[0.02] dark:bg-white/[0.04] border border-black/10 dark:border-white/10 text-xs font-bold text-midnight dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500/50 [color-scheme:light] dark:[color-scheme:dark] transition-colors"
+                className="w-full px-2.5 py-1.5 rounded-xl bg-black/[0.02] dark:bg-white/[0.04] border border-black/10 dark:border-white/10 text-xs font-bold text-midnight dark:text-white focus:outline-none focus:ring-2 focus:ring-gold/50 [color-scheme:light] dark:[color-scheme:dark] transition-colors"
               />
             </div>
           </div>
@@ -820,10 +820,10 @@ export function BookingIntakeCard({
         <div className="space-y-1.5">
           <label className="text-[10px] font-black uppercase tracking-wider text-carbon dark:text-white/70 flex items-center justify-between">
             <span className="flex items-center gap-1.5">
-              <MapPin className="w-3 h-3 text-emerald-500" />
+              <MapPin className="w-3 h-3 text-gold" />
               4. Venue / Location
             </span>
-            <span className="text-[9px] text-amber-600 dark:text-amber-400 font-bold lowercase">required</span>
+            <span className="text-[9px] text-gold font-bold lowercase">required</span>
           </label>
 
           <input
@@ -834,7 +834,7 @@ export function BookingIntakeCard({
               setValidationError(null);
             }}
             placeholder="Specific venue (e.g. Shangri-La The Fort / BGC, Taguig)"
-            className="w-full px-3 py-2 rounded-xl bg-black/[0.02] dark:bg-white/[0.04] border border-black/10 dark:border-white/10 text-xs font-medium text-midnight dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500/50 placeholder:text-carbon/40 dark:placeholder:text-white/30 transition-colors shadow-sm"
+            className="w-full px-3 py-2 rounded-xl bg-black/[0.02] dark:bg-white/[0.04] border border-black/10 dark:border-white/10 text-xs font-medium text-midnight dark:text-white focus:outline-none focus:ring-2 focus:ring-gold/50 placeholder:text-carbon/40 dark:placeholder:text-white/30 transition-colors shadow-sm"
           />
 
           <div className="flex flex-wrap gap-1">
@@ -848,8 +848,8 @@ export function BookingIntakeCard({
                 }}
                 className={`px-2 py-1 rounded-lg text-[9.5px] font-bold transition-all border ${
                   location === loc
-                    ? "bg-emerald-500 text-white border-emerald-500 shadow-sm font-black"
-                    : "bg-black/[0.02] dark:bg-white/[0.04] text-midnight dark:text-white border-black/5 dark:border-white/10 hover:border-emerald-300"
+                    ? "bg-gold text-white border-gold shadow-sm font-black"
+                    : "bg-black/[0.02] dark:bg-white/[0.04] text-midnight dark:text-white border-black/5 dark:border-white/10 hover:border-gold-border"
                 }`}
               >
                 {loc}
@@ -861,7 +861,7 @@ export function BookingIntakeCard({
         {/* FIELD 5: SPECIAL NOTES & DESCRIPTION */}
         <div className="space-y-1">
           <label className="text-[9px] font-black uppercase tracking-wider text-carbon/60 dark:text-white/50 flex items-center gap-1">
-            <Sparkles className="w-2.5 h-2.5 text-amber-500" />
+            <Sparkles className="w-2.5 h-2.5 text-gold" />
             <span>5. Description & Special Requests (Optional)</span>
           </label>
           <input
@@ -869,13 +869,13 @@ export function BookingIntakeCard({
             value={specialRequests}
             onChange={(e) => setSpecialRequests(e.target.value)}
             placeholder="e.g. Acoustic songs for ceremony entrance, 2-hour set..."
-            className="w-full px-3 py-1.5 rounded-xl bg-black/[0.02] dark:bg-white/[0.04] border border-black/10 dark:border-white/10 text-xs font-medium text-midnight dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500/50 placeholder:text-carbon/40 dark:placeholder:text-white/30 transition-colors shadow-sm"
+            className="w-full px-3 py-1.5 rounded-xl bg-black/[0.02] dark:bg-white/[0.04] border border-black/10 dark:border-white/10 text-xs font-medium text-midnight dark:text-white focus:outline-none focus:ring-2 focus:ring-gold/50 placeholder:text-carbon/40 dark:placeholder:text-white/30 transition-colors shadow-sm"
           />
         </div>
 
         {/* VALIDATION ERROR MESSAGE */}
         {validationError && (
-          <div className="flex items-center gap-1.5 text-rose-500 text-[11px] font-bold bg-rose-50 dark:bg-rose-500/10 p-2 rounded-xl border border-rose-200 dark:border-rose-500/20">
+          <div className="flex items-center gap-1.5 text-terracotta text-[11px] font-bold bg-terracotta-tint p-2 rounded-xl border border-terracotta-border">
             <AlertCircle size={13} className="shrink-0" />
             <span>{validationError}</span>
           </div>
@@ -887,7 +887,7 @@ export function BookingIntakeCard({
             whileHover={{ scale: 1.01 }}
             whileTap={{ scale: 0.98 }}
             type="submit"
-            className="w-full py-3 rounded-xl bg-gradient-to-r from-amber-500 via-amber-400 to-orange-500 text-midnight font-black uppercase tracking-widest text-[10px] shadow-lg shadow-amber-500/25 hover:shadow-xl transition-all flex items-center justify-center gap-2 cursor-pointer"
+            className="w-full py-3 rounded-xl bg-gold hover:bg-gold-hover text-white shadow-md font-black uppercase tracking-widest text-[10px] shadow-lg shadow-amber-500/25 hover:shadow-xl transition-all flex items-center justify-center gap-2 cursor-pointer"
           >
             <Sparkles className="w-3.5 h-3.5" />
             <span>Generate Booking Draft (Instant)</span>
@@ -895,7 +895,7 @@ export function BookingIntakeCard({
           </motion.button>
 
           <div className="flex items-center justify-center gap-1.5 text-[8.5px] font-bold text-carbon/60 dark:text-white/50 text-center">
-            <ShieldCheck className="w-3 h-3 text-emerald-500 shrink-0" />
+            <ShieldCheck className="w-3 h-3 text-gold shrink-0" />
             <span>Protected by ALM Escrow. 100% money-back booking guarantee.</span>
           </div>
         </div>

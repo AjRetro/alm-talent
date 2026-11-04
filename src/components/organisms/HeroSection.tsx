@@ -120,7 +120,7 @@ function HeroHeaderContent({ stats }: { stats: { talentsCount: string; eventsCou
         <div className="w-px h-10 bg-black/15 hidden sm:block"></div>
         <div>
           <p className="text-3xl sm:text-4xl font-black text-midnight tracking-tighter flex items-center gap-1.5 drop-shadow-[0_0_15px_rgba(255,255,255,1)]">
-            {stats.overallRating} <Star className="w-6 h-6 text-yellow-500 fill-current drop-shadow-[0_0_10px_rgba(234,179,8,0.5)] mb-1" />
+            {stats.overallRating} <Star className="w-6 h-6 text-gold fill-gold drop-shadow-[0_0_10px_rgba(184,145,70,0.4)] mb-1" />
           </p>
           <p className="text-[9px] sm:text-[10px] uppercase tracking-widest text-midnight/70 font-bold mt-1">Overall Rating</p>
         </div>
