@@ -72,6 +72,13 @@ export async function getSystemTalents() {
 export async function createEvent(formData: any, creatorId: string) {
   try {
     const startDateTime = new Date(`${formData.startDate}T${formData.startTime}`);
+    if (isNaN(startDateTime.getTime())) {
+      return { success: false, error: "Invalid start date or time." };
+    }
+    // Strict guard: Prevent creating events in the past (allowing 60s skew)
+    if (startDateTime.getTime() < Date.now() - 60000) {
+      return { success: false, error: "Event start date and time cannot be in the past." };
+    }
     
     // 1. Check if creator is a registered TALENT
     const creatorUser = await prisma.user.findUnique({

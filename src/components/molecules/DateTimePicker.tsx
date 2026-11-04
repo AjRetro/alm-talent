@@ -2,7 +2,7 @@
 "use client"
 
 import * as React from "react"
-import { format, getDaysInMonth, differenceInDays } from "date-fns"
+import { format, getDaysInMonth, differenceInDays, startOfToday } from "date-fns"
 import { Calendar as CalendarIcon, ChevronLeft, Clock } from "lucide-react"
 import { DateRange } from "react-day-picker"
 import { motion, AnimatePresence } from "framer-motion"
@@ -15,6 +15,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 interface DateTimePickerProps {
   mode?: "single" | "range"
   variant?: "standard" | "birthdate"
+  disablePastDates?: boolean
   showTime?: boolean
   placeholder?: string
   className?: string
@@ -26,6 +27,7 @@ const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "
 export default function DateTimePicker({
   mode = "single",
   variant = "standard",
+  disablePastDates = true,
   showTime = false,
   placeholder = "Pick a date...",
   className,
@@ -219,6 +221,7 @@ export default function DateTimePicker({
                   selected={tempRange}
                   onSelect={setTempRange}
                   numberOfMonths={1}
+                  disabled={variant === "standard" && disablePastDates ? { before: startOfToday() } : undefined}
                   className="p-0"
                 />
               </div>

@@ -117,27 +117,32 @@ export function BookingIntakeCard({
     initialData?.eventName || ""
   );
 
-  // 2. Date Range State
-  const tomorrow = useMemo(() => {
+  // 2. Date Range State (Strict Real-Time Past Date Blocking)
+  const today = useMemo(() => {
     const d = new Date();
-    d.setDate(d.getDate() + 1);
     d.setHours(0, 0, 0, 0);
     return d;
+  }, []);
+
+  // Real-time clock for today's time guards
+  const currentHHmm = useMemo(() => {
+    const now = new Date();
+    return `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
   }, []);
 
   // Initialize start/end dates
   const initialStartDate = useMemo(() => {
     if (initialData?.startDate) {
       const parsed = new Date(initialData.startDate);
-      if (!isNaN(parsed.getTime())) return parsed;
+      if (!isNaN(parsed.getTime()) && parsed >= today) return parsed;
     }
     if (initialData?.eventDate) {
       const parts = initialData.eventDate.split(/\s*(?:–|—|\bto\b|\s+-\s+)\s*/i);
       const parsed = new Date(parts[0].replace(/\s*\(\d+\s*Days?\)/i, "").trim());
-      if (!isNaN(parsed.getTime()) && parsed >= tomorrow) return parsed;
+      if (!isNaN(parsed.getTime()) && parsed >= today) return parsed;
     }
-    return tomorrow;
-  }, [initialData, tomorrow]);
+    return today;
+  }, [initialData, today]);
 
   const [isRangeMode, setIsRangeMode] = useState<boolean>(
     Boolean(initialData?.endDate && initialData.endDate !== initialData.startDate)
@@ -147,10 +152,15 @@ export function BookingIntakeCard({
   const [endDate, setEndDate] = useState<Date>(() => {
     if (initialData?.endDate) {
       const parsed = new Date(initialData.endDate);
-      if (!isNaN(parsed.getTime())) return parsed;
+      if (!isNaN(parsed.getTime()) && parsed >= today) return parsed;
     }
     return initialStartDate;
   });
+
+  const isStartToday = useMemo(() => {
+    if (!startDate) return false;
+    return startDate.toDateString() === new Date().toDateString();
+  }, [startDate]);
 
   // Calendar View month navigation
   const [viewDate, setViewDate] = useState<Date>(() => new Date(initialStartDate));
@@ -223,7 +233,7 @@ export function BookingIntakeCard({
   // Calendar Day Click Handler
   const handleDayClick = (dayDate: Date) => {
     dayDate.setHours(0, 0, 0, 0);
-    if (dayDate < tomorrow) return; // Prevent selecting past dates
+    if (dayDate < today) return; // Prevent selecting past dates
 
     if (!isRangeMode) {
       // Single Day Mode
@@ -318,6 +328,16 @@ export function BookingIntakeCard({
 
     if (!startTime || !endTime) {
       setValidationError("Please specify event start and end times.");
+      return;
+    }
+
+    if (isStartToday && startTime < currentHHmm) {
+      setValidationError(`Event start time cannot be in the past. Current time is ${currentHHmm}.`);
+      return;
+    }
+
+    if (startDate.toDateString() === finalEndDate.toDateString() && endTime <= startTime) {
+      setValidationError("Event end time must be after the start time.");
       return;
     }
 
@@ -671,7 +691,7 @@ export function BookingIntakeCard({
                 {/* Day Cells Grid */}
                 <div className="grid grid-cols-7 gap-1">
                   {calendarDays.map(({ date: dayDate, isCurrentMonth }, idx) => {
-                    const isPast = dayDate < tomorrow;
+                    const isPast = dayDate < today;
                     const isStart = startDate && dayDate.toDateString() === startDate.toDateString();
                     const isEnd = endDate && dayDate.toDateString() === endDate.toDateString();
                     const inRange =
@@ -727,25 +747,33 @@ export function BookingIntakeCard({
 
           {/* Quick Schedule Presets */}
           <div className="grid grid-cols-3 gap-1">
-            {TIME_PRESETS.map((t) => (
-              <button
-                key={t.label}
-                type="button"
-                onClick={() => {
-                  setStartTime(t.start);
-                  setEndTime(t.end);
-                  setSelectedTimePreset(t.label);
-                  setValidationError(null);
-                }}
-                className={`px-1 py-1 rounded-lg text-[9px] font-black uppercase tracking-wider border transition-all text-center ${
-                  selectedTimePreset === t.label
-                    ? "bg-amber-500 text-midnight border-amber-500 shadow-sm"
-                    : "bg-black/[0.02] dark:bg-white/[0.04] text-midnight dark:text-white border-black/5 dark:border-white/10 hover:border-amber-300"
-                }`}
-              >
-                {t.label.split(" ")[0]}
-              </button>
-            ))}
+            {TIME_PRESETS.map((t) => {
+              const isPastPreset = isStartToday && t.start < currentHHmm;
+              return (
+                <button
+                  key={t.label}
+                  type="button"
+                  disabled={isPastPreset}
+                  onClick={() => {
+                    if (isPastPreset) return;
+                    setStartTime(t.start);
+                    setEndTime(t.end);
+                    setSelectedTimePreset(t.label);
+                    setValidationError(null);
+                  }}
+                  title={isPastPreset ? "This time has already passed today" : undefined}
+                  className={`px-1 py-1 rounded-lg text-[9px] font-black uppercase tracking-wider border transition-all text-center ${
+                    isPastPreset
+                      ? "opacity-30 cursor-not-allowed bg-black/[0.02] dark:bg-white/[0.02] border-black/5 dark:border-white/5 line-through text-carbon/40 dark:text-white/30"
+                      : selectedTimePreset === t.label
+                      ? "bg-amber-500 text-midnight border-amber-500 shadow-sm"
+                      : "bg-black/[0.02] dark:bg-white/[0.04] text-midnight dark:text-white border-black/5 dark:border-white/10 hover:border-amber-300"
+                  }`}
+                >
+                  {t.label.split(" ")[0]}
+                </button>
+              );
+            })}
           </div>
 
           <div className="grid grid-cols-2 gap-2">
@@ -755,11 +783,17 @@ export function BookingIntakeCard({
               </span>
               <input
                 type="time"
+                min={isStartToday ? currentHHmm : undefined}
                 value={startTime}
                 onChange={(e) => {
-                  setStartTime(e.target.value);
+                  const val = e.target.value;
+                  if (isStartToday && val < currentHHmm) {
+                    setValidationError(`Event start time cannot be in the past (${val}). Current time is ${currentHHmm}.`);
+                  } else {
+                    setValidationError(null);
+                  }
+                  setStartTime(val);
                   setSelectedTimePreset("");
-                  setValidationError(null);
                 }}
                 className="w-full px-2.5 py-1.5 rounded-xl bg-black/[0.02] dark:bg-white/[0.04] border border-black/10 dark:border-white/10 text-xs font-bold text-midnight dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500/50 [color-scheme:light] dark:[color-scheme:dark] transition-colors"
               />

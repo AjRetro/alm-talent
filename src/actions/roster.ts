@@ -500,6 +500,16 @@ export async function requestBooking(data: {
       safeDate = new Date(Date.now() + 86400000); // Fallback to tomorrow
     }
 
+    // Backend Past Date Guard: Disallow bookings in the past
+    const startOfToday = new Date();
+    startOfToday.setHours(0, 0, 0, 0);
+    if (safeDate < startOfToday) {
+      return {
+        success: false,
+        error: "Booking date cannot be in the past. Please select an upcoming date.",
+      };
+    }
+
     // 1. Create the Booking (Without creating an Event immediately)
     const booking = await prisma.booking.create({
       data: {

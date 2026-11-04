@@ -25,6 +25,7 @@ import {
 import { SYSTEM_ROLE_TAGS, getRoleDisplayLabel, matchTalentCategoryToRole } from "@/lib/event-constants";
 import { exportToCSV } from "@/lib/export-utils";
 import { ConfirmActionModal } from "@/components/molecules/ConfirmActionModal";
+import { TalentMiniProfileCard } from "@/components/molecules/TalentMiniProfileCard";
 
 // --- TYPESCRIPT DEFINITIONS ---
 type Participant = {
@@ -124,11 +125,17 @@ export default function TalentCalendarPage() {
   }, []);
 
   const [tagInput, setTagInput] = useState("");
-  const [tags, setTags] = useState<{id: string, type: "direct" | "role", value: string, img?: string}[]>([]);
+  const [tags, setTags] = useState<{ id: string, type: "direct" | "role", value: string, img?: string, category?: string, baseRate?: number | string | null, rating?: number | null }[]>([]);
   const [showSuggestions, setShowSuggestions] = useState(false);
   const [suggestionQuery, setSuggestionQuery] = useState("");
   const [availableSuggestions, setAvailableSuggestions] = useState<any[]>([]);
+  const [hoveredSuggestion, setHoveredSuggestion] = useState<any | null>(null);
   const [myTalentProfile, setMyTalentProfile] = useState<any>(null);
+
+  // Dynamic real-time clock for past date & time guards
+  const now = new Date();
+  const todayISO = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+  const currentHHmm = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
 
   // --- REVIEW APPLICANTS & INTEREST STATES ---
   const [reviewEvent, setReviewEvent] = useState<CalendarEvent | null>(null);
@@ -145,8 +152,9 @@ export default function TalentCalendarPage() {
           type: "talent",
           value: user.name,
           talentProfileId: user.talentProfile?.id,
-          category: user.talentProfile?.category,
-          baseRate: user.talentProfile?.baseRate,
+          category: user.talentProfile?.category || "Verified Talent",
+          baseRate: user.talentProfile?.baseRate ?? null,
+          rating: user.talentProfile?.rating ?? 5.0,
           img: user.image || "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=50&q=80"
         }));
 
@@ -267,9 +275,21 @@ export default function TalentCalendarPage() {
   };
 
   const selectSuggestion = (suggestion: any) => {
-    setTags([...tags, { id: suggestion.id, type: suggestion.type === "talent" ? "direct" : "role", value: suggestion.value, img: suggestion.img }]);
+    setTags([
+      ...tags,
+      {
+        id: suggestion.id,
+        type: suggestion.type === "talent" ? "direct" : "role",
+        value: suggestion.value,
+        img: suggestion.img,
+        category: suggestion.category,
+        baseRate: suggestion.baseRate,
+        rating: suggestion.rating,
+      },
+    ]);
     setTagInput("");
     setShowSuggestions(false);
+    setHoveredSuggestion(null);
   };
 
   const handleAddTagKey = (e: React.KeyboardEvent) => {
@@ -446,6 +466,31 @@ export default function TalentCalendarPage() {
   };
 
   const submitEvent = async () => {
+    if (!formData.name.trim()) {
+      toast.error("Please enter an event designation.");
+      return;
+    }
+    if (!formData.startDate) {
+      toast.error("Please select an event start date.");
+      return;
+    }
+    if (formData.startDate < todayISO) {
+      toast.error("Event start date cannot be in the past.");
+      return;
+    }
+    if (formData.startDate === todayISO && formData.startTime && formData.startTime < currentHHmm) {
+      toast.error(`Event start time cannot be in the past (${formData.startTime}). Current time is ${currentHHmm}.`);
+      return;
+    }
+    if (formData.endDate && formData.endDate < formData.startDate) {
+      toast.error("Event end date cannot be earlier than start date.");
+      return;
+    }
+    if (formData.startDate === formData.endDate && formData.startTime && formData.endTime && formData.endTime <= formData.startTime) {
+      toast.error("Event end time must be after start time.");
+      return;
+    }
+
     setIsSubmitting(true);
     try {
       let res;
@@ -1000,22 +1045,22 @@ export default function TalentCalendarPage() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                     <div>
                       <label className="text-[9px] font-black uppercase tracking-widest text-carbon dark:text-white/60 block mb-1.5 ml-1">Start Date</label>
-                      <input name="startDate" value={formData.startDate} onChange={handleFormChange} type="date" className="w-full bg-black/[0.03] dark:bg-white/5 border border-black/10 dark:border-white/10 rounded-xl py-3 px-4 text-xs font-bold text-midnight dark:text-white focus:bg-white dark:focus:bg-white/10 focus:border-amber-400 dark:focus:border-amber-500 transition-all outline-none shadow-sm" />
+                      <input name="startDate" value={formData.startDate} min={todayISO} onChange={handleFormChange} type="date" className="w-full bg-black/[0.03] dark:bg-white/5 border border-black/10 dark:border-white/10 rounded-xl py-3 px-4 text-xs font-bold text-midnight dark:text-white focus:bg-white dark:focus:bg-white/10 focus:border-amber-400 dark:focus:border-amber-500 transition-all outline-none shadow-sm [color-scheme:light] dark:[color-scheme:dark]" />
                     </div>
                     <div>
                       <label className="text-[9px] font-black uppercase tracking-widest text-carbon dark:text-white/60 block mb-1.5 ml-1">Start Time</label>
-                      <input name="startTime" value={formData.startTime} onChange={handleFormChange} type="time" className="w-full bg-black/[0.03] dark:bg-white/5 border border-black/10 dark:border-white/10 rounded-xl py-3 px-4 text-xs font-bold text-midnight dark:text-white focus:bg-white dark:focus:bg-white/10 focus:border-amber-400 dark:focus:border-amber-500 transition-all outline-none shadow-sm" />
+                      <input name="startTime" value={formData.startTime} min={formData.startDate === todayISO ? currentHHmm : undefined} onChange={handleFormChange} type="time" className="w-full bg-black/[0.03] dark:bg-white/5 border border-black/10 dark:border-white/10 rounded-xl py-3 px-4 text-xs font-bold text-midnight dark:text-white focus:bg-white dark:focus:bg-white/10 focus:border-amber-400 dark:focus:border-amber-500 transition-all outline-none shadow-sm [color-scheme:light] dark:[color-scheme:dark]" />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                     <div>
                       <label className="text-[9px] font-black uppercase tracking-widest text-carbon dark:text-white/60 block mb-1.5 ml-1">End Date</label>
-                      <input name="endDate" value={formData.endDate} onChange={handleFormChange} type="date" className="w-full bg-black/[0.03] dark:bg-white/5 border border-black/10 dark:border-white/10 rounded-xl py-3 px-4 text-xs font-bold text-midnight dark:text-white focus:bg-white dark:focus:bg-white/10 focus:border-amber-400 dark:focus:border-amber-500 transition-all outline-none shadow-sm" />
+                      <input name="endDate" value={formData.endDate} min={formData.startDate || todayISO} onChange={handleFormChange} type="date" className="w-full bg-black/[0.03] dark:bg-white/5 border border-black/10 dark:border-white/10 rounded-xl py-3 px-4 text-xs font-bold text-midnight dark:text-white focus:bg-white dark:focus:bg-white/10 focus:border-amber-400 dark:focus:border-amber-500 transition-all outline-none shadow-sm [color-scheme:light] dark:[color-scheme:dark]" />
                     </div>
                     <div>
                       <label className="text-[9px] font-black uppercase tracking-widest text-carbon dark:text-white/60 block mb-1.5 ml-1">End Time</label>
-                      <input name="endTime" value={formData.endTime} onChange={handleFormChange} type="time" className="w-full bg-black/[0.03] dark:bg-white/5 border border-black/10 dark:border-white/10 rounded-xl py-3 px-4 text-xs font-bold text-midnight dark:text-white focus:bg-white dark:focus:bg-white/10 focus:border-amber-400 dark:focus:border-amber-500 transition-all outline-none shadow-sm" />
+                      <input name="endTime" value={formData.endTime} min={formData.startDate === formData.endDate && formData.startTime ? formData.startTime : undefined} onChange={handleFormChange} type="time" className="w-full bg-black/[0.03] dark:bg-white/5 border border-black/10 dark:border-white/10 rounded-xl py-3 px-4 text-xs font-bold text-midnight dark:text-white focus:bg-white dark:focus:bg-white/10 focus:border-amber-400 dark:focus:border-amber-500 transition-all outline-none shadow-sm [color-scheme:light] dark:[color-scheme:dark]" />
                     </div>
                   </div>
                 </div>
@@ -1042,21 +1087,47 @@ export default function TalentCalendarPage() {
 
                     <AnimatePresence>
                       {tags.map(tag => (
-                        <motion.span 
-                          key={tag.id}
-                          initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.8 }}
-                          className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[10px] font-black uppercase tracking-widest shadow-sm border ${
-                            tag.type === "role" ? "bg-amber-50 dark:bg-amber-500/10 text-amber-700 dark:text-amber-400 border-amber-200 dark:border-amber-500/20" : "bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-200 dark:border-emerald-500/20"
-                          }`}
-                        >
-                          {tag.type === "role" ? (
-                            <AtSign className="w-3 h-3 opacity-70" />
-                          ) : (
-                            <img src={tag.img || "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=50&q=80"} alt="" className="w-4 h-4 rounded-full object-cover border border-white dark:border-midnight" />
+                        <div key={tag.id} className="relative group inline-block">
+                          <motion.span 
+                            initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.8 }}
+                            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[10px] font-black uppercase tracking-widest shadow-sm border cursor-pointer ${
+                              tag.type === "role" ? "bg-amber-50 dark:bg-amber-500/10 text-amber-700 dark:text-amber-400 border-amber-200 dark:border-amber-500/20" : "bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-200 dark:border-emerald-500/20"
+                            }`}
+                          >
+                            {tag.type === "role" ? (
+                              <AtSign className="w-3 h-3 opacity-70" />
+                            ) : (
+                              <img src={tag.img || "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=50&q=80"} alt="" className="w-4 h-4 rounded-full object-cover border border-white dark:border-midnight" />
+                            )}
+                            {tag.value}
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                removeTag(tag.id);
+                              }}
+                              className="ml-1 hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-500/20 rounded-full p-0.5 transition-colors"
+                            >
+                              <X className="w-3 h-3" />
+                            </button>
+                          </motion.span>
+
+                          {/* Simplified Talent Mini-Profile Popover on Hover / Focus */}
+                          {tag.type === "direct" && (
+                            <div className="absolute bottom-full left-0 mb-2 hidden group-hover:block group-focus-within:block z-50 pointer-events-none">
+                              <TalentMiniProfileCard
+                                talent={{
+                                  id: tag.id,
+                                  name: tag.value,
+                                  image: tag.img,
+                                  category: tag.category,
+                                  baseRate: tag.baseRate,
+                                  rating: tag.rating,
+                                }}
+                              />
+                            </div>
                           )}
-                          {tag.value}
-                          <button onClick={() => removeTag(tag.id)} className="ml-1 hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-500/20 rounded-full p-0.5 transition-colors"><X className="w-3 h-3" /></button>
-                        </motion.span>
+                        </div>
                       ))}
                     </AnimatePresence>
                     
@@ -1069,35 +1140,55 @@ export default function TalentCalendarPage() {
                       
                       <AnimatePresence>
                         {showSuggestions && (
-                          <motion.div 
-                            initial={{ opacity: 0, y: 5 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 5 }}
-                            className="absolute top-full left-0 mt-2 w-72 bg-white dark:bg-midnight rounded-2xl shadow-[0_10px_40px_rgba(0,0,0,0.15)] border border-black/10 dark:border-white/10 overflow-hidden z-50 max-h-[240px] overflow-y-auto custom-scrollbar"
-                          >
-                            {filteredSuggestions.length > 0 ? (
-                              filteredSuggestions.map((sug, i) => (
-                                <div 
-                                  key={i} onClick={() => selectSuggestion(sug)}
-                                  className="px-4 py-3 flex items-center gap-3 hover:bg-black/5 dark:hover:bg-white/5 cursor-pointer transition-colors border-b border-black/5 dark:border-white/5 last:border-0"
-                                >
-                                  {sug.type === "talent" ? (
-                                    <img src={sug.img} className="w-7 h-7 rounded-full object-cover border border-black/10 dark:border-white/10 shrink-0" alt="" />
-                                  ) : (
-                                    <div className="w-7 h-7 rounded-full bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-600 dark:text-amber-400 font-bold text-xs shrink-0">@</div>
-                                  )}
-                                  <div className="min-w-0 flex-1">
-                                    <p className="text-xs font-black text-midnight dark:text-white truncate">
-                                      {sug.type === "role" ? `@${sug.value}` : sug.value}
-                                    </p>
-                                    <p className="text-[8px] font-black uppercase tracking-widest text-carbon/60 dark:text-white/50 truncate">
-                                      {sug.type === "talent" ? "Direct Booking" : `Open Role: ${sug.label || sug.category}`}
-                                    </p>
+                          <>
+                            <motion.div 
+                              initial={{ opacity: 0, y: 5 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 5 }}
+                              className="absolute top-full left-0 mt-2 w-72 bg-white dark:bg-midnight rounded-2xl shadow-[0_10px_40px_rgba(0,0,0,0.15)] border border-black/10 dark:border-white/10 overflow-hidden z-50 max-h-[240px] overflow-y-auto custom-scrollbar"
+                            >
+                              {filteredSuggestions.length > 0 ? (
+                                filteredSuggestions.map((sug, i) => (
+                                  <div 
+                                    key={i}
+                                    onClick={() => selectSuggestion(sug)}
+                                    onMouseEnter={() => sug.type === "talent" ? setHoveredSuggestion(sug) : setHoveredSuggestion(null)}
+                                    className="px-4 py-3 flex items-center gap-3 hover:bg-black/5 dark:hover:bg-white/5 cursor-pointer transition-colors border-b border-black/5 dark:border-white/5 last:border-0"
+                                  >
+                                    {sug.type === "talent" ? (
+                                      <img src={sug.img} className="w-7 h-7 rounded-full object-cover border border-black/10 dark:border-white/10 shrink-0" alt="" />
+                                    ) : (
+                                      <div className="w-7 h-7 rounded-full bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-600 dark:text-amber-400 font-bold text-xs shrink-0">@</div>
+                                    )}
+                                    <div className="min-w-0 flex-1">
+                                      <p className="text-xs font-black text-midnight dark:text-white truncate">
+                                        {sug.type === "role" ? `@${sug.value}` : sug.value}
+                                      </p>
+                                      <p className="text-[8px] font-black uppercase tracking-widest text-carbon/60 dark:text-white/50 truncate">
+                                        {sug.type === "talent" ? "Direct Booking" : `Open Role: ${sug.label || sug.category}`}
+                                      </p>
+                                    </div>
                                   </div>
-                                </div>
-                              ))
-                            ) : (
-                              <div className="p-4 text-center text-xs font-bold text-carbon dark:text-white/60">No matches found.</div>
+                                ))
+                              ) : (
+                                <div className="p-4 text-center text-xs font-bold text-carbon dark:text-white/60">No matches found.</div>
+                              )}
+                            </motion.div>
+
+                            {/* Autocomplete Hover Talent Mini-Profile Popover Preview */}
+                            {hoveredSuggestion && hoveredSuggestion.type === "talent" && (
+                              <div className="hidden sm:block absolute top-full left-[296px] mt-2 z-50 pointer-events-none">
+                                <TalentMiniProfileCard
+                                  talent={{
+                                    id: hoveredSuggestion.id,
+                                    name: hoveredSuggestion.value,
+                                    image: hoveredSuggestion.img,
+                                    category: hoveredSuggestion.category,
+                                    baseRate: hoveredSuggestion.baseRate,
+                                    rating: hoveredSuggestion.rating,
+                                  }}
+                                />
+                              </div>
                             )}
-                          </motion.div>
+                          </>
                         )}
                       </AnimatePresence>
                     </div>
