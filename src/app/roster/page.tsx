@@ -54,10 +54,10 @@ export default function RosterPage() {
     }
   ]);
   const [agencyVitals, setAgencyVitals] = useState<any[]>([
-    { label: "Elite Talents", value: "10 Talents", icon: <Globe className="w-4 h-4 text-blue-400" /> },
-    { label: "Overall Rating", value: "5.0 Rating", icon: <Award className="w-4 h-4 text-amber-400" /> },
-    { label: "Events Curated", value: "9 Events", icon: <Activity className="w-4 h-4 text-emerald-400" /> },
-    { label: "Fast Booking", value: "< 2 Hours", icon: <Zap className="w-4 h-4 text-purple-400" /> },
+    { label: "Elite Talents", value: "10 Talents", icon: <Globe className="w-4 h-4 text-gold" /> },
+    { label: "Overall Rating", value: "5.0 Rating", icon: <Award className="w-4 h-4 text-gold" /> },
+    { label: "Events Curated", value: "9 Events", icon: <Activity className="w-4 h-4 text-gold" /> },
+    { label: "Fast Booking", value: "< 2 Hours", icon: <Zap className="w-4 h-4 text-gold" /> },
   ]);
   
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -90,15 +90,15 @@ export default function RosterPage() {
         }
         if (vitalsRes && vitalsRes.length > 0) {
           const iconMap: Record<string, React.ReactNode> = {
-            talents: <Globe className="w-4 h-4 text-blue-400" />,
-            rating: <Award className="w-4 h-4 text-amber-400" />,
-            events: <Activity className="w-4 h-4 text-emerald-400" />,
-            speed: <Zap className="w-4 h-4 text-purple-400" />,
+            talents: <Globe className="w-4 h-4 text-gold" />,
+            rating: <Award className="w-4 h-4 text-gold" />,
+            events: <Activity className="w-4 h-4 text-gold" />,
+            speed: <Zap className="w-4 h-4 text-gold" />,
           };
           setAgencyVitals(vitalsRes.map((v: any) => ({
             label: v.label,
             value: v.value,
-            icon: iconMap[v.key] || <Zap className="w-4 h-4 text-purple-400" />
+            icon: iconMap[v.key] || <Zap className="w-4 h-4 text-gold" />
           })));
         }
       } catch (err) {
@@ -272,7 +272,7 @@ export default function RosterPage() {
                     <Image src={talent.image} alt={talent.name} fill className="object-cover transition-transform duration-[2000ms] group-hover:scale-110" />
                     
                     <div className="absolute bottom-6 sm:bottom-10 left-6 sm:left-10 z-30">
-                       <p className="text-amber-400 text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] mb-1.5 sm:mb-2">Top Performer No. {i+1}</p>
+                       <p className="text-gold text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] mb-1.5 sm:mb-2">Top Performer No. {i+1}</p>
                        <h2 className="text-white text-3xl sm:text-5xl font-black tracking-tighter leading-none">{talent.name}</h2>
                        <div className="mt-3 sm:mt-4 flex gap-3 sm:gap-4 items-center">
                           <div className="h-px w-8 sm:w-12 bg-white/30" />
@@ -300,8 +300,8 @@ export default function RosterPage() {
                 <div>
                   <h3 className="text-[10px] sm:text-xs font-black uppercase tracking-[0.2em] text-midnight/40 mb-1">Agency Pulse</h3>
                   <div className="flex items-center gap-2">
-                    <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                    <span className="text-[9px] sm:text-[10px] font-black uppercase text-emerald-600">Live Metrics</span>
+                    <div className="w-2 h-2 rounded-full bg-gold animate-pulse" />
+                    <span className="text-[9px] sm:text-[10px] font-black uppercase text-gold">Live Metrics</span>
                   </div>
                 </div>
                 <Users className="w-5 h-5 sm:w-6 sm:h-6 text-midnight/20 hidden sm:block" />
@@ -348,7 +348,7 @@ export default function RosterPage() {
               <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,#ffffff08,transparent)]" />
               <div className="relative z-10 flex justify-between items-center mb-6">
                  <div className="flex items-center gap-2">
-                    <Trophy className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-amber-400" />
+                    <Trophy className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gold" />
                     <span className="text-[9px] sm:text-[10px] font-black uppercase tracking-[0.2em] text-white/50">Current Rankings</span>
                  </div>
                  <Link href="/hall-of-fame" className="text-[9px] sm:text-[10px] font-black uppercase text-white/30 hover:text-white transition-colors">View All</Link>
@@ -381,7 +381,7 @@ export default function RosterPage() {
                       </div>
                     </div>
                     <div className="text-right">
-                      <p className="text-xs sm:text-sm font-black text-transparent bg-clip-text bg-gradient-to-r from-amber-200 to-orange-400">{leader.score}</p>
+                      <p className="text-xs sm:text-sm font-black text-transparent bg-clip-text text-gold">{leader.score}</p>
                       <p className="text-[7px] sm:text-[8px] font-black text-white/30 uppercase">PTS</p>
                     </div>
                   </div>
@@ -425,7 +425,7 @@ export default function RosterPage() {
                       {currentEvent.tag}
                     </div>
                     <div className="flex items-center gap-1.5 text-white/70">
-                      <CalendarDays className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-amber-300" />
+                      <CalendarDays className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-gold" />
                       <span className="text-[9px] sm:text-[10px] font-bold uppercase tracking-widest">{currentEvent.date}</span>
                     </div>
                     {currentEvent.location && (
@@ -460,8 +460,8 @@ export default function RosterPage() {
                         )}
                       </span>
                       {currentEvent.hasDeliverable && (
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-[8px] font-bold text-emerald-300 uppercase tracking-wider shrink-0">
-                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-gold-tint border border-gold-border text-[8px] font-bold text-gold uppercase tracking-wider shrink-0">
+                          <span className="w-1.5 h-1.5 rounded-full bg-gold animate-pulse" />
                           Verified Deliverable
                         </span>
                       )}
@@ -580,14 +580,14 @@ export default function RosterPage() {
             </span>
             {dateRange?.from && (
               <span className="inline-flex items-center gap-2 text-[10px] font-black uppercase tracking-widest px-3.5 py-1.5 rounded-full bg-midnight dark:bg-white text-white dark:text-midnight shadow-sm border border-black/10 dark:border-white/10">
-                <CalendarDays className="w-3.5 h-3.5 text-amber-400 dark:text-amber-500 shrink-0" />
+                <CalendarDays className="w-3.5 h-3.5 text-gold dark:text-gold shrink-0" />
                 <span>
                   {format(dateRange.from, "MMM d")}
                   {dateRange.to ? ` - ${format(dateRange.to, "MMM d")}` : ""}
                 </span>
                 <button 
                   onClick={() => setDateRange(undefined)} 
-                  className="hover:text-amber-400 dark:hover:text-amber-600 transition-colors ml-0.5 p-0.5 text-xs font-bold leading-none cursor-pointer"
+                  className="hover:text-gold dark:hover:text-gold transition-colors ml-0.5 p-0.5 text-xs font-bold leading-none cursor-pointer"
                   aria-label="Clear date filter"
                 >
                   ✕

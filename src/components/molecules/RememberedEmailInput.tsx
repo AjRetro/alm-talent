@@ -124,24 +124,24 @@ export default function RememberedEmailInput({
     }
   };
 
-  // Helper to determine role badge styling
+  // Helper to determine role badge styling within our 4-color luxury system
   const getRoleBadge = (email: string, roleHint?: string) => {
     const raw = (roleHint || "").toUpperCase();
     const cleanEmail = email.toLowerCase();
 
     if (raw === "CEO" || cleanEmail.startsWith("ceo")) {
-      return { label: "CEO", class: "bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/20" };
+      return { label: "EXECUTIVE", class: "bg-charcoal text-white border-charcoal" };
     }
     if (raw === "FINANCE_ADMIN" || raw === "FINANCE" || cleanEmail.startsWith("finance")) {
-      return { label: "FINANCE", class: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20" };
+      return { label: "FINANCE", class: "bg-gold-tint text-charcoal border-gold-border font-bold" };
     }
     if (raw === "COMMS_ADMIN" || raw === "COMMS" || cleanEmail.startsWith("comms")) {
-      return { label: "COMMS", class: "bg-teal-500/10 text-teal-600 dark:text-teal-400 border-teal-500/20" };
+      return { label: "COMMS", class: "bg-[#FAF8F5] text-charcoal border-stone font-bold" };
     }
     if (raw === "TALENT" || cleanEmail.startsWith("talent")) {
-      return { label: "TALENT", class: "bg-violet-500/10 text-violet-600 dark:text-violet-400 border-violet-500/20" };
+      return { label: "TALENT", class: "bg-gold-tint text-charcoal border-gold-border font-bold" };
     }
-    return { label: "CLIENT", class: "bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20" };
+    return { label: "CLIENT", class: "bg-[#FAF8F5] text-charcoal-muted border-stone font-bold" };
   };
 
   return (
@@ -208,18 +208,18 @@ export default function RememberedEmailInput({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -6, scale: 0.98 }}
             transition={{ duration: 0.15, ease: "easeOut" }}
-            className="absolute left-0 right-0 top-[calc(100%+6px)] z-50 bg-white/95 dark:bg-midnight/95 backdrop-blur-xl border border-chrome/80 dark:border-white/10 rounded-2xl shadow-[0_16px_36px_-6px_rgba(0,0,0,0.18)] dark:shadow-[0_20px_40px_rgba(0,0,0,0.4)] overflow-hidden py-1.5"
+            className="absolute left-0 right-0 top-[calc(100%+6px)] z-50 bg-white dark:bg-[#1C1B1A] backdrop-blur-xl border border-stone rounded-2xl shadow-[0_16px_36px_-6px_rgba(20,20,19,0.12)] overflow-hidden py-1.5"
           >
-            <div className="px-3.5 py-1.5 flex items-center justify-between border-b border-chrome/40 dark:border-white/5 mb-1">
-              <span className="text-[9px] font-black uppercase tracking-wider text-carbon/60 dark:text-white/40 flex items-center gap-1.5">
-                <Clock className="w-2.5 h-2.5 text-blue-500" /> Saved Accounts
+            <div className="px-3.5 py-1.5 flex items-center justify-between border-b border-stone-muted mb-1">
+              <span className="text-[9px] font-bold uppercase tracking-wider text-charcoal-muted flex items-center gap-1.5">
+                <Clock className="w-2.5 h-2.5 text-gold" /> Saved Accounts
               </span>
-              <span className="text-[9px] font-medium text-nickel dark:text-white/40">
+              <span className="text-[9px] font-medium text-charcoal-muted">
                 1-tap auto-fill
               </span>
             </div>
 
-            <div className="max-h-60 overflow-y-auto divide-y divide-chrome/20 dark:divide-white/5">
+            <div className="max-h-60 overflow-y-auto divide-y divide-stone-muted">
               {filteredAccounts.map((account, index) => {
                 const isHighlighted = highlightedIndex === index;
                 const badge = getRoleBadge(account.email, account.roleHint);
@@ -233,23 +233,23 @@ export default function RememberedEmailInput({
                     onClick={() => handleSelect(account)}
                     className={`flex items-center justify-between px-3.5 py-2.5 min-h-[44px] cursor-pointer transition-colors group select-none ${
                       isHighlighted
-                        ? "bg-frost dark:bg-white/10 text-midnight dark:text-frost font-bold"
-                        : "bg-transparent hover:bg-frost/60 dark:hover:bg-white/5 text-midnight/90 dark:text-white/90"
+                        ? "bg-gold-tint/40 text-charcoal dark:text-frost font-bold"
+                        : "bg-transparent hover:bg-gold-tint/20 text-charcoal dark:text-frost"
                     }`}
                   >
                     <div className="flex items-center gap-2.5 min-w-0 pr-2">
-                      <div className="w-7 h-7 rounded-full bg-midnight/5 dark:bg-white/10 border border-black/5 dark:border-white/10 flex items-center justify-center text-carbon dark:text-white shrink-0 group-hover:scale-105 transition-transform">
+                      <div className="w-7 h-7 rounded-full bg-gold-tint border border-gold-border flex items-center justify-center text-charcoal shrink-0 group-hover:scale-105 transition-transform">
                         <User className="w-3.5 h-3.5" />
                       </div>
                       <div className="min-w-0">
                         <div className="text-xs font-semibold truncate leading-tight flex items-center gap-2">
                           <span className="truncate">{account.email}</span>
-                          <span className={`text-[8px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded border shrink-0 ${badge.class}`}>
+                          <span className={`text-[8px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded border shrink-0 ${badge.class}`}>
                             {badge.label}
                           </span>
                         </div>
                         {account.displayName && (
-                          <p className="text-[10px] text-nickel dark:text-white/50 truncate leading-tight mt-0.5 font-normal">
+                          <p className="text-[10px] text-charcoal-muted truncate leading-tight mt-0.5 font-normal">
                             {account.displayName}
                           </p>
                         )}
@@ -270,7 +270,7 @@ export default function RememberedEmailInput({
                           setIsOpen(false);
                         }
                       }}
-                      className="w-6 h-6 rounded-full flex items-center justify-center text-nickel hover:text-rose-500 hover:bg-rose-500/10 dark:hover:bg-rose-500/20 transition-all shrink-0 ml-2"
+                      className="w-6 h-6 rounded-full flex items-center justify-center text-charcoal-muted hover:text-terracotta hover:bg-terracotta-tint transition-all shrink-0 ml-2"
                     >
                       <X className="w-3.5 h-3.5" />
                     </button>

@@ -286,7 +286,7 @@ export default function ClientAuthPage() {
 
         <div className="w-full lg:w-7/12 flex flex-col relative min-h-screen">
           {/* 1. ZERO-LAG STATIC MOBILE BACKGROUND (Optimized for Mobile Performance) */}
-          <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none lg:hidden bg-gradient-to-b from-[#f8fafc] via-[#f1f5f9] to-[#e2e8f0] dark:from-[#09090b] dark:to-[#121215]">
+          <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none lg:hidden bg-gradient-to-b from-[#FAF8F5] via-[#F4F1EA] to-[#E6E1D6] dark:from-[#141413] dark:to-[#1C1B1A]">
             <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(255,255,255,0.85)_0%,transparent_70%)] dark:bg-[radial-gradient(ellipse_at_top,rgba(255,255,255,0.03)_0%,transparent_70%)]" />
           </div>
 
@@ -469,7 +469,7 @@ export default function ClientAuthPage() {
                             animate={{ opacity: 1, y: 0 }}
                             className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-900 text-white text-[10px] font-bold tracking-wider uppercase mb-2.5 shadow-sm"
                           >
-                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                            <span className="w-1.5 h-1.5 rounded-full bg-gold animate-pulse" />
                             Operations Portal Sign In
                           </motion.div>
                         )}
@@ -606,7 +606,7 @@ export default function ClientAuthPage() {
                           <div className="pt-2 space-y-3">
                             {/* Disclosure Notice Banner */}
                             <div className="p-3.5 rounded-2xl bg-midnight/5 dark:bg-white/5 border border-black/5 dark:border-white/10 flex items-start gap-3">
-                              <div className="w-7 h-7 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
+                              <div className="w-7 h-7 rounded-xl bg-gold-tint text-gold border border-gold-border flex items-center justify-center shrink-0 mt-0.5">
                                 <ShieldCheck size={15} />
                               </div>
                               <div className="text-[11px] leading-relaxed text-carbon dark:text-chrome font-medium">
@@ -624,7 +624,7 @@ export default function ClientAuthPage() {
                                   id="agreementAccepted"
                                   checked={agreementChecked}
                                   onChange={(e) => setAgreementChecked(e.target.checked)}
-                                  className="mt-0.5 w-4 h-4 rounded border-chrome dark:border-white/20 text-midnight dark:text-frost focus:ring-emerald-500 transition cursor-pointer accent-midnight dark:accent-frost shrink-0"
+                                  className="mt-0.5 w-4 h-4 rounded border-chrome dark:border-white/20 text-midnight dark:text-frost focus:ring-gold transition cursor-pointer accent-midnight dark:accent-frost shrink-0"
                                   required
                                 />
                                 <span className="text-xs text-carbon dark:text-chrome font-medium leading-snug">
@@ -635,7 +635,7 @@ export default function ClientAuthPage() {
                                       setLegalModalTab("terms");
                                       setLegalModalOpen(true);
                                     }}
-                                    className="font-bold text-midnight dark:text-frost underline hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
+                                    className="font-bold text-midnight dark:text-frost underline hover:text-gold transition-colors"
                                   >
                                     Terms of Service
                                   </button>
@@ -646,7 +646,7 @@ export default function ClientAuthPage() {
                                       setLegalModalTab("privacy");
                                       setLegalModalOpen(true);
                                     }}
-                                    className="font-bold text-midnight dark:text-frost underline hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
+                                    className="font-bold text-midnight dark:text-frost underline hover:text-gold transition-colors"
                                   >
                                     Privacy Policy
                                   </button>
@@ -657,7 +657,7 @@ export default function ClientAuthPage() {
                                       setLegalModalTab("disclosure");
                                       setLegalModalOpen(true);
                                     }}
-                                    className="font-bold text-midnight dark:text-frost underline hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
+                                    className="font-bold text-midnight dark:text-frost underline hover:text-gold transition-colors"
                                   >
                                     Booking Disclosure
                                   </button>

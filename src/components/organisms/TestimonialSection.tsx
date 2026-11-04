@@ -94,7 +94,7 @@ export default function TestimonialSection({ initialItems }: { initialItems?: Te
             >
               <div className="flex items-center gap-1 mb-6">
                 {[1, 2, 3, 4, 5].map((star) => (
-                  <Star key={star} className="w-4 h-4 text-yellow-400 fill-current" />
+                  <Star key={star} className="w-4 h-4 text-gold fill-gold fill-current" />
                 ))}
               </div>
               

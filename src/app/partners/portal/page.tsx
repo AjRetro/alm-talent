@@ -17,16 +17,16 @@ import { uploadSingleImage } from "@/lib/upload-engine";
 import { toast } from "sonner";
 
 const STATUS_CONFIG: Record<string, { label: string; color: string; bg: string; icon: any }> = {
-  SUBMITTED:    { label: "Submitted",    color: "text-amber-400",   bg: "bg-amber-400/10 border-amber-400/20",  icon: Clock },
-  UNDER_REVIEW: { label: "Under Review", color: "text-sky-400",     bg: "bg-sky-400/10 border-sky-400/20",      icon: MessageSquare },
-  ACCEPTED:     { label: "Accepted",     color: "text-emerald-400", bg: "bg-emerald-400/10 border-emerald-400/20", icon: BadgeCheck },
-  REJECTED:     { label: "Rejected",     color: "text-rose-400",    bg: "bg-rose-400/10 border-rose-400/20",    icon: XCircle },
+  SUBMITTED:    { label: "Submitted",    color: "text-charcoal", bg: "bg-stone/30 border-stone",  icon: Clock },
+  UNDER_REVIEW: { label: "Under Review", color: "text-gold",     bg: "bg-gold-tint border-gold-border",      icon: MessageSquare },
+  ACCEPTED:     { label: "Accepted",     color: "text-gold", bg: "bg-gold-tint border-gold-border", icon: BadgeCheck },
+  REJECTED:     { label: "Rejected",     color: "text-terracotta", bg: "bg-terracotta-tint border-terracotta-border",    icon: XCircle },
 };
 
 const whatHappensNext = [
-  { icon: Clock,         title: "Proposal Under Review",      desc: "Our team will review your inquiry within 1-2 business days.", color: "text-amber-400",   bg: "bg-amber-400/10 border-amber-400/20",     step: "SUBMITTED" },
-  { icon: MessageSquare, title: "Channel Being Opened",       desc: "An admin will personally open your private conversation soon.", color: "text-sky-400",     bg: "bg-sky-400/10 border-sky-400/20",         step: "UNDER_REVIEW" },
-  { icon: BadgeCheck,    title: "Negotiate & Close",          desc: "Discuss details and terms directly with the ALM team here.", color: "text-emerald-400", bg: "bg-emerald-400/10 border-emerald-400/20", step: "ACCEPTED" },
+  { icon: Clock,         title: "Proposal Under Review",      desc: "Our team will review your inquiry within 1-2 business days.", color: "text-charcoal", bg: "bg-stone/30 border-stone",     step: "SUBMITTED" },
+  { icon: MessageSquare, title: "Channel Being Opened",       desc: "An admin will personally open your private conversation soon.", color: "text-gold",     bg: "bg-gold-tint border-gold-border",         step: "UNDER_REVIEW" },
+  { icon: BadgeCheck,    title: "Negotiate & Close",          desc: "Discuss details and terms directly with the ALM team here.", color: "text-gold", bg: "bg-gold-tint border-gold-border", step: "ACCEPTED" },
 ];
 
 function FileAttachment({ fileUrl, fileName, isMe }: { fileUrl: string; fileName?: string; isMe: boolean }) {
@@ -57,8 +57,8 @@ function FileAttachment({ fileUrl, fileName, isMe }: { fileUrl: string; fileName
           : "bg-white/10 border-white/20 hover:bg-white/20"
       }`}
     >
-      <div className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${isPdf ? "bg-rose-400/20" : "bg-blue-400/20"}`}>
-        <FileText className={`w-3.5 h-3.5 ${isPdf ? "text-rose-400" : "text-blue-400"}`} />
+      <div className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${isPdf ? "bg-terracotta-tint" : "bg-stone/30"}`}>
+        <FileText className={`w-3.5 h-3.5 ${isPdf ? "text-terracotta" : "text-charcoal"}`} />
       </div>
       <div className="min-w-0">
         <p className={`text-[11px] font-bold truncate max-w-[160px] ${isMe ? "text-midnight" : "text-white"}`}>{displayName}</p>
@@ -175,7 +175,7 @@ export default function PartnerPortalPage() {
                 <ArrowLeft className="w-3.5 h-3.5" /> Back
               </a>
               <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-white/20 bg-white/10 backdrop-blur-md mb-5">
-                <Handshake className="w-3.5 h-3.5 text-emerald-400" />
+                <Handshake className="w-3.5 h-3.5 text-gold" />
                 <span className="text-[9px] font-black uppercase tracking-widest text-white">Partner Portal</span>
               </div>
               <h1 className="text-3xl sm:text-4xl font-black tracking-tighter text-white leading-tight mb-2">Your Partnership</h1>
@@ -250,17 +250,17 @@ export default function PartnerPortalPage() {
                 <p className="text-sm text-white/40 max-w-xs leading-relaxed">
                   Once our team reviews your proposal, we will open a private communication channel here so you can talk directly with the ALM team.
                 </p>
-                <div className="flex items-center gap-2 px-4 py-2 bg-amber-400/10 border border-amber-400/20 rounded-full mt-2">
-                  <Clock className="w-3.5 h-3.5 text-amber-400" />
-                  <span className="text-[10px] font-black uppercase tracking-widest text-amber-400">Awaiting Review</span>
+                <div className="flex items-center gap-2 px-4 py-2 bg-gold-tint border border-gold-border rounded-full mt-2">
+                  <Clock className="w-3.5 h-3.5 text-gold" />
+                  <span className="text-[10px] font-black uppercase tracking-widest text-gold">Awaiting Review</span>
                 </div>
               </div>
             ) : (
               <div className="flex flex-col h-full">
                 {/* Chat Header */}
                 <div className="px-6 sm:px-8 py-5 border-b border-white/10 flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-xl bg-emerald-400/10 border border-emerald-400/20 flex items-center justify-center">
-                    <MessageSquare className="w-4 h-4 text-emerald-400" />
+                  <div className="w-9 h-9 rounded-xl bg-gold-tint border border-gold-border flex items-center justify-center">
+                    <MessageSquare className="w-4 h-4 text-gold" />
                   </div>
                   <div>
                     <h3 className="text-sm font-black text-white">ALM Partnership Team</h3>
@@ -280,12 +280,12 @@ export default function PartnerPortalPage() {
                     return (
                       <div key={msg.id} className={`flex items-end gap-2 ${isMe ? "justify-end" : "justify-start"}`}>
                         {!isMe && (
-                          <div className="w-7 h-7 rounded-full bg-sky-400/20 border border-sky-400/30 flex items-center justify-center shrink-0 text-[9px] font-black text-sky-400">
+                          <div className="w-7 h-7 rounded-full bg-gold-tint border border-gold-border text-gold flex items-center justify-center shrink-0 text-[9px] font-black text-gold">
                             {msg.sender?.name?.[0] || "A"}
                           </div>
                         )}
                         <div className={`max-w-[70%] px-4 py-3 rounded-2xl text-sm font-medium leading-relaxed ${isMe ? "bg-white text-midnight rounded-br-sm" : "bg-white/10 text-white rounded-bl-sm"}`}>
-                          {!isMe && <p className="text-[9px] font-black text-sky-400 mb-1 uppercase tracking-widest">{msg.sender?.name || "ALM Team"}</p>}
+                          {!isMe && <p className="text-[9px] font-black text-gold mb-1 uppercase tracking-widest">{msg.sender?.name || "ALM Team"}</p>}
                           {msg.text && <p>{msg.text}</p>}
                           {msg.fileUrl && <FileAttachment fileUrl={msg.fileUrl} fileName={msg.fileName} isMe={isMe} />}
                           <p className={`text-[9px] mt-1.5 ${isMe ? "text-midnight/40" : "text-white/30"}`}>
@@ -307,10 +307,10 @@ export default function PartnerPortalPage() {
                       exit={{ opacity: 0, y: 8 }}
                       className="mx-4 sm:mx-6 mb-2 flex items-center gap-3 p-3 bg-white/10 rounded-2xl border border-white/20"
                     >
-                      <div className="w-8 h-8 rounded-lg bg-blue-400/20 flex items-center justify-center shrink-0">
+                      <div className="w-8 h-8 rounded-lg bg-stone/30 flex items-center justify-center shrink-0">
                         {/\.(jpg|jpeg|png|gif|webp)$/i.test(pendingFile.url) 
-                          ? <ImageIcon className="w-4 h-4 text-blue-400" />
-                          : <FileText className="w-4 h-4 text-blue-400" />
+                          ? <ImageIcon className="w-4 h-4 text-charcoal" />
+                          : <FileText className="w-4 h-4 text-charcoal" />
                         }
                       </div>
                       <p className="text-xs font-bold text-white flex-1 truncate">{pendingFile.name}</p>

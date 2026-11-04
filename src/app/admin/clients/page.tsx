@@ -307,13 +307,13 @@ export default function AdminClientsPage() {
         title="Client Roster"
         breadcrumb="Client Partnerships"
         badge={
-          <span className="px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">
+          <span className="px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-gold-tint text-gold border border-gold-border">
             {dbClients.length} Accounts
           </span>
         }
-        gradientFrom="from-amber-500"
-        gradientTo="to-orange-600"
-        shadowColor="shadow-amber-500/20"
+        gradientFrom="from-charcoal"
+        gradientTo="to-charcoal"
+        shadowColor="shadow-gold/10"
         actionButtons={
           <div className="flex flex-wrap items-center gap-2.5 w-full sm:w-auto">
             <button
@@ -321,7 +321,7 @@ export default function AdminClientsPage() {
               className="flex-1 sm:flex-none min-h-[44px] px-4 py-3 rounded-xl bg-white dark:bg-midnight/60 border border-black/10 dark:border-white/10 text-midnight dark:text-white text-[10px] font-black uppercase tracking-widest hover:bg-black/5 dark:hover:bg-white/5 transition-all flex items-center justify-center gap-2 shadow-sm"
               title="Export Clients to CSV"
             >
-              <Download className="w-4 h-4 text-amber-500" />
+              <Download className="w-4 h-4 text-gold" />
               <span>Export CSV</span>
             </button>
             <button 
@@ -354,7 +354,7 @@ export default function AdminClientsPage() {
           sortValue={sortBy}
           sortDir={sortDir as any}
           onSortChange={(v, d) => { setSortBy(v); setSortDir(d); }}
-          accentClass="focus:ring-amber-500/20 focus:border-amber-300"
+          accentClass="focus:ring-gold/20 focus:border-gold-border"
         />
       </motion.div>
 
@@ -364,7 +364,7 @@ export default function AdminClientsPage() {
       <motion.div variants={item} className="bg-white/90 dark:bg-midnight/60 backdrop-blur-xl rounded-[1.5rem] sm:rounded-[2rem] border border-black/10 dark:border-white/5 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none overflow-hidden relative min-h-[400px]">
         {isLoading && (
           <div className="absolute inset-0 bg-white/60 dark:bg-midnight/80 backdrop-blur-sm z-20 flex items-center justify-center rounded-[1.5rem] sm:rounded-[2rem]">
-            <Loader2 className="w-8 h-8 text-amber-500 animate-spin" />
+            <Loader2 className="w-8 h-8 text-gold animate-spin" />
           </div>
         )}
 
@@ -386,7 +386,7 @@ export default function AdminClientsPage() {
                   </div>
                   <div className="min-w-0">
                     <p className="text-sm font-black text-midnight dark:text-white truncate">{client.orgType}</p>
-                    <p className="text-[10px] font-bold text-amber-500 uppercase tracking-widest mt-0.5 truncate">{client.contact}</p>
+                    <p className="text-[10px] font-bold text-gold uppercase tracking-widest mt-0.5 truncate">{client.contact}</p>
                     <p className="text-[10px] text-carbon/60 dark:text-white/50 truncate">{client.email}</p>
                   </div>
                 </div>
@@ -404,19 +404,19 @@ export default function AdminClientsPage() {
               <div className="grid grid-cols-3 gap-2 pt-2 border-t border-black/5 dark:border-white/5">
                 <button 
                   onClick={() => handleOpenEdit(client)} 
-                  className="min-h-[44px] py-2.5 px-2.5 rounded-xl bg-blue-50 dark:bg-blue-950/30 text-blue-600 dark:text-blue-400 border border-blue-200 dark:border-blue-800/40 text-[9px] font-black uppercase tracking-wider flex items-center justify-center gap-1.5 active:scale-95 transition-all shadow-sm"
+                  className="min-h-[44px] py-2.5 px-2.5 rounded-xl bg-surface text-charcoal border border-stone text-[9px] font-black uppercase tracking-wider flex items-center justify-center gap-1.5 active:scale-95 transition-all shadow-sm"
                 >
                   <Pencil className="w-3.5 h-3.5" /> Edit
                 </button>
                 <button 
                   onClick={() => handleToggleSuspend(client)} 
-                  className="min-h-[44px] py-2.5 px-2.5 rounded-xl bg-amber-50 dark:bg-amber-950/30 text-amber-600 dark:text-amber-400 border border-amber-200 dark:border-amber-800/40 text-[9px] font-black uppercase tracking-wider flex items-center justify-center gap-1.5 active:scale-95 transition-all shadow-sm"
+                  className="min-h-[44px] py-2.5 px-2.5 rounded-xl bg-gold-tint text-gold border border-gold-border text-[9px] font-black uppercase tracking-wider flex items-center justify-center gap-1.5 active:scale-95 transition-all shadow-sm"
                 >
                   <Ban className="w-3.5 h-3.5" /> {client.status === 'Active' ? "Suspend" : "Activate"}
                 </button>
                 <button 
                   onClick={() => handleDelete(client)} 
-                  className="min-h-[44px] py-2.5 px-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/30 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-800/40 text-[9px] font-black uppercase tracking-wider flex items-center justify-center gap-1.5 active:scale-95 transition-all shadow-sm"
+                  className="min-h-[44px] py-2.5 px-2.5 rounded-xl bg-terracotta-tint text-terracotta border border-terracotta-border text-[9px] font-black uppercase tracking-wider flex items-center justify-center gap-1.5 active:scale-95 transition-all shadow-sm"
                 >
                   <Trash2 className="w-3.5 h-3.5" /> Delete
                 </button>
@@ -452,7 +452,7 @@ export default function AdminClientsPage() {
                         )}
                       </div>
                       <div className="min-w-0 flex-1">
-                        <p className="text-sm font-black text-midnight dark:text-white group-hover:text-amber-600 transition-colors truncate">{client.orgType}</p>
+                        <p className="text-sm font-black text-midnight dark:text-white group-hover:text-gold transition-colors truncate">{client.orgType}</p>
                       </div>
                     </div>
                   </td>
@@ -478,13 +478,13 @@ export default function AdminClientsPage() {
                   {/* HOVER ACTIONS */}
                   <td className="px-8 py-4">
                     <div className="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                      <button onClick={() => handleOpenEdit(client)} className="w-8 h-8 rounded-lg bg-white dark:bg-midnight/40 border border-black/10 dark:border-white/5 text-blue-600 flex items-center justify-center hover:bg-blue-50 hover:border-blue-200 transition-all shadow-sm dark:shadow-none" title="Edit Profile">
+                      <button onClick={() => handleOpenEdit(client)} className="w-8 h-8 rounded-lg bg-surface border border-stone text-charcoal flex items-center justify-center hover:bg-stone/20 transition-all shadow-sm dark:shadow-none" title="Edit Profile">
                         <Pencil className="w-3.5 h-3.5" />
                       </button>
-                      <button onClick={() => handleToggleSuspend(client)} className="w-8 h-8 rounded-lg bg-white dark:bg-midnight/40 border border-black/10 dark:border-white/5 text-amber-600 flex items-center justify-center hover:bg-amber-50 hover:border-amber-200 transition-all shadow-sm dark:shadow-none" title={client.status === 'Active' ? "Suspend Account" : "Reactivate"}>
+                      <button onClick={() => handleToggleSuspend(client)} className="w-8 h-8 rounded-lg bg-surface border border-stone text-gold flex items-center justify-center hover:bg-gold-tint hover:border-gold-border transition-all shadow-sm dark:shadow-none" title={client.status === 'Active' ? "Suspend Account" : "Reactivate"}>
                         <Ban className="w-3.5 h-3.5" />
                       </button>
-                      <button onClick={() => handleDelete(client)} className="w-8 h-8 rounded-lg bg-white dark:bg-midnight/40 border border-black/10 dark:border-white/5 text-rose-600 flex items-center justify-center hover:bg-rose-50 hover:border-rose-200 transition-all shadow-sm dark:shadow-none" title="Delete Account">
+                      <button onClick={() => handleDelete(client)} className="w-8 h-8 rounded-lg bg-surface border border-stone text-terracotta flex items-center justify-center hover:bg-terracotta-tint hover:border-terracotta-border transition-all shadow-sm dark:shadow-none" title="Delete Account">
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
                     </div>
@@ -510,7 +510,7 @@ export default function AdminClientsPage() {
           <div className="p-12 text-center">
             <div className="w-16 h-16 bg-black/5 dark:bg-white/5 rounded-full flex items-center justify-center mx-auto mb-4">
               {fetchError ? (
-                <AlertCircle className="w-6 h-6 text-rose-500" />
+                <AlertCircle className="w-6 h-6 text-terracotta" />
               ) : (
                 <Building2 className="w-6 h-6 text-carbon dark:text-white/60" />
               )}
@@ -553,7 +553,7 @@ export default function AdminClientsPage() {
             >
               <div className="p-8 bg-gradient-to-br from-[#f8fafc] to-white border-b border-black/5 dark:border-white/5 flex justify-between items-start shrink-0">
                 <div>
-                  <span className={`${editingId ? 'bg-amber-50 text-amber-600 border-amber-200' : 'bg-blue-50 text-blue-600 border-blue-100'} px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest mb-3 inline-flex items-center gap-1.5 shadow-sm dark:shadow-none border`}>
+                  <span className={`${editingId ? 'bg-stone/30 text-charcoal border-stone' : 'bg-gold-tint text-gold border-gold-border'} px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest mb-3 inline-flex items-center gap-1.5 shadow-sm dark:shadow-none border`}>
                     {editingId ? <Pencil className="w-3 h-3" /> : <Sparkles className="w-3 h-3" />}
                     {editingId ? "Edit Client" : "Partner Access"}
                   </span>
@@ -573,27 +573,27 @@ export default function AdminClientsPage() {
                   <div className="grid grid-cols-12 gap-3">
                     <div className="col-span-5">
                       <label className="block text-[10px] font-bold text-carbon dark:text-white/60 uppercase tracking-wider mb-2">First Name</label>
-                      <input name="firstName" value={formData.firstName} onChange={handleFormChange} required className="w-full bg-black/5 border border-transparent rounded-xl p-3 text-sm font-bold text-midnight dark:text-white focus:bg-white dark:focus:bg-midnight/60 focus:border-blue-200 focus:ring-4 focus:ring-blue-500/10 transition-all outline-none" />
+                      <input name="firstName" value={formData.firstName} onChange={handleFormChange} required className="w-full bg-black/5 border border-transparent rounded-xl p-3 text-sm font-bold text-midnight dark:text-white focus:bg-white dark:focus:bg-midnight/60 focus:border-gold focus:ring-4 focus:ring-gold/10 transition-all outline-none" />
                     </div>
                     <div className="col-span-2">
                       <label className="block text-[10px] font-bold text-carbon dark:text-white/60 uppercase tracking-wider mb-2">M.I.</label>
-                      <input name="middleName" value={formData.middleName} onChange={handleFormChange} maxLength={2} className="w-full bg-black/5 border border-transparent rounded-xl p-3 text-sm font-bold text-midnight dark:text-white text-center focus:bg-white dark:focus:bg-midnight/60 focus:border-blue-200 focus:ring-4 focus:ring-blue-500/10 transition-all outline-none" />
+                      <input name="middleName" value={formData.middleName} onChange={handleFormChange} maxLength={2} className="w-full bg-black/5 border border-transparent rounded-xl p-3 text-sm font-bold text-midnight dark:text-white text-center focus:bg-white dark:focus:bg-midnight/60 focus:border-gold focus:ring-4 focus:ring-gold/10 transition-all outline-none" />
                     </div>
                     <div className="col-span-5">
                       <label className="block text-[10px] font-bold text-carbon dark:text-white/60 uppercase tracking-wider mb-2">Last Name</label>
-                      <input name="lastName" value={formData.lastName} onChange={handleFormChange} required className="w-full bg-black/5 border border-transparent rounded-xl p-3 text-sm font-bold text-midnight dark:text-white focus:bg-white dark:focus:bg-midnight/60 focus:border-blue-200 focus:ring-4 focus:ring-blue-500/10 transition-all outline-none" />
+                      <input name="lastName" value={formData.lastName} onChange={handleFormChange} required className="w-full bg-black/5 border border-transparent rounded-xl p-3 text-sm font-bold text-midnight dark:text-white focus:bg-white dark:focus:bg-midnight/60 focus:border-gold focus:ring-4 focus:ring-gold/10 transition-all outline-none" />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-2 gap-3">
                     <div>
                       <label className="text-[9px] font-black uppercase tracking-widest text-carbon dark:text-white/60 block mb-1.5 ml-1">Birthdate</label>
-                      <input type="date" name="birthdate" value={formData.birthdate} onChange={handleFormChange} className="w-full bg-black/5 border border-transparent rounded-xl p-3 text-sm font-bold text-midnight dark:text-white focus:bg-white dark:focus:bg-midnight/60 focus:border-blue-200 focus:ring-4 focus:ring-blue-500/10 transition-all outline-none appearance-none [color-scheme:light] dark:[color-scheme:dark]" />
+                      <input type="date" name="birthdate" value={formData.birthdate} onChange={handleFormChange} className="w-full bg-black/5 border border-transparent rounded-xl p-3 text-sm font-bold text-midnight dark:text-white focus:bg-white dark:focus:bg-midnight/60 focus:border-gold focus:ring-4 focus:ring-gold/10 transition-all outline-none appearance-none [color-scheme:light] dark:[color-scheme:dark]" />
                     </div>
                     <div>
                       <label className="text-[9px] font-black uppercase tracking-widest text-carbon dark:text-white/60 block mb-1.5 ml-1">Org Type</label>
                       <div className="relative">
-                        <select name="orgType" value={formData.orgType} onChange={handleFormChange as any} className="w-full bg-black/5 border border-transparent rounded-xl p-3 pl-4 text-sm font-bold text-midnight dark:text-white focus:bg-white dark:focus:bg-midnight/60 focus:border-blue-200 focus:ring-4 focus:ring-blue-500/10 transition-all outline-none shadow-inner appearance-none">
+                        <select name="orgType" value={formData.orgType} onChange={handleFormChange as any} className="w-full bg-black/5 border border-transparent rounded-xl p-3 pl-4 text-sm font-bold text-midnight dark:text-white focus:bg-white dark:focus:bg-midnight/60 focus:border-gold focus:ring-4 focus:ring-gold/10 transition-all outline-none shadow-inner appearance-none">
                           <option value="" disabled className="bg-white dark:bg-midnight text-midnight dark:text-white">Select Org Type</option>
                           <option value="Corporate" className="bg-white dark:bg-midnight text-midnight dark:text-white">Corporate</option>
                           <option value="Academic" className="bg-white dark:bg-midnight text-midnight dark:text-white">Academic</option>
@@ -607,7 +607,7 @@ export default function AdminClientsPage() {
                   
                   <div>
                     <label className="text-[9px] font-black uppercase tracking-widest text-carbon dark:text-white/60 block mb-1.5 ml-1">Full Address</label>
-                    <textarea name="address" value={formData.address} onChange={handleFormChange as any} rows={2} required className="w-full bg-black/5 border border-transparent rounded-xl p-3 text-sm font-bold text-midnight dark:text-white focus:bg-white dark:focus:bg-midnight/60 focus:border-blue-200 focus:ring-4 focus:ring-blue-500/10 transition-all outline-none resize-none" />
+                    <textarea name="address" value={formData.address} onChange={handleFormChange as any} rows={2} required className="w-full bg-black/5 border border-transparent rounded-xl p-3 text-sm font-bold text-midnight dark:text-white focus:bg-white dark:focus:bg-midnight/60 focus:border-gold focus:ring-4 focus:ring-gold/10 transition-all outline-none resize-none" />
                   </div>
                 </div>
 
@@ -619,14 +619,14 @@ export default function AdminClientsPage() {
                     <label className="text-[9px] font-black uppercase tracking-widest text-carbon dark:text-white/60 block mb-1.5 ml-1">Email Address</label>
                     <div className="relative">
                       <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-carbon dark:text-white/60" />
-                      <input name="email" value={formData.email} onChange={handleFormChange} type="email" placeholder="contact@company.com" className="w-full bg-black/5 dark:bg-white/5 border border-transparent rounded-xl py-3.5 pl-11 pr-4 text-sm font-bold text-midnight dark:text-white focus:bg-white dark:focus:bg-midnight/60 focus:border-blue-200 focus:ring-4 focus:ring-blue-500/10 transition-all outline-none shadow-inner" />
+                      <input name="email" value={formData.email} onChange={handleFormChange} type="email" placeholder="contact@company.com" className="w-full bg-black/5 dark:bg-white/5 border border-transparent rounded-xl py-3.5 pl-11 pr-4 text-sm font-bold text-midnight dark:text-white focus:bg-white dark:focus:bg-midnight/60 focus:border-gold focus:ring-4 focus:ring-gold/10 transition-all outline-none shadow-inner" />
                     </div>
                   </div>
                   <div>
                     <label className="text-[9px] font-black uppercase tracking-widest text-carbon dark:text-white/60 block mb-1.5 ml-1">{editingId ? "Reset Password (Optional)" : "Temporary Password"}</label>
                     <div className="relative">
                       <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-carbon dark:text-white/60" />
-                      <input name="password" value={formData.password} onChange={handleFormChange} type="password" placeholder={editingId ? "Leave blank to keep current" : "••••••••"} className="w-full bg-black/5 dark:bg-white/5 border border-transparent rounded-xl py-3.5 pl-11 pr-4 text-sm font-bold text-midnight dark:text-white focus:bg-white dark:focus:bg-midnight/60 focus:border-blue-200 focus:ring-4 focus:ring-blue-500/10 transition-all outline-none shadow-inner" />
+                      <input name="password" value={formData.password} onChange={handleFormChange} type="password" placeholder={editingId ? "Leave blank to keep current" : "••••••••"} className="w-full bg-black/5 dark:bg-white/5 border border-transparent rounded-xl py-3.5 pl-11 pr-4 text-sm font-bold text-midnight dark:text-white focus:bg-white dark:focus:bg-midnight/60 focus:border-gold focus:ring-4 focus:ring-gold/10 transition-all outline-none shadow-inner" />
                     </div>
                     {!editingId && <p className="text-[9px] font-bold text-carbon/60 mt-1.5 ml-1 leading-relaxed">They will be forced to change this upon first login.</p>}
                   </div>
@@ -668,22 +668,22 @@ export default function AdminClientsPage() {
 function StatusBadge({ status }: { status: ClientData["status"] }) {
   if (status === "Active") {
     return (
-      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-600 border border-emerald-100 text-[9px] font-black uppercase tracking-widest shadow-sm dark:shadow-none whitespace-nowrap">
+      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gold-tint text-gold border border-gold-border text-[9px] font-black uppercase tracking-widest shadow-sm dark:shadow-none whitespace-nowrap">
         <CheckCircle2 className="w-3 h-3" /> Verified
       </span>
     );
   }
   if (status === "Pending Verification") {
     return (
-      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-50 text-amber-600 border border-amber-100 text-[9px] font-black uppercase tracking-widest shadow-sm dark:shadow-none relative whitespace-nowrap">
-        <span className="animate-ping absolute left-3 w-2 h-2 rounded-full bg-amber-400 opacity-50"></span>
+      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-stone/30 text-charcoal border border-stone text-[9px] font-black uppercase tracking-widest shadow-sm dark:shadow-none relative whitespace-nowrap">
+        <span className="animate-ping absolute left-3 w-2 h-2 rounded-full bg-gold opacity-50"></span>
         <ShieldAlert className="w-3 h-3 relative z-10" /> Pending KYC
       </span>
     );
   }
   if (status === "Suspended") {
     return (
-      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-rose-50 text-rose-600 border border-rose-100 text-[9px] font-black uppercase tracking-widest shadow-sm dark:shadow-none whitespace-nowrap">
+      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-terracotta-tint text-terracotta border border-terracotta-border text-[9px] font-black uppercase tracking-widest shadow-sm dark:shadow-none whitespace-nowrap">
         <Ban className="w-3 h-3" /> Suspended
       </span>
     );

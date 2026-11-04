@@ -291,13 +291,13 @@ export default function CommunicationsPage() {
         title="Partner Relations"
         breadcrumb="Partnerships"
         badge={
-          <span className="px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border border-cyan-500/20">
+          <span className="px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-gold-tint text-gold border border-gold-border">
             Client Matrix
           </span>
         }
-        gradientFrom="from-cyan-400"
-        gradientTo="to-blue-500"
-        shadowColor="shadow-cyan-500/20"
+        gradientFrom="from-charcoal"
+        gradientTo="to-charcoal"
+        shadowColor="shadow-gold/10"
         actionButtons={
           activeTab === "Pipeline" ? (
             <button
@@ -305,7 +305,7 @@ export default function CommunicationsPage() {
               className="w-full sm:w-auto min-h-[44px] px-4 py-3 rounded-xl bg-white dark:bg-midnight/60 border border-black/10 dark:border-white/10 text-midnight dark:text-white text-[10px] font-black uppercase tracking-widest hover:bg-black/5 dark:hover:bg-white/5 transition-all flex items-center justify-center gap-2 shadow-sm"
               title="Export Pipelines to CSV"
             >
-              <Download className="w-4 h-4 text-cyan-500" />
+              <Download className="w-4 h-4 text-gold" />
               <span>Export CSV</span>
             </button>
           ) : undefined
@@ -338,7 +338,7 @@ export default function CommunicationsPage() {
       <div className="w-full relative">
         {isLoading && (
           <div className="absolute inset-0 z-50 flex items-center justify-center bg-white/90 dark:bg-midnight/60 backdrop-blur-sm rounded-[1.5rem] sm:rounded-[2rem]">
-            <Loader2 className="w-8 h-8 text-blue-500 animate-spin" />
+            <Loader2 className="w-8 h-8 text-gold animate-spin" />
           </div>
         )}
 
@@ -353,9 +353,9 @@ export default function CommunicationsPage() {
               {/* Metric Cards */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
                 <div className="bg-white/90 dark:bg-midnight/60 backdrop-blur-xl p-5 sm:p-6 rounded-[1.5rem] sm:rounded-[2rem] border border-black/10 dark:border-white/5 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none relative overflow-hidden group hover:-translate-y-1 transition-transform cursor-default">
-                  <div className="absolute -right-10 -top-10 w-32 h-32 rounded-full blur-3xl opacity-0 group-hover:opacity-20 transition-opacity duration-500 bg-emerald-500" />
+                  <div className="absolute -right-10 -top-10 w-32 h-32 rounded-full blur-3xl opacity-0 group-hover:opacity-10 transition-opacity duration-500 bg-gold" />
                   <div className="flex justify-between items-start mb-4 relative z-10">
-                    <div className="w-10 h-10 bg-emerald-50 rounded-2xl flex items-center justify-center text-emerald-600 border border-emerald-100 shadow-sm dark:shadow-none">
+                    <div className="w-10 h-10 bg-gold-tint rounded-2xl flex items-center justify-center text-gold border border-gold-border shadow-sm dark:shadow-none">
                       <Building2 className="w-4 h-4" />
                     </div>
                   </div>
@@ -368,9 +368,9 @@ export default function CommunicationsPage() {
                 </div>
                 
                 <div className="bg-white/90 dark:bg-midnight/60 backdrop-blur-xl p-5 sm:p-6 rounded-[1.5rem] sm:rounded-[2rem] border border-black/10 dark:border-white/5 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none relative overflow-hidden group hover:-translate-y-1 transition-transform cursor-default">
-                  <div className="absolute -right-10 -top-10 w-32 h-32 rounded-full blur-3xl opacity-0 group-hover:opacity-20 transition-opacity duration-500 bg-amber-500" />
+                  <div className="absolute -right-10 -top-10 w-32 h-32 rounded-full blur-3xl opacity-0 group-hover:opacity-10 transition-opacity duration-500 bg-stone" />
                   <div className="flex justify-between items-start mb-4 relative z-10">
-                    <div className="w-10 h-10 bg-amber-50 rounded-2xl flex items-center justify-center text-amber-600 border border-amber-100 shadow-sm dark:shadow-none">
+                    <div className="w-10 h-10 bg-stone/20 rounded-2xl flex items-center justify-center text-charcoal border border-stone shadow-sm dark:shadow-none">
                       <Clock className="w-4 h-4" />
                     </div>
                   </div>
@@ -383,15 +383,15 @@ export default function CommunicationsPage() {
                 </div>
 
                 <div className="bg-white/90 dark:bg-midnight/60 backdrop-blur-xl p-5 sm:p-6 rounded-[1.5rem] sm:rounded-[2rem] border border-black/10 dark:border-white/5 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none relative overflow-hidden group hover:-translate-y-1 transition-transform cursor-default">
-                  <div className="absolute -right-10 -top-10 w-32 h-32 rounded-full blur-3xl opacity-0 group-hover:opacity-20 transition-opacity duration-500 bg-rose-500" />
+                  <div className="absolute -right-10 -top-10 w-32 h-32 rounded-full blur-3xl opacity-0 group-hover:opacity-10 transition-opacity duration-500 bg-gold" />
                   <div className="flex justify-between items-start mb-4 relative z-10">
-                    <div className="w-10 h-10 bg-rose-50 rounded-2xl flex items-center justify-center text-rose-600 border border-rose-100 shadow-sm dark:shadow-none">
+                    <div className="w-10 h-10 bg-gold-tint rounded-2xl flex items-center justify-center text-gold border border-gold-border shadow-sm dark:shadow-none">
                       <ShieldAlert className="w-4 h-4" />
                     </div>
                   </div>
                   <div className="relative z-10">
                     <p className="text-[10px] font-black uppercase tracking-widest text-carbon dark:text-white/60">Pending Review</p>
-                    <h3 className="text-3xl sm:text-4xl font-black text-rose-600 tracking-tighter mt-1">
+                    <h3 className="text-3xl sm:text-4xl font-black text-gold tracking-tighter mt-1">
                       {partnerships.filter(p => p.status === "SUBMITTED").length}
                     </h3>
                   </div>
@@ -415,7 +415,7 @@ export default function CommunicationsPage() {
                     sortValue={pipelineSortBy}
                     sortDir={pipelineSortDir as any}
                     onSortChange={(v, d) => { setPipelineSortBy(v); setPipelineSortDir(d); }}
-                    accentClass="focus:ring-cyan-500/20 focus:border-cyan-300"
+                    accentClass="focus:ring-gold/20 focus:border-gold"
                   />
                 </div>
 
@@ -429,13 +429,13 @@ export default function CommunicationsPage() {
                       <div className="flex items-start justify-between gap-3">
                         <div>
                           <p className="text-sm font-black text-midnight dark:text-white">{ptn.organisation}</p>
-                          <p className="text-[10px] font-bold text-cyan-600 mt-0.5">{ptn.contactPerson} · {ptn.email}</p>
+                          <p className="text-[10px] font-bold text-gold mt-0.5">{ptn.contactPerson} · {ptn.email}</p>
                           <p className="text-[9px] text-carbon/60 dark:text-white/50">Submitted: {new Date(ptn.submittedAt).toLocaleDateString()}</p>
                         </div>
                         <span className={`inline-flex px-2.5 py-1 rounded-full text-[8.5px] font-black uppercase tracking-widest border shrink-0 ${
-                          ptn.status === "ACCEPTED" ? "bg-emerald-50 text-emerald-700 border-emerald-200" :
-                          ptn.status === "UNDER_REVIEW" ? "bg-amber-50 text-amber-700 border-amber-200" :
-                          ptn.status === "REJECTED" ? "bg-rose-50 text-rose-700 border-rose-200" :
+                          ptn.status === "ACCEPTED" ? "bg-gold-tint text-gold border-gold-border" :
+                          ptn.status === "UNDER_REVIEW" ? "bg-stone/30 text-charcoal border-stone" :
+                          ptn.status === "REJECTED" ? "bg-terracotta-tint text-terracotta border-terracotta-border" :
                           "bg-black/5 text-carbon border-black/10"
                         }`}>
                           {formatEnum(ptn.status)}
@@ -443,11 +443,11 @@ export default function CommunicationsPage() {
                       </div>
 
                       <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-black/5 dark:border-white/5 text-[10px]">
-                        <span className="bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 px-2 py-0.5 rounded text-[8.5px] font-black uppercase tracking-wider">
+                        <span className="bg-stone/20 text-charcoal border border-stone px-2 py-0.5 rounded text-[8.5px] font-black uppercase tracking-wider">
                           {formatEnum(ptn.type)}
                         </span>
                         {ptn.budget && (
-                          <span className="font-bold text-emerald-600">Budget: {ptn.budget}</span>
+                          <span className="font-bold text-gold">Budget: {ptn.budget}</span>
                         )}
                       </div>
 
@@ -455,7 +455,7 @@ export default function CommunicationsPage() {
                         {ptn.status === "SUBMITTED" && (
                           <button
                             onClick={() => handleOpenChannel(ptn.id)}
-                            className="w-full py-2.5 rounded-xl border border-sky-200 bg-sky-50 text-sky-700 text-[10px] font-black uppercase tracking-widest flex items-center justify-center gap-2 active:scale-95 transition-all"
+                            className="w-full py-2.5 rounded-xl border border-gold-border bg-gold-tint text-gold text-[10px] font-black uppercase tracking-widest flex items-center justify-center gap-2 active:scale-95 transition-all"
                           >
                             <MessageSquare className="w-3.5 h-3.5" /> Open Channel
                           </button>
@@ -465,7 +465,7 @@ export default function CommunicationsPage() {
                             onClick={() => handleSelectPartner(ptn.id)}
                             className={`w-full py-2.5 rounded-xl border text-[10px] font-black uppercase tracking-widest flex items-center justify-center gap-2 active:scale-95 transition-all ${
                               activePtnId === ptn.id
-                                ? "border-blue-500 text-blue-700 bg-blue-50"
+                                ? "border-gold text-gold bg-gold-tint"
                                 : "border-black/10 dark:border-white/10 text-midnight dark:text-white bg-white dark:bg-midnight/40"
                             }`}
                           >
@@ -504,11 +504,11 @@ export default function CommunicationsPage() {
                             <p className="text-[10px] font-bold text-carbon/60 dark:text-white/50 mt-0.5 truncate">{ptn.email}</p>
                           </td>
                           <td className="px-6 py-4">
-                            <span className="bg-blue-50 text-blue-700 px-3 py-1.5 rounded-md text-[9px] font-black uppercase tracking-widest border border-blue-200 truncate inline-block max-w-full">
+                            <span className="bg-stone/20 text-charcoal px-3 py-1.5 rounded-md text-[9px] font-black uppercase tracking-widest border border-stone truncate inline-block max-w-full">
                               {formatEnum(ptn.type)}
                             </span>
                             {ptn.budget && (
-                              <p className="text-[10px] font-bold text-emerald-600 mt-1.5">Budget: {ptn.budget}</p>
+                              <p className="text-[10px] font-bold text-gold mt-1.5">Budget: {ptn.budget}</p>
                             )}
                             {ptn.objective && (
                               <p className="text-[9px] font-bold text-carbon/60 dark:text-white/50 mt-0.5 truncate max-w-[150px]">Goal: {ptn.objective}</p>
@@ -516,9 +516,9 @@ export default function CommunicationsPage() {
                           </td>
                           <td className="px-6 py-4">
                             <span className={`inline-flex px-3 py-1.5 rounded-full text-[9px] font-black uppercase tracking-widest border shadow-sm dark:shadow-none whitespace-nowrap ${
-                              ptn.status === "ACCEPTED" ? "bg-emerald-50 text-emerald-700 border-emerald-200" :
-                              ptn.status === "UNDER_REVIEW" ? "bg-amber-50 text-amber-700 border-amber-200" :
-                              ptn.status === "REJECTED" ? "bg-rose-50 text-rose-700 border-rose-200" :
+                              ptn.status === "ACCEPTED" ? "bg-gold-tint text-gold border-gold-border" :
+                              ptn.status === "UNDER_REVIEW" ? "bg-stone/30 text-charcoal border-stone" :
+                              ptn.status === "REJECTED" ? "bg-terracotta-tint text-terracotta border-terracotta-border" :
                               "bg-black/5 text-carbon dark:text-white/60 border-black/10 dark:border-white/5"
                             }`}>
                               {formatEnum(ptn.status)}
@@ -529,7 +529,7 @@ export default function CommunicationsPage() {
                               {ptn.status === "SUBMITTED" && (
                                 <button
                                   onClick={() => handleOpenChannel(ptn.id)}
-                                  className="px-3 py-1.5 rounded-lg border border-sky-200 text-sky-700 text-[9px] font-black uppercase tracking-widest hover:bg-sky-50 shadow-sm transition-all whitespace-nowrap flex items-center gap-1.5"
+                                  className="px-3 py-1.5 rounded-lg border border-gold-border text-gold text-[9px] font-black uppercase tracking-widest hover:bg-gold-tint shadow-sm transition-all whitespace-nowrap flex items-center gap-1.5"
                                 >
                                   <MessageSquare className="w-3 h-3" /> Open Channel
                                 </button>
@@ -539,7 +539,7 @@ export default function CommunicationsPage() {
                                   onClick={() => handleSelectPartner(ptn.id)}
                                   className={`px-3 py-1.5 rounded-lg border text-[9px] font-black uppercase tracking-widest shadow-sm transition-all whitespace-nowrap flex items-center gap-1.5 ${
                                     activePtnId === ptn.id
-                                      ? "border-blue-500 text-blue-700 bg-blue-50"
+                                      ? "border-gold text-gold bg-gold-tint"
                                       : "border-black/10 dark:border-white/10 text-midnight dark:text-white hover:bg-black/5"
                                   }`}
                                 >
@@ -588,7 +588,7 @@ export default function CommunicationsPage() {
                   <h3 className="text-sm font-black text-midnight dark:text-white tracking-tight mb-3">Active Negotiations</h3>
                   <div className="relative">
                     <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-carbon dark:text-white/60" />
-                    <input type="text" placeholder="Search rooms..." className="w-full bg-white dark:bg-midnight/40 border border-black/10 dark:border-white/5 rounded-2xl py-3 pl-11 pr-4 text-xs font-bold text-midnight dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition-all shadow-sm dark:shadow-none" />
+                    <input type="text" placeholder="Search rooms..." className="w-full bg-white dark:bg-midnight/40 border border-black/10 dark:border-white/5 rounded-2xl py-3 pl-11 pr-4 text-xs font-bold text-midnight dark:text-white focus:outline-none focus:ring-2 focus:ring-gold/20 focus:border-gold transition-all shadow-sm dark:shadow-none" />
                   </div>
                 </div>
                 <div className="flex-1 overflow-y-auto custom-scrollbar">
@@ -596,7 +596,7 @@ export default function CommunicationsPage() {
                     <div 
                       key={room.id} 
                       onClick={() => loadMessages(room.id)}
-                      className={`p-5 border-b border-black/5 dark:border-white/5 cursor-pointer transition-colors flex items-center gap-4 ${activeRoomId === room.id ? "bg-white dark:bg-midnight/40 shadow-sm dark:shadow-none border-l-4 border-l-blue-600" : "hover:bg-white/60 dark:bg-midnight/80 border-l-4 border-l-transparent"}`}
+                      className={`p-5 border-b border-black/5 dark:border-white/5 cursor-pointer transition-colors flex items-center gap-4 ${activeRoomId === room.id ? "bg-white dark:bg-midnight/40 shadow-sm dark:shadow-none border-l-4 border-l-gold" : "hover:bg-white/60 dark:bg-midnight/80 border-l-4 border-l-transparent"}`}
                     >
                       <div className="w-10 h-10 rounded-full bg-black/5 dark:bg-white/5 flex items-center justify-center shrink-0 border border-black/10 dark:border-white/5 overflow-hidden">
                         {room.client.image ? <img src={room.client.image} alt="Client" /> : <Building2 className="w-4 h-4 text-midnight dark:text-white" />}
@@ -605,7 +605,7 @@ export default function CommunicationsPage() {
                         <div className="flex justify-between items-center mb-1">
                           <h4 className="text-sm font-black text-midnight dark:text-white truncate">{room.client.organization || room.client.name}</h4>
                         </div>
-                        <p className="text-[10px] font-bold text-blue-600 truncate">Talent: {room.talent.user.name}</p>
+                        <p className="text-[10px] font-bold text-gold truncate">Talent: {room.talent.user.name}</p>
                       </div>
                     </div>
                   ))}
@@ -637,7 +637,7 @@ export default function CommunicationsPage() {
                           <h3 className="text-sm sm:text-base font-black text-midnight dark:text-white leading-tight truncate">
                             {chatRooms.find(r => r.id === activeRoomId)?.client.organization || "Client"} ↔ {chatRooms.find(r => r.id === activeRoomId)?.talent.user.name}
                           </h3>
-                          <p className="text-[10px] font-bold text-emerald-600 uppercase tracking-widest mt-0.5">Monitoring Active Session</p>
+                          <p className="text-[10px] font-bold text-gold uppercase tracking-widest mt-0.5">Monitoring Active Session</p>
                         </div>
                       </div>
                       <button className="w-10 h-10 rounded-full hover:bg-black/5 dark:bg-white/5 flex items-center justify-center transition-colors border border-transparent hover:border-black/10 dark:border-white/5 shrink-0"><Settings2 className="w-4 h-4 text-carbon dark:text-white/60" /></button>
@@ -650,7 +650,7 @@ export default function CommunicationsPage() {
                           <div key={msg.id} className={`flex flex-col max-w-[80%] ${isAdmin ? "self-end" : "self-start"}`}>
                             <div className={`p-4 rounded-[1.5rem] shadow-sm dark:shadow-none border ${
                               isAdmin 
-                                ? "bg-blue-600 text-white border-blue-700 rounded-tr-none" 
+                                ? "bg-charcoal text-white border-charcoal rounded-tr-none" 
                                 : "bg-white dark:bg-midnight/40 text-midnight dark:text-white border-black/10 dark:border-white/5 rounded-tl-none"
                             }`}>
                               <p className="text-sm font-medium leading-relaxed">{msg.text}</p>
@@ -680,12 +680,12 @@ export default function CommunicationsPage() {
                           onChange={(e) => setMessageInput(e.target.value)}
                           onKeyDown={(e) => e.key === 'Enter' && handleSendMessage()}
                           placeholder="Drop an admin message into this room..." 
-                          className="flex-1 bg-black/[0.03] dark:bg-white/[0.05] border border-black/10 focus:bg-white dark:bg-midnight/40 rounded-2xl py-4 px-5 text-sm font-bold text-midnight dark:text-white focus:outline-none focus:ring-4 focus:ring-blue-500/10 focus:border-blue-300 transition-all shadow-inner" 
+                          className="flex-1 bg-black/[0.03] dark:bg-white/[0.05] border border-black/10 focus:bg-white dark:bg-midnight/40 rounded-2xl py-4 px-5 text-sm font-bold text-midnight dark:text-white focus:outline-none focus:ring-4 focus:ring-gold/10 focus:border-gold transition-all shadow-inner" 
                         />
                         <button 
                           onClick={handleSendMessage}
                           disabled={isSending || !messageInput.trim()}
-                          className="w-11 h-11 sm:w-14 sm:h-14 bg-blue-600 rounded-xl sm:rounded-2xl flex items-center justify-center text-white hover:bg-blue-700 hover:scale-105 active:scale-95 transition-all shadow-lg shadow-blue-600/30 disabled:opacity-50 shrink-0"
+                          className="w-11 h-11 sm:w-14 sm:h-14 bg-charcoal rounded-xl sm:rounded-2xl flex items-center justify-center text-white hover:bg-black hover:scale-105 active:scale-95 transition-all shadow-lg shadow-charcoal/20 disabled:opacity-50 shrink-0"
                         >
                           {isSending ? <Loader2 className="w-5 h-5 animate-spin" /> : <Send className="w-5 h-5 -ml-0.5" />}
                         </button>
@@ -731,15 +731,15 @@ export default function CommunicationsPage() {
                 </div>
                 <div className="p-4 border-b border-black/10 dark:border-white/5 flex items-center justify-between gap-3 shrink-0">
                   <span className={`inline-flex px-3 py-1.5 rounded-full text-[9px] font-black uppercase tracking-widest border ${
-                    ptn?.status === "ACCEPTED" ? "bg-emerald-50 text-emerald-700 border-emerald-200" :
-                    ptn?.status === "UNDER_REVIEW" ? "bg-amber-50 text-amber-700 border-amber-200" :
+                    ptn?.status === "ACCEPTED" ? "bg-gold-tint text-gold border-gold-border" :
+                    ptn?.status === "UNDER_REVIEW" ? "bg-stone/30 text-charcoal border-stone" :
                     "bg-black/5 text-carbon border-black/10"
                   }`}>{formatEnum(ptn?.status || "")}</span>
                   <div className="flex gap-2">
                     {ptn?.status === "UNDER_REVIEW" && (
                       <>
-                        <button onClick={() => handleStatusUpdate(ptn.id, "ACCEPTED")} className="px-3 py-1.5 rounded-lg border border-emerald-200 text-emerald-700 text-[9px] font-black uppercase tracking-widest hover:bg-emerald-50 transition-all">Approve</button>
-                        <button onClick={() => handleStatusUpdate(ptn.id, "REJECTED")} className="px-3 py-1.5 rounded-lg border border-rose-200 text-rose-700 text-[9px] font-black uppercase tracking-widest hover:bg-rose-50 transition-all">Reject</button>
+                        <button onClick={() => handleStatusUpdate(ptn.id, "ACCEPTED")} className="px-3 py-1.5 rounded-lg border border-gold-border text-gold text-[9px] font-black uppercase tracking-widest hover:bg-gold-tint transition-all">Approve</button>
+                        <button onClick={() => handleStatusUpdate(ptn.id, "REJECTED")} className="px-3 py-1.5 rounded-lg border border-terracotta-border text-terracotta text-[9px] font-black uppercase tracking-widest hover:bg-terracotta-tint transition-all">Reject</button>
                       </>
                     )}
                   </div>
@@ -748,7 +748,7 @@ export default function CommunicationsPage() {
                   <h4 className="text-[10px] font-black uppercase tracking-widest text-carbon dark:text-white/60 mb-2">Proposal Details</h4>
                   <p className="text-xs font-medium text-midnight dark:text-white leading-relaxed line-clamp-4 hover:line-clamp-none transition-all">{ptn?.details || "No details provided."}</p>
                   {ptn?.budget && (
-                    <p className="text-[10px] font-bold text-emerald-600 mt-2">Budget: {ptn.budget}</p>
+                    <p className="text-[10px] font-bold text-gold mt-2">Budget: {ptn.budget}</p>
                   )}
                 </div>
                 {!activePtnRoom ? (
@@ -769,7 +769,7 @@ export default function CommunicationsPage() {
                         return (
                           <div key={msg.id} className={`flex flex-col max-w-[80%] ${isAdmin ? "ml-auto items-end" : "items-start"}`}>
                             <div className={`px-4 py-3 rounded-2xl text-sm font-medium leading-relaxed ${
-                              isAdmin ? "bg-blue-600 text-white rounded-tr-sm" : "bg-black/5 dark:bg-white/5 text-midnight dark:text-white rounded-tl-sm"
+                              isAdmin ? "bg-charcoal text-white rounded-tr-sm" : "bg-black/5 dark:bg-white/5 text-midnight dark:text-white rounded-tl-sm"
                             }`}>
                               {msg.text && <p>{msg.text}</p>}
                               {msg.fileUrl && isImage && (
@@ -794,7 +794,7 @@ export default function CommunicationsPage() {
                     <div className="p-4 border-t border-black/10 dark:border-white/5 shrink-0 space-y-2">
                       {pendingFile && (
                         <div className="flex items-center gap-2 p-2 bg-black/5 dark:bg-white/5 rounded-xl border border-black/10 dark:border-white/10">
-                          <FileText className="w-3.5 h-3.5 text-blue-500 shrink-0" />
+                          <FileText className="w-3.5 h-3.5 text-gold shrink-0" />
                           <span className="text-[11px] font-bold text-midnight dark:text-white flex-1 truncate">{pendingFile.name}</span>
                           <button onClick={() => setPendingFile(null)} className="w-5 h-5 rounded-full bg-black/10 dark:bg-white/10 flex items-center justify-center hover:bg-black/20 transition-colors">
                             <X className="w-2.5 h-2.5 text-midnight dark:text-white" />
@@ -821,8 +821,8 @@ export default function CommunicationsPage() {
                             {isUploading ? <Loader2 className="w-4 h-4 animate-spin text-midnight dark:text-white" /> : <Paperclip className="w-4 h-4 text-carbon dark:text-white/60" />}
                           </button>
                         </div>
-                        <input type="text" value={partnerInput} onChange={e => setPartnerInput(e.target.value)} onKeyDown={e => e.key === "Enter" && handleSendPartnerMessage()} placeholder={pendingFile ? "Add a caption..." : "Message partner..."} className="flex-1 bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 rounded-2xl py-3 px-4 text-sm font-medium text-midnight dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition-all" />
-                        <button onClick={handleSendPartnerMessage} disabled={isSendingPartner || isUploading || (!partnerInput.trim() && !pendingFile)} className="w-12 h-12 bg-blue-600 rounded-2xl flex items-center justify-center text-white hover:bg-blue-700 hover:scale-105 transition-all shadow-lg disabled:opacity-50">
+                        <input type="text" value={partnerInput} onChange={e => setPartnerInput(e.target.value)} onKeyDown={e => e.key === "Enter" && handleSendPartnerMessage()} placeholder={pendingFile ? "Add a caption..." : "Message partner..."} className="flex-1 bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 rounded-2xl py-3 px-4 text-sm font-medium text-midnight dark:text-white focus:outline-none focus:ring-2 focus:ring-gold/20 focus:border-gold transition-all" />
+                        <button onClick={handleSendPartnerMessage} disabled={isSendingPartner || isUploading || (!partnerInput.trim() && !pendingFile)} className="w-12 h-12 bg-charcoal rounded-2xl flex items-center justify-center text-white hover:bg-black hover:scale-105 transition-all shadow-lg disabled:opacity-50">
                           {isSendingPartner ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
                         </button>
                       </div>

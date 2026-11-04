@@ -220,7 +220,7 @@ export function TalentProfileModal({
               <span>Back to Chat</span>
             </button>
 
-            <span className="text-[10px] font-black uppercase tracking-widest text-amber-400">
+            <span className="text-[10px] font-black uppercase tracking-widest text-gold">
               Artist Portfolio
             </span>
 
@@ -235,12 +235,12 @@ export function TalentProfileModal({
                 >
                   {isCopied ? (
                     <>
-                      <Check size={13} className="text-emerald-400" />
-                      <span className="text-[10px] text-emerald-400">Copied!</span>
+                      <Check size={13} className="text-gold" />
+                      <span className="text-[10px] text-gold">Copied!</span>
                     </>
                   ) : (
                     <>
-                      <Share2 size={13} className="text-amber-400" />
+                      <Share2 size={13} className="text-gold" />
                       <span className="text-[10px]">Share</span>
                     </>
                   )}
@@ -293,17 +293,17 @@ export function TalentProfileModal({
 
                   <div className="absolute bottom-3 left-4 right-4 text-white">
                     <div className="flex items-center gap-2 mb-1">
-                      <span className="px-2 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-amber-500 text-midnight shadow-sm">
+                      <span className="px-2 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-gold text-midnight shadow-sm">
                         {profile.category}
                       </span>
-                      <span className="px-2 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-emerald-500/90 text-white flex items-center gap-1 shadow-sm">
+                      <span className="px-2 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-gold/90 text-white flex items-center gap-1 shadow-sm">
                         <CheckCircle2 size={10} /> Verified Roster
                       </span>
                     </div>
                     <h2 className="text-xl font-black tracking-tight">{profile.name}</h2>
                     <div className="flex items-center gap-2 text-xs text-white/80 mt-0.5 font-bold">
-                      <span className="flex items-center gap-1 text-amber-400">
-                        <Star size={12} className="fill-amber-400 text-amber-400" />
+                      <span className="flex items-center gap-1 text-gold">
+                        <Star size={12} className="fill-gold text-gold" />
                         {profile.rating?.toFixed(1) || "5.0"}
                       </span>
                       <span>•</span>
@@ -322,7 +322,7 @@ export function TalentProfileModal({
                       <button
                         onClick={() => setActivePhoto(profile.image)}
                         className={`relative w-14 h-14 rounded-xl overflow-hidden shrink-0 border-2 transition-all ${
-                          activePhoto === profile.image ? "border-amber-500 scale-95 shadow-md" : "border-transparent opacity-80"
+                          activePhoto === profile.image ? "border-gold scale-95 shadow-md" : "border-transparent opacity-80"
                         }`}
                       >
                         <Image src={profile.image} alt="Main" fill className="object-cover" />
@@ -332,7 +332,7 @@ export function TalentProfileModal({
                           key={idx}
                           onClick={() => setActivePhoto(imgUrl)}
                           className={`relative w-14 h-14 rounded-xl overflow-hidden shrink-0 border-2 transition-all ${
-                            activePhoto === imgUrl ? "border-amber-500 scale-95 shadow-md" : "border-transparent opacity-80"
+                            activePhoto === imgUrl ? "border-gold scale-95 shadow-md" : "border-transparent opacity-80"
                           }`}
                         >
                           <Image src={imgUrl} alt={`Gallery ${idx}`} fill className="object-cover" />
@@ -343,18 +343,18 @@ export function TalentProfileModal({
                 )}
 
                 {/* Verified Pricing Anchor */}
-                <div className="mx-4 p-3.5 rounded-2xl bg-gradient-to-r from-amber-500/10 via-amber-400/5 to-transparent border border-amber-500/20 flex items-center justify-between">
+                <div className="mx-4 p-3.5 rounded-2xl bg-gold-tint/40 border border-gold-border flex items-center justify-between">
                   <div>
                     <p className="text-[9px] font-black uppercase tracking-widest text-carbon/60 dark:text-white/60">
                       Standard Booking Rate
                     </p>
-                    <p className="text-base font-black text-emerald-600 dark:text-emerald-400 mt-0.5">
+                    <p className="text-base font-black text-gold mt-0.5">
                       ₱{profile.baseRate?.toLocaleString() || "0"}
                     </p>
                   </div>
                   <div className="text-right">
-                    <span className="inline-flex items-center gap-1 text-[9px] font-bold text-amber-700 dark:text-amber-400 bg-amber-500/10 px-2 py-1 rounded-lg">
-                      <Flame size={11} className="text-amber-500" /> Star Power: {profile.score || 95}
+                    <span className="inline-flex items-center gap-1 text-[9px] font-bold text-gold bg-gold-tint px-2 py-1 rounded-lg">
+                      <Flame size={11} className="text-gold" /> Star Power: {profile.score || 95}
                     </span>
                   </div>
                 </div>
@@ -385,9 +385,9 @@ export function TalentProfileModal({
                             <span className="font-bold text-midnight dark:text-white">
                               {rev.authorName}
                             </span>
-                            <span className="flex text-amber-500">
+                            <span className="flex text-gold">
                               {Array.from({ length: rev.rating || 5 }).map((_, i) => (
-                                <Star key={i} size={10} className="fill-amber-500 text-amber-500" />
+                                <Star key={i} size={10} className="fill-gold text-gold" />
                               ))}
                             </span>
                           </div>
@@ -410,7 +410,7 @@ export function TalentProfileModal({
                 <p className="text-[8.5px] font-black uppercase tracking-wider text-carbon/50 dark:text-white/50">
                   Starting Rate
                 </p>
-                <p className="text-sm font-black text-emerald-600 dark:text-emerald-400">
+                <p className="text-sm font-black text-gold">
                   ₱{profile.baseRate?.toLocaleString() || "0"}
                 </p>
               </div>
@@ -429,7 +429,7 @@ export function TalentProfileModal({
                     rating: profile.rating,
                   });
                 }}
-                className="flex-1 py-3 px-4 rounded-xl bg-gradient-to-r from-amber-500 via-amber-400 to-orange-500 text-midnight font-black uppercase tracking-widest text-[10px] shadow-lg shadow-amber-500/20 hover:shadow-xl transition-all flex items-center justify-center gap-2 cursor-pointer"
+                className="flex-1 py-3 px-4 rounded-xl bg-gold hover:bg-gold-hover text-white shadow-md font-black uppercase tracking-widest text-[10px] shadow-lg shadow-amber-500/20 hover:shadow-xl transition-all flex items-center justify-center gap-2 cursor-pointer"
               >
                 <Sparkles size={13} />
                 <span>Book with AI Concierge</span>

@@ -544,27 +544,27 @@ export default function FinancialOperationsPage() {
         title="Financial Operations"
         breadcrumb="Ledger & Treasury"
         badge={
-          <span className="px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+          <span className="px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-gold/10 text-gold border border-gold-border">
             Escrow Guarded
           </span>
         }
-        gradientFrom="from-emerald-400"
-        gradientTo="to-teal-500"
-        shadowColor="shadow-emerald-500/20"
+        gradientFrom="from-charcoal"
+        gradientTo="to-charcoal"
+        shadowColor="shadow-black/10"
       />
 
       {fetchError && (
-        <div className="p-4 sm:p-5 rounded-2xl bg-rose-500/10 border border-rose-500/20 flex flex-col sm:flex-row items-center justify-between gap-4 text-rose-600 dark:text-rose-400">
+        <div className="p-4 sm:p-5 rounded-2xl bg-terracotta-tint border border-terracotta-border flex flex-col sm:flex-row items-center justify-between gap-4 text-terracotta">
           <div className="flex items-center gap-3">
             <AlertCircle className="w-5 h-5 shrink-0" />
             <div>
               <p className="text-xs sm:text-sm font-bold">Failed to load financial records & ledgers.</p>
-              <p className="text-[10px] text-rose-500/80">Could not connect to database treasury tables.</p>
+              <p className="text-[10px] text-terracotta/80">Could not connect to database treasury tables.</p>
             </div>
           </div>
           <button
             onClick={() => loadData()}
-            className="w-full sm:w-auto px-4 py-2 rounded-xl bg-rose-500 text-white font-black uppercase text-[10px] tracking-wider hover:bg-rose-600 transition-all cursor-pointer"
+            className="w-full sm:w-auto px-4 py-2 rounded-xl bg-terracotta text-white font-bold uppercase text-[10px] tracking-wider hover:bg-terracotta/90 transition-all cursor-pointer"
           >
             Retry Connection
           </button>
@@ -620,7 +620,7 @@ export default function FinancialOperationsPage() {
                       <div className="flex items-center justify-between">
                         <label className="text-[10px] font-black uppercase tracking-widest text-carbon dark:text-white/60">Select Un-Billed Event</label>
                         {selectedEvent?.deliverables?.some((d: any) => d.status === "VERIFIED") && (
-                          <span className="text-[9px] font-black uppercase tracking-wider text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 px-2 py-0.5 rounded-full border border-emerald-200 dark:border-emerald-800 flex items-center gap-1">
+                          <span className="text-[9px] font-black uppercase tracking-wider text-gold bg-gold-tint text-gold px-2 py-0.5 rounded-full border border-gold-border flex items-center gap-1">
                             <Sparkles className="w-2.5 h-2.5" /> Deliverable Approved
                           </span>
                         )}
@@ -646,8 +646,8 @@ export default function FinancialOperationsPage() {
 
                       {/* Callout banner if selected event has approved deliverable */}
                       {selectedEvent?.deliverables?.some((d: any) => d.status === "VERIFIED") && (
-                        <div className="p-3 bg-emerald-50/80 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/50 rounded-xl flex items-start gap-2.5 text-emerald-800 dark:text-emerald-300 text-xs mt-2 shadow-xs">
-                          <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-emerald-600 dark:text-emerald-400" />
+                        <div className="p-3 bg-gold-tint/40 border border-gold-border rounded-xl flex items-start gap-2.5 text-charcoal text-xs mt-2 shadow-xs">
+                          <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-gold" />
                           <div>
                             <p className="font-black text-[11px] uppercase tracking-wide">Proof of Work Verified</p>
                             <p className="text-[10px] font-medium opacity-90 mt-0.5 leading-relaxed">
@@ -675,7 +675,7 @@ export default function FinancialOperationsPage() {
                     <div className="space-y-1.5">
                       <div className="flex justify-between items-center">
                         <label className="text-[10px] font-black uppercase tracking-widest text-carbon dark:text-white/60">Agency Retainer Rate</label>
-                        <span className="text-xs font-black text-blue-600 dark:text-blue-400">{agencyRetainer}%</span>
+                        <span className="text-xs font-black text-charcoal">{agencyRetainer}%</span>
                       </div>
                       <input 
                         type="range" min="0" max="50" value={agencyRetainer} onChange={(e) => setAgencyRetainer(Number(e.target.value))}
@@ -688,11 +688,11 @@ export default function FinancialOperationsPage() {
                   <div className="p-4 rounded-xl bg-black/[0.02] dark:bg-white/[0.02] border border-black/5 dark:border-white/5 space-y-2">
                     <div className="flex justify-between items-center text-xs">
                       <span className="text-carbon dark:text-white/60">Agency Retainer:</span>
-                      <span className="font-black text-rose-600 dark:text-rose-400">₱{agencyCut.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+                      <span className="font-black text-terracotta">₱{agencyCut.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
                     </div>
                     <div className="flex justify-between items-center text-xs">
                       <span className="text-carbon dark:text-white/60">Net Talent Pool:</span>
-                      <span className="font-black text-emerald-600 dark:text-emerald-400 text-sm">₱{netPool.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+                      <span className="font-black text-gold text-sm">₱{netPool.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
                     </div>
                   </div>
                 </div>
@@ -706,7 +706,7 @@ export default function FinancialOperationsPage() {
                         <h3 className="text-sm font-black uppercase tracking-widest text-midnight dark:text-white">Distribution Engine</h3>
                       </div>
                       <span className={`px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest shadow-sm dark:shadow-none border ${
-                        totalAllocation === 100 ? "bg-emerald-50 text-emerald-700 border-emerald-200" : "bg-rose-50 text-rose-700 border-rose-200 animate-pulse"
+                        totalAllocation === 100 ? "bg-gold-tint text-gold border border-gold-border" : "bg-terracotta-tint text-terracotta border border-terracotta-border animate-pulse"
                       }`}>
                         Allocation: {totalAllocation}%
                       </span>
@@ -729,7 +729,7 @@ export default function FinancialOperationsPage() {
                               className="grid grid-cols-12 gap-2 sm:gap-4 items-center px-2"
                             >
                               <div className="col-span-7 sm:col-span-6 flex gap-2 items-center">
-                                <button onClick={() => handleConfirmRemoveTalent(talent)} className="shrink-0 p-1.5 bg-rose-50 dark:bg-rose-950/40 text-rose-500 rounded-lg hover:bg-rose-500 hover:text-white transition-colors" title="Remove Talent">
+                                <button onClick={() => handleConfirmRemoveTalent(talent)} className="shrink-0 p-1.5 bg-terracotta-tint text-terracotta rounded-lg hover:bg-terracotta hover:text-white border border-terracotta-border transition-colors" title="Remove Talent">
                                   <X className="w-3.5 h-3.5" />
                                 </button>
                                 
@@ -743,14 +743,14 @@ export default function FinancialOperationsPage() {
                                           setTalents(talents.map(t => t.id === talent.id ? { ...t, talentId: selected.id, name: selected.user?.name || "Unknown" } : t));
                                         }
                                       }}
-                                      className="w-full bg-white dark:bg-midnight border border-blue-200 dark:border-blue-500/30 rounded-xl py-3 px-4 pr-8 text-xs font-bold text-midnight dark:text-white outline-none focus:ring-4 focus:ring-blue-500/10 shadow-sm dark:shadow-none transition-colors cursor-pointer appearance-none"
+                                      className="w-full bg-white dark:bg-midnight border border-stone rounded-xl py-3 px-4 pr-8 text-xs font-bold text-midnight dark:text-white outline-none focus:ring-4 focus:ring-gold/15 shadow-sm dark:shadow-none transition-colors cursor-pointer appearance-none"
                                     >
                                       <option value="" disabled className="bg-white dark:bg-midnight text-midnight dark:text-white">Select Talent...</option>
                                       {systemTalents?.map(st => (
                                         <option key={st.id} value={st.id} className="bg-white dark:bg-midnight text-midnight dark:text-white">{st.user?.name}</option>
                                       ))}
                                     </select>
-                                    <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-blue-500 pointer-events-none" />
+                                    <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gold pointer-events-none" />
                                   </div>
                                 ) : (
                                   <div className="w-full bg-black/[0.03] dark:bg-white/[0.05] border border-black/5 dark:border-white/5 rounded-xl py-3 px-4 flex justify-between items-center opacity-80 cursor-not-allowed">
@@ -763,7 +763,7 @@ export default function FinancialOperationsPage() {
                               <div className="col-span-5 sm:col-span-3">
                                 <input 
                                   type="number" value={talent.share || ''} onChange={(e) => updateShare(talent.id, Number(e.target.value))}
-                                  className="w-full bg-black/[0.03] dark:bg-white/[0.05] border border-black/10 dark:border-white/10 rounded-xl py-3 px-4 text-xs font-black text-center text-midnight dark:text-white outline-none focus:bg-white dark:focus:bg-midnight/40 focus:border-blue-300 shadow-sm dark:shadow-none transition-colors"
+                                  className="w-full bg-black/[0.03] dark:bg-white/[0.05] border border-black/10 dark:border-white/10 rounded-xl py-3 px-4 text-xs font-black text-center text-midnight dark:text-white outline-none focus:bg-white dark:focus:bg-midnight/40 focus:border-gold shadow-sm dark:shadow-none transition-colors"
                                 />
                               </div>
                               <div className="hidden sm:block sm:col-span-3 text-right">
@@ -779,7 +779,7 @@ export default function FinancialOperationsPage() {
                         )}
                       </AnimatePresence>
                       
-                      <button onClick={addAdHocTalent} className="mt-4 px-4 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/40 transition-colors flex items-center gap-1.5 border border-dashed border-blue-200 dark:border-blue-800/40 bg-white dark:bg-midnight/40">
+                      <button onClick={addAdHocTalent} className="mt-4 px-4 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest text-charcoal hover:bg-stone/30 transition-colors flex items-center gap-1.5 border border-dashed border-stone bg-surface">
                         <UserPlus className="w-3 h-3" /> Add Ad-Hoc Talent
                       </button>
                     </div>
@@ -807,37 +807,37 @@ export default function FinancialOperationsPage() {
               {/* TOP SUMMARY KPI STRIP */}
               <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-6">
                 <div className="bg-white/90 dark:bg-midnight/60 backdrop-blur-xl p-5 sm:p-6 rounded-[1.8rem] border border-black/10 dark:border-white/5 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none relative overflow-hidden group hover:-translate-y-1 transition-transform">
-                  <div className="absolute -right-10 -top-10 w-28 h-28 rounded-full blur-3xl opacity-0 group-hover:opacity-20 transition-opacity duration-500 bg-emerald-500" />
+                  <div className="absolute -right-10 -top-10 w-28 h-28 rounded-full blur-3xl opacity-0 group-hover:opacity-20 transition-opacity duration-500 bg-gold" />
                   <p className="text-[10px] font-black uppercase tracking-widest text-carbon dark:text-white/60">Gross Processed</p>
                   <h3 className="text-2xl sm:text-3xl font-black text-midnight dark:text-white tracking-tighter mt-1">₱{totalGrossYTD.toLocaleString()}</h3>
-                  <span className="inline-flex items-center gap-1 text-[9px] font-black uppercase tracking-widest text-emerald-600 dark:text-emerald-400 mt-1">
+                  <span className="inline-flex items-center gap-1 text-[9px] font-black uppercase tracking-widest text-gold mt-1">
                     <TrendingUp className="w-3 h-3" /> YTD Volume
                   </span>
                 </div>
                 
                 <div className="bg-white/90 dark:bg-midnight/60 backdrop-blur-xl p-5 sm:p-6 rounded-[1.8rem] border border-black/10 dark:border-white/5 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none relative overflow-hidden group hover:-translate-y-1 transition-transform">
-                  <div className="absolute -right-10 -top-10 w-28 h-28 rounded-full blur-3xl opacity-0 group-hover:opacity-20 transition-opacity duration-500 bg-amber-500" />
+                  <div className="absolute -right-10 -top-10 w-28 h-28 rounded-full blur-3xl opacity-0 group-hover:opacity-20 transition-opacity duration-500 bg-gold" />
                   <p className="text-[10px] font-black uppercase tracking-widest text-carbon dark:text-white/60">Locked in Escrow</p>
-                  <h3 className="text-2xl sm:text-3xl font-black text-amber-600 dark:text-amber-400 tracking-tighter mt-1">₱{totalEscrowHeld.toLocaleString()}</h3>
-                  <span className="inline-flex items-center gap-1 text-[9px] font-black uppercase tracking-widest text-amber-600 dark:text-amber-400 mt-1">
+                  <h3 className="text-2xl sm:text-3xl font-black text-gold tracking-tighter mt-1">₱{totalEscrowHeld.toLocaleString()}</h3>
+                  <span className="inline-flex items-center gap-1 text-[9px] font-black uppercase tracking-widest text-gold mt-1">
                     <Lock className="w-3 h-3" /> Active Protection
                   </span>
                 </div>
                 
                 <div className="bg-white/90 dark:bg-midnight/60 backdrop-blur-xl p-5 sm:p-6 rounded-[1.8rem] border border-black/10 dark:border-white/5 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none relative overflow-hidden group hover:-translate-y-1 transition-transform">
-                  <div className="absolute -right-10 -top-10 w-28 h-28 rounded-full blur-3xl opacity-0 group-hover:opacity-20 transition-opacity duration-500 bg-emerald-500" />
+                  <div className="absolute -right-10 -top-10 w-28 h-28 rounded-full blur-3xl opacity-0 group-hover:opacity-20 transition-opacity duration-500 bg-gold" />
                   <p className="text-[10px] font-black uppercase tracking-widest text-carbon dark:text-white/60">Ready to Release</p>
-                  <h3 className="text-2xl sm:text-3xl font-black text-emerald-600 dark:text-emerald-400 tracking-tighter mt-1">₱{totalReadyToClaim.toLocaleString()}</h3>
-                  <span className="inline-flex items-center gap-1 text-[9px] font-black uppercase tracking-widest text-emerald-600 dark:text-emerald-400 mt-1">
+                  <h3 className="text-2xl sm:text-3xl font-black text-gold tracking-tighter mt-1">₱{totalReadyToClaim.toLocaleString()}</h3>
+                  <span className="inline-flex items-center gap-1 text-[9px] font-black uppercase tracking-widest text-gold mt-1">
                     <Zap className="w-3 h-3" /> Event Verified
                   </span>
                 </div>
                 
                 <div className="bg-white/90 dark:bg-midnight/60 backdrop-blur-xl p-5 sm:p-6 rounded-[1.8rem] border border-black/10 dark:border-white/5 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none relative overflow-hidden group hover:-translate-y-1 transition-transform">
-                  <div className="absolute -right-10 -top-10 w-28 h-28 rounded-full blur-3xl opacity-0 group-hover:opacity-20 transition-opacity duration-500 bg-blue-500" />
+                  <div className="absolute -right-10 -top-10 w-28 h-28 rounded-full blur-3xl opacity-0 group-hover:opacity-20 transition-opacity duration-500 bg-charcoal" />
                   <p className="text-[10px] font-black uppercase tracking-widest text-carbon dark:text-white/60">Settled & Claimed</p>
-                  <h3 className="text-2xl sm:text-3xl font-black text-blue-600 dark:text-blue-400 tracking-tighter mt-1">₱{totalPaidOut.toLocaleString()}</h3>
-                  <span className="inline-flex items-center gap-1 text-[9px] font-black uppercase tracking-widest text-blue-600 dark:text-blue-400 mt-1">
+                  <h3 className="text-2xl sm:text-3xl font-black text-charcoal tracking-tighter mt-1">₱{totalPaidOut.toLocaleString()}</h3>
+                  <span className="inline-flex items-center gap-1 text-[9px] font-black uppercase tracking-widest text-charcoal mt-1">
                     <CheckCircle2 className="w-3 h-3" /> Paid to Talents
                   </span>
                 </div>
@@ -853,9 +853,9 @@ export default function FinancialOperationsPage() {
                   <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 lg:pb-0">
                     {[
                       { id: "All", label: "All Records", icon: <Activity className="w-3 h-3" /> },
-                      { id: "PROCESSING", label: "Locked in Escrow", icon: <Lock className="w-3 h-3 text-amber-500" /> },
-                      { id: "READY_TO_CLAIM", label: "Ready to Release", icon: <Zap className="w-3 h-3 text-emerald-500" /> },
-                      { id: "CLAIMED", label: "Settled", icon: <CheckCircle2 className="w-3 h-3 text-blue-500" /> },
+                      { id: "PROCESSING", label: "Locked in Escrow", icon: <Lock className="w-3 h-3 text-gold" /> },
+                      { id: "READY_TO_CLAIM", label: "Ready to Release", icon: <Zap className="w-3 h-3 text-gold" /> },
+                      { id: "CLAIMED", label: "Settled", icon: <CheckCircle2 className="w-3 h-3 text-gold" /> },
                     ].map((pill) => (
                       <button
                         key={pill.id}
@@ -894,7 +894,7 @@ export default function FinancialOperationsPage() {
                       onClick={handleExportLedgers}
                       className="min-h-[42px] px-4 py-2 bg-white dark:bg-midnight/40 border border-black/10 dark:border-white/10 rounded-xl text-[10px] font-black uppercase tracking-widest text-midnight dark:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-all flex items-center justify-center gap-2 shadow-sm shrink-0"
                     >
-                      <Download className="w-3.5 h-3.5 text-emerald-500" /> Export CSV
+                      <Download className="w-3.5 h-3.5 text-gold" /> Export CSV
                     </button>
                   </div>
                 </div>
@@ -909,7 +909,7 @@ export default function FinancialOperationsPage() {
                     >
                       <div className="flex items-start justify-between gap-2">
                         <div>
-                          <p className="text-xs font-black text-blue-600 truncate">{log.event?.name || "Event Record"}</p>
+                          <p className="text-xs font-black text-charcoal truncate">{log.event?.name || "Event Record"}</p>
                           <p className="text-[11px] font-bold text-midnight dark:text-white mt-0.5">{log.talent?.user?.name || "Talent"}</p>
                           <p className="text-[9px] text-carbon/60 dark:text-white/50">{new Date(log.createdAt).toLocaleDateString()}</p>
                         </div>
@@ -921,7 +921,7 @@ export default function FinancialOperationsPage() {
 
                       <div className="pt-2 border-t border-black/5 dark:border-white/5 flex items-center justify-between gap-3">
                         <div className="flex items-center gap-1.5 text-[9px] font-bold text-carbon/60 dark:text-white/50">
-                          <Eye className="w-3 h-3 text-blue-500" />
+                          <Eye className="w-3 h-3 text-gold" />
                           <span>Tap for Receipt</span>
                         </div>
 
@@ -933,8 +933,8 @@ export default function FinancialOperationsPage() {
                             disabled={isStatusUpdating}
                             className={`min-h-[38px] text-[9px] font-black uppercase tracking-widest px-3 py-1.5 rounded-lg border outline-none cursor-pointer appearance-none text-center shadow-sm transition-colors ${
                               log.status === "CLAIMED" ? "bg-black/5 dark:bg-white/5 text-carbon dark:text-white/60 border-transparent" :
-                              log.status === "READY_TO_CLAIM" ? "bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-200" :
-                              "bg-amber-50 dark:bg-amber-500/10 text-amber-700 dark:text-amber-400 border-amber-200"
+                              log.status === "READY_TO_CLAIM" ? "bg-gold-tint text-gold border border-gold-border" :
+                              "bg-stone/30 text-charcoal border border-stone"
                             }`}
                           >
                             <option value="PROCESSING" className="bg-white dark:bg-midnight text-midnight dark:text-white">🔒 Locked Escrow</option>
@@ -976,7 +976,7 @@ export default function FinancialOperationsPage() {
                             {new Date(log.createdAt).toLocaleDateString()}
                           </td>
                           <td className="px-6 py-4">
-                            <p className="text-xs font-black text-blue-600 dark:text-blue-400 group-hover:underline truncate max-w-[200px]">
+                            <p className="text-xs font-black text-charcoal group-hover:underline truncate max-w-[200px]">
                               {log.event?.name}
                             </p>
                             <span className="text-[9px] text-carbon/60 dark:text-white/50">
@@ -996,8 +996,8 @@ export default function FinancialOperationsPage() {
                               disabled={isStatusUpdating}
                               className={`text-[9px] font-black uppercase tracking-widest px-3 py-2 rounded-lg border outline-none cursor-pointer appearance-none text-center shadow-sm dark:shadow-none transition-colors ${
                                 log.status === "CLAIMED" ? "bg-black/5 dark:bg-white/5 text-carbon dark:text-white/60 border-transparent hover:bg-black/10 dark:hover:bg-white/10" :
-                                log.status === "READY_TO_CLAIM" ? "bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-200 hover:bg-emerald-100" :
-                                "bg-amber-50 dark:bg-amber-500/10 text-amber-700 dark:text-amber-400 border-amber-200 hover:bg-amber-100"
+                                log.status === "READY_TO_CLAIM" ? "bg-gold-tint text-gold border border-gold-border hover:bg-gold-tint/80" :
+                                "bg-stone/30 text-charcoal border border-stone hover:bg-stone/40"
                               }`}
                             >
                               <option value="PROCESSING" className="bg-white dark:bg-midnight text-midnight dark:text-white">🔒 Locked Escrow</option>
@@ -1044,7 +1044,7 @@ export default function FinancialOperationsPage() {
               {/* TIME-HORIZON SELECTOR BAR */}
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-2xl bg-white/90 dark:bg-midnight/60 border border-black/10 dark:border-white/5 shadow-sm">
                 <div className="flex items-center gap-2">
-                  <Clock className="w-4 h-4 text-blue-500" />
+                  <Clock className="w-4 h-4 text-gold" />
                   <span className="text-[10px] font-black uppercase tracking-widest text-midnight dark:text-white">
                     Reporting Time Horizon:
                   </span>
@@ -1074,7 +1074,7 @@ export default function FinancialOperationsPage() {
                 <div className="bg-white/90 dark:bg-midnight/60 backdrop-blur-xl p-6 rounded-[2rem] border border-black/10 dark:border-white/5 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
                   <div className="flex items-center justify-between mb-3">
                     <span className="text-[10px] font-black uppercase tracking-widest text-carbon dark:text-white/60">Gross Flow</span>
-                    <span className="px-2 py-0.5 rounded-full text-[8.5px] font-black uppercase tracking-wider bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 flex items-center gap-1">
+                    <span className="px-2 py-0.5 rounded-full text-[8.5px] font-black uppercase tracking-wider bg-gold/10 text-gold border border-gold-border flex items-center gap-1">
                       <TrendingUp className="w-2.5 h-2.5" /> +14.2%
                     </span>
                   </div>
@@ -1090,11 +1090,11 @@ export default function FinancialOperationsPage() {
                 <div className="bg-white/90 dark:bg-midnight/60 backdrop-blur-xl p-6 rounded-[2rem] border border-black/10 dark:border-white/5 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
                   <div className="flex items-center justify-between mb-3">
                     <span className="text-[10px] font-black uppercase tracking-widest text-carbon dark:text-white/60">Safe in Escrow</span>
-                    <span className="px-2 py-0.5 rounded-full text-[8.5px] font-black uppercase tracking-wider bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20 flex items-center gap-1">
+                    <span className="px-2 py-0.5 rounded-full text-[8.5px] font-black uppercase tracking-wider bg-gold/10 text-gold border border-gold-border flex items-center gap-1">
                       <Lock className="w-2.5 h-2.5" /> {escrowPct.toFixed(0)}% Locked
                     </span>
                   </div>
-                  <h3 className="text-3xl font-black text-amber-600 dark:text-amber-400 tracking-tight">
+                  <h3 className="text-3xl font-black text-gold tracking-tight">
                     ₱{horizonEscrow.toLocaleString()}
                   </h3>
                   <p className="text-[10px] text-carbon/70 dark:text-white/60 mt-2">
@@ -1106,7 +1106,7 @@ export default function FinancialOperationsPage() {
                 <div className="bg-white/90 dark:bg-midnight/60 backdrop-blur-xl p-6 rounded-[2rem] border border-black/10 dark:border-white/5 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
                   <div className="flex items-center justify-between mb-3">
                     <span className="text-[10px] font-black uppercase tracking-widest text-carbon dark:text-white/60">Avg Turnaround</span>
-                    <span className="px-2 py-0.5 rounded-full text-[8.5px] font-black uppercase tracking-wider bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 flex items-center gap-1">
+                    <span className="px-2 py-0.5 rounded-full text-[8.5px] font-black uppercase tracking-wider bg-gold/10 text-gold border border-gold-border flex items-center gap-1">
                       <Zap className="w-2.5 h-2.5" /> 12% Faster
                     </span>
                   </div>
@@ -1122,11 +1122,11 @@ export default function FinancialOperationsPage() {
                 <div className="bg-white/90 dark:bg-midnight/60 backdrop-blur-xl p-6 rounded-[2rem] border border-black/10 dark:border-white/5 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
                   <div className="flex items-center justify-between mb-3">
                     <span className="text-[10px] font-black uppercase tracking-widest text-carbon dark:text-white/60">Ready to Claim</span>
-                    <span className="px-2 py-0.5 rounded-full text-[8.5px] font-black uppercase tracking-wider bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20 flex items-center gap-1">
+                    <span className="px-2 py-0.5 rounded-full text-[8.5px] font-black uppercase tracking-wider bg-charcoal/10 text-charcoal border border-stone flex items-center gap-1">
                       <CheckCircle2 className="w-2.5 h-2.5" /> Ready
                     </span>
                   </div>
-                  <h3 className="text-3xl font-black text-emerald-600 dark:text-emerald-400 tracking-tight">
+                  <h3 className="text-3xl font-black text-gold tracking-tight">
                     ₱{horizonReady.toLocaleString()}
                   </h3>
                   <p className="text-[10px] text-carbon/70 dark:text-white/60 mt-2">
@@ -1139,7 +1139,7 @@ export default function FinancialOperationsPage() {
               <div className="bg-white/90 dark:bg-midnight/60 backdrop-blur-xl p-6 sm:p-8 rounded-[1.5rem] sm:rounded-[2rem] border border-black/10 dark:border-white/5 shadow-sm space-y-5">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    <ShieldCheck className="w-4 h-4 text-emerald-500" />
+                    <ShieldCheck className="w-4 h-4 text-gold" />
                     <h3 className="text-sm font-black uppercase tracking-widest text-midnight dark:text-white">
                       Escrow Fund Health & Liquidity Distribution
                     </h3>
@@ -1153,51 +1153,51 @@ export default function FinancialOperationsPage() {
                 <div className="w-full h-4 rounded-full bg-black/5 dark:bg-white/5 overflow-hidden flex shadow-inner">
                   <div 
                     style={{ width: `${escrowPct}%` }} 
-                    className="bg-amber-400 h-full transition-all duration-700" 
+                    className="bg-gold h-full transition-all duration-700" 
                     title={`Locked in Escrow: ${escrowPct.toFixed(1)}%`}
                   />
                   <div 
                     style={{ width: `${readyPct}%` }} 
-                    className="bg-emerald-500 h-full transition-all duration-700" 
+                    className="bg-gold h-full transition-all duration-700" 
                     title={`Ready to Release: ${readyPct.toFixed(1)}%`}
                   />
                   <div 
                     style={{ width: `${claimedPct}%` }} 
-                    className="bg-blue-600 h-full transition-all duration-700" 
+                    className="bg-charcoal h-full transition-all duration-700" 
                     title={`Settled & Claimed: ${claimedPct.toFixed(1)}%`}
                   />
                 </div>
 
                 {/* 3 Status Detail Cards */}
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                  <div className="p-4 rounded-xl bg-amber-500/5 border border-amber-500/10 flex items-center justify-between">
+                  <div className="p-4 rounded-xl bg-gold/5 border border-stone flex items-center justify-between">
                     <div>
-                      <p className="text-[9px] font-black uppercase tracking-widest text-amber-600 dark:text-amber-400 flex items-center gap-1.5">
+                      <p className="text-[9px] font-black uppercase tracking-widest text-gold flex items-center gap-1.5">
                         <Lock className="w-3 h-3" /> Locked in Escrow
                       </p>
                       <p className="text-lg font-black text-midnight dark:text-white mt-1">₱{horizonEscrow.toLocaleString()}</p>
                     </div>
-                    <span className="text-xs font-black text-amber-600 dark:text-amber-400">{escrowPct.toFixed(1)}%</span>
+                    <span className="text-xs font-black text-gold">{escrowPct.toFixed(1)}%</span>
                   </div>
 
-                  <div className="p-4 rounded-xl bg-emerald-500/5 border border-emerald-500/10 flex items-center justify-between">
+                  <div className="p-4 rounded-xl bg-gold/5 border border-gold-border flex items-center justify-between">
                     <div>
-                      <p className="text-[9px] font-black uppercase tracking-widest text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
+                      <p className="text-[9px] font-black uppercase tracking-widest text-gold flex items-center gap-1.5">
                         <Zap className="w-3 h-3" /> Ready for Release
                       </p>
                       <p className="text-lg font-black text-midnight dark:text-white mt-1">₱{horizonReady.toLocaleString()}</p>
                     </div>
-                    <span className="text-xs font-black text-emerald-600 dark:text-emerald-400">{readyPct.toFixed(1)}%</span>
+                    <span className="text-xs font-black text-gold">{readyPct.toFixed(1)}%</span>
                   </div>
 
-                  <div className="p-4 rounded-xl bg-blue-500/5 border border-blue-500/10 flex items-center justify-between">
+                  <div className="p-4 rounded-xl bg-charcoal/5 border border-stone flex items-center justify-between">
                     <div>
-                      <p className="text-[9px] font-black uppercase tracking-widest text-blue-600 dark:text-blue-400 flex items-center gap-1.5">
+                      <p className="text-[9px] font-black uppercase tracking-widest text-charcoal flex items-center gap-1.5">
                         <CheckCircle2 className="w-3 h-3" /> Settled & Paid Out
                       </p>
                       <p className="text-lg font-black text-midnight dark:text-white mt-1">₱{horizonClaimed.toLocaleString()}</p>
                     </div>
-                    <span className="text-xs font-black text-blue-600 dark:text-blue-400">{claimedPct.toFixed(1)}%</span>
+                    <span className="text-xs font-black text-charcoal">{claimedPct.toFixed(1)}%</span>
                   </div>
                 </div>
               </div>
@@ -1208,7 +1208,7 @@ export default function FinancialOperationsPage() {
                 <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-10">
                   <div>
                     <div className="flex items-center gap-2 mb-1">
-                      <div className="w-2.5 h-2.5 rounded-full bg-blue-500 animate-pulse"></div>
+                      <div className="w-2.5 h-2.5 rounded-full bg-charcoal animate-pulse"></div>
                       <h3 className="text-base sm:text-lg font-black uppercase tracking-widest text-midnight dark:text-white">
                         Financial Matrix: Flow vs Retainer
                       </h3>
@@ -1221,14 +1221,14 @@ export default function FinancialOperationsPage() {
                   <div className="flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto">
                     {/* Visual Metric Legend */}
                     <div className="flex items-center gap-1 bg-black/5 dark:bg-white/5 p-1 rounded-xl w-full sm:w-auto justify-center">
-                      <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[9px] font-black uppercase tracking-widest text-emerald-700 dark:text-emerald-400">
-                        <span className="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Gross
+                      <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[9px] font-black uppercase tracking-widest text-gold dark:text-gold">
+                        <span className="w-2.5 h-2.5 rounded-full bg-gold"></span> Gross
                       </span>
-                      <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[9px] font-black uppercase tracking-widest text-blue-700 dark:text-blue-400">
-                        <span className="w-2.5 h-2.5 rounded-full bg-blue-500"></span> Net Talent
+                      <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[9px] font-black uppercase tracking-widest text-charcoal">
+                        <span className="w-2.5 h-2.5 rounded-full bg-charcoal"></span> Net Talent
                       </span>
-                      <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[9px] font-black uppercase tracking-widest text-violet-700 dark:text-violet-400">
-                        <span className="w-2.5 h-2.5 rounded-full bg-violet-500"></span> Agency Cut
+                      <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[9px] font-black uppercase tracking-widest text-charcoal">
+                        <span className="w-2.5 h-2.5 rounded-full bg-stone"></span> Agency Cut
                       </span>
                     </div>
                     
@@ -1265,20 +1265,20 @@ export default function FinancialOperationsPage() {
                         exit={{ opacity: 0, y: 10, scale: 0.95 }}
                         className="absolute top-0 left-1/2 -translate-x-1/2 z-50 bg-midnight text-white p-5 rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.3)] border border-white/10 w-64 pointer-events-none"
                       >
-                        <h4 className="text-sm font-black uppercase tracking-widest text-blue-400 mb-3 pb-2 border-b border-white/10 text-center">
+                        <h4 className="text-sm font-black uppercase tracking-widest text-charcoal mb-3 pb-2 border-b border-white/10 text-center">
                           {hoveredData.month} Performance
                         </h4>
                         <div className="space-y-2.5">
                           <div className="flex justify-between items-center text-xs font-bold">
-                            <span className="text-emerald-400 flex items-center gap-1.5"><TrendingUp className="w-3.5 h-3.5" /> Gross</span>
+                            <span className="text-gold flex items-center gap-1.5"><TrendingUp className="w-3.5 h-3.5" /> Gross</span>
                             <span>₱{hoveredData.gross.toLocaleString()}</span>
                           </div>
                           <div className="flex justify-between items-center text-xs font-bold">
-                            <span className="text-blue-400 flex items-center gap-1.5"><Banknote className="w-3.5 h-3.5" /> Net Talent</span>
+                            <span className="text-charcoal flex items-center gap-1.5"><Banknote className="w-3.5 h-3.5" /> Net Talent</span>
                             <span>₱{hoveredData.net.toLocaleString()}</span>
                           </div>
                           <div className="flex justify-between items-center text-xs font-bold pt-2 border-t border-white/10">
-                            <span className="text-violet-400 flex items-center gap-1.5"><Calculator className="w-3.5 h-3.5" /> Agency Retainer</span>
+                            <span className="text-charcoal flex items-center gap-1.5"><Calculator className="w-3.5 h-3.5" /> Agency Retainer</span>
                             <span>₱{hoveredData.agency.toLocaleString()}</span>
                           </div>
                         </div>
@@ -1303,7 +1303,7 @@ export default function FinancialOperationsPage() {
                           initial={{ height: 0 }} 
                           animate={{ height: `${(data.gross / maxChartValue) * 100}%` }} 
                           transition={{ duration: 0.8, type: "spring", bounce: 0.25 }}
-                          className="w-1/3 max-w-[28px] bg-gradient-to-t from-emerald-500 to-emerald-400 rounded-t-md relative shadow-[0_0_15px_rgba(16,185,129,0.2)] group-hover:shadow-[0_0_20px_rgba(16,185,129,0.4)] transition-shadow min-h-[4px]"
+                          className="w-1/3 max-w-[28px] bg-gradient-to-t from-gold to-gold-hover rounded-t-md relative shadow-[0_0_15px_rgba(16,185,129,0.2)] group-hover:shadow-[0_0_20px_rgba(16,185,129,0.4)] transition-shadow min-h-[4px]"
                         />
                         
                         {/* Net Talent Bar */}
@@ -1311,7 +1311,7 @@ export default function FinancialOperationsPage() {
                           initial={{ height: 0 }} 
                           animate={{ height: `${(data.net / maxChartValue) * 100}%` }} 
                           transition={{ duration: 0.8, delay: 0.1, type: "spring", bounce: 0.25 }}
-                          className="w-1/3 max-w-[28px] bg-gradient-to-t from-blue-600 to-blue-400 rounded-t-md relative shadow-[0_0_15px_rgba(59,130,246,0.2)] group-hover:shadow-[0_0_20px_rgba(59,130,246,0.4)] transition-shadow min-h-[4px]"
+                          className="w-1/3 max-w-[28px] bg-gradient-to-t from-charcoal to-charcoal-light rounded-t-md relative shadow-[0_0_15px_rgba(59,130,246,0.2)] group-hover:shadow-[0_0_20px_rgba(59,130,246,0.4)] transition-shadow min-h-[4px]"
                         />
                         
                         {/* Agency Cut Bar */}
@@ -1319,12 +1319,12 @@ export default function FinancialOperationsPage() {
                           initial={{ height: 0 }} 
                           animate={{ height: `${(data.agency / maxChartValue) * 100}%` }} 
                           transition={{ duration: 0.8, delay: 0.2, type: "spring", bounce: 0.25 }}
-                          className="w-1/3 max-w-[28px] bg-gradient-to-t from-violet-600 to-violet-400 rounded-t-md relative shadow-[0_0_15px_rgba(139,92,246,0.2)] group-hover:shadow-[0_0_20px_rgba(139,92,246,0.4)] transition-shadow min-h-[4px]"
+                          className="w-1/3 max-w-[28px] bg-gradient-to-t from-stone to-stone-muted rounded-t-md relative shadow-[0_0_15px_rgba(139,92,246,0.2)] group-hover:shadow-[0_0_20px_rgba(139,92,246,0.4)] transition-shadow min-h-[4px]"
                         />
                       </div>
                       
                       <div className="pt-2 text-center">
-                        <p className={`text-[10px] font-black uppercase tracking-widest transition-colors ${hoveredData?.month === data.month ? 'text-blue-600 dark:text-blue-400' : 'text-carbon dark:text-white/60'}`}>
+                        <p className={`text-[10px] font-black uppercase tracking-widest transition-colors ${hoveredData?.month === data.month ? 'text-charcoal' : 'text-carbon dark:text-white/60'}`}>
                           {data.month.substring(0,3)}
                         </p>
                       </div>

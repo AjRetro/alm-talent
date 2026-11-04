@@ -312,7 +312,7 @@ export default function TalentDirectMessages() {
           ========================================= */}
       <motion.div variants={item} className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white/90 dark:bg-midnight/90 backdrop-blur-xl p-6 rounded-[2rem] border border-black/10 dark:border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none shrink-0">
         <div className="flex items-center gap-4">
-          <div className="w-12 h-12 bg-gradient-to-br from-amber-400 to-orange-500 rounded-[1.2rem] flex items-center justify-center text-white shadow-lg shadow-amber-500/20 shrink-0">
+          <div className="w-12 h-12 bg-charcoal text-gold border border-gold-border rounded-[1.2rem] flex items-center justify-center text-white shadow-lg shadow-gold/20 shrink-0">
             <MessageSquare className="w-5 h-5" />
           </div>
           <div>
@@ -322,9 +322,9 @@ export default function TalentDirectMessages() {
 
         {/* Request Counter Pill */}
         <div className="flex items-center gap-2 self-start sm:self-auto">
-          <div className="px-4 py-2.5 rounded-xl bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/20 flex items-center gap-2 shadow-sm">
-            <Sparkles className="w-3.5 h-3.5 text-amber-500" />
-            <span className="text-[10px] font-black uppercase tracking-widest text-amber-800 dark:text-amber-400">
+          <div className="px-4 py-2.5 rounded-xl bg-gold-tint border border-gold-border flex items-center gap-2 shadow-sm">
+            <Sparkles className="w-3.5 h-3.5 text-gold" />
+            <span className="text-[10px] font-black uppercase tracking-widest text-gold">
               {requestChats.length} Pending {requestChats.length === 1 ? "Request" : "Requests"}
             </span>
           </div>
@@ -338,7 +338,7 @@ export default function TalentDirectMessages() {
         
         {isLoading && (
           <div className="absolute inset-0 z-50 flex items-center justify-center bg-white/50 dark:bg-midnight/50 backdrop-blur-sm rounded-[2.5rem]">
-            <Loader2 className="w-8 h-8 text-amber-500 animate-spin" />
+            <Loader2 className="w-8 h-8 text-gold animate-spin" />
           </div>
         )}
 
@@ -372,7 +372,7 @@ export default function TalentDirectMessages() {
               >
                 Requests ({requestChats.length})
                 {requestChats.length > 0 && (
-                  <span className="w-2 h-2 rounded-full bg-rose-500 animate-pulse" />
+                  <span className="w-2 h-2 rounded-full bg-gold animate-pulse" />
                 )}
               </button>
             </div>
@@ -385,7 +385,7 @@ export default function TalentDirectMessages() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search users..."
-                className="w-full bg-white dark:bg-midnight/50 border border-black/10 dark:border-white/10 rounded-xl py-2.5 pl-9 pr-4 text-xs font-bold text-midnight dark:text-white focus:outline-none focus:border-amber-400 transition-all shadow-sm"
+                className="w-full bg-white dark:bg-midnight/50 border border-black/10 dark:border-white/10 rounded-xl py-2.5 pl-9 pr-4 text-xs font-bold text-midnight dark:text-white focus:outline-none focus:border-gold transition-all shadow-sm"
               />
             </div>
           </div>
@@ -401,7 +401,7 @@ export default function TalentDirectMessages() {
                   key={room.id}
                   onClick={() => { setSelectedRoomId(room.id); setMobileShowChat(true); }}
                   className={`w-full p-4 text-left transition-all flex items-start gap-3.5 hover:bg-black/[0.02] dark:hover:bg-white/[0.02] ${
-                    isSelected ? "bg-amber-50/70 dark:bg-amber-500/10 hover:bg-amber-50/90 dark:hover:bg-amber-500/20 border-l-4 border-l-amber-500" : ""
+                    isSelected ? "bg-gold-tint/70 dark:bg-gold/10 hover:bg-gold-tint/90 bg-gold/20 border-l-4 border-l-amber-500" : ""
                   }`}
                 >
                   {/* User Avatar */}
@@ -426,7 +426,7 @@ export default function TalentDirectMessages() {
                       )}
                     </div>
 
-                    <p className="text-[9px] font-black uppercase tracking-widest text-amber-600 dark:text-amber-400 mt-0.5 truncate">
+                    <p className="text-[9px] font-black uppercase tracking-widest text-gold mt-0.5 truncate">
                       {!room.isAccepted ? "Pending Approval" : (room.client?.organization || "Direct User")}
                     </p>
 
@@ -484,11 +484,11 @@ export default function TalentDirectMessages() {
 
                 {/* Status Badge */}
                 {selectedRoom.isAccepted ? (
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/20 text-emerald-700 dark:text-emerald-400 text-[9px] font-black uppercase tracking-widest shadow-sm">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gold-tint dark:bg-gold/10 border border-gold-border border-gold-border text-gold text-gold text-[9px] font-black uppercase tracking-widest shadow-sm">
                     <ShieldCheck className="w-3.5 h-3.5" /> Active Chat
                   </span>
                 ) : (
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/20 text-amber-700 dark:text-amber-400 text-[9px] font-black uppercase tracking-widest shadow-sm">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gold-tint border border-gold-border text-gold text-gold text-[9px] font-black uppercase tracking-widest shadow-sm">
                     <Clock className="w-3.5 h-3.5" /> Request Pending
                   </span>
                 )}
@@ -547,11 +547,11 @@ export default function TalentDirectMessages() {
 
               {/* Pending Bookings Area (if any) */}
               {selectedRoom.pendingBookings && selectedRoom.pendingBookings.length > 0 && (
-                <div className="p-4 border-t border-black/5 dark:border-white/10 bg-amber-50/50 dark:bg-amber-500/10">
+                <div className="p-4 border-t border-black/5 dark:border-white/10 bg-gold-tint/50 dark:bg-gold/10">
                   <h4 className="text-xs font-black text-midnight dark:text-white mb-3">Pending Booking Requests</h4>
                   <div className="space-y-3">
                     {selectedRoom.pendingBookings.map((booking: any) => (
-                      <div key={booking.id} className="bg-white dark:bg-midnight rounded-xl p-4 border border-amber-200 dark:border-amber-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                      <div key={booking.id} className="bg-white dark:bg-midnight rounded-xl p-4 border border-gold-border border-gold-border flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                         <div>
                           <p className="text-sm font-black text-midnight dark:text-white">{booking.event?.name}</p>
                           <p className="text-[10px] font-bold text-carbon dark:text-white/60">
@@ -562,14 +562,14 @@ export default function TalentDirectMessages() {
                           <button 
                             onClick={() => handleDeclineBooking(booking.id)}
                             disabled={isProcessingRequest}
-                            className="px-4 py-2 rounded-lg bg-black/5 dark:bg-white/5 hover:bg-rose-500 hover:text-white text-xs font-bold transition-colors disabled:opacity-50"
+                            className="px-4 py-2 rounded-lg bg-black/5 dark:bg-white/5 hover:bg-terracotta hover:text-white border border-terracotta-border text-terracotta text-xs font-bold transition-colors disabled:opacity-50"
                           >
                             Decline
                           </button>
                           <button 
                             onClick={() => handleAcceptBooking(booking.id)}
                             disabled={isProcessingRequest}
-                            className="px-4 py-2 rounded-lg bg-amber-400 hover:bg-amber-500 text-midnight text-xs font-bold transition-colors disabled:opacity-50 flex items-center gap-1"
+                            className="px-4 py-2 rounded-lg bg-gold hover:bg-gold-hover text-white text-xs font-bold transition-colors disabled:opacity-50 flex items-center gap-1"
                           >
                             {isProcessingRequest && <Loader2 className="w-3 h-3 animate-spin" />}
                             Accept
@@ -602,7 +602,7 @@ export default function TalentDirectMessages() {
                       className="w-12 h-[52px] min-w-0 px-0 rounded-xl bg-black/10 dark:bg-white/10 hover:bg-black/20 dark:hover:bg-white/20 text-midnight dark:text-white border border-black/10 dark:border-white/10 shadow-sm transition-all flex items-center justify-center disabled:opacity-50 cursor-pointer"
                     >
                       {isUploading ? (
-                        <Loader2 className="w-5 h-5 animate-spin text-amber-500" />
+                        <Loader2 className="w-5 h-5 animate-spin text-gold" />
                       ) : (
                         <FileIcon className="w-5 h-5 text-midnight dark:text-white" />
                       )}
@@ -614,12 +614,12 @@ export default function TalentDirectMessages() {
                       value={messageText}
                       onChange={(e) => setMessageText(e.target.value)}
                       placeholder={`Message ${selectedRoom.client?.name || "user"}...`}
-                      className="flex-1 bg-black/[0.03] dark:bg-white/5 border border-black/10 dark:border-white/10 rounded-xl py-3.5 px-4 text-xs font-bold text-midnight dark:text-white focus:bg-white dark:focus:bg-white/10 focus:border-amber-400 dark:focus:border-amber-500 focus:ring-4 focus:ring-amber-500/10 outline-none transition-all"
+                      className="flex-1 bg-black/[0.03] dark:bg-white/5 border border-black/10 dark:border-white/10 rounded-xl py-3.5 px-4 text-xs font-bold text-midnight dark:text-white focus:bg-white dark:focus:bg-white/10 focus:border-gold dark:focus:border-gold focus:ring-4 focus:ring-gold/10 outline-none transition-all"
                     />
                     <button
                       type="submit"
                       disabled={!messageText.trim() || isSending}
-                      className="bg-midnight dark:bg-white text-white dark:text-midnight px-6 py-3.5 rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-amber-400 dark:hover:bg-amber-400 hover:text-midnight transition-all shadow-lg shadow-midnight/20 disabled:opacity-50 flex items-center gap-2 shrink-0"
+                      className="bg-midnight dark:bg-white text-white dark:text-midnight px-6 py-3.5 rounded-xl text-[10px] font-black uppercase tracking-widest bg-gold bg-gold hover:text-midnight transition-all shadow-lg shadow-midnight/20 disabled:opacity-50 flex items-center gap-2 shrink-0"
                     >
                       {isSending ? <Loader2 className="w-4 h-4 animate-spin" /> : <>Send <Send className="w-3.5 h-3.5" /></>}
                     </button>
@@ -633,9 +633,9 @@ export default function TalentDirectMessages() {
                 </div>
               ) : (
                 /* REQUEST ACCEPTANCE GATE */
-                <div className="p-6 bg-amber-50/60 dark:bg-amber-500/10 border-t border-amber-200/80 dark:border-amber-500/20 flex flex-col sm:flex-row items-center justify-between gap-4 shrink-0">
+                <div className="p-6 bg-gold-tint/40 border-t border-gold-border flex flex-col sm:flex-row items-center justify-between gap-4 shrink-0">
                   <div className="flex items-start gap-3">
-                    <ShieldAlert className="w-5 h-5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
+                    <ShieldAlert className="w-5 h-5 text-gold shrink-0 mt-0.5" />
                     <div>
                       <p className="text-xs font-black text-midnight dark:text-white">
                         {selectedRoom.client?.name || "This user"} wants to chat with you
@@ -650,14 +650,14 @@ export default function TalentDirectMessages() {
                     <button
                       onClick={handleDeclineRequest}
                       disabled={isProcessingRequest}
-                      className="flex-1 sm:flex-initial px-4 py-3 rounded-xl bg-white dark:bg-midnight border border-rose-200 dark:border-rose-500/20 text-rose-600 dark:text-rose-400 hover:bg-rose-500 hover:text-white dark:hover:bg-rose-500 dark:hover:text-white text-[10px] font-black uppercase tracking-widest transition-all flex items-center justify-center gap-1.5 shadow-sm disabled:opacity-50"
+                      className="flex-1 sm:flex-initial px-4 py-3 rounded-xl bg-white dark:bg-midnight border border-terracotta-border border-terracotta-border text-terracotta text-terracotta hover:bg-terracotta hover:text-white border border-terracotta-border text-terracotta dark:bg-terracotta dark:hover:text-white text-[10px] font-black uppercase tracking-widest transition-all flex items-center justify-center gap-1.5 shadow-sm disabled:opacity-50"
                     >
                       <XCircle className="w-3.5 h-3.5" /> Decline
                     </button>
                     <button
                       onClick={handleAcceptRequest}
                       disabled={isProcessingRequest}
-                      className="flex-1 sm:flex-initial px-5 py-3 rounded-xl bg-midnight dark:bg-white text-white dark:text-midnight hover:bg-emerald-600 dark:hover:bg-emerald-400 dark:hover:text-midnight text-[10px] font-black uppercase tracking-widest transition-all flex items-center justify-center gap-1.5 shadow-lg shadow-midnight/20 disabled:opacity-50"
+                      className="flex-1 sm:flex-initial px-5 py-3 rounded-xl bg-midnight dark:bg-white text-white dark:text-midnight bg-gold dark:hover:bg-gold dark:hover:text-midnight text-[10px] font-black uppercase tracking-widest transition-all flex items-center justify-center gap-1.5 shadow-lg shadow-midnight/20 disabled:opacity-50"
                     >
                       {isProcessingRequest ? (
                         <Loader2 className="w-3.5 h-3.5 animate-spin" />

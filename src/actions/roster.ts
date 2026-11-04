@@ -4,13 +4,13 @@ import prisma from "@/lib/prisma";
 import { redisGet, redisSet, redisDel, REDIS_KEYS, REDIS_TTL } from "@/lib/redis";
 
 const COLOR_PALETTES = [
-  { color: "from-rose-100 via-pink-50 to-teal-100", text: "text-rose-400", border: "border-rose-400" },
-  { color: "from-amber-100 via-yellow-50 to-orange-100", text: "text-amber-500", border: "border-amber-500" },
-  { color: "from-indigo-100 via-blue-50 to-purple-100", text: "text-indigo-500", border: "border-indigo-500" },
-  { color: "from-emerald-100 via-green-50 to-cyan-100", text: "text-emerald-600", border: "border-emerald-600" },
-  { color: "from-purple-100 via-fuchsia-50 to-pink-100", text: "text-purple-500", border: "border-purple-500" },
-  { color: "from-orange-100 via-red-50 to-rose-100", text: "text-orange-500", border: "border-orange-500" },
-  { color: "from-cyan-100 via-blue-50 to-indigo-100", text: "text-cyan-600", border: "border-cyan-600" },
+  { color: "from-stone/20 via-surface to-stone/30", text: "text-gold", border: "border-gold-border" },
+  { color: "from-stone/20 via-surface to-stone/30", text: "text-gold", border: "border-gold-border" },
+  { color: "from-stone/20 via-surface to-stone/30", text: "text-gold", border: "border-gold-border" },
+  { color: "from-stone/20 via-surface to-stone/30", text: "text-gold", border: "border-gold-border" },
+  { color: "from-stone/20 via-surface to-stone/30", text: "text-gold", border: "border-gold-border" },
+  { color: "from-stone/20 via-surface to-stone/30", text: "text-gold", border: "border-gold-border" },
+  { color: "from-stone/20 via-surface to-stone/30", text: "text-gold", border: "border-gold-border" },
 ];
 
 export async function getRoster() {
