@@ -499,7 +499,7 @@ export default function TalentDeliverables() {
                       type="url" 
                       value={linkInput}
                       onChange={(e) => setLinkInput(e.target.value)}
-                      placeholder="e.g. https://drive.google.com/... or Facebook Post URL" 
+                      placeholder="e.g. https://drive.google.com/... or Facebook Post Link" 
                       className="w-full bg-black/[0.03] dark:bg-white/5 border border-black/10 dark:border-white/10 rounded-xl py-3 pl-11 pr-4 text-xs font-bold text-midnight dark:text-white focus:bg-white dark:focus:bg-white/10 focus:border-amber-400 dark:focus:border-amber-500 focus:ring-4 focus:ring-amber-500/10 transition-all outline-none shadow-sm" 
                     />
                   </div>

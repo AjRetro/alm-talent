@@ -48,6 +48,18 @@ export default function TalentProfilePage() {
   const [activeReviewFilter, setActiveReviewFilter] = useState("Top Reviews"); 
   const [isCopied, setIsCopied] = useState(false); 
 
+  // Real-time clock helpers for date/time validation
+  const isStartDateToday = Boolean(
+    bookingDateRange?.from &&
+    bookingDateRange.from.toDateString() === new Date().toDateString()
+  );
+  const isSingleDay = Boolean(
+    bookingDateRange?.from &&
+    bookingDateRange?.to &&
+    bookingDateRange.from.toDateString() === bookingDateRange.to.toDateString()
+  );
+  const currentHHmm = `${String(new Date().getHours()).padStart(2, "0")}:${String(new Date().getMinutes()).padStart(2, "0")}`; 
+
   const params = useParams();
   const router = useRouter();
   const talentId = params?.id as string;
@@ -92,6 +104,24 @@ export default function TalentProfilePage() {
       toast.error("Please fill all required fields (including start/end dates and times).");
       return;
     }
+
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    if (bookingDateRange.from < today) {
+      toast.error("Booking date cannot be in the past. Please select an upcoming date.");
+      return;
+    }
+
+    if (isStartDateToday && startTime < currentHHmm) {
+      toast.error(`Start time cannot be in the past. Current time is ${currentHHmm}. Please select an upcoming time.`);
+      return;
+    }
+
+    if (isSingleDay && endTime <= startTime) {
+      toast.error("Event end time must be after the start time.");
+      return;
+    }
+
     if (!userId) return;
     setIsSubmittingBooking(true);
     
@@ -621,12 +651,39 @@ ${description}`;
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 lg:gap-5">
                   <div className="space-y-1.5 lg:space-y-2">
-                    <label className="text-[9px] lg:text-[10px] font-black uppercase tracking-widest text-midnight pl-1">Start Time</label>
-                    <input type="time" value={startTime} onChange={e => setStartTime(e.target.value)} className="w-full bg-[#fafafa] border border-black/10 rounded-xl lg:rounded-2xl px-4 py-3 lg:py-3.5 text-xs lg:text-sm font-medium text-midnight focus:outline-none focus:border-midnight transition-colors" />
+                    <label className="text-[9px] lg:text-[10px] font-black uppercase tracking-widest text-midnight pl-1 flex items-center justify-between">
+                      <span>Start Time</span>
+                      {isStartDateToday && (
+                        <span className="text-[9px] text-amber-600 font-bold normal-case">
+                          Min: {currentHHmm}
+                        </span>
+                      )}
+                    </label>
+                    <input 
+                      type="time" 
+                      value={startTime} 
+                      min={isStartDateToday ? currentHHmm : undefined}
+                      onChange={e => {
+                        const val = e.target.value;
+                        if (isStartDateToday && val < currentHHmm) {
+                          toast.error(`Cannot select a past time for today (current time: ${currentHHmm}).`);
+                          setStartTime(currentHHmm);
+                        } else {
+                          setStartTime(val);
+                        }
+                      }} 
+                      className="w-full bg-[#fafafa] border border-black/10 rounded-xl lg:rounded-2xl px-4 py-3 lg:py-3.5 text-xs lg:text-sm font-medium text-midnight focus:outline-none focus:border-midnight transition-colors" 
+                    />
                   </div>
                   <div className="space-y-1.5 lg:space-y-2">
                     <label className="text-[9px] lg:text-[10px] font-black uppercase tracking-widest text-midnight pl-1">End Time</label>
-                    <input type="time" value={endTime} onChange={e => setEndTime(e.target.value)} className="w-full bg-[#fafafa] border border-black/10 rounded-xl lg:rounded-2xl px-4 py-3 lg:py-3.5 text-xs lg:text-sm font-medium text-midnight focus:outline-none focus:border-midnight transition-colors" />
+                    <input 
+                      type="time" 
+                      value={endTime} 
+                      min={isSingleDay && startTime ? startTime : undefined}
+                      onChange={e => setEndTime(e.target.value)} 
+                      className="w-full bg-[#fafafa] border border-black/10 rounded-xl lg:rounded-2xl px-4 py-3 lg:py-3.5 text-xs lg:text-sm font-medium text-midnight focus:outline-none focus:border-midnight transition-colors" 
+                    />
                   </div>
                 </div>
                 
