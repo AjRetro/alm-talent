@@ -23,12 +23,12 @@ const Sidebar = ({ pathname, isCEO, isFinance, isComms, setIsSettingsOpen, onLog
   
     <>
       <div className="p-8 flex items-center gap-4 shrink-0 border-b border-white/5">
-        <div className="w-12 h-12 bg-charcoal border border-gold/30 rounded-[1.2rem] flex items-center justify-center text-gold shadow-lg shadow-black/20 shrink-0">
+        <div className="w-12 h-12 bg-slate-900 border border-blue-500/30 rounded-[1.2rem] flex items-center justify-center text-brand shadow-lg shadow-black/20 shrink-0">
           <Command className="w-6 h-6" />
         </div>
         <div>
           <span className="text-xl font-black tracking-widest uppercase leading-none block text-white">ALM</span>
-          <span className="text-[9px] font-bold text-gold tracking-[0.2em] uppercase block mt-1">Command Center</span>
+          <span className="text-[9px] font-bold text-brand tracking-[0.2em] uppercase block mt-1">Command Center</span>
         </div>
       </div>
 
@@ -78,19 +78,19 @@ const Sidebar = ({ pathname, isCEO, isFinance, isComms, setIsSettingsOpen, onLog
           className="p-3.5 sm:p-4 bg-white/5 rounded-2xl border border-white/10 backdrop-blur-xl mb-3 sm:mb-4 flex items-center justify-between group cursor-pointer hover:bg-white/10 transition-colors"
         >
           <div className="flex items-center gap-3.5 overflow-hidden">
-            <div className="w-10 h-10 rounded-full bg-charcoal border border-gold/40 flex items-center justify-center text-gold font-bold shadow-md group-hover:scale-105 transition-transform shrink-0">
+            <div className="w-10 h-10 rounded-full bg-slate-900 border border-blue-500/40 flex items-center justify-center text-brand font-bold shadow-md group-hover:scale-105 transition-transform shrink-0">
               {session?.user?.name?.charAt(0) || "A"}
             </div>
             <div className="overflow-hidden">
               <p className="text-xs font-bold text-white truncate">{displayName || session?.user?.name || "Admin User"}</p>
-              <p className="text-[9px] font-bold uppercase tracking-widest text-gold mt-0.5">{roleDisplay}</p>
+              <p className="text-[9px] font-bold uppercase tracking-widest text-brand mt-0.5">{roleDisplay}</p>
             </div>
           </div>
           <Settings className="w-4 h-4 text-white/30 group-hover:text-white transition-colors" />
         </div>
         <button 
           onClick={onLogoutClick}
-          className="w-full flex items-center justify-center gap-2 py-3.5 sm:py-4 min-h-[44px] rounded-xl text-[10px] font-black uppercase tracking-widest text-white/60 hover:text-terracotta hover:bg-terracotta-tint transition-colors border border-transparent hover:border-terracotta-border active:scale-98"
+          className="w-full flex items-center justify-center gap-2 py-3.5 sm:py-4 min-h-[44px] rounded-xl text-[10px] font-black uppercase tracking-widest text-white/60 hover:text-danger hover:bg-danger-tint transition-colors border border-transparent hover:border-danger-border active:scale-98"
         >
           <LogOut size={14} /> Secure Logout
         </button>
@@ -314,7 +314,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                 onFocus={() => setIsSearchFocused(true)}
                 onBlur={() => setTimeout(() => setIsSearchFocused(false), 200)}
                 placeholder="Search globally..." 
-                className="w-72 bg-black/5 dark:bg-white/5 border border-transparent rounded-2xl py-3 pl-11 pr-4 text-sm font-bold text-midnight dark:text-white focus:outline-none focus:ring-4 focus:ring-gold/15 focus:bg-surface focus:border-gold-border transition-all shadow-inner placeholder:text-carbon/50 dark:placeholder:text-white/30"
+                className="w-72 bg-black/5 dark:bg-white/5 border border-transparent rounded-2xl py-3 pl-11 pr-4 text-sm font-bold text-midnight dark:text-white focus:outline-none focus:ring-4 focus:ring-gold/15 focus:bg-surface focus:border-brand-border transition-all shadow-inner placeholder:text-carbon/50 dark:placeholder:text-white/30"
               />
               
               <AnimatePresence>
@@ -475,7 +475,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
               <div className="p-8 space-y-8">
                 {/* Profile Section */}
                 <section>
-                  <p className="text-[10px] font-black uppercase tracking-widest text-gold mb-4 flex items-center gap-2"><Users className="w-3.5 h-3.5"/> Profile Information</p>
+                  <p className="text-[10px] font-black uppercase tracking-widest text-brand mb-4 flex items-center gap-2"><Users className="w-3.5 h-3.5"/> Profile Information</p>
                   <div className="flex items-center gap-5 mb-6">
                     <div className="w-20 h-20 rounded-2xl bg-charcoal border border-gold/40 flex items-center justify-center text-3xl text-gold font-bold shadow-md">
                       {(displayName || session?.user?.name)?.charAt(0) || "A"}
@@ -492,7 +492,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                       <input type="text"
                         value={settingsForm.firstName}
                         onChange={e => setSettingsForm(p => ({ ...p, firstName: e.target.value }))}
-                        className="w-full bg-black/[0.03] dark:bg-white/5 border border-black/5 dark:border-white/10 rounded-xl py-3 px-4 text-sm font-bold text-midnight dark:text-white focus:bg-white dark:focus:bg-white/10 focus:border-gold outline-none transition-all shadow-inner"
+                        className="w-full bg-black/[0.03] dark:bg-white/5 border border-black/5 dark:border-white/10 rounded-xl py-3 px-4 text-sm font-bold text-midnight dark:text-white focus:bg-white dark:focus:bg-white/10 focus:border-brand outline-none transition-all shadow-inner"
                       />
                     </div>
                     <div className="col-span-2">
@@ -500,7 +500,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                       <input type="text" maxLength={2}
                         value={settingsForm.middleName}
                         onChange={e => setSettingsForm(p => ({ ...p, middleName: e.target.value }))}
-                        className="w-full bg-black/[0.03] dark:bg-white/5 border border-black/5 dark:border-white/10 rounded-xl py-3 px-3 text-sm font-bold text-midnight dark:text-white focus:bg-white dark:focus:bg-white/10 focus:border-gold outline-none transition-all shadow-inner text-center"
+                        className="w-full bg-black/[0.03] dark:bg-white/5 border border-black/5 dark:border-white/10 rounded-xl py-3 px-3 text-sm font-bold text-midnight dark:text-white focus:bg-white dark:focus:bg-white/10 focus:border-brand outline-none transition-all shadow-inner text-center"
                       />
                     </div>
                     <div className="col-span-5">
@@ -508,7 +508,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                       <input type="text"
                         value={settingsForm.lastName}
                         onChange={e => setSettingsForm(p => ({ ...p, lastName: e.target.value }))}
-                        className="w-full bg-black/[0.03] dark:bg-white/5 border border-black/5 dark:border-white/10 rounded-xl py-3 px-4 text-sm font-bold text-midnight dark:text-white focus:bg-white dark:focus:bg-white/10 focus:border-gold outline-none transition-all shadow-inner"
+                        className="w-full bg-black/[0.03] dark:bg-white/5 border border-black/5 dark:border-white/10 rounded-xl py-3 px-4 text-sm font-bold text-midnight dark:text-white focus:bg-white dark:focus:bg-white/10 focus:border-brand outline-none transition-all shadow-inner"
                       />
                     </div>
                   </div>
@@ -522,18 +522,18 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
                 {/* Appearance / Display */}
                 <section>
-                  <p className="text-[10px] font-black uppercase tracking-widest text-gold mb-4 flex items-center gap-2"><Monitor className="w-3.5 h-3.5"/> Appearance</p>
+                  <p className="text-[10px] font-black uppercase tracking-widest text-brand mb-4 flex items-center gap-2"><Monitor className="w-3.5 h-3.5"/> Appearance</p>
                   <div className="grid grid-cols-2 gap-4">
                     <button 
                       onClick={() => setTheme('light')}
-                      className={`p-4 border-2 rounded-2xl flex flex-col items-center justify-center gap-3 transition-colors ${theme === 'light' ? 'border-gold bg-gold-tint text-charcoal' : 'border-transparent bg-black/5 dark:bg-white/5 text-carbon dark:text-white/60 hover:bg-black/10 dark:hover:bg-white/10'}`}
+                      className={`p-4 border-2 rounded-2xl flex flex-col items-center justify-center gap-3 transition-colors ${theme === 'light' ? 'border-brand bg-blue-50 text-blue-700' : 'border-transparent bg-black/5 dark:bg-white/5 text-carbon dark:text-white/60 hover:bg-black/10 dark:hover:bg-white/10'}`}
                     >
                       <Sun className="w-6 h-6" />
                       <span className="text-[10px] font-black uppercase tracking-widest">Light Mode</span>
                     </button>
                     <button 
                       onClick={() => setTheme('dark')}
-                      className={`p-4 border-2 rounded-2xl flex flex-col items-center justify-center gap-3 transition-colors ${theme === 'dark' ? 'border-gold bg-gold-tint text-charcoal dark:bg-gold-tint/40 dark:text-gold' : 'border-transparent bg-black/5 dark:bg-white/5 text-carbon dark:text-white/60 hover:bg-black/10 dark:hover:bg-white/10'}`}
+                      className={`p-4 border-2 rounded-2xl flex flex-col items-center justify-center gap-3 transition-colors ${theme === 'dark' ? 'border-brand bg-blue-50 text-blue-700 dark:bg-gold-tint/40 dark:text-gold' : 'border-transparent bg-black/5 dark:bg-white/5 text-carbon dark:text-white/60 hover:bg-black/10 dark:hover:bg-white/10'}`}
                     >
                       <Moon className="w-6 h-6" />
                       <span className="text-[10px] font-black uppercase tracking-widest">Dark Mode</span>
@@ -546,7 +546,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
                 {/* Security */}
                 <section>
-                  <p className="text-[10px] font-black uppercase tracking-widest text-gold mb-4 flex items-center gap-2"><Shield className="w-3.5 h-3.5"/> Security Credentials</p>
+                  <p className="text-[10px] font-black uppercase tracking-widest text-brand mb-4 flex items-center gap-2"><Shield className="w-3.5 h-3.5"/> Security Credentials</p>
                   <div className="space-y-4">
                     <div>
                       <label className="text-[9px] font-black uppercase tracking-widest text-carbon dark:text-white/50 ml-1 block mb-1">Current Password</label>
@@ -555,7 +555,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                           value={settingsForm.currentPassword}
                           onChange={e => setSettingsForm(p => ({ ...p, currentPassword: e.target.value }))}
                           placeholder="Enter current password"
-                          className="w-full bg-black/[0.03] dark:bg-white/5 border border-black/5 dark:border-white/10 rounded-xl py-3 px-4 pr-11 text-sm font-bold text-midnight dark:text-white focus:bg-white dark:focus:bg-white/10 focus:border-gold outline-none transition-all shadow-inner"
+                          className="w-full bg-black/[0.03] dark:bg-white/5 border border-black/5 dark:border-white/10 rounded-xl py-3 px-4 pr-11 text-sm font-bold text-midnight dark:text-white focus:bg-white dark:focus:bg-white/10 focus:border-brand outline-none transition-all shadow-inner"
                         />
                         <button type="button" onClick={() => setShowCurrentPw(!showCurrentPw)}
                           className="absolute right-3 top-1/2 -translate-y-1/2 text-carbon/50 dark:text-white/30 hover:text-midnight dark:hover:text-white transition-colors">
@@ -570,7 +570,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                           value={settingsForm.newPassword}
                           onChange={e => setSettingsForm(p => ({ ...p, newPassword: e.target.value }))}
                           placeholder="Min. 8 characters"
-                          className="w-full bg-black/[0.03] dark:bg-white/5 border border-black/5 dark:border-white/10 rounded-xl py-3 px-4 pr-11 text-sm font-bold text-midnight dark:text-white focus:bg-white dark:focus:bg-white/10 focus:border-gold outline-none transition-all shadow-inner"
+                          className="w-full bg-black/[0.03] dark:bg-white/5 border border-black/5 dark:border-white/10 rounded-xl py-3 px-4 pr-11 text-sm font-bold text-midnight dark:text-white focus:bg-white dark:focus:bg-white/10 focus:border-brand outline-none transition-all shadow-inner"
                         />
                         <button type="button" onClick={() => setShowNewPw(!showNewPw)}
                           className="absolute right-3 top-1/2 -translate-y-1/2 text-carbon/50 dark:text-white/30 hover:text-midnight dark:hover:text-white transition-colors">
@@ -584,7 +584,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                         value={settingsForm.confirmPassword}
                         onChange={e => setSettingsForm(p => ({ ...p, confirmPassword: e.target.value }))}
                         placeholder="Re-enter new password"
-                        className="w-full bg-black/[0.03] dark:bg-white/5 border border-black/5 dark:border-white/10 rounded-xl py-3 px-4 text-sm font-bold text-midnight dark:text-white focus:bg-white dark:focus:bg-white/10 focus:border-gold outline-none transition-all shadow-inner"
+                        className="w-full bg-black/[0.03] dark:bg-white/5 border border-black/5 dark:border-white/10 rounded-xl py-3 px-4 text-sm font-bold text-midnight dark:text-white focus:bg-white dark:focus:bg-white/10 focus:border-brand outline-none transition-all shadow-inner"
                       />
                     </div>
                   </div>
@@ -593,19 +593,19 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
               <div className="p-6 bg-black/[0.02] dark:bg-white/[0.02] border-t border-black/5 dark:border-white/5 mt-auto shrink-0 space-y-3">
                 {settingsError && (
-                  <p className="text-xs font-bold text-terracotta bg-terracotta-tint border border-terracotta-border rounded-xl py-2.5 px-4 text-center">
+                  <p className="text-xs font-bold text-danger bg-danger-tint border border-danger-border rounded-xl py-2.5 px-4 text-center">
                     {settingsError}
                   </p>
                 )}
                 {settingsSaved && (
-                  <p className="text-xs font-bold text-gold bg-gold-tint border border-gold-border rounded-xl py-2.5 px-4 text-center flex items-center justify-center gap-2">
+                  <p className="text-xs font-bold text-brand bg-blue-50 border border-blue-200 rounded-xl py-2.5 px-4 text-center flex items-center justify-center gap-2">
                     <CheckCircle2 className="w-4 h-4" /> Changes saved — name updated!
                   </p>
                 )}
                 <button 
                   onClick={handleSaveSettings}
                   disabled={isSavingSettings}
-                  className="w-full bg-midnight dark:bg-white text-white dark:text-midnight py-4 rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-carbon dark:hover:bg-white/80 transition-colors shadow-xl flex items-center justify-center gap-2 disabled:opacity-60"
+                  className="w-full bg-brand hover:bg-blue-600 text-white py-4 rounded-xl text-[10px] font-black uppercase tracking-widest transition-colors shadow-lg shadow-blue-500/20 flex items-center justify-center gap-2 disabled:opacity-60"
                 >
                   {isSavingSettings ? <Loader2 className="w-4 h-4 animate-spin" /> : "Save All Changes"}
                 </button>
@@ -614,7 +614,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                     setIsSettingsOpen(false);
                     setIsLogoutModalOpen(true);
                   }}
-                  className="w-full border border-terracotta-border text-terracotta py-3 rounded-xl text-[10px] font-bold uppercase tracking-widest hover:bg-terracotta-tint transition-colors flex items-center justify-center gap-2"
+                  className="w-full border border-danger-border text-danger py-3 rounded-xl text-[10px] font-bold uppercase tracking-widest hover:bg-danger-tint transition-colors flex items-center justify-center gap-2"
                 >
                   <LogOut size={12} /> Sign Out
                 </button>
@@ -635,7 +635,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         confirmLabel="Yes, Sign Out"
         cancelLabel="Stay Logged In"
         variant="danger"
-        icon={<LogOut className="w-5 h-5 text-terracotta" />}
+        icon={<LogOut className="w-5 h-5 text-danger" />}
       />
 
     </div>
@@ -647,7 +647,7 @@ function formatDate() {
   return new Date().toLocaleDateString('en-US', options);
 }
 
-function SidebarItem({ href, icon, label, active, colorClass = "bg-gold/15 text-gold" }: { href: string, icon: React.ReactNode, label: string, active: boolean, colorClass?: string }) {
+function SidebarItem({ href, icon, label, active, colorClass = "bg-brand/15 text-brand" }: { href: string, icon: React.ReactNode, label: string, active: boolean, colorClass?: string }) {
   return (
     <Link 
       href={href}

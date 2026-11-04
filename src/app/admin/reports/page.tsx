@@ -335,7 +335,7 @@ export default function ReportReviewerPage() {
         title="Report Reviewer"
         breadcrumb="Deliverables & QA"
         badge={
-          <span className="px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-gold/10 text-charcoal border border-gold/20">
+          <span className="px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-blue-50 text-blue-700 border border-blue-200">
             {deliverables.filter(d => d.status === "UNDER_REVIEW").length} Pending Review
           </span>
         }
@@ -348,7 +348,7 @@ export default function ReportReviewerPage() {
             className="w-full sm:w-auto px-4 py-3 min-h-[44px] rounded-xl bg-white dark:bg-midnight/60 border border-black/10 dark:border-white/10 text-midnight dark:text-white text-[10px] font-black uppercase tracking-widest hover:bg-black/5 dark:hover:bg-white/5 transition-all flex items-center justify-center gap-2 shadow-sm"
             title="Export Reports to CSV"
           >
-            <Download className="w-4 h-4 text-gold" />
+            <Download className="w-4 h-4 text-brand" />
             <span>Export CSV</span>
           </button>
         }
@@ -374,13 +374,13 @@ export default function ReportReviewerPage() {
         <div className="bg-white/90 dark:bg-midnight/60 backdrop-blur-xl p-5 sm:p-6 rounded-[1.5rem] sm:rounded-[2rem] border border-black/10 dark:border-white/5 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none relative overflow-hidden group hover:-translate-y-1 transition-transform cursor-default">
           <div className="absolute -right-10 -top-10 w-32 h-32 rounded-full blur-3xl opacity-0 group-hover:opacity-20 transition-opacity duration-500 bg-gold/20" />
           <div className="flex justify-between items-start mb-4 relative z-10">
-            <div className="w-10 h-10 bg-gold-tint rounded-2xl flex items-center justify-center text-gold border border-gold-border shadow-sm dark:shadow-none">
+            <div className="w-10 h-10 bg-blue-50 rounded-2xl flex items-center justify-center text-brand border border-blue-200 shadow-sm dark:shadow-none">
               <CheckCircle2 className="w-4 h-4" />
             </div>
           </div>
           <div className="relative z-10">
             <p className="text-[10px] font-black uppercase tracking-widest text-carbon dark:text-white/60">Verified (Cleared)</p>
-            <h3 className="text-3xl sm:text-4xl font-black text-gold tracking-tighter mt-1">
+            <h3 className="text-3xl sm:text-4xl font-black text-brand tracking-tighter mt-1">
               {deliverables.filter(d => d.status === "VERIFIED").length}
             </h3>
           </div>
@@ -410,7 +410,7 @@ export default function ReportReviewerPage() {
           </div>
           <div className="relative z-10">
             <p className="text-[10px] font-black uppercase tracking-widest text-carbon dark:text-white/60">Visual Mastery</p>
-            <h3 className="text-3xl sm:text-4xl font-black text-gold tracking-tighter mt-1">
+            <h3 className="text-3xl sm:text-4xl font-black text-brand tracking-tighter mt-1">
               {deliverables.filter(d => d.isFeatured).length} <span className="text-xs font-bold text-carbon/60">Featured</span>
             </h3>
           </div>
@@ -421,7 +421,7 @@ export default function ReportReviewerPage() {
       <motion.div variants={item} className="bg-white/90 dark:bg-midnight/60 backdrop-blur-xl rounded-[1.5rem] sm:rounded-[2rem] border border-black/10 dark:border-white/5 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none overflow-hidden relative min-h-[400px]">
         {isLoading && (
           <div className="absolute inset-0 z-50 flex items-center justify-center bg-white/90 dark:bg-midnight/60 backdrop-blur-sm rounded-[1.5rem] sm:rounded-[2rem]">
-            <Loader2 className="w-8 h-8 text-gold animate-spin" />
+            <Loader2 className="w-8 h-8 text-brand animate-spin" />
           </div>
         )}
 
@@ -440,7 +440,7 @@ export default function ReportReviewerPage() {
             sortValue={sortBy}
             sortDir={sortDir as any}
             onSortChange={(v, d) => { setSortBy(v); setSortDir(d); }}
-            accentClass="focus:ring-gold/20 focus:border-gold-border"
+            accentClass="focus:ring-brand/20 focus:border-brand"
           />
         </div>
 
@@ -476,9 +476,9 @@ export default function ReportReviewerPage() {
                     </div>
                   </div>
                   <span className={`inline-flex px-2.5 py-1 rounded-full text-[8.5px] font-black uppercase tracking-widest border shrink-0 ${
-                    deliv.status === "VERIFIED" ? "bg-gold-tint text-gold border-gold-border" :
+                    deliv.status === "VERIFIED" ? "bg-blue-50 text-blue-700 border border-blue-200" :
                     deliv.status === "UNDER_REVIEW" ? "bg-stone/30 text-charcoal border-stone" :
-                    deliv.status === "REJECTED" ? "bg-terracotta-tint text-terracotta border border-terracotta-border" :
+                    deliv.status === "REJECTED" ? "bg-danger-tint text-danger border border-danger-border" :
                     "bg-black/5 text-carbon border-black/10"
                   }`}>
                     {formatEnum(deliv.status)}
@@ -760,7 +760,7 @@ export default function ReportReviewerPage() {
                         <span className={`inline-flex px-2.5 py-1 rounded-full text-[8.5px] font-black uppercase tracking-wider border shadow-xs whitespace-nowrap shrink-0 ${
                           deliv.status === "VERIFIED" ? "bg-gold-tint text-gold border border-gold-border" :
                           deliv.status === "UNDER_REVIEW" ? "bg-stone/30 text-charcoal border border-stone" :
-                          deliv.status === "REJECTED" ? "bg-terracotta-tint text-terracotta border border-terracotta-border" :
+                          deliv.status === "REJECTED" ? "bg-danger-tint text-danger border border-danger-border" :
                           "bg-black/5 text-carbon dark:text-white/60 border-black/10 dark:border-white/5"
                         }`}>
                           {formatEnum(deliv.status)}

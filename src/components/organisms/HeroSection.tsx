@@ -39,7 +39,7 @@ export default function HeroSection() {
         talents={talents.length > 0 ? talents : []} 
         headerContent={<HeroHeaderContent stats={stats} />} 
       />
-      <div className="absolute bottom-0 left-0 w-full h-16 sm:h-32 bg-gradient-to-t from-[#fafafa] to-transparent z-30 pointer-events-none"></div>
+      <div className="absolute bottom-0 left-0 w-full h-16 sm:h-32 bg-gradient-to-t from-[#F8FAFC] to-transparent z-30 pointer-events-none"></div>
     </div>
   );
 }
@@ -95,10 +95,10 @@ function HeroHeaderContent({ stats }: { stats: { talentsCount: string; eventsCou
       </motion.p>
       
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }} className="flex flex-col sm:flex-row gap-4 pt-4 relative">
-        <Link href="/roster" className="inline-flex px-8 py-4 text-sm font-black uppercase tracking-widest rounded-full transition-all items-center justify-center gap-2 shadow-[0_10px_30px_rgba(15,23,42,0.3)] bg-midnight text-white hover:bg-black hover:-translate-y-1 hover:shadow-[0_20px_40px_rgba(15,23,42,0.4)]">
+        <Link href="/roster" className="inline-flex px-8 py-4 text-sm font-black uppercase tracking-widest rounded-full transition-all items-center justify-center gap-2 shadow-[0_10px_30px_rgba(59,130,246,0.3)] bg-brand text-white hover:bg-blue-600 hover:-translate-y-1 hover:shadow-[0_20px_40px_rgba(59,130,246,0.4)]">
           Explore Roster <ArrowRight className="w-5 h-5" />
         </Link>
-        <Link href="/partners" className="inline-flex px-8 py-4 text-sm font-black uppercase tracking-widest rounded-full transition-all items-center justify-center gap-2 border border-black/10 bg-white/90 backdrop-blur-md text-midnight hover:border-black/30 hover:bg-white hover:shadow-xl hover:-translate-y-1">
+        <Link href="/partners" className="inline-flex px-8 py-4 text-sm font-black uppercase tracking-widest rounded-full transition-all items-center justify-center gap-2 border border-slate-300 bg-white/90 backdrop-blur-md text-slate-800 hover:border-brand hover:text-brand hover:bg-white hover:shadow-xl hover:-translate-y-1">
           Our Partners
         </Link>
       </motion.div>
@@ -120,7 +120,7 @@ function HeroHeaderContent({ stats }: { stats: { talentsCount: string; eventsCou
         <div className="w-px h-10 bg-black/15 hidden sm:block"></div>
         <div>
           <p className="text-3xl sm:text-4xl font-black text-midnight tracking-tighter flex items-center gap-1.5 drop-shadow-[0_0_15px_rgba(255,255,255,1)]">
-            {stats.overallRating} <Star className="w-6 h-6 text-gold fill-gold drop-shadow-[0_0_10px_rgba(184,145,70,0.4)] mb-1" />
+            {stats.overallRating} <Star className="w-6 h-6 text-brand fill-brand drop-shadow-[0_0_10px_rgba(59,130,246,0.4)] mb-1" />
           </p>
           <p className="text-[9px] sm:text-[10px] uppercase tracking-widest text-midnight/70 font-bold mt-1">Overall Rating</p>
         </div>

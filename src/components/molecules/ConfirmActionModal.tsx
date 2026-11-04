@@ -71,24 +71,24 @@ export function ConfirmActionModal({
   // 4-Color Luxury Variant tokens
   const variantConfig = {
     danger: {
-      iconBg: "bg-terracotta-tint text-terracotta border-terracotta-border",
+      iconBg: "bg-red-50 text-red-600 border-red-200 dark:bg-red-950/40 dark:text-red-400 dark:border-red-900/50",
       defaultIcon: <AlertTriangle className="w-5 h-5" />,
-      confirmBtn: "bg-terracotta hover:bg-terracotta/90 text-white shadow-lg shadow-terracotta/25 border-transparent",
+      confirmBtn: "bg-danger hover:bg-red-600 text-white shadow-lg shadow-red-500/25 border-transparent",
     },
     warning: {
-      iconBg: "bg-gold-tint text-gold border-gold-border",
+      iconBg: "bg-amber-50 text-amber-600 border-amber-200 dark:bg-amber-950/40 dark:text-amber-400 dark:border-amber-800",
       defaultIcon: <AlertCircle className="w-5 h-5" />,
-      confirmBtn: "bg-charcoal hover:bg-black text-white shadow-lg shadow-charcoal/25 border-transparent",
+      confirmBtn: "bg-slate-900 hover:bg-slate-800 text-white shadow-lg shadow-slate-900/25 border-transparent",
     },
     info: {
-      iconBg: "bg-stone/30 text-charcoal border-stone",
+      iconBg: "bg-blue-50 text-blue-600 border-blue-200 dark:bg-blue-950/40 dark:text-blue-400 dark:border-blue-900/50",
       defaultIcon: <Info className="w-5 h-5" />,
-      confirmBtn: "bg-charcoal hover:bg-black text-white shadow-lg shadow-charcoal/20 border-transparent",
+      confirmBtn: "bg-brand hover:bg-blue-600 text-white shadow-lg shadow-blue-500/20 border-transparent",
     },
     success: {
-      iconBg: "bg-gold-tint text-gold border-gold-border",
+      iconBg: "bg-blue-50 text-blue-600 border-blue-200 dark:bg-blue-950/40 dark:text-blue-400 dark:border-blue-900/50",
       defaultIcon: <CheckCircle2 className="w-5 h-5" />,
-      confirmBtn: "bg-gold hover:bg-gold-hover text-white shadow-lg shadow-gold/25 border-transparent",
+      confirmBtn: "bg-brand hover:bg-blue-600 text-white shadow-lg shadow-blue-500/25 border-transparent",
     },
   }[variant];
 

@@ -544,7 +544,7 @@ export default function FinancialOperationsPage() {
         title="Financial Operations"
         breadcrumb="Ledger & Treasury"
         badge={
-          <span className="px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-gold/10 text-gold border border-gold-border">
+          <span className="px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-blue-50 text-blue-700 border border-blue-200">
             Escrow Guarded
           </span>
         }
@@ -620,7 +620,7 @@ export default function FinancialOperationsPage() {
                       <div className="flex items-center justify-between">
                         <label className="text-[10px] font-black uppercase tracking-widest text-carbon dark:text-white/60">Select Un-Billed Event</label>
                         {selectedEvent?.deliverables?.some((d: any) => d.status === "VERIFIED") && (
-                          <span className="text-[9px] font-black uppercase tracking-wider text-gold bg-gold-tint text-gold px-2 py-0.5 rounded-full border border-gold-border flex items-center gap-1">
+                          <span className="text-[9px] font-black uppercase tracking-wider text-blue-700 bg-blue-50 px-2 py-0.5 rounded-full border border-blue-200 flex items-center gap-1">
                             <Sparkles className="w-2.5 h-2.5" /> Deliverable Approved
                           </span>
                         )}
@@ -646,8 +646,8 @@ export default function FinancialOperationsPage() {
 
                       {/* Callout banner if selected event has approved deliverable */}
                       {selectedEvent?.deliverables?.some((d: any) => d.status === "VERIFIED") && (
-                        <div className="p-3 bg-gold-tint/40 border border-gold-border rounded-xl flex items-start gap-2.5 text-charcoal text-xs mt-2 shadow-xs">
-                          <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-gold" />
+                        <div className="p-3 bg-blue-50/60 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-900/50 rounded-xl flex items-start gap-2.5 text-slate-800 dark:text-slate-200 text-xs mt-2 shadow-xs">
+                          <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-brand" />
                           <div>
                             <p className="font-black text-[11px] uppercase tracking-wide">Proof of Work Verified</p>
                             <p className="text-[10px] font-medium opacity-90 mt-0.5 leading-relaxed">
@@ -692,7 +692,7 @@ export default function FinancialOperationsPage() {
                     </div>
                     <div className="flex justify-between items-center text-xs">
                       <span className="text-carbon dark:text-white/60">Net Talent Pool:</span>
-                      <span className="font-black text-gold text-sm">₱{netPool.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+                      <span className="font-black text-brand text-sm">₱{netPool.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
                     </div>
                   </div>
                 </div>
@@ -706,7 +706,7 @@ export default function FinancialOperationsPage() {
                         <h3 className="text-sm font-black uppercase tracking-widest text-midnight dark:text-white">Distribution Engine</h3>
                       </div>
                       <span className={`px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest shadow-sm dark:shadow-none border ${
-                        totalAllocation === 100 ? "bg-gold-tint text-gold border border-gold-border" : "bg-terracotta-tint text-terracotta border border-terracotta-border animate-pulse"
+                        totalAllocation === 100 ? "bg-blue-50 text-blue-700 border border-blue-200" : "bg-danger-tint text-danger border border-danger-border animate-pulse"
                       }`}>
                         Allocation: {totalAllocation}%
                       </span>
@@ -729,7 +729,7 @@ export default function FinancialOperationsPage() {
                               className="grid grid-cols-12 gap-2 sm:gap-4 items-center px-2"
                             >
                               <div className="col-span-7 sm:col-span-6 flex gap-2 items-center">
-                                <button onClick={() => handleConfirmRemoveTalent(talent)} className="shrink-0 p-1.5 bg-terracotta-tint text-terracotta rounded-lg hover:bg-terracotta hover:text-white border border-terracotta-border transition-colors" title="Remove Talent">
+                                <button onClick={() => handleConfirmRemoveTalent(talent)} className="shrink-0 p-1.5 bg-danger-tint text-danger rounded-lg hover:bg-danger hover:text-white border border-danger-border transition-colors" title="Remove Talent">
                                   <X className="w-3.5 h-3.5" />
                                 </button>
                                 
@@ -743,7 +743,7 @@ export default function FinancialOperationsPage() {
                                           setTalents(talents.map(t => t.id === talent.id ? { ...t, talentId: selected.id, name: selected.user?.name || "Unknown" } : t));
                                         }
                                       }}
-                                      className="w-full bg-white dark:bg-midnight border border-stone rounded-xl py-3 px-4 pr-8 text-xs font-bold text-midnight dark:text-white outline-none focus:ring-4 focus:ring-gold/15 shadow-sm dark:shadow-none transition-colors cursor-pointer appearance-none"
+                                      className="w-full bg-white dark:bg-midnight border border-stone rounded-xl py-3 px-4 pr-8 text-xs font-bold text-midnight dark:text-white outline-none focus:ring-4 focus:ring-brand/15 focus:border-brand shadow-sm dark:shadow-none transition-colors cursor-pointer appearance-none"
                                     >
                                       <option value="" disabled className="bg-white dark:bg-midnight text-midnight dark:text-white">Select Talent...</option>
                                       {systemTalents?.map(st => (
@@ -1074,7 +1074,7 @@ export default function FinancialOperationsPage() {
                 <div className="bg-white/90 dark:bg-midnight/60 backdrop-blur-xl p-6 rounded-[2rem] border border-black/10 dark:border-white/5 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
                   <div className="flex items-center justify-between mb-3">
                     <span className="text-[10px] font-black uppercase tracking-widest text-carbon dark:text-white/60">Gross Flow</span>
-                    <span className="px-2 py-0.5 rounded-full text-[8.5px] font-black uppercase tracking-wider bg-gold/10 text-gold border border-gold-border flex items-center gap-1">
+                    <span className="px-2 py-0.5 rounded-full text-[8.5px] font-black uppercase tracking-wider bg-blue-50 text-blue-700 border border-blue-200 flex items-center gap-1">
                       <TrendingUp className="w-2.5 h-2.5" /> +14.2%
                     </span>
                   </div>
@@ -1090,7 +1090,7 @@ export default function FinancialOperationsPage() {
                 <div className="bg-white/90 dark:bg-midnight/60 backdrop-blur-xl p-6 rounded-[2rem] border border-black/10 dark:border-white/5 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
                   <div className="flex items-center justify-between mb-3">
                     <span className="text-[10px] font-black uppercase tracking-widest text-carbon dark:text-white/60">Safe in Escrow</span>
-                    <span className="px-2 py-0.5 rounded-full text-[8.5px] font-black uppercase tracking-wider bg-gold/10 text-gold border border-gold-border flex items-center gap-1">
+                    <span className="px-2 py-0.5 rounded-full text-[8.5px] font-black uppercase tracking-wider bg-blue-50 text-blue-700 border border-blue-200 flex items-center gap-1">
                       <Lock className="w-2.5 h-2.5" /> {escrowPct.toFixed(0)}% Locked
                     </span>
                   </div>
@@ -1106,7 +1106,7 @@ export default function FinancialOperationsPage() {
                 <div className="bg-white/90 dark:bg-midnight/60 backdrop-blur-xl p-6 rounded-[2rem] border border-black/10 dark:border-white/5 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
                   <div className="flex items-center justify-between mb-3">
                     <span className="text-[10px] font-black uppercase tracking-widest text-carbon dark:text-white/60">Avg Turnaround</span>
-                    <span className="px-2 py-0.5 rounded-full text-[8.5px] font-black uppercase tracking-wider bg-gold/10 text-gold border border-gold-border flex items-center gap-1">
+                    <span className="px-2 py-0.5 rounded-full text-[8.5px] font-black uppercase tracking-wider bg-blue-50 text-blue-700 border border-blue-200 flex items-center gap-1">
                       <Zap className="w-2.5 h-2.5" /> 12% Faster
                     </span>
                   </div>

@@ -244,7 +244,7 @@ ${description}`;
 
   return (
     <>
-      <div className="min-h-screen bg-[#fafafa] text-midnight selection:bg-midnight selection:text-white pb-24 lg:pb-0">
+      <div className="min-h-screen bg-[#F8FAFC] text-midnight selection:bg-brand selection:text-white pb-24 lg:pb-0">
         
         <div className="fixed inset-0 z-[-1]">
           <AnimatedBackground />
@@ -278,12 +278,12 @@ ${description}`;
                 >
                   {isCopied ? (
                     <>
-                      <Check className="w-4 h-4 text-gold" />
-                      <span className="text-[11px] font-bold text-gold tracking-wide">Copied!</span>
+                      <Check className="w-4 h-4 text-brand" />
+                      <span className="text-[11px] font-bold text-brand tracking-wide">Copied!</span>
                     </>
                   ) : (
                     <>
-                      <Share2 className="w-4 h-4 text-white group-hover:text-gold transition-colors" />
+                      <Share2 className="w-4 h-4 text-white group-hover:text-brand transition-colors" />
                       <span className="text-[11px] font-bold text-white/90 group-hover:text-white transition-colors">Share</span>
                     </>
                   )}
@@ -292,7 +292,7 @@ ${description}`;
 
               <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
                 <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/20 backdrop-blur-md border border-white/20 mb-3 lg:mb-4 shadow-sm">
-                  <Sparkles className="w-3 h-3 text-gold" />
+                  <Sparkles className="w-3 h-3 text-brand" />
                   <span className="text-[9px] font-black uppercase tracking-[0.2em] text-white">{talent.category}</span>
                 </div>
                 {/* Scaled down text for mobile */}
@@ -302,10 +302,10 @@ ${description}`;
                 
                 <div className="flex items-center gap-3 lg:gap-4 flex-wrap">
                   <div className="flex items-center gap-1.5 text-white/90 text-xs lg:text-sm font-bold bg-white/10 backdrop-blur-md px-3 lg:px-4 py-2 rounded-xl border border-white/10">
-                    <Star className="w-3.5 h-3.5 text-gold fill-current" /> {talent.rating} Rating
+                    <Star className="w-3.5 h-3.5 text-brand fill-brand" /> {talent.rating} Rating
                   </div>
                   <div className="flex items-center gap-1.5 text-white/90 text-xs lg:text-sm font-bold bg-white/10 backdrop-blur-md px-3 lg:px-4 py-2 rounded-xl border border-white/10">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-gold" /> {info.completedEvents} Bookings
+                    <CheckCircle2 className="w-3.5 h-3.5 text-brand" /> {info.completedEvents} Bookings
                   </div>
                 </div>
               </motion.div>
@@ -325,7 +325,7 @@ ${description}`;
                 </div>
                 <button 
                   onClick={openBookingModal}
-                  className="bg-midnight text-white px-8 py-4 rounded-full font-black uppercase tracking-widest text-[10px] hover:shadow-xl hover:scale-105 transition-all flex items-center justify-center gap-2"
+                  className="bg-brand text-white hover:bg-blue-600 px-8 py-4 rounded-full font-black uppercase tracking-widest text-[10px] shadow-lg shadow-blue-500/25 hover:shadow-xl hover:scale-105 transition-all flex items-center justify-center gap-2"
                 >
                   <CalendarCheck className="w-4 h-4" /> Request Booking
                 </button>
@@ -390,9 +390,9 @@ ${description}`;
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
                   <div className="flex items-center gap-3">
                     <h3 className="text-xl lg:text-2xl font-black tracking-tighter text-midnight">Client Reviews</h3>
-                    <div className="flex items-center gap-1 bg-gold-tint px-2 py-1 rounded-lg">
-                      <Star className="w-3.5 h-3.5 text-gold fill-current" />
-                      <span className="text-xs font-black text-gold">{talent.rating}</span>
+                    <div className="flex items-center gap-1 bg-blue-50 border border-blue-200 px-2 py-1 rounded-lg">
+                      <Star className="w-3.5 h-3.5 text-brand fill-brand" />
+                      <span className="text-xs font-black text-blue-700">{talent.rating}</span>
                     </div>
                   </div>
 
@@ -419,7 +419,7 @@ ${description}`;
                     <div className="flex items-center gap-2 mb-4">
                       {[1, 2, 3, 4, 5].map((star) => (
                         <button key={star} onClick={() => setReviewRating(star)}>
-                          <Star className={`w-5 h-5 ${reviewRating >= star ? "text-gold fill-current" : "text-black/10"}`} />
+                          <Star className={`w-5 h-5 ${reviewRating >= star ? "text-brand fill-brand" : "text-slate-300"}`} />
                         </button>
                       ))}
                     </div>
@@ -459,7 +459,7 @@ ${description}`;
                           <div className="flex items-center justify-between mb-3 relative z-10">
                             <div className="flex gap-1">
                               {[...Array(review.rating)].map((_, i) => (
-                                <Star key={i} className="w-3.5 h-3.5 text-gold fill-current" />
+                                <Star key={i} className="w-3.5 h-3.5 text-brand fill-brand" />
                               ))}
                             </div>
                           </div>
@@ -541,7 +541,7 @@ ${description}`;
         <div className="flex-shrink-0">
           <button 
             onClick={openBookingModal}
-            className="bg-midnight text-white px-8 py-3.5 rounded-full font-black uppercase tracking-widest text-[10px] shadow-lg active:scale-95 transition-transform"
+            className="bg-brand hover:bg-blue-600 text-white px-8 py-3.5 rounded-full font-black uppercase tracking-widest text-[10px] shadow-lg shadow-blue-500/25 active:scale-95 transition-all"
           >
             Book Now
           </button>
@@ -615,8 +615,8 @@ ${description}`;
               {/* Sticky / Pinned Header */}
               <div className="flex justify-between items-start p-6 lg:p-8 pb-4 sm:pb-5 border-b border-black/5 bg-white shrink-0">
                 <div>
-                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-gold/10 text-gold-hover text-[9px] font-black uppercase tracking-wider mb-1.5">
-                    <Sparkles className="w-3 h-3 text-gold" />
+                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200 text-[9px] font-black uppercase tracking-wider mb-1.5">
+                    <Sparkles className="w-3 h-3 text-brand" />
                     Official Booking Request
                   </div>
                   <h3 className="text-xl lg:text-2xl font-black tracking-tighter text-midnight">Book {talent.name}</h3>
@@ -707,7 +707,7 @@ ${description}`;
                 <button 
                   disabled={isSubmittingBooking} 
                   onClick={handleBookingSubmit} 
-                  className="w-full sm:w-auto bg-midnight text-white px-8 py-3.5 lg:py-4 rounded-full font-black uppercase tracking-widest text-[9px] lg:text-[10px] hover:shadow-xl hover:scale-105 active:scale-95 disabled:opacity-50 transition-all flex justify-center items-center gap-2 cursor-pointer shadow-lg"
+                  className="w-full sm:w-auto bg-brand hover:bg-blue-600 text-white px-8 py-3.5 lg:py-4 rounded-full font-black uppercase tracking-widest text-[9px] lg:text-[10px] shadow-lg shadow-blue-500/25 hover:shadow-xl hover:scale-105 active:scale-95 disabled:opacity-50 transition-all flex justify-center items-center gap-2 cursor-pointer"
                 >
                   {isSubmittingBooking && <Loader2 className="w-4 h-4 animate-spin" />}
                   Submit Request
@@ -742,7 +742,7 @@ ${description}`;
               <p className="text-sm text-carbon mb-6">You need to be logged in to book {talent.name.split(' ')[0]}.</p>
               
               <div className="flex flex-col gap-3">
-                <Link href="/client/auth" className="bg-midnight text-white px-6 py-3 rounded-full font-black uppercase tracking-widest text-[10px] transition-transform active:scale-95">
+                <Link href="/client/auth" className="bg-brand hover:bg-blue-600 text-white px-6 py-3 rounded-full font-black uppercase tracking-widest text-[10px] shadow-md shadow-blue-500/20 transition-all active:scale-95">
                   Go to Login
                 </Link>
                 <button onClick={() => setIsAuthModalOpen(false)} className="px-6 py-3 rounded-full font-black uppercase tracking-widest text-[10px] text-carbon hover:text-midnight transition-colors">

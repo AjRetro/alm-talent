@@ -469,7 +469,7 @@ export default function ClientAuthPage() {
                             animate={{ opacity: 1, y: 0 }}
                             className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-900 text-white text-[10px] font-bold tracking-wider uppercase mb-2.5 shadow-sm"
                           >
-                            <span className="w-1.5 h-1.5 rounded-full bg-gold animate-pulse" />
+                            <span className="w-1.5 h-1.5 rounded-full bg-brand animate-pulse" />
                             Operations Portal Sign In
                           </motion.div>
                         )}
@@ -635,7 +635,7 @@ export default function ClientAuthPage() {
                                       setLegalModalTab("terms");
                                       setLegalModalOpen(true);
                                     }}
-                                    className="font-bold text-midnight dark:text-frost underline hover:text-gold transition-colors"
+                                    className="font-bold text-midnight dark:text-frost underline hover:text-brand transition-colors"
                                   >
                                     Terms of Service
                                   </button>
@@ -646,7 +646,7 @@ export default function ClientAuthPage() {
                                       setLegalModalTab("privacy");
                                       setLegalModalOpen(true);
                                     }}
-                                    className="font-bold text-midnight dark:text-frost underline hover:text-gold transition-colors"
+                                    className="font-bold text-midnight dark:text-frost underline hover:text-brand transition-colors"
                                   >
                                     Privacy Policy
                                   </button>
@@ -657,7 +657,7 @@ export default function ClientAuthPage() {
                                       setLegalModalTab("disclosure");
                                       setLegalModalOpen(true);
                                     }}
-                                    className="font-bold text-midnight dark:text-frost underline hover:text-gold transition-colors"
+                                    className="font-bold text-midnight dark:text-frost underline hover:text-brand transition-colors"
                                   >
                                     Booking Disclosure
                                   </button>

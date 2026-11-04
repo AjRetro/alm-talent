@@ -9,7 +9,7 @@ import { Share2, Check } from "lucide-react";
 import { toast } from "sonner";
 
 const Icons = {
-  Star: <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4 text-gold"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>,
+  Star: <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4 text-brand"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>,
   ArrowRight: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5 text-midnight"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>,
 };
 
@@ -124,8 +124,8 @@ export function TalentCard({ talent, className = "" }: { talent: any; className?
         >
           {isCopied ? (
             <>
-              <Check className="w-3.5 h-3.5 text-gold" />
-              <span className="text-[9px] font-black uppercase tracking-wider text-gold">Copied</span>
+              <Check className="w-3.5 h-3.5 text-brand" />
+              <span className="text-[9px] font-black uppercase tracking-wider text-brand">Copied</span>
             </>
           ) : (
             <>

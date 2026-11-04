@@ -779,7 +779,7 @@ export default function FloatingChat() {
             animate="visible"
             exit="exit"
             style={{ transformOrigin: "bottom right" }}
-            className="pointer-events-auto mb-3 sm:mb-4 flex flex-col overflow-hidden rounded-[2rem] bg-white/95 dark:bg-[#121215]/95 backdrop-blur-xl shadow-[0_20px_60px_-15px_rgba(0,0,0,0.3)] dark:shadow-[0_20px_60px_-15px_rgba(0,0,0,0.8)] border border-black/10 dark:border-white/10 w-[calc(100vw-2rem)] sm:w-[410px] max-w-[430px] h-[calc(100dvh-5.5rem)] sm:h-[min(640px,calc(100dvh-7.5rem))] max-h-[640px] relative transform-gpu will-change-transform"
+            className="pointer-events-auto mb-3 sm:mb-4 flex flex-col overflow-hidden rounded-[2rem] bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl shadow-[0_20px_60px_-15px_rgba(0,0,0,0.3)] dark:shadow-[0_20px_60px_-15px_rgba(0,0,0,0.8)] border border-black/10 dark:border-white/10 w-[calc(100vw-2rem)] sm:w-[410px] max-w-[430px] h-[calc(100dvh-5.5rem)] sm:h-[min(640px,calc(100dvh-7.5rem))] max-h-[640px] relative transform-gpu will-change-transform"
           >
             {/* Header */}
             <div className="shrink-0 flex flex-col bg-charcoal text-white text-white px-4 pt-4 pb-3 sm:px-5 sm:pt-5 border-b border-white/5">
@@ -887,7 +887,7 @@ export default function FloatingChat() {
                 <div
                   ref={scrollContainerRef}
                   onScroll={handleScroll}
-                  className="flex-1 min-h-0 overflow-y-auto p-4 sm:p-5 space-y-4 bg-[#fafafa] dark:bg-midnight/70 overscroll-contain relative"
+                  className="flex-1 min-h-0 overflow-y-auto p-4 sm:p-5 space-y-4 bg-[#F8FAFC] dark:bg-slate-900/70 overscroll-contain relative"
                   style={{ WebkitOverflowScrolling: "touch" }}
                 >
                   {messages.map((msg) => {
@@ -906,7 +906,7 @@ export default function FloatingChat() {
                       >
                         {/* USER BUBBLE */}
                         {msg.role === "user" ? (
-                          <div className="max-w-[85%] rounded-2xl px-4 py-3 text-sm bg-midnight dark:bg-frost text-white dark:text-midnight rounded-br-sm shadow-md font-medium leading-relaxed">
+                          <div className="max-w-[85%] rounded-2xl px-4 py-3 text-sm bg-brand text-white rounded-br-sm shadow-md shadow-brand/10 font-medium leading-relaxed">
                             {msg.text}
                           </div>
                         ) : (
@@ -957,7 +957,7 @@ export default function FloatingChat() {
                                   {msg.talents.map((t) => (
                                     <div
                                       key={t.id}
-                                      className="p-3 rounded-xl bg-[#fafafa] dark:bg-black/30 border border-black/5 dark:border-white/10 flex items-center justify-between gap-3 hover:border-black/10 dark:hover:border-white/20 transition-all"
+                                      className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-black/5 dark:border-white/10 flex items-center justify-between gap-3 hover:border-black/10 dark:hover:border-white/20 transition-all"
                                     >
                                       <div className="flex items-center gap-2.5 min-w-0">
                                         {t.imageUrl ? (
@@ -1126,7 +1126,7 @@ export default function FloatingChat() {
                                     </p>
                                   )}
                                   {msg.draft.description && (
-                                    <div className="text-[11px] text-carbon dark:text-chrome bg-[#fafafa] dark:bg-black/30 p-2.5 rounded-xl italic">
+                                    <div className="text-[11px] text-carbon dark:text-chrome bg-slate-50 dark:bg-slate-800/40 p-2.5 rounded-xl italic">
                                       <FormattedMessage content={msg.draft.description} />
                                     </div>
                                   )}
@@ -1226,7 +1226,7 @@ export default function FloatingChat() {
                                   {msg.bookings.map((b) => (
                                     <div
                                       key={b.id}
-                                      className="p-3 rounded-xl bg-[#fafafa] dark:bg-black/30 border border-black/5 dark:border-white/10 flex items-center justify-between gap-2"
+                                      className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-black/5 dark:border-white/10 flex items-center justify-between gap-2"
                                     >
                                       <div>
                                         <p className="text-xs font-black text-midnight dark:text-frost">{b.eventName}</p>
@@ -1324,13 +1324,13 @@ export default function FloatingChat() {
                 </AnimatePresence>
 
                 {/* Dynamic Quick Prompts Bar */}
-                <div className="shrink-0 bg-white dark:bg-[#121215] border-t border-black/5 dark:border-white/10 px-3 py-2 sm:py-2.5 flex gap-2 overflow-x-auto no-scrollbar" style={{ WebkitOverflowScrolling: "touch" }}>
+                <div className="shrink-0 bg-white dark:bg-slate-900 border-t border-black/5 dark:border-white/10 px-3 py-2 sm:py-2.5 flex gap-2 overflow-x-auto no-scrollbar" style={{ WebkitOverflowScrolling: "touch" }}>
                   {getLatestQuickReplies().map((q, idx) => (
                     <button
                       key={idx}
                       onClick={() => handleSendMessage(q)}
                       disabled={isLoading}
-                      className="whitespace-nowrap rounded-xl border border-gold-border/60 bg-gold-tint/40 px-3 py-1.5 text-[9px] font-bold text-gold-hover dark:text-gold hover:bg-gold/15 dark:hover:bg-gold/20 hover:border-gold/30 transition disabled:opacity-50"
+                      className="whitespace-nowrap rounded-xl border border-blue-200 dark:border-blue-900/50 bg-blue-50/80 dark:bg-blue-950/40 px-3 py-1.5 text-[9px] font-bold text-blue-700 dark:text-blue-300 hover:bg-blue-100 dark:hover:bg-blue-900/50 hover:border-blue-300 transition disabled:opacity-50"
                     >
                       {q}
                     </button>
@@ -1338,7 +1338,7 @@ export default function FloatingChat() {
                 </div>
 
                 {/* Input Area — Phase 1.4: text-base on mobile to prevent iOS Safari auto-zoom */}
-                <div className="shrink-0 border-t border-black/5 dark:border-white/10 bg-white dark:bg-[#121215] p-3 sm:p-3.5">
+                <div className="shrink-0 border-t border-black/5 dark:border-white/10 bg-white dark:bg-slate-900 p-3 sm:p-3.5">
                   <form
                     onSubmit={(e) => {
                       e.preventDefault();
@@ -1351,7 +1351,7 @@ export default function FloatingChat() {
                       value={input}
                       onChange={(e) => setInput(e.target.value)}
                       placeholder="Ask concierge or book talent..."
-                      className="flex-1 rounded-full border border-black/10 dark:border-white/10 bg-[#fafafa] dark:bg-white/5 px-4 py-2.5 text-base sm:text-xs font-medium text-midnight dark:text-frost placeholder:text-carbon/60 dark:placeholder:text-chrome/50 focus:border-gold dark:focus:border-gold focus:outline-none transition-colors"
+                      className="flex-1 rounded-full border border-black/10 dark:border-white/10 bg-slate-50 dark:bg-slate-800/40 px-4 py-2.5 text-base sm:text-xs font-medium text-midnight dark:text-frost placeholder:text-carbon/60 dark:placeholder:text-chrome/50 focus:border-gold dark:focus:border-gold focus:outline-none transition-colors"
                       disabled={isLoading}
                     />
                     <button
@@ -1369,7 +1369,7 @@ export default function FloatingChat() {
 
             {/* --- MY TALENTS TAB --- */}
             {activeTab === "talents" && (
-              <div className="flex-1 min-h-0 bg-[#fafafa] dark:bg-midnight/70 flex flex-col overflow-hidden">
+              <div className="flex-1 min-h-0 bg-[#F8FAFC] dark:bg-slate-900/70 flex flex-col overflow-hidden">
                 {!selectedRoomId ? (
                   <div className="p-4 sm:p-5 flex-1 min-h-0 overflow-y-auto no-scrollbar">
                     <div className="mb-4">
@@ -1437,7 +1437,7 @@ export default function FloatingChat() {
                 ) : (
                   <div className="flex-1 min-h-0 flex flex-col overflow-hidden">
                     {/* Direct Chat Header */}
-                    <div className="shrink-0 px-4 py-3 bg-white dark:bg-[#121215] border-b border-black/5 dark:border-white/10 flex items-center gap-3">
+                    <div className="shrink-0 px-4 py-3 bg-white dark:bg-slate-900 border-b border-black/5 dark:border-white/10 flex items-center gap-3">
                       <button
                         onClick={() => setSelectedRoomId(null)}
                         className="w-7 h-7 rounded-full hover:bg-black/5 dark:hover:bg-white/10 flex items-center justify-center text-carbon dark:text-chrome"
@@ -1456,7 +1456,7 @@ export default function FloatingChat() {
                     </div>
 
                     {/* Messages List */}
-                    <div className="flex-1 min-h-0 overflow-y-auto p-4 space-y-3 bg-[#fafafa] dark:bg-midnight/70 overscroll-contain" style={{ WebkitOverflowScrolling: "touch" }}>
+                    <div className="flex-1 min-h-0 overflow-y-auto p-4 space-y-3 bg-[#F8FAFC] dark:bg-slate-900/70 overscroll-contain" style={{ WebkitOverflowScrolling: "touch" }}>
                       {selectedRoom?.messages.map((msg: any) => {
                         const isMe = msg.senderId === (session?.user as any)?.id;
                         return (
@@ -1487,7 +1487,7 @@ export default function FloatingChat() {
 
                     {/* Direct Chat Input — Phase 1.4: text-base on mobile */}
                     {selectedRoom?.isAccepted ? (
-                      <div className="shrink-0 border-t border-black/5 dark:border-white/10 bg-white dark:bg-[#121215] p-3 flex gap-2 items-center">
+                      <div className="shrink-0 border-t border-black/5 dark:border-white/10 bg-white dark:bg-slate-900 p-3 flex gap-2 items-center">
                         <input
                           type="file"
                           ref={talentFileInputRef}
@@ -1510,7 +1510,7 @@ export default function FloatingChat() {
                             value={talentMessageText}
                             onChange={(e) => setTalentMessageText(e.target.value)}
                             placeholder="Message talent..."
-                            className="flex-1 rounded-xl border border-black/10 dark:border-white/10 bg-[#fafafa] dark:bg-white/5 px-3.5 py-2 text-base sm:text-xs font-medium text-midnight dark:text-frost focus:border-midnight dark:focus:border-frost focus:outline-none transition-colors"
+                            className="flex-1 rounded-xl border border-black/10 dark:border-white/10 bg-slate-50 dark:bg-slate-800/40 px-3.5 py-2 text-base sm:text-xs font-medium text-midnight dark:text-frost focus:border-midnight dark:focus:border-frost focus:outline-none transition-colors"
                             disabled={isSendingTalent}
                           />
                           <button
@@ -1553,7 +1553,7 @@ export default function FloatingChat() {
         whileHover={{ scale: 1.06 }}
         whileTap={{ scale: 0.94 }}
         onClick={() => setIsOpen(!isOpen)}
-        className="pointer-events-auto relative flex h-14 w-14 sm:h-16 sm:w-16 items-center justify-center rounded-full bg-charcoal text-white hover:bg-black shadow-[0_8px_30px_rgba(20,20,19,0.35)] hover:shadow-[0_12px_35px_rgba(184,145,70,0.4)] ring-2 ring-gold/60 transition-all border-4 border-white dark:border-[#2A2927]"
+        className="pointer-events-auto relative flex h-14 w-14 sm:h-16 sm:w-16 items-center justify-center rounded-full bg-brand text-white hover:bg-blue-600 shadow-[0_8px_30px_rgba(59,130,246,0.35)] hover:shadow-[0_12px_35px_rgba(59,130,246,0.5)] ring-2 ring-blue-300 dark:ring-blue-500/50 transition-all border-4 border-white dark:border-slate-800"
         aria-label="Toggle concierge assistant"
       >
         <AnimatePresence mode="wait" initial={false}>
@@ -1578,8 +1578,8 @@ export default function FloatingChat() {
             >
               <MessageCircle size={24} className="stroke-[2.5]" />
               <span className="absolute -top-1 -right-1 flex h-3.5 w-3.5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-gold opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-gold border-2 border-white dark:border-[#18181b]"></span>
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-brand border-2 border-white dark:border-slate-900"></span>
               </span>
             </motion.div>
           )}

@@ -41,8 +41,8 @@ export function FilterSortBar({
   sortValue,
   sortDir = "asc",
   onSortChange,
-  accentClass = "focus:ring-midnight/10 focus:border-midnight/30",
-  activeTabClass = "bg-black/5 text-midnight dark:text-white shadow-sm border-black/5 dark:border-white/5",
+  accentClass = "focus:ring-brand/10 focus:border-brand",
+  activeTabClass = "bg-blue-50 text-blue-700 border-blue-200 shadow-sm",
 }: Props) {
   const [sortOpen, setSortOpen] = useState(false);
   const dropRef = useRef<HTMLDivElement>(null);

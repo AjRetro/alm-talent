@@ -43,7 +43,7 @@ export default function Footer() {
         <motion.div
           animate={{ x: [0, 30, 0], y: [0, 20, 0] }}
           transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute -top-[20%] -right-[10%] w-[500px] h-[500px] bg-gold/5 rounded-full blur-[120px]"
+          className="absolute -top-[20%] -right-[10%] w-[500px] h-[500px] bg-brand/10 rounded-full blur-[120px]"
         />
         <motion.div
           animate={{ x: [0, -30, 0], y: [0, -20, 0] }}
@@ -77,10 +77,10 @@ export default function Footer() {
           <div>
             <h4 className="text-[10px] font-black uppercase tracking-widest text-carbon mb-6">Quick Links</h4>
             <ul className="space-y-4 text-sm font-bold text-frost">
-              <li><Link href="/roster" className="hover:text-white hover:translate-x-1 transition-all inline-block">The Roster</Link></li>
-              <li><Link href="/client/auth" className="hover:text-white hover:translate-x-1 transition-all inline-block">Book Talent</Link></li>
-              <li><Link href="/partners" className="hover:text-white hover:translate-x-1 transition-all inline-block">Partner With Us</Link></li>
-              <li><Link href="/client/auth" className="hover:text-white hover:translate-x-1 transition-all inline-block">Client Portal</Link></li>
+              <li><Link href="/roster" className="hover:text-blue-400 hover:translate-x-1 transition-all inline-block">The Roster</Link></li>
+              <li><Link href="/client/auth" className="hover:text-blue-400 hover:translate-x-1 transition-all inline-block">Book Talent</Link></li>
+              <li><Link href="/partners" className="hover:text-blue-400 hover:translate-x-1 transition-all inline-block">Partner With Us</Link></li>
+              <li><Link href="/client/auth" className="hover:text-blue-400 hover:translate-x-1 transition-all inline-block">Client Portal</Link></li>
             </ul>
           </div>
 
@@ -89,19 +89,19 @@ export default function Footer() {
             <ul className="space-y-4 text-sm font-bold text-frost">
               <li>
                 <a href="mailto:almevents.2022@gmail.com" className="group hover:text-white transition-colors flex items-center gap-3">
-                  <span className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-white/10 transition-colors text-nickel group-hover:text-white">{Icons.Mail}</span> 
+                  <span className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-white/10 transition-colors text-nickel group-hover:text-brand">{Icons.Mail}</span> 
                   almevents.2022@gmail.com
                 </a>
               </li>
               <li>
                 <a href="tel:09988880409" className="group hover:text-white transition-colors flex items-center gap-3">
-                  <span className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-white/10 transition-colors text-nickel group-hover:text-white">{Icons.Phone}</span> 
+                  <span className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-white/10 transition-colors text-nickel group-hover:text-brand">{Icons.Phone}</span> 
                   0998 888 0409
                 </a>
               </li>
               <li>
                 <a href="https://www.facebook.com/almeventsandtalents" target="_blank" rel="noreferrer" className="group hover:text-white transition-colors flex items-center gap-3">
-                  <span className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-white/10 transition-colors text-nickel group-hover:text-white">{Icons.Facebook}</span> 
+                  <span className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-white/10 transition-colors text-nickel group-hover:text-brand">{Icons.Facebook}</span> 
                   ALM Events & Talents
                 </a>
               </li>
