@@ -100,36 +100,36 @@ Our automated codebase scan revealed **68 files** with severe color fragmentatio
 - **Amber / Yellow / Orange:** 42 files (conflicting gold, orange, and warning badges)
 - **Dark Class Overuse:** 63 files (`bg-midnight`, `dark:bg-midnight`, `bg-[#09090b]`, `bg-black/90` making screens look like a dark terminal rather than an upscale talent agency)
 
-### 3.2. The 4-Color Luxury Editorial Token Table
+### 3.2. The Slate Navy & Cool Steel Token Table (Zero Brown / Beige / Gold)
 
 ```
 ┌────────────────────────────────────────────────────────────────────────┐
-│                      ALM 4-COLOR LUXURY SYSTEM                         │
+│                   ALM SLATE NAVY & COOL STEEL SYSTEM                   │
 ├─────────────────────┬──────────────────┬───────────────────────────────┤
-│ COLOR 1: SURFACE    │ #FAF8F5 / #FFFFFF│ Warm Alabaster & Pure White   │
-│ COLOR 2: CONTRAST   │ #141413 / #6E6A63│ Obsidian Charcoal & Slate     │
-│ COLOR 3: ACCENT     │ #B89146 / #F5EFE4│ Champagne Gold & Warm Wash    │
-│ COLOR 4: SEMANTIC   │ #9E3B33 / #FBEBEA│ Warm Terracotta (Alerts Only) │
+│ COLOR 1: SURFACE    │ #F8FAFC / #FFFFFF│ Crisp Slate Canvas & White    │
+│ COLOR 2: INK        │ #0F172A / #64748B│ Deep Slate Navy & Cool Slate  │
+│ COLOR 3: ACCENT     │ #3B82F6 / #EFF6FF│ Vibrant Brand Blue & Wash     │
+│ COLOR 4: ALERT      │ #EF4444 / #FEF2F2│ Clean Semantic Danger Alert   │
 └─────────────────────┴──────────────────┴───────────────────────────────┘
 ```
 
 | Color Role | Token Name | Hex Code | Purpose & Application Rules |
 |:---|:---|:---|:---|
-| **Color 1: Primary Surface** | `--color-canvas`<br>`--color-surface`<br>`--color-stone`<br>`--color-stone-muted` | `#FAF8F5`<br>`#FFFFFF`<br>`#E6E1D6`<br>`#EDE8DF` | **Base Architecture:**<br>• Canvas background: Warm Alabaster (`#FAF8F5`) mimics premium tactile archival stock.<br>• Cards & Panels: Elevated crisp White (`#FFFFFF`).<br>• Structural Dividers: Subtle Warm Stone (`#E6E1D6`). Replaces all harsh pitch-black containers. |
-| **Color 2: Primary Ink & Contrast** | `--color-charcoal`<br>`--color-charcoal-muted`<br>`--color-charcoal-light` | `#141413`<br>`#6E6A63`<br>`#2A2927` | **Typography & Executive Surfaces:**<br>• Primary headings & body text: Deep Obsidian Charcoal (`#141413`).<br>• Secondary text, timestamps, subtitles: Muted Slate (`#6E6A63`).<br>• Executive buttons & selected state pills: Solid Charcoal (`#141413` with `#FFFFFF` text). |
-| **Color 3: Signature Brand Accent** | `--color-gold`<br>`--color-gold-hover`<br>`--color-gold-tint`<br>`--color-gold-border` | `#B89146`<br>`#A07C38`<br>`#F5EFE4`<br>`#DEC89E` | **Elevated Brand Presence:**<br>• Active navigation tabs, rating stars, selected filters, progress bars, interactive hover borders.<br>• Accent wash (`#F5EFE4`): Soft champagne pill backgrounds with `#B89146` text. |
-| **Color 4: Unified Semantic & Alert** | `--color-terracotta`<br>`--color-terracotta-tint`<br>`--color-terracotta-border` | `#9E3B33`<br>`#FBEBEA`<br>`#E8B4B0` | **Restricted Critical Notifications:**<br>• Used STRICTLY for irreversible deletions, destructive confirmation buttons, and critical validation errors.<br>• Never used for decorative accents or routine status badges. |
+| **Color 1: Clean Light Surface** | `--color-canvas`<br>`--color-surface`<br>`--color-border` | `#F8FAFC`<br>`#FFFFFF`<br>`#E2E8F0` | **Base Architecture (Zero Brown / Beige):**<br>• Canvas background: Clean cool light slate canvas (`#F8FAFC`).<br>• Cards & Modals: Pure crisp white (`#FFFFFF`).<br>• Structural Borders & Dividers: Subtle cool gray (`#E2E8F0`). |
+| **Color 2: Deep Slate Navy Typography** | `--color-ink`<br>`--color-ink-muted` | `#0F172A` / `#111827`<br>`#64748B` | **Typography & Authority (From Header Text):**<br>• Primary headings & high-contrast titles: Deep Slate Navy (`#0F172A` / `#111827`), exactly like "Delivering Unforgettable Experiences".<br>• Subtitles, captions, helper text: Cool Slate (`#64748B`). |
+| **Color 3: Slate-Blue & Vibrant Blue Accent** | `--color-brand`<br>`--color-brand-tint`<br>`--color-brand-border`<br>`--color-accent-slate` | `#3B82F6`<br>`#EFF6FF`<br>`#BFDBFE`<br>`#475569` to `#94A3B8` | **Spotlight & Interactive Brand Presence:**<br>• Active navigation tabs, rating stars, selected filters, primary CTA buttons (`#3B82F6`).<br>• Accent pill/badge wash (`#EFF6FF`) with deep blue text (`#1D4ED8`) and cool blue border (`#BFDBFE`).<br>• Cool steel-blue secondary tags & muted highlights (`#475569` / `#94A3B8`). |
+| **Color 4: Clean Semantic Alert** | `--color-danger`<br>`--color-danger-tint`<br>`--color-danger-border` | `#EF4444`<br>`#FEF2F2`<br>`#FECACA` | **Restricted Critical Notifications:**<br>• Used STRICTLY for destructive delete/revoke actions, critical warnings, and error callouts.<br>• Never used for decorative accents or routine status badges. |
 
-### 3.3. Status Badge & Modal Unification Rules (Goodbye Rainbow Confetti)
+### 3.3. Status Badge & Modal Unification Rules (Slate Navy & Cool Steel Hierarchy)
 
-Instead of allocating arbitrary neon colors for every status, all badges and modals are consolidated into our **3-Tier Luxury Hierarchy**:
+All badges, status chips, and modals are consolidated into our **3-Tier Matrix**:
 
-| Status Category | Old Multi-Color Chaos | New Unified 4-Color Luxury Styling | Visual Appearance |
-|:---|:---|:---|:---|
-| **Active / Confirmed / Approved / Verified** | `bg-emerald-50 text-emerald-700`<br>`bg-green-500` | `bg-[#F5EFE4] text-[#141413] border border-[#DEC89E]` with gold dot | Soft champagne wash with dark charcoal typography and micro gold indicator |
-| **Pending / In Review / Scheduled / Bid** | `bg-amber-50 text-amber-700`<br>`bg-blue-50 text-blue-700`<br>`bg-purple-50` | `bg-[#F4F1EA] text-[#6E6A63] border border-[#E6E1D6]` with stone dot | Warm stone neutral pill with muted charcoal typography |
-| **Draft / Inactive / Neutral** | `bg-zinc-100 text-zinc-700`<br>`bg-slate-200` | `bg-[#FAF8F5] text-[#6E6A63] border border-[#E6E1D6]` | Clean ivory background with subtle stone border |
-| **Critical Error / Cancelled / Rejected** | `bg-rose-500 text-white`<br>`bg-red-600` | `bg-[#FBEBEA] text-[#9E3B33] border border-[#E8B4B0]` | Refined warm terracotta wash and deep rose text (no neon red) |
+| Status Category | Unified Slate Navy & Cool Steel Styling | Visual Tokens |
+|:---|:---|:---|
+| **Active / Confirmed / Approved / Verified** | `bg-[#EFF6FF] text-[#1D4ED8] border border-[#BFDBFE]` with blue indicator | Soft vibrant blue wash with authoritative deep blue typography |
+| **Pending / In Review / Scheduled / Bid** | `bg-[#F1F5F9] text-[#475569] border border-[#E2E8F0]` with cool slate dot | Neutral cool slate pill with slate-blue typography |
+| **Draft / Inactive / Neutral** | `bg-[#F8FAFC] text-[#64748B] border border-[#E2E8F0]` | Clean light canvas with subtle cool gray border |
+| **Critical Error / Cancelled / Rejected** | `bg-[#FEF2F2] text-[#DC2626] border border-[#FECACA]` | Soft red wash with crisp crimson typography |
 
 ---
 

@@ -20,7 +20,7 @@ export default function DispatchingMail() {
           transition={{ duration: 1.5, repeat: Infinity, delay: 0.2 }} 
           className="absolute top-2 right-2"
         >
-          <Send className="w-4 h-4 text-emerald" />
+          <Send className="w-4 h-4 text-brand" />
         </motion.div>
       </div>
     </motion.div>

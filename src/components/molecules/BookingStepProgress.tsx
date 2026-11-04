@@ -21,7 +21,7 @@ export function BookingStepProgress({ currentStep, className = "" }: BookingStep
         {/* Connecting Line */}
         <div className="absolute left-6 right-6 top-3.5 -translate-y-1/2 h-[2px] bg-stone/60 dark:bg-white/10 z-0">
           <div
-            className="h-full bg-gold transition-all duration-500 ease-out"
+            className="h-full bg-brand transition-all duration-500 ease-out"
             style={{
               width: currentStep === 1 ? "0%" : currentStep === 2 ? "50%" : "100%",
             }}
@@ -38,9 +38,9 @@ export function BookingStepProgress({ currentStep, className = "" }: BookingStep
               <div
                 className={`w-7 h-7 rounded-full flex items-center justify-center text-[10px] font-bold transition-all duration-300 shadow-sm ${
                   isCompleted
-                    ? "bg-gold text-white shadow-gold/20"
+                    ? "bg-brand text-white shadow-blue-500/20"
                     : isCurrent
-                    ? "bg-charcoal text-white ring-4 ring-gold/25 scale-105 font-bold"
+                    ? "bg-charcoal text-white ring-4 ring-blue-500/25 scale-105 font-bold"
                     : "bg-surface dark:bg-charcoal text-charcoal/40 dark:text-white/40 border border-stone dark:border-white/10"
                 }`}
               >
@@ -59,7 +59,7 @@ export function BookingStepProgress({ currentStep, className = "" }: BookingStep
                   isCurrent
                     ? "text-charcoal dark:text-white font-extrabold"
                     : isCompleted
-                    ? "text-gold font-bold"
+                    ? "text-brand font-bold"
                     : "text-charcoal/40 dark:text-white/40"
                 }`}
               >

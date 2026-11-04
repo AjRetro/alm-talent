@@ -133,15 +133,15 @@ export default function RememberedEmailInput({
       return { label: "EXECUTIVE", class: "bg-charcoal text-white border-charcoal" };
     }
     if (raw === "FINANCE_ADMIN" || raw === "FINANCE" || cleanEmail.startsWith("finance")) {
-      return { label: "FINANCE", class: "bg-gold-tint text-charcoal border-gold-border font-bold" };
+      return { label: "FINANCE", class: "bg-blue-50 text-blue-700 border-blue-200 font-bold" };
     }
     if (raw === "COMMS_ADMIN" || raw === "COMMS" || cleanEmail.startsWith("comms")) {
-      return { label: "COMMS", class: "bg-[#FAF8F5] text-charcoal border-stone font-bold" };
+      return { label: "COMMS", class: "bg-slate-50 text-slate-700 border-slate-200 font-bold" };
     }
     if (raw === "TALENT" || cleanEmail.startsWith("talent")) {
-      return { label: "TALENT", class: "bg-gold-tint text-charcoal border-gold-border font-bold" };
+      return { label: "TALENT", class: "bg-blue-50 text-blue-700 border-blue-200 font-bold" };
     }
-    return { label: "CLIENT", class: "bg-[#FAF8F5] text-charcoal-muted border-stone font-bold" };
+    return { label: "CLIENT", class: "bg-slate-50 text-slate-600 border-slate-200 font-bold" };
   };
 
   return (

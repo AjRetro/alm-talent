@@ -197,13 +197,13 @@ export function TalentProfileModal({
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: "100%", opacity: 0 }}
           transition={{ type: "spring", damping: 28, stiffness: 320 }}
-          className="relative z-10 w-full h-[92%] max-h-[92%] bg-white dark:bg-[#121215] rounded-t-[2rem] flex flex-col shadow-2xl overflow-hidden border-t border-black/10 dark:border-white/10 touch-pan-y transform-gpu will-change-transform"
+          className="relative z-10 w-full h-[92%] max-h-[92%] bg-white dark:bg-slate-900 rounded-t-[2rem] flex flex-col shadow-2xl overflow-hidden border-t border-black/10 dark:border-white/10 touch-pan-y transform-gpu will-change-transform"
           role="dialog"
           aria-modal="true"
           aria-label="Talent Profile Drawer"
         >
           {/* Tactile Drag Handle */}
-          <div className="w-full flex flex-col items-center pt-2.5 pb-1 bg-midnight dark:bg-[#09090b] text-white shrink-0 cursor-grab active:cursor-grabbing select-none border-b border-white/5">
+          <div className="w-full flex flex-col items-center pt-2.5 pb-1 bg-slate-900 dark:bg-slate-950 text-white shrink-0 cursor-grab active:cursor-grabbing select-none border-b border-white/5">
             <div className="w-12 h-1.5 rounded-full bg-white/30 hover:bg-white/50 active:bg-white/60 transition-colors" />
             <span className="text-[8px] font-bold text-white/40 uppercase tracking-widest mt-1">
               Drag down to close
@@ -211,7 +211,7 @@ export function TalentProfileModal({
           </div>
 
           {/* Top Header App Bar */}
-          <div className="flex items-center justify-between px-4 py-2.5 bg-midnight dark:bg-[#09090b] text-white border-b border-white/10 shrink-0">
+          <div className="flex items-center justify-between px-4 py-2.5 bg-slate-900 dark:bg-slate-950 text-white border-b border-white/10 shrink-0">
             <button
               onClick={onClose}
               className="flex items-center gap-1 text-xs font-bold text-white/80 hover:text-white transition-colors"
@@ -220,7 +220,7 @@ export function TalentProfileModal({
               <span>Back to Chat</span>
             </button>
 
-            <span className="text-[10px] font-black uppercase tracking-widest text-gold">
+            <span className="text-[10px] font-black uppercase tracking-widest text-brand">
               Artist Portfolio
             </span>
 
@@ -235,12 +235,12 @@ export function TalentProfileModal({
                 >
                   {isCopied ? (
                     <>
-                      <Check size={13} className="text-gold" />
-                      <span className="text-[10px] text-gold">Copied!</span>
+                      <Check size={13} className="text-brand" />
+                      <span className="text-[10px] text-brand">Copied!</span>
                     </>
                   ) : (
                     <>
-                      <Share2 size={13} className="text-gold" />
+                      <Share2 size={13} className="text-brand" />
                       <span className="text-[10px]">Share</span>
                     </>
                   )}
@@ -258,7 +258,7 @@ export function TalentProfileModal({
           </div>
 
           {/* Scrollable Content or Skeleton Loader */}
-          <div className="flex-1 overflow-y-auto custom-scrollbar bg-white dark:bg-[#121215] text-midnight dark:text-white pb-24 overscroll-contain">
+          <div className="flex-1 overflow-y-auto custom-scrollbar bg-white dark:bg-slate-900 text-midnight dark:text-white pb-24 overscroll-contain">
             {isLoading ? (
               <TalentProfileSkeleton />
             ) : !profile ? (
@@ -293,17 +293,17 @@ export function TalentProfileModal({
 
                   <div className="absolute bottom-3 left-4 right-4 text-white">
                     <div className="flex items-center gap-2 mb-1">
-                      <span className="px-2 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-gold text-midnight shadow-sm">
+                      <span className="px-2 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-brand text-white shadow-sm">
                         {profile.category}
                       </span>
-                      <span className="px-2 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-gold/90 text-white flex items-center gap-1 shadow-sm">
+                      <span className="px-2 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-blue-600 text-white flex items-center gap-1 shadow-sm">
                         <CheckCircle2 size={10} /> Verified Roster
                       </span>
                     </div>
                     <h2 className="text-xl font-black tracking-tight">{profile.name}</h2>
                     <div className="flex items-center gap-2 text-xs text-white/80 mt-0.5 font-bold">
-                      <span className="flex items-center gap-1 text-gold">
-                        <Star size={12} className="fill-gold text-gold" />
+                      <span className="flex items-center gap-1 text-brand">
+                        <Star size={12} className="fill-brand text-brand" />
                         {profile.rating?.toFixed(1) || "5.0"}
                       </span>
                       <span>•</span>
@@ -322,7 +322,7 @@ export function TalentProfileModal({
                       <button
                         onClick={() => setActivePhoto(profile.image)}
                         className={`relative w-14 h-14 rounded-xl overflow-hidden shrink-0 border-2 transition-all ${
-                          activePhoto === profile.image ? "border-gold scale-95 shadow-md" : "border-transparent opacity-80"
+                          activePhoto === profile.image ? "border-brand scale-95 shadow-md" : "border-transparent opacity-80"
                         }`}
                       >
                         <Image src={profile.image} alt="Main" fill className="object-cover" />
@@ -332,7 +332,7 @@ export function TalentProfileModal({
                           key={idx}
                           onClick={() => setActivePhoto(imgUrl)}
                           className={`relative w-14 h-14 rounded-xl overflow-hidden shrink-0 border-2 transition-all ${
-                            activePhoto === imgUrl ? "border-gold scale-95 shadow-md" : "border-transparent opacity-80"
+                            activePhoto === imgUrl ? "border-brand scale-95 shadow-md" : "border-transparent opacity-80"
                           }`}
                         >
                           <Image src={imgUrl} alt={`Gallery ${idx}`} fill className="object-cover" />
@@ -343,18 +343,18 @@ export function TalentProfileModal({
                 )}
 
                 {/* Verified Pricing Anchor */}
-                <div className="mx-4 p-3.5 rounded-2xl bg-gold-tint/40 border border-gold-border flex items-center justify-between">
+                <div className="mx-4 p-3.5 rounded-2xl bg-blue-50/60 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-900/50 flex items-center justify-between">
                   <div>
                     <p className="text-[9px] font-black uppercase tracking-widest text-carbon/60 dark:text-white/60">
                       Standard Booking Rate
                     </p>
-                    <p className="text-base font-black text-gold mt-0.5">
+                    <p className="text-base font-black text-blue-700 dark:text-blue-400 mt-0.5">
                       ₱{profile.baseRate?.toLocaleString() || "0"}
                     </p>
                   </div>
                   <div className="text-right">
-                    <span className="inline-flex items-center gap-1 text-[9px] font-bold text-gold bg-gold-tint px-2 py-1 rounded-lg">
-                      <Flame size={11} className="text-gold" /> Star Power: {profile.score || 95}
+                    <span className="inline-flex items-center gap-1 text-[9px] font-bold text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 px-2 py-1 rounded-lg">
+                      <Flame size={11} className="text-brand" /> Star Power: {profile.score || 95}
                     </span>
                   </div>
                 </div>
@@ -385,9 +385,9 @@ export function TalentProfileModal({
                             <span className="font-bold text-midnight dark:text-white">
                               {rev.authorName}
                             </span>
-                            <span className="flex text-gold">
+                            <span className="flex text-brand">
                               {Array.from({ length: rev.rating || 5 }).map((_, i) => (
-                                <Star key={i} size={10} className="fill-gold text-gold" />
+                                <Star key={i} size={10} className="fill-brand text-brand" />
                               ))}
                             </span>
                           </div>
@@ -410,7 +410,7 @@ export function TalentProfileModal({
                 <p className="text-[8.5px] font-black uppercase tracking-wider text-carbon/50 dark:text-white/50">
                   Starting Rate
                 </p>
-                <p className="text-sm font-black text-gold">
+                <p className="text-sm font-black text-blue-700 dark:text-blue-400">
                   ₱{profile.baseRate?.toLocaleString() || "0"}
                 </p>
               </div>
@@ -429,7 +429,7 @@ export function TalentProfileModal({
                     rating: profile.rating,
                   });
                 }}
-                className="flex-1 py-3 px-4 rounded-xl bg-gold hover:bg-gold-hover text-white shadow-md font-black uppercase tracking-widest text-[10px] shadow-lg shadow-amber-500/20 hover:shadow-xl transition-all flex items-center justify-center gap-2 cursor-pointer"
+                className="flex-1 py-3 px-4 rounded-xl bg-brand hover:bg-blue-600 text-white shadow-md font-black uppercase tracking-widest text-[10px] shadow-lg shadow-blue-500/25 hover:shadow-xl transition-all flex items-center justify-center gap-2 cursor-pointer"
               >
                 <Sparkles size={13} />
                 <span>Book with AI Concierge</span>

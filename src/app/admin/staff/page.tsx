@@ -254,13 +254,13 @@ export default function StaffAccessPage() {
         title="System Administration"
         breadcrumb="Access & Security"
         badge={
-          <span className="px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-gold-tint text-gold border border-gold-border">
+          <span className="px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-blue-50 text-blue-700 border border-blue-200">
             CEO Exclusive
           </span>
         }
         gradientFrom="from-charcoal"
         gradientTo="to-red-600"
-        shadowColor="shadow-gold/10"
+        shadowColor="shadow-blue-500/10"
         actionButtons={
           <div className="flex flex-wrap items-center gap-2.5 w-full sm:w-auto">
             <button 
@@ -268,7 +268,7 @@ export default function StaffAccessPage() {
               className="flex-1 sm:flex-none min-h-[44px] px-4 py-3 rounded-xl bg-white dark:bg-midnight/60 border border-black/10 dark:border-white/10 text-midnight dark:text-white text-[10px] font-black uppercase tracking-widest hover:bg-black/5 dark:hover:bg-white/5 transition-all flex items-center justify-center gap-2 shadow-sm"
               title={activeTab === "Access" ? "Export Staff to CSV" : "Export Audit Log to CSV"}
             >
-              <Download className="w-4 h-4 text-gold" />
+              <Download className="w-4 h-4 text-brand" />
               <span>Export CSV</span>
             </button>
             <button 
@@ -307,7 +307,7 @@ export default function StaffAccessPage() {
       <div className="w-full relative min-h-[500px]">
         {isLoading && (
           <div className="absolute inset-0 z-50 flex items-center justify-center bg-white/90 dark:bg-midnight/60 backdrop-blur-sm rounded-[1.5rem] sm:rounded-[2rem]">
-            <Loader2 className="w-8 h-8 text-gold animate-spin" />
+            <Loader2 className="w-8 h-8 text-brand animate-spin" />
           </div>
         )}
 
@@ -380,7 +380,7 @@ export default function StaffAccessPage() {
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
                       placeholder="Search name or email..." 
-                      className="w-full bg-white dark:bg-midnight/40 border border-black/10 dark:border-white/5 rounded-2xl py-2.5 pl-11 pr-4 text-xs font-bold text-midnight dark:text-white focus:outline-none focus:ring-2 focus:ring-gold/20 focus:border-gold transition-all shadow-sm dark:shadow-none" 
+                      className="w-full bg-white dark:bg-midnight/40 border border-black/10 dark:border-white/5 rounded-2xl py-2.5 pl-11 pr-4 text-xs font-bold text-midnight dark:text-white focus:outline-none focus:ring-2 focus:ring-brand/20 focus:border-brand transition-all shadow-sm dark:shadow-none" 
                     />
                   </div>
                 </div>
@@ -414,7 +414,7 @@ export default function StaffAccessPage() {
                           value={user.role}
                           onChange={(e) => handleRoleChange(user, e.target.value)}
                           className={`w-full min-h-[44px] text-[10px] font-black uppercase tracking-widest px-3 py-2.5 rounded-xl border outline-none cursor-pointer appearance-none text-center shadow-sm transition-colors ${
-                            user.role === "CEO" ? "bg-gold-tint text-gold border-gold-border" :
+                            user.role === "CEO" ? "bg-blue-50 text-blue-700 border border-blue-200" :
                             user.role === "FINANCE_ADMIN" ? "bg-stone/30 text-charcoal border-stone" :
                             user.role === "COMMS_ADMIN" ? "bg-stone/20 text-charcoal border-stone" :
                             "bg-black/5 text-carbon border-black/10"

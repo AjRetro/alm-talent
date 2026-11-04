@@ -28,7 +28,7 @@ const FloatingParticles = () => {
       {particles.map((p) => (
         <motion.div
           key={p.id}
-          className="absolute bg-gold rounded-full shadow-[0_0_8px_var(--color-gold)]"
+          className="absolute bg-brand rounded-full shadow-[0_0_8px_var(--color-brand)]"
           style={{ width: p.size, height: p.size, left: `${p.left}%`, top: `${p.top}%` }}
           animate={{ y: [0, -400], x: [0, p.xMove, 0], opacity: [0, 0.7, 0] }}
           transition={{ duration: p.duration, repeat: Infinity, delay: p.delay, ease: "linear" }}
@@ -56,7 +56,7 @@ export default function AuthHeroPanel({ badgeText, title, description }: AuthHer
   }
 
   const interactiveGlow = useMotionTemplate`
-    radial-gradient(600px circle at ${mouseX}px ${mouseY}px, rgba(184, 145, 70, 0.18), transparent 80%)
+    radial-gradient(600px circle at ${mouseX}px ${mouseY}px, rgba(59, 130, 246, 0.22), transparent 80%)
   `
 
   return (
@@ -68,7 +68,7 @@ export default function AuthHeroPanel({ badgeText, title, description }: AuthHer
       >
         <div className="absolute inset-0 bg-charcoal z-0" />
         <motion.div className="absolute inset-0 z-0 opacity-0 group-hover:opacity-100 transition-opacity duration-1000" style={{ background: interactiveGlow }} />
-        <div className="absolute top-[-20%] left-[-20%] w-[140%] h-[140%] bg-[radial-gradient(circle_at_top_left,rgba(184,145,70,0.15)_0%,transparent_50%)] opacity-30 group-hover:opacity-0 transition-opacity duration-1000 z-0 pointer-events-none" />
+        <div className="absolute top-[-20%] left-[-20%] w-[140%] h-[140%] bg-[radial-gradient(circle_at_top_left,rgba(59,130,246,0.18)_0%,transparent_50%)] opacity-30 group-hover:opacity-0 transition-opacity duration-1000 z-0 pointer-events-none" />
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:32px_32px] z-0 pointer-events-none" />
         <FloatingParticles />
         <div className="absolute bottom-0 left-0 w-full h-1/2 bg-gradient-to-t from-charcoal/90 to-transparent z-0 pointer-events-none" />

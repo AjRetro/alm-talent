@@ -16,11 +16,11 @@ import { toast } from "sonner";
 
 // --- COLOR MAP TO PREVENT TAILWIND PURGING ---
 const KPI_COLORS: Record<string, { bg: string, iconBg: string, badge: string, hoverBorder: string }> = {
-  emerald: { bg: "bg-gold", iconBg: "bg-gold-tint text-gold border-gold-border", badge: "text-gold bg-gold-tint border-gold-border", hoverBorder: "hover:border-gold" },
-  blue: { bg: "bg-charcoal", iconBg: "bg-stone/30 text-charcoal border-stone", badge: "text-charcoal bg-stone/30 border-stone", hoverBorder: "hover:border-charcoal" },
+  emerald: { bg: "bg-brand", iconBg: "bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-950/40 dark:text-blue-300 dark:border-blue-900/50", badge: "text-blue-700 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/40 border-blue-200 dark:border-blue-900/50", hoverBorder: "hover:border-brand" },
+  blue: { bg: "bg-slate-900", iconBg: "bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700", badge: "text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 border-slate-200", hoverBorder: "hover:border-slate-400" },
   indigo: { bg: "bg-charcoal", iconBg: "bg-stone/30 text-charcoal border-stone", badge: "text-charcoal bg-stone/30 border-stone", hoverBorder: "hover:border-charcoal" },
-  amber: { bg: "bg-gold", iconBg: "bg-gold-tint text-gold border-gold-border", badge: "text-gold bg-gold-tint border-gold-border", hoverBorder: "hover:border-gold" },
-  rose: { bg: "bg-terracotta", iconBg: "bg-terracotta-tint text-terracotta border-terracotta-border", badge: "text-terracotta bg-terracotta-tint border-terracotta-border", hoverBorder: "hover:border-terracotta" },
+  amber: { bg: "bg-brand", iconBg: "bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-950/40 dark:text-blue-300", badge: "text-blue-700 dark:text-blue-300 bg-blue-50 border-blue-200", hoverBorder: "hover:border-brand" },
+  rose: { bg: "bg-danger", iconBg: "bg-danger-tint text-danger border-danger-border", badge: "text-danger bg-danger-tint border-danger-border", hoverBorder: "hover:border-danger" },
 };
 
 // --- ANIMATION VARIANTS ---
@@ -121,7 +121,7 @@ export default function AdminDashboardPage() {
     return (
       <div className="flex h-[600px] items-center justify-center">
         <div className="flex flex-col items-center gap-4">
-          <Loader2 className="w-10 h-10 animate-spin text-gold" />
+          <Loader2 className="w-10 h-10 animate-spin text-brand" />
           <p className="text-[10px] font-black uppercase tracking-widest text-carbon animate-pulse">Syncing Database...</p>
         </div>
       </div>
@@ -188,7 +188,7 @@ export default function AdminDashboardPage() {
         <div className="relative z-10 flex flex-col h-full">
           <div className="flex items-center justify-between mb-2 shrink-0">
             <div className="flex items-center gap-2">
-              <Zap className="w-5 h-5 text-gold fill-gold/20" />
+              <Zap className="w-5 h-5 text-brand fill-brand/20" />
               <h2 className="text-xl sm:text-2xl font-black tracking-tight leading-none">{triageTitle}</h2>
             </div>
             <span className="bg-terracotta-tint text-terracotta border border-terracotta-border px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest flex items-center gap-1.5">
@@ -214,7 +214,7 @@ export default function AdminDashboardPage() {
           </div>
 
           {filteredTasks.length > 0 && (
-            <button className="relative z-10 mt-6 shrink-0 w-full bg-surface text-charcoal py-4 rounded-xl text-[10px] font-bold uppercase tracking-widest hover:bg-gold hover:text-white hover:border-white transition-all flex items-center justify-center gap-2 shadow-xl border border-transparent">
+            <button className="relative z-10 mt-6 shrink-0 w-full bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 py-4 rounded-xl text-[10px] font-bold uppercase tracking-widest hover:bg-brand hover:text-white hover:border-white transition-all flex items-center justify-center gap-2 shadow-xl border border-transparent">
               Process All Items <ChevronRight className="w-4 h-4" />
             </button>
           )}
@@ -227,7 +227,7 @@ export default function AdminDashboardPage() {
       <motion.div variants={item} className="md:col-span-2 xl:col-span-2 bg-surface backdrop-blur-xl p-6 sm:p-8 rounded-[1.5rem] sm:rounded-[2rem] border border-white dark:border-white/5 shadow-[0_10px_40px_rgba(0,0,0,0.03)] flex flex-col min-h-[400px]">
         <div className="flex items-center justify-between mb-8 shrink-0">
           <div className="flex items-center gap-2">
-            <Activity className="w-5 h-5 text-gold" />
+            <Activity className="w-5 h-5 text-brand" />
             <h2 className="text-xl font-black tracking-tight text-midnight dark:text-white">System Pulse</h2>
           </div>
           <button className="text-[9px] font-black text-carbon dark:text-white/50 bg-black/5 dark:bg-white/5 px-3 py-1.5 rounded-full uppercase tracking-widest hover:bg-black/10 dark:hover:bg-white/10 hover:text-midnight dark:hover:text-white transition-colors">View Master Log</button>
@@ -245,7 +245,7 @@ export default function AdminDashboardPage() {
                 {/* Timeline Icon */}
                 <div className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 shadow-sm border relative z-10 ${
                   activity.status === "pending" ? "bg-stone/30 text-charcoal border-stone" :
-                  activity.status === "success" ? "bg-gold-tint text-gold border-gold-border" :
+                  activity.status === "success" ? "bg-blue-50 text-blue-700 border-blue-200" :
                   "bg-stone/30 text-charcoal border-stone"
                 }`}>
                   {activity.type === "finance" && <Wallet className="w-4 h-4" />}
@@ -253,7 +253,7 @@ export default function AdminDashboardPage() {
                   {activity.type === "comms" && <MessageSquare className="w-4 h-4" />}
                   {activity.type === "system" && <Sparkles className="w-4 h-4" />}
                    
-                  {i === 0 && <span className="absolute inset-0 rounded-full border border-gold animate-ping opacity-30"></span>}
+                  {i === 0 && <span className="absolute inset-0 rounded-full border border-brand animate-ping opacity-30"></span>}
                 </div>
                 
                 {/* Timeline Content */}
@@ -283,7 +283,7 @@ export default function AdminDashboardPage() {
 
 function ActionRow({ category, title, desc, urgent = false, onClick }: { category: string, title: string, desc: string, urgent?: boolean, onClick?: () => void }) {
   const badgeColors = 
-    category === "FINANCE" ? "bg-gold-tint text-gold border-gold-border" :
+    category === "FINANCE" ? "bg-blue-50 text-blue-700 border-blue-200" :
     category === "COMMS" ? "bg-stone/30 text-charcoal border-stone" :
     category === "OPS" ? "bg-stone/30 text-charcoal border-stone" :
     "bg-white/10 text-white/70 border-white/10";

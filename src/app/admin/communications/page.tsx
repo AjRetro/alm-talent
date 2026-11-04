@@ -291,13 +291,13 @@ export default function CommunicationsPage() {
         title="Partner Relations"
         breadcrumb="Partnerships"
         badge={
-          <span className="px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-gold-tint text-gold border border-gold-border">
+          <span className="px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-blue-50 text-blue-700 border border-blue-200">
             Client Matrix
           </span>
         }
         gradientFrom="from-charcoal"
         gradientTo="to-charcoal"
-        shadowColor="shadow-gold/10"
+        shadowColor="shadow-blue-500/10"
         actionButtons={
           activeTab === "Pipeline" ? (
             <button
@@ -305,7 +305,7 @@ export default function CommunicationsPage() {
               className="w-full sm:w-auto min-h-[44px] px-4 py-3 rounded-xl bg-white dark:bg-midnight/60 border border-black/10 dark:border-white/10 text-midnight dark:text-white text-[10px] font-black uppercase tracking-widest hover:bg-black/5 dark:hover:bg-white/5 transition-all flex items-center justify-center gap-2 shadow-sm"
               title="Export Pipelines to CSV"
             >
-              <Download className="w-4 h-4 text-gold" />
+              <Download className="w-4 h-4 text-brand" />
               <span>Export CSV</span>
             </button>
           ) : undefined
@@ -338,7 +338,7 @@ export default function CommunicationsPage() {
       <div className="w-full relative">
         {isLoading && (
           <div className="absolute inset-0 z-50 flex items-center justify-center bg-white/90 dark:bg-midnight/60 backdrop-blur-sm rounded-[1.5rem] sm:rounded-[2rem]">
-            <Loader2 className="w-8 h-8 text-gold animate-spin" />
+            <Loader2 className="w-8 h-8 text-brand animate-spin" />
           </div>
         )}
 
@@ -415,7 +415,7 @@ export default function CommunicationsPage() {
                     sortValue={pipelineSortBy}
                     sortDir={pipelineSortDir as any}
                     onSortChange={(v, d) => { setPipelineSortBy(v); setPipelineSortDir(d); }}
-                    accentClass="focus:ring-gold/20 focus:border-gold"
+                    accentClass="focus:ring-brand/20 focus:border-brand"
                   />
                 </div>
 
@@ -429,13 +429,13 @@ export default function CommunicationsPage() {
                       <div className="flex items-start justify-between gap-3">
                         <div>
                           <p className="text-sm font-black text-midnight dark:text-white">{ptn.organisation}</p>
-                          <p className="text-[10px] font-bold text-gold mt-0.5">{ptn.contactPerson} · {ptn.email}</p>
+                          <p className="text-[10px] font-bold text-brand mt-0.5">{ptn.contactPerson} · {ptn.email}</p>
                           <p className="text-[9px] text-carbon/60 dark:text-white/50">Submitted: {new Date(ptn.submittedAt).toLocaleDateString()}</p>
                         </div>
                         <span className={`inline-flex px-2.5 py-1 rounded-full text-[8.5px] font-black uppercase tracking-widest border shrink-0 ${
-                          ptn.status === "ACCEPTED" ? "bg-gold-tint text-gold border-gold-border" :
+                          ptn.status === "ACCEPTED" ? "bg-blue-50 text-blue-700 border border-blue-200" :
                           ptn.status === "UNDER_REVIEW" ? "bg-stone/30 text-charcoal border-stone" :
-                          ptn.status === "REJECTED" ? "bg-terracotta-tint text-terracotta border-terracotta-border" :
+                          ptn.status === "REJECTED" ? "bg-danger-tint text-danger border border-danger-border" :
                           "bg-black/5 text-carbon border-black/10"
                         }`}>
                           {formatEnum(ptn.status)}
@@ -516,9 +516,9 @@ export default function CommunicationsPage() {
                           </td>
                           <td className="px-6 py-4">
                             <span className={`inline-flex px-3 py-1.5 rounded-full text-[9px] font-black uppercase tracking-widest border shadow-sm dark:shadow-none whitespace-nowrap ${
-                              ptn.status === "ACCEPTED" ? "bg-gold-tint text-gold border-gold-border" :
+                              ptn.status === "ACCEPTED" ? "bg-blue-50 text-blue-700 border border-blue-200" :
                               ptn.status === "UNDER_REVIEW" ? "bg-stone/30 text-charcoal border-stone" :
-                              ptn.status === "REJECTED" ? "bg-terracotta-tint text-terracotta border-terracotta-border" :
+                              ptn.status === "REJECTED" ? "bg-danger-tint text-danger border border-danger-border" :
                               "bg-black/5 text-carbon dark:text-white/60 border-black/10 dark:border-white/5"
                             }`}>
                               {formatEnum(ptn.status)}

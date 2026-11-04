@@ -113,11 +113,11 @@ export default function DateTimePicker({
           <Button
             variant="outline"
             className={cn(
-              "w-full justify-start text-left font-medium rounded-xl h-12 bg-surface border-stone hover:border-gold/40 focus:outline-none focus:ring-1 focus:ring-gold transition-all px-4 text-sm shadow-sm",
+              "w-full justify-start text-left font-medium rounded-xl h-12 bg-surface border-stone hover:border-brand/40 focus:outline-none focus:ring-1 focus:ring-brand transition-all px-4 text-sm shadow-sm",
               (variant === "standard" && !range) || (variant === "birthdate" && !date) ? "text-charcoal-muted" : "text-charcoal"
             )}
           >
-            <CalendarIcon className="mr-3 h-4 w-4 shrink-0 opacity-70 group-hover:opacity-100 transition-opacity text-gold" />
+            <CalendarIcon className="mr-3 h-4 w-4 shrink-0 opacity-70 group-hover:opacity-100 transition-opacity text-brand" />
             <span className="truncate">{getDisplayText()}</span>
           </Button>
         </PopoverTrigger>
@@ -134,7 +134,7 @@ export default function DateTimePicker({
                   type="button"
                   disabled={currentView === "year"}
                   onClick={() => setCurrentView(currentView === "day" ? "month" : "year")}
-                  className="flex items-center gap-1 hover:text-gold transition-colors disabled:opacity-0"
+                  className="flex items-center gap-1 hover:text-brand transition-colors disabled:opacity-0"
                 >
                   <ChevronLeft className="w-3 h-3" /> Back
                 </button>
@@ -208,7 +208,7 @@ export default function DateTimePicker({
                   </span>
                 </div>
                 {tempRange?.from && tempRange?.to && (
-                  <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-gold-tint text-gold border border-gold-border">
+                  <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">
                     {differenceInDays(tempRange.to, tempRange.from) + 1} {differenceInDays(tempRange.to, tempRange.from) === 0 ? "Day" : "Days"}
                   </span>
                 )}
@@ -235,7 +235,7 @@ export default function DateTimePicker({
                 </button>
                 <button 
                   onClick={handleApply}
-                  className="px-5 py-2.5 bg-charcoal text-white text-[10px] font-bold uppercase tracking-widest rounded-full hover:shadow-lg transition-all hover:bg-black hover:-translate-y-0.5 shadow-sm"
+                  className="px-5 py-2.5 bg-brand text-white text-[10px] font-bold uppercase tracking-widest rounded-full hover:shadow-lg transition-all hover:bg-blue-600 hover:-translate-y-0.5 shadow-sm shadow-blue-500/20"
                 >
                   {getApplyButtonText()}
                 </button>

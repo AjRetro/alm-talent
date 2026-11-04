@@ -139,7 +139,7 @@ export default function ForgotPasswordModal({ isOpen, onClose }: ForgotPasswordM
           <button 
             type="button"
             onClick={handleClose} 
-            className="w-10 h-10 rounded-xl flex items-center justify-center text-charcoal-muted hover:text-charcoal hover:bg-stone/30 transition-colors focus:outline-none focus:ring-2 focus:ring-gold"
+            className="w-10 h-10 rounded-xl flex items-center justify-center text-charcoal-muted hover:text-charcoal hover:bg-stone/30 transition-colors focus:outline-none focus:ring-2 focus:ring-brand"
             aria-label="Close modal"
           >
             {Icons.Close}
@@ -177,13 +177,13 @@ export default function ForgotPasswordModal({ isOpen, onClose }: ForgotPasswordM
                     (e.target as HTMLInputElement).value = (e.target as HTMLInputElement).value.toLowerCase();
                   }}
                   placeholder="client@company.com" 
-                  className="min-h-[48px] bg-stone/10 border-stone text-charcoal placeholder:text-charcoal-muted/50 focus:border-gold lowercase" 
+                  className="min-h-[48px] bg-stone/10 border-stone text-charcoal placeholder:text-charcoal-muted/50 focus:border-brand lowercase" 
                 />
               </div>
               <Button 
                 type="submit" 
                 disabled={forgotLoading} 
-                className="w-full min-h-[48px] py-4 text-xs font-bold uppercase tracking-widest rounded-xl transition-all bg-charcoal text-white hover:bg-black active:scale-98 disabled:opacity-50 shadow-md"
+                className="w-full min-h-[48px] py-4 text-xs font-bold uppercase tracking-widest rounded-xl transition-all bg-brand hover:bg-blue-600 text-white active:scale-98 disabled:opacity-50 shadow-md shadow-blue-500/20"
               >
                 {forgotLoading ? "Transmitting..." : "Send Verification Code"}
               </Button>
@@ -208,13 +208,13 @@ export default function ForgotPasswordModal({ isOpen, onClose }: ForgotPasswordM
                   autoFocus
                   placeholder="000000" 
                   onChange={(e) => { e.target.value = e.target.value.replace(/\D/g, ""); }} // Strip non-numbers
-                  className="min-h-[56px] text-2xl font-mono font-bold text-center tracking-[0.5em] bg-stone/10 border-stone text-charcoal focus:border-gold py-4" 
+                  className="min-h-[56px] text-2xl font-mono font-bold text-center tracking-[0.5em] bg-stone/10 border-stone text-charcoal focus:border-brand py-4" 
                 />
               </div>
               <Button 
                 type="submit" 
                 disabled={forgotLoading} 
-                className="w-full min-h-[48px] py-4 text-xs font-bold uppercase tracking-widest rounded-xl transition-all bg-charcoal text-white hover:bg-black active:scale-98 disabled:opacity-50 shadow-md"
+                className="w-full min-h-[48px] py-4 text-xs font-bold uppercase tracking-widest rounded-xl transition-all bg-brand hover:bg-blue-600 text-white active:scale-98 disabled:opacity-50 shadow-md shadow-blue-500/20"
               >
                 {forgotLoading ? "Verifying..." : "Verify Code"}
               </Button>
@@ -240,7 +240,7 @@ export default function ForgotPasswordModal({ isOpen, onClose }: ForgotPasswordM
                       type={showNewPassword ? "text" : "password"} 
                       required 
                       placeholder="••••••••" 
-                      className="min-h-[48px] bg-stone/10 border-stone text-charcoal placeholder:text-charcoal-muted/50 focus:border-gold pr-12 [&::-ms-reveal]:hidden [&::-webkit-reveal]:hidden" 
+                      className="min-h-[48px] bg-stone/10 border-stone text-charcoal placeholder:text-charcoal-muted/50 focus:border-brand pr-12 [&::-ms-reveal]:hidden [&::-webkit-reveal]:hidden" 
                     />
                     <button 
                       type="button" 
@@ -264,7 +264,7 @@ export default function ForgotPasswordModal({ isOpen, onClose }: ForgotPasswordM
                       type={showConfirmPassword ? "text" : "password"} 
                       required 
                       placeholder="••••••••" 
-                      className="min-h-[48px] bg-stone/10 border-stone text-charcoal placeholder:text-charcoal-muted/50 focus:border-gold pr-12 [&::-ms-reveal]:hidden [&::-webkit-reveal]:hidden" 
+                      className="min-h-[48px] bg-stone/10 border-stone text-charcoal placeholder:text-charcoal-muted/50 focus:border-brand pr-12 [&::-ms-reveal]:hidden [&::-webkit-reveal]:hidden" 
                     />
                     <button 
                       type="button" 
@@ -281,7 +281,7 @@ export default function ForgotPasswordModal({ isOpen, onClose }: ForgotPasswordM
               <Button 
                 type="submit" 
                 disabled={forgotLoading} 
-                className="w-full min-h-[48px] py-4 mt-2 text-xs font-bold uppercase tracking-widest rounded-xl transition-all bg-charcoal text-white hover:bg-black active:scale-98 disabled:opacity-50 shadow-md"
+                className="w-full min-h-[48px] py-4 mt-2 text-xs font-bold uppercase tracking-widest rounded-xl transition-all bg-brand hover:bg-blue-600 text-white active:scale-98 disabled:opacity-50 shadow-md shadow-blue-500/20"
               >
                 {forgotLoading ? "Updating..." : "Reset Password"}
               </Button>

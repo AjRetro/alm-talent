@@ -398,7 +398,7 @@ export function BookingIntakeCard({
       <div className="flex items-center justify-between border-b border-black/5 dark:border-white/10 pb-3">
         <div className="flex items-center gap-3 min-w-0">
           {talent.imageUrl ? (
-            <div className="w-11 h-11 rounded-full overflow-hidden relative border-2 border-gold shrink-0 shadow-sm">
+            <div className="w-11 h-11 rounded-full overflow-hidden relative border-2 border-brand shrink-0 shadow-sm">
               <Image src={talent.imageUrl} alt={talent.name} fill className="object-cover" />
             </div>
           ) : (
@@ -412,7 +412,7 @@ export function BookingIntakeCard({
               <h4 className="text-xs sm:text-sm font-black text-midnight dark:text-white truncate">
                 {talent.name}
               </h4>
-              <span className="w-2 h-2 rounded-full bg-gold shrink-0" title="Verified Roster Artist" />
+              <span className="w-2 h-2 rounded-full bg-brand shrink-0" title="Verified Roster Artist" />
             </div>
             <div className="flex items-center gap-2 mt-0.5">
               <span className="text-[10px] font-bold text-carbon/70 dark:text-white/60 uppercase tracking-wider">
@@ -422,7 +422,7 @@ export function BookingIntakeCard({
                 <button
                   type="button"
                   onClick={() => onViewProfile(talent)}
-                  className="text-[9px] font-black uppercase tracking-wider text-gold hover:underline flex items-center gap-0.5"
+                  className="text-[9px] font-black uppercase tracking-wider text-brand hover:underline flex items-center gap-0.5"
                 >
                   <User size={10} /> View Profile
                 </button>
@@ -449,7 +449,7 @@ export function BookingIntakeCard({
               ? "All 4 details ready for reservation draft!"
               : `Step 1 Progress: ${completedCount} of 4 fields ready`}
           </span>
-          <span className={completedCount === 4 ? "text-gold font-black" : "text-gold font-bold"}>
+          <span className={completedCount === 4 ? "text-brand font-black" : "text-brand font-bold"}>
             {progressPercent}% Complete
           </span>
         </div>
@@ -458,8 +458,8 @@ export function BookingIntakeCard({
           <motion.div
             className={`h-full transition-all duration-300 rounded-full ${
               completedCount === 4
-                ? "bg-gradient-to-r from-gold to-gold-hover"
-                : "bg-gradient-to-r from-gold to-gold-hover"
+                ? "bg-gradient-to-r from-blue-500 to-blue-600"
+                : "bg-gradient-to-r from-blue-500 to-blue-600"
             }`}
             initial={{ width: 0 }}
             animate={{ width: `${progressPercent}%` }}
@@ -470,28 +470,28 @@ export function BookingIntakeCard({
         <div className="flex items-center gap-1.5 pt-0.5 flex-wrap">
           <span className={`px-2 py-0.5 rounded-md text-[8.5px] font-bold uppercase tracking-wider flex items-center gap-1 transition-colors ${
             hasEventName
-              ? "bg-gold-tint text-charcoal border border-gold-border"
+              ? "bg-blue-50 text-blue-700 border border-blue-200 dark:bg-blue-950/40 dark:text-blue-300 dark:border-blue-800"
               : "bg-black/5 dark:bg-white/5 text-carbon/40 dark:text-white/30"
           }`}>
             {hasEventName ? "✓ Event Name" : "○ Event Name"}
           </span>
           <span className={`px-2 py-0.5 rounded-md text-[8.5px] font-bold uppercase tracking-wider flex items-center gap-1 transition-colors ${
             hasDate
-              ? "bg-gold-tint text-charcoal border border-gold-border"
+              ? "bg-blue-50 text-blue-700 border border-blue-200 dark:bg-blue-950/40 dark:text-blue-300 dark:border-blue-800"
               : "bg-black/5 dark:bg-white/5 text-carbon/40 dark:text-white/30"
           }`}>
             {hasDate ? "✓ Date" : "○ Date"}
           </span>
           <span className={`px-2 py-0.5 rounded-md text-[8.5px] font-bold uppercase tracking-wider flex items-center gap-1 transition-colors ${
             hasTime
-              ? "bg-gold-tint text-charcoal border border-gold-border"
+              ? "bg-blue-50 text-blue-700 border border-blue-200 dark:bg-blue-950/40 dark:text-blue-300 dark:border-blue-800"
               : "bg-black/5 dark:bg-white/5 text-carbon/40 dark:text-white/30"
           }`}>
             {hasTime ? "✓ Time" : "○ Time"}
           </span>
           <span className={`px-2 py-0.5 rounded-md text-[8.5px] font-bold uppercase tracking-wider flex items-center gap-1 transition-colors ${
             hasLocation
-              ? "bg-gold-tint text-charcoal border border-gold-border"
+              ? "bg-blue-50 text-blue-700 border border-blue-200 dark:bg-blue-950/40 dark:text-blue-300 dark:border-blue-800"
               : "bg-black/5 dark:bg-white/5 text-carbon/40 dark:text-white/30"
           }`}>
             {hasLocation ? "✓ Venue" : "○ Venue"}
@@ -506,10 +506,10 @@ export function BookingIntakeCard({
         <div className="space-y-1.5">
           <label className="text-[10px] font-black uppercase tracking-wider text-carbon dark:text-white/70 flex items-center justify-between">
             <span className="flex items-center gap-1.5">
-              <Sparkles className="w-3 h-3 text-gold" />
+              <Sparkles className="w-3 h-3 text-brand" />
               1. Event Name
             </span>
-            <span className="text-[9px] text-gold font-bold lowercase">required</span>
+            <span className="text-[9px] text-brand font-bold lowercase">required</span>
           </label>
 
           <input
@@ -742,7 +742,7 @@ export function BookingIntakeCard({
               <Clock className="w-3 h-3 text-gold" />
               3. Event Schedule (Time)
             </span>
-            <span className="text-[9px] text-gold font-bold lowercase">required</span>
+            <span className="text-[9px] text-brand font-bold lowercase">required</span>
           </label>
 
           {/* Quick Schedule Presets */}
@@ -823,7 +823,7 @@ export function BookingIntakeCard({
               <MapPin className="w-3 h-3 text-gold" />
               4. Venue / Location
             </span>
-            <span className="text-[9px] text-gold font-bold lowercase">required</span>
+            <span className="text-[9px] text-brand font-bold lowercase">required</span>
           </label>
 
           <input

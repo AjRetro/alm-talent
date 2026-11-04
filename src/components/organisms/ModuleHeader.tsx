@@ -45,7 +45,7 @@ export function ModuleHeader({
               {breadcrumb}
             </span>
             <span className="text-[9px] text-carbon/30 dark:text-white/20 select-none">/</span>
-            <span className="text-[9px] font-bold uppercase tracking-wider text-primary dark:text-champagne truncate">
+            <span className="text-[9px] font-bold uppercase tracking-wider text-brand dark:text-blue-400 truncate">
               {title}
             </span>
             {badge && <div className="inline-flex items-center shrink-0">{badge}</div>}

@@ -307,13 +307,13 @@ export default function AdminClientsPage() {
         title="Client Roster"
         breadcrumb="Client Partnerships"
         badge={
-          <span className="px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-gold-tint text-gold border border-gold-border">
+          <span className="px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-blue-50 text-blue-700 border border-blue-200">
             {dbClients.length} Accounts
           </span>
         }
         gradientFrom="from-charcoal"
         gradientTo="to-charcoal"
-        shadowColor="shadow-gold/10"
+        shadowColor="shadow-blue-500/10"
         actionButtons={
           <div className="flex flex-wrap items-center gap-2.5 w-full sm:w-auto">
             <button
@@ -321,12 +321,12 @@ export default function AdminClientsPage() {
               className="flex-1 sm:flex-none min-h-[44px] px-4 py-3 rounded-xl bg-white dark:bg-midnight/60 border border-black/10 dark:border-white/10 text-midnight dark:text-white text-[10px] font-black uppercase tracking-widest hover:bg-black/5 dark:hover:bg-white/5 transition-all flex items-center justify-center gap-2 shadow-sm"
               title="Export Clients to CSV"
             >
-              <Download className="w-4 h-4 text-gold" />
+              <Download className="w-4 h-4 text-brand" />
               <span>Export CSV</span>
             </button>
             <button 
               onClick={handleOpenProvisioning}
-              className="flex-1 sm:flex-none min-h-[44px] bg-midnight text-white px-5 py-3 rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-carbon hover:scale-[1.02] active:scale-[0.98] transition-all shadow-xl shadow-midnight/20 flex items-center justify-center gap-2"
+              className="flex-1 sm:flex-none min-h-[44px] bg-brand hover:bg-blue-600 text-white px-5 py-3 rounded-xl text-[10px] font-black uppercase tracking-widest hover:scale-[1.02] active:scale-[0.98] transition-all shadow-lg shadow-blue-500/25 flex items-center justify-center gap-2"
             >
               <UserPlus className="w-4 h-4" /> Provision Client
             </button>
@@ -354,7 +354,7 @@ export default function AdminClientsPage() {
           sortValue={sortBy}
           sortDir={sortDir as any}
           onSortChange={(v, d) => { setSortBy(v); setSortDir(d); }}
-          accentClass="focus:ring-gold/20 focus:border-gold-border"
+          accentClass="focus:ring-brand/20 focus:border-brand"
         />
       </motion.div>
 
@@ -364,7 +364,7 @@ export default function AdminClientsPage() {
       <motion.div variants={item} className="bg-white/90 dark:bg-midnight/60 backdrop-blur-xl rounded-[1.5rem] sm:rounded-[2rem] border border-black/10 dark:border-white/5 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none overflow-hidden relative min-h-[400px]">
         {isLoading && (
           <div className="absolute inset-0 bg-white/60 dark:bg-midnight/80 backdrop-blur-sm z-20 flex items-center justify-center rounded-[1.5rem] sm:rounded-[2rem]">
-            <Loader2 className="w-8 h-8 text-gold animate-spin" />
+            <Loader2 className="w-8 h-8 text-brand animate-spin" />
           </div>
         )}
 
@@ -386,7 +386,7 @@ export default function AdminClientsPage() {
                   </div>
                   <div className="min-w-0">
                     <p className="text-sm font-black text-midnight dark:text-white truncate">{client.orgType}</p>
-                    <p className="text-[10px] font-bold text-gold uppercase tracking-widest mt-0.5 truncate">{client.contact}</p>
+                    <p className="text-[10px] font-bold text-brand uppercase tracking-widest mt-0.5 truncate">{client.contact}</p>
                     <p className="text-[10px] text-carbon/60 dark:text-white/50 truncate">{client.email}</p>
                   </div>
                 </div>
@@ -410,7 +410,7 @@ export default function AdminClientsPage() {
                 </button>
                 <button 
                   onClick={() => handleToggleSuspend(client)} 
-                  className="min-h-[44px] py-2.5 px-2.5 rounded-xl bg-gold-tint text-gold border border-gold-border text-[9px] font-black uppercase tracking-wider flex items-center justify-center gap-1.5 active:scale-95 transition-all shadow-sm"
+                  className="min-h-[44px] py-2.5 px-2.5 rounded-xl bg-blue-50 text-blue-700 border border-blue-200 text-[9px] font-black uppercase tracking-wider flex items-center justify-center gap-1.5 active:scale-95 transition-all shadow-sm"
                 >
                   <Ban className="w-3.5 h-3.5" /> {client.status === 'Active' ? "Suspend" : "Activate"}
                 </button>
@@ -452,7 +452,7 @@ export default function AdminClientsPage() {
                         )}
                       </div>
                       <div className="min-w-0 flex-1">
-                        <p className="text-sm font-black text-midnight dark:text-white group-hover:text-gold transition-colors truncate">{client.orgType}</p>
+                        <p className="text-sm font-black text-midnight dark:text-white group-hover:text-brand transition-colors truncate">{client.orgType}</p>
                       </div>
                     </div>
                   </td>
@@ -481,10 +481,10 @@ export default function AdminClientsPage() {
                       <button onClick={() => handleOpenEdit(client)} className="w-8 h-8 rounded-lg bg-surface border border-stone text-charcoal flex items-center justify-center hover:bg-stone/20 transition-all shadow-sm dark:shadow-none" title="Edit Profile">
                         <Pencil className="w-3.5 h-3.5" />
                       </button>
-                      <button onClick={() => handleToggleSuspend(client)} className="w-8 h-8 rounded-lg bg-surface border border-stone text-gold flex items-center justify-center hover:bg-gold-tint hover:border-gold-border transition-all shadow-sm dark:shadow-none" title={client.status === 'Active' ? "Suspend Account" : "Reactivate"}>
+                      <button onClick={() => handleToggleSuspend(client)} className="w-8 h-8 rounded-lg bg-surface border border-stone text-brand flex items-center justify-center hover:bg-blue-50 hover:border-blue-200 transition-all shadow-sm dark:shadow-none" title={client.status === 'Active' ? "Suspend Account" : "Reactivate"}>
                         <Ban className="w-3.5 h-3.5" />
                       </button>
-                      <button onClick={() => handleDelete(client)} className="w-8 h-8 rounded-lg bg-surface border border-stone text-terracotta flex items-center justify-center hover:bg-terracotta-tint hover:border-terracotta-border transition-all shadow-sm dark:shadow-none" title="Delete Account">
+                      <button onClick={() => handleDelete(client)} className="w-8 h-8 rounded-lg bg-surface border border-stone text-danger flex items-center justify-center hover:bg-danger-tint hover:border-danger-border transition-all shadow-sm dark:shadow-none" title="Delete Account">
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
                     </div>
@@ -668,7 +668,7 @@ export default function AdminClientsPage() {
 function StatusBadge({ status }: { status: ClientData["status"] }) {
   if (status === "Active") {
     return (
-      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gold-tint text-gold border border-gold-border text-[9px] font-black uppercase tracking-widest shadow-sm dark:shadow-none whitespace-nowrap">
+      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200 text-[9px] font-black uppercase tracking-widest shadow-sm dark:shadow-none whitespace-nowrap">
         <CheckCircle2 className="w-3 h-3" /> Verified
       </span>
     );

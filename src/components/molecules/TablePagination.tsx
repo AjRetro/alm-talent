@@ -108,7 +108,7 @@ export function TablePagination({
                 aria-current={isActive ? "page" : undefined}
                 className={`min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] rounded-xl text-xs font-black transition-all flex items-center justify-center active:scale-95 ${
                   isActive
-                    ? "bg-midnight dark:bg-white text-white dark:text-midnight shadow-md shadow-midnight/20"
+                    ? "bg-brand text-white shadow-md shadow-blue-500/25"
                     : "text-carbon dark:text-white/70 hover:bg-black/5 dark:hover:bg-white/10 hover:text-midnight dark:hover:text-white"
                 }`}
               >

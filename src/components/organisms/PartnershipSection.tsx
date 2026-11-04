@@ -36,7 +36,7 @@ export default function PartnershipSection() {
         {/* Desktop glow blurs (100% Intact on Desktop) */}
         <div className="hidden md:block pointer-events-none">
           <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-white/5 rounded-full blur-[120px] translate-x-1/3 -translate-y-1/3"></div>
-          <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-gold/5 rounded-full blur-[150px] -translate-x-1/3 translate-y-1/3"></div>
+          <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-brand/10 rounded-full blur-[150px] -translate-x-1/3 translate-y-1/3"></div>
         </div>
         {/* Mobile zero-lag radial shader */}
         <div className="md:hidden absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_20%_80%,rgba(30,58,138,0.1)_0%,transparent_60%)]"></div>
@@ -81,7 +81,7 @@ export default function PartnershipSection() {
               transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
               className="absolute top-10 right-0 sm:right-10 z-20 bg-white/5 backdrop-blur-md border border-white/10 p-4 rounded-2xl shadow-2xl flex items-center gap-3 w-48"
             >
-              <div className="w-10 h-10 rounded-full bg-gold-tint border border-gold-border flex shrink-0 items-center justify-center text-gold"><Handshake className="w-5 h-5" /></div>
+              <div className="w-10 h-10 rounded-full bg-brand-tint border border-brand-border flex shrink-0 items-center justify-center text-brand"><Handshake className="w-5 h-5" /></div>
               <div>
                 <p className="text-[11px] font-black text-white uppercase tracking-wider">Sponsors</p>
                 <p className="text-[9px] uppercase tracking-widest text-white/50">Co-Branding</p>
@@ -93,7 +93,7 @@ export default function PartnershipSection() {
               transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: 2 }}
               className="absolute bottom-10 left-0 sm:left-10 z-20 bg-white/5 backdrop-blur-md border border-white/10 p-4 rounded-2xl shadow-2xl flex items-center gap-3 w-48"
             >
-              <div className="w-10 h-10 rounded-full bg-stone/30 border border-stone flex shrink-0 items-center justify-center text-charcoal"><Sparkles className="w-5 h-5" /></div>
+              <div className="w-10 h-10 rounded-full bg-slate-800/80 border border-slate-700 flex shrink-0 items-center justify-center text-blue-400"><Sparkles className="w-5 h-5" /></div>
               <div>
                 <p className="text-[11px] font-black text-white uppercase tracking-wider">Venues</p>
                 <p className="text-[9px] uppercase tracking-widest text-white/50">Exclusive Access</p>

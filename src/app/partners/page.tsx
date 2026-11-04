@@ -55,8 +55,8 @@ const agencyStats = [
 
 const whatHappensNext = [
   { icon: Clock, title: "Proposal Review", desc: "Our partnerships team reviews your inquiry within 1-2 business days.", color: "text-charcoal", bg: "bg-stone/30 border-stone" },
-  { icon: MessageSquare, title: "We Open Your Channel", desc: "An admin personally opens a private conversation thread for your account.", color: "text-gold", bg: "bg-gold-tint border-gold-border" },
-  { icon: BadgeCheck, title: "Negotiate & Close", desc: "Discuss details, scope, and terms directly with our team right here.", color: "text-gold", bg: "bg-gold-tint border-gold-border" }
+  { icon: MessageSquare, title: "We Open Your Channel", desc: "An admin personally opens a private conversation thread for your account.", color: "text-blue-700", bg: "bg-blue-50 border-blue-200" },
+  { icon: BadgeCheck, title: "Negotiate & Close", desc: "Discuss details, scope, and terms directly with our team right here.", color: "text-blue-700", bg: "bg-blue-50 border-blue-200" }
 ];
 
 const partnerTypeOptions = [
@@ -69,8 +69,8 @@ const partnerTypeOptions = [
 
 const STATUS_CONFIG: Record<string, { label: string; color: string; bg: string; icon: any }> = {
   SUBMITTED:    { label: "Submitted",    color: "text-charcoal", bg: "bg-stone/30 border-stone",  icon: Clock },
-  UNDER_REVIEW: { label: "Under Review", color: "text-gold",     bg: "bg-gold-tint border-gold-border",      icon: MessageSquare },
-  ACCEPTED:     { label: "Accepted",     color: "text-gold", bg: "bg-gold-tint border-gold-border", icon: BadgeCheck },
+  UNDER_REVIEW: { label: "Under Review", color: "text-blue-700", bg: "bg-blue-50 border-blue-200", icon: MessageSquare },
+  ACCEPTED:     { label: "Accepted",     color: "text-blue-700", bg: "bg-blue-50 border-blue-200", icon: BadgeCheck },
   REJECTED:     { label: "Rejected",     color: "text-terracotta", bg: "bg-terracotta-tint border-terracotta-border",    icon: XCircle },
 };
 
@@ -270,7 +270,7 @@ export default function PartnershipPage() {
   const hasChannel = partnership?.status === "UNDER_REVIEW" || partnership?.status === "ACCEPTED";
 
   return (
-    <div className="min-h-screen font-sans text-midnight bg-[#fafafa] flex flex-col relative z-0">
+    <div className="min-h-screen font-sans text-midnight bg-[#F8FAFC] flex flex-col relative z-0">
       <div className="fixed inset-0 z-[-1]"><AnimatedBackground /></div>
       <Navbar />
 
@@ -284,7 +284,7 @@ export default function PartnershipPage() {
               <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
                 {/* Clean, authentic label badge without clutter */}
                 <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-white/20 bg-white/10 backdrop-blur-md mb-6 sm:mb-8">
-                  <Handshake className="w-3.5 h-3.5 text-gold" />
+                  <Handshake className="w-3.5 h-3.5 text-brand" />
                   <span className="text-[9px] sm:text-[10px] font-black uppercase tracking-widest text-white">ALM Partnerships</span>
                 </div>
 
@@ -336,10 +336,10 @@ export default function PartnershipPage() {
                         : "text-white/60 hover:text-white"
                     }`}
                   >
-                    <MessageSquare className="w-3.5 h-3.5 text-gold" />
+                    <MessageSquare className="w-3.5 h-3.5 text-brand" />
                     My Inquiry & Chat
                     {messages.length > 0 && (
-                      <span className="w-1.5 h-1.5 rounded-full bg-gold animate-pulse" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-brand animate-pulse" />
                     )}
                   </button>
                   <button
@@ -390,7 +390,7 @@ export default function PartnershipPage() {
                         <button
                           type="button"
                           onClick={() => setShowProposalDetails(!showProposalDetails)}
-                          className="text-[9px] font-black uppercase tracking-widest text-gold hover:text-gold flex items-center gap-1.5 transition-colors shrink-0"
+                          className="text-[9px] font-black uppercase tracking-widest text-brand hover:text-blue-400 flex items-center gap-1.5 transition-colors shrink-0"
                         >
                           {showProposalDetails ? "Hide Proposal" : "View Proposal"}
                           {showProposalDetails ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
@@ -424,8 +424,8 @@ export default function PartnershipPage() {
                     {/* Chat or Awaiting Review Body */}
                     {!hasChannel ? (
                       <div className="flex-1 flex flex-col items-center justify-center text-center gap-4 p-8 sm:p-12 overflow-y-auto">
-                        <div className="w-16 h-16 rounded-full bg-gold-tint border border-gold-border flex items-center justify-center mb-1">
-                          <Clock className="w-8 h-8 text-gold" />
+                        <div className="w-16 h-16 rounded-full bg-blue-50 border border-blue-200 flex items-center justify-center mb-1">
+                          <Clock className="w-8 h-8 text-brand" />
                         </div>
                         <h3 className="text-xl sm:text-2xl font-black text-white">Proposal Under Review</h3>
                         <p className="text-xs sm:text-sm text-white/50 max-w-sm leading-relaxed">
@@ -465,7 +465,7 @@ export default function PartnershipPage() {
                             return (
                               <div key={msg.id} className={`flex items-end gap-2 ${isMe ? "justify-end" : "justify-start"}`}>
                                 {!isMe && (
-                                  <div className="w-7 h-7 rounded-full bg-gold-tint border border-gold-border flex items-center justify-center text-[10px] font-black text-gold shrink-0">
+                                  <div className="w-7 h-7 rounded-full bg-blue-50 border border-blue-200 flex items-center justify-center text-[10px] font-black text-blue-700 shrink-0">
                                     ALM
                                   </div>
                                 )}

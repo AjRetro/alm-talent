@@ -128,14 +128,14 @@ export function TransactionInspectorDrawer({
     },
     READY_TO_CLAIM: {
       label: "Ready to Release",
-      badgeClass: "bg-gold-tint text-gold border-gold-border",
-      icon: <Zap className="w-4 h-4 text-gold" />,
+      badgeClass: "bg-blue-50 text-blue-700 border-blue-200",
+      icon: <Zap className="w-4 h-4 text-brand" />,
       subtext: "Event milestone verified. Talent can immediately claim their earnings.",
     },
     CLAIMED: {
       label: "Settled & Paid Out",
-      badgeClass: "bg-gold-tint text-gold border-gold-border",
-      icon: <CheckCircle2 className="w-4 h-4 text-gold" />,
+      badgeClass: "bg-blue-50 text-blue-700 border-blue-200",
+      icon: <CheckCircle2 className="w-4 h-4 text-brand" />,
       subtext: "Funds have been paid out and received by the talent.",
     },
   }[transaction.status];
@@ -222,13 +222,13 @@ export function TransactionInspectorDrawer({
             animate={{ x: 0, opacity: 1 }}
             exit={{ x: "100%", opacity: 0 }}
             transition={{ type: "spring", stiffness: 320, damping: 28 }}
-            className="relative z-10 w-full max-w-xl bg-white dark:bg-[#121215] border-l border-black/10 dark:border-white/10 shadow-2xl h-full flex flex-col overflow-hidden"
+            className="relative z-10 w-full max-w-xl bg-white dark:bg-slate-900 border-l border-black/10 dark:border-white/10 shadow-2xl h-full flex flex-col overflow-hidden"
           >
             {/* Drawer Header */}
             <div className="p-6 border-b border-black/5 dark:border-white/5 flex items-center justify-between gap-4 bg-black/[0.02] dark:bg-white/[0.02]">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-2xl bg-midnight text-white dark:bg-white dark:text-midnight flex items-center justify-center shadow-md">
-                  <ShieldCheck className="w-5 h-5 text-gold" />
+                  <ShieldCheck className="w-5 h-5 text-brand" />
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
@@ -284,7 +284,7 @@ export function TransactionInspectorDrawer({
               {/* 5-Step Money Pipeline Timeline */}
               <div className="p-5 rounded-2xl bg-white dark:bg-midnight/40 border border-black/10 dark:border-white/5 shadow-sm space-y-4">
                 <div className="flex items-center gap-2">
-                  <div className="w-2 h-2 rounded-full bg-gold animate-pulse" />
+                  <div className="w-2 h-2 rounded-full bg-brand animate-pulse" />
                   <h4 className="text-xs font-black uppercase tracking-widest text-midnight dark:text-white">
                     Money Lifecycle Timeline
                   </h4>
@@ -293,13 +293,13 @@ export function TransactionInspectorDrawer({
                 <div className="space-y-4 relative pl-3">
                   {/* Step 1: Client Deposited */}
                   <div className="flex items-start gap-3.5 relative">
-                    <div className="w-6 h-6 rounded-full bg-gold text-white flex items-center justify-center shrink-0 text-xs shadow-sm z-10">
+                    <div className="w-6 h-6 rounded-full bg-brand text-white flex items-center justify-center shrink-0 text-xs shadow-sm shadow-blue-500/20 z-10">
                       ✓
                     </div>
                     <div className="min-w-0 flex-1 pt-0.5">
                       <div className="flex items-center justify-between">
                         <p className="text-xs font-black text-midnight dark:text-white">1. Client Payment Deposited</p>
-                        <span className="text-[9px] font-bold text-gold">Complete</span>
+                        <span className="text-[9px] font-bold text-brand">Complete</span>
                       </div>
                       <p className="text-[11px] text-carbon/80 dark:text-white/70 mt-0.5">
                         Client deposited full gross booking fee of ₱{transaction.grossAmount.toLocaleString()}.
@@ -309,13 +309,13 @@ export function TransactionInspectorDrawer({
 
                   {/* Step 2: Locked in Escrow */}
                   <div className="flex items-start gap-3.5 relative">
-                    <div className="w-6 h-6 rounded-full bg-gold text-white flex items-center justify-center shrink-0 text-xs shadow-sm z-10">
+                    <div className="w-6 h-6 rounded-full bg-brand text-white flex items-center justify-center shrink-0 text-xs shadow-sm shadow-blue-500/20 z-10">
                       ✓
                     </div>
                     <div className="min-w-0 flex-1 pt-0.5">
                       <div className="flex items-center justify-between">
                         <p className="text-xs font-black text-midnight dark:text-white">2. Secured in Platform Escrow</p>
-                        <span className="text-[9px] font-bold text-gold">Guarded</span>
+                        <span className="text-[9px] font-bold text-brand">Guarded</span>
                       </div>
                       <p className="text-[11px] text-carbon/80 dark:text-white/70 mt-0.5">
                         Pool locked by ALM Trust Protocol until performance sign-off.
@@ -326,7 +326,7 @@ export function TransactionInspectorDrawer({
                   {/* Step 3: Event Completed */}
                   <div className="flex items-start gap-3.5 relative">
                     <div className={`w-6 h-6 rounded-full flex items-center justify-center shrink-0 text-xs shadow-sm z-10 ${
-                      isEventCompleted ? "bg-gold text-white" : "bg-stone/30 text-charcoal border border-stone"
+                      isEventCompleted ? "bg-brand text-white shadow-blue-500/20" : "bg-slate-100 text-slate-700 border border-slate-200"
                     }`}>
                       {isEventCompleted ? "✓" : "3"}
                     </div>

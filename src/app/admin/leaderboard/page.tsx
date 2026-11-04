@@ -141,7 +141,7 @@ export default function LeaderboardEnginePage() {
         title="Leaderboard Engine"
         breadcrumb="Algorithm & Scoring"
         badge={
-          <span className="px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-gold-tint text-gold border border-gold-border">
+          <span className="px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-blue-50 text-blue-700 border border-blue-200">
             Live Simulation
           </span>
         }
@@ -154,7 +154,7 @@ export default function LeaderboardEnginePage() {
             className="w-full sm:w-auto min-h-[44px] px-4 py-3 rounded-xl bg-white dark:bg-midnight/60 border border-black/10 dark:border-white/10 text-midnight dark:text-white text-[10px] font-black uppercase tracking-widest hover:bg-black/5 dark:hover:bg-white/5 transition-all flex items-center justify-center gap-2 shadow-sm"
             title="Export Leaderboard to CSV"
           >
-            <Download className="w-4 h-4 text-gold" />
+            <Download className="w-4 h-4 text-brand" />
             <span>Export CSV</span>
           </button>
         }
@@ -162,7 +162,7 @@ export default function LeaderboardEnginePage() {
 
       {isLoading ? (
         <div className="h-[400px] flex flex-col items-center justify-center bg-white/90 dark:bg-midnight/60 backdrop-blur-md rounded-[1.5rem] sm:rounded-[2rem] border border-black/5 dark:border-white/5">
-          <Loader2 className="w-8 h-8 text-gold animate-spin mb-4" />
+          <Loader2 className="w-8 h-8 text-brand animate-spin mb-4" />
           <p className="text-[10px] font-black uppercase tracking-widest text-carbon dark:text-white/60">Fetching base metrics...</p>
         </div>
       ) : (
@@ -181,9 +181,9 @@ export default function LeaderboardEnginePage() {
               </div>
 
               <div className="bg-surface border border-stone rounded-2xl p-5 mb-8 shadow-sm dark:shadow-none">
-                <p className="text-[10px] font-black uppercase tracking-widest text-gold mb-2">Live Algorithm Simulation</p>
+                <p className="text-[10px] font-black uppercase tracking-widest text-brand mb-2">Live Algorithm Simulation</p>
                 <p className="font-mono text-sm sm:text-base font-bold text-midnight dark:text-white tracking-tight">
-                  Score = <span className="text-gold font-bold">(Evt × {weightEvents})</span> + <span className="text-charcoal font-bold">(Rtg × {weightRating})</span>
+                  Score = <span className="text-brand font-bold">(Evt × {weightEvents})</span> + <span className="text-slate-800 dark:text-slate-200 font-bold">(Rtg × {weightRating})</span>
                 </p>
               </div>
 
@@ -229,9 +229,9 @@ export default function LeaderboardEnginePage() {
                     </div>
                     <div className="text-right">
                       <p className="text-[10px] font-black text-midnight dark:text-white">{t.events} Evt</p>
-                      <p className="text-[10px] font-bold text-gold flex items-center justify-end gap-1"><Star className="w-3 h-3 fill-current" /> {t.rating.toFixed(1)}</p>
+                      <p className="text-[10px] font-bold text-brand flex items-center justify-end gap-1"><Star className="w-3 h-3 fill-current" /> {t.rating.toFixed(1)}</p>
                     </div>
-                    <div className="text-[10px] font-black text-gold bg-gold-tint px-2.5 py-1.5 rounded-lg border border-gold-border flex items-center gap-1 shadow-sm dark:shadow-none">
+                    <div className="text-[10px] font-black text-blue-700 bg-blue-50 px-2.5 py-1.5 rounded-lg border border-blue-200 flex items-center gap-1 shadow-sm dark:shadow-none">
                       Base Data <Users className="w-3 h-3" />
                     </div>
                   </div>
@@ -247,20 +247,20 @@ export default function LeaderboardEnginePage() {
           <div className="w-full lg:w-[55%] bg-midnight rounded-[1.5rem] sm:rounded-[2rem] p-5 sm:p-8 flex flex-col shadow-[0_20px_40px_rgba(0,0,0,0.2)] relative overflow-hidden border border-black/10 dark:border-white/5/10">
             
             {/* Glowing Backdrop */}
-            <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-gold/10 rounded-full blur-[100px] pointer-events-none"></div>
+            <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-brand/10 rounded-full blur-[100px] pointer-events-none"></div>
 
             {/* Header & Publish Button */}
             <div className="flex flex-wrap items-center justify-between gap-3 mb-10 relative z-10">
               <span className="bg-white/10 text-white border border-black/10 dark:border-white/5/10 px-3.5 py-1.5 rounded-full text-[9px] font-black uppercase tracking-widest flex items-center gap-2 backdrop-blur-md">
-                <span className="w-2 h-2 rounded-full bg-gold animate-pulse"></span> Preview Output
+                <span className="w-2 h-2 rounded-full bg-brand animate-pulse"></span> Preview Output
               </span>
               
               <button 
                 onClick={handlePublish}
                 disabled={isPublishing || baseTalents.length === 0}
-                className="bg-gold hover:bg-gold-hover text-white px-5 py-3 rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-gold-hover hover:scale-[1.02] active:scale-[0.98] transition-all shadow-xl shadow-blue-600/30 disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
+                className="bg-brand hover:bg-blue-600 text-white px-5 py-3 rounded-xl text-[10px] font-black uppercase tracking-widest hover:scale-[1.02] active:scale-[0.98] transition-all shadow-lg shadow-blue-500/25 disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
               >
-                {isPublishing ? <Loader2 className="w-4 h-4 animate-spin" /> : publishSuccess ? <CheckCircle2 className="w-4 h-4 text-gold" /> : <ArrowUpRight className="w-4 h-4" />}
+                {isPublishing ? <Loader2 className="w-4 h-4 animate-spin" /> : publishSuccess ? <CheckCircle2 className="w-4 h-4 text-brand" /> : <ArrowUpRight className="w-4 h-4" />}
                 {isPublishing ? "Syncing DB..." : publishSuccess ? "Published!" : "Publish to Live"}
               </button>
             </div>
