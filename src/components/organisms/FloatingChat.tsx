@@ -790,8 +790,8 @@ export default function FloatingChat() {
                   </div>
                   <div>
                     <h3 className="font-black tracking-tight text-base leading-none">ALM Concierge</h3>
-                    <p className="text-[10px] text-white/60 font-semibold mt-0.5 flex items-center gap-1">
-                      <Zap size={8} className="text-brand" />
+                    <p className="text-[10px] text-[#D8C7AE] font-semibold mt-0.5 flex items-center gap-1">
+                      <Zap size={8} className="text-[#C6A75E]" />
                       AI-Powered Talent Booking
                     </p>
                   </div>
@@ -800,7 +800,7 @@ export default function FloatingChat() {
                   {/* Phase 1.5: "Clear" pill button with label */}
                   <button
                     onClick={() => setShowClearConfirm((prev) => !prev)}
-                    className="rounded-full px-2.5 py-1 bg-white/10 hover:bg-white/20 transition-colors text-white/80 hover:text-white flex items-center gap-1 border border-white/10"
+                    className="rounded-full px-2.5 py-1 bg-white/10 hover:bg-white/20 transition-colors text-[#E8DCC8] hover:text-[#FAF6F0] flex items-center gap-1 border border-white/10"
                     aria-label="Clear chat history"
                     title="Start fresh conversation"
                   >
@@ -809,7 +809,7 @@ export default function FloatingChat() {
                   </button>
                   <button
                     onClick={() => setIsOpen(false)}
-                    className="rounded-full p-1.5 bg-white/10 hover:bg-white/20 transition-colors text-white/80 hover:text-white"
+                    className="rounded-full p-1.5 bg-white/10 hover:bg-white/20 transition-colors text-[#E8DCC8] hover:text-[#FAF6F0]"
                     aria-label="Close chat"
                   >
                     <X size={16} />

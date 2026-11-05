@@ -23,12 +23,12 @@ const Sidebar = ({ pathname, isCEO, isFinance, isComms, setIsSettingsOpen, onLog
   
     <>
       <div className="p-8 flex items-center gap-4 shrink-0 border-b border-white/5">
-        <div className="w-12 h-12 bg-slate-900 border border-blue-500/30 rounded-[1.2rem] flex items-center justify-center text-brand shadow-lg shadow-black/20 shrink-0">
+        <div className="w-12 h-12 bg-[#1F2A44] border border-[#C6A75E]/40 rounded-[1.2rem] flex items-center justify-center text-[#C6A75E] shadow-lg shadow-black/20 shrink-0">
           <Command className="w-6 h-6" />
         </div>
         <div>
-          <span className="text-xl font-black tracking-widest uppercase leading-none block text-white">ALM</span>
-          <span className="text-[9px] font-bold text-brand tracking-[0.2em] uppercase block mt-1">Command Center</span>
+          <span className="text-xl font-black tracking-widest uppercase leading-none block text-[#FAF6F0]">ALM</span>
+          <span className="text-[9px] font-bold text-[#C6A75E] tracking-[0.2em] uppercase block mt-1">Command Center</span>
         </div>
       </div>
 
@@ -36,7 +36,7 @@ const Sidebar = ({ pathname, isCEO, isFinance, isComms, setIsSettingsOpen, onLog
         
         {/* OPERATIONS CATEGORY */}
         <div className="space-y-2">
-          <p className="text-[9px] font-black uppercase tracking-widest text-white/30 px-4 mb-4">Operations</p>
+          <p className="text-[9px] font-black uppercase tracking-widest text-[#C6A75E] px-4 mb-4">Operations</p>
           <SidebarItem href="/admin/dashboard" icon={<LayoutDashboard size={16} />} label="Overview" active={pathname === "/admin/dashboard"} />
           <SidebarItem href="/admin/events" icon={<Calendar size={16} />} label="Master Calendar" active={pathname.includes("/admin/events")} />
           <SidebarItem href="/admin/talents" icon={<Users size={16} />} label="Talent Rosters" active={pathname.includes("/admin/talents")} />
@@ -46,7 +46,7 @@ const Sidebar = ({ pathname, isCEO, isFinance, isComms, setIsSettingsOpen, onLog
         {/* COMMUNICATIONS CATEGORY */}
         {(isCEO || isComms) && (
           <div className="space-y-2 pt-2">
-            <p className="text-[9px] font-black uppercase tracking-widest text-white/40 px-4 mb-4">Communications</p>
+            <p className="text-[9px] font-black uppercase tracking-widest text-[#C6A75E] px-4 mb-4">Communications</p>
             <SidebarItem href="/admin/communications" icon={<MessageSquare size={16} />} label="Partner & Roster Hub" active={pathname.includes("/admin/communications")} />
             <SidebarItem href="/admin/reports" icon={<FileCheck size={16} />} label="Report Reviewer" active={pathname.includes("/admin/reports")} />
             <SidebarItem href="/admin/leaderboard" icon={<Trophy size={16} />} label="Leaderboard Engine" active={pathname.includes("/admin/leaderboard")} />
@@ -56,7 +56,7 @@ const Sidebar = ({ pathname, isCEO, isFinance, isComms, setIsSettingsOpen, onLog
         {/* FINANCIALS CATEGORY */}
         {(isCEO || isFinance) && (
           <div className="space-y-2 pt-2">
-            <p className="text-[9px] font-black uppercase tracking-widest text-white/40 px-4 mb-4">Financials</p>
+            <p className="text-[9px] font-black uppercase tracking-widest text-[#C6A75E] px-4 mb-4">Financials</p>
             <SidebarItem href="/admin/finance" icon={<Wallet size={16} />} label="Escrow & Ledgers" active={pathname.includes("/admin/finance")} />
           </div>
         )}
@@ -64,7 +64,7 @@ const Sidebar = ({ pathname, isCEO, isFinance, isComms, setIsSettingsOpen, onLog
         {/* EXECUTIVE CATEGORY */}
         {isCEO && (
           <div className="space-y-2 pt-2 border-t border-white/5 mt-4">
-            <p className="text-[9px] font-black uppercase tracking-widest text-white/40 px-4 mb-4 flex items-center gap-1.5 mt-4">
+            <p className="text-[9px] font-black uppercase tracking-widest text-[#C6A75E] px-4 mb-4 flex items-center gap-1.5 mt-4">
               <Shield size={10} /> System Administration
             </p>
             <SidebarItem href="/admin/staff" icon={<Shield size={16} />} label="Staff & Access" active={pathname.includes("/admin/staff")} />
@@ -78,19 +78,19 @@ const Sidebar = ({ pathname, isCEO, isFinance, isComms, setIsSettingsOpen, onLog
           className="p-3.5 sm:p-4 bg-white/5 rounded-2xl border border-white/10 backdrop-blur-xl mb-3 sm:mb-4 flex items-center justify-between group cursor-pointer hover:bg-white/10 transition-colors"
         >
           <div className="flex items-center gap-3.5 overflow-hidden">
-            <div className="w-10 h-10 rounded-full bg-slate-900 border border-blue-500/40 flex items-center justify-center text-brand font-bold shadow-md group-hover:scale-105 transition-transform shrink-0">
+            <div className="w-10 h-10 rounded-full bg-[#1F2A44] border border-[#C6A75E]/40 flex items-center justify-center text-[#C6A75E] font-bold shadow-md group-hover:scale-105 transition-transform shrink-0">
               {session?.user?.name?.charAt(0) || "A"}
             </div>
             <div className="overflow-hidden">
-              <p className="text-xs font-bold text-white truncate">{displayName || session?.user?.name || "Admin User"}</p>
-              <p className="text-[9px] font-bold uppercase tracking-widest text-brand mt-0.5">{roleDisplay}</p>
+              <p className="text-xs font-bold text-[#FAF6F0] truncate">{displayName || session?.user?.name || "Admin User"}</p>
+              <p className="text-[9px] font-bold uppercase tracking-widest text-[#C6A75E] mt-0.5">{roleDisplay}</p>
             </div>
           </div>
-          <Settings className="w-4 h-4 text-white/30 group-hover:text-white transition-colors" />
+          <Settings className="w-4 h-4 text-[#D8C7AE]/60 group-hover:text-[#FAF6F0] transition-colors" />
         </div>
         <button 
           onClick={onLogoutClick}
-          className="w-full flex items-center justify-center gap-2 py-3.5 sm:py-4 min-h-[44px] rounded-xl text-[10px] font-black uppercase tracking-widest text-white/60 hover:text-danger hover:bg-danger-tint transition-colors border border-transparent hover:border-danger-border active:scale-98"
+          className="w-full flex items-center justify-center gap-2 py-3.5 sm:py-4 min-h-[44px] rounded-xl text-[10px] font-black uppercase tracking-widest text-[#E8DCC8]/70 hover:text-danger hover:bg-danger-tint transition-colors border border-transparent hover:border-danger-border active:scale-98"
         >
           <LogOut size={14} /> Secure Logout
         </button>
@@ -647,17 +647,17 @@ function formatDate() {
   return new Date().toLocaleDateString('en-US', options);
 }
 
-function SidebarItem({ href, icon, label, active, colorClass = "bg-brand/15 text-brand" }: { href: string, icon: React.ReactNode, label: string, active: boolean, colorClass?: string }) {
+function SidebarItem({ href, icon, label, active, colorClass = "bg-[#C6A75E]/20 text-[#1F2A44]" }: { href: string, icon: React.ReactNode, label: string, active: boolean, colorClass?: string }) {
   return (
     <Link 
       href={href}
       className={`w-full flex items-center gap-3 px-5 py-3 rounded-2xl text-[10px] font-black uppercase tracking-widest transition-all relative overflow-hidden group ${
-        active ? "text-midnight bg-white shadow-lg" : "text-white/60 hover:bg-white/10 hover:text-white"
+        active ? "text-[#1F2A44] bg-[#FAF6F0] shadow-lg" : "text-[#E8DCC8]/70 hover:bg-white/10 hover:text-[#FAF6F0]"
       }`}
     >
-      {active && <motion.div layoutId="activeTab" className="absolute inset-0 bg-white z-0" transition={{ type: "spring", bounce: 0.2, duration: 0.6 }} />}
+      {active && <motion.div layoutId="activeTab" className="absolute inset-0 bg-[#FAF6F0] z-0" transition={{ type: "spring", bounce: 0.2, duration: 0.6 }} />}
       <span className="relative z-10 flex items-center gap-3">
-        <div className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 transition-colors ${active ? colorClass : 'bg-white/10 text-white/70 group-hover:bg-white/20 group-hover:text-white'}`}>
+        <div className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 transition-colors ${active ? colorClass : 'bg-white/10 text-[#E8DCC8]/70 group-hover:bg-white/20 group-hover:text-[#FAF6F0]'}`}>
           {icon}
         </div>
         {label}

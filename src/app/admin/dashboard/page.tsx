@@ -16,10 +16,10 @@ import { toast } from "sonner";
 
 // --- COLOR MAP TO PREVENT TAILWIND PURGING ---
 const KPI_COLORS: Record<string, { bg: string, iconBg: string, badge: string, hoverBorder: string }> = {
-  emerald: { bg: "bg-brand", iconBg: "bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-950/40 dark:text-blue-300 dark:border-blue-900/50", badge: "text-blue-700 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/40 border-blue-200 dark:border-blue-900/50", hoverBorder: "hover:border-brand" },
-  blue: { bg: "bg-slate-900", iconBg: "bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700", badge: "text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 border-slate-200", hoverBorder: "hover:border-slate-400" },
-  indigo: { bg: "bg-charcoal", iconBg: "bg-slate-100 text-charcoal border-border", badge: "text-charcoal bg-slate-100 border-border", hoverBorder: "hover:border-charcoal" },
-  amber: { bg: "bg-brand", iconBg: "bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-950/40 dark:text-blue-300", badge: "text-blue-700 dark:text-blue-300 bg-blue-50 border-blue-200", hoverBorder: "hover:border-brand" },
+  emerald: { bg: "bg-[#C6A75E]", iconBg: "bg-[#F3EBD8] text-[#1F2A44] border-[#D8C7AE]", badge: "text-[#1F2A44] bg-[#F3EBD8] border-[#D8C7AE]", hoverBorder: "hover:border-[#C6A75E]" },
+  blue: { bg: "bg-[#1F2A44]", iconBg: "bg-[#F4EFE6] text-[#1F2A44] border-[#D8C7AE]", badge: "text-[#1F2A44] bg-[#F4EFE6] border-[#D8C7AE]", hoverBorder: "hover:border-[#C6A75E]" },
+  indigo: { bg: "bg-[#1F2A44]", iconBg: "bg-[#FAF6F0] text-[#1F2A44] border-[#D8C7AE]", badge: "text-[#1F2A44] bg-[#FAF6F0] border-[#D8C7AE]", hoverBorder: "hover:border-[#C6A75E]" },
+  amber: { bg: "bg-[#C6A75E]", iconBg: "bg-[#F3EBD8] text-[#1F2A44] border-[#D8C7AE]", badge: "text-[#1F2A44] bg-[#F3EBD8] border-[#D8C7AE]", hoverBorder: "hover:border-[#C6A75E]" },
   rose: { bg: "bg-danger", iconBg: "bg-danger-tint text-danger border-danger-border", badge: "text-danger bg-danger-tint border-danger-border", hoverBorder: "hover:border-danger" },
 };
 
@@ -188,14 +188,14 @@ export default function AdminDashboardPage() {
         <div className="relative z-10 flex flex-col h-full">
           <div className="flex items-center justify-between mb-2 shrink-0">
             <div className="flex items-center gap-2">
-              <Zap className="w-5 h-5 text-brand fill-brand/20" />
-              <h2 className="text-xl sm:text-2xl font-black tracking-tight leading-none">{triageTitle}</h2>
+              <Zap className="w-5 h-5 text-[#C6A75E] fill-[#C6A75E]/20" />
+              <h2 className="text-xl sm:text-2xl font-black tracking-tight leading-none text-[#FAF6F0]">{triageTitle}</h2>
             </div>
             <span className="bg-danger-tint text-danger border border-danger-border px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest flex items-center gap-1.5">
               <ShieldAlert className="w-3 h-3" /> {filteredTasks.filter(t => t.urgent).length} Critical
             </span>
           </div>
-          <p className="text-xs font-medium text-white/50 mb-6 max-w-sm shrink-0">High-priority bottlenecks requiring immediate attention.</p>
+          <p className="text-xs font-medium text-[#D8C7AE] mb-6 max-w-sm shrink-0">High-priority bottlenecks requiring immediate attention.</p>
           
           <div className="space-y-3 flex-1 overflow-y-auto dark-scrollbar pr-2">
             {filteredTasks.length > 0 ? (
@@ -214,7 +214,7 @@ export default function AdminDashboardPage() {
           </div>
 
           {filteredTasks.length > 0 && (
-            <button className="relative z-10 mt-6 shrink-0 w-full bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 py-4 rounded-xl text-[10px] font-bold uppercase tracking-widest hover:bg-brand hover:text-white hover:border-white transition-all flex items-center justify-center gap-2 shadow-xl border border-transparent">
+            <button className="relative z-10 mt-6 shrink-0 w-full bg-[#C6A75E] text-[#1F2A44] hover:bg-[#B3934B] py-4 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all flex items-center justify-center gap-2 shadow-xl border border-transparent">
               Process All Items <ChevronRight className="w-4 h-4" />
             </button>
           )}
@@ -283,10 +283,10 @@ export default function AdminDashboardPage() {
 
 function ActionRow({ category, title, desc, urgent = false, onClick }: { category: string, title: string, desc: string, urgent?: boolean, onClick?: () => void }) {
   const badgeColors = 
-    category === "FINANCE" ? "bg-blue-50 text-blue-700 border-blue-200" :
-    category === "COMMS" ? "bg-slate-100 text-charcoal border-border" :
-    category === "OPS" ? "bg-slate-100 text-charcoal border-border" :
-    "bg-white/10 text-white/70 border-white/10";
+    category === "FINANCE" ? "bg-white/10 text-[#C6A75E] border-white/15" :
+    category === "COMMS" ? "bg-white/10 text-[#E8DCC8] border-white/15" :
+    category === "OPS" ? "bg-white/10 text-[#E8DCC8] border-white/15" :
+    "bg-white/10 text-[#FAF6F0] border-white/15";
 
   const getIcon = () => {
     if (category === "FINANCE") return <Wallet className="w-3 h-3" />;
@@ -301,8 +301,8 @@ function ActionRow({ category, title, desc, urgent = false, onClick }: { categor
         <div className={`w-2 h-2 rounded-full shrink-0 ${urgent ? "bg-danger animate-pulse" : "bg-white/20"}`}></div>
         
         <div className="min-w-0">
-          <h4 className="text-sm font-black text-white group-hover:text-brand transition-colors truncate">{title}</h4>
-          <p className="text-[10px] font-medium text-white/50 mt-0.5 max-w-[220px] sm:max-w-md truncate">{desc}</p>
+          <h4 className="text-sm font-black text-[#FAF6F0] group-hover:text-[#C6A75E] transition-colors truncate">{title}</h4>
+          <p className="text-[10px] font-medium text-[#D8C7AE] mt-0.5 max-w-[220px] sm:max-w-md truncate">{desc}</p>
         </div>
       </div>
       

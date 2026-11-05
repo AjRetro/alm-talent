@@ -228,7 +228,7 @@ export default function PartnerPortalPage() {
                           <div className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${step.color} bg-white/5`}><Icon className="w-3.5 h-3.5" /></div>
                           <div>
                             <p className={`text-[9px] font-black ${step.color}`}>{step.title}</p>
-                            <p className="text-[10px] text-white/40 leading-relaxed mt-0.5">{step.desc}</p>
+                            <p className="text-[10px] text-[#D8C7AE] leading-relaxed mt-0.5">{step.desc}</p>
                           </div>
                         </div>
                       );
@@ -250,9 +250,9 @@ export default function PartnerPortalPage() {
                 <p className="text-sm text-white/40 max-w-xs leading-relaxed">
                   Once our team reviews your proposal, we will open a private communication channel here so you can talk directly with the ALM team.
                 </p>
-                <div className="flex items-center gap-2 px-4 py-2 bg-blue-50 border border-blue-200 rounded-full mt-2">
-                  <Clock className="w-3.5 h-3.5 text-brand" />
-                  <span className="text-[10px] font-black uppercase tracking-widest text-blue-700">Awaiting Review</span>
+                <div className="flex items-center gap-2 px-4 py-2 bg-[#C6A75E]/20 border border-[#C6A75E]/40 rounded-full mt-2">
+                  <Clock className="w-3.5 h-3.5 text-[#C6A75E]" />
+                  <span className="text-[10px] font-black uppercase tracking-widest text-[#FAF6F0]">Awaiting Review</span>
                 </div>
               </div>
             ) : (

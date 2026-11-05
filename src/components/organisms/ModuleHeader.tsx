@@ -41,20 +41,20 @@ export function ModuleHeader({
         </div>
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2 mb-0.5">
-            <span className="text-[10px] font-bold uppercase tracking-widest text-[#C6A75E] dark:text-blue-300 truncate">
+            <span className="text-[10px] font-bold uppercase tracking-widest text-[#C6A75E] dark:text-[#C6A75E] truncate">
               {breadcrumb}
             </span>
             <span className="text-[10px] text-[#94A3B8] dark:text-white/20 select-none">/</span>
-            <span className="text-[10px] font-bold uppercase tracking-wider text-[#C6A75E] dark:text-blue-400 truncate">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-[#C6A75E] dark:text-[#C6A75E] truncate">
               {title}
             </span>
             {badge && <div className="inline-flex items-center shrink-0">{badge}</div>}
           </div>
-          <h2 className="text-xl sm:text-2xl font-black bg-gradient-to-r from-[#1F2A44] via-[#2E3F66] to-[#C6A75E] dark:from-white dark:to-slate-300 bg-clip-text text-transparent tracking-tight truncate">
+          <h2 className="text-xl sm:text-2xl font-black bg-gradient-to-r from-[#1F2A44] via-[#2E3F66] to-[#C6A75E] dark:from-[#E8DCC8] dark:via-[#FAF6F0] dark:to-[#C6A75E] bg-clip-text text-transparent tracking-tight truncate">
             {title}
           </h2>
           {description && (
-            <p className="text-xs sm:text-sm font-medium text-[#435274] dark:text-slate-400 mt-0.5 line-clamp-1">
+            <p className="text-xs sm:text-sm font-medium text-[#435274] dark:text-[#D8C7AE] mt-0.5 line-clamp-1">
               {description}
             </p>
           )}

@@ -54,9 +54,9 @@ const agencyStats = [
 ];
 
 const whatHappensNext = [
-  { icon: Clock, title: "Proposal Review", desc: "Our partnerships team reviews your inquiry within 1-2 business days.", color: "text-charcoal", bg: "bg-slate-100 border-border" },
-  { icon: MessageSquare, title: "We Open Your Channel", desc: "An admin personally opens a private conversation thread for your account.", color: "text-blue-700", bg: "bg-blue-50 border-blue-200" },
-  { icon: BadgeCheck, title: "Negotiate & Close", desc: "Discuss details, scope, and terms directly with our team right here.", color: "text-blue-700", bg: "bg-blue-50 border-blue-200" }
+  { icon: Clock, title: "Proposal Review", desc: "Our partnerships team reviews your inquiry within 1-2 business days.", color: "text-[#C6A75E]", bg: "bg-white/5 border-white/10" },
+  { icon: MessageSquare, title: "We Open Your Channel", desc: "An admin personally opens a private conversation thread for your account.", color: "text-[#C6A75E]", bg: "bg-white/5 border-white/10" },
+  { icon: BadgeCheck, title: "Negotiate & Close", desc: "Discuss details, scope, and terms directly with our team right here.", color: "text-[#C6A75E]", bg: "bg-white/5 border-white/10" }
 ];
 
 const partnerTypeOptions = [
@@ -68,9 +68,9 @@ const partnerTypeOptions = [
 ];
 
 const STATUS_CONFIG: Record<string, { label: string; color: string; bg: string; icon: any }> = {
-  SUBMITTED:    { label: "Submitted",    color: "text-charcoal", bg: "bg-slate-100 border-border",  icon: Clock },
-  UNDER_REVIEW: { label: "Under Review", color: "text-blue-700", bg: "bg-blue-50 border-blue-200", icon: MessageSquare },
-  ACCEPTED:     { label: "Accepted",     color: "text-blue-700", bg: "bg-blue-50 border-blue-200", icon: BadgeCheck },
+  SUBMITTED:    { label: "Submitted",    color: "text-[#E8DCC8]", bg: "bg-white/10 border-white/15",  icon: Clock },
+  UNDER_REVIEW: { label: "Under Review", color: "text-[#C6A75E]", bg: "bg-[#C6A75E]/20 border-[#C6A75E]/40", icon: MessageSquare },
+  ACCEPTED:     { label: "Accepted",     color: "text-[#C6A75E]", bg: "bg-[#C6A75E]/20 border-[#C6A75E]/40", icon: BadgeCheck },
   REJECTED:     { label: "Rejected",     color: "text-danger", bg: "bg-danger-tint border-danger-border",    icon: XCircle },
 };
 
@@ -301,8 +301,8 @@ export default function PartnershipPage() {
               <div className="flex gap-6 sm:gap-8 lg:gap-12 mb-8 sm:mb-10">
                 {agencyStats.map((stat, i) => (
                   <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 + i * 0.1 }} key={i}>
-                    <p className="text-2xl sm:text-3xl lg:text-4xl font-black text-white tracking-tighter mb-1">{stat.value}</p>
-                    <p className="text-[8px] sm:text-[9px] font-bold uppercase tracking-widest text-white/40">{stat.label}</p>
+                    <p className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#FAF6F0] tracking-tighter mb-1">{stat.value}</p>
+                    <p className="text-[8px] sm:text-[9px] font-bold uppercase tracking-widest text-[#D8C7AE]">{stat.label}</p>
                   </motion.div>
                 ))}
               </div>
@@ -332,8 +332,8 @@ export default function PartnershipPage() {
                     onClick={() => setActiveView("chat")}
                     className={`flex items-center gap-2 px-4 py-2 min-h-[44px] rounded-full text-[10px] font-black uppercase tracking-wider transition-all ${
                       activeView === "chat" 
-                        ? "bg-white text-midnight shadow-md font-black" 
-                        : "text-white/60 hover:text-white"
+                        ? "bg-[#C6A75E] text-[#1F2A44] shadow-md font-black" 
+                        : "text-[#E8DCC8]/70 hover:text-[#FAF6F0]"
                     }`}
                   >
                     <MessageSquare className="w-3.5 h-3.5 text-brand" />
@@ -347,8 +347,8 @@ export default function PartnershipPage() {
                     onClick={() => setActiveView("overview")}
                     className={`flex items-center gap-2 px-4 py-2 min-h-[44px] rounded-full text-[10px] font-black uppercase tracking-wider transition-all ${
                       activeView === "overview" || activeView === "form"
-                        ? "bg-white text-midnight shadow-md font-black" 
-                        : "text-white/60 hover:text-white"
+                        ? "bg-[#C6A75E] text-[#1F2A44] shadow-md font-black" 
+                        : "text-[#E8DCC8]/70 hover:text-[#FAF6F0]"
                     }`}
                   >
                     How We Collaborate
@@ -382,15 +382,15 @@ export default function PartnershipPage() {
                     <div className="px-6 sm:px-8 py-3.5 bg-white/5 border-b border-white/10 shrink-0">
                       <div className="flex items-center justify-between gap-4">
                         <div className="flex items-center gap-2.5 truncate">
-                          <span className="text-xs sm:text-sm font-black text-white truncate">{partnership.organisation}</span>
-                          <span className="text-[10px] font-bold text-white/40 uppercase tracking-wider truncate">
+                          <span className="text-xs sm:text-sm font-black text-[#FAF6F0] truncate">{partnership.organisation}</span>
+                          <span className="text-[10px] font-bold text-[#D8C7AE] uppercase tracking-wider truncate">
                             · {partnership.type.replace(/_/g, " ")}
                           </span>
                         </div>
                         <button
                           type="button"
                           onClick={() => setShowProposalDetails(!showProposalDetails)}
-                          className="text-[9px] font-black uppercase tracking-widest text-brand hover:text-blue-400 flex items-center gap-1.5 transition-colors shrink-0"
+                          className="text-[9px] font-black uppercase tracking-widest text-[#C6A75E] hover:text-[#FAF6F0] flex items-center gap-1.5 transition-colors shrink-0"
                         >
                           {showProposalDetails ? "Hide Proposal" : "View Proposal"}
                           {showProposalDetails ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
@@ -408,12 +408,12 @@ export default function PartnershipPage() {
                           >
                             <div className="pt-3 mt-2 border-t border-white/10 space-y-2 text-xs">
                               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]">
-                                <div><span className="text-[9px] uppercase font-bold text-white/40 block">Contact Person:</span> {partnership.contactPerson}</div>
-                                <div><span className="text-[9px] uppercase font-bold text-white/40 block">Work Email:</span> {partnership.email}</div>
+                                <div><span className="text-[9px] uppercase font-bold text-[#D8C7AE] block">Contact Person:</span> <span className="text-[#FAF6F0]">{partnership.contactPerson}</span></div>
+                                <div><span className="text-[9px] uppercase font-bold text-[#D8C7AE] block">Work Email:</span> <span className="text-[#FAF6F0]">{partnership.email}</span></div>
                               </div>
                               <div className="bg-white/5 p-3 rounded-xl border border-white/5">
-                                <span className="text-[9px] uppercase font-bold text-white/40 block mb-1">Proposal Overview:</span>
-                                <p className="text-white/80 leading-relaxed text-xs">{partnership.details}</p>
+                                <span className="text-[9px] uppercase font-bold text-[#D8C7AE] block mb-1">Proposal Overview:</span>
+                                <p className="text-[#FAF6F0] leading-relaxed text-xs">{partnership.details}</p>
                               </div>
                             </div>
                           </motion.div>
@@ -424,11 +424,11 @@ export default function PartnershipPage() {
                     {/* Chat or Awaiting Review Body */}
                     {!hasChannel ? (
                       <div className="flex-1 flex flex-col items-center justify-center text-center gap-4 p-8 sm:p-12 overflow-y-auto">
-                        <div className="w-16 h-16 rounded-full bg-blue-50 border border-blue-200 flex items-center justify-center mb-1">
-                          <Clock className="w-8 h-8 text-brand" />
+                        <div className="w-16 h-16 rounded-full bg-[#C6A75E]/20 border border-[#C6A75E]/40 flex items-center justify-center mb-1">
+                          <Clock className="w-8 h-8 text-[#C6A75E]" />
                         </div>
-                        <h3 className="text-xl sm:text-2xl font-black text-white">Proposal Under Review</h3>
-                        <p className="text-xs sm:text-sm text-white/50 max-w-sm leading-relaxed">
+                        <h3 className="text-xl sm:text-2xl font-black text-[#FAF6F0]">Proposal Under Review</h3>
+                        <p className="text-xs sm:text-sm text-[#D8C7AE] max-w-sm leading-relaxed">
                           Your proposal has been received. Once an ALM partnership admin opens your dedicated channel, your real-time chat will activate right here.
                         </p>
                         <div className="space-y-2 mt-4 max-w-sm w-full text-left">
@@ -441,7 +441,7 @@ export default function PartnershipPage() {
                                 </div>
                                 <div>
                                   <p className={`text-[9px] font-black uppercase tracking-wider ${step.color}`}>{step.title}</p>
-                                  <p className="text-[10px] text-white/40 leading-relaxed mt-0.5">{step.desc}</p>
+                                  <p className="text-[10px] text-[#D8C7AE] leading-relaxed mt-0.5">{step.desc}</p>
                                 </div>
                               </div>
                             );
@@ -465,18 +465,18 @@ export default function PartnershipPage() {
                             return (
                               <div key={msg.id} className={`flex items-end gap-2 ${isMe ? "justify-end" : "justify-start"}`}>
                                 {!isMe && (
-                                  <div className="w-7 h-7 rounded-full bg-blue-50 border border-blue-200 flex items-center justify-center text-[10px] font-black text-blue-700 shrink-0">
+                                  <div className="w-7 h-7 rounded-full bg-[#C6A75E] flex items-center justify-center text-[10px] font-black text-[#1F2A44] shrink-0">
                                     ALM
                                   </div>
                                 )}
                                 <div className={`max-w-[75%] rounded-2xl p-4 text-xs font-medium leading-relaxed ${
-                                  isMe ? "bg-white text-midnight rounded-br-none" : "bg-white/10 text-white rounded-bl-none border border-white/10"
+                                  isMe ? "bg-[#FAF6F0] text-[#1F2A44] rounded-br-none" : "bg-white/10 text-[#FAF6F0] rounded-bl-none border border-white/10"
                                 }`}>
                                   {msg.text && <p className="whitespace-pre-wrap">{msg.text}</p>}
                                   {msg.fileUrl && (
                                     <FileAttachment fileUrl={msg.fileUrl} fileName={msg.fileName} isMe={isMe} />
                                   )}
-                                  <p className={`text-[9px] mt-1.5 ${isMe ? "text-midnight/40" : "text-white/30"}`}>
+                                  <p className={`text-[9px] mt-1.5 ${isMe ? "text-[#1F2A44]/60" : "text-[#D8C7AE]/70"}`}>
                                     {new Date(msg.createdAt).toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" })}
                                   </p>
                                 </div>
@@ -545,7 +545,7 @@ export default function PartnershipPage() {
                           <button
                             type="submit"
                             disabled={isSending || isUploading || (!messageText.trim() && !pendingFile)}
-                            className="w-12 h-12 bg-white text-midnight rounded-2xl flex items-center justify-center hover:scale-105 transition-all shadow-lg disabled:opacity-40 disabled:hover:scale-100 shrink-0"
+                            className="w-12 h-12 bg-[#C6A75E] text-[#1F2A44] rounded-2xl flex items-center justify-center hover:bg-[#B3934B] hover:scale-105 transition-all shadow-lg disabled:opacity-40 disabled:hover:scale-100 shrink-0"
                           >
                             {isSending ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
                           </button>
@@ -566,7 +566,7 @@ export default function PartnershipPage() {
                     className="p-6 sm:p-10 lg:p-16 min-h-full flex flex-col justify-between"
                   >
                     <div>
-                      <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tighter text-white mb-6 lg:mb-10">How We Collaborate</h2>
+                      <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tighter text-[#FAF6F0] mb-6 lg:mb-10">How We Collaborate</h2>
                       <div className="space-y-3 sm:space-y-4">
                         {collaborationModels.map((model, index) => {
                           const isActive = activeAccordion === index;
@@ -575,10 +575,10 @@ export default function PartnershipPage() {
                             <div key={index} onClick={() => setActiveAccordion(isActive ? -1 : index)} className={`border rounded-2xl cursor-pointer transition-colors overflow-hidden ${isActive ? "bg-white/10 border-white/20" : "bg-transparent border-white/5 hover:border-white/10"}`}>
                               <div className="px-5 py-4 sm:px-6 sm:py-5 flex items-center justify-between">
                                 <div className="flex items-center gap-3 sm:gap-4">
-                                  <div className={`w-8 h-8 sm:w-10 sm:h-10 rounded-xl flex shrink-0 items-center justify-center transition-colors ${isActive ? "bg-brand text-white" : "bg-white/5 text-white/50"}`}>
+                                  <div className={`w-8 h-8 sm:w-10 sm:h-10 rounded-xl flex shrink-0 items-center justify-center transition-colors ${isActive ? "bg-[#C6A75E] text-[#1F2A44]" : "bg-white/5 text-[#C6A75E]"}`}>
                                     <Icon className="w-5 h-5" />
                                   </div>
-                                  <h3 className={`text-sm sm:text-base font-black tracking-tight ${isActive ? "text-white" : "text-white/70"}`}>{model.title}</h3>
+                                  <h3 className={`text-sm sm:text-base font-black tracking-tight ${isActive ? "text-[#FAF6F0]" : "text-[#D8C7AE]"}`}>{model.title}</h3>
                                 </div>
                                 <ChevronDown className={`w-4 h-4 sm:w-5 sm:h-5 shrink-0 transition-transform duration-300 ${isActive ? "rotate-180 text-white" : "text-white/30"}`} />
                               </div>
@@ -586,11 +586,11 @@ export default function PartnershipPage() {
                                 {isActive && (
                                   <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden">
                                     <div className="px-5 sm:px-6 pb-5 sm:pb-6 pt-1 sm:pt-2">
-                                      <p className="text-white/60 text-xs sm:text-sm leading-relaxed mb-4 sm:mb-6 pl-11 sm:pl-14">{model.description}</p>
+                                      <p className="text-[#D8C7AE] text-xs sm:text-sm leading-relaxed mb-4 sm:mb-6 pl-11 sm:pl-14">{model.description}</p>
                                       <ul className="flex flex-wrap gap-2 sm:gap-3 pl-11 sm:pl-14">
                                         {model.features.map((feature, i) => (
-                                          <li key={i} className="flex items-center gap-1.5 text-[8px] sm:text-[9px] font-black uppercase tracking-widest text-white/80 bg-white/5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full">
-                                            <CheckCircle2 className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-brand" />{feature}
+                                          <li key={i} className="flex items-center gap-1.5 text-[8px] sm:text-[9px] font-black uppercase tracking-widest text-[#FAF6F0] bg-white/5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full">
+                                            <CheckCircle2 className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#C6A75E]" />{feature}
                                           </li>
                                         ))}
                                       </ul>
@@ -616,7 +616,7 @@ export default function PartnershipPage() {
                           <button 
                             type="button" 
                             onClick={() => setActiveView("chat")} 
-                            className="w-full sm:w-auto bg-white text-midnight px-8 py-4 lg:px-10 lg:py-5 rounded-full font-black uppercase tracking-widest text-[10px] lg:text-[11px] shadow-lg hover:scale-105 transition-all flex items-center justify-center gap-3 group"
+                            className="w-full sm:w-auto bg-[#C6A75E] text-[#1F2A44] hover:bg-[#B3934B] px-8 py-4 lg:px-10 lg:py-5 rounded-full font-black uppercase tracking-widest text-[10px] lg:text-[11px] shadow-lg hover:scale-105 transition-all flex items-center justify-center gap-3 group"
                           >
                             <MessageSquare className="w-4 h-4 text-brand" />
                             Open My Chat & Status <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -625,7 +625,7 @@ export default function PartnershipPage() {
                           <button 
                             type="button" 
                             onClick={() => setActiveView("form")} 
-                            className="w-full sm:w-auto bg-white text-midnight px-8 py-4 lg:px-10 lg:py-5 rounded-full font-black uppercase tracking-widest text-[10px] lg:text-[11px] shadow-lg hover:scale-105 transition-all flex items-center justify-center gap-3 group"
+                            className="w-full sm:w-auto bg-[#C6A75E] text-[#1F2A44] hover:bg-[#B3934B] px-8 py-4 lg:px-10 lg:py-5 rounded-full font-black uppercase tracking-widest text-[10px] lg:text-[11px] shadow-lg hover:scale-105 transition-all flex items-center justify-center gap-3 group"
                           >
                             Start Inquiry <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                           </button>
@@ -680,7 +680,7 @@ export default function PartnershipPage() {
                       </motion.div>
                     ) : (
                       <div className="flex-1 flex flex-col">
-                        <h2 className="text-2xl sm:text-3xl font-black tracking-tighter text-white mb-8">Partnership Details</h2>
+                        <h2 className="text-2xl sm:text-3xl font-black tracking-tighter text-[#FAF6F0] mb-8">Partnership Details</h2>
                         <form onSubmit={handleSubmit} className="flex-1 flex flex-col space-y-6 sm:space-y-8 pb-4 lg:pb-0">
                           {errorMsg && <div className="text-xs font-black text-danger bg-danger-tint border border-danger-border rounded-xl px-4 py-3">{errorMsg}</div>}
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8">
@@ -701,7 +701,7 @@ export default function PartnershipPage() {
                             <div className="relative">
                               <label className="absolute left-0 -top-4 text-[9px] font-bold uppercase tracking-widest text-white/40">Partnership Type</label>
                               <select required value={partnerType} onChange={e => setPartnerType(e.target.value)} className="w-full bg-transparent border-b border-white/20 px-0 py-2 text-white/80 focus:text-white text-sm focus:outline-none focus:border-white transition-colors appearance-none cursor-pointer mt-2">
-                                {partnerTypeOptions.map(opt => (<option key={opt.value} value={opt.value} className="text-black">{opt.label}</option>))}
+                                {partnerTypeOptions.map(opt => (<option key={opt.value} value={opt.value} className="bg-[#1F2A44] text-[#FAF6F0]">{opt.label}</option>))}
                               </select>
                               <div className="absolute right-0 top-1/2 pointer-events-none"><ChevronDown className="w-4 h-4 text-white/40" /></div>
                             </div>
@@ -710,7 +710,7 @@ export default function PartnershipPage() {
                             <textarea required id="details" rows={3} value={details} onChange={e => setDetails(e.target.value)} className="peer w-full h-full min-h-[80px] bg-transparent border-b border-white/20 px-0 py-2 text-white text-sm placeholder-transparent focus:outline-none focus:border-white transition-colors resize-none" placeholder="Details"></textarea>
                             <label htmlFor="details" className="absolute left-0 -top-4 text-[9px] font-bold uppercase tracking-widest text-white/40 transition-all peer-placeholder-shown:text-sm peer-placeholder-shown:text-white/60 peer-placeholder-shown:top-2 peer-focus:-top-4 peer-focus:text-[9px] peer-focus:text-white/40 cursor-text">Project Overview</label>
                           </div>
-                          <button type="submit" disabled={formStatus === "submitting"} className="w-full mt-4 sm:mt-auto bg-white text-midnight px-8 py-4 sm:px-10 sm:py-5 rounded-full font-black uppercase tracking-widest text-[10px] sm:text-[11px] shadow-lg sm:hover:scale-[1.02] transition-all flex items-center justify-center gap-3 disabled:opacity-50 disabled:cursor-not-allowed group">
+                          <button type="submit" disabled={formStatus === "submitting"} className="w-full mt-4 sm:mt-auto bg-[#C6A75E] text-[#1F2A44] hover:bg-[#B3934B] px-8 py-4 sm:px-10 sm:py-5 rounded-full font-black uppercase tracking-widest text-[10px] sm:text-[11px] shadow-lg sm:hover:scale-[1.02] transition-all flex items-center justify-center gap-3 disabled:opacity-50 disabled:cursor-not-allowed group">
                             {formStatus === "submitting" ? "Sending..." : "Submit Proposal"}
                             {formStatus === "idle" && <ArrowRight className="w-4 h-4 sm:group-hover:translate-x-1 transition-transform" />}
                           </button>

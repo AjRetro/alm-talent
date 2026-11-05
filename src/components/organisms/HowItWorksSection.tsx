@@ -40,13 +40,13 @@ export default function HowItWorksSection() {
         <div className="flex flex-col items-center justify-center h-full gap-4 text-center">
           <div className="relative">
             <div className="absolute inset-0 bg-brand/20 blur-xl rounded-full animate-pulse"></div>
-            <div className="w-16 h-16 bg-brand-tint border border-brand-border rounded-full flex items-center justify-center relative z-10">
-              <ShieldCheck className="w-8 h-8 text-brand" />
+            <div className="w-16 h-16 bg-[#C6A75E]/20 border border-[#C6A75E]/40 rounded-full flex items-center justify-center relative z-10">
+              <ShieldCheck className="w-8 h-8 text-[#C6A75E]" />
             </div>
           </div>
           <div>
-            <div className="text-white font-mono font-black text-xl mb-1">Escrow Secured</div>
-            <div className="text-[10px] uppercase tracking-widest text-white/50">Funds Protected</div>
+            <div className="text-[#FAF6F0] font-mono font-black text-xl mb-1">Escrow Secured</div>
+            <div className="text-[10px] uppercase tracking-widest text-[#D8C7AE]">Funds Protected</div>
           </div>
         </div>
       )
@@ -65,8 +65,8 @@ export default function HowItWorksSection() {
             ))}
           </div>
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/20 backdrop-blur-md">
-            <CheckCircle2 className="w-4 h-4 text-white" />
-            <span className="text-xs font-black uppercase tracking-widest text-white">Event Completed</span>
+            <CheckCircle2 className="w-4 h-4 text-[#C6A75E]" />
+            <span className="text-xs font-black uppercase tracking-widest text-[#FAF6F0]">Event Completed</span>
           </div>
         </div>
       )
@@ -90,7 +90,7 @@ export default function HowItWorksSection() {
             <Calendar className="w-4 h-4 text-[#C6A75E]" />
             <span className="text-[10px] font-black uppercase tracking-widest text-[#E8DCC8]">The Process</span>
           </div>
-          <h2 className="text-3xl md:text-5xl font-black tracking-tighter text-white">How It <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#E8DCC8] via-[#FAF6F0] to-[#C6A75E]">Works.</span></h2>
+          <h2 className="text-3xl md:text-5xl font-black tracking-tighter text-[#FAF6F0]">How It <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#E8DCC8] via-[#FAF6F0] to-[#C6A75E]">Works.</span></h2>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24 items-start lg:items-center">
@@ -103,23 +103,23 @@ export default function HowItWorksSection() {
                 onClick={() => setActiveStep(idx)}
                 className={`relative p-6 sm:p-8 rounded-3xl text-left cursor-pointer transition-all duration-300 border border-transparent ${
                   activeStep === idx 
-                    ? "bg-white/10 border-white/20 shadow-lg backdrop-blur-md" 
+                    ? "bg-white/10 border-[#C6A75E]/30 shadow-lg backdrop-blur-md" 
                     : "hover:bg-white/5 opacity-60 hover:opacity-100"
                 }`}
               >
                 {/* Active Indicator Line */}
                 {activeStep === idx && (
-                  <motion.div layoutId="activeStep" className="absolute left-0 top-6 bottom-6 w-1.5 bg-white rounded-r-full hidden lg:block" />
+                  <motion.div layoutId="activeStep" className="absolute left-0 top-6 bottom-6 w-1.5 bg-[#C6A75E] rounded-r-full hidden lg:block" />
                 )}
                 
                 <div className="flex items-center gap-4 mb-3">
-                  <div className={`w-10 h-10 rounded-full flex shrink-0 items-center justify-center transition-colors ${activeStep === idx ? "bg-white text-midnight" : "bg-white/10 text-white"}`}>
+                  <div className={`w-10 h-10 rounded-full flex shrink-0 items-center justify-center transition-colors ${activeStep === idx ? "bg-[#C6A75E] text-[#1F2A44]" : "bg-white/10 text-[#C6A75E]"}`}>
                     {step.icon}
                   </div>
-                  <h3 className="text-xl md:text-2xl font-black tracking-tight">{step.title}</h3>
+                  <h3 className="text-xl md:text-2xl font-black tracking-tight text-[#FAF6F0]">{step.title}</h3>
                 </div>
                 
-                <p className="text-sm md:text-base leading-relaxed text-white/70 lg:pl-14">
+                <p className="text-sm md:text-base leading-relaxed text-[#D8C7AE] lg:pl-14">
                   {step.desc}
                 </p>
 
