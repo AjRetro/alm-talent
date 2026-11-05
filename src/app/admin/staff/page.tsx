@@ -254,7 +254,7 @@ export default function StaffAccessPage() {
         title="System Administration"
         breadcrumb="Access & Security"
         badge={
-          <span className="px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-[#E8F1FC] text-[#0F52BA] border border-[#93B8EF]/60">
+          <span className="px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-[#E8F1FC] text-[#0F52BA] border-[#93B8EF]/60">
             CEO Exclusive
           </span>
         }
@@ -414,10 +414,10 @@ export default function StaffAccessPage() {
                           value={user.role}
                           onChange={(e) => handleRoleChange(user, e.target.value)}
                           className={`w-full min-h-[44px] text-[10px] font-black uppercase tracking-widest px-3 py-2.5 rounded-xl border outline-none cursor-pointer appearance-none text-center shadow-sm transition-colors ${
-                            user.role === "CEO" ? "bg-[#E8F1FC] text-[#0F52BA] border border-[#93B8EF]/60" :
+                            user.role === "CEO" ? "bg-[#E8F1FC] text-[#0F52BA] border-[#93B8EF]/60" :
                             user.role === "FINANCE_ADMIN" ? "bg-[#E8F1FC] text-charcoal border-border" :
                             user.role === "COMMS_ADMIN" ? "bg-[#E8F1FC] text-charcoal border-border" :
-                            "bg-black/5 text-carbon border-black/10"
+                            "bg-[#F0F5FC] text-[#243B61] border-[#C8DBF5]/60"
                           } ${user.id === activeUserId ? "opacity-50 cursor-not-allowed" : ""}`}
                         >
                           <option value="CEO" className="bg-white dark:bg-midnight text-midnight dark:text-white">Chief Executive (CEO)</option>
@@ -473,7 +473,7 @@ export default function StaffAccessPage() {
                                 user.role === "CEO" ? "bg-brand-tint text-brand border-brand-border hover:bg-brand-tint/80" :
                                 user.role === "FINANCE_ADMIN" ? "bg-[#E8F1FC] text-charcoal border-border hover:bg-[#D8E6F8]/60" :
                                 user.role === "COMMS_ADMIN" ? "bg-[#E8F1FC] text-charcoal border-border hover:bg-[#E8F1FC]" :
-                                "bg-black/5 text-carbon dark:text-white/60 border-black/10 dark:border-white/5 hover:bg-black/10 dark:bg-white/10"
+                                "bg-[#F0F5FC] dark:bg-white/5 text-[#243B61] dark:text-white/60 border-[#C8DBF5]/60 dark:border-white/10 hover:bg-[#E8F1FC]"
                               } ${user.id === activeUserId ? "opacity-50 cursor-not-allowed" : ""}`}
                             >
                               <option value="CEO" className="bg-white dark:bg-midnight text-midnight dark:text-white">Chief Executive (CEO)</option>

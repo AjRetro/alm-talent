@@ -286,7 +286,7 @@ export default function ClientAuthPage() {
 
         <div className="w-full lg:w-7/12 flex flex-col relative min-h-screen">
           {/* 1. ZERO-LAG STATIC MOBILE BACKGROUND (Optimized for Mobile Performance) */}
-          <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none lg:hidden bg-gradient-to-b from-[#F0F5FC] via-[#F4F1EA] to-[#C8DBF5] dark:from-[#0A1931] dark:to-[#0A1931]">
+          <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none lg:hidden bg-gradient-to-b from-[#F0F5FC] via-[#E8F1FC] to-[#C8DBF5] dark:from-[#0A1931] dark:to-[#0A1931]">
             <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(255,255,255,0.85)_0%,transparent_70%)] dark:bg-[radial-gradient(ellipse_at_top,rgba(255,255,255,0.03)_0%,transparent_70%)]" />
           </div>
 

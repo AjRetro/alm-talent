@@ -191,7 +191,7 @@ export default function TalentWallet() {
           ========================================= */}
       <motion.div variants={item} className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white/90 dark:bg-midnight/90 backdrop-blur-xl p-6 rounded-[2rem] border border-black/10 dark:border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none shrink-0">
         <div className="flex items-center gap-4">
-          <div className="w-12 h-12 bg-charcoal text-brand border border-brand-border rounded-[1.2rem] flex items-center justify-center text-white shadow-lg shadow-emerald-500/20 shrink-0">
+          <div className="w-12 h-12 bg-[#0A1931] border border-[#D4AF37]/40 rounded-[1.2rem] flex items-center justify-center text-[#D4AF37] shadow-lg shadow-black/20 shrink-0">
             <Wallet className="w-5 h-5" />
           </div>
           <div>
@@ -209,7 +209,7 @@ export default function TalentWallet() {
           </button>
           <button
             onClick={handleExportStatementPDF}
-            className="flex-1 sm:flex-initial px-4 py-3 rounded-xl bg-midnight dark:bg-white text-white dark:text-midnight text-[10px] font-black uppercase tracking-widest hover:bg-carbon dark:hover:bg-brand dark:hover:text-midnight transition-all flex items-center justify-center gap-2 shadow-sm"
+            className="flex-1 sm:flex-initial px-4 py-3 rounded-xl bg-midnight dark:bg-white text-white dark:text-midnight text-[10px] font-black uppercase tracking-widest hover:bg-[#102A52] dark:hover:bg-brand dark:hover:text-midnight transition-all flex items-center justify-center gap-2 shadow-sm"
             title="Export Statement as PDF"
           >
             <FileText className="w-3.5 h-3.5 text-brand" />

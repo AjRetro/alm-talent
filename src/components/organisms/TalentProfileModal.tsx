@@ -405,7 +405,7 @@ export function TalentProfileModal({
 
           {/* Sticky Bottom Booking Bar */}
           {profile && (
-            <div className="absolute bottom-0 left-0 right-0 p-3.5 bg-white/95 dark:bg-[#121215]/95 backdrop-blur-xl border-t border-black/10 dark:border-white/10 flex items-center justify-between gap-3 shrink-0">
+            <div className="absolute bottom-0 left-0 right-0 p-3.5 bg-white/95 dark:bg-[#0A1931]/95 backdrop-blur-xl border-t border-black/10 dark:border-white/10 flex items-center justify-between gap-3 shrink-0">
               <div>
                 <p className="text-[8.5px] font-black uppercase tracking-wider text-carbon/50 dark:text-white/50">
                   Starting Rate

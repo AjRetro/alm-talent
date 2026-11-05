@@ -118,8 +118,8 @@ export default function Navbar() {
           </Link>
           
           <nav className="hidden md:flex items-center gap-8 text-[10px] font-black uppercase tracking-widest text-[#243B61]">
-            <Link href="/roster" className="hover:text-[#D4AF37] transition-colors">The Roster</Link>
-            <Link href="/partners" className="hover:text-[#D4AF37] transition-colors">Partnerships</Link>
+            <Link href="/roster" className="hover:text-[#0F52BA] transition-colors">The Roster</Link>
+            <Link href="/partners" className="hover:text-[#0F52BA] transition-colors">Partnerships</Link>
           </nav>
 
           <div className="flex items-center gap-3">
@@ -134,7 +134,7 @@ export default function Navbar() {
                     onClick={() => setIsProfileOpen(!isProfileOpen)} 
                     className="flex items-center gap-2 p-1 pr-3 rounded-full border border-black/10 dark:border-white/10 bg-white dark:bg-white/5 shadow-sm hover:shadow-md hover:border-black/20 dark:hover:border-white/20 transition-all focus:outline-none group"
                   >
-                    <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-slate-800 to-midnight flex items-center justify-center text-white text-[10px] font-black uppercase tracking-wider group-hover:scale-105 transition-transform">
+                    <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-[#0A1931] to-[#102A52] flex items-center justify-center text-white text-[10px] font-black uppercase tracking-wider group-hover:scale-105 transition-transform">
                       {user.initials}
                     </div>
                     <ChevronDown className={`w-3.5 h-3.5 text-[#0A1931] transition-transform duration-300 ${isProfileOpen ? "rotate-180" : ""}`} />
@@ -222,8 +222,8 @@ export default function Navbar() {
               
               {/* Main navigation */}
               <nav className="flex flex-col gap-6 text-2xl sm:text-3xl font-black uppercase tracking-tight text-midnight dark:text-frost shrink-0">
-                <Link href="/roster" onClick={() => setMobileMenuOpen(false)} className="hover:text-[#D4AF37] transition-colors">The Roster</Link>
-                <Link href="/partners" onClick={() => setMobileMenuOpen(false)} className="hover:text-[#D4AF37] transition-colors">Partnerships</Link>
+                <Link href="/roster" onClick={() => setMobileMenuOpen(false)} className="hover:text-[#0F52BA] transition-colors">The Roster</Link>
+                <Link href="/partners" onClick={() => setMobileMenuOpen(false)} className="hover:text-[#0F52BA] transition-colors">Partnerships</Link>
               </nav>
 
               <div className="h-px w-full bg-black/5 dark:bg-white/5 my-6 shrink-0" />
@@ -242,7 +242,7 @@ export default function Navbar() {
                   <div className="flex flex-col gap-4">
                     {/* User info card */}
                     <div className="flex items-center gap-3.5 p-3.5 rounded-2xl bg-black/[0.03] dark:bg-white/5 border border-black/5 dark:border-white/5 shadow-sm">
-                      <div className="w-11 h-11 rounded-full bg-gradient-to-tr from-slate-800 to-midnight flex items-center justify-center text-white text-xs font-black uppercase tracking-wider shadow-md shrink-0">
+                      <div className="w-11 h-11 rounded-full bg-gradient-to-tr from-[#0A1931] to-[#102A52] flex items-center justify-center text-white text-xs font-black uppercase tracking-wider shadow-md shrink-0">
                         {user.initials}
                       </div>
                       <div className="min-w-0">

@@ -78,6 +78,9 @@ export default function ReportReviewerPage() {
   const [selectedReportId, setSelectedReportId] = useState<string | null>(null);
   const [selectedReportEventName, setSelectedReportEventName] = useState<string>("");
   const [feedbackText, setFeedbackText] = useState("");
+  const [featureModalOpen, setFeatureModalOpen] = useState(false);
+  const [featureTarget, setFeatureTarget] = useState<any>(null);
+  const [featureHeadline, setFeatureHeadline] = useState("");
   const [isProcessingAction, setIsProcessingAction] = useState(false);
   const [fetchError, setFetchError] = useState(false);
 
@@ -206,19 +209,35 @@ export default function ReportReviewerPage() {
 
   const handleToggleFeatured = async (deliv: any) => {
     const nextState = !deliv.isFeatured;
-    let headline = deliv.featuredHeadline || "";
     if (nextState) {
-      const entered = window.prompt("Feature on Visual Mastery Showcase:\nEnter a stat badge / subtitle (e.g. '12 Talents Deployed', 'VIP Gala Launch'):", headline || "Verified Showcase");
-      if (entered === null) return;
-      headline = entered.trim() || "Verified Showcase";
+      setFeatureTarget(deliv);
+      setFeatureHeadline(deliv.featuredHeadline || "Verified Showcase");
+      setFeatureModalOpen(true);
+      return;
     }
     setIsProcessingAction(true);
-    const res = await toggleFeaturedDeliverable(deliv.id, nextState, headline);
+    const res = await toggleFeaturedDeliverable(deliv.id, false, "");
     if (res.success) {
-      toast.success(nextState ? "Featured on Visual Mastery showcase!" : "Removed from Visual Mastery showcase.");
+      toast.success("Removed from Visual Mastery showcase.");
       await loadData();
     } else {
       toast.error(res.error || "Failed to update featured status.");
+    }
+    setIsProcessingAction(false);
+  };
+
+  const handleConfirmFeature = async () => {
+    if (!featureTarget) return;
+    setIsProcessingAction(true);
+    const headline = featureHeadline.trim() || "Verified Showcase";
+    const res = await toggleFeaturedDeliverable(featureTarget.id, true, headline);
+    if (res.success) {
+      toast.success("Featured on Visual Mastery showcase!");
+      setFeatureModalOpen(false);
+      setFeatureTarget(null);
+      await loadData();
+    } else {
+      toast.error(res.error || "Failed to feature deliverable.");
     }
     setIsProcessingAction(false);
   };
@@ -943,6 +962,80 @@ export default function ReportReviewerPage() {
                   className="flex-1 bg-danger text-white py-3.5 rounded-xl text-[10px] font-bold uppercase tracking-widest hover:bg-danger/90 active:scale-[0.98] transition-all shadow-lg shadow-rose-600/30 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                 >
                   {isProcessingAction ? <Loader2 className="w-4 h-4 animate-spin" /> : "Reject & Request Revisions"}
+                </button>
+              </div>
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
+
+      {/* =========================================================================
+          FEATURE DELIVERABLE SHOWCASE MODAL
+          ========================================================================= */}
+      <AnimatePresence>
+        {featureModalOpen && (
+          <>
+            <motion.div 
+              initial={{ opacity: 0 }} 
+              animate={{ opacity: 1 }} 
+              exit={{ opacity: 0 }}
+              onClick={() => setFeatureModalOpen(false)}
+              className="fixed inset-0 bg-midnight/70 backdrop-blur-md z-50"
+            />
+            <motion.div 
+              initial={{ scale: 0.95, opacity: 0 }} 
+              animate={{ scale: 1, opacity: 1 }} 
+              exit={{ scale: 0.95, opacity: 0 }}
+              transition={{ type: "spring", damping: 25, stiffness: 300 }}
+              className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[calc(100vw-2rem)] sm:max-w-md bg-white dark:bg-midnight rounded-[1.5rem] sm:rounded-[2rem] shadow-[0_20px_60px_-15px_rgba(0,0,0,0.3)] z-50 flex flex-col overflow-hidden border border-[#C8DBF5]/60 dark:border-white/10"
+            >
+              <div className="p-6 sm:p-7 bg-gradient-to-r from-[#0A1931] to-[#102A52] border-b border-[#D4AF37]/30 flex justify-between items-start shrink-0 text-white">
+                <div>
+                  <span className="bg-[#D4AF37]/20 text-[#D4AF37] border border-[#D4AF37]/40 px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest mb-2.5 inline-flex items-center gap-1.5 shadow-xs">
+                    <Sparkles className="w-3 h-3 text-[#D4AF37]" /> Visual Mastery Showcase
+                  </span>
+                  <h2 className="text-xl sm:text-2xl font-black text-white tracking-tight">Feature on Landing Page</h2>
+                </div>
+                <button 
+                  onClick={() => setFeatureModalOpen(false)} 
+                  className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors cursor-pointer"
+                >
+                  <X className="w-4 h-4 text-white" />
+                </button>
+              </div>
+
+              <div className="p-6 sm:p-7 space-y-4">
+                <p className="text-xs font-medium text-[#243B61] dark:text-white/70 leading-relaxed">
+                  Highlight this verified deliverable on the public Visual Mastery Showcase. Enter a stat badge or headline label (e.g., &quot;12 Talents Deployed&quot;, &quot;VIP Gala Launch&quot;).
+                </p>
+
+                <div className="space-y-1.5">
+                  <label className="text-[9px] font-black uppercase tracking-widest text-[#0A1931] dark:text-white/60 block">
+                    Showcase Badge / Subtitle
+                  </label>
+                  <input 
+                    type="text" 
+                    value={featureHeadline} 
+                    onChange={(e) => setFeatureHeadline(e.target.value)}
+                    placeholder="e.g. 12 Talents Deployed"
+                    className="w-full bg-[#F0F5FC] dark:bg-white/5 border border-[#C8DBF5]/60 dark:border-white/10 rounded-xl px-4 py-3 text-xs font-medium text-[#0A1931] dark:text-white focus:outline-none focus:border-[#0F52BA] transition-colors"
+                  />
+                </div>
+              </div>
+
+              <div className="p-5 sm:p-6 bg-black/[0.02] border-t border-[#C8DBF5]/60 dark:border-white/5 shrink-0 flex gap-3">
+                <button 
+                  onClick={() => setFeatureModalOpen(false)}
+                  className="flex-1 bg-white dark:bg-midnight/40 border border-[#C8DBF5]/60 dark:border-white/10 text-[#0A1931] dark:text-white py-3.5 rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-black/5 dark:hover:bg-white/5 transition-all shadow-xs cursor-pointer"
+                >
+                  Cancel
+                </button>
+                <button 
+                  onClick={handleConfirmFeature}
+                  disabled={isProcessingAction}
+                  className="flex-1 bg-gradient-to-r from-[#0A1931] via-[#0F52BA] to-[#1D63D2] text-white py-3.5 rounded-xl text-[10px] font-bold uppercase tracking-widest hover:brightness-110 active:scale-[0.98] transition-all shadow-lg shadow-blue-900/30 disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer"
+                >
+                  {isProcessingAction ? <Loader2 className="w-4 h-4 animate-spin" /> : "Feature Deliverable"}
                 </button>
               </div>
             </motion.div>

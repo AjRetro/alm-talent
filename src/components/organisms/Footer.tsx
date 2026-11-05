@@ -112,7 +112,7 @@ export default function Footer() {
         {/* Bottom Legal Bar */}
         <div className="flex flex-col md:flex-row justify-between items-center pt-8 border-t border-white/10 gap-4">
           <p className="text-xs text-[#C8DBF5] font-medium tracking-wide">
-            © {new Date().getFullYear()} ALM Event Management. All rights reserved.
+            &copy; {new Date().getFullYear()} ALM Event Management. All rights reserved.
           </p>
           
           <div className="flex gap-8 text-[10px] font-bold uppercase tracking-widest text-[#C8DBF5]">

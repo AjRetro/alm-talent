@@ -1,7 +1,7 @@
 // src/app/roster/[id]/page.tsx
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
@@ -182,6 +182,21 @@ ${description}`;
   }
 
   const talent = talents.find((t) => t.id === talentId || t.id.toString() === talentId);
+
+  const bookingDaysCount = useMemo(() => {
+    if (!bookingDateRange?.from) return 1;
+    if (!bookingDateRange.to) return 1;
+    const fromMs = new Date(bookingDateRange.from).setHours(0, 0, 0, 0);
+    const toMs = new Date(bookingDateRange.to).setHours(0, 0, 0, 0);
+    const diff = Math.round((toMs - fromMs) / (1000 * 60 * 60 * 24)) + 1;
+    return Math.max(1, diff);
+  }, [bookingDateRange]);
+
+  const estimatedTotal = useMemo(() => {
+    if (!talent?.rate) return 0;
+    const num = Number(talent.rate.replace(/[^0-9.-]+/g, ""));
+    return isNaN(num) ? 0 : num * bookingDaysCount;
+  }, [talent?.rate, bookingDaysCount]);
 
   if (!talent) {
     notFound();
@@ -644,7 +659,7 @@ ${description}`;
                     <DateTimePicker 
                       placeholder="Select start & end date..." 
                       onChange={(val) => setBookingDateRange(val as DateRange)} 
-                      className="w-full [&>button]:w-full [&>button]:bg-[#F0F5FC] [&>button]:border [&>button]:border-black/10 [&>button]:rounded-xl lg:[&>button]:rounded-2xl [&>button]:px-4 [&>button]:py-3 lg:[&>button]:py-3.5 [&>button]:text-xs lg:[&>button]:text-sm [&>button]:font-medium [&>button]:text-[#0A1931] focus:[&>button]:border-[#D4AF37] focus:[&>button]:outline-none transition-colors"
+                      className="w-full [&>button]:w-full [&>button]:bg-[#F0F5FC] [&>button]:border [&>button]:border-[#C8DBF5]/60 hover:[&>button]:border-[#D4AF37]/50 [&>button]:rounded-xl lg:[&>button]:rounded-2xl [&>button]:px-4 [&>button]:py-3 lg:[&>button]:py-3.5 [&>button]:text-xs lg:[&>button]:text-sm [&>button]:font-medium [&>button]:text-[#0A1931] focus:[&>button]:border-[#D4AF37] focus:[&>button]:outline-none transition-colors"
                     />
                   </div>
                 </div>
@@ -701,8 +716,22 @@ ${description}`;
               {/* Sticky / Pinned Action Footer */}
               <div className="p-6 lg:p-8 py-4 sm:py-5 border-t border-black/5 bg-white shrink-0 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-[0_-4px_20px_rgba(0,0,0,0.03)] z-20">
                 <div className="hidden sm:block text-left">
-                  <p className="text-[9px] lg:text-[10px] font-bold uppercase tracking-widest text-[#243B61]">Base Rate</p>
-                  <p className="text-base lg:text-lg font-black text-[#0A1931]">{talent.rate}<span className="text-[9px] lg:text-[10px] text-[#243B61]">/day</span></p>
+                  <div className="flex items-center gap-2">
+                    <p className="text-[9px] lg:text-[10px] font-bold uppercase tracking-widest text-[#243B61]">Base Rate</p>
+                    {bookingDaysCount > 1 && (
+                      <span className="text-[8.5px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#E8F1FC] text-[#0F52BA] border border-[#C8DBF5]/60">
+                        {bookingDaysCount} Days
+                      </span>
+                    )}
+                  </div>
+                  <p className="text-base lg:text-lg font-black text-[#0A1931]">
+                    {talent.rate}<span className="text-[9px] lg:text-[10px] text-[#243B61]">/day</span>
+                    {bookingDaysCount > 1 && estimatedTotal > 0 && (
+                      <span className="ml-2 text-xs font-black text-[#8C6713]">
+                        (Est. Total: ₱{estimatedTotal.toLocaleString()})
+                      </span>
+                    )}
+                  </p>
                 </div>
                 <button 
                   disabled={isSubmittingBooking} 

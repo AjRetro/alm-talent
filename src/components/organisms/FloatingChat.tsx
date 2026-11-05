@@ -782,7 +782,7 @@ export default function FloatingChat() {
             className="pointer-events-auto mb-3 sm:mb-4 flex flex-col overflow-hidden rounded-[2rem] bg-white/95 dark:bg-[#060F1E]/95 backdrop-blur-xl shadow-[0_20px_60px_-15px_rgba(0,0,0,0.3)] dark:shadow-[0_20px_60px_-15px_rgba(0,0,0,0.8)] border border-black/10 dark:border-white/10 w-[calc(100vw-2rem)] sm:w-[410px] max-w-[430px] h-[calc(100dvh-5.5rem)] sm:h-[min(640px,calc(100dvh-7.5rem))] max-h-[640px] relative transform-gpu will-change-transform"
           >
             {/* Header */}
-            <div className="shrink-0 flex flex-col bg-charcoal text-white text-white px-4 pt-4 pb-3 sm:px-5 sm:pt-5 border-b border-white/5">
+            <div className="shrink-0 flex flex-col bg-[#0A1931] text-[#FFFFFF] px-4 pt-4 pb-3 sm:px-5 sm:pt-5 border-b border-white/10">
               <div className="flex items-center justify-between mb-3">
                 <div className="flex items-center gap-2.5">
                   <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-brand to-brand-hover flex items-center justify-center text-midnight font-black shadow-md">

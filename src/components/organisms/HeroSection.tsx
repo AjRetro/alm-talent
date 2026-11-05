@@ -95,7 +95,7 @@ function HeroHeaderContent({ stats }: { stats: { talentsCount: string; eventsCou
       </motion.p>
       
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }} className="flex flex-col sm:flex-row gap-4 pt-4 relative">
-        <Link href="/roster" className="inline-flex px-8 py-4 text-sm font-black uppercase tracking-widest rounded-full transition-all items-center justify-center gap-2 bg-gradient-to-r from-[#0A1931] via-[#0F52BA] to-[#1D63D2] text-white hover:brightness-110 border border-[#D4AF37]/50 shadow-[0_6px_20px_rgba(15,82,186,0.28)] hover:-translate-y-1 shadow-[0_10px_30px_rgba(10,25,49,0.25)] hover:shadow-[0_20px_40px_rgba(10,25,49,0.35)]">
+        <Link href="/roster" className="inline-flex px-8 py-4 text-sm font-black uppercase tracking-widest rounded-full transition-all items-center justify-center gap-2 bg-gradient-to-r from-[#0A1931] via-[#0F52BA] to-[#1D63D2] text-white hover:brightness-110 border border-[#D4AF37]/50 shadow-[0_10px_25px_rgba(15,82,186,0.28)] hover:shadow-[0_20px_40px_rgba(10,25,49,0.35)] hover:-translate-y-1">
           Explore Roster <ArrowRight className="w-5 h-5" />
         </Link>
         <Link href="/partners" className="inline-flex px-8 py-4 text-sm font-black uppercase tracking-widest rounded-full transition-all items-center justify-center gap-2 border border-[#C8DBF5]/60 bg-[#FFFFFF]/90 backdrop-blur-md text-[#0A1931] hover:border-[#D4AF37]/60 hover:text-[#0F52BA] hover:bg-[#FFFFFF] hover:shadow-xl hover:-translate-y-1">

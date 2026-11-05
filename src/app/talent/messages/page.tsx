@@ -401,7 +401,7 @@ export default function TalentDirectMessages() {
                   key={room.id}
                   onClick={() => { setSelectedRoomId(room.id); setMobileShowChat(true); }}
                   className={`w-full p-4 text-left transition-all flex items-start gap-3.5 hover:bg-black/[0.02] dark:hover:bg-white/[0.02] ${
-                    isSelected ? "bg-brand-tint/70 dark:bg-brand/10 hover:bg-brand-tint/90 bg-brand/20 border-l-4 border-l-amber-500" : ""
+                    isSelected ? "bg-[#E8F1FC] dark:bg-[#0F52BA]/20 hover:bg-[#E8F1FC]/90 border-l-4 border-l-[#D4AF37]" : ""
                   }`}
                 >
                   {/* User Avatar */}

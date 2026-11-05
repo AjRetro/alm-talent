@@ -523,8 +523,7 @@ export default function TalentCalendarPage() {
           ========================================= */}
       <motion.div variants={item} className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white/90 dark:bg-midnight/90 backdrop-blur-xl p-6 rounded-[2rem] border border-black/10 dark:border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none shrink-0">
         <div className="flex items-center gap-4">
-          {/* THEME UPDATE: Amber & Orange Gradient */}
-          <div className="w-12 h-12 bg-charcoal text-brand border border-brand-border rounded-[1.2rem] flex items-center justify-center text-white shadow-lg shadow-blue-500/20 shrink-0">
+          <div className="w-12 h-12 bg-[#0A1931] border border-[#D4AF37]/40 rounded-[1.2rem] flex items-center justify-center text-[#D4AF37] shadow-lg shadow-black/20 shrink-0">
             <CalendarIcon className="w-5 h-5" />
           </div>
           <div>

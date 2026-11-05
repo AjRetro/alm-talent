@@ -187,13 +187,13 @@ export default function ClientDashboard() {
           <div className="flex items-center gap-2">
             <Link 
               href="/roster" 
-              className="inline-flex items-center gap-1.5 px-5 py-2 min-h-[44px] bg-midnight text-white hover:bg-carbon rounded-full text-[10px] font-black uppercase tracking-widest transition-all shadow-sm hover:scale-105 active:scale-95"
+              className="inline-flex items-center gap-1.5 px-5 py-2 min-h-[44px] bg-[#0A1931] text-white hover:bg-[#102A52] rounded-full text-[10px] font-black uppercase tracking-widest transition-all shadow-sm hover:scale-105 active:scale-95"
             >
               Explore Roster
             </Link>
             <Link 
               href="/client/settings" 
-              className="flex items-center gap-2 px-4 py-2 sm:px-5 sm:py-2.5 min-h-[44px] bg-white/70 hover:bg-white backdrop-blur-md rounded-full border border-black/5 hover:border-black/10 text-midnight text-[9px] sm:text-[10px] font-black uppercase tracking-widest transition-all shadow-sm hover:scale-105 active:scale-95"
+              className="flex items-center gap-2 px-4 py-2 sm:px-5 sm:py-2.5 min-h-[44px] bg-white/70 hover:bg-white backdrop-blur-md rounded-full border border-[#C8DBF5]/60 hover:border-[#D4AF37]/50 text-[#0A1931] text-[9px] sm:text-[10px] font-black uppercase tracking-widest transition-all shadow-sm hover:scale-105 active:scale-95"
             >
               <Key className="w-3.5 h-3.5" />
               <span>Security & Settings</span>
@@ -225,7 +225,7 @@ export default function ClientDashboard() {
                     <Image src={userData.image} alt={userData.name} fill className="object-cover" />
                   </div>
                 ) : (
-                  <div className="w-20 h-20 sm:w-28 sm:h-28 rounded-full bg-gradient-to-tr from-slate-800 to-black border-4 border-white/10 flex items-center justify-center text-white text-2xl sm:text-4xl font-black uppercase tracking-wider shadow-xl">
+                  <div className="w-20 h-20 sm:w-28 sm:h-28 rounded-full bg-gradient-to-tr from-[#0A1931] to-[#102A52] border-4 border-[#D4AF37]/30 flex items-center justify-center text-white text-2xl sm:text-4xl font-black uppercase tracking-wider shadow-xl">
                     {initials}
                   </div>
                 )}
@@ -291,13 +291,13 @@ export default function ClientDashboard() {
 
         {/* RIGHT COLUMN - FIXED HEIGHT TO PREVENT TWITCH */}
         <div className="w-full lg:flex-1">
-          <div className="bg-white/80 dark:bg-white/5 backdrop-blur-xl border border-black/5 dark:border-white/10 rounded-[2rem] sm:rounded-[2.5rem] p-5 sm:p-8 lg:p-10 shadow-[0_20px_60px_rgba(0,0,0,0.05)] dark:shadow-[0_20px_60px_rgba(0,0,0,0.3)] h-[650px] lg:h-[700px] overflow-y-auto no-scrollbar relative">
+          <div className="bg-white/80 dark:bg-white/5 backdrop-blur-xl border border-[#C8DBF5]/60 dark:border-white/10 rounded-[2rem] sm:rounded-[2.5rem] p-5 sm:p-8 lg:p-10 shadow-[0_20px_60px_rgba(0,0,0,0.05)] dark:shadow-[0_20px_60px_rgba(0,0,0,0.3)] h-[650px] lg:h-[700px] overflow-y-auto no-scrollbar relative">
             <AnimatePresence mode="wait">
               
               {/* --- PROFILE TAB --- */}
               {activeTab === "profile" && (
                 <motion.div key="profile" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.2 }}>
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 sm:mb-8 pb-5 sm:pb-6 border-b border-black/5 dark:border-white/10">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 sm:mb-8 pb-5 sm:pb-6 border-b border-[#C8DBF5]/60 dark:border-white/10">
                     <div>
                       <h2 className="text-xl sm:text-2xl lg:text-3xl font-black tracking-tight text-midnight dark:text-frost">Personal Details</h2>
                       <p className="text-[10px] sm:text-xs lg:text-sm font-medium text-carbon dark:text-chrome mt-1">Manage your account information and preferences.</p>
@@ -339,7 +339,7 @@ export default function ClientDashboard() {
                             required
                             value={editName} 
                             onChange={(e) => setEditName(e.target.value)} 
-                            className="w-full bg-[#F0F5FC] dark:bg-white/5 border border-black/10 dark:border-white/15 rounded-xl sm:rounded-2xl px-4 py-3 sm:px-5 sm:py-4 text-xs sm:text-sm font-medium text-midnight dark:text-frost focus:outline-none focus:border-midnight dark:focus:border-frost transition-colors shadow-inner" 
+                            className="w-full bg-[#F0F5FC] dark:bg-white/5 border border-[#C8DBF5]/60 hover:border-[#D4AF37]/50 focus:border-[#0F52BA] rounded-xl sm:rounded-2xl px-4 py-3 sm:px-5 sm:py-4 text-xs sm:text-sm font-medium text-midnight dark:text-frost focus:outline-none focus:border-midnight dark:focus:border-frost transition-colors shadow-inner" 
                           />
                         </div>
                         
@@ -348,7 +348,7 @@ export default function ClientDashboard() {
                           <select 
                             value={editOrg} 
                             onChange={(e) => setEditOrg(e.target.value)} 
-                            className="w-full bg-[#F0F5FC] dark:bg-white/5 border border-black/10 dark:border-white/15 rounded-xl sm:rounded-2xl px-4 py-3 sm:px-5 sm:py-4 text-xs sm:text-sm font-medium text-midnight dark:text-frost focus:outline-none focus:border-midnight dark:focus:border-frost transition-colors shadow-inner" 
+                            className="w-full bg-[#F0F5FC] dark:bg-white/5 border border-[#C8DBF5]/60 hover:border-[#D4AF37]/50 focus:border-[#0F52BA] rounded-xl sm:rounded-2xl px-4 py-3 sm:px-5 sm:py-4 text-xs sm:text-sm font-medium text-midnight dark:text-frost focus:outline-none focus:border-midnight dark:focus:border-frost transition-colors shadow-inner" 
                           >
                             <option value="" disabled>Select Type...</option>
                             <option value="Corporate">Corporate</option>
@@ -364,7 +364,7 @@ export default function ClientDashboard() {
                             type="date" 
                             value={editBirthdate} 
                             onChange={(e) => setEditBirthdate(e.target.value)} 
-                            className="w-full bg-[#F0F5FC] dark:bg-white/5 border border-black/10 dark:border-white/15 rounded-xl sm:rounded-2xl px-4 py-3 sm:px-5 sm:py-4 text-xs sm:text-sm font-medium text-midnight dark:text-frost focus:outline-none focus:border-midnight dark:focus:border-frost transition-colors shadow-inner" 
+                            className="w-full bg-[#F0F5FC] dark:bg-white/5 border border-[#C8DBF5]/60 hover:border-[#D4AF37]/50 focus:border-[#0F52BA] rounded-xl sm:rounded-2xl px-4 py-3 sm:px-5 sm:py-4 text-xs sm:text-sm font-medium text-midnight dark:text-frost focus:outline-none focus:border-midnight dark:focus:border-frost transition-colors shadow-inner" 
                           />
                         </div>
 
@@ -373,7 +373,7 @@ export default function ClientDashboard() {
                           <textarea 
                             value={editAddress} 
                             onChange={(e) => setEditAddress(e.target.value)} 
-                            className="w-full bg-[#F0F5FC] dark:bg-white/5 border border-black/10 dark:border-white/15 rounded-xl sm:rounded-2xl px-4 py-3 sm:px-5 sm:py-4 text-xs sm:text-sm font-medium text-midnight dark:text-frost focus:outline-none focus:border-midnight dark:focus:border-frost transition-colors shadow-inner resize-none h-24" 
+                            className="w-full bg-[#F0F5FC] dark:bg-white/5 border border-[#C8DBF5]/60 hover:border-[#D4AF37]/50 focus:border-[#0F52BA] rounded-xl sm:rounded-2xl px-4 py-3 sm:px-5 sm:py-4 text-xs sm:text-sm font-medium text-midnight dark:text-frost focus:outline-none focus:border-midnight dark:focus:border-frost transition-colors shadow-inner resize-none h-24" 
                           />
                         </div>
                         
@@ -397,7 +397,7 @@ export default function ClientDashboard() {
               {/* --- BOOKINGS TAB --- */}
               {activeTab === "bookings" && (
                 <motion.div key="bookings" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.2 }}>
-                   <div className="mb-6 sm:mb-8 pb-5 sm:pb-6 border-b border-black/5 dark:border-white/10">
+                   <div className="mb-6 sm:mb-8 pb-5 sm:pb-6 border-b border-[#C8DBF5]/60 dark:border-white/10">
                       <h2 className="text-xl sm:text-2xl lg:text-3xl font-black tracking-tight text-midnight dark:text-frost">My Bookings</h2>
                       <p className="text-[10px] sm:text-xs lg:text-sm font-medium text-carbon dark:text-chrome mt-1">Track your talent requests and confirmed events.</p>
                     </div>
