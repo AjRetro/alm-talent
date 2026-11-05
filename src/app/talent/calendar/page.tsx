@@ -523,7 +523,7 @@ export default function TalentCalendarPage() {
           ========================================= */}
       <motion.div variants={item} className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white/90 dark:bg-midnight/90 backdrop-blur-xl p-6 rounded-[2rem] border border-black/10 dark:border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none shrink-0">
         <div className="flex items-center gap-4">
-          <div className="w-12 h-12 bg-[#0A1931] border border-[#D4AF37]/40 rounded-[1.2rem] flex items-center justify-center text-[#D4AF37] shadow-lg shadow-black/20 shrink-0">
+          <div className="w-12 h-12 bg-[#18181B] border border-[#18181B]/40 rounded-[1.2rem] flex items-center justify-center text-[#18181B] shadow-lg shadow-black/20 shrink-0">
             <CalendarIcon className="w-5 h-5" />
           </div>
           <div>
@@ -605,7 +605,7 @@ export default function TalentCalendarPage() {
                   <span className="w-2 h-2 rounded-full bg-brand shadow-sm" /> Confirmed
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-[#E8F1FC]/60 shadow-sm" /> Looking for Talent
+                  <span className="w-2 h-2 rounded-full bg-[#F4F4F5]/60 shadow-sm" /> Looking for Talent
                 </span>
               </div>
               <span className="text-[8.5px] uppercase font-black tracking-wider text-carbon/40 dark:text-white/40 sm:hidden">
@@ -690,10 +690,10 @@ export default function TalentCalendarPage() {
                         <div key={i} className={`flex items-center gap-1.5 text-[8.5px] font-bold truncate px-2 py-1 rounded-md border ${
                           isSelected ? "bg-white/20 text-midnight font-black border-transparent" :
                           evt.status === "confirmed" ? "bg-brand-tint text-brand border-brand-border" :
-                          "bg-[#E8F1FC] text-charcoal border-border"
+                          "bg-[#F4F4F5] text-charcoal border-border"
                         }`}>
                           <div className={`w-1.5 h-1.5 rounded-full shrink-0 ${
-                            isSelected ? "bg-white" : evt.status === "confirmed" ? "bg-brand" : "bg-[#E8F1FC]/60"
+                            isSelected ? "bg-white" : evt.status === "confirmed" ? "bg-brand" : "bg-[#F4F4F5]/60"
                           }`} />
                           <span className="truncate">{evt.time} - {evt.title}</span>
                         </div>
@@ -813,7 +813,7 @@ export default function TalentCalendarPage() {
 
                         if (myBid?.status === "PENDING") {
                           return (
-                            <div className="mt-1 p-2 rounded-xl bg-[#E8F1FC] border border-border flex items-center gap-2 text-brand text-brand text-[10px] font-black">
+                            <div className="mt-1 p-2 rounded-xl bg-[#F4F4F5] border border-border flex items-center gap-2 text-brand text-brand text-[10px] font-black">
                               <Clock className="w-3.5 h-3.5 shrink-0" />
                               <span>Interest Registered (Pending Review)</span>
                             </div>
@@ -825,7 +825,7 @@ export default function TalentCalendarPage() {
                             <button
                               onClick={() => handleShowInterest(evt)}
                               disabled={isSubmittingInterest === evt.id}
-                              className="w-full mt-1 py-2.5 px-3 rounded-xl bg-gradient-to-r from-brand to-brand-hover text-midnight text-[10px] font-black uppercase tracking-widest hover:scale-[1.01] active:scale-[0.98] transition-all flex items-center justify-center gap-1.5 shadow-md shadow-blue-500/20 cursor-pointer disabled:opacity-50"
+                              className="w-full mt-1 py-2.5 px-3 rounded-xl bg-gradient-to-r from-brand to-brand-hover text-midnight text-[10px] font-black uppercase tracking-widest hover:scale-[1.01] active:scale-[0.98] transition-all flex items-center justify-center gap-1.5 shadow-md shadow-black/10 cursor-pointer disabled:opacity-50"
                             >
                               {isSubmittingInterest === evt.id ? (
                                 <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -956,7 +956,7 @@ export default function TalentCalendarPage() {
 
                     if (myBid?.status === "PENDING") {
                       return (
-                        <div className="mt-1 p-2 rounded-xl bg-[#E8F1FC] border border-border flex items-center gap-2 text-brand text-brand text-[10px] font-black">
+                        <div className="mt-1 p-2 rounded-xl bg-[#F4F4F5] border border-border flex items-center gap-2 text-brand text-brand text-[10px] font-black">
                           <Clock className="w-3.5 h-3.5 shrink-0" />
                           <span>Interest Registered (Pending Review)</span>
                         </div>
@@ -968,7 +968,7 @@ export default function TalentCalendarPage() {
                         <button
                           onClick={() => handleShowInterest(evt)}
                           disabled={isSubmittingInterest === evt.id}
-                          className="w-full mt-1 py-2.5 px-3 rounded-xl bg-gradient-to-r from-brand to-brand-hover text-midnight text-[10px] font-black uppercase tracking-widest hover:scale-[1.01] active:scale-[0.98] transition-all flex items-center justify-center gap-1.5 shadow-md shadow-blue-500/20 cursor-pointer disabled:opacity-50"
+                          className="w-full mt-1 py-2.5 px-3 rounded-xl bg-gradient-to-r from-brand to-brand-hover text-midnight text-[10px] font-black uppercase tracking-widest hover:scale-[1.01] active:scale-[0.98] transition-all flex items-center justify-center gap-1.5 shadow-md shadow-black/10 cursor-pointer disabled:opacity-50"
                         >
                           {isSubmittingInterest === evt.id ? (
                             <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -1005,7 +1005,7 @@ export default function TalentCalendarPage() {
             <motion.div 
               initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
               onClick={() => setIsDrafting(false)}
-              className="fixed inset-0 bg-midnight/60 dark:bg-[#0A1931]/80 backdrop-blur-md z-50 rounded-3xl"
+              className="fixed inset-0 bg-midnight/60 dark:bg-[#18181B]/80 backdrop-blur-md z-50 rounded-3xl"
             />
             <motion.div 
               initial={{ x: "100%", opacity: 0 }} animate={{ x: 0, opacity: 1 }} exit={{ x: "100%", opacity: 0 }}

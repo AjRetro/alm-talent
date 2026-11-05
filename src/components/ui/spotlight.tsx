@@ -19,7 +19,7 @@ export const Spotlight = ({
       <div 
         className="md:hidden absolute inset-0 opacity-50 mix-blend-multiply pointer-events-none"
         style={{
-          background: "radial-gradient(ellipse at 50% 15%, rgba(79,70,229,0.14) 0%, rgba(37,99,235,0.08) 35%, transparent 70%)"
+          background: "radial-gradient(ellipse at 50% 15%, rgba(24,24,27,0.08) 0%, rgba(24,24,27,0.05) 35%, transparent 70%)"
         }}
       />
 
@@ -37,7 +37,7 @@ export const Spotlight = ({
           transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
           className="absolute top-0 left-0 w-[150vw] h-[150vh] origin-center opacity-60 mix-blend-multiply"
           style={{
-            background: "conic-gradient(from 90deg at 20% 20%, transparent 0deg, rgba(37,99,235,0.08) 45deg, rgba(79,70,229,0.15) 90deg, transparent 135deg)",
+            background: "conic-gradient(from 90deg at 20% 20%, transparent 0deg, rgba(24,24,27,0.05) 45deg, rgba(24,24,27,0.08) 90deg, transparent 135deg)",
             filter: "blur(80px)",
           }}
         />
@@ -54,7 +54,7 @@ export const Spotlight = ({
           transition={{ duration: 18, repeat: Infinity, ease: "easeInOut", delay: 2 }}
           className="absolute top-0 right-0 w-[150vw] h-[150vh] origin-center opacity-50 mix-blend-multiply"
           style={{
-            background: "conic-gradient(from 270deg at 80% 20%, transparent 0deg, rgba(147,51,234,0.08) 45deg, rgba(15,82,186,0.12) 90deg, transparent 135deg)",
+            background: "conic-gradient(from 270deg at 80% 20%, transparent 0deg, rgba(24,24,27,0.05) 45deg, rgba(24,24,27,0.08) 90deg, transparent 135deg)",
             filter: "blur(100px)",
           }}
         />

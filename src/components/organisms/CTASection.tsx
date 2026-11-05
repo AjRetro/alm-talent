@@ -7,7 +7,7 @@ import { ArrowRight, Sparkles } from "lucide-react";
 
 export default function CTASection() {
   return (
-    <section className="relative z-20 py-24 lg:py-32 w-full overflow-hidden bg-[#0A1931]">
+    <section className="relative z-20 py-24 lg:py-32 w-full overflow-hidden bg-[#18181B]">
       {/* Background Glow - Desktop full blur, Mobile lightweight radial shader */}
       <div className="hidden md:block pointer-events-none">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-white/5 rounded-full blur-[120px]"></div>
@@ -22,23 +22,23 @@ export default function CTASection() {
           className="flex flex-col items-center"
         >
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-white/10 bg-white/5 backdrop-blur-md mb-8 shadow-sm">
-            <Sparkles className="w-4 h-4 text-[#D4AF37]" />
-            <span className="text-[10px] font-black uppercase tracking-widest text-[#E8F1FC]">Your Next Event Starts Here</span>
+            <Sparkles className="w-4 h-4 text-[#18181B]" />
+            <span className="text-[10px] font-black uppercase tracking-widest text-[#F4F4F5]">Your Next Event Starts Here</span>
           </div>
           
           <h2 className="text-4xl md:text-6xl lg:text-7xl font-black tracking-tighter text-[#FFFFFF] mb-6 leading-tight">
-            Ready to curate your <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFFFFF] via-[#E8F1FC] to-[#D4AF37]">masterpiece?</span>
+            Ready to curate your <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFFFFF] via-[#F4F4F5] to-[#18181B]">masterpiece?</span>
           </h2>
           
-          <p className="text-[#C8DBF5] font-medium max-w-2xl mx-auto mb-10 text-sm md:text-base leading-relaxed">
+          <p className="text-[#E4E4E7] font-medium max-w-2xl mx-auto mb-10 text-sm md:text-base leading-relaxed">
             Join the premier network of brands and event organizers. Secure world-class talent, protected by our global escrow system, and deliver an unforgettable experience.
           </p>
           
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto">
-            <Link href="/roster" className="w-full sm:w-auto inline-flex px-10 py-5 text-sm font-black uppercase tracking-widest rounded-full transition-all items-center justify-center gap-3 bg-[#D4AF37] text-[#0A1931] hover:bg-[#C5A028] shadow-[0_10px_30px_rgba(212,175,55,0.3)] hover:-translate-y-1 hover:scale-105">
+            <Link href="/roster" className="w-full sm:w-auto inline-flex px-10 py-5 text-sm font-black uppercase tracking-widest rounded-full transition-all items-center justify-center gap-3 bg-[#18181B] text-[#18181B] hover:bg-[#27272A] shadow-[0_10px_30px_rgba(24,24,27,0.18)] hover:-translate-y-1 hover:scale-105">
               Book Talent Now <ArrowRight className="w-5 h-5" />
             </Link>
-            <Link href="/partners" className="w-full sm:w-auto inline-flex px-10 py-5 text-sm font-black uppercase tracking-widest rounded-full transition-all items-center justify-center gap-3 border-2 border-[#C8DBF5]/40 bg-transparent text-[#E8F1FC] hover:bg-white/10 hover:-translate-y-1">
+            <Link href="/partners" className="w-full sm:w-auto inline-flex px-10 py-5 text-sm font-black uppercase tracking-widest rounded-full transition-all items-center justify-center gap-3 border-2 border-[#E4E4E7]/40 bg-transparent text-[#F4F4F5] hover:bg-white/10 hover:-translate-y-1">
               Contact Sales
             </Link>
           </div>

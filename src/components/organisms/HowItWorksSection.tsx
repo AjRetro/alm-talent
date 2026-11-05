@@ -20,7 +20,7 @@ export default function HowItWorksSection() {
             <div className="h-2 w-24 bg-white/20 rounded-full"></div>
           </div>
           <div className="flex gap-4">
-            <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#D4AF37] to-[#C5A028] shrink-0 border-2 border-white/10"></div>
+            <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#18181B] to-[#27272A] shrink-0 border-2 border-white/10"></div>
             <div className="flex flex-col justify-center gap-2 flex-1">
               <div className="h-3 w-32 bg-white/80 rounded-full"></div>
               <div className="h-2 w-16 bg-white/40 rounded-full"></div>
@@ -40,13 +40,13 @@ export default function HowItWorksSection() {
         <div className="flex flex-col items-center justify-center h-full gap-4 text-center">
           <div className="relative">
             <div className="absolute inset-0 bg-brand/20 blur-xl rounded-full animate-pulse"></div>
-            <div className="w-16 h-16 bg-[#D4AF37]/20 border border-[#D4AF37]/40 rounded-full flex items-center justify-center relative z-10">
-              <ShieldCheck className="w-8 h-8 text-[#D4AF37]" />
+            <div className="w-16 h-16 bg-[#18181B]/20 border border-[#18181B]/40 rounded-full flex items-center justify-center relative z-10">
+              <ShieldCheck className="w-8 h-8 text-[#18181B]" />
             </div>
           </div>
           <div>
             <div className="text-[#FFFFFF] font-mono font-black text-xl mb-1">Escrow Secured</div>
-            <div className="text-[10px] uppercase tracking-widest text-[#C8DBF5]">Funds Protected</div>
+            <div className="text-[10px] uppercase tracking-widest text-[#E4E4E7]">Funds Protected</div>
           </div>
         </div>
       )
@@ -60,12 +60,12 @@ export default function HowItWorksSection() {
           <div className="flex items-center justify-center gap-1">
             {[1, 2, 3, 4, 5].map((star) => (
               <motion.div key={star} initial={{ opacity: 0, scale: 0 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: star * 0.1 }}>
-                <Star className="w-8 h-8 text-[#D4AF37] fill-[#D4AF37] drop-shadow-[0_0_8px_rgba(212,175,55,0.4)]" />
+                <Star className="w-8 h-8 text-[#18181B] fill-[#18181B] drop-shadow-[0_0_8px_rgba(24,24,27,0.22)]" />
               </motion.div>
             ))}
           </div>
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/20 backdrop-blur-md">
-            <CheckCircle2 className="w-4 h-4 text-[#D4AF37]" />
+            <CheckCircle2 className="w-4 h-4 text-[#18181B]" />
             <span className="text-xs font-black uppercase tracking-widest text-[#FFFFFF]">Event Completed</span>
           </div>
         </div>
@@ -74,23 +74,23 @@ export default function HowItWorksSection() {
   ];
 
   return (
-    <section className="relative z-20 py-24 lg:py-32 w-full overflow-hidden bg-[#0A1931] text-white">
+    <section className="relative z-20 py-24 lg:py-32 w-full overflow-hidden bg-[#18181B] text-white">
       
       {/* Background glow effects - Desktop full blur, Mobile lightweight radial shader */}
       <div className="hidden md:block pointer-events-none">
         <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-brand/10 rounded-full blur-[120px] -translate-y-1/2 translate-x-1/3"></div>
-        <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-blue-600/10 rounded-full blur-[120px] translate-y-1/3 -translate-x-1/3"></div>
+        <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-[#F4F4F5] rounded-full blur-[120px] translate-y-1/3 -translate-x-1/3"></div>
       </div>
-      <div className="md:hidden absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_80%_0%,rgba(37,99,235,0.08)_0%,transparent_50%)]"></div>
+      <div className="md:hidden absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_80%_0%,rgba(24,24,27,0.05)_0%,transparent_50%)]"></div>
 
       <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
         
         <div className="mb-16 md:text-center">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-white/10 bg-white/5 backdrop-blur-md mb-6 shadow-sm">
-            <Calendar className="w-4 h-4 text-[#D4AF37]" />
-            <span className="text-[10px] font-black uppercase tracking-widest text-[#E8F1FC]">The Process</span>
+            <Calendar className="w-4 h-4 text-[#18181B]" />
+            <span className="text-[10px] font-black uppercase tracking-widest text-[#F4F4F5]">The Process</span>
           </div>
-          <h2 className="text-3xl md:text-5xl font-black tracking-tighter text-[#FFFFFF]">How It <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFFFFF] via-[#E8F1FC] to-[#D4AF37]">Works.</span></h2>
+          <h2 className="text-3xl md:text-5xl font-black tracking-tighter text-[#FFFFFF]">How It <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFFFFF] via-[#F4F4F5] to-[#18181B]">Works.</span></h2>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24 items-start lg:items-center">
@@ -103,23 +103,23 @@ export default function HowItWorksSection() {
                 onClick={() => setActiveStep(idx)}
                 className={`relative p-6 sm:p-8 rounded-3xl text-left cursor-pointer transition-all duration-300 border border-transparent ${
                   activeStep === idx 
-                    ? "bg-white/10 border-[#D4AF37]/30 shadow-lg backdrop-blur-md" 
+                    ? "bg-white/10 border-[#18181B]/30 shadow-lg backdrop-blur-md" 
                     : "hover:bg-white/5 opacity-60 hover:opacity-100"
                 }`}
               >
                 {/* Active Indicator Line */}
                 {activeStep === idx && (
-                  <motion.div layoutId="activeStep" className="absolute left-0 top-6 bottom-6 w-1.5 bg-[#D4AF37] rounded-r-full hidden lg:block" />
+                  <motion.div layoutId="activeStep" className="absolute left-0 top-6 bottom-6 w-1.5 bg-[#18181B] rounded-r-full hidden lg:block" />
                 )}
                 
                 <div className="flex items-center gap-4 mb-3">
-                  <div className={`w-10 h-10 rounded-full flex shrink-0 items-center justify-center transition-colors ${activeStep === idx ? "bg-[#D4AF37] text-[#0A1931]" : "bg-white/10 text-[#D4AF37]"}`}>
+                  <div className={`w-10 h-10 rounded-full flex shrink-0 items-center justify-center transition-colors ${activeStep === idx ? "bg-[#18181B] text-[#18181B]" : "bg-white/10 text-[#18181B]"}`}>
                     {step.icon}
                   </div>
                   <h3 className="text-xl md:text-2xl font-black tracking-tight text-[#FFFFFF]">{step.title}</h3>
                 </div>
                 
-                <p className="text-sm md:text-base leading-relaxed text-[#C8DBF5] lg:pl-14">
+                <p className="text-sm md:text-base leading-relaxed text-[#E4E4E7] lg:pl-14">
                   {step.desc}
                 </p>
 

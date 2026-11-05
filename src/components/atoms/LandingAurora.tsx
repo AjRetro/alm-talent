@@ -20,7 +20,7 @@ export const LandingAurora = ({
   return (
     <div
       className={cn(
-        "fixed inset-0 z-[-1] overflow-hidden bg-[#F0F5FC]",
+        "fixed inset-0 z-[-1] overflow-hidden bg-[#FAFAFA]",
         className
       )}
       {...props}
@@ -34,22 +34,22 @@ export const LandingAurora = ({
         `
       }} />
 
-      {/* Zero-Lag Mobile Fallback with subtle Sapphire & Gold wash */}
-      <div className="absolute inset-0 md:hidden bg-gradient-to-br from-[#E8F1FC] via-[#F0F5FC] to-[#D0E3FA] opacity-70">
-        <div className="absolute top-0 inset-x-0 h-[50vh] bg-gradient-to-b from-[#D4AF37]/12 to-transparent" />
+      {/* Zero-Lag Mobile Fallback with subtle Architectural Silver Mist wash */}
+      <div className="absolute inset-0 md:hidden bg-gradient-to-br from-[#FAFAFA] via-[#F4F4F5] to-[#E4E4E7] opacity-60">
+        <div className="absolute top-0 inset-x-0 h-[50vh] bg-gradient-to-b from-[#E4E4E7]/30 to-transparent" />
       </div>
 
-      {/* DESKTOP ONLY: Heavy GPU Aurora Background */}
+      {/* DESKTOP ONLY: Architectural Silver & White Aurora */}
       <div
         className="hidden md:block absolute inset-0 overflow-hidden transform-gpu"
         style={
           {
-            "--color-1": "#E8F1FC",
-            "--color-2": "#0F52BA",
-            "--color-3": "#0A1931",
-            "--color-4": "#D4AF37",
-            "--color-5": "#2563EB",
-            "--black": "#0A1931",
+            "--color-1": "#FAFAFA",
+            "--color-2": "#F4F4F5",
+            "--color-3": "#E4E4E7",
+            "--color-4": "#D4D4D8",
+            "--color-5": "#A1A1AA",
+            "--black": "#18181B",
             "--white": "#FFFFFF",
             "--transparent": "transparent",
             "--animation-speed": `${animationSpeed}s`,
@@ -58,7 +58,7 @@ export const LandingAurora = ({
       >
         <div
           className={cn(
-            `pointer-events-none absolute -inset-[10px] opacity-65 blur-[22px] will-change-transform transform-gpu`,
+            `pointer-events-none absolute -inset-[10px] opacity-40 blur-[26px] will-change-transform transform-gpu`,
             `[background-image:var(--white-gradient),var(--aurora)]`,
             `[background-size:300%,_200%]`,
             `[background-position:50%_50%,50%_50%]`,

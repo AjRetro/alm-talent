@@ -133,15 +133,15 @@ export default function RememberedEmailInput({
       return { label: "EXECUTIVE", class: "bg-charcoal text-white border-charcoal" };
     }
     if (raw === "FINANCE_ADMIN" || raw === "FINANCE" || cleanEmail.startsWith("finance")) {
-      return { label: "FINANCE", class: "bg-blue-50 text-blue-700 border-blue-200 font-bold" };
+      return { label: "FINANCE", class: "bg-[#F4F4F5] text-[#18181B] border-[#E4E4E7] font-bold" };
     }
     if (raw === "COMMS_ADMIN" || raw === "COMMS" || cleanEmail.startsWith("comms")) {
-      return { label: "COMMS", class: "bg-[#F0F5FC] text-[#0A1931] border-[#C8DBF5]/60 font-bold" };
+      return { label: "COMMS", class: "bg-[#FAFAFA] text-[#18181B] border-[#E4E4E7]/60 font-bold" };
     }
     if (raw === "TALENT" || cleanEmail.startsWith("talent")) {
-      return { label: "TALENT", class: "bg-blue-50 text-blue-700 border-blue-200 font-bold" };
+      return { label: "TALENT", class: "bg-[#F4F4F5] text-[#18181B] border-[#E4E4E7] font-bold" };
     }
-    return { label: "CLIENT", class: "bg-[#F0F5FC] text-[#243B61] border-[#C8DBF5]/60 font-bold" };
+    return { label: "CLIENT", class: "bg-[#FAFAFA] text-[#71717A] border-[#E4E4E7]/60 font-bold" };
   };
 
   return (
@@ -208,7 +208,7 @@ export default function RememberedEmailInput({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -6, scale: 0.98 }}
             transition={{ duration: 0.15, ease: "easeOut" }}
-            className="absolute left-0 right-0 top-[calc(100%+6px)] z-50 bg-white dark:bg-[#0A1931] backdrop-blur-xl border border-border rounded-2xl shadow-[0_16px_36px_-6px_rgba(20,20,19,0.12)] overflow-hidden py-1.5"
+            className="absolute left-0 right-0 top-[calc(100%+6px)] z-50 bg-white dark:bg-[#18181B] backdrop-blur-xl border border-border rounded-2xl shadow-[0_16px_36px_-6px_rgba(20,20,19,0.12)] overflow-hidden py-1.5"
           >
             <div className="px-3.5 py-1.5 flex items-center justify-between border-b border-border-muted mb-1">
               <span className="text-[9px] font-bold uppercase tracking-wider text-charcoal-muted flex items-center gap-1.5">

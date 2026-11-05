@@ -122,19 +122,19 @@ export function TransactionInspectorDrawer({
   const statusConfig = {
     PROCESSING: {
       label: "Locked in Safe Escrow",
-      badgeClass: "bg-[#FDF8E7] text-[#8C6713] border border-[#E6C762]/70",
+      badgeClass: "bg-[#F4F4F5] text-[#52525B] border border-[#E4E4E7]/70",
       icon: <Lock className="w-4 h-4 text-charcoal" />,
       subtext: "Funds are securely locked by the platform awaiting event sign-off.",
     },
     READY_TO_CLAIM: {
       label: "Ready to Release",
-      badgeClass: "bg-[#E8F1FC] text-[#0F52BA] border border-[#93B8EF]/60",
+      badgeClass: "bg-[#F4F4F5] text-[#18181B] border border-[#E4E4E7]/60",
       icon: <Zap className="w-4 h-4 text-brand" />,
       subtext: "Event milestone verified. Talent can immediately claim their earnings.",
     },
     CLAIMED: {
       label: "Settled & Paid Out",
-      badgeClass: "bg-emerald-50 text-emerald-700 border border-emerald-200",
+      badgeClass: "bg-[#F4F4F5] text-[#18181B] border border-[#E4E4E7]",
       icon: <CheckCircle2 className="w-4 h-4 text-brand" />,
       subtext: "Funds have been paid out and received by the talent.",
     },
@@ -222,7 +222,7 @@ export function TransactionInspectorDrawer({
             animate={{ x: 0, opacity: 1 }}
             exit={{ x: "100%", opacity: 0 }}
             transition={{ type: "spring", stiffness: 320, damping: 28 }}
-            className="relative z-10 w-full max-w-xl bg-white dark:bg-[#060F1E] border-l border-black/10 dark:border-white/10 shadow-2xl h-full flex flex-col overflow-hidden"
+            className="relative z-10 w-full max-w-xl bg-white dark:bg-[#09090B] border-l border-black/10 dark:border-white/10 shadow-2xl h-full flex flex-col overflow-hidden"
           >
             {/* Drawer Header */}
             <div className="p-6 border-b border-black/5 dark:border-white/5 flex items-center justify-between gap-4 bg-black/[0.02] dark:bg-white/[0.02]">
@@ -293,7 +293,7 @@ export function TransactionInspectorDrawer({
                 <div className="space-y-4 relative pl-3">
                   {/* Step 1: Client Deposited */}
                   <div className="flex items-start gap-3.5 relative">
-                    <div className="w-6 h-6 rounded-full bg-brand text-white flex items-center justify-center shrink-0 text-xs shadow-sm shadow-blue-500/20 z-10">
+                    <div className="w-6 h-6 rounded-full bg-brand text-white flex items-center justify-center shrink-0 text-xs shadow-sm shadow-black/10 z-10">
                       ✓
                     </div>
                     <div className="min-w-0 flex-1 pt-0.5">
@@ -309,7 +309,7 @@ export function TransactionInspectorDrawer({
 
                   {/* Step 2: Locked in Escrow */}
                   <div className="flex items-start gap-3.5 relative">
-                    <div className="w-6 h-6 rounded-full bg-brand text-white flex items-center justify-center shrink-0 text-xs shadow-sm shadow-blue-500/20 z-10">
+                    <div className="w-6 h-6 rounded-full bg-brand text-white flex items-center justify-center shrink-0 text-xs shadow-sm shadow-black/10 z-10">
                       ✓
                     </div>
                     <div className="min-w-0 flex-1 pt-0.5">
@@ -326,7 +326,7 @@ export function TransactionInspectorDrawer({
                   {/* Step 3: Event Completed */}
                   <div className="flex items-start gap-3.5 relative">
                     <div className={`w-6 h-6 rounded-full flex items-center justify-center shrink-0 text-xs shadow-sm z-10 ${
-                      isEventCompleted ? "bg-brand text-white shadow-blue-500/20" : "bg-[#E8F1FC] text-[#0A1931] border border-[#C8DBF5]/60"
+                      isEventCompleted ? "bg-brand text-white shadow-black/10" : "bg-[#F4F4F5] text-[#18181B] border border-[#E4E4E7]/60"
                     }`}>
                       {isEventCompleted ? "✓" : "3"}
                     </div>
@@ -478,7 +478,7 @@ export function TransactionInspectorDrawer({
               {onRequestStatusChange && transaction.status === "PROCESSING" && (
                 <button
                   onClick={() => onRequestStatusChange(transaction.id, "READY_TO_CLAIM")}
-                  className="w-full min-h-[44px] py-3 px-4 rounded-xl bg-charcoal hover:bg-black text-white text-[10px] font-black uppercase tracking-widest shadow-lg shadow-emerald-600/20 transition-all flex items-center justify-center gap-2 active:scale-95"
+                  className="w-full min-h-[44px] py-3 px-4 rounded-xl bg-charcoal hover:bg-black text-white text-[10px] font-black uppercase tracking-widest shadow-lg shadow-black/10 transition-all flex items-center justify-center gap-2 active:scale-95"
                 >
                   <Zap className="w-4 h-4" />
                   Authorize & Release Escrow to Talent

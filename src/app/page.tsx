@@ -21,7 +21,7 @@ import CTASection from "@/components/organisms/CTASection";
 
 export default function PublicLandingPage() {
   return (
-    // THE FIX: Removed 'bg-[#F0F5FC]' from this div!
+    // THE FIX: Removed 'bg-[#FAFAFA]' from this div!
     <div className="min-h-screen font-sans text-midnight overflow-x-hidden flex flex-col relative z-0">
       
       {/* =========================================

@@ -141,13 +141,13 @@ export default function LeaderboardEnginePage() {
         title="Leaderboard Engine"
         breadcrumb="Algorithm & Scoring"
         badge={
-          <span className="px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-[#E8F1FC] text-[#0F52BA] border border-[#93B8EF]/60">
+          <span className="px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-[#F4F4F5] text-[#18181B] border border-[#E4E4E7]/60">
             Live Simulation
           </span>
         }
         gradientFrom="from-charcoal"
         gradientTo="to-charcoal"
-        shadowColor="shadow-blue-500/10"
+        shadowColor="shadow-black/5"
         actionButtons={
           <button
             onClick={handleExportRankings}
@@ -183,7 +183,7 @@ export default function LeaderboardEnginePage() {
               <div className="bg-surface border border-border rounded-2xl p-5 mb-8 shadow-sm dark:shadow-none">
                 <p className="text-[10px] font-black uppercase tracking-widest text-brand mb-2">Live Algorithm Simulation</p>
                 <p className="font-mono text-sm sm:text-base font-bold text-midnight dark:text-white tracking-tight">
-                  Score = <span className="text-brand font-bold">(Evt × {weightEvents})</span> + <span className="text-[#0A1931] dark:text-[#E8F1FC] font-bold">(Rtg × {weightRating})</span>
+                  Score = <span className="text-brand font-bold">(Evt × {weightEvents})</span> + <span className="text-[#18181B] dark:text-[#F4F4F5] font-bold">(Rtg × {weightRating})</span>
                 </p>
               </div>
 
@@ -231,7 +231,7 @@ export default function LeaderboardEnginePage() {
                       <p className="text-[10px] font-black text-midnight dark:text-white">{t.events} Evt</p>
                       <p className="text-[10px] font-bold text-brand flex items-center justify-end gap-1"><Star className="w-3 h-3 fill-current" /> {t.rating.toFixed(1)}</p>
                     </div>
-                    <div className="text-[10px] font-black text-[#0F52BA] bg-[#E8F1FC] px-2.5 py-1.5 rounded-lg border border-[#93B8EF]/60 flex items-center gap-1 shadow-sm dark:shadow-none">
+                    <div className="text-[10px] font-black text-[#18181B] bg-[#F4F4F5] px-2.5 py-1.5 rounded-lg border border-[#E4E4E7]/60 flex items-center gap-1 shadow-sm dark:shadow-none">
                       Base Data <Users className="w-3 h-3" />
                     </div>
                   </div>
@@ -258,7 +258,7 @@ export default function LeaderboardEnginePage() {
               <button 
                 onClick={handlePublish}
                 disabled={isPublishing || baseTalents.length === 0}
-                className="bg-brand hover:bg-blue-600 text-white px-5 py-3 rounded-xl text-[10px] font-black uppercase tracking-widest hover:scale-[1.02] active:scale-[0.98] transition-all shadow-lg shadow-blue-500/25 disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
+                className="bg-brand hover:bg-[#18181B] text-white px-5 py-3 rounded-xl text-[10px] font-black uppercase tracking-widest hover:scale-[1.02] active:scale-[0.98] transition-all shadow-lg shadow-black/10 disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
               >
                 {isPublishing ? <Loader2 className="w-4 h-4 animate-spin" /> : publishSuccess ? <CheckCircle2 className="w-4 h-4 text-brand" /> : <ArrowUpRight className="w-4 h-4" />}
                 {isPublishing ? "Syncing DB..." : publishSuccess ? "Published!" : "Publish to Live"}
@@ -282,13 +282,13 @@ export default function LeaderboardEnginePage() {
 
                 {/* Rank 1 */}
                 <motion.div layout transition={{ type: "spring", stiffness: 300, damping: 25 }} className="w-[35%] max-w-[160px] flex flex-col items-center relative z-20">
-                  <div className="absolute -top-14 text-brand z-20 drop-shadow-[0_0_15px_rgba(251,191,36,0.5)]"><Trophy className="w-12 h-12" /></div>
-                  <div className="w-24 h-24 rounded-full border-4 border-brand overflow-hidden relative z-10 -mb-5 shadow-2xl shadow-blue-500/15">
+                  <div className="absolute -top-14 text-brand z-20 drop-shadow-[0_0_15px_rgba(24,24,27,0.25)]"><Trophy className="w-12 h-12" /></div>
+                  <div className="w-24 h-24 rounded-full border-4 border-brand overflow-hidden relative z-10 -mb-5 shadow-2xl shadow-black/5">
                     <Image src={rankedTalents[0].image} alt="1st" fill className="object-cover" />
                   </div>
                   <div className="w-full bg-gradient-to-t from-white/10 to-white/5 border border-black/10 dark:border-white/5/20 border-b-0 rounded-t-[2rem] pt-8 pb-6 flex flex-col items-center h-[170px] justify-end backdrop-blur-md shadow-2xl">
                     <p className="text-sm font-black text-white truncate w-full text-center px-2 drop-shadow-md">{rankedTalents[0].name}</p>
-                    <p className="text-2xl font-black text-brand tracking-tighter mt-1 drop-shadow-[0_0_10px_rgba(251,191,36,0.5)]">{rankedTalents[0].score}</p>
+                    <p className="text-2xl font-black text-brand tracking-tighter mt-1 drop-shadow-[0_0_10px_rgba(24,24,27,0.25)]">{rankedTalents[0].score}</p>
                   </div>
                 </motion.div>
 

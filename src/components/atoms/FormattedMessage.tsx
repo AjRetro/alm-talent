@@ -49,7 +49,7 @@ function parseInline(text: string): React.ReactNode[] {
       parts.push(
         <code
           key={`c-${key++}`}
-          className="rounded bg-[#E8F1FC] px-1 py-0.5 font-mono text-[11px] font-semibold text-brand"
+          className="rounded bg-[#F4F4F5] px-1 py-0.5 font-mono text-[11px] font-semibold text-brand"
         >
           {inner}
         </code>

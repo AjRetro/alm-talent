@@ -16,10 +16,10 @@ import { toast } from "sonner";
 
 // --- COLOR MAP TO PREVENT TAILWIND PURGING ---
 const KPI_COLORS: Record<string, { bg: string, iconBg: string, badge: string, hoverBorder: string }> = {
-  emerald: { bg: "bg-[#D4AF37]", iconBg: "bg-[#FDF8E7] text-[#0A1931] border-[#C8DBF5]/60", badge: "text-[#0A1931] bg-[#FDF8E7] border-[#C8DBF5]/60", hoverBorder: "hover:border-[#D4AF37]" },
-  blue: { bg: "bg-[#0A1931]", iconBg: "bg-[#F0F5FC] text-[#0A1931] border-[#C8DBF5]/60", badge: "text-[#0A1931] bg-[#F0F5FC] border-[#C8DBF5]/60", hoverBorder: "hover:border-[#D4AF37]" },
-  indigo: { bg: "bg-[#0A1931]", iconBg: "bg-[#FFFFFF] text-[#0A1931] border-[#C8DBF5]/60", badge: "text-[#0A1931] bg-[#FFFFFF] border-[#C8DBF5]/60", hoverBorder: "hover:border-[#D4AF37]" },
-  amber: { bg: "bg-[#D4AF37]", iconBg: "bg-[#FDF8E7] text-[#0A1931] border-[#C8DBF5]/60", badge: "text-[#0A1931] bg-[#FDF8E7] border-[#C8DBF5]/60", hoverBorder: "hover:border-[#D4AF37]" },
+  emerald: { bg: "bg-[#18181B]", iconBg: "bg-[#F4F4F5] text-[#18181B] border-[#E4E4E7]/60", badge: "text-[#18181B] bg-[#F4F4F5] border-[#E4E4E7]/60", hoverBorder: "hover:border-[#18181B]" },
+  blue: { bg: "bg-[#18181B]", iconBg: "bg-[#FAFAFA] text-[#18181B] border-[#E4E4E7]/60", badge: "text-[#18181B] bg-[#FAFAFA] border-[#E4E4E7]/60", hoverBorder: "hover:border-[#18181B]" },
+  indigo: { bg: "bg-[#18181B]", iconBg: "bg-[#FFFFFF] text-[#18181B] border-[#E4E4E7]/60", badge: "text-[#18181B] bg-[#FFFFFF] border-[#E4E4E7]/60", hoverBorder: "hover:border-[#18181B]" },
+  amber: { bg: "bg-[#18181B]", iconBg: "bg-[#F4F4F5] text-[#18181B] border-[#E4E4E7]/60", badge: "text-[#18181B] bg-[#F4F4F5] border-[#E4E4E7]/60", hoverBorder: "hover:border-[#18181B]" },
   rose: { bg: "bg-danger", iconBg: "bg-danger-tint text-danger border-danger-border", badge: "text-danger bg-danger-tint border-danger-border", hoverBorder: "hover:border-danger" },
 };
 
@@ -188,14 +188,14 @@ export default function AdminDashboardPage() {
         <div className="relative z-10 flex flex-col h-full">
           <div className="flex items-center justify-between mb-2 shrink-0">
             <div className="flex items-center gap-2">
-              <Zap className="w-5 h-5 text-[#D4AF37] fill-[#D4AF37]/20" />
+              <Zap className="w-5 h-5 text-[#18181B] fill-[#18181B]/20" />
               <h2 className="text-xl sm:text-2xl font-black tracking-tight leading-none text-[#FFFFFF]">{triageTitle}</h2>
             </div>
             <span className="bg-danger-tint text-danger border border-danger-border px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest flex items-center gap-1.5">
               <ShieldAlert className="w-3 h-3" /> {filteredTasks.filter(t => t.urgent).length} Critical
             </span>
           </div>
-          <p className="text-xs font-medium text-[#C8DBF5] mb-6 max-w-sm shrink-0">High-priority bottlenecks requiring immediate attention.</p>
+          <p className="text-xs font-medium text-[#E4E4E7] mb-6 max-w-sm shrink-0">High-priority bottlenecks requiring immediate attention.</p>
           
           <div className="space-y-3 flex-1 overflow-y-auto dark-scrollbar pr-2">
             {filteredTasks.length > 0 ? (
@@ -214,7 +214,7 @@ export default function AdminDashboardPage() {
           </div>
 
           {filteredTasks.length > 0 && (
-            <button className="relative z-10 mt-6 shrink-0 w-full bg-gradient-to-r from-[#0A1931] via-[#0F52BA] to-[#1D63D2] text-white hover:brightness-110 py-4 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all flex items-center justify-center gap-2 shadow-xl border border-[#D4AF37]/50">
+            <button className="relative z-10 mt-6 shrink-0 w-full bg-gradient-to-r from-[#18181B] to-[#27272A] text-white hover:brightness-110 py-4 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all flex items-center justify-center gap-2 shadow-xl border border-[#18181B]/50">
               Process All Items <ChevronRight className="w-4 h-4" />
             </button>
           )}
@@ -244,9 +244,9 @@ export default function AdminDashboardPage() {
                 
                 {/* Timeline Icon */}
                 <div className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 shadow-sm border relative z-10 ${
-                  activity.status === "pending" ? "bg-[#FDF8E7] text-[#8C6713] border border-[#E6C762]/70" :
-                  activity.status === "success" ? "bg-[#E8F1FC] text-[#0F52BA] border border-[#93B8EF]/60" :
-                  "bg-[#E8F1FC] text-charcoal border-border"
+                  activity.status === "pending" ? "bg-[#F4F4F5] text-[#52525B] border border-[#E4E4E7]/70" :
+                  activity.status === "success" ? "bg-[#F4F4F5] text-[#18181B] border border-[#E4E4E7]/60" :
+                  "bg-[#F4F4F5] text-charcoal border-border"
                 }`}>
                   {activity.type === "finance" && <Wallet className="w-4 h-4" />}
                   {activity.type === "ops" && <Calendar className="w-4 h-4" />}
@@ -283,9 +283,9 @@ export default function AdminDashboardPage() {
 
 function ActionRow({ category, title, desc, urgent = false, onClick }: { category: string, title: string, desc: string, urgent?: boolean, onClick?: () => void }) {
   const badgeColors = 
-    category === "FINANCE" ? "bg-white/10 text-[#D4AF37] border-white/15" :
-    category === "COMMS" ? "bg-white/10 text-[#E8F1FC] border-white/15" :
-    category === "OPS" ? "bg-white/10 text-[#E8F1FC] border-white/15" :
+    category === "FINANCE" ? "bg-white/10 text-[#18181B] border-white/15" :
+    category === "COMMS" ? "bg-white/10 text-[#F4F4F5] border-white/15" :
+    category === "OPS" ? "bg-white/10 text-[#F4F4F5] border-white/15" :
     "bg-white/10 text-[#FFFFFF] border-white/15";
 
   const getIcon = () => {
@@ -301,8 +301,8 @@ function ActionRow({ category, title, desc, urgent = false, onClick }: { categor
         <div className={`w-2 h-2 rounded-full shrink-0 ${urgent ? "bg-danger animate-pulse" : "bg-white/20"}`}></div>
         
         <div className="min-w-0">
-          <h4 className="text-sm font-black text-[#FFFFFF] group-hover:text-[#D4AF37] transition-colors truncate">{title}</h4>
-          <p className="text-[10px] font-medium text-[#C8DBF5] mt-0.5 max-w-[220px] sm:max-w-md truncate">{desc}</p>
+          <h4 className="text-sm font-black text-[#FFFFFF] group-hover:text-[#18181B] transition-colors truncate">{title}</h4>
+          <p className="text-[10px] font-medium text-[#E4E4E7] mt-0.5 max-w-[220px] sm:max-w-md truncate">{desc}</p>
         </div>
       </div>
       

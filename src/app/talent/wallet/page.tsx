@@ -191,7 +191,7 @@ export default function TalentWallet() {
           ========================================= */}
       <motion.div variants={item} className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white/90 dark:bg-midnight/90 backdrop-blur-xl p-6 rounded-[2rem] border border-black/10 dark:border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none shrink-0">
         <div className="flex items-center gap-4">
-          <div className="w-12 h-12 bg-[#0A1931] border border-[#D4AF37]/40 rounded-[1.2rem] flex items-center justify-center text-[#D4AF37] shadow-lg shadow-black/20 shrink-0">
+          <div className="w-12 h-12 bg-[#18181B] border border-[#18181B]/40 rounded-[1.2rem] flex items-center justify-center text-[#18181B] shadow-lg shadow-black/20 shrink-0">
             <Wallet className="w-5 h-5" />
           </div>
           <div>
@@ -209,7 +209,7 @@ export default function TalentWallet() {
           </button>
           <button
             onClick={handleExportStatementPDF}
-            className="flex-1 sm:flex-initial px-4 py-3 rounded-xl bg-midnight dark:bg-white text-white dark:text-midnight text-[10px] font-black uppercase tracking-widest hover:bg-[#102A52] dark:hover:bg-brand dark:hover:text-midnight transition-all flex items-center justify-center gap-2 shadow-sm"
+            className="flex-1 sm:flex-initial px-4 py-3 rounded-xl bg-midnight dark:bg-white text-white dark:text-midnight text-[10px] font-black uppercase tracking-widest hover:bg-[#27272A] dark:hover:bg-brand dark:hover:text-midnight transition-all flex items-center justify-center gap-2 shadow-sm"
             title="Export Statement as PDF"
           >
             <FileText className="w-3.5 h-3.5 text-brand" />
@@ -241,9 +241,9 @@ export default function TalentWallet() {
 
         {/* Pending Clearance */}
         <div className="bg-white/90 dark:bg-midnight/90 backdrop-blur-xl p-6 rounded-[2rem] border border-black/10 dark:border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none relative overflow-hidden group hover:-translate-y-1 transition-transform cursor-default">
-          <div className="absolute -right-10 -top-10 w-32 h-32 rounded-full blur-3xl opacity-0 group-hover:opacity-10 transition-opacity duration-500 bg-[#E8F1FC]" />
+          <div className="absolute -right-10 -top-10 w-32 h-32 rounded-full blur-3xl opacity-0 group-hover:opacity-10 transition-opacity duration-500 bg-[#F4F4F5]" />
           <div className="flex justify-between items-start mb-4 relative z-10">
-            <div className="w-10 h-10 bg-[#E8F1FC] rounded-2xl flex items-center justify-center text-charcoal border border-border shadow-sm">
+            <div className="w-10 h-10 bg-[#F4F4F5] rounded-2xl flex items-center justify-center text-charcoal border border-border shadow-sm">
               <Clock className="w-4 h-4" />
             </div>
           </div>
@@ -257,9 +257,9 @@ export default function TalentWallet() {
 
         {/* Total Claimed */}
         <div className="bg-white/90 dark:bg-midnight/90 backdrop-blur-xl p-6 rounded-[2rem] border border-black/10 dark:border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none relative overflow-hidden group hover:-translate-y-1 transition-transform cursor-default">
-          <div className="absolute -right-10 -top-10 w-32 h-32 rounded-full blur-3xl opacity-0 group-hover:opacity-10 transition-opacity duration-500 bg-[#E8F1FC]" />
+          <div className="absolute -right-10 -top-10 w-32 h-32 rounded-full blur-3xl opacity-0 group-hover:opacity-10 transition-opacity duration-500 bg-[#F4F4F5]" />
           <div className="flex justify-between items-start mb-4 relative z-10">
-            <div className="w-10 h-10 bg-[#E8F1FC] rounded-2xl flex items-center justify-center text-charcoal border border-border shadow-sm">
+            <div className="w-10 h-10 bg-[#F4F4F5] rounded-2xl flex items-center justify-center text-charcoal border border-border shadow-sm">
               <ShieldCheck className="w-4 h-4" />
             </div>
           </div>
@@ -374,7 +374,7 @@ export default function TalentWallet() {
               </div>
 
               <div className="p-8 space-y-4">
-                <div className="flex items-start gap-3 bg-[#E8F1FC] border border-border p-4 rounded-xl">
+                <div className="flex items-start gap-3 bg-[#F4F4F5] border border-border p-4 rounded-xl">
                   <AlertTriangle className="w-5 h-5 text-brand shrink-0" />
                   <p className="text-xs font-bold text-charcoal leading-relaxed">
                     Please proceed to the ALM Agency Office (or the designated event venue) to physically collect your payout. 
@@ -395,7 +395,7 @@ export default function TalentWallet() {
                 <button 
                   onClick={handleConfirmReceipt}
                   disabled={isClaiming}
-                  className="flex-[2] bg-brand hover:bg-brand-hover text-white py-4 rounded-xl text-[10px] font-black uppercase tracking-widest active:scale-[0.98] transition-all shadow-lg shadow-emerald-600/30 disabled:opacity-50 flex items-center justify-center gap-2"
+                  className="flex-[2] bg-brand hover:bg-brand-hover text-white py-4 rounded-xl text-[10px] font-black uppercase tracking-widest active:scale-[0.98] transition-all shadow-lg shadow-black/10 disabled:opacity-50 flex items-center justify-center gap-2"
                 >
                   {isClaiming ? <Loader2 className="w-4 h-4 animate-spin" /> : "Confirm Receipt"}
                 </button>
@@ -414,14 +414,14 @@ export default function TalentWallet() {
 function StatusBadge({ status }: { status: string }) {
   if (status === "CLAIMED") {
     return (
-      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 text-[8px] font-black uppercase tracking-widest whitespace-nowrap">
+      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#F4F4F5] text-[#18181B] border border-[#E4E4E7] text-[8px] font-black uppercase tracking-widest whitespace-nowrap">
         <CheckCircle2 className="w-3 h-3" /> Received
       </span>
     );
   }
   if (status === "READY_TO_CLAIM") {
     return (
-      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#E8F1FC] text-[#0F52BA] border border-[#93B8EF]/60 text-[8px] font-black uppercase tracking-widest shadow-sm relative whitespace-nowrap">
+      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#F4F4F5] text-[#18181B] border border-[#E4E4E7]/60 text-[8px] font-black uppercase tracking-widest shadow-sm relative whitespace-nowrap">
         <span className="absolute -top-1 -right-1 w-2 h-2 bg-brand rounded-full animate-pulse border border-white dark:border-midnight"></span>
         <MapPin className="w-3 h-3" /> Ready for Pickup
       </span>
@@ -429,7 +429,7 @@ function StatusBadge({ status }: { status: string }) {
   }
   if (status === "PROCESSING") {
     return (
-      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#FDF8E7] text-[#8C6713] border border-[#E6C762]/70 text-[8px] font-black uppercase tracking-widest shadow-sm whitespace-nowrap">
+      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#F4F4F5] text-[#52525B] border border-[#E4E4E7]/70 text-[8px] font-black uppercase tracking-widest shadow-sm whitespace-nowrap">
         <Clock className="w-3 h-3" /> Processing
       </span>
     );

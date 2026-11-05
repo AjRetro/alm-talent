@@ -30,8 +30,8 @@ const item: Variants = {
 const COLOR_STYLES: Record<string, { orb: string; iconBg: string; pill: string }> = {
   blue: {
     orb: "bg-charcoal",
-    iconBg: "bg-[#E8F1FC] text-charcoal border-border dark:bg-charcoal/10 text-charcoal border-border",
-    pill: "text-charcoal bg-[#E8F1FC] border-border text-charcoal dark:bg-charcoal/10 border-border"
+    iconBg: "bg-[#F4F4F5] text-charcoal border-border dark:bg-charcoal/10 text-charcoal border-border",
+    pill: "text-charcoal bg-[#F4F4F5] border-border text-charcoal dark:bg-charcoal/10 border-border"
   },
   emerald: {
     orb: "bg-brand",
@@ -281,9 +281,9 @@ export default function TalentDashboard() {
                 
                 {/* Timeline Icon */}
                 <div className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 shadow-sm border relative z-10 ${
-                  activity.status === "pending" ? "bg-[#FDF8E7] text-[#8C6713] border border-[#E6C762]/70" :
-                  activity.status === "success" ? "bg-[#E8F1FC] text-[#0F52BA] border border-[#93B8EF]/60" :
-                  "bg-[#E8F1FC] text-charcoal border-border"
+                  activity.status === "pending" ? "bg-[#F4F4F5] text-[#52525B] border border-[#E4E4E7]/70" :
+                  activity.status === "success" ? "bg-[#F4F4F5] text-[#18181B] border border-[#E4E4E7]/60" :
+                  "bg-[#F4F4F5] text-charcoal border-border"
                 }`}>
                   {activity.type === "money" && <Wallet className="w-4 h-4" />}
                   {activity.type === "gig" && <CalendarRange className="w-4 h-4" />}
@@ -337,7 +337,7 @@ function ActionRow({
     category === "TO UPLOAD" || category === "REVISION" ? "bg-danger-tint text-danger border-danger-border" :
     category === "VENUE PICKUP" ? "bg-brand-tint text-brand border-brand-border" :
     category === "CHAT REQUEST" ? "bg-brand-tint text-brand border-brand-border" :
-    "bg-[#E8F1FC] text-charcoal border-border";
+    "bg-[#F4F4F5] text-charcoal border-border";
 
   const getIcon = () => {
     if (category === "TO UPLOAD") return <UploadCloud className="w-3 h-3" />;

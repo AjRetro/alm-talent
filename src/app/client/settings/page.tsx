@@ -184,7 +184,7 @@ export default function SettingsPage() {
                       required
                       value={currentPassword}
                       onChange={e => setCurrentPassword(e.target.value)}
-                      className="w-full min-h-[44px] bg-[#F0F5FC] border border-black/10 rounded-xl px-4 py-3 text-sm font-medium text-midnight focus:outline-none focus:border-midnight transition-colors shadow-inner" 
+                      className="w-full min-h-[44px] bg-[#FAFAFA] border border-black/10 rounded-xl px-4 py-3 text-sm font-medium text-midnight focus:outline-none focus:border-midnight transition-colors shadow-inner" 
                     />
                   </div>
                   <div className="space-y-1.5">
@@ -194,7 +194,7 @@ export default function SettingsPage() {
                       required
                       value={newPassword}
                       onChange={e => setNewPassword(e.target.value)}
-                      className="w-full min-h-[44px] bg-[#F0F5FC] border border-black/10 rounded-xl px-4 py-3 text-sm font-medium text-midnight focus:outline-none focus:border-midnight transition-colors shadow-inner" 
+                      className="w-full min-h-[44px] bg-[#FAFAFA] border border-black/10 rounded-xl px-4 py-3 text-sm font-medium text-midnight focus:outline-none focus:border-midnight transition-colors shadow-inner" 
                     />
                   </div>
                   <div className="space-y-1.5">
@@ -204,7 +204,7 @@ export default function SettingsPage() {
                       required
                       value={confirmPassword}
                       onChange={e => setConfirmPassword(e.target.value)}
-                      className="w-full min-h-[44px] bg-[#F0F5FC] border border-black/10 rounded-xl px-4 py-3 text-sm font-medium text-midnight focus:outline-none focus:border-midnight transition-colors shadow-inner" 
+                      className="w-full min-h-[44px] bg-[#FAFAFA] border border-black/10 rounded-xl px-4 py-3 text-sm font-medium text-midnight focus:outline-none focus:border-midnight transition-colors shadow-inner" 
                     />
                   </div>
                   

@@ -354,13 +354,13 @@ export default function ReportReviewerPage() {
         title="Report Reviewer"
         breadcrumb="Deliverables & QA"
         badge={
-          <span className="px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-[#E8F1FC] text-[#0F52BA] border border-[#93B8EF]/60">
+          <span className="px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-[#F4F4F5] text-[#18181B] border border-[#E4E4E7]/60">
             {deliverables.filter(d => d.status === "UNDER_REVIEW").length} Pending Review
           </span>
         }
         gradientFrom="from-charcoal"
         gradientTo="to-charcoal"
-        shadowColor="shadow-blue-500/20"
+        shadowColor="shadow-black/10"
         actionButtons={
           <button
             onClick={handleExportReports}
@@ -376,9 +376,9 @@ export default function ReportReviewerPage() {
       {/* Metric Cards */}
       <motion.div variants={item} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
         <div className="bg-white/90 dark:bg-midnight/60 backdrop-blur-xl p-5 sm:p-6 rounded-[1.5rem] sm:rounded-[2rem] border border-black/10 dark:border-white/5 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none relative overflow-hidden group hover:-translate-y-1 transition-transform cursor-default">
-          <div className="absolute -right-10 -top-10 w-32 h-32 rounded-full blur-3xl opacity-0 group-hover:opacity-20 transition-opacity duration-500 bg-[#E8F1FC]" />
+          <div className="absolute -right-10 -top-10 w-32 h-32 rounded-full blur-3xl opacity-0 group-hover:opacity-20 transition-opacity duration-500 bg-[#F4F4F5]" />
           <div className="flex justify-between items-start mb-4 relative z-10">
-            <div className="w-10 h-10 bg-[#E8F1FC] rounded-2xl flex items-center justify-center text-charcoal border border-border shadow-sm dark:shadow-none">
+            <div className="w-10 h-10 bg-[#F4F4F5] rounded-2xl flex items-center justify-center text-charcoal border border-border shadow-sm dark:shadow-none">
               <Clock className="w-4 h-4" />
             </div>
           </div>
@@ -393,7 +393,7 @@ export default function ReportReviewerPage() {
         <div className="bg-white/90 dark:bg-midnight/60 backdrop-blur-xl p-5 sm:p-6 rounded-[1.5rem] sm:rounded-[2rem] border border-black/10 dark:border-white/5 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none relative overflow-hidden group hover:-translate-y-1 transition-transform cursor-default">
           <div className="absolute -right-10 -top-10 w-32 h-32 rounded-full blur-3xl opacity-0 group-hover:opacity-20 transition-opacity duration-500 bg-brand/20" />
           <div className="flex justify-between items-start mb-4 relative z-10">
-            <div className="w-10 h-10 bg-blue-50 rounded-2xl flex items-center justify-center text-brand border border-blue-200 shadow-sm dark:shadow-none">
+            <div className="w-10 h-10 bg-[#F4F4F5] rounded-2xl flex items-center justify-center text-brand border border-[#E4E4E7] shadow-sm dark:shadow-none">
               <CheckCircle2 className="w-4 h-4" />
             </div>
           </div>
@@ -423,7 +423,7 @@ export default function ReportReviewerPage() {
         <div className="bg-white/90 dark:bg-midnight/60 backdrop-blur-xl p-5 sm:p-6 rounded-[1.5rem] sm:rounded-[2rem] border border-black/10 dark:border-white/5 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none relative overflow-hidden group hover:-translate-y-1 transition-transform cursor-default">
           <div className="absolute -right-10 -top-10 w-32 h-32 rounded-full blur-3xl opacity-0 group-hover:opacity-20 transition-opacity duration-500 bg-brand/20" />
           <div className="flex justify-between items-start mb-4 relative z-10">
-            <div className="w-10 h-10 bg-[#E8F1FC] rounded-2xl flex items-center justify-center text-charcoal border border-border shadow-sm dark:shadow-none">
+            <div className="w-10 h-10 bg-[#F4F4F5] rounded-2xl flex items-center justify-center text-charcoal border border-border shadow-sm dark:shadow-none">
               <Sparkles className="w-4 h-4" />
             </div>
           </div>
@@ -495,9 +495,9 @@ export default function ReportReviewerPage() {
                     </div>
                   </div>
                   <span className={`inline-flex px-2.5 py-1 rounded-full text-[8.5px] font-black uppercase tracking-widest border shrink-0 ${
-                    deliv.status === "VERIFIED" ? "bg-[#E8F1FC] text-[#0F52BA] border border-[#93B8EF]/60" :
-                    deliv.status === "UNDER_REVIEW" ? "bg-[#FDF8E7] text-[#8C6713] border border-[#E6C762]/70" :
-                    deliv.status === "REJECTED" ? "bg-rose-50 text-rose-700 border border-rose-200" :
+                    deliv.status === "VERIFIED" ? "bg-[#F4F4F5] text-[#18181B] border border-[#E4E4E7]/60" :
+                    deliv.status === "UNDER_REVIEW" ? "bg-[#F4F4F5] text-[#52525B] border border-[#E4E4E7]/70" :
+                    deliv.status === "REJECTED" ? "bg-[#F4F4F5] text-[#18181B] border border-[#E4E4E7]" :
                     "bg-black/5 text-carbon border-black/10"
                   }`}>
                     {formatEnum(deliv.status)}
@@ -535,10 +535,10 @@ export default function ReportReviewerPage() {
                         rel="noopener noreferrer"
                         className={`flex-1 inline-flex items-center justify-center gap-2 px-3 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all border shadow-sm ${
                           isGDrive 
-                            ? "bg-[#E8F1FC] hover:bg-[#D8E6F8] text-charcoal border-border"
+                            ? "bg-[#F4F4F5] hover:bg-[#F4F4F5] text-charcoal border-border"
                             : isDropbox
                             ? "bg-brand/10 hover:bg-brand/20 text-charcoal dark:text-brand border-brand/30"
-                            : "bg-[#E8F1FC] hover:bg-[#D8E6F8] text-charcoal border-border"
+                            : "bg-[#F4F4F5] hover:bg-[#F4F4F5] text-charcoal border-border"
                         }`}
                       >
                         {isGDrive ? (
@@ -604,7 +604,7 @@ export default function ReportReviewerPage() {
                     disabled={isProcessingAction || !deliv.attachments || deliv.attachments.length === 0}
                     className={`flex-1 min-h-[44px] py-2.5 px-3 rounded-xl border text-[9px] font-black uppercase tracking-widest transition-all flex items-center justify-center gap-1.5 disabled:opacity-40 active:scale-95 ${
                       deliv.isFeatured 
-                        ? "bg-brand text-white border-brand shadow-md shadow-blue-500/20" 
+                        ? "bg-brand text-white border-brand shadow-md shadow-black/10" 
                         : "bg-white dark:bg-midnight/40 text-midnight dark:text-white border-black/10 dark:border-white/10"
                     }`}
                   >
@@ -703,10 +703,10 @@ export default function ReportReviewerPage() {
                               rel="noopener noreferrer" 
                               className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[9px] font-black uppercase tracking-widest transition-all border shadow-sm truncate ${
                                 isGDrive
-                                  ? "bg-[#E8F1FC] hover:bg-[#D8E6F8] text-charcoal border-border dark:border-border"
+                                  ? "bg-[#F4F4F5] hover:bg-[#F4F4F5] text-charcoal border-border dark:border-border"
                                   : isDropbox
-                                  ? "bg-[#E8F1FC] hover:bg-[#D8E6F8]/60 text-charcoal dark:bg-[#E8F1FC] dark:text-brand border-border dark:border-border"
-                                  : "bg-[#E8F1FC] hover:bg-[#D8E6F8] text-charcoal border-border dark:border-border"
+                                  ? "bg-[#F4F4F5] hover:bg-[#F4F4F5]/60 text-charcoal dark:bg-[#F4F4F5] dark:text-brand border-border dark:border-border"
+                                  : "bg-[#F4F4F5] hover:bg-[#F4F4F5] text-charcoal border-border dark:border-border"
                               }`}
                             >
                               {isGDrive ? (
@@ -777,9 +777,9 @@ export default function ReportReviewerPage() {
                     <td className="px-4 py-4">
                       <div className="flex flex-col gap-1.5 items-start shrink-0 min-w-[150px]">
                         <span className={`inline-flex px-2.5 py-1 rounded-full text-[8.5px] font-black uppercase tracking-wider border shadow-xs whitespace-nowrap shrink-0 ${
-                          deliv.status === "VERIFIED" ? "bg-[#E8F1FC] text-[#0F52BA] border border-[#93B8EF]/60" :
-                          deliv.status === "UNDER_REVIEW" ? "bg-[#FDF8E7] text-[#8C6713] border border-[#E6C762]/70" :
-                          deliv.status === "REJECTED" ? "bg-rose-50 text-rose-700 border border-rose-200" :
+                          deliv.status === "VERIFIED" ? "bg-[#F4F4F5] text-[#18181B] border border-[#E4E4E7]/60" :
+                          deliv.status === "UNDER_REVIEW" ? "bg-[#F4F4F5] text-[#52525B] border border-[#E4E4E7]/70" :
+                          deliv.status === "REJECTED" ? "bg-[#F4F4F5] text-[#18181B] border border-[#E4E4E7]" :
                           "bg-black/5 text-carbon dark:text-white/60 border-black/10 dark:border-white/5"
                         }`}>
                           {formatEnum(deliv.status)}
@@ -803,7 +803,7 @@ export default function ReportReviewerPage() {
                           title={!deliv.attachments || deliv.attachments.length === 0 ? "Deliverable must have an uploaded image to feature on Visual Mastery" : "Toggle Showcase on Landing Page"}
                           className={`px-2 py-1.5 rounded-lg border text-[8.5px] font-black uppercase tracking-wider transition-all flex items-center gap-1 whitespace-nowrap shrink-0 disabled:opacity-40 disabled:cursor-not-allowed ${
                             deliv.isFeatured 
-                              ? "bg-brand text-white border-brand shadow-md shadow-blue-500/20" 
+                              ? "bg-brand text-white border-brand shadow-md shadow-black/10" 
                               : "bg-white hover:bg-black/5 text-midnight dark:text-white border-black/10 dark:border-white/10"
                           }`}
                         >
@@ -959,7 +959,7 @@ export default function ReportReviewerPage() {
                 <button 
                   onClick={handleRejectReport}
                   disabled={isProcessingAction || !feedbackText.trim()}
-                  className="flex-1 bg-danger text-white py-3.5 rounded-xl text-[10px] font-bold uppercase tracking-widest hover:bg-danger/90 active:scale-[0.98] transition-all shadow-lg shadow-rose-600/30 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                  className="flex-1 bg-danger text-white py-3.5 rounded-xl text-[10px] font-bold uppercase tracking-widest hover:bg-danger/90 active:scale-[0.98] transition-all shadow-lg shadow-black/10 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                 >
                   {isProcessingAction ? <Loader2 className="w-4 h-4 animate-spin" /> : "Reject & Request Revisions"}
                 </button>
@@ -987,12 +987,12 @@ export default function ReportReviewerPage() {
               animate={{ scale: 1, opacity: 1 }} 
               exit={{ scale: 0.95, opacity: 0 }}
               transition={{ type: "spring", damping: 25, stiffness: 300 }}
-              className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[calc(100vw-2rem)] sm:max-w-md bg-white dark:bg-midnight rounded-[1.5rem] sm:rounded-[2rem] shadow-[0_20px_60px_-15px_rgba(0,0,0,0.3)] z-50 flex flex-col overflow-hidden border border-[#C8DBF5]/60 dark:border-white/10"
+              className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[calc(100vw-2rem)] sm:max-w-md bg-white dark:bg-midnight rounded-[1.5rem] sm:rounded-[2rem] shadow-[0_20px_60px_-15px_rgba(0,0,0,0.3)] z-50 flex flex-col overflow-hidden border border-[#E4E4E7]/60 dark:border-white/10"
             >
-              <div className="p-6 sm:p-7 bg-gradient-to-r from-[#0A1931] to-[#102A52] border-b border-[#D4AF37]/30 flex justify-between items-start shrink-0 text-white">
+              <div className="p-6 sm:p-7 bg-gradient-to-r from-[#18181B] to-[#27272A] border-b border-[#18181B]/30 flex justify-between items-start shrink-0 text-white">
                 <div>
-                  <span className="bg-[#D4AF37]/20 text-[#D4AF37] border border-[#D4AF37]/40 px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest mb-2.5 inline-flex items-center gap-1.5 shadow-xs">
-                    <Sparkles className="w-3 h-3 text-[#D4AF37]" /> Visual Mastery Showcase
+                  <span className="bg-[#18181B]/20 text-[#18181B] border border-[#18181B]/40 px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest mb-2.5 inline-flex items-center gap-1.5 shadow-xs">
+                    <Sparkles className="w-3 h-3 text-[#18181B]" /> Visual Mastery Showcase
                   </span>
                   <h2 className="text-xl sm:text-2xl font-black text-white tracking-tight">Feature on Landing Page</h2>
                 </div>
@@ -1005,12 +1005,12 @@ export default function ReportReviewerPage() {
               </div>
 
               <div className="p-6 sm:p-7 space-y-4">
-                <p className="text-xs font-medium text-[#243B61] dark:text-white/70 leading-relaxed">
+                <p className="text-xs font-medium text-[#71717A] dark:text-white/70 leading-relaxed">
                   Highlight this verified deliverable on the public Visual Mastery Showcase. Enter a stat badge or headline label (e.g., &quot;12 Talents Deployed&quot;, &quot;VIP Gala Launch&quot;).
                 </p>
 
                 <div className="space-y-1.5">
-                  <label className="text-[9px] font-black uppercase tracking-widest text-[#0A1931] dark:text-white/60 block">
+                  <label className="text-[9px] font-black uppercase tracking-widest text-[#18181B] dark:text-white/60 block">
                     Showcase Badge / Subtitle
                   </label>
                   <input 
@@ -1018,22 +1018,22 @@ export default function ReportReviewerPage() {
                     value={featureHeadline} 
                     onChange={(e) => setFeatureHeadline(e.target.value)}
                     placeholder="e.g. 12 Talents Deployed"
-                    className="w-full bg-[#F0F5FC] dark:bg-white/5 border border-[#C8DBF5]/60 dark:border-white/10 rounded-xl px-4 py-3 text-xs font-medium text-[#0A1931] dark:text-white focus:outline-none focus:border-[#0F52BA] transition-colors"
+                    className="w-full bg-[#FAFAFA] dark:bg-white/5 border border-[#E4E4E7]/60 dark:border-white/10 rounded-xl px-4 py-3 text-xs font-medium text-[#18181B] dark:text-white focus:outline-none focus:border-[#18181B] transition-colors"
                   />
                 </div>
               </div>
 
-              <div className="p-5 sm:p-6 bg-black/[0.02] border-t border-[#C8DBF5]/60 dark:border-white/5 shrink-0 flex gap-3">
+              <div className="p-5 sm:p-6 bg-black/[0.02] border-t border-[#E4E4E7]/60 dark:border-white/5 shrink-0 flex gap-3">
                 <button 
                   onClick={() => setFeatureModalOpen(false)}
-                  className="flex-1 bg-white dark:bg-midnight/40 border border-[#C8DBF5]/60 dark:border-white/10 text-[#0A1931] dark:text-white py-3.5 rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-black/5 dark:hover:bg-white/5 transition-all shadow-xs cursor-pointer"
+                  className="flex-1 bg-white dark:bg-midnight/40 border border-[#E4E4E7]/60 dark:border-white/10 text-[#18181B] dark:text-white py-3.5 rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-black/5 dark:hover:bg-white/5 transition-all shadow-xs cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button 
                   onClick={handleConfirmFeature}
                   disabled={isProcessingAction}
-                  className="flex-1 bg-gradient-to-r from-[#0A1931] via-[#0F52BA] to-[#1D63D2] text-white py-3.5 rounded-xl text-[10px] font-bold uppercase tracking-widest hover:brightness-110 active:scale-[0.98] transition-all shadow-lg shadow-blue-900/30 disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer"
+                  className="flex-1 bg-gradient-to-r from-[#18181B] to-[#27272A] text-white py-3.5 rounded-xl text-[10px] font-bold uppercase tracking-widest hover:brightness-110 active:scale-[0.98] transition-all shadow-lg shadow-black/15 disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer"
                 >
                   {isProcessingAction ? <Loader2 className="w-4 h-4 animate-spin" /> : "Feature Deliverable"}
                 </button>
@@ -1139,7 +1139,7 @@ export default function ReportReviewerPage() {
                     onClick={() => setPreviewModal(prev => ({ ...prev, currentIndex: idx }))}
                     className={`w-12 h-12 rounded-xl overflow-hidden border-2 transition-all shrink-0 ${
                       idx === previewModal.currentIndex
-                        ? "border-brand scale-105 shadow-lg shadow-blue-500/30"
+                        ? "border-brand scale-105 shadow-lg shadow-black/10"
                         : "border-white/20 opacity-60 hover:opacity-100"
                     }`}
                   >

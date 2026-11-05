@@ -389,7 +389,7 @@ export function BookingIntakeCard({
       initial={{ opacity: 0, y: 15, scale: 0.98 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
       transition={{ type: "spring", stiffness: 350, damping: 26 }}
-      className="rounded-2xl sm:rounded-3xl p-4 sm:p-5 bg-white dark:bg-surface backdrop-blur-xl border-2 border-brand-border shadow-xl shadow-blue-500/5 space-y-3.5 max-w-full overflow-hidden"
+      className="rounded-2xl sm:rounded-3xl p-4 sm:p-5 bg-white dark:bg-surface backdrop-blur-xl border-2 border-brand-border shadow-xl shadow-black/5 space-y-3.5 max-w-full overflow-hidden"
     >
       {/* ── 0. STEP PROGRESS INDICATOR ──────────────────────────── */}
       <BookingStepProgress currentStep={1} />
@@ -458,8 +458,8 @@ export function BookingIntakeCard({
           <motion.div
             className={`h-full transition-all duration-300 rounded-full ${
               completedCount === 4
-                ? "bg-gradient-to-r from-blue-500 to-blue-600"
-                : "bg-gradient-to-r from-blue-500 to-blue-600"
+                ? "bg-gradient-to-r from-[#18181B] to-[#27272A]"
+                : "bg-gradient-to-r from-[#18181B] to-[#27272A]"
             }`}
             initial={{ width: 0 }}
             animate={{ width: `${progressPercent}%` }}
@@ -470,28 +470,28 @@ export function BookingIntakeCard({
         <div className="flex items-center gap-1.5 pt-0.5 flex-wrap">
           <span className={`px-2 py-0.5 rounded-md text-[8.5px] font-bold uppercase tracking-wider flex items-center gap-1 transition-colors ${
             hasEventName
-              ? "bg-[#E8F1FC] text-[#0F52BA] border border-[#93B8EF]/60 dark:bg-blue-950/40 dark:text-blue-300 dark:border-blue-800"
+              ? "bg-[#F4F4F5] text-[#18181B] border border-[#E4E4E7]/60 dark:bg-[#18181B] dark:text-[#A1A1AA] dark:border-[#27272A]"
               : "bg-black/5 dark:bg-white/5 text-carbon/40 dark:text-white/30"
           }`}>
             {hasEventName ? "✓ Event Name" : "○ Event Name"}
           </span>
           <span className={`px-2 py-0.5 rounded-md text-[8.5px] font-bold uppercase tracking-wider flex items-center gap-1 transition-colors ${
             hasDate
-              ? "bg-[#E8F1FC] text-[#0F52BA] border border-[#93B8EF]/60 dark:bg-blue-950/40 dark:text-blue-300 dark:border-blue-800"
+              ? "bg-[#F4F4F5] text-[#18181B] border border-[#E4E4E7]/60 dark:bg-[#18181B] dark:text-[#A1A1AA] dark:border-[#27272A]"
               : "bg-black/5 dark:bg-white/5 text-carbon/40 dark:text-white/30"
           }`}>
             {hasDate ? "✓ Date" : "○ Date"}
           </span>
           <span className={`px-2 py-0.5 rounded-md text-[8.5px] font-bold uppercase tracking-wider flex items-center gap-1 transition-colors ${
             hasTime
-              ? "bg-[#E8F1FC] text-[#0F52BA] border border-[#93B8EF]/60 dark:bg-blue-950/40 dark:text-blue-300 dark:border-blue-800"
+              ? "bg-[#F4F4F5] text-[#18181B] border border-[#E4E4E7]/60 dark:bg-[#18181B] dark:text-[#A1A1AA] dark:border-[#27272A]"
               : "bg-black/5 dark:bg-white/5 text-carbon/40 dark:text-white/30"
           }`}>
             {hasTime ? "✓ Time" : "○ Time"}
           </span>
           <span className={`px-2 py-0.5 rounded-md text-[8.5px] font-bold uppercase tracking-wider flex items-center gap-1 transition-colors ${
             hasLocation
-              ? "bg-[#E8F1FC] text-[#0F52BA] border border-[#93B8EF]/60 dark:bg-blue-950/40 dark:text-blue-300 dark:border-blue-800"
+              ? "bg-[#F4F4F5] text-[#18181B] border border-[#E4E4E7]/60 dark:bg-[#18181B] dark:text-[#A1A1AA] dark:border-[#27272A]"
               : "bg-black/5 dark:bg-white/5 text-carbon/40 dark:text-white/30"
           }`}>
             {hasLocation ? "✓ Venue" : "○ Venue"}
@@ -887,7 +887,7 @@ export function BookingIntakeCard({
             whileHover={{ scale: 1.01 }}
             whileTap={{ scale: 0.98 }}
             type="submit"
-            className="w-full py-3.5 rounded-xl bg-gradient-to-r from-[#0A1931] via-[#0F52BA] to-[#1D63D2] text-white border border-[#D4AF37]/50 shadow-[0_4px_16px_rgba(15,82,186,0.3)] hover:brightness-110 font-black uppercase tracking-widest text-[10px] transition-all flex items-center justify-center gap-2 cursor-pointer"
+            className="w-full py-3.5 rounded-xl bg-gradient-to-r from-[#18181B] to-[#27272A] text-white border border-[#18181B]/50 shadow-[0_4px_16px_rgba(24,24,27,0.18)] hover:brightness-110 font-black uppercase tracking-widest text-[10px] transition-all flex items-center justify-center gap-2 cursor-pointer"
           >
             <Sparkles className="w-3.5 h-3.5" />
             <span>Generate Booking Draft (Instant)</span>
@@ -895,7 +895,7 @@ export function BookingIntakeCard({
           </motion.button>
 
           <div className="flex items-center justify-center gap-1.5 text-[8.5px] font-bold text-carbon/60 dark:text-white/50 text-center">
-            <ShieldCheck className="w-3 h-3 text-[#D4AF37] shrink-0" />
+            <ShieldCheck className="w-3 h-3 text-[#18181B] shrink-0" />
             <span>Protected by ALM Escrow. 100% money-back booking guarantee.</span>
           </div>
         </div>

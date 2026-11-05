@@ -72,7 +72,7 @@ const DivGrid = ({
   cols = 30,
   cellSize = 56,
   borderColor = "#3f3f46",
-  fillColor = "rgba(14,165,233,0.3)",
+  fillColor = "rgba(24,24,27,0.15)",
   clickedCell = null,
   onCellClick = () => {},
   interactive = true,
