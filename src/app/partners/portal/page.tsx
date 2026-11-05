@@ -152,7 +152,7 @@ export default function PartnerPortalPage() {
 
   if (isLoading || status === "loading") {
     return (
-      <div className="min-h-screen bg-[#F8FAFC] flex items-center justify-center">
+      <div className="min-h-screen bg-[#F4EFE6] flex items-center justify-center">
         <div className="fixed inset-0 z-[-1]"><AnimatedBackground /></div>
         <Loader2 className="w-8 h-8 text-midnight dark:text-white animate-spin" />
       </div>
@@ -160,7 +160,7 @@ export default function PartnerPortalPage() {
   }
 
   return (
-    <div className="min-h-screen font-sans text-midnight bg-[#F8FAFC] flex flex-col relative z-0">
+    <div className="min-h-screen font-sans text-midnight bg-[#F4EFE6] flex flex-col relative z-0">
       <div className="fixed inset-0 z-[-1]"><AnimatedBackground /></div>
       <Navbar />
 

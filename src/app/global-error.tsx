@@ -23,8 +23,8 @@ export default function GlobalError({
         style={{
           margin: 0,
           padding: 0,
-          backgroundColor: "#09090b",
-          color: "#F8FBFF",
+          backgroundColor: "#1F2A44",
+          color: "#F4EFE6",
           fontFamily:
             '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
           minHeight: "100vh",
@@ -136,7 +136,7 @@ export default function GlobalError({
                 padding: "14px 20px",
                 borderRadius: "12px",
                 backgroundColor: "#ffffff",
-                color: "#09090b",
+                color: "#1F2A44",
                 fontWeight: 700,
                 fontSize: "11px",
                 textTransform: "uppercase",

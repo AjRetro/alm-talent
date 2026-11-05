@@ -887,7 +887,7 @@ export default function FloatingChat() {
                 <div
                   ref={scrollContainerRef}
                   onScroll={handleScroll}
-                  className="flex-1 min-h-0 overflow-y-auto p-4 sm:p-5 space-y-4 bg-[#F8FAFC] dark:bg-slate-900/70 overscroll-contain relative"
+                  className="flex-1 min-h-0 overflow-y-auto p-4 sm:p-5 space-y-4 bg-[#F4EFE6] dark:bg-slate-900/70 overscroll-contain relative"
                   style={{ WebkitOverflowScrolling: "touch" }}
                 >
                   {messages.map((msg) => {
@@ -1369,7 +1369,7 @@ export default function FloatingChat() {
 
             {/* --- MY TALENTS TAB --- */}
             {activeTab === "talents" && (
-              <div className="flex-1 min-h-0 bg-[#F8FAFC] dark:bg-slate-900/70 flex flex-col overflow-hidden">
+              <div className="flex-1 min-h-0 bg-[#F4EFE6] dark:bg-slate-900/70 flex flex-col overflow-hidden">
                 {!selectedRoomId ? (
                   <div className="p-4 sm:p-5 flex-1 min-h-0 overflow-y-auto no-scrollbar">
                     <div className="mb-4">
@@ -1456,7 +1456,7 @@ export default function FloatingChat() {
                     </div>
 
                     {/* Messages List */}
-                    <div className="flex-1 min-h-0 overflow-y-auto p-4 space-y-3 bg-[#F8FAFC] dark:bg-slate-900/70 overscroll-contain" style={{ WebkitOverflowScrolling: "touch" }}>
+                    <div className="flex-1 min-h-0 overflow-y-auto p-4 space-y-3 bg-[#F4EFE6] dark:bg-slate-900/70 overscroll-contain" style={{ WebkitOverflowScrolling: "touch" }}>
                       {selectedRoom?.messages.map((msg: any) => {
                         const isMe = msg.senderId === (session?.user as any)?.id;
                         return (

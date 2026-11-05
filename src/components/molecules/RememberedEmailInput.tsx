@@ -208,7 +208,7 @@ export default function RememberedEmailInput({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -6, scale: 0.98 }}
             transition={{ duration: 0.15, ease: "easeOut" }}
-            className="absolute left-0 right-0 top-[calc(100%+6px)] z-50 bg-white dark:bg-[#1C1B1A] backdrop-blur-xl border border-border rounded-2xl shadow-[0_16px_36px_-6px_rgba(20,20,19,0.12)] overflow-hidden py-1.5"
+            className="absolute left-0 right-0 top-[calc(100%+6px)] z-50 bg-white dark:bg-[#1F2A44] backdrop-blur-xl border border-border rounded-2xl shadow-[0_16px_36px_-6px_rgba(20,20,19,0.12)] overflow-hidden py-1.5"
           >
             <div className="px-3.5 py-1.5 flex items-center justify-between border-b border-border-muted mb-1">
               <span className="text-[9px] font-bold uppercase tracking-wider text-charcoal-muted flex items-center gap-1.5">

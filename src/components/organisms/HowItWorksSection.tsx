@@ -60,7 +60,7 @@ export default function HowItWorksSection() {
           <div className="flex items-center justify-center gap-1">
             {[1, 2, 3, 4, 5].map((star) => (
               <motion.div key={star} initial={{ opacity: 0, scale: 0 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: star * 0.1 }}>
-                <Star className="w-8 h-8 text-brand fill-brand drop-shadow-[0_0_8px_rgba(59,130,246,0.4)]" />
+                <Star className="w-8 h-8 text-[#C6A75E] fill-[#C6A75E] drop-shadow-[0_0_8px_rgba(198,167,94,0.4)]" />
               </motion.div>
             ))}
           </div>
@@ -74,7 +74,7 @@ export default function HowItWorksSection() {
   ];
 
   return (
-    <section className="relative z-20 py-24 lg:py-32 w-full overflow-hidden bg-[#0B1120] text-white">
+    <section className="relative z-20 py-24 lg:py-32 w-full overflow-hidden bg-[#1F2A44] text-white">
       
       {/* Background glow effects - Desktop full blur, Mobile lightweight radial shader */}
       <div className="hidden md:block pointer-events-none">
@@ -87,10 +87,10 @@ export default function HowItWorksSection() {
         
         <div className="mb-16 md:text-center">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-white/10 bg-white/5 backdrop-blur-md mb-6 shadow-sm">
-            <Calendar className="w-4 h-4 text-zinc-300" />
-            <span className="text-[10px] font-black uppercase tracking-widest text-white">The Process</span>
+            <Calendar className="w-4 h-4 text-[#C6A75E]" />
+            <span className="text-[10px] font-black uppercase tracking-widest text-[#E8DCC8]">The Process</span>
           </div>
-          <h2 className="text-3xl md:text-5xl font-black tracking-tighter text-white">How It Works.</h2>
+          <h2 className="text-3xl md:text-5xl font-black tracking-tighter text-white">How It <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#E8DCC8] via-[#FAF6F0] to-[#C6A75E]">Works.</span></h2>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24 items-start lg:items-center">

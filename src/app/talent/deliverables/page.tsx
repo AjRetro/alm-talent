@@ -433,7 +433,7 @@ export default function TalentDeliverables() {
             <motion.div 
               initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
               onClick={() => setIsSubmitModalOpen(false)}
-              className="fixed inset-0 bg-midnight/60 dark:bg-[#0a0a0a]/80 backdrop-blur-md z-50 rounded-3xl"
+              className="fixed inset-0 bg-midnight/60 dark:bg-[#1F2A44]/80 backdrop-blur-md z-50 rounded-3xl"
             />
             <motion.div 
               initial={{ x: "100%", opacity: 0 }} animate={{ x: 0, opacity: 1 }} exit={{ x: "100%", opacity: 0 }}

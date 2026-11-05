@@ -57,12 +57,12 @@ export default function HallOfFameSection() {
   };
 
   return (
-    <section className="bg-[#0B1120] text-white py-24 lg:py-32 relative overflow-hidden w-full z-10 shadow-[0_-20px_40px_rgba(0,0,0,0.2)]">
+    <section className="bg-[#1F2A44] text-white py-24 lg:py-32 relative overflow-hidden w-full z-10 shadow-[0_-20px_40px_rgba(0,0,0,0.2)]">
       
       {/* DESKTOP BLUR GLOW (100% Intact on Desktop) */}
       <div className="hidden md:block pointer-events-none">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[800px] bg-brand/10 rounded-full blur-[150px] mix-blend-screen"></div>
-        <div className="absolute bottom-0 right-0 w-[600px] h-[600px] bg-brand/10 rounded-full blur-[150px] mix-blend-screen"></div>
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[800px] bg-[#C6A75E]/10 rounded-full blur-[150px] mix-blend-screen"></div>
+        <div className="absolute bottom-0 right-0 w-[600px] h-[600px] bg-[#C6A75E]/10 rounded-full blur-[150px] mix-blend-screen"></div>
       </div>
       {/* MOBILE ZERO-LAG RADIAL SHADER */}
       <div className="md:hidden absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_50%_10%,rgba(37,99,235,0.08)_0%,transparent_60%)]"></div>
@@ -77,12 +77,12 @@ export default function HallOfFameSection() {
         >
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-white/10 bg-white/5 backdrop-blur-md mb-6 shadow-lg">
             <Trophy className="w-4 h-4 text-brand drop-shadow-[0_0_10px_rgba(59,130,246,0.5)]" />
-            <span className="text-[10px] font-black uppercase tracking-widest text-white">The Apex Tier</span>
+            <span className="text-[10px] font-black uppercase tracking-widest text-[#E8DCC8]">The Apex Tier</span>
           </div>
           <h2 className="text-4xl sm:text-5xl lg:text-7xl font-black tracking-tighter leading-none mb-6 uppercase drop-shadow-[0_0_40px_rgba(251,191,36,0.2)]">
-            Hall of <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-sky-300 to-blue-200">Fame.</span>
+            Hall of <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#E8DCC8] via-[#FAF6F0] to-[#C6A75E]">Fame.</span>
           </h2>
-          <p className="text-[#94A3B8] max-w-xl mx-auto font-medium text-sm sm:text-base">
+          <p className="text-[#D8C7AE] max-w-xl mx-auto font-medium text-sm sm:text-base">
             The definitive ranking of our most requested, highest-rated, and flawlessly executed event professionals.
           </p>
         </motion.div>
@@ -96,7 +96,7 @@ export default function HallOfFameSection() {
                 onClick={() => setActiveCategory(cat)}
                 className={`px-4 sm:px-6 py-2.5 text-[10px] sm:text-xs font-black uppercase tracking-widest rounded-full transition-all duration-300 shrink-0 snap-center min-h-[40px] ${
                   activeCategory === cat 
-                    ? "bg-white text-midnight shadow-[0_0_20px_rgba(255,255,255,0.4)] scale-105 ring-2 ring-blue-500/50" 
+                    ? "bg-[#C6A75E] text-[#1F2A44] shadow-[0_0_20px_rgba(198,167,94,0.4)] scale-105 ring-2 ring-[#C6A75E]/50" 
                     : "bg-white/5 text-white/50 hover:bg-white/10 hover:text-white border border-white/5"
                 }`}
               >

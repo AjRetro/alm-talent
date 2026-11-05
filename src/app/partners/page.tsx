@@ -270,7 +270,7 @@ export default function PartnershipPage() {
   const hasChannel = partnership?.status === "UNDER_REVIEW" || partnership?.status === "ACCEPTED";
 
   return (
-    <div className="min-h-screen font-sans text-midnight bg-[#F8FAFC] flex flex-col relative z-0">
+    <div className="min-h-screen font-sans text-midnight bg-[#F4EFE6] flex flex-col relative z-0">
       <div className="fixed inset-0 z-[-1]"><AnimatedBackground /></div>
       <Navbar />
 
