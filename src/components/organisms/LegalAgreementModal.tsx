@@ -56,13 +56,13 @@ export default function LegalAgreementModal({
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.95, y: 15 }}
         transition={{ duration: 0.25, ease: "easeOut" }}
-        className="relative z-10 w-full max-w-2xl bg-white dark:bg-slate-900 border border-black/10 dark:border-white/10 rounded-[2rem] shadow-2xl flex flex-col max-h-[88vh] overflow-hidden"
+        className="relative z-10 w-full max-w-2xl bg-white dark:bg-[#060F1E] border border-black/10 dark:border-white/10 rounded-[2rem] shadow-2xl flex flex-col max-h-[88vh] overflow-hidden"
       >
         {/* Header */}
         <div className="shrink-0 p-5 sm:p-6 border-b border-black/5 dark:border-white/10 bg-frost/50 dark:bg-white/[0.02]">
           <div className="flex items-center justify-between gap-4 mb-4">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-2xl bg-blue-50 text-blue-700 flex items-center justify-center border border-blue-200 dark:bg-blue-950/50 dark:text-blue-300 dark:border-blue-900/50">
+              <div className="w-10 h-10 rounded-2xl bg-[#E8F1FC] text-[#0F52BA] flex items-center justify-center border border-[#93B8EF]/60 dark:bg-blue-950/50 dark:text-blue-300 dark:border-blue-900/50">
                 <ShieldCheck size={20} />
               </div>
               <div>
@@ -128,7 +128,7 @@ export default function LegalAgreementModal({
           {/* TAB 1: TERMS OF SERVICE */}
           {activeTab === "terms" && (
             <div className="space-y-6">
-              <div className="p-4 rounded-2xl bg-blue-50/60 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-900/50 text-xs text-slate-800 dark:text-slate-200">
+              <div className="p-4 rounded-2xl bg-blue-50/60 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-900/50 text-xs text-[#0A1931] dark:text-[#E8F1FC]">
                 <span className="font-bold">Effective Date:</span> {new Date().toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })} · Document ID: ALM-TOS-2026
               </div>
 
@@ -187,7 +187,7 @@ export default function LegalAgreementModal({
           {/* TAB 2: PRIVACY POLICY */}
           {activeTab === "privacy" && (
             <div className="space-y-6">
-              <div className="p-4 rounded-2xl bg-slate-100 border border-border text-xs text-charcoal flex items-start gap-2.5">
+              <div className="p-4 rounded-2xl bg-[#E8F1FC] border border-border text-xs text-charcoal flex items-start gap-2.5">
                 <ShieldCheck size={16} className="shrink-0 mt-0.5 text-charcoal" />
                 <span>
                   <strong>Data Privacy Act of 2012 (RA 10173):</strong> ALM Agency complies fully with Philippine and international privacy laws regarding the protection and handling of your personal information.
@@ -245,7 +245,7 @@ export default function LegalAgreementModal({
           {/* TAB 3: BOOKING & ESCROW DISCLOSURE */}
           {activeTab === "disclosure" && (
             <div className="space-y-6">
-              <div className="p-4 rounded-2xl bg-blue-50/60 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-900/50 text-xs text-slate-800 dark:text-slate-200 flex items-start gap-2.5">
+              <div className="p-4 rounded-2xl bg-blue-50/60 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-900/50 text-xs text-[#0A1931] dark:text-[#E8F1FC] flex items-start gap-2.5">
                 <AlertCircle size={16} className="shrink-0 mt-0.5 text-brand" />
                 <span>
                   <strong>Important Booking Disclosure:</strong> Please review payment milestones and cancellation fee tiers before confirming talent reservations.

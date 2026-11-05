@@ -335,7 +335,7 @@ export default function ReportReviewerPage() {
         title="Report Reviewer"
         breadcrumb="Deliverables & QA"
         badge={
-          <span className="px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-blue-50 text-blue-700 border border-blue-200">
+          <span className="px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-[#E8F1FC] text-[#0F52BA] border border-[#93B8EF]/60">
             {deliverables.filter(d => d.status === "UNDER_REVIEW").length} Pending Review
           </span>
         }
@@ -357,9 +357,9 @@ export default function ReportReviewerPage() {
       {/* Metric Cards */}
       <motion.div variants={item} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
         <div className="bg-white/90 dark:bg-midnight/60 backdrop-blur-xl p-5 sm:p-6 rounded-[1.5rem] sm:rounded-[2rem] border border-black/10 dark:border-white/5 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none relative overflow-hidden group hover:-translate-y-1 transition-transform cursor-default">
-          <div className="absolute -right-10 -top-10 w-32 h-32 rounded-full blur-3xl opacity-0 group-hover:opacity-20 transition-opacity duration-500 bg-slate-100" />
+          <div className="absolute -right-10 -top-10 w-32 h-32 rounded-full blur-3xl opacity-0 group-hover:opacity-20 transition-opacity duration-500 bg-[#E8F1FC]" />
           <div className="flex justify-between items-start mb-4 relative z-10">
-            <div className="w-10 h-10 bg-slate-100 rounded-2xl flex items-center justify-center text-charcoal border border-border shadow-sm dark:shadow-none">
+            <div className="w-10 h-10 bg-[#E8F1FC] rounded-2xl flex items-center justify-center text-charcoal border border-border shadow-sm dark:shadow-none">
               <Clock className="w-4 h-4" />
             </div>
           </div>
@@ -404,7 +404,7 @@ export default function ReportReviewerPage() {
         <div className="bg-white/90 dark:bg-midnight/60 backdrop-blur-xl p-5 sm:p-6 rounded-[1.5rem] sm:rounded-[2rem] border border-black/10 dark:border-white/5 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none relative overflow-hidden group hover:-translate-y-1 transition-transform cursor-default">
           <div className="absolute -right-10 -top-10 w-32 h-32 rounded-full blur-3xl opacity-0 group-hover:opacity-20 transition-opacity duration-500 bg-brand/20" />
           <div className="flex justify-between items-start mb-4 relative z-10">
-            <div className="w-10 h-10 bg-slate-100 rounded-2xl flex items-center justify-center text-charcoal border border-border shadow-sm dark:shadow-none">
+            <div className="w-10 h-10 bg-[#E8F1FC] rounded-2xl flex items-center justify-center text-charcoal border border-border shadow-sm dark:shadow-none">
               <Sparkles className="w-4 h-4" />
             </div>
           </div>
@@ -476,9 +476,9 @@ export default function ReportReviewerPage() {
                     </div>
                   </div>
                   <span className={`inline-flex px-2.5 py-1 rounded-full text-[8.5px] font-black uppercase tracking-widest border shrink-0 ${
-                    deliv.status === "VERIFIED" ? "bg-blue-50 text-blue-700 border border-blue-200" :
-                    deliv.status === "UNDER_REVIEW" ? "bg-slate-100 text-charcoal border-border" :
-                    deliv.status === "REJECTED" ? "bg-danger-tint text-danger border border-danger-border" :
+                    deliv.status === "VERIFIED" ? "bg-[#E8F1FC] text-[#0F52BA] border border-[#93B8EF]/60" :
+                    deliv.status === "UNDER_REVIEW" ? "bg-[#FDF8E7] text-[#8C6713] border border-[#E6C762]/70" :
+                    deliv.status === "REJECTED" ? "bg-rose-50 text-rose-700 border border-rose-200" :
                     "bg-black/5 text-carbon border-black/10"
                   }`}>
                     {formatEnum(deliv.status)}
@@ -516,10 +516,10 @@ export default function ReportReviewerPage() {
                         rel="noopener noreferrer"
                         className={`flex-1 inline-flex items-center justify-center gap-2 px-3 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all border shadow-sm ${
                           isGDrive 
-                            ? "bg-slate-100 hover:bg-slate-200 text-charcoal border-border"
+                            ? "bg-[#E8F1FC] hover:bg-[#D8E6F8] text-charcoal border-border"
                             : isDropbox
                             ? "bg-brand/10 hover:bg-brand/20 text-charcoal dark:text-brand border-brand/30"
-                            : "bg-slate-100 hover:bg-slate-200 text-charcoal border-border"
+                            : "bg-[#E8F1FC] hover:bg-[#D8E6F8] text-charcoal border-border"
                         }`}
                       >
                         {isGDrive ? (
@@ -684,10 +684,10 @@ export default function ReportReviewerPage() {
                               rel="noopener noreferrer" 
                               className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[9px] font-black uppercase tracking-widest transition-all border shadow-sm truncate ${
                                 isGDrive
-                                  ? "bg-slate-100 hover:bg-slate-200 text-charcoal border-border dark:border-border"
+                                  ? "bg-[#E8F1FC] hover:bg-[#D8E6F8] text-charcoal border-border dark:border-border"
                                   : isDropbox
-                                  ? "bg-slate-100 hover:bg-slate-200/60 text-charcoal dark:bg-slate-100 dark:text-brand border-border dark:border-border"
-                                  : "bg-slate-100 hover:bg-slate-200 text-charcoal border-border dark:border-border"
+                                  ? "bg-[#E8F1FC] hover:bg-[#D8E6F8]/60 text-charcoal dark:bg-[#E8F1FC] dark:text-brand border-border dark:border-border"
+                                  : "bg-[#E8F1FC] hover:bg-[#D8E6F8] text-charcoal border-border dark:border-border"
                               }`}
                             >
                               {isGDrive ? (
@@ -758,9 +758,9 @@ export default function ReportReviewerPage() {
                     <td className="px-4 py-4">
                       <div className="flex flex-col gap-1.5 items-start shrink-0 min-w-[150px]">
                         <span className={`inline-flex px-2.5 py-1 rounded-full text-[8.5px] font-black uppercase tracking-wider border shadow-xs whitespace-nowrap shrink-0 ${
-                          deliv.status === "VERIFIED" ? "bg-brand-tint text-brand border border-brand-border" :
-                          deliv.status === "UNDER_REVIEW" ? "bg-slate-100 text-charcoal border border-border" :
-                          deliv.status === "REJECTED" ? "bg-danger-tint text-danger border border-danger-border" :
+                          deliv.status === "VERIFIED" ? "bg-[#E8F1FC] text-[#0F52BA] border border-[#93B8EF]/60" :
+                          deliv.status === "UNDER_REVIEW" ? "bg-[#FDF8E7] text-[#8C6713] border border-[#E6C762]/70" :
+                          deliv.status === "REJECTED" ? "bg-rose-50 text-rose-700 border border-rose-200" :
                           "bg-black/5 text-carbon dark:text-white/60 border-black/10 dark:border-white/5"
                         }`}>
                           {formatEnum(deliv.status)}

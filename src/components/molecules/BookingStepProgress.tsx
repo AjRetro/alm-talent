@@ -16,10 +16,10 @@ export function BookingStepProgress({ currentStep, className = "" }: BookingStep
   ];
 
   return (
-    <div className={`w-full py-1.5 px-2 bg-slate-100 dark:bg-white/[0.03] rounded-2xl border border-border/50 dark:border-white/10 ${className}`}>
+    <div className={`w-full py-1.5 px-2 bg-[#E8F1FC] dark:bg-white/[0.03] rounded-2xl border border-border/50 dark:border-white/10 ${className}`}>
       <div className="flex items-center justify-between relative">
         {/* Connecting Line */}
-        <div className="absolute left-6 right-6 top-3.5 -translate-y-1/2 h-[2px] bg-slate-100/60 dark:bg-white/10 z-0">
+        <div className="absolute left-6 right-6 top-3.5 -translate-y-1/2 h-[2px] bg-[#E8F1FC]/60 dark:bg-white/10 z-0">
           <div
             className="h-full bg-brand transition-all duration-500 ease-out"
             style={{

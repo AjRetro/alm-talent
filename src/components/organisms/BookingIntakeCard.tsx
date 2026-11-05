@@ -470,28 +470,28 @@ export function BookingIntakeCard({
         <div className="flex items-center gap-1.5 pt-0.5 flex-wrap">
           <span className={`px-2 py-0.5 rounded-md text-[8.5px] font-bold uppercase tracking-wider flex items-center gap-1 transition-colors ${
             hasEventName
-              ? "bg-blue-50 text-blue-700 border border-blue-200 dark:bg-blue-950/40 dark:text-blue-300 dark:border-blue-800"
+              ? "bg-[#E8F1FC] text-[#0F52BA] border border-[#93B8EF]/60 dark:bg-blue-950/40 dark:text-blue-300 dark:border-blue-800"
               : "bg-black/5 dark:bg-white/5 text-carbon/40 dark:text-white/30"
           }`}>
             {hasEventName ? "✓ Event Name" : "○ Event Name"}
           </span>
           <span className={`px-2 py-0.5 rounded-md text-[8.5px] font-bold uppercase tracking-wider flex items-center gap-1 transition-colors ${
             hasDate
-              ? "bg-blue-50 text-blue-700 border border-blue-200 dark:bg-blue-950/40 dark:text-blue-300 dark:border-blue-800"
+              ? "bg-[#E8F1FC] text-[#0F52BA] border border-[#93B8EF]/60 dark:bg-blue-950/40 dark:text-blue-300 dark:border-blue-800"
               : "bg-black/5 dark:bg-white/5 text-carbon/40 dark:text-white/30"
           }`}>
             {hasDate ? "✓ Date" : "○ Date"}
           </span>
           <span className={`px-2 py-0.5 rounded-md text-[8.5px] font-bold uppercase tracking-wider flex items-center gap-1 transition-colors ${
             hasTime
-              ? "bg-blue-50 text-blue-700 border border-blue-200 dark:bg-blue-950/40 dark:text-blue-300 dark:border-blue-800"
+              ? "bg-[#E8F1FC] text-[#0F52BA] border border-[#93B8EF]/60 dark:bg-blue-950/40 dark:text-blue-300 dark:border-blue-800"
               : "bg-black/5 dark:bg-white/5 text-carbon/40 dark:text-white/30"
           }`}>
             {hasTime ? "✓ Time" : "○ Time"}
           </span>
           <span className={`px-2 py-0.5 rounded-md text-[8.5px] font-bold uppercase tracking-wider flex items-center gap-1 transition-colors ${
             hasLocation
-              ? "bg-blue-50 text-blue-700 border border-blue-200 dark:bg-blue-950/40 dark:text-blue-300 dark:border-blue-800"
+              ? "bg-[#E8F1FC] text-[#0F52BA] border border-[#93B8EF]/60 dark:bg-blue-950/40 dark:text-blue-300 dark:border-blue-800"
               : "bg-black/5 dark:bg-white/5 text-carbon/40 dark:text-white/30"
           }`}>
             {hasLocation ? "✓ Venue" : "○ Venue"}
@@ -887,7 +887,7 @@ export function BookingIntakeCard({
             whileHover={{ scale: 1.01 }}
             whileTap={{ scale: 0.98 }}
             type="submit"
-            className="w-full py-3 rounded-xl bg-brand hover:bg-brand-hover text-white shadow-md font-black uppercase tracking-widest text-[10px] shadow-lg shadow-blue-500/20/25 hover:shadow-xl transition-all flex items-center justify-center gap-2 cursor-pointer"
+            className="w-full py-3.5 rounded-xl bg-gradient-to-r from-[#0A1931] via-[#0F52BA] to-[#1D63D2] text-white border border-[#D4AF37]/50 shadow-[0_4px_16px_rgba(15,82,186,0.3)] hover:brightness-110 font-black uppercase tracking-widest text-[10px] transition-all flex items-center justify-center gap-2 cursor-pointer"
           >
             <Sparkles className="w-3.5 h-3.5" />
             <span>Generate Booking Draft (Instant)</span>
@@ -895,7 +895,7 @@ export function BookingIntakeCard({
           </motion.button>
 
           <div className="flex items-center justify-center gap-1.5 text-[8.5px] font-bold text-carbon/60 dark:text-white/50 text-center">
-            <ShieldCheck className="w-3 h-3 text-brand shrink-0" />
+            <ShieldCheck className="w-3 h-3 text-[#D4AF37] shrink-0" />
             <span>Protected by ALM Escrow. 100% money-back booking guarantee.</span>
           </div>
         </div>

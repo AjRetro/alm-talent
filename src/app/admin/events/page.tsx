@@ -483,7 +483,7 @@ export default function MasterCalendarPage() {
             {selectedDay ? `${monthName.substring(0, 3)} ${selectedDay}, ${year}` : "Select a Date"}
           </h2>
         </div>
-        <span className="px-2.5 py-1 rounded-full text-[9px] font-black uppercase tracking-wider bg-blue-50 text-blue-700 border border-blue-200">
+        <span className="px-2.5 py-1 rounded-full text-[9px] font-black uppercase tracking-wider bg-[#E8F1FC] text-[#0F52BA] border border-[#93B8EF]/60">
           {selectedDay && eventsByDay[selectedDay.toString()] ? `${eventsByDay[selectedDay.toString()].length} ${eventsByDay[selectedDay.toString()].length === 1 ? 'Event' : 'Events'}` : '0 Events'}
         </span>
       </div>
@@ -499,12 +499,12 @@ export default function MasterCalendarPage() {
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2 mb-1 flex-wrap">
                       {evt.status === "action_needed" || evt.type === "bidding" || (evt.tags && evt.tags.some(t => t.type === "ROLE")) ? (
-                        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[8.5px] font-black uppercase tracking-wider bg-slate-50 text-charcoal border border-border shadow-sm animate-pulse">
-                          <span className="w-1.5 h-1.5 rounded-full bg-slate-100" />
+                        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[8.5px] font-black uppercase tracking-wider bg-[#FDF8E7] text-[#8C6713] border border-[#E6C762]/70 shadow-sm animate-pulse">
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37]" />
                           Finding {evt.tags?.filter(t => t.type === "ROLE").map(t => getRoleDisplayLabel(t.label)).join(", ") || "Talent"}
                         </span>
                       ) : (
-                        <span className="inline-flex px-2 py-0.5 rounded-md text-[8.5px] font-black uppercase tracking-wider bg-blue-50 text-blue-700 border border-blue-200">
+                        <span className="inline-flex px-2 py-0.5 rounded-md text-[8.5px] font-black uppercase tracking-wider bg-[#E8F1FC] text-[#0F52BA] border border-[#93B8EF]/60">
                           Confirmed
                         </span>
                       )}
@@ -518,7 +518,7 @@ export default function MasterCalendarPage() {
                   </div>
                   {isOwnerOrAdmin && (
                     <div className="flex items-center gap-1.5 shrink-0">
-                      <button onClick={() => handleEditEvent(evt)} aria-label="Edit event" className="p-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-900 hover:text-white border border-slate-200 transition-colors">
+                      <button onClick={() => handleEditEvent(evt)} aria-label="Edit event" className="p-2 rounded-xl bg-[#E8F1FC] text-[#0A1931] hover:bg-[#0A1931] hover:text-white border border-[#C8DBF5]/60 transition-colors">
                         <Pencil className="w-3.5 h-3.5" />
                       </button>
                       <button onClick={() => handleDeleteEvent(evt.id, evt.title)} aria-label="Delete event" className="p-2 rounded-xl bg-danger-tint text-danger hover:bg-danger hover:text-white border border-danger-border transition-colors">
@@ -581,7 +581,7 @@ export default function MasterCalendarPage() {
         title="Master Calendar"
         breadcrumb="Operations"
         badge={
-          <span className="px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-blue-50 text-blue-700 border border-blue-200">
+          <span className="px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-[#E8F1FC] text-[#0F52BA] border border-[#93B8EF]/60">
             {dbEvents.length} Events
           </span>
         }
@@ -683,7 +683,7 @@ export default function MasterCalendarPage() {
                   <span className="w-2 h-2 rounded-full bg-brand shadow-sm" /> Confirmed
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-slate-100 shadow-sm" /> Bidding
+                  <span className="w-2 h-2 rounded-full bg-[#E8F1FC] shadow-sm" /> Bidding
                 </span>
               </div>
               <span className="text-[8.5px] uppercase font-black tracking-wider text-carbon/40 dark:text-white/40 sm:hidden">
@@ -746,7 +746,7 @@ export default function MasterCalendarPage() {
                               ? "bg-white"
                               : evt.status === "confirmed"
                                 ? "bg-brand"
-                                : "bg-slate-100"
+                                : "bg-[#E8F1FC]"
                             }`}
                         />
                       ))}
@@ -763,10 +763,10 @@ export default function MasterCalendarPage() {
                     <div className="hidden md:flex flex-col gap-1 w-full mt-2">
                       {hasEvents.slice(0, 3).map((evt, i) => (
                         <div key={i} className={`flex items-center gap-1.5 text-[8.5px] font-bold truncate px-2 py-1 rounded-md border ${isSelected ? "bg-white/20 text-white border-transparent" :
-                            evt.status === "confirmed" ? "bg-brand-tint text-brand border-brand-border" :
-                              "bg-slate-100 text-charcoal border-border"
+                            evt.status === "confirmed" ? "bg-[#E8F1FC] text-[#0F52BA] border-[#93B8EF]/60" :
+                              "bg-[#FDF8E7] text-[#8C6713] border-[#E6C762]/70"
                           }`}>
-                          <div className={`w-1.5 h-1.5 rounded-full shrink-0 ${isSelected ? "bg-white" : evt.status === "confirmed" ? "bg-brand" : "bg-slate-100"
+                          <div className={`w-1.5 h-1.5 rounded-full shrink-0 ${isSelected ? "bg-white" : evt.status === "confirmed" ? "bg-[#0F52BA]" : "bg-[#D4AF37]"
                             }`} />
                           <span className="truncate">{evt.time} - {evt.title}</span>
                         </div>
@@ -823,7 +823,7 @@ export default function MasterCalendarPage() {
             >
               <div className="p-8 bg-gradient-to-br from-black/[0.02] to-white border-b border-black/10 dark:border-white/5 flex justify-between items-start shrink-0">
                 <div>
-                  <span className={`${editingEventId ? 'bg-slate-100 text-charcoal border-border' : 'bg-brand-tint text-brand border-brand-border'} px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest mb-3 inline-flex items-center gap-1.5 border shadow-sm dark:shadow-none`}>
+                  <span className={`${editingEventId ? 'bg-[#E8F1FC] text-charcoal border-border' : 'bg-brand-tint text-brand border-brand-border'} px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest mb-3 inline-flex items-center gap-1.5 border shadow-sm dark:shadow-none`}>
                     {editingEventId ? <Pencil className="w-3 h-3" /> : <Sparkles className="w-3 h-3" />}
                     {editingEventId ? "Event Editor" : "Event Creator"}
                   </span>
@@ -890,7 +890,7 @@ export default function MasterCalendarPage() {
                         <div key={tag.id} className="relative group inline-block">
                           <motion.span
                             initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.8 }}
-                            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[10px] font-black uppercase tracking-widest shadow-sm dark:shadow-none border cursor-pointer ${tag.type === "role" ? "bg-slate-100 text-charcoal border-border" : "bg-brand-tint text-brand border-brand-border"
+                            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[10px] font-black uppercase tracking-widest shadow-sm dark:shadow-none border cursor-pointer ${tag.type === "role" ? "bg-[#E8F1FC] text-charcoal border-border" : "bg-brand-tint text-brand border-brand-border"
                               }`}
                           >
                             {tag.type === "role" ? (
@@ -1069,7 +1069,7 @@ export default function MasterCalendarPage() {
                             <span className={`text-[8.5px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full ${
                               bid.status === "ACCEPTED" ? "bg-brand/10 text-brand border border-brand-border" :
                               bid.status === "REJECTED" ? "bg-danger-tint text-danger border border-danger-border" :
-                              "bg-slate-100 text-charcoal border border-border"
+                              "bg-[#E8F1FC] text-charcoal border border-border"
                             }`}>
                               {bid.status}
                             </span>

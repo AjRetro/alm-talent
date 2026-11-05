@@ -112,20 +112,20 @@ export default function Navbar() {
           
           <Link href="/" className="flex items-center gap-1.5 group">
             <div className="flex items-baseline gap-1.5 font-bold tracking-tighter text-midnight">
-              <span className="font-heading font-black text-xl tracking-tight text-[#1F2A44] group-hover:text-[#C6A75E] transition-colors">ALM</span>
-              <span className="text-[10px] uppercase tracking-[0.2em] text-[#435274] font-black group-hover:text-[#1F2A44] transition-colors hidden sm:block">Agency</span>
+              <span className="font-heading font-black text-xl tracking-tight text-[#0A1931] group-hover:text-[#D4AF37] transition-colors">ALM</span>
+              <span className="text-[10px] uppercase tracking-[0.2em] text-[#243B61] font-black group-hover:text-[#0A1931] transition-colors hidden sm:block">Agency</span>
             </div>
           </Link>
           
-          <nav className="hidden md:flex items-center gap-8 text-[10px] font-black uppercase tracking-widest text-[#435274]">
-            <Link href="/roster" className="hover:text-[#C6A75E] transition-colors">The Roster</Link>
-            <Link href="/partners" className="hover:text-[#C6A75E] transition-colors">Partnerships</Link>
+          <nav className="hidden md:flex items-center gap-8 text-[10px] font-black uppercase tracking-widest text-[#243B61]">
+            <Link href="/roster" className="hover:text-[#D4AF37] transition-colors">The Roster</Link>
+            <Link href="/partners" className="hover:text-[#D4AF37] transition-colors">Partnerships</Link>
           </nav>
 
           <div className="flex items-center gap-3">
             <div className="hidden sm:flex items-center gap-3">
               {!isClientLoggedIn ? (
-                <Link href="/client/auth" className="px-5 py-2 text-[10px] font-black uppercase tracking-widest rounded-full border-2 border-[#1F2A44] text-[#1F2A44] bg-[#FAF6F0] hover:bg-[#1F2A44] hover:text-[#E8DCC8] transition-all shadow-sm">
+                <Link href="/client/auth" className="px-5 py-2 text-[10px] font-black uppercase tracking-widest rounded-full border border-[#D4AF37]/50 text-[#0A1931] bg-white hover:bg-gradient-to-r hover:from-[#0A1931] hover:to-[#0F52BA] hover:text-white transition-all shadow-sm">
                   Log In
                 </Link>
               ) : (
@@ -137,7 +137,7 @@ export default function Navbar() {
                     <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-slate-800 to-midnight flex items-center justify-center text-white text-[10px] font-black uppercase tracking-wider group-hover:scale-105 transition-transform">
                       {user.initials}
                     </div>
-                    <ChevronDown className={`w-3.5 h-3.5 text-[#1F2A44] transition-transform duration-300 ${isProfileOpen ? "rotate-180" : ""}`} />
+                    <ChevronDown className={`w-3.5 h-3.5 text-[#0A1931] transition-transform duration-300 ${isProfileOpen ? "rotate-180" : ""}`} />
                   </button>
                   
                   <AnimatePresence>
@@ -149,7 +149,7 @@ export default function Navbar() {
                         transition={{ duration: 0.2 }}
                         className="absolute right-0 mt-3 w-56 bg-white/95 dark:bg-midnight/95 backdrop-blur-xl border border-black/10 dark:border-white/10 rounded-2xl shadow-[0_10px_40px_rgba(0,0,0,0.1)] dark:shadow-[0_10px_40px_rgba(0,0,0,0.4)] overflow-hidden origin-top-right z-50"
                       >
-                        <div className="p-4 border-b border-black/5 dark:border-white/5 bg-[#F4EFE6] dark:bg-white/5">
+                        <div className="p-4 border-b border-black/5 dark:border-white/5 bg-[#F0F5FC] dark:bg-white/5">
                           <p className="text-sm font-black text-midnight dark:text-frost truncate">{user.name}</p>
                           <p className="text-[10px] font-bold text-neutral-500 dark:text-chrome truncate mt-0.5">{user.email}</p>
                         </div>
@@ -178,7 +178,7 @@ export default function Navbar() {
 
             {/* Book Talent Button */}
             {isClientLoggedIn && (
-              <Link href="/roster" className="hidden sm:block px-5 py-2 text-[10px] font-black uppercase tracking-widest rounded-full bg-[#C6A75E] hover:bg-[#B3934B] text-[#1F2A44] font-black transition-all hover:scale-105 shadow-sm">
+              <Link href="/roster" className="hidden sm:block px-5 py-2 text-[10px] font-black uppercase tracking-widest rounded-full bg-gradient-to-r from-[#0A1931] via-[#0F52BA] to-[#1D63D2] text-white border border-[#D4AF37]/50 shadow-[0_4px_16px_rgba(15,82,186,0.3)] font-black transition-all hover:scale-105">
                 Book Talent
               </Link>
             )}
@@ -222,8 +222,8 @@ export default function Navbar() {
               
               {/* Main navigation */}
               <nav className="flex flex-col gap-6 text-2xl sm:text-3xl font-black uppercase tracking-tight text-midnight dark:text-frost shrink-0">
-                <Link href="/roster" onClick={() => setMobileMenuOpen(false)} className="hover:text-[#C6A75E] transition-colors">The Roster</Link>
-                <Link href="/partners" onClick={() => setMobileMenuOpen(false)} className="hover:text-[#C6A75E] transition-colors">Partnerships</Link>
+                <Link href="/roster" onClick={() => setMobileMenuOpen(false)} className="hover:text-[#D4AF37] transition-colors">The Roster</Link>
+                <Link href="/partners" onClick={() => setMobileMenuOpen(false)} className="hover:text-[#D4AF37] transition-colors">Partnerships</Link>
               </nav>
 
               <div className="h-px w-full bg-black/5 dark:bg-white/5 my-6 shrink-0" />

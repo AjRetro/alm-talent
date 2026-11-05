@@ -54,7 +54,7 @@ export const Spotlight = ({
           transition={{ duration: 18, repeat: Infinity, ease: "easeInOut", delay: 2 }}
           className="absolute top-0 right-0 w-[150vw] h-[150vh] origin-center opacity-50 mix-blend-multiply"
           style={{
-            background: "conic-gradient(from 270deg at 80% 20%, transparent 0deg, rgba(147,51,234,0.08) 45deg, rgba(59,130,246,0.12) 90deg, transparent 135deg)",
+            background: "conic-gradient(from 270deg at 80% 20%, transparent 0deg, rgba(147,51,234,0.08) 45deg, rgba(15,82,186,0.12) 90deg, transparent 135deg)",
             filter: "blur(100px)",
           }}
         />

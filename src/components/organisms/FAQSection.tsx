@@ -20,11 +20,11 @@ export default function FAQSection() {
   };
 
   return (
-    <section className="relative z-20 py-24 w-full overflow-hidden bg-[#F4EFE6] border-t border-[#D8C7AE]/50">
+    <section className="relative z-20 py-24 w-full overflow-hidden bg-[#F0F5FC] border-t border-[#C8DBF5]/50">
       <div className="max-w-3xl mx-auto px-6 lg:px-12">
         <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-5xl font-black tracking-tighter text-[#1F2A44] mb-4">Frequently <span className="bg-gradient-to-r from-[#1F2A44] via-[#2E3F66] to-[#C6A75E] bg-clip-text text-transparent">Asked.</span></h2>
-          <p className="text-[#435274] font-medium">Everything you need to know about working with ALM Agency.</p>
+          <h2 className="text-3xl md:text-5xl font-black tracking-tighter text-[#0A1931] mb-4">Frequently <span className="bg-gradient-to-r from-[#0A1931] via-[#0F52BA] to-[#D4AF37] bg-clip-text text-transparent">Asked.</span></h2>
+          <p className="text-[#243B61] font-medium">Everything you need to know about working with ALM Agency.</p>
         </div>
         <div className="space-y-4">
           {faqs.map((faq, idx) => (
@@ -34,15 +34,15 @@ export default function FAQSection() {
               whileInView={{ opacity: 1, y: 0 }} 
               viewport={{ once: true }} 
               transition={{ delay: idx * 0.1 }} 
-              className="border border-[#D8C7AE] rounded-2xl overflow-hidden bg-[#FAF6F0]"
+              className="border border-[#C8DBF5]/60 hover:border-[#D4AF37]/50 transition-colors rounded-2xl overflow-hidden bg-[#FFFFFF] shadow-sm"
             >
               <button 
                 onClick={() => toggleFAQ(idx)} 
-                className="w-full px-6 py-5 flex items-center justify-between bg-[#FAF6F0] hover:bg-[#E8DCC8]/50 transition-colors"
+                className="w-full px-6 py-5 flex items-center justify-between bg-[#FFFFFF] hover:bg-[#E8F1FC]/50 transition-colors"
               >
-                <span className="font-black text-[#1F2A44] text-left">{faq.question}</span>
+                <span className="font-black text-[#0A1931] text-left">{faq.question}</span>
                 <motion.div animate={{ rotate: openIndex === idx ? 45 : 0 }} transition={{ duration: 0.2 }}>
-                  <Plus className="w-5 h-5 text-[#C6A75E] shrink-0 ml-4" />
+                  <Plus className="w-5 h-5 text-[#D4AF37] shrink-0 ml-4" />
                 </motion.div>
               </button>
               <AnimatePresence>
@@ -53,7 +53,7 @@ export default function FAQSection() {
                     exit={{ height: 0, opacity: 0 }} 
                     transition={{ duration: 0.3, ease: "easeInOut" }}
                   >
-                    <div className="px-6 pb-5 pt-2 text-sm text-[#435274] leading-relaxed font-medium border-t border-black/5 mt-2">
+                    <div className="px-6 pb-5 pt-2 text-sm text-[#243B61] leading-relaxed font-medium border-t border-black/5 mt-2">
                       {faq.answer}
                     </div>
                   </motion.div>
