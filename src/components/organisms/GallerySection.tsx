@@ -23,7 +23,7 @@ export default function GallerySection() {
   if (galleryItems.length === 0) return null;
 
   return (
-    <section className="relative z-20 py-24 w-full overflow-hidden bg-white border-b border-black/5">
+    <section className="relative z-20 py-24 w-full overflow-hidden bg-[#F4EFE6] border-b border-[#D8C7AE]/50">
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
         
         {/* Section Header */}
@@ -34,18 +34,18 @@ export default function GallerySection() {
             viewport={{ once: true }}
             className="max-w-xl"
           >
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-black/10 bg-white shadow-sm mb-4">
-              <Camera className="w-4 h-4 text-midnight" />
-              <span className="text-[10px] font-black uppercase tracking-widest text-midnight">The Portfolio</span>
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#D8C7AE] bg-[#F3EBD8] shadow-sm mb-4">
+              <Camera className="w-4 h-4 text-[#C6A75E]" />
+              <span className="text-[10px] font-black uppercase tracking-widest text-[#1F2A44]">The Portfolio</span>
             </div>
-            <h2 className="text-4xl md:text-5xl lg:text-6xl font-black tracking-tighter text-midnight">Visual Mastery.</h2>
+            <h2 className="text-4xl md:text-5xl lg:text-6xl font-black tracking-tighter text-[#1F2A44]">Visual <span className="bg-gradient-to-r from-[#1F2A44] via-[#2E3F66] to-[#C6A75E] bg-clip-text text-transparent">Mastery.</span></h2>
           </motion.div>
           
           <motion.p 
             initial={{ opacity: 0, x: 20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            className="text-nickel font-medium max-w-sm text-sm sm:text-base md:text-right"
+            className="text-[#435274] font-medium max-w-sm text-sm sm:text-base md:text-right"
           >
             A glimpse into the unforgettable experiences brought to life by the ALM Agency roster.
           </motion.p>

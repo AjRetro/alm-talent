@@ -38,7 +38,7 @@ export default function NotFound() {
       />
       <div 
         aria-hidden="true" 
-        className="pointer-events-none absolute -bottom-40 left-1/2 -translate-x-1/2 w-[30rem] h-[30rem] bg-gradient-to-t from-slate-200/20 via-slate-100/10 to-transparent rounded-full blur-3xl opacity-60 dark:opacity-30" 
+        className="pointer-events-none absolute -bottom-40 left-1/2 -translate-x-1/2 w-[30rem] h-[30rem] bg-gradient-to-t from-[#D8C7AE]/20 via-[#FAF6F0]/10 to-transparent rounded-full blur-3xl opacity-60 dark:opacity-30" 
       />
 
       <div className="relative z-10 max-w-xl w-full text-center flex flex-col items-center">
@@ -49,9 +49,9 @@ export default function NotFound() {
           transition={{ duration: 0.5, ease: "easeOut" }}
           className="relative inline-flex items-center justify-center mb-6"
         >
-          <div className="absolute inset-0 bg-gradient-to-tr from-brand/20 to-slate-100/20 rounded-3xl blur-xl animate-pulse" />
+          <div className="absolute inset-0 bg-gradient-to-tr from-brand/20 to-[#F3EBD8]/20 rounded-3xl blur-xl animate-pulse" />
           <div className="relative p-5 rounded-3xl bg-white/80 dark:bg-white/[0.04] border border-black/10 dark:border-white/10 shadow-2xl backdrop-blur-xl">
-            <span className="text-4xl sm:text-5xl font-black tracking-tighter bg-gradient-to-br from-midnight via-neutral-700 to-brand dark:from-white dark:via-neutral-200 dark:to-brand bg-clip-text text-transparent">
+            <span className="text-4xl sm:text-5xl font-black tracking-tighter bg-gradient-to-br from-[#1F2A44] via-[#2E3F66] to-[#C6A75E] dark:from-white dark:via-neutral-200 dark:to-brand bg-clip-text text-transparent">
               404
             </span>
           </div>

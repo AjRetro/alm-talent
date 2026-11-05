@@ -284,14 +284,14 @@ export default function PartnershipPage() {
               <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
                 {/* Clean, authentic label badge without clutter */}
                 <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-white/20 bg-white/10 backdrop-blur-md mb-6 sm:mb-8">
-                  <Handshake className="w-3.5 h-3.5 text-brand" />
-                  <span className="text-[9px] sm:text-[10px] font-black uppercase tracking-widest text-white">ALM Partnerships</span>
+                  <Handshake className="w-3.5 h-3.5 text-[#C6A75E]" />
+                  <span className="text-[9px] sm:text-[10px] font-black uppercase tracking-widest text-[#E8DCC8]">ALM Partnerships</span>
                 </div>
 
-                <h1 className="text-4xl sm:text-5xl lg:text-7xl font-black tracking-tighter text-white leading-[0.9] mb-4 sm:mb-6">
-                  Elevating <br /><span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-300 to-zinc-500">Brands.</span>
+                <h1 className="text-4xl sm:text-5xl lg:text-7xl font-black tracking-tighter text-[#FAF6F0] leading-[0.9] mb-4 sm:mb-6">
+                  Elevating <br /><span className="text-transparent bg-clip-text bg-gradient-to-r from-[#E8DCC8] via-[#FAF6F0] to-[#C6A75E]">Brands.</span>
                 </h1>
-                <p className="text-xs sm:text-sm lg:text-base font-medium text-white/60 max-w-sm leading-relaxed mb-8 lg:mb-0">
+                <p className="text-xs sm:text-sm lg:text-base font-medium text-[#D8C7AE] max-w-sm leading-relaxed mb-8 lg:mb-0">
                   Join an exclusive network of industry-leading brands, media powerhouses, and event organizers.
                 </p>
               </motion.div>
