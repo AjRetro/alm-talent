@@ -74,7 +74,7 @@ export const TalentMiniProfileCard: React.FC<TalentMiniProfileCardProps> = ({
       </div>
 
       {/* Metrics Row: Rating & Base Rate */}
-      <div className="mt-3 pt-2.5 border-t border-stone-muted grid grid-cols-2 gap-2 text-center">
+      <div className="mt-3 pt-2.5 border-t border-border-muted grid grid-cols-2 gap-2 text-center">
         <div className="bg-slate-50 dark:bg-slate-800/60 rounded-xl py-1 px-1.5 border border-slate-200 dark:border-slate-800">
           <span className="text-[7.5px] font-bold uppercase tracking-wider text-slate-500 block">
             Client Rating

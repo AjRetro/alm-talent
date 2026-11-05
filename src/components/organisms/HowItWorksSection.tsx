@@ -74,12 +74,12 @@ export default function HowItWorksSection() {
   ];
 
   return (
-    <section className="relative z-20 py-24 lg:py-32 w-full overflow-hidden bg-midnight text-white">
+    <section className="relative z-20 py-24 lg:py-32 w-full overflow-hidden bg-[#0B1120] text-white">
       
       {/* Background glow effects - Desktop full blur, Mobile lightweight radial shader */}
       <div className="hidden md:block pointer-events-none">
         <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-brand/10 rounded-full blur-[120px] -translate-y-1/2 translate-x-1/3"></div>
-        <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-charcoal/5 rounded-full blur-[120px] translate-y-1/3 -translate-x-1/3"></div>
+        <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-blue-600/10 rounded-full blur-[120px] translate-y-1/3 -translate-x-1/3"></div>
       </div>
       <div className="md:hidden absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_80%_0%,rgba(37,99,235,0.08)_0%,transparent_50%)]"></div>
 

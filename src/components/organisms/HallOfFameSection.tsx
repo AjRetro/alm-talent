@@ -57,7 +57,7 @@ export default function HallOfFameSection() {
   };
 
   return (
-    <section className="bg-midnight text-white py-24 lg:py-32 relative overflow-hidden w-full z-10 shadow-[0_-20px_40px_rgba(0,0,0,0.2)]">
+    <section className="bg-[#0B1120] text-white py-24 lg:py-32 relative overflow-hidden w-full z-10 shadow-[0_-20px_40px_rgba(0,0,0,0.2)]">
       
       {/* DESKTOP BLUR GLOW (100% Intact on Desktop) */}
       <div className="hidden md:block pointer-events-none">
@@ -65,7 +65,7 @@ export default function HallOfFameSection() {
         <div className="absolute bottom-0 right-0 w-[600px] h-[600px] bg-brand/10 rounded-full blur-[150px] mix-blend-screen"></div>
       </div>
       {/* MOBILE ZERO-LAG RADIAL SHADER */}
-      <div className="md:hidden absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_50%_10%,rgba(245,158,11,0.06)_0%,transparent_60%)]"></div>
+      <div className="md:hidden absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_50%_10%,rgba(37,99,235,0.08)_0%,transparent_60%)]"></div>
 
       <div className="max-w-7xl mx-auto px-0 sm:px-6 lg:px-12 relative z-10">
         
@@ -80,9 +80,9 @@ export default function HallOfFameSection() {
             <span className="text-[10px] font-black uppercase tracking-widest text-white">The Apex Tier</span>
           </div>
           <h2 className="text-4xl sm:text-5xl lg:text-7xl font-black tracking-tighter leading-none mb-6 uppercase drop-shadow-[0_0_40px_rgba(251,191,36,0.2)]">
-            Hall of <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-sky-300 to-blue-500">Fame.</span>
+            Hall of <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-sky-300 to-blue-200">Fame.</span>
           </h2>
-          <p className="text-white/50 max-w-xl mx-auto font-medium text-sm sm:text-base">
+          <p className="text-[#94A3B8] max-w-xl mx-auto font-medium text-sm sm:text-base">
             The definitive ranking of our most requested, highest-rated, and flawlessly executed event professionals.
           </p>
         </motion.div>

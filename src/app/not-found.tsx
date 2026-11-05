@@ -34,11 +34,11 @@ export default function NotFound() {
       {/* Luxury Ambient Glows */}
       <div 
         aria-hidden="true" 
-        className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 w-[35rem] h-[35rem] bg-gradient-to-b from-gold/15 via-gold/5 to-transparent rounded-full blur-3xl opacity-70 dark:opacity-40" 
+        className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 w-[35rem] h-[35rem] bg-gradient-to-b from-brand/15 via-brand/5 to-transparent rounded-full blur-3xl opacity-70 dark:opacity-40" 
       />
       <div 
         aria-hidden="true" 
-        className="pointer-events-none absolute -bottom-40 left-1/2 -translate-x-1/2 w-[30rem] h-[30rem] bg-gradient-to-t from-stone/20 via-stone/10 to-transparent rounded-full blur-3xl opacity-60 dark:opacity-30" 
+        className="pointer-events-none absolute -bottom-40 left-1/2 -translate-x-1/2 w-[30rem] h-[30rem] bg-gradient-to-t from-slate-200/20 via-slate-100/10 to-transparent rounded-full blur-3xl opacity-60 dark:opacity-30" 
       />
 
       <div className="relative z-10 max-w-xl w-full text-center flex flex-col items-center">
@@ -49,9 +49,9 @@ export default function NotFound() {
           transition={{ duration: 0.5, ease: "easeOut" }}
           className="relative inline-flex items-center justify-center mb-6"
         >
-          <div className="absolute inset-0 bg-gradient-to-tr from-gold/20 to-stone/20 rounded-3xl blur-xl animate-pulse" />
+          <div className="absolute inset-0 bg-gradient-to-tr from-brand/20 to-slate-100/20 rounded-3xl blur-xl animate-pulse" />
           <div className="relative p-5 rounded-3xl bg-white/80 dark:bg-white/[0.04] border border-black/10 dark:border-white/10 shadow-2xl backdrop-blur-xl">
-            <span className="text-4xl sm:text-5xl font-black tracking-tighter bg-gradient-to-br from-midnight via-neutral-700 to-gold dark:from-white dark:via-neutral-200 dark:to-gold bg-clip-text text-transparent">
+            <span className="text-4xl sm:text-5xl font-black tracking-tighter bg-gradient-to-br from-midnight via-neutral-700 to-brand dark:from-white dark:via-neutral-200 dark:to-brand bg-clip-text text-transparent">
               404
             </span>
           </div>
@@ -64,7 +64,7 @@ export default function NotFound() {
           transition={{ duration: 0.5, delay: 0.1 }}
           className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 mb-4"
         >
-          <ShieldAlert className="w-3.5 h-3.5 text-gold" />
+          <ShieldAlert className="w-3.5 h-3.5 text-brand" />
           <span className="text-[10px] font-black uppercase tracking-[0.2em] text-neutral-600 dark:text-neutral-400">
             Portfolio Record Relocated
           </span>
@@ -98,7 +98,7 @@ export default function NotFound() {
           transition={{ duration: 0.5, delay: 0.25 }}
           className="w-full max-w-md mb-8"
         >
-          <div className="relative flex items-center shadow-lg rounded-2xl overflow-hidden border border-black/10 dark:border-white/10 bg-white/90 dark:bg-white/[0.05] backdrop-blur-md focus-within:border-gold/50 transition-colors">
+          <div className="relative flex items-center shadow-lg rounded-2xl overflow-hidden border border-black/10 dark:border-white/10 bg-white/90 dark:bg-white/[0.05] backdrop-blur-md focus-within:border-brand/50 transition-colors">
             <Search className="w-4 h-4 text-neutral-400 ml-4 shrink-0" />
             <input
               type="text"
@@ -126,9 +126,9 @@ export default function NotFound() {
         >
           <Link
             href="/roster"
-            className="min-h-[48px] p-3.5 rounded-2xl bg-white dark:bg-white/[0.04] border border-black/10 dark:border-white/10 hover:border-gold-border hover:bg-black/[0.02] dark:hover:bg-white/[0.08] transition-all flex items-center justify-center sm:justify-start gap-2.5 group shadow-sm text-left"
+            className="min-h-[48px] p-3.5 rounded-2xl bg-white dark:bg-white/[0.04] border border-black/10 dark:border-white/10 hover:border-brand-border hover:bg-black/[0.02] dark:hover:bg-white/[0.08] transition-all flex items-center justify-center sm:justify-start gap-2.5 group shadow-sm text-left"
           >
-            <div className="w-8 h-8 rounded-xl bg-gold-tint text-gold flex items-center justify-center shrink-0">
+            <div className="w-8 h-8 rounded-xl bg-brand-tint text-brand flex items-center justify-center shrink-0">
               <Compass className="w-4 h-4 group-hover:rotate-45 transition-transform" />
             </div>
             <div className="min-w-0">
@@ -139,9 +139,9 @@ export default function NotFound() {
 
           <Link
             href="/partners"
-            className="min-h-[48px] p-3.5 rounded-2xl bg-white dark:bg-white/[0.04] border border-black/10 dark:border-white/10 hover:border-gold-border hover:bg-black/[0.02] dark:hover:bg-white/[0.08] transition-all flex items-center justify-center sm:justify-start gap-2.5 group shadow-sm text-left"
+            className="min-h-[48px] p-3.5 rounded-2xl bg-white dark:bg-white/[0.04] border border-black/10 dark:border-white/10 hover:border-brand-border hover:bg-black/[0.02] dark:hover:bg-white/[0.08] transition-all flex items-center justify-center sm:justify-start gap-2.5 group shadow-sm text-left"
           >
-            <div className="w-8 h-8 rounded-xl bg-stone/20 text-charcoal flex items-center justify-center shrink-0">
+            <div className="w-8 h-8 rounded-xl bg-slate-100 text-charcoal flex items-center justify-center shrink-0">
               <Building2 className="w-4 h-4 group-hover:scale-110 transition-transform" />
             </div>
             <div className="min-w-0">
@@ -152,9 +152,9 @@ export default function NotFound() {
 
           <Link
             href="/"
-            className="min-h-[48px] p-3.5 rounded-2xl bg-white dark:bg-white/[0.04] border border-black/10 dark:border-white/10 hover:border-gold-border hover:bg-black/[0.02] dark:hover:bg-white/[0.08] transition-all flex items-center justify-center sm:justify-start gap-2.5 group shadow-sm text-left"
+            className="min-h-[48px] p-3.5 rounded-2xl bg-white dark:bg-white/[0.04] border border-black/10 dark:border-white/10 hover:border-brand-border hover:bg-black/[0.02] dark:hover:bg-white/[0.08] transition-all flex items-center justify-center sm:justify-start gap-2.5 group shadow-sm text-left"
           >
-            <div className="w-8 h-8 rounded-xl bg-gold-tint text-gold flex items-center justify-center shrink-0">
+            <div className="w-8 h-8 rounded-xl bg-brand-tint text-brand flex items-center justify-center shrink-0">
               <Home className="w-4 h-4 group-hover:-translate-y-0.5 transition-transform" />
             </div>
             <div className="min-w-0">

@@ -17,7 +17,7 @@ export default function PartnershipSection() {
 
   return (
     <>
-      <div className="w-full bg-midnight py-4 border-y border-white/5 overflow-hidden flex whitespace-nowrap relative z-20">
+      <div className="w-full bg-[#0B1120] py-4 border-y border-white/5 overflow-hidden flex whitespace-nowrap relative z-20">
         <div className="flex animate-marquee text-[10px] sm:text-xs font-black uppercase tracking-[0.2em] text-zinc-400">
           <span className="mx-6 sm:mx-10">Corporate Sponsors</span><span className="mx-2 text-zinc-600">✦</span>
           <span className="mx-6 sm:mx-10">Media Broadcasters</span><span className="mx-2 text-zinc-600">✦</span>
@@ -32,7 +32,7 @@ export default function PartnershipSection() {
         </div>
       </div>
 
-      <section className="relative py-24 lg:py-32 overflow-hidden w-full z-10 bg-midnight">
+      <section className="relative py-24 lg:py-32 overflow-hidden w-full z-10 bg-[#0B1120]">
         {/* Desktop glow blurs (100% Intact on Desktop) */}
         <div className="hidden md:block pointer-events-none">
           <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-white/5 rounded-full blur-[120px] translate-x-1/3 -translate-y-1/3"></div>
@@ -50,7 +50,7 @@ export default function PartnershipSection() {
 
             <TypewriterEffectSmooth words={typeWriterWords} cursorClassName="bg-white" />
 
-            <p className="text-white/60 font-medium mb-10 leading-relaxed text-sm sm:text-base max-w-md">
+            <p className="text-[#94A3B8] font-medium mb-10 leading-relaxed text-sm sm:text-base max-w-md">
               We don't just supply talent; we build ecosystems. Partner with us to co-create visionary events, secure premier talent access, and align your brand with excellence.
             </p>
             

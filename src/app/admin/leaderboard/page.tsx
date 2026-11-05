@@ -147,7 +147,7 @@ export default function LeaderboardEnginePage() {
         }
         gradientFrom="from-charcoal"
         gradientTo="to-charcoal"
-        shadowColor="shadow-gold/10"
+        shadowColor="shadow-blue-500/10"
         actionButtons={
           <button
             onClick={handleExportRankings}
@@ -180,7 +180,7 @@ export default function LeaderboardEnginePage() {
                 <h3 className="text-sm font-black uppercase tracking-widest text-midnight dark:text-white">Formula Sandbox</h3>
               </div>
 
-              <div className="bg-surface border border-stone rounded-2xl p-5 mb-8 shadow-sm dark:shadow-none">
+              <div className="bg-surface border border-border rounded-2xl p-5 mb-8 shadow-sm dark:shadow-none">
                 <p className="text-[10px] font-black uppercase tracking-widest text-brand mb-2">Live Algorithm Simulation</p>
                 <p className="font-mono text-sm sm:text-base font-bold text-midnight dark:text-white tracking-tight">
                   Score = <span className="text-brand font-bold">(Evt × {weightEvents})</span> + <span className="text-slate-800 dark:text-slate-200 font-bold">(Rtg × {weightRating})</span>
@@ -282,13 +282,13 @@ export default function LeaderboardEnginePage() {
 
                 {/* Rank 1 */}
                 <motion.div layout transition={{ type: "spring", stiffness: 300, damping: 25 }} className="w-[35%] max-w-[160px] flex flex-col items-center relative z-20">
-                  <div className="absolute -top-14 text-gold z-20 drop-shadow-[0_0_15px_rgba(251,191,36,0.5)]"><Trophy className="w-12 h-12" /></div>
-                  <div className="w-24 h-24 rounded-full border-4 border-gold overflow-hidden relative z-10 -mb-5 shadow-2xl shadow-amber-500/20">
+                  <div className="absolute -top-14 text-brand z-20 drop-shadow-[0_0_15px_rgba(251,191,36,0.5)]"><Trophy className="w-12 h-12" /></div>
+                  <div className="w-24 h-24 rounded-full border-4 border-brand overflow-hidden relative z-10 -mb-5 shadow-2xl shadow-blue-500/15">
                     <Image src={rankedTalents[0].image} alt="1st" fill className="object-cover" />
                   </div>
                   <div className="w-full bg-gradient-to-t from-white/10 to-white/5 border border-black/10 dark:border-white/5/20 border-b-0 rounded-t-[2rem] pt-8 pb-6 flex flex-col items-center h-[170px] justify-end backdrop-blur-md shadow-2xl">
                     <p className="text-sm font-black text-white truncate w-full text-center px-2 drop-shadow-md">{rankedTalents[0].name}</p>
-                    <p className="text-2xl font-black text-gold tracking-tighter mt-1 drop-shadow-[0_0_10px_rgba(251,191,36,0.5)]">{rankedTalents[0].score}</p>
+                    <p className="text-2xl font-black text-brand tracking-tighter mt-1 drop-shadow-[0_0_10px_rgba(251,191,36,0.5)]">{rankedTalents[0].score}</p>
                   </div>
                 </motion.div>
 
@@ -322,7 +322,7 @@ export default function LeaderboardEnginePage() {
                       <span className="text-[10px] font-black text-white/40 w-4">#{index + 4}</span>
                       <h4 className="text-sm font-bold text-white">{talent.name}</h4>
                     </div>
-                    <span className="text-sm font-black text-gold tracking-tight">{talent.score}</span>
+                    <span className="text-sm font-black text-brand tracking-tight">{talent.score}</span>
                   </motion.div>
                 ))}
               </AnimatePresence>

@@ -34,7 +34,7 @@ export default function FAQSection() {
               whileInView={{ opacity: 1, y: 0 }} 
               viewport={{ once: true }} 
               transition={{ delay: idx * 0.1 }} 
-              className="border border-black/10 rounded-2xl overflow-hidden bg-[#fafafa]"
+              className="border border-black/10 rounded-2xl overflow-hidden bg-[#F8FBFF]"
             >
               <button 
                 onClick={() => toggleFAQ(idx)} 

@@ -208,11 +208,11 @@ export default function RememberedEmailInput({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -6, scale: 0.98 }}
             transition={{ duration: 0.15, ease: "easeOut" }}
-            className="absolute left-0 right-0 top-[calc(100%+6px)] z-50 bg-white dark:bg-[#1C1B1A] backdrop-blur-xl border border-stone rounded-2xl shadow-[0_16px_36px_-6px_rgba(20,20,19,0.12)] overflow-hidden py-1.5"
+            className="absolute left-0 right-0 top-[calc(100%+6px)] z-50 bg-white dark:bg-[#1C1B1A] backdrop-blur-xl border border-border rounded-2xl shadow-[0_16px_36px_-6px_rgba(20,20,19,0.12)] overflow-hidden py-1.5"
           >
-            <div className="px-3.5 py-1.5 flex items-center justify-between border-b border-stone-muted mb-1">
+            <div className="px-3.5 py-1.5 flex items-center justify-between border-b border-border-muted mb-1">
               <span className="text-[9px] font-bold uppercase tracking-wider text-charcoal-muted flex items-center gap-1.5">
-                <Clock className="w-2.5 h-2.5 text-gold" /> Saved Accounts
+                <Clock className="w-2.5 h-2.5 text-brand" /> Saved Accounts
               </span>
               <span className="text-[9px] font-medium text-charcoal-muted">
                 1-tap auto-fill
@@ -233,12 +233,12 @@ export default function RememberedEmailInput({
                     onClick={() => handleSelect(account)}
                     className={`flex items-center justify-between px-3.5 py-2.5 min-h-[44px] cursor-pointer transition-colors group select-none ${
                       isHighlighted
-                        ? "bg-gold-tint/40 text-charcoal dark:text-frost font-bold"
-                        : "bg-transparent hover:bg-gold-tint/20 text-charcoal dark:text-frost"
+                        ? "bg-brand-tint/40 text-charcoal dark:text-frost font-bold"
+                        : "bg-transparent hover:bg-brand-tint/20 text-charcoal dark:text-frost"
                     }`}
                   >
                     <div className="flex items-center gap-2.5 min-w-0 pr-2">
-                      <div className="w-7 h-7 rounded-full bg-gold-tint border border-gold-border flex items-center justify-center text-charcoal shrink-0 group-hover:scale-105 transition-transform">
+                      <div className="w-7 h-7 rounded-full bg-brand-tint border border-brand-border flex items-center justify-center text-charcoal shrink-0 group-hover:scale-105 transition-transform">
                         <User className="w-3.5 h-3.5" />
                       </div>
                       <div className="min-w-0">
@@ -270,7 +270,7 @@ export default function RememberedEmailInput({
                           setIsOpen(false);
                         }
                       }}
-                      className="w-6 h-6 rounded-full flex items-center justify-center text-charcoal-muted hover:text-terracotta hover:bg-terracotta-tint transition-all shrink-0 ml-2"
+                      className="w-6 h-6 rounded-full flex items-center justify-center text-charcoal-muted hover:text-danger hover:bg-danger-tint transition-all shrink-0 ml-2"
                     >
                       <X className="w-3.5 h-3.5" />
                     </button>

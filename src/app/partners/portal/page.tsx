@@ -17,14 +17,14 @@ import { uploadSingleImage } from "@/lib/upload-engine";
 import { toast } from "sonner";
 
 const STATUS_CONFIG: Record<string, { label: string; color: string; bg: string; icon: any }> = {
-  SUBMITTED:    { label: "Submitted",    color: "text-charcoal", bg: "bg-stone/30 border-stone",  icon: Clock },
+  SUBMITTED:    { label: "Submitted",    color: "text-charcoal", bg: "bg-slate-100 border-border",  icon: Clock },
   UNDER_REVIEW: { label: "Under Review", color: "text-blue-700", bg: "bg-blue-50 border-blue-200", icon: MessageSquare },
   ACCEPTED:     { label: "Accepted",     color: "text-blue-700", bg: "bg-blue-50 border-blue-200", icon: BadgeCheck },
-  REJECTED:     { label: "Rejected",     color: "text-terracotta", bg: "bg-terracotta-tint border-terracotta-border",    icon: XCircle },
+  REJECTED:     { label: "Rejected",     color: "text-danger", bg: "bg-danger-tint border-danger-border",    icon: XCircle },
 };
 
 const whatHappensNext = [
-  { icon: Clock,         title: "Proposal Under Review",      desc: "Our team will review your inquiry within 1-2 business days.", color: "text-charcoal", bg: "bg-stone/30 border-stone",     step: "SUBMITTED" },
+  { icon: Clock,         title: "Proposal Under Review",      desc: "Our team will review your inquiry within 1-2 business days.", color: "text-charcoal", bg: "bg-slate-100 border-border",     step: "SUBMITTED" },
   { icon: MessageSquare, title: "Channel Being Opened",       desc: "An admin will personally open your private conversation soon.", color: "text-blue-700", bg: "bg-blue-50 border-blue-200", step: "UNDER_REVIEW" },
   { icon: BadgeCheck,    title: "Negotiate & Close",          desc: "Discuss details and terms directly with the ALM team here.", color: "text-blue-700", bg: "bg-blue-50 border-blue-200", step: "ACCEPTED" },
 ];
@@ -57,8 +57,8 @@ function FileAttachment({ fileUrl, fileName, isMe }: { fileUrl: string; fileName
           : "bg-white/10 border-white/20 hover:bg-white/20"
       }`}
     >
-      <div className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${isPdf ? "bg-terracotta-tint" : "bg-stone/30"}`}>
-        <FileText className={`w-3.5 h-3.5 ${isPdf ? "text-terracotta" : "text-charcoal"}`} />
+      <div className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${isPdf ? "bg-danger-tint" : "bg-slate-100"}`}>
+        <FileText className={`w-3.5 h-3.5 ${isPdf ? "text-danger" : "text-charcoal"}`} />
       </div>
       <div className="min-w-0">
         <p className={`text-[11px] font-bold truncate max-w-[160px] ${isMe ? "text-midnight" : "text-white"}`}>{displayName}</p>
@@ -280,7 +280,7 @@ export default function PartnerPortalPage() {
                     return (
                       <div key={msg.id} className={`flex items-end gap-2 ${isMe ? "justify-end" : "justify-start"}`}>
                         {!isMe && (
-                          <div className="w-7 h-7 rounded-full bg-blue-50 border border-blue-200 text-gold flex items-center justify-center shrink-0 text-[9px] font-black text-gold">
+                          <div className="w-7 h-7 rounded-full bg-blue-50 border border-blue-200 text-brand flex items-center justify-center shrink-0 text-[9px] font-black text-brand">
                             {msg.sender?.name?.[0] || "A"}
                           </div>
                         )}
@@ -307,7 +307,7 @@ export default function PartnerPortalPage() {
                       exit={{ opacity: 0, y: 8 }}
                       className="mx-4 sm:mx-6 mb-2 flex items-center gap-3 p-3 bg-white/10 rounded-2xl border border-white/20"
                     >
-                      <div className="w-8 h-8 rounded-lg bg-stone/30 flex items-center justify-center shrink-0">
+                      <div className="w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center shrink-0">
                         {/\.(jpg|jpeg|png|gif|webp)$/i.test(pendingFile.url) 
                           ? <ImageIcon className="w-4 h-4 text-charcoal" />
                           : <FileText className="w-4 h-4 text-charcoal" />

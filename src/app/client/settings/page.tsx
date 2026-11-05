@@ -174,8 +174,8 @@ export default function SettingsPage() {
                 </div>
                 
                 <form onSubmit={handlePasswordSave} className="space-y-5">
-                  {passError && <div className="text-terracotta text-xs font-black">{passError}</div>}
-                  {passSuccess && <div className="text-gold text-xs font-black">{passSuccess}</div>}
+                  {passError && <div className="text-danger text-xs font-black">{passError}</div>}
+                  {passSuccess && <div className="text-brand text-xs font-black">{passSuccess}</div>}
                   
                   <div className="space-y-1.5">
                     <label className="text-[9px] font-black uppercase tracking-widest text-midnight pl-1">Current Password</label>
@@ -184,7 +184,7 @@ export default function SettingsPage() {
                       required
                       value={currentPassword}
                       onChange={e => setCurrentPassword(e.target.value)}
-                      className="w-full min-h-[44px] bg-[#fafafa] border border-black/10 rounded-xl px-4 py-3 text-sm font-medium text-midnight focus:outline-none focus:border-midnight transition-colors shadow-inner" 
+                      className="w-full min-h-[44px] bg-[#F8FBFF] border border-black/10 rounded-xl px-4 py-3 text-sm font-medium text-midnight focus:outline-none focus:border-midnight transition-colors shadow-inner" 
                     />
                   </div>
                   <div className="space-y-1.5">
@@ -194,7 +194,7 @@ export default function SettingsPage() {
                       required
                       value={newPassword}
                       onChange={e => setNewPassword(e.target.value)}
-                      className="w-full min-h-[44px] bg-[#fafafa] border border-black/10 rounded-xl px-4 py-3 text-sm font-medium text-midnight focus:outline-none focus:border-midnight transition-colors shadow-inner" 
+                      className="w-full min-h-[44px] bg-[#F8FBFF] border border-black/10 rounded-xl px-4 py-3 text-sm font-medium text-midnight focus:outline-none focus:border-midnight transition-colors shadow-inner" 
                     />
                   </div>
                   <div className="space-y-1.5">
@@ -204,7 +204,7 @@ export default function SettingsPage() {
                       required
                       value={confirmPassword}
                       onChange={e => setConfirmPassword(e.target.value)}
-                      className="w-full min-h-[44px] bg-[#fafafa] border border-black/10 rounded-xl px-4 py-3 text-sm font-medium text-midnight focus:outline-none focus:border-midnight transition-colors shadow-inner" 
+                      className="w-full min-h-[44px] bg-[#F8FBFF] border border-black/10 rounded-xl px-4 py-3 text-sm font-medium text-midnight focus:outline-none focus:border-midnight transition-colors shadow-inner" 
                     />
                   </div>
                   
@@ -226,15 +226,15 @@ export default function SettingsPage() {
                 </div>
 
                 <div className="pt-2">
-                  <div className="bg-terracotta-tint border border-terracotta-border rounded-2xl p-5 sm:p-6">
-                    <h3 className="text-base font-black text-terracotta mb-2">Danger Zone</h3>
-                    <p className="text-[10px] sm:text-xs font-medium text-terracotta/80 mb-4 max-w-md leading-relaxed">
+                  <div className="bg-danger-tint border border-danger-border rounded-2xl p-5 sm:p-6">
+                    <h3 className="text-base font-black text-danger mb-2">Danger Zone</h3>
+                    <p className="text-[10px] sm:text-xs font-medium text-danger/80 mb-4 max-w-md leading-relaxed">
                       Deleting your account will immediately suspend your access and archive your data. 
                       Your account will be permanently deleted after 30 days unless you contact support to restore it.
                     </p>
                     <button 
                       onClick={() => setDeleteModalOpen(true)}
-                      className="min-h-[44px] bg-terracotta text-white hover:bg-terracotta/90 w-full sm:w-auto px-6 py-2.5 rounded-full font-black uppercase tracking-widest text-[9px] transition-colors shadow-sm flex items-center justify-center gap-2 active:scale-95"
+                      className="min-h-[44px] bg-danger text-white hover:bg-danger/90 w-full sm:w-auto px-6 py-2.5 rounded-full font-black uppercase tracking-widest text-[9px] transition-colors shadow-sm flex items-center justify-center gap-2 active:scale-95"
                     >
                       <Trash2 className="w-3.5 h-3.5" /> Archive & Delete Account
                     </button>

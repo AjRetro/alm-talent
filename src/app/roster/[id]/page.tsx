@@ -175,7 +175,7 @@ ${description}`;
 
   if (isLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#fafafa] dark:bg-midnight">
+      <div className="min-h-screen flex items-center justify-center bg-[#F8FBFF] dark:bg-midnight">
         <Loader2 className="w-8 h-8 animate-spin text-midnight dark:text-white" />
       </div>
     );
@@ -314,7 +314,7 @@ ${description}`;
 
           {/* RIGHT COLUMN: The "Bottom Sheet" */}
           {/* Magic happens here: -mt-8 and rounded-t-[2.5rem] creates the overlapping app-card effect */}
-          <div className="lg:w-[55%] bg-[#fafafa] lg:bg-[#fafafa]/90 lg:backdrop-blur-xl relative z-20 lg:min-h-screen rounded-t-[2.5rem] lg:rounded-none -mt-8 lg:mt-0 shadow-[0_-10px_40px_rgba(0,0,0,0.1)] lg:shadow-none">
+          <div className="lg:w-[55%] bg-[#F8FBFF] lg:bg-[#F8FBFF]/90 lg:backdrop-blur-xl relative z-20 lg:min-h-screen rounded-t-[2.5rem] lg:rounded-none -mt-8 lg:mt-0 shadow-[0_-10px_40px_rgba(0,0,0,0.1)] lg:shadow-none">
             <div className="max-w-3xl mx-auto px-5 py-10 sm:px-8 sm:py-12 lg:px-16 lg:py-24">
               
               {/* DESKTOP ONLY Booking Header - Hidden on mobile in favor of the sticky bottom bar */}
@@ -427,7 +427,7 @@ ${description}`;
                       value={reviewText}
                       onChange={(e) => setReviewText(e.target.value)}
                       placeholder="Share your experience working with this talent..." 
-                      className="w-full bg-[#fafafa] border border-black/10 rounded-xl px-4 py-3 text-sm font-medium text-midnight focus:outline-none focus:border-midnight transition-colors resize-none mb-4"
+                      className="w-full bg-[#F8FBFF] border border-black/10 rounded-xl px-4 py-3 text-sm font-medium text-midnight focus:outline-none focus:border-midnight transition-colors resize-none mb-4"
                       rows={3}
                     />
                     <button 
@@ -637,14 +637,14 @@ ${description}`;
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 lg:gap-5">
                   <div className="space-y-1.5 lg:space-y-2">
                     <label className="text-[9px] lg:text-[10px] font-black uppercase tracking-widest text-midnight pl-1">Event Name</label>
-                    <input type="text" value={eventName} onChange={e => setEventName(e.target.value)} placeholder="e.g. Manila Fashion Week 2026" className="w-full bg-[#fafafa] border border-black/10 rounded-xl lg:rounded-2xl px-4 py-3 lg:py-3.5 text-xs lg:text-sm font-medium text-midnight focus:outline-none focus:border-midnight transition-colors" />
+                    <input type="text" value={eventName} onChange={e => setEventName(e.target.value)} placeholder="e.g. Manila Fashion Week 2026" className="w-full bg-[#F8FBFF] border border-black/10 rounded-xl lg:rounded-2xl px-4 py-3 lg:py-3.5 text-xs lg:text-sm font-medium text-midnight focus:outline-none focus:border-midnight transition-colors" />
                   </div>
                   <div className="space-y-1.5 lg:space-y-2">
                     <label className="text-[9px] lg:text-[10px] font-black uppercase tracking-widest text-midnight pl-1">Event Date (Start - End)</label>
                     <DateTimePicker 
                       placeholder="Select start & end date..." 
                       onChange={(val) => setBookingDateRange(val as DateRange)} 
-                      className="w-full [&>button]:w-full [&>button]:bg-[#fafafa] [&>button]:border [&>button]:border-black/10 [&>button]:rounded-xl lg:[&>button]:rounded-2xl [&>button]:px-4 [&>button]:py-3 lg:[&>button]:py-3.5 [&>button]:text-xs lg:[&>button]:text-sm [&>button]:font-medium [&>button]:text-midnight focus:[&>button]:border-midnight focus:[&>button]:outline-none transition-colors"
+                      className="w-full [&>button]:w-full [&>button]:bg-[#F8FBFF] [&>button]:border [&>button]:border-black/10 [&>button]:rounded-xl lg:[&>button]:rounded-2xl [&>button]:px-4 [&>button]:py-3 lg:[&>button]:py-3.5 [&>button]:text-xs lg:[&>button]:text-sm [&>button]:font-medium [&>button]:text-midnight focus:[&>button]:border-midnight focus:[&>button]:outline-none transition-colors"
                     />
                   </div>
                 </div>
@@ -654,7 +654,7 @@ ${description}`;
                     <label className="text-[9px] lg:text-[10px] font-black uppercase tracking-widest text-midnight pl-1 flex items-center justify-between">
                       <span>Start Time</span>
                       {isStartDateToday && (
-                        <span className="text-[9px] text-gold font-bold normal-case">
+                        <span className="text-[9px] text-brand font-bold normal-case">
                           Min: {currentHHmm}
                         </span>
                       )}
@@ -672,7 +672,7 @@ ${description}`;
                           setStartTime(val);
                         }
                       }} 
-                      className="w-full bg-[#fafafa] border border-black/10 rounded-xl lg:rounded-2xl px-4 py-3 lg:py-3.5 text-xs lg:text-sm font-medium text-midnight focus:outline-none focus:border-midnight transition-colors" 
+                      className="w-full bg-[#F8FBFF] border border-black/10 rounded-xl lg:rounded-2xl px-4 py-3 lg:py-3.5 text-xs lg:text-sm font-medium text-midnight focus:outline-none focus:border-midnight transition-colors" 
                     />
                   </div>
                   <div className="space-y-1.5 lg:space-y-2">
@@ -682,19 +682,19 @@ ${description}`;
                       value={endTime} 
                       min={isSingleDay && startTime ? startTime : undefined}
                       onChange={e => setEndTime(e.target.value)} 
-                      className="w-full bg-[#fafafa] border border-black/10 rounded-xl lg:rounded-2xl px-4 py-3 lg:py-3.5 text-xs lg:text-sm font-medium text-midnight focus:outline-none focus:border-midnight transition-colors" 
+                      className="w-full bg-[#F8FBFF] border border-black/10 rounded-xl lg:rounded-2xl px-4 py-3 lg:py-3.5 text-xs lg:text-sm font-medium text-midnight focus:outline-none focus:border-midnight transition-colors" 
                     />
                   </div>
                 </div>
                 
                 <div className="space-y-1.5 lg:space-y-2">
                   <label className="text-[9px] lg:text-[10px] font-black uppercase tracking-widest text-midnight pl-1">Venue (Location)</label>
-                  <input type="text" value={eventLocation} onChange={e => setEventLocation(e.target.value)} placeholder="e.g. BGC, Metro Manila / Shangri-La" className="w-full bg-[#fafafa] border border-black/10 rounded-xl lg:rounded-2xl px-4 py-3 lg:py-3.5 text-xs lg:text-sm font-medium text-midnight focus:outline-none focus:border-midnight transition-colors" />
+                  <input type="text" value={eventLocation} onChange={e => setEventLocation(e.target.value)} placeholder="e.g. BGC, Metro Manila / Shangri-La" className="w-full bg-[#F8FBFF] border border-black/10 rounded-xl lg:rounded-2xl px-4 py-3 lg:py-3.5 text-xs lg:text-sm font-medium text-midnight focus:outline-none focus:border-midnight transition-colors" />
                 </div>
 
                 <div className="space-y-1.5 lg:space-y-2">
                   <label className="text-[9px] lg:text-[10px] font-black uppercase tracking-widest text-midnight pl-1">Description</label>
-                  <textarea rows={4} value={description} onChange={e => setDescription(e.target.value)} placeholder="Describe the event, the role expected, and any specific requirements..." className="w-full bg-[#fafafa] border border-black/10 rounded-xl lg:rounded-2xl px-4 py-3 lg:py-3.5 text-xs lg:text-sm font-medium text-midnight focus:outline-none focus:border-midnight transition-colors resize-none"></textarea>
+                  <textarea rows={4} value={description} onChange={e => setDescription(e.target.value)} placeholder="Describe the event, the role expected, and any specific requirements..." className="w-full bg-[#F8FBFF] border border-black/10 rounded-xl lg:rounded-2xl px-4 py-3 lg:py-3.5 text-xs lg:text-sm font-medium text-midnight focus:outline-none focus:border-midnight transition-colors resize-none"></textarea>
                 </div>
               </div>
 

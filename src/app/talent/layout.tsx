@@ -21,7 +21,7 @@ import { ConfirmActionModal } from "@/components/molecules/ConfirmActionModal";
 
 // ─── Sidebar link ─────────────────────────────────────────────────────────────
 function SidebarItem({
-  href, icon, label, active, colorClass = "bg-gold/15 text-gold",
+  href, icon, label, active, colorClass = "bg-brand/15 text-brand",
 }: {
   href: string; icon: React.ReactNode; label: string; active: boolean; colorClass?: string;
 }) {
@@ -53,11 +53,11 @@ function SidebarItem({
 
 // ─── Category badge style map ─────────────────────────────────────────────────
 const categoryStyle: Record<string, string> = {
-  "TO UPLOAD": "bg-terracotta-tint text-terracotta border border-terracotta-border",
-  "REVISION": "bg-terracotta-tint text-terracotta border border-terracotta-border",
-  "VENUE PICKUP": "bg-gold-tint text-gold border border-gold-border",
-  "CHAT REQUEST": "bg-stone/30 text-charcoal border border-stone",
-  "PORTFOLIO": "bg-gold-tint text-gold border border-gold-border",
+  "TO UPLOAD": "bg-danger-tint text-danger border border-danger-border",
+  "REVISION": "bg-danger-tint text-danger border border-danger-border",
+  "VENUE PICKUP": "bg-brand-tint text-brand border border-brand-border",
+  "CHAT REQUEST": "bg-slate-100 text-charcoal border border-border",
+  "PORTFOLIO": "bg-brand-tint text-brand border border-brand-border",
 };
 
 // ─── Sidebar Content Component ──────────────────────────────────────────────────
@@ -66,13 +66,13 @@ const SidebarContent = ({ pathname, setIsSettingsOpen, onLogoutClick, session, s
     <>
       {/* Logo */}
       <div className="p-8 flex items-center gap-4 shrink-0 border-b border-white/5">
-        <div className="w-12 h-12 bg-charcoal border border-gold/30 rounded-[1.2rem] flex items-center justify-center text-white shadow-lg shadow-amber-500/30 shrink-0 relative overflow-hidden">
+        <div className="w-12 h-12 bg-charcoal border border-brand/30 rounded-[1.2rem] flex items-center justify-center text-white shadow-lg shadow-blue-500/20 shrink-0 relative overflow-hidden">
           <div className="absolute inset-0 bg-[linear-gradient(45deg,transparent_25%,rgba(255,255,255,0.3)_50%,transparent_75%)]" />
           <Award className="w-6 h-6 relative z-10" />
         </div>
         <div>
           <span className="text-xl font-black tracking-widest uppercase leading-none block text-white">ALM</span>
-          <span className="text-[9px] font-bold text-gold tracking-[0.2em] uppercase block mt-1">Talent Studio</span>
+          <span className="text-[9px] font-bold text-brand tracking-[0.2em] uppercase block mt-1">Talent Studio</span>
         </div>
       </div>
 
@@ -102,11 +102,11 @@ const SidebarContent = ({ pathname, setIsSettingsOpen, onLogoutClick, session, s
           className="p-3.5 sm:p-4 bg-white/5 rounded-2xl border border-white/10 mb-3 sm:mb-4 flex items-center justify-between group cursor-pointer hover:bg-white/10 transition-colors"
         >
           <div className="flex items-center gap-3 overflow-hidden">
-            <div className="w-10 h-10 rounded-full overflow-hidden border border-gold/40 shrink-0 shadow-lg shadow-gold/10 group-hover:scale-105 transition-transform">
+            <div className="w-10 h-10 rounded-full overflow-hidden border border-brand/40 shrink-0 shadow-lg shadow-blue-500/10 group-hover:scale-105 transition-transform">
               {session?.user?.image ? (
                 <img src={session.user.image} alt="Profile" className="w-full h-full object-cover" />
               ) : (
-                <div className="w-full h-full bg-charcoal border border-gold/40 flex items-center justify-center text-gold font-bold">
+                <div className="w-full h-full bg-charcoal border border-brand/40 flex items-center justify-center text-brand font-bold">
                   {shownName.charAt(0)}
                 </div>
               )}
@@ -121,7 +121,7 @@ const SidebarContent = ({ pathname, setIsSettingsOpen, onLogoutClick, session, s
 
         <button
           onClick={onLogoutClick}
-          className="w-full flex items-center justify-center gap-2 py-3.5 sm:py-4 min-h-[44px] rounded-xl text-[10px] font-black uppercase tracking-widest text-white/60 hover:text-terracotta hover:bg-terracotta-tint transition-colors border border-transparent hover:border-terracotta-border active:scale-98"
+          className="w-full flex items-center justify-center gap-2 py-3.5 sm:py-4 min-h-[44px] rounded-xl text-[10px] font-black uppercase tracking-widest text-white/60 hover:text-danger hover:bg-danger-tint transition-colors border border-transparent hover:border-danger-border active:scale-98"
         >
           <LogOut size={14} /> Secure Logout
         </button>
@@ -287,12 +287,12 @@ export default function TalentLayout({ children }: { children: React.ReactNode }
   const shownName    = displayName || session?.user?.name || "Star Talent";
 
   return (
-    <div className="min-h-screen bg-background flex relative z-10 font-sans overflow-hidden selection:bg-gold-tint">
+    <div className="min-h-screen bg-background flex relative z-10 font-sans overflow-hidden selection:bg-brand-tint">
 
       {/* Background orbs */}
       <div className="fixed inset-0 z-0 pointer-events-none opacity-60">
         <motion.div animate={{ x:[0,50,0], y:[0,30,0] }} transition={{ duration:15, repeat:Infinity, ease:"easeInOut" }}
-          className="absolute top-[-10%] right-[-5%] w-[600px] h-[600px] bg-gold/5 rounded-full blur-[120px]" />
+          className="absolute top-[-10%] right-[-5%] w-[600px] h-[600px] bg-brand/5 rounded-full blur-[120px]" />
         <motion.div animate={{ x:[0,-50,0], y:[0,-30,0] }} transition={{ duration:20, repeat:Infinity, ease:"easeInOut" }}
           className="absolute bottom-[-10%] left-[-5%] w-[500px] h-[500px] bg-midnight/5 rounded-full blur-[120px]" />
       </div>
@@ -359,7 +359,7 @@ export default function TalentLayout({ children }: { children: React.ReactNode }
 
             {/* Global Search */}
             <div className="relative hidden md:block group z-50">
-              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-carbon group-focus-within:text-gold transition-colors" />
+              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-carbon group-focus-within:text-brand transition-colors" />
               <input
                 type="text"
                 value={searchQuery}
@@ -367,7 +367,7 @@ export default function TalentLayout({ children }: { children: React.ReactNode }
                 onFocus={() => setIsSearchFocused(true)}
                 onBlur={() => setTimeout(() => setIsSearchFocused(false), 200)}
                 placeholder="Search gigs or resources..."
-                className="w-72 bg-black/5 dark:bg-white/5 border border-transparent rounded-2xl py-3 pl-11 pr-4 text-sm font-bold text-midnight dark:text-white focus:outline-none focus:ring-4 focus:ring-gold/15 focus:bg-surface focus:border-gold-border transition-all shadow-inner placeholder:text-carbon/50 dark:placeholder:text-white/30"
+                className="w-72 bg-black/5 dark:bg-white/5 border border-transparent rounded-2xl py-3 pl-11 pr-4 text-sm font-bold text-midnight dark:text-white focus:outline-none focus:ring-4 focus:ring-brand/15 focus:bg-surface focus:border-brand-border transition-all shadow-inner placeholder:text-carbon/50 dark:placeholder:text-white/30"
               />
               <AnimatePresence>
                 {isSearchFocused && searchQuery.length > 0 && (
@@ -376,7 +376,7 @@ export default function TalentLayout({ children }: { children: React.ReactNode }
                     <div className="p-2 flex flex-col gap-1 max-h-[320px] overflow-y-auto custom-scrollbar">
                       <p className="text-[9px] font-black uppercase tracking-widest text-carbon/50 dark:text-white/30 px-3 py-2">Results</p>
                       {isSearching ? (
-                        <div className="flex items-center justify-center py-6"><Loader2 className="w-5 h-5 animate-spin text-gold" /></div>
+                        <div className="flex items-center justify-center py-6"><Loader2 className="w-5 h-5 animate-spin text-brand" /></div>
                       ) : searchResults.length > 0 ? (
                         searchResults.map((item, idx) => (
                           <button key={idx}
@@ -384,10 +384,10 @@ export default function TalentLayout({ children }: { children: React.ReactNode }
                             className="w-full flex items-center justify-between p-3 rounded-2xl hover:bg-black/5 dark:hover:bg-white/5 transition-colors text-left group/item">
                             <div className="flex items-center gap-3">
                               <div className={`w-10 h-10 rounded-xl flex items-center justify-center group-hover/item:scale-110 transition-transform ${
-                                item.type === "MODULE"      ? "bg-gold-tint text-gold border border-gold-border"   :
-                                item.type === "EVENT"       ? "bg-gold-tint text-gold border border-gold-border" :
-                                item.type === "DELIVERABLE" ? "bg-gold-tint text-gold border border-gold-border"   :
-                                                              "bg-gold-tint text-gold border border-gold-border"
+                                item.type === "MODULE"      ? "bg-brand-tint text-brand border border-brand-border"   :
+                                item.type === "EVENT"       ? "bg-brand-tint text-brand border border-brand-border" :
+                                item.type === "DELIVERABLE" ? "bg-brand-tint text-brand border border-brand-border"   :
+                                                              "bg-brand-tint text-brand border border-brand-border"
                               }`}>
                                 {item.type === "MODULE"      ? <LayoutDashboard size={14}/> :
                                  item.type === "EVENT"       ? <Calendar size={14}/>        :
@@ -423,7 +423,7 @@ export default function TalentLayout({ children }: { children: React.ReactNode }
               >
                 <Bell className="w-5 h-5" />
                 {urgentCount > 0 && (
-                  <span className="absolute top-3 right-3 w-2 h-2 bg-terracotta rounded-full border-2 border-surface animate-pulse shadow-[0_0_8px_rgba(244,63,94,0.6)]" />
+                  <span className="absolute top-3 right-3 w-2 h-2 bg-danger rounded-full border-2 border-surface animate-pulse shadow-[0_0_8px_rgba(244,63,94,0.6)]" />
                 )}
               </button>
 
@@ -434,7 +434,7 @@ export default function TalentLayout({ children }: { children: React.ReactNode }
                     <div className="p-5 border-b border-black/5 dark:border-white/5 flex items-center justify-between bg-black/[0.02] dark:bg-white/[0.02]">
                       <h3 className="text-sm font-black text-midnight dark:text-white uppercase tracking-widest">Smart Alerts</h3>
                       {tasks.length > 0 && (
-                        <span className="bg-terracotta text-white px-2 py-1 rounded-md text-[9px] font-black">{tasks.length} Active</span>
+                        <span className="bg-danger text-white px-2 py-1 rounded-md text-[9px] font-black">{tasks.length} Active</span>
                       )}
                     </div>
                     <div className="flex-1 overflow-y-auto custom-scrollbar p-2 space-y-1">
@@ -444,20 +444,20 @@ export default function TalentLayout({ children }: { children: React.ReactNode }
                             onClick={() => { router.push(n.href); setIsNotificationsOpen(false); }}
                             className="w-full text-left p-4 rounded-2xl hover:bg-black/5 dark:hover:bg-white/5 transition-colors cursor-pointer border border-transparent hover:border-black/5 dark:hover:border-white/5 group">
                             <div className="flex items-start justify-between mb-1">
-                              <h4 className="text-xs font-black text-midnight dark:text-white group-hover:text-gold transition-colors">{n.title}</h4>
+                              <h4 className="text-xs font-black text-midnight dark:text-white group-hover:text-brand transition-colors">{n.title}</h4>
                               <span className={`text-[8px] font-black uppercase tracking-widest px-2 py-0.5 rounded-md shrink-0 ml-2 ${categoryStyle[n.category] || "bg-gray-100 text-gray-600"}`}>
                                 {n.category}
                               </span>
                             </div>
                             <p className="text-[10px] font-bold text-carbon/70 dark:text-white/50">{n.desc}</p>
-                            <span className="text-[9px] font-black text-gold mt-1.5 flex items-center gap-1 group-hover:gap-2 transition-all">
+                            <span className="text-[9px] font-black text-brand mt-1.5 flex items-center gap-1 group-hover:gap-2 transition-all">
                               Open <ChevronRight className="w-3 h-3" />
                             </span>
                           </button>
                         ))
                       ) : (
                         <div className="py-10 flex flex-col items-center justify-center text-center opacity-50">
-                          <CheckCircle2 className="w-8 h-8 mb-2 text-gold" />
+                          <CheckCircle2 className="w-8 h-8 mb-2 text-brand" />
                           <p className="text-xs font-black uppercase tracking-widest text-midnight dark:text-white">No Pending Alerts</p>
                         </div>
                       )}
@@ -481,7 +481,7 @@ export default function TalentLayout({ children }: { children: React.ReactNode }
             {userId && (
               <Link href={`/roster/${userId}`} target="_blank"
                 className="hidden lg:flex items-center gap-2 bg-midnight dark:bg-white text-white dark:text-midnight px-5 py-3 rounded-2xl text-[10px] font-black uppercase tracking-widest hover:bg-carbon dark:hover:bg-white/80 hover:scale-[1.02] active:scale-[0.98] transition-all shadow-xl shadow-midnight/20">
-                <Sparkles className="w-4 h-4 text-gold" /> Public Profile
+                <Sparkles className="w-4 h-4 text-brand" /> Public Profile
               </Link>
             )}
           </div>
@@ -517,13 +517,13 @@ export default function TalentLayout({ children }: { children: React.ReactNode }
 
                 {/* ── Profile Info ── */}
                 <section>
-                  <p className="text-[10px] font-black uppercase tracking-widest text-gold mb-4 flex items-center gap-2">
+                  <p className="text-[10px] font-black uppercase tracking-widest text-brand mb-4 flex items-center gap-2">
                     <UserCircle className="w-3.5 h-3.5" /> Profile Information
                   </p>
 
                   {/* Avatar */}
                   <div className="flex items-center gap-5 mb-6">
-                    <div className="w-20 h-20 rounded-2xl overflow-hidden bg-charcoal border border-gold/40 flex items-center justify-center text-3xl text-gold font-bold shadow-lg shadow-gold/10 relative group cursor-pointer shrink-0">
+                    <div className="w-20 h-20 rounded-2xl overflow-hidden bg-charcoal border border-brand/40 flex items-center justify-center text-3xl text-brand font-bold shadow-lg shadow-blue-500/10 relative group cursor-pointer shrink-0">
                       {session?.user?.image ? (
                         <img src={session.user.image} alt="Avatar" className="w-full h-full object-cover" />
                       ) : (
@@ -545,7 +545,7 @@ export default function TalentLayout({ children }: { children: React.ReactNode }
                       <input type="text"
                         value={settingsForm.firstName}
                         onChange={e => setSettingsForm(p => ({ ...p, firstName: e.target.value }))}
-                        className="w-full bg-black/[0.03] dark:bg-white/5 border border-black/5 dark:border-white/10 rounded-xl py-3 px-4 text-sm font-bold text-midnight dark:text-white focus:bg-white dark:focus:bg-white/10 focus:border-gold outline-none transition-all shadow-inner"
+                        className="w-full bg-black/[0.03] dark:bg-white/5 border border-black/5 dark:border-white/10 rounded-xl py-3 px-4 text-sm font-bold text-midnight dark:text-white focus:bg-white dark:focus:bg-white/10 focus:border-brand outline-none transition-all shadow-inner"
                       />
                     </div>
                     <div className="col-span-2">
@@ -553,7 +553,7 @@ export default function TalentLayout({ children }: { children: React.ReactNode }
                       <input type="text" maxLength={2}
                         value={settingsForm.middleName}
                         onChange={e => setSettingsForm(p => ({ ...p, middleName: e.target.value }))}
-                        className="w-full bg-black/[0.03] dark:bg-white/5 border border-black/5 dark:border-white/10 rounded-xl py-3 px-3 text-sm font-bold text-midnight dark:text-white focus:bg-white dark:focus:bg-white/10 focus:border-gold outline-none transition-all shadow-inner text-center"
+                        className="w-full bg-black/[0.03] dark:bg-white/5 border border-black/5 dark:border-white/10 rounded-xl py-3 px-3 text-sm font-bold text-midnight dark:text-white focus:bg-white dark:focus:bg-white/10 focus:border-brand outline-none transition-all shadow-inner text-center"
                       />
                     </div>
                     <div className="col-span-5">
@@ -561,7 +561,7 @@ export default function TalentLayout({ children }: { children: React.ReactNode }
                       <input type="text"
                         value={settingsForm.lastName}
                         onChange={e => setSettingsForm(p => ({ ...p, lastName: e.target.value }))}
-                        className="w-full bg-black/[0.03] dark:bg-white/5 border border-black/5 dark:border-white/10 rounded-xl py-3 px-4 text-sm font-bold text-midnight dark:text-white focus:bg-white dark:focus:bg-white/10 focus:border-gold outline-none transition-all shadow-inner"
+                        className="w-full bg-black/[0.03] dark:bg-white/5 border border-black/5 dark:border-white/10 rounded-xl py-3 px-4 text-sm font-bold text-midnight dark:text-white focus:bg-white dark:focus:bg-white/10 focus:border-brand outline-none transition-all shadow-inner"
                       />
                     </div>
                   </div>
@@ -579,7 +579,7 @@ export default function TalentLayout({ children }: { children: React.ReactNode }
 
                 {/* ── Appearance — exact admin pattern, 2 buttons only ── */}
                 <section>
-                  <p className="text-[10px] font-black uppercase tracking-widest text-gold mb-4 flex items-center gap-2">
+                  <p className="text-[10px] font-black uppercase tracking-widest text-brand mb-4 flex items-center gap-2">
                     <Monitor className="w-3.5 h-3.5" /> Appearance
                   </p>
                   <div className="grid grid-cols-2 gap-4">
@@ -587,7 +587,7 @@ export default function TalentLayout({ children }: { children: React.ReactNode }
                       onClick={() => setTheme("light")}
                       className={`p-4 border-2 rounded-2xl flex flex-col items-center justify-center gap-3 transition-colors ${
                         theme === "light"
-                          ? "border-gold bg-gold-tint text-charcoal"
+                          ? "border-brand bg-brand-tint text-charcoal"
                           : "border-transparent bg-black/5 dark:bg-white/5 text-carbon dark:text-white/60 hover:bg-black/10 dark:hover:bg-white/10"
                       }`}
                     >
@@ -598,7 +598,7 @@ export default function TalentLayout({ children }: { children: React.ReactNode }
                       onClick={() => setTheme("dark")}
                       className={`p-4 border-2 rounded-2xl flex flex-col items-center justify-center gap-3 transition-colors ${
                         theme === "dark"
-                          ? "border-gold bg-gold-tint text-charcoal"
+                          ? "border-brand bg-brand-tint text-charcoal"
                           : "border-transparent bg-black/5 dark:bg-white/5 text-carbon dark:text-white/60 hover:bg-black/10 dark:hover:bg-white/10"
                       }`}
                     >
@@ -613,7 +613,7 @@ export default function TalentLayout({ children }: { children: React.ReactNode }
 
                 {/* ── Security / Change Password ── */}
                 <section>
-                  <p className="text-[10px] font-black uppercase tracking-widest text-gold mb-4 flex items-center gap-2">
+                  <p className="text-[10px] font-black uppercase tracking-widest text-brand mb-4 flex items-center gap-2">
                     <Shield className="w-3.5 h-3.5" /> Change Password
                   </p>
                   <div className="space-y-4">
@@ -624,7 +624,7 @@ export default function TalentLayout({ children }: { children: React.ReactNode }
                           value={settingsForm.currentPassword}
                           onChange={e => setSettingsForm(p => ({ ...p, currentPassword: e.target.value }))}
                           placeholder="Enter current password"
-                          className="w-full bg-black/[0.03] dark:bg-white/5 border border-black/5 dark:border-white/10 rounded-xl py-3 px-4 pr-11 text-sm font-bold text-midnight dark:text-white focus:bg-white dark:focus:bg-white/10 focus:border-gold outline-none transition-all shadow-inner"
+                          className="w-full bg-black/[0.03] dark:bg-white/5 border border-black/5 dark:border-white/10 rounded-xl py-3 px-4 pr-11 text-sm font-bold text-midnight dark:text-white focus:bg-white dark:focus:bg-white/10 focus:border-brand outline-none transition-all shadow-inner"
                         />
                         <button type="button" onClick={() => setShowCurrentPw(!showCurrentPw)}
                           className="absolute right-3 top-1/2 -translate-y-1/2 text-carbon/50 dark:text-white/30 hover:text-midnight dark:hover:text-white transition-colors">
@@ -639,7 +639,7 @@ export default function TalentLayout({ children }: { children: React.ReactNode }
                           value={settingsForm.newPassword}
                           onChange={e => setSettingsForm(p => ({ ...p, newPassword: e.target.value }))}
                           placeholder="Min. 8 characters"
-                          className="w-full bg-black/[0.03] dark:bg-white/5 border border-black/5 dark:border-white/10 rounded-xl py-3 px-4 pr-11 text-sm font-bold text-midnight dark:text-white focus:bg-white dark:focus:bg-white/10 focus:border-gold outline-none transition-all shadow-inner"
+                          className="w-full bg-black/[0.03] dark:bg-white/5 border border-black/5 dark:border-white/10 rounded-xl py-3 px-4 pr-11 text-sm font-bold text-midnight dark:text-white focus:bg-white dark:focus:bg-white/10 focus:border-brand outline-none transition-all shadow-inner"
                         />
                         <button type="button" onClick={() => setShowNewPw(!showNewPw)}
                           className="absolute right-3 top-1/2 -translate-y-1/2 text-carbon/50 dark:text-white/30 hover:text-midnight dark:hover:text-white transition-colors">
@@ -653,7 +653,7 @@ export default function TalentLayout({ children }: { children: React.ReactNode }
                         value={settingsForm.confirmPassword}
                         onChange={e => setSettingsForm(p => ({ ...p, confirmPassword: e.target.value }))}
                         placeholder="Re-enter new password"
-                        className="w-full bg-black/[0.03] dark:bg-white/5 border border-black/5 dark:border-white/10 rounded-xl py-3 px-4 text-sm font-bold text-midnight dark:text-white focus:bg-white dark:focus:bg-white/10 focus:border-gold outline-none transition-all shadow-inner"
+                        className="w-full bg-black/[0.03] dark:bg-white/5 border border-black/5 dark:border-white/10 rounded-xl py-3 px-4 text-sm font-bold text-midnight dark:text-white focus:bg-white dark:focus:bg-white/10 focus:border-brand outline-none transition-all shadow-inner"
                       />
                     </div>
                   </div>
@@ -663,12 +663,12 @@ export default function TalentLayout({ children }: { children: React.ReactNode }
               {/* Sticky footer */}
               <div className="p-6 bg-black/[0.02] dark:bg-white/[0.02] border-t border-black/5 dark:border-white/5 mt-auto shrink-0 space-y-3">
                 {settingsError && (
-                  <p className="text-xs font-bold text-terracotta bg-terracotta-tint border border-terracotta-border rounded-xl py-2.5 px-4 text-center">
+                  <p className="text-xs font-bold text-danger bg-danger-tint border border-danger-border rounded-xl py-2.5 px-4 text-center">
                     {settingsError}
                   </p>
                 )}
                 {settingsSaved && (
-                  <p className="text-xs font-bold text-gold bg-gold-tint border border-gold-border rounded-xl py-2.5 px-4 text-center flex items-center justify-center gap-2">
+                  <p className="text-xs font-bold text-brand bg-brand-tint border border-brand-border rounded-xl py-2.5 px-4 text-center flex items-center justify-center gap-2">
                     <CheckCircle2 className="w-4 h-4" /> Changes saved — name updated!
                   </p>
                 )}
@@ -684,7 +684,7 @@ export default function TalentLayout({ children }: { children: React.ReactNode }
                     setIsSettingsOpen(false);
                     setIsLogoutModalOpen(true);
                   }}
-                  className="w-full border border-terracotta-border text-terracotta py-3 rounded-xl text-[10px] font-bold uppercase tracking-widest hover:bg-terracotta-tint transition-colors flex items-center justify-center gap-2"
+                  className="w-full border border-danger-border text-danger py-3 rounded-xl text-[10px] font-bold uppercase tracking-widest hover:bg-danger-tint transition-colors flex items-center justify-center gap-2"
                 >
                   <LogOut size={12} /> Sign Out
                 </button>
@@ -705,7 +705,7 @@ export default function TalentLayout({ children }: { children: React.ReactNode }
         confirmLabel="Yes, Sign Out"
         cancelLabel="Stay Logged In"
         variant="danger"
-        icon={<LogOut className="w-5 h-5 text-terracotta" />}
+        icon={<LogOut className="w-5 h-5 text-danger" />}
       />
 
     </div>

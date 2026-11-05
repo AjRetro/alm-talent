@@ -210,7 +210,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   if (status === "loading") {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center bg-background relative z-10">
-        <motion.div animate={{ rotate: 360 }} transition={{ duration: 2, repeat: Infinity, ease: "linear" }} className="w-12 h-12 border-4 border-midnight/10 dark:border-white/10 border-t-gold rounded-full mb-6 shadow-lg shadow-gold/20" />
+        <motion.div animate={{ rotate: 360 }} transition={{ duration: 2, repeat: Infinity, ease: "linear" }} className="w-12 h-12 border-4 border-midnight/10 dark:border-white/10 border-t-gold rounded-full mb-6 shadow-lg shadow-blue-500/20" />
         <p className="text-[10px] font-black uppercase tracking-widest text-carbon dark:text-white/60 animate-pulse">Initializing Command Center...</p>
       </div>
     );
@@ -265,8 +265,8 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   return (
     <div className="min-h-screen bg-background flex relative z-10 font-sans overflow-hidden">
       <div className="fixed inset-0 z-0 pointer-events-none opacity-60">
-        <motion.div animate={{ x: [0, 50, 0], y: [0, 30, 0] }} transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }} className="absolute top-[-10%] right-[-5%] w-[600px] h-[600px] bg-gold/5 rounded-full blur-[120px]" />
-        <motion.div animate={{ x: [0, -50, 0], y: [0, -30, 0] }} transition={{ duration: 20, repeat: Infinity, ease: "easeInOut" }} className="absolute bottom-[-10%] left-[-5%] w-[500px] h-[500px] bg-stone/10 rounded-full blur-[120px]" />
+        <motion.div animate={{ x: [0, 50, 0], y: [0, 30, 0] }} transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }} className="absolute top-[-10%] right-[-5%] w-[600px] h-[600px] bg-brand/5 rounded-full blur-[120px]" />
+        <motion.div animate={{ x: [0, -50, 0], y: [0, -30, 0] }} transition={{ duration: 20, repeat: Infinity, ease: "easeInOut" }} className="absolute bottom-[-10%] left-[-5%] w-[500px] h-[500px] bg-slate-50 rounded-full blur-[120px]" />
       </div>
 
       <aside className="hidden lg:flex flex-col w-[280px] bg-midnight/95 backdrop-blur-3xl text-white fixed h-[calc(100vh-32px)] top-4 left-4 z-20 rounded-[1.5rem] sm:rounded-[2rem] shadow-[0_20px_40px_rgba(0,0,0,0.2)] border border-white/10 overflow-hidden">
@@ -296,7 +296,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             <div className="min-w-0">
               <div className="flex items-center gap-2">
                 <h1 className="text-base sm:text-xl font-black text-midnight dark:text-white tracking-tight leading-none truncate">Command Center</h1>
-                <span className="hidden xs:inline-flex bg-gold-tint text-gold border border-gold-border px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-md text-[8px] font-black uppercase tracking-widest items-center gap-1 shadow-sm shrink-0">
+                <span className="hidden xs:inline-flex bg-brand-tint text-brand border border-brand-border px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-md text-[8px] font-black uppercase tracking-widest items-center gap-1 shadow-sm shrink-0">
                   <Sparkles className="w-2.5 h-2.5 sm:w-3 sm:h-3" /> Secure
                 </span>
               </div>
@@ -306,7 +306,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
           <div className="flex items-center gap-2 sm:gap-4 shrink-0 relative">
             <div className="relative hidden md:block group z-50">
-              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-carbon group-focus-within:text-gold transition-colors" />
+              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-carbon group-focus-within:text-brand transition-colors" />
               <input 
                 type="text" 
                 value={searchQuery}
@@ -314,7 +314,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                 onFocus={() => setIsSearchFocused(true)}
                 onBlur={() => setTimeout(() => setIsSearchFocused(false), 200)}
                 placeholder="Search globally..." 
-                className="w-72 bg-black/5 dark:bg-white/5 border border-transparent rounded-2xl py-3 pl-11 pr-4 text-sm font-bold text-midnight dark:text-white focus:outline-none focus:ring-4 focus:ring-gold/15 focus:bg-surface focus:border-brand-border transition-all shadow-inner placeholder:text-carbon/50 dark:placeholder:text-white/30"
+                className="w-72 bg-black/5 dark:bg-white/5 border border-transparent rounded-2xl py-3 pl-11 pr-4 text-sm font-bold text-midnight dark:text-white focus:outline-none focus:ring-4 focus:ring-brand/15 focus:bg-surface focus:border-brand-border transition-all shadow-inner placeholder:text-carbon/50 dark:placeholder:text-white/30"
               />
               
               <AnimatePresence>
@@ -330,7 +330,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                       
                       {isSearching ? (
                         <div className="flex items-center justify-center py-4">
-                           <Loader2 className="w-5 h-5 animate-spin text-gold" />
+                           <Loader2 className="w-5 h-5 animate-spin text-brand" />
                         </div>
                       ) : searchResults.length > 0 ? (
                         searchResults.map((item, idx) => (
@@ -344,7 +344,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                             className="w-full flex items-center justify-between p-3 rounded-2xl hover:bg-black/5 dark:hover:bg-white/5 transition-colors text-left group/item"
                           >
                             <div className="flex items-center gap-3">
-                              <div className="w-10 h-10 rounded-xl bg-gold-tint flex items-center justify-center text-gold group-hover/item:scale-110 transition-transform">
+                              <div className="w-10 h-10 rounded-xl bg-brand-tint flex items-center justify-center text-brand group-hover/item:scale-110 transition-transform">
                                 {item.type === "MODULE" ? <LayoutDashboard size={14} /> :
                                  item.type === "TALENT" ? <Users size={14} /> :
                                  item.type === "CLIENT" ? <Briefcase size={14} /> :
@@ -379,7 +379,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
               >
                 <Bell className="w-5 h-5" />
                 {smartNotifications.length > 0 && (
-                  <span className="absolute top-3 right-3 w-2 h-2 bg-terracotta rounded-full border-2 border-surface animate-pulse shadow-[0_0_8px_rgba(244,63,94,0.6)]"></span>
+                  <span className="absolute top-3 right-3 w-2 h-2 bg-danger rounded-full border-2 border-surface animate-pulse shadow-[0_0_8px_rgba(244,63,94,0.6)]"></span>
                 )}
               </button>
 
@@ -393,7 +393,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                   >
                     <div className="p-5 border-b border-black/5 dark:border-white/5 flex items-center justify-between bg-black/[0.02] dark:bg-white/[0.02]">
                       <h3 className="text-sm font-black text-midnight dark:text-white uppercase tracking-widest">Smart Alerts</h3>
-                      <span className="bg-terracotta text-white px-2 py-1 rounded-md text-[9px] font-black">{smartNotifications.length} Active</span>
+                      <span className="bg-danger text-white px-2 py-1 rounded-md text-[9px] font-black">{smartNotifications.length} Active</span>
                     </div>
                     <div className="flex-1 overflow-y-auto custom-scrollbar p-2 space-y-1">
                       {smartNotifications.length > 0 ? (
@@ -411,11 +411,11 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                             <div className="flex items-start justify-between mb-1">
                               <h4 className="text-xs font-black text-midnight dark:text-white">{n.title}</h4>
                               <span className={`text-[8px] font-black uppercase tracking-widest px-2 py-0.5 rounded-md ${
-                                n.urgent ? 'bg-terracotta-tint text-terracotta border border-terracotta-border' : 'bg-stone/30 text-charcoal'
+                                n.urgent ? 'bg-danger-tint text-danger border border-danger-border' : 'bg-slate-100 text-charcoal'
                               }`}>{n.category}</span>
                             </div>
                             <p className="text-[10px] font-bold text-carbon/70 dark:text-white/50">{n.desc}</p>
-                            <span className="text-[9px] font-black text-gold mt-1.5 flex items-center gap-1 group-hover:gap-2 transition-all">
+                            <span className="text-[9px] font-black text-brand mt-1.5 flex items-center gap-1 group-hover:gap-2 transition-all">
                               Open <ChevronRight className="w-3 h-3" />
                             </span>
                           </div>
@@ -477,7 +477,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                 <section>
                   <p className="text-[10px] font-black uppercase tracking-widest text-brand mb-4 flex items-center gap-2"><Users className="w-3.5 h-3.5"/> Profile Information</p>
                   <div className="flex items-center gap-5 mb-6">
-                    <div className="w-20 h-20 rounded-2xl bg-charcoal border border-gold/40 flex items-center justify-center text-3xl text-gold font-bold shadow-md">
+                    <div className="w-20 h-20 rounded-2xl bg-charcoal border border-brand/40 flex items-center justify-center text-3xl text-brand font-bold shadow-md">
                       {(displayName || session?.user?.name)?.charAt(0) || "A"}
                     </div>
                     <div>
@@ -533,7 +533,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                     </button>
                     <button 
                       onClick={() => setTheme('dark')}
-                      className={`p-4 border-2 rounded-2xl flex flex-col items-center justify-center gap-3 transition-colors ${theme === 'dark' ? 'border-brand bg-blue-50 text-blue-700 dark:bg-gold-tint/40 dark:text-gold' : 'border-transparent bg-black/5 dark:bg-white/5 text-carbon dark:text-white/60 hover:bg-black/10 dark:hover:bg-white/10'}`}
+                      className={`p-4 border-2 rounded-2xl flex flex-col items-center justify-center gap-3 transition-colors ${theme === 'dark' ? 'border-brand bg-blue-50 text-blue-700 dark:bg-brand-tint/40 dark:text-brand' : 'border-transparent bg-black/5 dark:bg-white/5 text-carbon dark:text-white/60 hover:bg-black/10 dark:hover:bg-white/10'}`}
                     >
                       <Moon className="w-6 h-6" />
                       <span className="text-[10px] font-black uppercase tracking-widest">Dark Mode</span>

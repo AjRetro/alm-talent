@@ -785,13 +785,13 @@ export default function FloatingChat() {
             <div className="shrink-0 flex flex-col bg-charcoal text-white text-white px-4 pt-4 pb-3 sm:px-5 sm:pt-5 border-b border-white/5">
               <div className="flex items-center justify-between mb-3">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-gold to-gold-hover flex items-center justify-center text-midnight font-black shadow-md">
+                  <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-brand to-brand-hover flex items-center justify-center text-midnight font-black shadow-md">
                     <Sparkles size={16} />
                   </div>
                   <div>
                     <h3 className="font-black tracking-tight text-base leading-none">ALM Concierge</h3>
                     <p className="text-[10px] text-white/60 font-semibold mt-0.5 flex items-center gap-1">
-                      <Zap size={8} className="text-gold" />
+                      <Zap size={8} className="text-brand" />
                       AI-Powered Talent Booking
                     </p>
                   </div>
@@ -840,7 +840,7 @@ export default function FloatingChat() {
                         </button>
                         <button
                           onClick={handleClearChat}
-                          className="flex-1 py-1.5 rounded-lg bg-terracotta/80 hover:bg-terracotta text-[10px] font-bold text-white transition-colors"
+                          className="flex-1 py-1.5 rounded-lg bg-danger/80 hover:bg-danger text-[10px] font-bold text-white transition-colors"
                         >
                           Yes, Clear
                         </button>
@@ -871,7 +871,7 @@ export default function FloatingChat() {
                   >
                     <Users size={13} /> My Talents
                     {clientRooms.length > 0 && (
-                      <span className="w-4 h-4 rounded-full bg-gold text-[9px] text-white flex items-center justify-center font-bold">
+                      <span className="w-4 h-4 rounded-full bg-brand text-[9px] text-white flex items-center justify-center font-bold">
                         {clientRooms.length}
                       </span>
                     )}
@@ -934,7 +934,7 @@ export default function FloatingChat() {
                                         key={qrIdx}
                                         onClick={() => handleSendMessage(qr)}
                                         disabled={isLoading}
-                                        className="rounded-xl bg-gradient-to-r from-gold/10 to-gold/5 border border-gold-border px-3 py-1.5 text-[10px] font-bold text-gold-hover dark:text-gold hover:from-gold/25 hover:to-gold/15 hover:border-gold/40 transition-all disabled:opacity-50"
+                                        className="rounded-xl bg-gradient-to-r from-brand/10 to-brand/5 border border-brand-border px-3 py-1.5 text-[10px] font-bold text-brand-hover dark:text-brand hover:from-brand/25 hover:to-brand/15 hover:border-brand/40 transition-all disabled:opacity-50"
                                       >
                                         {qr}
                                       </button>
@@ -948,7 +948,7 @@ export default function FloatingChat() {
                             {msg.type === "talent_results" && (
                               <div className="rounded-2xl p-4 bg-white dark:bg-white/5 border border-black/5 dark:border-white/10 shadow-sm rounded-bl-sm space-y-3">
                                 <div className="flex items-start gap-2 text-xs text-carbon dark:text-chrome">
-                                  <Sparkles size={14} className="text-gold shrink-0 mt-0.5" />
+                                  <Sparkles size={14} className="text-brand shrink-0 mt-0.5" />
                                   <div className="flex-1 font-medium leading-relaxed">
                                     <FormattedMessage content={msg.text} />
                                   </div>
@@ -977,7 +977,7 @@ export default function FloatingChat() {
                                             {t.category} · ₱{t.baseRate?.toLocaleString() || "Quote"}
                                             {t.rating > 0 && (
                                               <span className="inline-flex items-center gap-0.5 ml-1">
-                                                <Star size={8} className="text-gold fill-gold" />
+                                                <Star size={8} className="text-brand fill-brand" />
                                                 {t.rating.toFixed(1)}
                                               </span>
                                             )}
@@ -995,7 +995,7 @@ export default function FloatingChat() {
                                         </button>
                                         <button
                                           onClick={() => handleOpenBookingIntake(t)}
-                                          className="px-2.5 py-1.5 rounded-lg bg-gradient-to-r from-gold to-gold-hover text-midnight text-[9px] font-black uppercase tracking-wider hover:scale-105 transition shrink-0 shadow-sm"
+                                          className="px-2.5 py-1.5 rounded-lg bg-gradient-to-r from-brand to-brand-hover text-midnight text-[9px] font-black uppercase tracking-wider hover:scale-105 transition shrink-0 shadow-sm"
                                         >
                                           Book →
                                         </button>
@@ -1011,7 +1011,7 @@ export default function FloatingChat() {
                                         key={qrIdx}
                                         onClick={() => handleSendMessage(qr)}
                                         disabled={isLoading}
-                                        className="rounded-xl bg-gradient-to-r from-gold/10 to-gold/5 border border-gold-border px-3 py-1.5 text-[10px] font-bold text-gold-hover dark:text-gold hover:from-gold/25 hover:to-gold/15 hover:border-gold/40 transition-all disabled:opacity-50"
+                                        className="rounded-xl bg-gradient-to-r from-brand/10 to-brand/5 border border-brand-border px-3 py-1.5 text-[10px] font-bold text-brand-hover dark:text-brand hover:from-brand/25 hover:to-brand/15 hover:border-brand/40 transition-all disabled:opacity-50"
                                       >
                                         {qr}
                                       </button>
@@ -1040,22 +1040,22 @@ export default function FloatingChat() {
 
                             {/* 3. BOOKING DRAFT INTERACTIVE CARD */}
                             {msg.type === "booking_draft" && (
-                              <div className="rounded-2xl p-4 sm:p-5 bg-white dark:bg-white/5 border-2 border-gold/30 dark:border-gold/30 shadow-md rounded-bl-sm space-y-3.5">
+                              <div className="rounded-2xl p-4 sm:p-5 bg-white dark:bg-white/5 border-2 border-brand/30 dark:border-brand/30 shadow-md rounded-bl-sm space-y-3.5">
                                 {/* Step Progress Indicator (Step 2: Review Draft) */}
                                 <BookingStepProgress currentStep={2} />
 
                                 <div className="flex items-center justify-between border-b border-black/5 dark:border-white/10 pb-2.5">
                                   <div className="flex items-center gap-2">
-                                    <div className="w-6 h-6 rounded-md bg-gold/10 text-gold dark:text-gold flex items-center justify-center">
+                                    <div className="w-6 h-6 rounded-md bg-brand/10 text-brand dark:text-brand flex items-center justify-center">
                                       <Calendar size={13} />
                                     </div>
-                                    <span className="text-[10px] font-black uppercase tracking-widest text-gold dark:text-gold">
+                                    <span className="text-[10px] font-black uppercase tracking-widest text-brand dark:text-brand">
                                       Booking Summary Draft
                                     </span>
                                   </div>
                                   <span className={`text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full ${msg.isConfirmed
-                                      ? "bg-gold/10 text-gold dark:text-gold"
-                                      : "bg-gold/10 text-gold dark:text-gold"
+                                      ? "bg-brand/10 text-brand dark:text-brand"
+                                      : "bg-brand/10 text-brand dark:text-brand"
                                     }`}>
                                     {msg.isConfirmed ? "Confirmed" : "Pending Confirmation"}
                                   </span>
@@ -1064,7 +1064,7 @@ export default function FloatingChat() {
                                 {/* Talent header with image */}
                                 <div className="flex items-center gap-3 pb-2">
                                   {msg.draft.imageUrl ? (
-                                    <div className="w-11 h-11 rounded-full overflow-hidden relative border-2 border-gold/30 shrink-0">
+                                    <div className="w-11 h-11 rounded-full overflow-hidden relative border-2 border-brand/30 shrink-0">
                                       <Image src={msg.draft.imageUrl} alt={msg.draft.talentName} fill className="object-cover" />
                                     </div>
                                   ) : (
@@ -1079,7 +1079,7 @@ export default function FloatingChat() {
                                       <button
                                         type="button"
                                         onClick={() => setInspectingTalentId(msg.draft.talentName)}
-                                        className="text-[9px] font-black uppercase tracking-wider text-gold dark:text-gold hover:underline flex items-center gap-0.5"
+                                        className="text-[9px] font-black uppercase tracking-wider text-brand dark:text-brand hover:underline flex items-center gap-0.5"
                                       >
                                         <User size={9} /> View Profile
                                       </button>
@@ -1116,12 +1116,12 @@ export default function FloatingChat() {
                                   </div>
                                   <div className="flex justify-between items-center pt-2 border-t border-black/5 dark:border-white/10">
                                     <span className="text-carbon dark:text-chrome text-[10px] uppercase font-black">Base Rate</span>
-                                    <span className="font-black text-sm text-gold dark:text-gold">
+                                    <span className="font-black text-sm text-brand dark:text-brand">
                                       ₱{msg.draft.baseRate?.toLocaleString() || "0"}
                                     </span>
                                   </div>
                                   {msg.draft.surchargeNote && (
-                                    <p className="text-[10px] text-gold dark:text-gold bg-gold/10 px-2 py-1 rounded-lg font-bold">
+                                    <p className="text-[10px] text-brand dark:text-brand bg-brand/10 px-2 py-1 rounded-lg font-bold">
                                       ⚠️ {msg.draft.surchargeNote}
                                     </p>
                                   )}
@@ -1134,7 +1134,7 @@ export default function FloatingChat() {
 
                                 {/* Confirmation Button */}
                                 {msg.isConfirmed ? (
-                                  <div className="flex items-center justify-center gap-2 py-2.5 rounded-xl bg-gold/10 text-gold dark:text-gold text-xs font-black uppercase tracking-wider">
+                                  <div className="flex items-center justify-center gap-2 py-2.5 rounded-xl bg-brand/10 text-brand dark:text-brand text-xs font-black uppercase tracking-wider">
                                     <CheckCircle2 size={14} /> Confirmed & Requested
                                   </div>
                                 ) : (
@@ -1158,12 +1158,12 @@ export default function FloatingChat() {
 
                             {/* 4. BOOKING SUCCESS CONFIRMATION CARD */}
                             {msg.type === "booking_success" && (
-                              <div className="rounded-2xl p-4 sm:p-5 bg-gradient-to-br from-gold/10 via-transparent to-stone/20 border border-gold/30 rounded-bl-sm space-y-3.5">
+                              <div className="rounded-2xl p-4 sm:p-5 bg-gradient-to-br from-brand/10 via-transparent to-slate-100/20 border border-brand/30 rounded-bl-sm space-y-3.5">
                                 {/* Step Progress Indicator (Step 3: Confirmed & Escrow) */}
                                 <BookingStepProgress currentStep={3} />
 
                                 <div className="flex items-center gap-2.5">
-                                  <div className="w-8 h-8 rounded-full bg-gold text-white flex items-center justify-center shrink-0 shadow-md">
+                                  <div className="w-8 h-8 rounded-full bg-brand text-white flex items-center justify-center shrink-0 shadow-md">
                                     <CheckCircle2 size={18} />
                                   </div>
                                   <div>
@@ -1180,19 +1180,19 @@ export default function FloatingChat() {
                                   We have notified <strong className="text-midnight dark:text-frost">{msg.booking.talentName}</strong> for your event on <strong className="text-midnight dark:text-frost">{msg.booking.eventDate}</strong>.
                                 </p>
 
-                                <div className="bg-gold-tint/40 rounded-xl p-3 space-y-1.5">
-                                  <p className="text-[10px] font-black uppercase tracking-widest text-gold dark:text-gold">What happens next?</p>
+                                <div className="bg-brand-tint/40 rounded-xl p-3 space-y-1.5">
+                                  <p className="text-[10px] font-black uppercase tracking-widest text-brand dark:text-brand">What happens next?</p>
                                   <ul className="text-[10px] text-carbon dark:text-chrome space-y-1 font-medium">
                                     <li className="flex items-start gap-1.5">
-                                      <span className="text-gold mt-0.5">1.</span>
+                                      <span className="text-brand mt-0.5">1.</span>
                                       The talent reviews and confirms your booking
                                     </li>
                                     <li className="flex items-start gap-1.5">
-                                      <span className="text-gold mt-0.5">2.</span>
+                                      <span className="text-brand mt-0.5">2.</span>
                                       50% deposit secures the booking
                                     </li>
                                     <li className="flex items-start gap-1.5">
-                                      <span className="text-gold mt-0.5">3.</span>
+                                      <span className="text-brand mt-0.5">3.</span>
                                       Coordinate event details via direct chat
                                     </li>
                                   </ul>
@@ -1219,7 +1219,7 @@ export default function FloatingChat() {
                             {msg.type === "booking_status" && (
                               <div className="rounded-2xl p-4 bg-white dark:bg-white/5 border border-black/5 dark:border-white/10 shadow-sm rounded-bl-sm space-y-3">
                                 <div className="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-carbon dark:text-chrome">
-                                  <Calendar size={13} className="text-gold" />
+                                  <Calendar size={13} className="text-brand" />
                                   <span>{msg.text}</span>
                                 </div>
                                 <div className="space-y-2">
@@ -1236,9 +1236,9 @@ export default function FloatingChat() {
                                       </div>
                                       <span
                                         className={`text-[8px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full ${b.status === "CONFIRMED"
-                                            ? "bg-gold/10 text-gold dark:text-gold"
+                                            ? "bg-brand/10 text-brand dark:text-brand"
                                             : b.status === "PENDING"
-                                              ? "bg-gold/10 text-gold dark:text-gold"
+                                              ? "bg-brand/10 text-brand dark:text-brand"
                                               : "bg-black/5 text-carbon dark:text-chrome"
                                           }`}
                                       >
@@ -1255,7 +1255,7 @@ export default function FloatingChat() {
                                         key={qrIdx}
                                         onClick={() => handleSendMessage(qr)}
                                         disabled={isLoading}
-                                        className="rounded-xl bg-gradient-to-r from-gold/10 to-gold/5 border border-gold-border px-3 py-1.5 text-[10px] font-bold text-gold-hover dark:text-gold hover:from-gold/25 hover:to-gold/15 hover:border-gold/40 transition-all disabled:opacity-50"
+                                        className="rounded-xl bg-gradient-to-r from-brand/10 to-brand/5 border border-brand-border px-3 py-1.5 text-[10px] font-bold text-brand-hover dark:text-brand hover:from-brand/25 hover:to-brand/15 hover:border-brand/40 transition-all disabled:opacity-50"
                                       >
                                         {qr}
                                       </button>
@@ -1279,8 +1279,8 @@ export default function FloatingChat() {
 
                   {/* INLINE AUTH GATE (When unauthenticated client tries to confirm a booking) */}
                   {showAuthGateForDraft && (
-                    <div className="rounded-2xl p-4 bg-gold/10 border border-gold/30 space-y-3">
-                      <div className="flex items-center gap-2 text-gold-hover dark:text-gold">
+                    <div className="rounded-2xl p-4 bg-brand/10 border border-brand/30 space-y-3">
+                      <div className="flex items-center gap-2 text-brand-hover dark:text-brand">
                         <Lock size={14} />
                         <span className="text-[10px] font-black uppercase tracking-widest">Sign In Required</span>
                       </div>
@@ -1351,7 +1351,7 @@ export default function FloatingChat() {
                       value={input}
                       onChange={(e) => setInput(e.target.value)}
                       placeholder="Ask concierge or book talent..."
-                      className="flex-1 rounded-full border border-black/10 dark:border-white/10 bg-slate-50 dark:bg-slate-800/40 px-4 py-2.5 text-base sm:text-xs font-medium text-midnight dark:text-frost placeholder:text-carbon/60 dark:placeholder:text-chrome/50 focus:border-gold dark:focus:border-gold focus:outline-none transition-colors"
+                      className="flex-1 rounded-full border border-black/10 dark:border-white/10 bg-slate-50 dark:bg-slate-800/40 px-4 py-2.5 text-base sm:text-xs font-medium text-midnight dark:text-frost placeholder:text-carbon/60 dark:placeholder:text-chrome/50 focus:border-brand dark:focus:border-brand focus:outline-none transition-colors"
                       disabled={isLoading}
                     />
                     <button
@@ -1410,15 +1410,15 @@ export default function FloatingChat() {
                                 <div className="flex items-center gap-1.5 mt-0.5">
                                   {room.isAccepted ? (
                                     <>
-                                      <ShieldCheck size={11} className="text-gold" />
-                                      <span className="text-[9px] font-bold text-gold dark:text-gold uppercase tracking-widest">
+                                      <ShieldCheck size={11} className="text-brand" />
+                                      <span className="text-[9px] font-bold text-brand dark:text-brand uppercase tracking-widest">
                                         Confirmed
                                       </span>
                                     </>
                                   ) : (
                                     <>
-                                      <div className="w-2 h-2 rounded-full bg-gold" />
-                                      <span className="text-[9px] font-bold text-gold dark:text-gold uppercase tracking-widest">
+                                      <div className="w-2 h-2 rounded-full bg-brand" />
+                                      <span className="text-[9px] font-bold text-brand dark:text-brand uppercase tracking-widest">
                                         Pending
                                       </span>
                                     </>
@@ -1500,7 +1500,7 @@ export default function FloatingChat() {
                           onClick={() => talentFileInputRef.current?.click()}
                           disabled={isUploadingTalentFile || isSendingTalent}
                           title="Attach File"
-                          className="w-9 h-9 min-w-0 px-0 rounded-xl bg-gold hover:bg-gold text-midnight transition-colors flex items-center justify-center font-bold text-sm cursor-pointer disabled:opacity-50"
+                          className="w-9 h-9 min-w-0 px-0 rounded-xl bg-brand hover:bg-brand text-midnight transition-colors flex items-center justify-center font-bold text-sm cursor-pointer disabled:opacity-50"
                         >
                           {isUploadingTalentFile ? <Loader2 className="w-4 h-4 animate-spin text-midnight" /> : "+"}
                         </button>
@@ -1523,8 +1523,8 @@ export default function FloatingChat() {
                         </form>
                       </div>
                     ) : (
-                      <div className="shrink-0 p-3 bg-gold/10 border-t border-gold/20 text-center">
-                        <p className="text-[10px] font-bold text-gold dark:text-gold uppercase tracking-widest">
+                      <div className="shrink-0 p-3 bg-brand/10 border-t border-brand/20 text-center">
+                        <p className="text-[10px] font-bold text-brand dark:text-brand uppercase tracking-widest">
                           Waiting for Talent to Accept
                         </p>
                       </div>

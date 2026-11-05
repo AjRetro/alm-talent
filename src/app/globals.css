@@ -6,56 +6,63 @@
 
 @theme inline {
   /* =========================================
-     ALM SLATE NAVY & COOL STEEL SYSTEM
+     ALM ATMOSPHERIC GLACIER & METALLIC SLATE SYSTEM
      ========================================= */
-  /* COLOR 1: CLEAN LIGHT SURFACE (Zero Brown/Beige) */
-  --color-canvas: #F8FAFC;
+  /* COLOR 1: GLACIER ICE SURFACES */
+  --color-canvas: #F8FBFF;
+  --color-canvas-subtle: #F1F5FB;
   --color-surface: #FFFFFF;
-  --color-border: #E2E8F0;
-  --color-stone: #E2E8F0;
-  --color-stone-muted: #F1F5F9;
+  --color-surface-well: #F5F9FF;
+  --color-border: #D8E4F2;
+  --color-border-subtle: #E2EDF8;
+  --color-stone: #D8E4F2;
+  --color-stone-muted: #F1F5FB;
 
-  /* COLOR 2: DEEP SLATE NAVY TYPOGRAPHY */
+  /* COLOR 2: METALLIC STEEL & SLATE TYPOGRAPHY */
+  --color-ink-midnight: #0B1528;
   --color-ink: #0F172A;
-  --color-ink-muted: #64748B;
+  --color-ink-steel: #486581;
+  --color-ink-muted: #627D98;
+  --color-ink-eyebrow: #2B4C7E;
   --color-charcoal: #0F172A;
-  --color-charcoal-muted: #64748B;
+  --color-charcoal-muted: #486581;
   --color-charcoal-light: #1E293B;
 
-  /* COLOR 3: SLATE-BLUE & VIBRANT BLUE ACCENT */
-  --color-brand: #3B82F6;
-  --color-brand-hover: #2563EB;
-  --color-brand-tint: #EFF6FF;
+  /* COLOR 3: VIBRANT COBALT & ICE-BLUE BRAND ACCENTS */
+  --color-brand: #2563EB;
+  --color-brand-hover: #1D4ED8;
+  --color-brand-tint: #EBF3FE;
+  --color-brand-ice: #EBF3FE;
   --color-brand-border: #BFDBFE;
-  --color-accent-slate: #475569;
-  --color-accent-slate-light: #94A3B8;
+  --color-accent-slate: #334E68;
+  --color-accent-slate-light: #64748B;
 
-  /* Aliasing gold tokens to brand blue for full backward-compat */
-  --color-gold: #3B82F6;
-  --color-gold-hover: #2563EB;
-  --color-gold-tint: #EFF6FF;
+  /* Backward compatibility aliasing */
+  --color-gold: #2563EB;
+  --color-gold-hover: #1D4ED8;
+  --color-gold-tint: #EBF3FE;
   --color-gold-border: #BFDBFE;
+  --color-pewter: #2563EB;
 
   /* COLOR 4: CLEAN SEMANTIC ALERT */
-  --color-danger: #EF4444;
+  --color-danger: #DC2626;
   --color-danger-tint: #FEF2F2;
   --color-danger-border: #FECACA;
-  --color-terracotta: #EF4444;
+  --color-terracotta: #DC2626;
   --color-terracotta-tint: #FEF2F2;
   --color-terracotta-border: #FECACA;
 
-  /* BACKWARD COMPATIBILITY TOKENS */
-  --color-midnight: #0F172A;
-  --color-carbon: #64748B;
-  --color-frost: #F8FAFC;
-  --color-chrome: #E2E8F0;
-  --color-nickel: #64748B;
-  --color-pewter: #3B82F6;
+  /* Legacy Variable Compatibility */
+  --color-midnight: #0B1528;
+  --color-carbon: #486581;
+  --color-frost: #F8FBFF;
+  --color-chrome: #D8E4F2;
+  --color-nickel: #627D98;
 
   /* Status Colors */
-  --color-emerald: #3B82F6;
-  --color-amber: #3B82F6;
-  --color-rose: #EF4444;
+  --color-emerald: #2563EB;
+  --color-amber: #2563EB;
+  --color-rose: #DC2626;
 
   /* Modern Cool Slate-Blue Scale */
   --color-blue-50: #EFF6FF;
@@ -118,8 +125,8 @@
 }
 
 :root {
-  /* ALM Slate Navy & Cool Steel System */
-  --background: #F8FAFC;
+  /* ALM Atmospheric Glacier & Metallic Slate Root Variables */
+  --background: #F8FBFF;
   --foreground: #0F172A;
   --card: #FFFFFF;
   --card-foreground: #0F172A;
@@ -127,71 +134,71 @@
   --popover-foreground: #0F172A;
   --primary: #0F172A;
   --primary-foreground: #FFFFFF;
-  --secondary: #F1F5F9;
+  --secondary: #F1F5FB;
   --secondary-foreground: #0F172A;
-  --muted: #F8FAFC;
-  --muted-foreground: #64748B;
-  --accent: #3B82F6;
+  --muted: #F8FBFF;
+  --muted-foreground: #486581;
+  --accent: #2563EB;
   --accent-foreground: #FFFFFF;
-  --destructive: #EF4444;
+  --destructive: #DC2626;
   --destructive-foreground: #FFFFFF;
-  --border: #E2E8F0;
-  --input: #E2E8F0;
-  --ring: #3B82F6;
+  --border: #D8E4F2;
+  --input: #D8E4F2;
+  --ring: #2563EB;
 
   --radius: 0.75rem;
 
   /* Charts & Sidebar */
   --chart-1: #0F172A;
-  --chart-2: #3B82F6;
-  --chart-3: #64748B;
-  --chart-4: #94A3B8;
-  --chart-5: #E2E8F0;
+  --chart-2: #2563EB;
+  --chart-3: #486581;
+  --chart-4: #64748B;
+  --chart-5: #D8E4F2;
   --sidebar: #FFFFFF;
   --sidebar-foreground: #0F172A;
   --sidebar-primary: #0F172A;
   --sidebar-primary-foreground: #FFFFFF;
-  --sidebar-accent: #EFF6FF;
-  --sidebar-accent-foreground: #3B82F6;
-  --sidebar-border: #E2E8F0;
-  --sidebar-ring: #3B82F6;
+  --sidebar-accent: #EBF3FE;
+  --sidebar-accent-foreground: #2563EB;
+  --sidebar-border: #D8E4F2;
+  --sidebar-ring: #2563EB;
 }
 
 .dark {
-  /* Elevated Slate Navy Dark Surface */
-  --background: #0B0F19;
-  --foreground: #F8FAFC;
-  --card: #111827;
-  --card-foreground: #F8FAFC;
-  --popover: #111827;
-  --popover-foreground: #F8FAFC;
-  --primary: #F8FAFC;
-  --primary-foreground: #0F172A;
+  /* Elevated Deep Midnight Navy Dark Surface */
+  --background: #0B1120;
+  --foreground: #F8FBFF;
+  --card: #0F172A;
+  --card-foreground: #F8FBFF;
+  --popover: #0F172A;
+  --popover-foreground: #F8FBFF;
+  --primary: #F8FBFF;
+  --primary-foreground: #0B1120;
   --secondary: #1E293B;
-  --secondary-foreground: #F8FAFC;
+  --secondary-foreground: #F8FBFF;
   --muted: #1E293B;
   --muted-foreground: #94A3B8;
-  --accent: #3B82F6;
+  --accent: #2563EB;
   --accent-foreground: #FFFFFF;
-  --destructive: #EF4444;
+  --destructive: #DC2626;
   --destructive-foreground: #FFFFFF;
   --border: #1E293B;
   --input: #1E293B;
-  --ring: #3B82F6;
+  --ring: #2563EB;
 
-  --chart-1: #3B82F6;
+  --chart-1: #2563EB;
   --chart-2: #60A5FA;
   --chart-3: #94A3B8;
   --chart-4: #BFDBFE;
   --chart-5: #1E293B;
-  --sidebar: #111827;
-  --sidebar-foreground: #F8FAFC;
-  --sidebar-primary: #3B82F6;
+  --sidebar: #0F172A;
+  --sidebar-foreground: #F8FBFF;
+  --sidebar-primary: #2563EB;
   --sidebar-primary-foreground: #FFFFFF;
   --sidebar-accent: #1E293B;
   --sidebar-accent-foreground: #60A5FA;
   --sidebar-border: #1E293B;
-  --sidebar-ring: #3B82F6;
+  --sidebar-ring: #2563EB;
 }
 
 @layer base {
@@ -215,6 +222,32 @@
 }
 
 /* CUSTOM UTILITIES AND ANIMATIONS */
+
+@utility text-metallic-steel {
+  background-image: linear-gradient(135deg, #0F172A 0%, #334E68 50%, #64748B 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@utility text-ink-steel {
+  color: #486581;
+}
+
+@utility text-ink-eyebrow {
+  color: #2B4C7E;
+}
+
+@utility card-frosted-slate {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(16px);
+  border: 1px solid #D8E4F2;
+  box-shadow: 0 10px 30px -10px rgba(30, 64, 175, 0.08);
+}
+
+@utility well-glacier {
+  background: linear-gradient(180deg, #FFFFFF 0%, #F5F9FF 100%);
+  border: 1px solid #D8E4F2;
+}
 
 @utility animate-marquee {
   animation: marquee 15s linear infinite;
@@ -274,11 +307,11 @@
 }
 
 /* =========================================
-   REFINED GLOBAL LUXURY SCROLLBARS
+   REFINED GLOBAL ICE-SLATE SCROLLBARS
    ========================================= */
 @utility custom-scrollbar {
   scrollbar-width: thin;
-  scrollbar-color: #E6E1D6 transparent;
+  scrollbar-color: #D8E4F2 transparent;
 }
 
 .custom-scrollbar::-webkit-scrollbar {
@@ -291,17 +324,17 @@
 }
 
 .custom-scrollbar::-webkit-scrollbar-thumb {
-  background-color: #E6E1D6;
+  background-color: #D8E4F2;
   border-radius: 10px;
 }
 
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background-color: #6E6A63;
+  background-color: #94A3B8;
 }
 
 @utility dark-scrollbar {
   scrollbar-width: thin;
-  scrollbar-color: rgba(230, 225, 214, 0.25) transparent;
+  scrollbar-color: rgba(216, 228, 242, 0.25) transparent;
 }
 
 .dark-scrollbar::-webkit-scrollbar {
@@ -314,10 +347,10 @@
 }
 
 .dark-scrollbar::-webkit-scrollbar-thumb {
-  background-color: rgba(230, 225, 214, 0.25);
+  background-color: rgba(216, 228, 242, 0.25);
   border-radius: 10px;
 }
 
 .dark-scrollbar::-webkit-scrollbar-thumb:hover {
-  background-color: #B89146;
+  background-color: #2563EB;
 }

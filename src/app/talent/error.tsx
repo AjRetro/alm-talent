@@ -17,16 +17,16 @@ export default function TalentError({
 
   return (
     <div className="min-h-[70vh] w-full flex items-center justify-center p-4 sm:p-6 font-sans">
-      <div className="w-full max-w-md bg-surface border border-stone rounded-3xl p-6 sm:p-8 shadow-2xl backdrop-blur-xl text-center relative overflow-hidden">
+      <div className="w-full max-w-md bg-surface border border-border rounded-3xl p-6 sm:p-8 shadow-2xl backdrop-blur-xl text-center relative overflow-hidden">
         {/* Glow */}
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-48 h-48 bg-gold/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-48 h-48 bg-brand/10 rounded-full blur-3xl pointer-events-none" />
 
         <div className="relative z-10 flex flex-col items-center">
-          <div className="w-14 h-14 rounded-2xl bg-gold-tint text-gold border border-gold-border flex items-center justify-center mb-5">
+          <div className="w-14 h-14 rounded-2xl bg-brand-tint text-brand border border-brand-border flex items-center justify-center mb-5">
             <Sparkles className="w-7 h-7" />
           </div>
 
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-stone/20 border border-stone text-[9px] font-bold uppercase tracking-widest text-charcoal-muted mb-2">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 border border-border text-[9px] font-bold uppercase tracking-widest text-charcoal-muted mb-2">
             <span>Talent Studio Guard</span>
           </div>
 
@@ -39,7 +39,7 @@ export default function TalentError({
           </p>
 
           {error.digest && (
-            <div className="mb-6 px-3 py-1.5 rounded-lg bg-stone/20 text-[10px] font-mono text-charcoal-muted border border-stone">
+            <div className="mb-6 px-3 py-1.5 rounded-lg bg-slate-100 text-[10px] font-mono text-charcoal-muted border border-border">
               Ref: {error.digest}
             </div>
           )}
@@ -55,7 +55,7 @@ export default function TalentError({
 
             <Link
               href="/talent/dashboard"
-              className="w-full sm:flex-1 py-3 px-4 rounded-xl bg-stone/20 hover:bg-stone/40 text-charcoal font-bold uppercase tracking-widest text-[10px] border border-stone transition-all flex items-center justify-center gap-2"
+              className="w-full sm:flex-1 py-3 px-4 rounded-xl bg-slate-100 hover:bg-slate-200/60 text-charcoal font-bold uppercase tracking-widest text-[10px] border border-border transition-all flex items-center justify-center gap-2"
             >
               <Home size={13} />
               <span>Studio Home</span>
