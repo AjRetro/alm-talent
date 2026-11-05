@@ -293,17 +293,17 @@ export function TalentProfileModal({
 
                   <div className="absolute bottom-3 left-4 right-4 text-white">
                     <div className="flex items-center gap-2 mb-1">
-                      <span className="px-2 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-brand text-white shadow-sm">
+                      <span className="px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-[#C6A75E] text-[#1F2A44] shadow-sm">
                         {profile.category}
                       </span>
-                      <span className="px-2 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-blue-600 text-white flex items-center gap-1 shadow-sm">
+                      <span className="px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-[#1F2A44] text-[#E8DCC8] border border-[#C6A75E]/40 flex items-center gap-1 shadow-sm">
                         <CheckCircle2 size={10} /> Verified Roster
                       </span>
                     </div>
                     <h2 className="text-xl font-black tracking-tight">{profile.name}</h2>
                     <div className="flex items-center gap-2 text-xs text-white/80 mt-0.5 font-bold">
                       <span className="flex items-center gap-1 text-brand">
-                        <Star size={12} className="fill-brand text-brand" />
+                        <Star size={12} className="fill-[#C6A75E] text-[#C6A75E]" />
                         {profile.rating?.toFixed(1) || "5.0"}
                       </span>
                       <span>•</span>
@@ -343,18 +343,18 @@ export function TalentProfileModal({
                 )}
 
                 {/* Verified Pricing Anchor */}
-                <div className="mx-4 p-3.5 rounded-2xl bg-blue-50/60 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-900/50 flex items-center justify-between">
+                <div className="mx-4 p-3.5 rounded-2xl bg-[#F3EBD8] border border-[#D8C7AE] flex items-center justify-between">
                   <div>
                     <p className="text-[9px] font-black uppercase tracking-widest text-carbon/60 dark:text-white/60">
                       Standard Booking Rate
                     </p>
-                    <p className="text-base font-black text-blue-700 dark:text-blue-400 mt-0.5">
+                    <p className="text-base font-black text-[#1F2A44] mt-0.5">
                       ₱{profile.baseRate?.toLocaleString() || "0"}
                     </p>
                   </div>
                   <div className="text-right">
-                    <span className="inline-flex items-center gap-1 text-[9px] font-bold text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 px-2 py-1 rounded-lg">
-                      <Flame size={11} className="text-brand" /> Star Power: {profile.score || 95}
+                    <span className="inline-flex items-center gap-1 text-[9px] font-bold text-[#1F2A44] bg-[#FAF6F0] border border-[#D8C7AE] px-2 py-1 rounded-lg">
+                      <Flame size={11} className="text-[#C6A75E]" /> Star Power: {profile.score || 95}
                     </span>
                   </div>
                 </div>
@@ -410,7 +410,7 @@ export function TalentProfileModal({
                 <p className="text-[8.5px] font-black uppercase tracking-wider text-carbon/50 dark:text-white/50">
                   Starting Rate
                 </p>
-                <p className="text-sm font-black text-blue-700 dark:text-blue-400">
+                <p className="text-sm font-black text-[#1F2A44]">
                   ₱{profile.baseRate?.toLocaleString() || "0"}
                 </p>
               </div>
@@ -429,7 +429,7 @@ export function TalentProfileModal({
                     rating: profile.rating,
                   });
                 }}
-                className="flex-1 py-3 px-4 rounded-xl bg-brand hover:bg-blue-600 text-white shadow-md font-black uppercase tracking-widest text-[10px] shadow-lg shadow-blue-500/25 hover:shadow-xl transition-all flex items-center justify-center gap-2 cursor-pointer"
+                className="flex-1 py-3 px-4 rounded-xl bg-[#C6A75E] hover:bg-[#B3934B] text-[#1F2A44] shadow-md font-black uppercase tracking-widest text-[10px] shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2 cursor-pointer"
               >
                 <Sparkles size={13} />
                 <span>Book with AI Concierge</span>

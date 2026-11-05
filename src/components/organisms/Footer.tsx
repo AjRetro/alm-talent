@@ -124,12 +124,12 @@ export default function Footer() {
               </DialogTrigger>
               <DialogContent className="bg-surface text-charcoal border-border sm:max-w-[600px]">
                 <DialogHeader>
-                  <DialogTitle className="text-2xl font-black">Privacy Policy</DialogTitle>
-                  <DialogDescription className="text-[#D8C7AE] font-medium">
+                  <DialogTitle className="text-2xl font-black text-[#1F2A44]">Privacy Policy</DialogTitle>
+                  <DialogDescription className="text-[#435274] font-medium">
                     Effective Date: {new Date().toLocaleDateString()}
                   </DialogDescription>
                 </DialogHeader>
-                <div className="max-h-[50vh] overflow-y-auto pr-6 space-y-4 text-sm font-medium leading-relaxed custom-scrollbar">
+                <div className="max-h-[50vh] overflow-y-auto pr-6 space-y-4 text-sm font-medium leading-relaxed text-[#435274] custom-scrollbar">
                   <p>
                     <strong>1. Introduction</strong> <br />
                     At ALM Event Management, we take your privacy seriously. This policy explains how we collect, use, and protect your personal data when you use our client portal.
@@ -157,12 +157,12 @@ export default function Footer() {
               </DialogTrigger>
               <DialogContent className="bg-surface text-charcoal border-border sm:max-w-[600px]">
                 <DialogHeader>
-                  <DialogTitle className="text-2xl font-black">Terms of Service</DialogTitle>
-                  <DialogDescription className="text-[#D8C7AE] font-medium">
+                  <DialogTitle className="text-2xl font-black text-[#1F2A44]">Terms of Service</DialogTitle>
+                  <DialogDescription className="text-[#435274] font-medium">
                     Effective Date: {new Date().toLocaleDateString()}
                   </DialogDescription>
                 </DialogHeader>
-                <div className="max-h-[50vh] overflow-y-auto pr-6 space-y-4 text-sm font-medium leading-relaxed custom-scrollbar">
+                <div className="max-h-[50vh] overflow-y-auto pr-6 space-y-4 text-sm font-medium leading-relaxed text-[#435274] custom-scrollbar">
                   <p>
                     <strong>1. Agreement to Terms</strong> <br />
                     By accessing or using our client portal, you agree to be bound by these Terms of Service. If you disagree with any part of the terms, you do not have permission to access the service.

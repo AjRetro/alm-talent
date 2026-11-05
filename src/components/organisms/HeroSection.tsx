@@ -70,7 +70,7 @@ function HeroHeaderContent({ stats }: { stats: { talentsCount: string; eventsCou
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[150%] sm:w-[800px] h-[150%] sm:h-[600px] bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.9)_0%,rgba(255,255,255,0.5)_40%,transparent_70%)] pointer-events-none z-[-1]"></div>
 
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[#D8C7AE] bg-[#FAF6F0]/90 backdrop-blur-md shadow-sm relative">
-        <Sparkles className="w-4 h-4 text-midnight" />
+        <Sparkles className="w-4 h-4 text-[#C6A75E]" />
         <span className="text-[10px] sm:text-xs font-black uppercase tracking-widest text-[#C6A75E]">The Agency Roster</span>
       </motion.div>
       

@@ -252,9 +252,9 @@ ${description}`;
 
         {/* Floating Back Button (Circular on mobile, pill on desktop) */}
         <div className="fixed top-4 left-4 lg:top-6 lg:left-6 z-50">
-          <Link href="/roster" className="group flex items-center justify-center gap-2 bg-white/90 backdrop-blur-md w-10 h-10 lg:w-auto lg:h-auto lg:px-5 lg:py-3 rounded-full border border-black/10 shadow-lg hover:shadow-xl hover:scale-105 transition-all">
-            <ArrowLeft className="w-4 h-4 text-midnight lg:group-hover:-translate-x-1 transition-transform" />
-            <span className="hidden lg:block text-[10px] font-black uppercase tracking-widest text-midnight">Back to Roster</span>
+          <Link href="/roster" className="group flex items-center justify-center gap-2 bg-[#FAF6F0] backdrop-blur-md w-10 h-10 lg:w-auto lg:h-auto lg:px-5 lg:py-3 rounded-full border border-[#D8C7AE] shadow-lg hover:shadow-xl hover:scale-105 transition-all">
+            <ArrowLeft className="w-4 h-4 text-[#1F2A44] lg:group-hover:-translate-x-1 transition-transform" />
+            <span className="hidden lg:block text-[10px] font-black uppercase tracking-widest text-[#1F2A44]">Back to Roster</span>
           </Link>
         </div>
 
@@ -278,13 +278,13 @@ ${description}`;
                 >
                   {isCopied ? (
                     <>
-                      <Check className="w-4 h-4 text-brand" />
-                      <span className="text-[11px] font-bold text-brand tracking-wide">Copied!</span>
+                      <Check className="w-4 h-4 text-[#C6A75E]" />
+                      <span className="text-[11px] font-bold text-[#C6A75E] tracking-wide">Copied!</span>
                     </>
                   ) : (
                     <>
-                      <Share2 className="w-4 h-4 text-white group-hover:text-brand transition-colors" />
-                      <span className="text-[11px] font-bold text-white/90 group-hover:text-white transition-colors">Share</span>
+                      <Share2 className="w-4 h-4 text-[#FAF6F0] group-hover:text-[#C6A75E] transition-colors" />
+                      <span className="text-[11px] font-bold text-[#FAF6F0]/90 group-hover:text-[#FAF6F0] transition-colors">Share</span>
                     </>
                   )}
                 </button>
@@ -292,20 +292,20 @@ ${description}`;
 
               <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
                 <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/20 backdrop-blur-md border border-white/20 mb-3 lg:mb-4 shadow-sm">
-                  <Sparkles className="w-3 h-3 text-brand" />
-                  <span className="text-[9px] font-black uppercase tracking-[0.2em] text-white">{talent.category}</span>
+                  <Sparkles className="w-3 h-3 text-[#C6A75E]" />
+                  <span className="text-[9px] font-black uppercase tracking-[0.2em] text-[#FAF6F0]">{talent.category}</span>
                 </div>
                 {/* Scaled down text for mobile */}
-                <h1 className="text-4xl sm:text-5xl lg:text-7xl font-black text-white tracking-tighter leading-[0.9] mb-4">
+                <h1 className="text-4xl sm:text-5xl lg:text-7xl font-black text-[#FAF6F0] tracking-tighter leading-[0.9] mb-4">
                   {talent.name}
                 </h1>
                 
                 <div className="flex items-center gap-3 lg:gap-4 flex-wrap">
-                  <div className="flex items-center gap-1.5 text-white/90 text-xs lg:text-sm font-bold bg-white/10 backdrop-blur-md px-3 lg:px-4 py-2 rounded-xl border border-white/10">
-                    <Star className="w-3.5 h-3.5 text-brand fill-brand" /> {talent.rating} Rating
+                  <div className="flex items-center gap-1.5 text-[#E8DCC8] text-xs lg:text-sm font-bold bg-white/10 backdrop-blur-md px-3 lg:px-4 py-2 rounded-xl border border-white/10">
+                    <Star className="w-3.5 h-3.5 text-[#C6A75E] fill-[#C6A75E]" /> {talent.rating} Rating
                   </div>
-                  <div className="flex items-center gap-1.5 text-white/90 text-xs lg:text-sm font-bold bg-white/10 backdrop-blur-md px-3 lg:px-4 py-2 rounded-xl border border-white/10">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-brand" /> {info.completedEvents} Bookings
+                  <div className="flex items-center gap-1.5 text-[#E8DCC8] text-xs lg:text-sm font-bold bg-white/10 backdrop-blur-md px-3 lg:px-4 py-2 rounded-xl border border-white/10">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#C6A75E]" /> {info.completedEvents} Bookings
                   </div>
                 </div>
               </motion.div>
@@ -320,12 +320,12 @@ ${description}`;
               {/* DESKTOP ONLY Booking Header - Hidden on mobile in favor of the sticky bottom bar */}
               <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="hidden lg:flex flex-col sm:flex-row sm:items-center justify-between gap-6 mb-16 pb-12 border-b border-black/5">
                 <div>
-                  <h2 className="text-sm font-black uppercase tracking-widest text-carbon mb-1">Base Rate</h2>
-                  <p className="text-4xl font-black text-midnight tracking-tighter">{talent.rate}<span className="text-sm text-carbon uppercase tracking-widest">/day</span></p>
+                  <h2 className="text-sm font-black uppercase tracking-widest text-[#435274] mb-1">Base Rate</h2>
+                  <p className="text-4xl font-black text-[#1F2A44] tracking-tighter">{talent.rate}<span className="text-sm text-[#435274] uppercase tracking-widest">/day</span></p>
                 </div>
                 <button 
                   onClick={openBookingModal}
-                  className="bg-brand text-white hover:bg-blue-600 px-8 py-4 rounded-full font-black uppercase tracking-widest text-[10px] shadow-lg shadow-blue-500/25 hover:shadow-xl hover:scale-105 transition-all flex items-center justify-center gap-2"
+                  className="bg-[#C6A75E] text-[#1F2A44] hover:bg-[#B3934B] px-8 py-4 rounded-full font-black uppercase tracking-widest text-[10px] shadow-lg hover:shadow-xl hover:scale-105 transition-all flex items-center justify-center gap-2"
                 >
                   <CalendarCheck className="w-4 h-4" /> Request Booking
                 </button>
@@ -531,9 +531,9 @@ ${description}`;
         
         {/* LEFT: Price */}
         <div className="flex-1">
-          <p className="text-[9px] font-black uppercase tracking-widest text-carbon">Base Rate</p>
-          <p className="text-lg sm:text-xl font-black text-midnight tracking-tighter">
-            {talent.rate}<span className="text-[10px] font-bold text-carbon">/d</span>
+          <p className="text-[9px] font-black uppercase tracking-widest text-[#435274]">Base Rate</p>
+          <p className="text-lg sm:text-xl font-black text-[#1F2A44] tracking-tighter">
+            {talent.rate}<span className="text-[10px] font-bold text-[#435274]">/d</span>
           </p>
         </div>
         
@@ -541,7 +541,7 @@ ${description}`;
         <div className="flex-shrink-0">
           <button 
             onClick={openBookingModal}
-            className="bg-brand hover:bg-blue-600 text-white px-8 py-3.5 rounded-full font-black uppercase tracking-widest text-[10px] shadow-lg shadow-blue-500/25 active:scale-95 transition-all"
+            className="bg-[#C6A75E] hover:bg-[#B3934B] text-[#1F2A44] px-8 py-3.5 rounded-full font-black uppercase tracking-widest text-[10px] shadow-lg active:scale-95 transition-all"
           >
             Book Now
           </button>
@@ -615,12 +615,12 @@ ${description}`;
               {/* Sticky / Pinned Header */}
               <div className="flex justify-between items-start p-6 lg:p-8 pb-4 sm:pb-5 border-b border-black/5 bg-white shrink-0">
                 <div>
-                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200 text-[9px] font-black uppercase tracking-wider mb-1.5">
-                    <Sparkles className="w-3 h-3 text-brand" />
+                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#F3EBD8] text-[#1F2A44] border border-[#D8C7AE] text-[9px] font-black uppercase tracking-wider mb-1.5">
+                    <Sparkles className="w-3 h-3 text-[#C6A75E]" />
                     Official Booking Request
                   </div>
-                  <h3 className="text-xl lg:text-2xl font-black tracking-tighter text-midnight">Book {talent.name}</h3>
-                  <p className="text-xs lg:text-sm font-medium text-carbon mt-0.5">Fill out your event details below to initiate instant booking clearance.</p>
+                  <h3 className="text-xl lg:text-2xl font-black tracking-tighter text-[#1F2A44]">Book {talent.name}</h3>
+                  <p className="text-xs lg:text-sm font-medium text-[#435274] mt-0.5">Fill out your event details below to initiate instant booking clearance.</p>
                 </div>
                 <button 
                   type="button"
@@ -628,7 +628,7 @@ ${description}`;
                   className="w-8 h-8 lg:w-10 lg:h-10 rounded-full bg-black/5 hover:bg-black/10 flex items-center justify-center transition-colors shrink-0 cursor-pointer active:scale-95"
                   aria-label="Close modal"
                 >
-                  <X className="w-4 h-4 lg:w-5 lg:h-5 text-midnight" />
+                  <X className="w-4 h-4 lg:w-5 lg:h-5 text-[#1F2A44]" />
                 </button>
               </div>
 
@@ -636,22 +636,22 @@ ${description}`;
               <div className="flex-1 overflow-y-auto p-6 lg:p-8 py-5 space-y-4 lg:space-y-5 scrollbar-thin scrollbar-thumb-black/20 hover:scrollbar-thumb-black/40 scrollbar-track-black/5">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 lg:gap-5">
                   <div className="space-y-1.5 lg:space-y-2">
-                    <label className="text-[9px] lg:text-[10px] font-black uppercase tracking-widest text-midnight pl-1">Event Name</label>
-                    <input type="text" value={eventName} onChange={e => setEventName(e.target.value)} placeholder="e.g. Manila Fashion Week 2026" className="w-full bg-[#F4EFE6] border border-black/10 rounded-xl lg:rounded-2xl px-4 py-3 lg:py-3.5 text-xs lg:text-sm font-medium text-midnight focus:outline-none focus:border-midnight transition-colors" />
+                    <label className="text-[9px] lg:text-[10px] font-black uppercase tracking-widest text-[#1F2A44] pl-1">Event Name</label>
+                    <input type="text" value={eventName} onChange={e => setEventName(e.target.value)} placeholder="e.g. Manila Fashion Week 2026" className="w-full bg-[#F4EFE6] border border-[#D8C7AE] rounded-xl lg:rounded-2xl px-4 py-3 lg:py-3.5 text-xs lg:text-sm font-medium text-[#1F2A44] focus:outline-none focus:border-[#C6A75E] transition-colors" />
                   </div>
                   <div className="space-y-1.5 lg:space-y-2">
-                    <label className="text-[9px] lg:text-[10px] font-black uppercase tracking-widest text-midnight pl-1">Event Date (Start - End)</label>
+                    <label className="text-[9px] lg:text-[10px] font-black uppercase tracking-widest text-[#1F2A44] pl-1">Event Date (Start - End)</label>
                     <DateTimePicker 
                       placeholder="Select start & end date..." 
                       onChange={(val) => setBookingDateRange(val as DateRange)} 
-                      className="w-full [&>button]:w-full [&>button]:bg-[#F4EFE6] [&>button]:border [&>button]:border-black/10 [&>button]:rounded-xl lg:[&>button]:rounded-2xl [&>button]:px-4 [&>button]:py-3 lg:[&>button]:py-3.5 [&>button]:text-xs lg:[&>button]:text-sm [&>button]:font-medium [&>button]:text-midnight focus:[&>button]:border-midnight focus:[&>button]:outline-none transition-colors"
+                      className="w-full [&>button]:w-full [&>button]:bg-[#F4EFE6] [&>button]:border [&>button]:border-black/10 [&>button]:rounded-xl lg:[&>button]:rounded-2xl [&>button]:px-4 [&>button]:py-3 lg:[&>button]:py-3.5 [&>button]:text-xs lg:[&>button]:text-sm [&>button]:font-medium [&>button]:text-[#1F2A44] focus:[&>button]:border-[#C6A75E] focus:[&>button]:outline-none transition-colors"
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 lg:gap-5">
                   <div className="space-y-1.5 lg:space-y-2">
-                    <label className="text-[9px] lg:text-[10px] font-black uppercase tracking-widest text-midnight pl-1 flex items-center justify-between">
+                    <label className="text-[9px] lg:text-[10px] font-black uppercase tracking-widest text-[#1F2A44] pl-1 flex items-center justify-between">
                       <span>Start Time</span>
                       {isStartDateToday && (
                         <span className="text-[9px] text-brand font-bold normal-case">
@@ -672,42 +672,42 @@ ${description}`;
                           setStartTime(val);
                         }
                       }} 
-                      className="w-full bg-[#F4EFE6] border border-black/10 rounded-xl lg:rounded-2xl px-4 py-3 lg:py-3.5 text-xs lg:text-sm font-medium text-midnight focus:outline-none focus:border-midnight transition-colors" 
+                      className="w-full bg-[#F4EFE6] border border-[#D8C7AE] rounded-xl lg:rounded-2xl px-4 py-3 lg:py-3.5 text-xs lg:text-sm font-medium text-[#1F2A44] focus:outline-none focus:border-[#C6A75E] transition-colors" 
                     />
                   </div>
                   <div className="space-y-1.5 lg:space-y-2">
-                    <label className="text-[9px] lg:text-[10px] font-black uppercase tracking-widest text-midnight pl-1">End Time</label>
+                    <label className="text-[9px] lg:text-[10px] font-black uppercase tracking-widest text-[#1F2A44] pl-1">End Time</label>
                     <input 
                       type="time" 
                       value={endTime} 
                       min={isSingleDay && startTime ? startTime : undefined}
                       onChange={e => setEndTime(e.target.value)} 
-                      className="w-full bg-[#F4EFE6] border border-black/10 rounded-xl lg:rounded-2xl px-4 py-3 lg:py-3.5 text-xs lg:text-sm font-medium text-midnight focus:outline-none focus:border-midnight transition-colors" 
+                      className="w-full bg-[#F4EFE6] border border-[#D8C7AE] rounded-xl lg:rounded-2xl px-4 py-3 lg:py-3.5 text-xs lg:text-sm font-medium text-[#1F2A44] focus:outline-none focus:border-[#C6A75E] transition-colors" 
                     />
                   </div>
                 </div>
                 
                 <div className="space-y-1.5 lg:space-y-2">
-                  <label className="text-[9px] lg:text-[10px] font-black uppercase tracking-widest text-midnight pl-1">Venue (Location)</label>
-                  <input type="text" value={eventLocation} onChange={e => setEventLocation(e.target.value)} placeholder="e.g. BGC, Metro Manila / Shangri-La" className="w-full bg-[#F4EFE6] border border-black/10 rounded-xl lg:rounded-2xl px-4 py-3 lg:py-3.5 text-xs lg:text-sm font-medium text-midnight focus:outline-none focus:border-midnight transition-colors" />
+                  <label className="text-[9px] lg:text-[10px] font-black uppercase tracking-widest text-[#1F2A44] pl-1">Venue (Location)</label>
+                  <input type="text" value={eventLocation} onChange={e => setEventLocation(e.target.value)} placeholder="e.g. BGC, Metro Manila / Shangri-La" className="w-full bg-[#F4EFE6] border border-[#D8C7AE] rounded-xl lg:rounded-2xl px-4 py-3 lg:py-3.5 text-xs lg:text-sm font-medium text-[#1F2A44] focus:outline-none focus:border-[#C6A75E] transition-colors" />
                 </div>
 
                 <div className="space-y-1.5 lg:space-y-2">
-                  <label className="text-[9px] lg:text-[10px] font-black uppercase tracking-widest text-midnight pl-1">Description</label>
-                  <textarea rows={4} value={description} onChange={e => setDescription(e.target.value)} placeholder="Describe the event, the role expected, and any specific requirements..." className="w-full bg-[#F4EFE6] border border-black/10 rounded-xl lg:rounded-2xl px-4 py-3 lg:py-3.5 text-xs lg:text-sm font-medium text-midnight focus:outline-none focus:border-midnight transition-colors resize-none"></textarea>
+                  <label className="text-[9px] lg:text-[10px] font-black uppercase tracking-widest text-[#1F2A44] pl-1">Description</label>
+                  <textarea rows={4} value={description} onChange={e => setDescription(e.target.value)} placeholder="Describe the event, the role expected, and any specific requirements..." className="w-full bg-[#F4EFE6] border border-[#D8C7AE] rounded-xl lg:rounded-2xl px-4 py-3 lg:py-3.5 text-xs lg:text-sm font-medium text-[#1F2A44] focus:outline-none focus:border-[#C6A75E] transition-colors resize-none"></textarea>
                 </div>
               </div>
 
               {/* Sticky / Pinned Action Footer */}
               <div className="p-6 lg:p-8 py-4 sm:py-5 border-t border-black/5 bg-white shrink-0 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-[0_-4px_20px_rgba(0,0,0,0.03)] z-20">
                 <div className="hidden sm:block text-left">
-                  <p className="text-[9px] lg:text-[10px] font-bold uppercase tracking-widest text-carbon">Base Rate</p>
-                  <p className="text-base lg:text-lg font-black text-midnight">{talent.rate}<span className="text-[9px] lg:text-[10px] text-carbon">/day</span></p>
+                  <p className="text-[9px] lg:text-[10px] font-bold uppercase tracking-widest text-[#435274]">Base Rate</p>
+                  <p className="text-base lg:text-lg font-black text-[#1F2A44]">{talent.rate}<span className="text-[9px] lg:text-[10px] text-[#435274]">/day</span></p>
                 </div>
                 <button 
                   disabled={isSubmittingBooking} 
                   onClick={handleBookingSubmit} 
-                  className="w-full sm:w-auto bg-brand hover:bg-blue-600 text-white px-8 py-3.5 lg:py-4 rounded-full font-black uppercase tracking-widest text-[9px] lg:text-[10px] shadow-lg shadow-blue-500/25 hover:shadow-xl hover:scale-105 active:scale-95 disabled:opacity-50 transition-all flex justify-center items-center gap-2 cursor-pointer"
+                  className="w-full sm:w-auto bg-[#C6A75E] hover:bg-[#B3934B] text-[#1F2A44] px-8 py-3.5 lg:py-4 rounded-full font-black uppercase tracking-widest text-[9px] lg:text-[10px] shadow-lg hover:shadow-xl hover:scale-105 active:scale-95 disabled:opacity-50 transition-all flex justify-center items-center gap-2 cursor-pointer"
                 >
                   {isSubmittingBooking && <Loader2 className="w-4 h-4 animate-spin" />}
                   Submit Request

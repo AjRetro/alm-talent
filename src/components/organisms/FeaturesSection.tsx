@@ -36,7 +36,7 @@ export default function FeaturesSection() {
           className="text-center mb-16"
         >
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#D8C7AE] bg-[#F3EBD8] backdrop-blur-md mb-4 shadow-sm">
-            <span className="w-2 h-2 rounded-full bg-midnight animate-pulse"></span>
+            <span className="w-2 h-2 rounded-full bg-[#C6A75E] animate-pulse"></span>
             <span className="text-[10px] font-black uppercase tracking-widest text-[#C6A75E]">The ALM Standard</span>
           </div>
           <h2 className="text-3xl md:text-5xl font-black tracking-tighter text-[#1F2A44]"><span className="bg-gradient-to-r from-[#1F2A44] via-[#2E3F66] to-[#C6A75E] bg-clip-text text-transparent">Why Choose</span> <span className="text-[#1F2A44]">ALM Agency?</span></h2>
@@ -54,8 +54,8 @@ export default function FeaturesSection() {
             >
               <div className="absolute inset-0 bg-gradient-to-b from-white/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-0"></div>
               <div className="relative z-10">
-                <div className="w-16 h-16 rounded-2xl bg-[#F3EBD8] flex items-center justify-center mb-6 shadow-sm border border-[#D8C7AE] text-[#C6A75E] group-hover:scale-110 group-hover:bg-midnight group-hover:text-white transition-all duration-500 mx-auto">
-                  <div className="group-hover:invert group-hover:brightness-0 transition-all duration-500">
+                <div className="w-16 h-16 rounded-2xl bg-[#F3EBD8] flex items-center justify-center mb-6 shadow-sm border border-[#D8C7AE] text-[#C6A75E] group-hover:scale-110 group-hover:bg-[#1F2A44] group-hover:text-[#C6A75E] transition-all duration-500 mx-auto">
+                  <div className="group-hover:text-[#C6A75E] transition-all duration-500">
                     {feature.icon}
                   </div>
                 </div>

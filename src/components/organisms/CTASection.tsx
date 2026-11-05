@@ -26,7 +26,7 @@ export default function CTASection() {
             <span className="text-[10px] font-black uppercase tracking-widest text-[#E8DCC8]">Your Next Event Starts Here</span>
           </div>
           
-          <h2 className="text-4xl md:text-6xl lg:text-7xl font-black tracking-tighter text-white mb-6 leading-tight">
+          <h2 className="text-4xl md:text-6xl lg:text-7xl font-black tracking-tighter text-[#FAF6F0] mb-6 leading-tight">
             Ready to curate your <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#E8DCC8] via-[#FAF6F0] to-[#C6A75E]">masterpiece?</span>
           </h2>
           
