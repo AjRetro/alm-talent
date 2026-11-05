@@ -1,15 +1,18 @@
+// src/components/atoms/LandingAurora.tsx
 "use client";
 
-import type React from "react";
 import { cn } from "@/lib/utils";
+import React, { ReactNode } from "react";
 
-interface AuroraBackgroundProps extends React.HTMLAttributes<HTMLDivElement> {
+interface AuroraBackgroundProps extends React.HTMLProps<HTMLDivElement> {
+  children?: ReactNode;
   showRadialGradient?: boolean;
   animationSpeed?: number;
 }
 
 export const LandingAurora = ({
   className,
+  children,
   showRadialGradient = true,
   animationSpeed = 40,
   ...props
@@ -17,7 +20,7 @@ export const LandingAurora = ({
   return (
     <div
       className={cn(
-        "fixed inset-0 z-[-1] overflow-hidden bg-[#F8FBFF]",
+        "fixed inset-0 z-[-1] overflow-hidden bg-[#F4EFE6]",
         className
       )}
       {...props}
@@ -33,8 +36,8 @@ export const LandingAurora = ({
 
       {/* THE FIX: Absolute Zero-Lag Mobile Fallback. Pure static CSS. */}
       {/* This renders instantly on phones and costs 0% CPU. */}
-      <div className="absolute inset-0 md:hidden bg-gradient-to-br from-[#e2e8f0] via-[#f8fafc] to-[#cbd5e1] opacity-60">
-        <div className="absolute top-0 inset-x-0 h-[50vh] bg-gradient-to-b from-[#94a3b8]/20 to-transparent" />
+      <div className="absolute inset-0 md:hidden bg-gradient-to-br from-[#E8DCC8] via-[#F4EFE6] to-[#D8C7AE] opacity-60">
+        <div className="absolute top-0 inset-x-0 h-[50vh] bg-gradient-to-b from-[#C6A75E]/15 to-transparent" />
       </div>
 
       {/* DESKTOP ONLY: Heavy GPU Aurora Background */}
@@ -43,13 +46,13 @@ export const LandingAurora = ({
         className="hidden md:block absolute inset-0 overflow-hidden transform-gpu"
         style={
           {
-            "--color-1": "#BFDBFE",
-            "--color-2": "#93C5FD",
-            "--color-3": "#64748B",
-            "--color-4": "#94A3B8",
-            "--color-5": "#DBEAFE",
-            "--black": "#000",
-            "--white": "#fff",
+            "--color-1": "#E8DCC8",
+            "--color-2": "#C6A75E",
+            "--color-3": "#1F2A44",
+            "--color-4": "#D8C7AE",
+            "--color-5": "#F3EBD8",
+            "--black": "#1F2A44",
+            "--white": "#FAF6F0",
             "--transparent": "transparent",
             "--animation-speed": `${animationSpeed}s`,
           } as React.CSSProperties

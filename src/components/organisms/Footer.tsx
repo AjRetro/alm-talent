@@ -24,7 +24,7 @@ const Icons = {
 
 export default function Footer() {
   return (
-    <footer className="bg-[#0B1120] pt-20 pb-8 px-6 relative z-10 w-full mt-auto overflow-hidden">
+    <footer className="bg-[#1F2A44] pt-20 pb-8 px-6 relative z-10 w-full mt-auto overflow-hidden">
       
       {/* --- IMMERSIVE DOT BACKGROUND START --- */}
       <div className="absolute inset-0 z-0 pointer-events-none">
@@ -51,7 +51,7 @@ export default function Footer() {
           className="absolute -bottom-[20%] -left-[10%] w-[500px] h-[500px] bg-white/5 rounded-full blur-[120px]"
         />
         
-        <div className="absolute top-0 left-0 w-full h-32 bg-gradient-to-b from-[#0B1120] to-transparent z-0" />
+        <div className="absolute top-0 left-0 w-full h-32 bg-gradient-to-b from-[#1F2A44] to-transparent z-0" />
       </div>
       {/* --- IMMERSIVE DOT BACKGROUND END --- */}
 
@@ -67,41 +67,41 @@ export default function Footer() {
                 height={36}
                 className="w-auto h-9 object-contain drop-shadow-xl brightness-200"
               />
-              <span className="text-xl font-black tracking-[0.2em] uppercase text-frost">Agency</span>
+              <span className="text-xl font-black tracking-[0.2em] uppercase text-[#E8DCC8]">Agency</span>
             </Link>
-            <p className="text-sm text-[#94A3B8] leading-relaxed max-w-sm font-medium">
+            <p className="text-sm text-[#D8C7AE] leading-relaxed max-w-sm font-medium">
               Curating the extraordinary. We represent the region's top event professionals, delivering seamless logistics and unforgettable experiences.
             </p>
           </div>
           
           <div>
-            <h4 className="text-[10px] font-black uppercase tracking-widest text-carbon mb-6">Quick Links</h4>
-            <ul className="space-y-4 text-sm font-bold text-frost">
-              <li><Link href="/roster" className="hover:text-blue-400 hover:translate-x-1 transition-all inline-block">The Roster</Link></li>
-              <li><Link href="/client/auth" className="hover:text-blue-400 hover:translate-x-1 transition-all inline-block">Book Talent</Link></li>
-              <li><Link href="/partners" className="hover:text-blue-400 hover:translate-x-1 transition-all inline-block">Partner With Us</Link></li>
-              <li><Link href="/client/auth" className="hover:text-blue-400 hover:translate-x-1 transition-all inline-block">Client Portal</Link></li>
+            <h4 className="text-[10px] font-black uppercase tracking-widest text-[#C6A75E] mb-6">Quick Links</h4>
+            <ul className="space-y-4 text-sm font-bold text-[#E8DCC8]">
+              <li><Link href="/roster" className="hover:text-[#C6A75E] hover:translate-x-1 transition-all inline-block">The Roster</Link></li>
+              <li><Link href="/client/auth" className="hover:text-[#C6A75E] hover:translate-x-1 transition-all inline-block">Book Talent</Link></li>
+              <li><Link href="/partners" className="hover:text-[#C6A75E] hover:translate-x-1 transition-all inline-block">Partner With Us</Link></li>
+              <li><Link href="/client/auth" className="hover:text-[#C6A75E] hover:translate-x-1 transition-all inline-block">Client Portal</Link></li>
             </ul>
           </div>
 
           <div>
-            <h4 className="text-[10px] font-black uppercase tracking-widest text-carbon mb-6">Contact Us</h4>
-            <ul className="space-y-4 text-sm font-bold text-frost">
+            <h4 className="text-[10px] font-black uppercase tracking-widest text-[#C6A75E] mb-6">Contact Us</h4>
+            <ul className="space-y-4 text-sm font-bold text-[#E8DCC8]">
               <li>
                 <a href="mailto:almevents.2022@gmail.com" className="group hover:text-white transition-colors flex items-center gap-3">
-                  <span className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-white/10 transition-colors text-[#94A3B8] group-hover:text-brand">{Icons.Mail}</span> 
+                  <span className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-white/10 transition-colors text-[#D8C7AE] group-hover:text-[#C6A75E]">{Icons.Mail}</span> 
                   almevents.2022@gmail.com
                 </a>
               </li>
               <li>
                 <a href="tel:09988880409" className="group hover:text-white transition-colors flex items-center gap-3">
-                  <span className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-white/10 transition-colors text-[#94A3B8] group-hover:text-brand">{Icons.Phone}</span> 
+                  <span className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-white/10 transition-colors text-[#D8C7AE] group-hover:text-[#C6A75E]">{Icons.Phone}</span> 
                   0998 888 0409
                 </a>
               </li>
               <li>
                 <a href="https://www.facebook.com/almeventsandtalents" target="_blank" rel="noreferrer" className="group hover:text-white transition-colors flex items-center gap-3">
-                  <span className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-white/10 transition-colors text-[#94A3B8] group-hover:text-brand">{Icons.Facebook}</span> 
+                  <span className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-white/10 transition-colors text-[#D8C7AE] group-hover:text-[#C6A75E]">{Icons.Facebook}</span> 
                   ALM Events & Talents
                 </a>
               </li>
@@ -111,11 +111,11 @@ export default function Footer() {
 
         {/* Bottom Legal Bar */}
         <div className="flex flex-col md:flex-row justify-between items-center pt-8 border-t border-white/10 gap-4">
-          <p className="text-xs text-[#94A3B8] font-medium tracking-wide">
+          <p className="text-xs text-[#D8C7AE] font-medium tracking-wide">
             © {new Date().getFullYear()} ALM Event Management. All rights reserved.
           </p>
           
-          <div className="flex gap-8 text-[10px] font-bold uppercase tracking-widest text-[#94A3B8]">
+          <div className="flex gap-8 text-[10px] font-bold uppercase tracking-widest text-[#D8C7AE]">
             
             {/* Privacy Policy Modal */}
             <Dialog>
@@ -125,7 +125,7 @@ export default function Footer() {
               <DialogContent className="bg-surface text-charcoal border-border sm:max-w-[600px]">
                 <DialogHeader>
                   <DialogTitle className="text-2xl font-black">Privacy Policy</DialogTitle>
-                  <DialogDescription className="text-[#94A3B8] font-medium">
+                  <DialogDescription className="text-[#D8C7AE] font-medium">
                     Effective Date: {new Date().toLocaleDateString()}
                   </DialogDescription>
                 </DialogHeader>
@@ -158,7 +158,7 @@ export default function Footer() {
               <DialogContent className="bg-surface text-charcoal border-border sm:max-w-[600px]">
                 <DialogHeader>
                   <DialogTitle className="text-2xl font-black">Terms of Service</DialogTitle>
-                  <DialogDescription className="text-[#94A3B8] font-medium">
+                  <DialogDescription className="text-[#D8C7AE] font-medium">
                     Effective Date: {new Date().toLocaleDateString()}
                   </DialogDescription>
                 </DialogHeader>

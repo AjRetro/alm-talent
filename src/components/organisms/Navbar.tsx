@@ -149,7 +149,7 @@ export default function Navbar() {
                         transition={{ duration: 0.2 }}
                         className="absolute right-0 mt-3 w-56 bg-white/95 dark:bg-midnight/95 backdrop-blur-xl border border-black/10 dark:border-white/10 rounded-2xl shadow-[0_10px_40px_rgba(0,0,0,0.1)] dark:shadow-[0_10px_40px_rgba(0,0,0,0.4)] overflow-hidden origin-top-right z-50"
                       >
-                        <div className="p-4 border-b border-black/5 dark:border-white/5 bg-[#F8FBFF] dark:bg-white/5">
+                        <div className="p-4 border-b border-black/5 dark:border-white/5 bg-[#F4EFE6] dark:bg-white/5">
                           <p className="text-sm font-black text-midnight dark:text-frost truncate">{user.name}</p>
                           <p className="text-[10px] font-bold text-neutral-500 dark:text-chrome truncate mt-0.5">{user.email}</p>
                         </div>
@@ -178,7 +178,7 @@ export default function Navbar() {
 
             {/* Book Talent Button */}
             {isClientLoggedIn && (
-              <Link href="/roster" className="hidden sm:block px-5 py-2 text-[10px] font-black uppercase tracking-widest rounded-full bg-brand hover:bg-blue-600 text-white transition-all hover:scale-105 shadow-md shadow-blue-500/20">
+              <Link href="/roster" className="hidden sm:block px-5 py-2 text-[10px] font-black uppercase tracking-widest rounded-full bg-brand hover:bg-[#B3934B] text-[#1F2A44] transition-all hover:scale-105 shadow-sm">
                 Book Talent
               </Link>
             )}
@@ -222,8 +222,8 @@ export default function Navbar() {
               
               {/* Main navigation */}
               <nav className="flex flex-col gap-6 text-2xl sm:text-3xl font-black uppercase tracking-tight text-midnight dark:text-frost shrink-0">
-                <Link href="/roster" onClick={() => setMobileMenuOpen(false)} className="hover:text-brand dark:hover:text-blue-400 transition-colors">The Roster</Link>
-                <Link href="/partners" onClick={() => setMobileMenuOpen(false)} className="hover:text-brand dark:hover:text-blue-400 transition-colors">Partnerships</Link>
+                <Link href="/roster" onClick={() => setMobileMenuOpen(false)} className="hover:text-[#C6A75E] transition-colors">The Roster</Link>
+                <Link href="/partners" onClick={() => setMobileMenuOpen(false)} className="hover:text-[#C6A75E] transition-colors">Partnerships</Link>
               </nav>
 
               <div className="h-px w-full bg-black/5 dark:bg-white/5 my-6 shrink-0" />

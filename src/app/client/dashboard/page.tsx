@@ -339,7 +339,7 @@ export default function ClientDashboard() {
                             required
                             value={editName} 
                             onChange={(e) => setEditName(e.target.value)} 
-                            className="w-full bg-[#F8FBFF] dark:bg-white/5 border border-black/10 dark:border-white/15 rounded-xl sm:rounded-2xl px-4 py-3 sm:px-5 sm:py-4 text-xs sm:text-sm font-medium text-midnight dark:text-frost focus:outline-none focus:border-midnight dark:focus:border-frost transition-colors shadow-inner" 
+                            className="w-full bg-[#F4EFE6] dark:bg-white/5 border border-black/10 dark:border-white/15 rounded-xl sm:rounded-2xl px-4 py-3 sm:px-5 sm:py-4 text-xs sm:text-sm font-medium text-midnight dark:text-frost focus:outline-none focus:border-midnight dark:focus:border-frost transition-colors shadow-inner" 
                           />
                         </div>
                         
@@ -348,7 +348,7 @@ export default function ClientDashboard() {
                           <select 
                             value={editOrg} 
                             onChange={(e) => setEditOrg(e.target.value)} 
-                            className="w-full bg-[#F8FBFF] dark:bg-white/5 border border-black/10 dark:border-white/15 rounded-xl sm:rounded-2xl px-4 py-3 sm:px-5 sm:py-4 text-xs sm:text-sm font-medium text-midnight dark:text-frost focus:outline-none focus:border-midnight dark:focus:border-frost transition-colors shadow-inner" 
+                            className="w-full bg-[#F4EFE6] dark:bg-white/5 border border-black/10 dark:border-white/15 rounded-xl sm:rounded-2xl px-4 py-3 sm:px-5 sm:py-4 text-xs sm:text-sm font-medium text-midnight dark:text-frost focus:outline-none focus:border-midnight dark:focus:border-frost transition-colors shadow-inner" 
                           >
                             <option value="" disabled>Select Type...</option>
                             <option value="Corporate">Corporate</option>
@@ -364,7 +364,7 @@ export default function ClientDashboard() {
                             type="date" 
                             value={editBirthdate} 
                             onChange={(e) => setEditBirthdate(e.target.value)} 
-                            className="w-full bg-[#F8FBFF] dark:bg-white/5 border border-black/10 dark:border-white/15 rounded-xl sm:rounded-2xl px-4 py-3 sm:px-5 sm:py-4 text-xs sm:text-sm font-medium text-midnight dark:text-frost focus:outline-none focus:border-midnight dark:focus:border-frost transition-colors shadow-inner" 
+                            className="w-full bg-[#F4EFE6] dark:bg-white/5 border border-black/10 dark:border-white/15 rounded-xl sm:rounded-2xl px-4 py-3 sm:px-5 sm:py-4 text-xs sm:text-sm font-medium text-midnight dark:text-frost focus:outline-none focus:border-midnight dark:focus:border-frost transition-colors shadow-inner" 
                           />
                         </div>
 
@@ -373,7 +373,7 @@ export default function ClientDashboard() {
                           <textarea 
                             value={editAddress} 
                             onChange={(e) => setEditAddress(e.target.value)} 
-                            className="w-full bg-[#F8FBFF] dark:bg-white/5 border border-black/10 dark:border-white/15 rounded-xl sm:rounded-2xl px-4 py-3 sm:px-5 sm:py-4 text-xs sm:text-sm font-medium text-midnight dark:text-frost focus:outline-none focus:border-midnight dark:focus:border-frost transition-colors shadow-inner resize-none h-24" 
+                            className="w-full bg-[#F4EFE6] dark:bg-white/5 border border-black/10 dark:border-white/15 rounded-xl sm:rounded-2xl px-4 py-3 sm:px-5 sm:py-4 text-xs sm:text-sm font-medium text-midnight dark:text-frost focus:outline-none focus:border-midnight dark:focus:border-frost transition-colors shadow-inner resize-none h-24" 
                           />
                         </div>
                         
@@ -405,7 +405,7 @@ export default function ClientDashboard() {
                   {userData.clientBookings && userData.clientBookings.length > 0 ? (
                     <div className="space-y-3 sm:space-y-4">
                       {userData.clientBookings.map((booking: any) => (
-                        <div key={booking.id} className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 sm:p-6 bg-[#F8FBFF] dark:bg-white/5 border border-black/5 dark:border-white/10 rounded-2xl sm:rounded-3xl hover:border-black/10 dark:hover:border-white/20 hover:shadow-md transition-all">
+                        <div key={booking.id} className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 sm:p-6 bg-[#F4EFE6] dark:bg-white/5 border border-black/5 dark:border-white/10 rounded-2xl sm:rounded-3xl hover:border-black/10 dark:hover:border-white/20 hover:shadow-md transition-all">
                           <div>
                             <div className="flex items-center gap-2 mb-1.5 sm:mb-2">
                               <span className={`text-[8px] sm:text-[9px] font-black uppercase tracking-widest px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full ${
@@ -426,7 +426,7 @@ export default function ClientDashboard() {
                       ))}
                     </div>
                   ) : (
-                    <div className="flex flex-col items-center justify-center text-center py-12 sm:py-16 px-4 border border-dashed border-black/10 dark:border-white/10 rounded-[2rem] sm:rounded-3xl bg-[#F8FBFF]/50 dark:bg-white/[0.02]">
+                    <div className="flex flex-col items-center justify-center text-center py-12 sm:py-16 px-4 border border-dashed border-black/10 dark:border-white/10 rounded-[2rem] sm:rounded-3xl bg-[#F4EFE6]/50 dark:bg-white/[0.02]">
                       <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-white dark:bg-white/10 shadow-sm flex items-center justify-center mb-4 sm:mb-6">
                         <Calendar className="w-6 h-6 sm:w-8 sm:h-8 text-carbon dark:text-chrome" />
                       </div>

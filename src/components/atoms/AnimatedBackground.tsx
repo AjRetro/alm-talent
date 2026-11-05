@@ -6,11 +6,11 @@ import React from "react";
 export function AnimatedBackground() {
   return (
     <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden">
-      {/* 1. Base Glacier Floor */}
-      <div className="absolute inset-0 bg-[#F8FBFF] dark:bg-[#0B1120]"></div>
+      {/* 1. Base Warm Beige & Ivory Floor */}
+      <div className="absolute inset-0 bg-[#F4EFE6] dark:bg-[#151E32]"></div>
 
-      {/* 2. Atmospheric Ice-Mist Radial Bloom */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_-10%,rgba(219,234,254,0.45)_0%,rgba(235,243,254,0.25)_40%,#F8FBFF_100%)] dark:bg-[radial-gradient(ellipse_80%_60%_at_50%_-10%,rgba(30,58,138,0.25)_0%,rgba(15,23,42,0.4)_50%,#0B1120_100%)]"></div>
+      {/* 2. Atmospheric Warm Beige & Soft Gold Radial Bloom */}
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_-10%,rgba(232,220,200,0.6)_0%,rgba(198,167,94,0.12)_40%,#F4EFE6_100%)] dark:bg-[radial-gradient(ellipse_80%_60%_at_50%_-10%,rgba(31,42,68,0.5)_0%,rgba(198,167,94,0.1)_50%,#151E32_100%)]"></div>
 
       {/* 3. Subtle Tactile Texture */}
       <div 
@@ -22,7 +22,7 @@ export function AnimatedBackground() {
       ></div>
 
       {/* 4. Soft Top Nav Diffusion */}
-      <div className="absolute top-0 left-0 right-0 h-32 bg-gradient-to-b from-[#F8FBFF] to-transparent opacity-90 dark:from-[#0B1120]"></div>
+      <div className="absolute top-0 left-0 right-0 h-32 bg-gradient-to-b from-[#F4EFE6] to-transparent opacity-90 dark:from-[#151E32]"></div>
     </div>
   );
 }

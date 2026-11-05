@@ -551,7 +551,7 @@ export default function AdminClientsPage() {
               transition={{ type: "spring", damping: 25, stiffness: 200 }}
               className="fixed inset-y-0 right-0 sm:top-4 sm:bottom-4 sm:right-4 w-full sm:max-w-md bg-white dark:bg-midnight rounded-none sm:rounded-[1.5rem] sm:rounded-[2rem] shadow-2xl z-50 flex flex-col border border-black/10 dark:border-white/10 overflow-hidden transform-gpu will-change-transform"
             >
-              <div className="p-8 bg-gradient-to-br from-[#f8fafc] to-white border-b border-black/5 dark:border-white/5 flex justify-between items-start shrink-0">
+              <div className="p-8 bg-gradient-to-br from-[#F4EFE6] to-white border-b border-black/5 dark:border-white/5 flex justify-between items-start shrink-0">
                 <div>
                   <span className={`${editingId ? 'bg-slate-100 text-charcoal border-border' : 'bg-brand-tint text-brand border-brand-border'} px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest mb-3 inline-flex items-center gap-1.5 shadow-sm dark:shadow-none border`}>
                     {editingId ? <Pencil className="w-3 h-3" /> : <Sparkles className="w-3 h-3" />}

@@ -131,13 +131,13 @@ export function exportToPDF({
 
     const metadataHtml = metadata && metadata.length > 0
       ? `
-        <div style="display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 20px; padding: 12px 16px; background: #f8fafc; border-radius: 10px; border: 1px solid #e2e8f0;">
+        <div style="display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 20px; padding: 12px 16px; background: #F4EFE6; border-radius: 10px; border: 1px solid #D8C7AE;">
           ${metadata
             .map(
               (m) => `
             <div style="display: flex; gap: 6px; font-size: 11px;">
               <span style="font-weight: 700; color: #64748b; text-transform: uppercase;">${m.label}:</span>
-              <span style="font-weight: 800; color: #0f172a;">${m.value}</span>
+              <span style="font-weight: 800; color: #1F2A44;">${m.value}</span>
             </div>
           `
             )
@@ -152,9 +152,9 @@ export function exportToPDF({
           ${summaryCards
             .map(
               (c) => `
-            <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px 18px;">
+            <div style="background: #F4EFE6; border: 1px solid #D8C7AE; border-radius: 12px; padding: 14px 18px;">
               <div style="font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: #64748b;">${c.label}</div>
-              <div style="font-size: 18px; font-weight: 900; color: #0f172a; margin-top: 4px;">${c.value}</div>
+              <div style="font-size: 18px; font-weight: 900; color: #1F2A44; margin-top: 4px;">${c.value}</div>
             </div>
           `
             )
@@ -166,11 +166,11 @@ export function exportToPDF({
     const tableRowsHtml = resolvedRows
       .map(
         (row, idx) => `
-        <tr style="background-color: ${idx % 2 === 0 ? "#ffffff" : "#f8fafc"};">
+        <tr style="background-color: ${idx % 2 === 0 ? "#ffffff" : "#F4EFE6"};">
           ${row
             .map(
               (cell) => `
-            <td style="padding: 10px 14px; font-size: 12px; color: #1e293b; border-bottom: 1px solid #e2e8f0;">${
+            <td style="padding: 10px 14px; font-size: 12px; color: #1e293b; border-bottom: 1px solid #D8C7AE;">${
               cell !== null && cell !== undefined ? String(cell) : "-"
             }</td>
           `
@@ -193,7 +193,7 @@ export function exportToPDF({
             }
             body {
               font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-              color: #0f172a;
+              color: #1F2A44;
               margin: 0;
               padding: 24px;
               background: #fff;
@@ -202,7 +202,7 @@ export function exportToPDF({
               display: flex;
               justify-content: space-between;
               align-items: flex-start;
-              border-bottom: 2px solid #0f172a;
+              border-bottom: 2px solid #1F2A44;
               padding-bottom: 16px;
               margin-bottom: 20px;
             }
@@ -211,13 +211,13 @@ export function exportToPDF({
               font-weight: 900;
               letter-spacing: 0.15em;
               text-transform: uppercase;
-              color: #0f172a;
+              color: #1F2A44;
               margin: 0;
             }
             .brand-sub {
               font-size: 10px;
               font-weight: 700;
-              color: #2563eb;
+              color: #C6A75E;
               letter-spacing: 0.2em;
               text-transform: uppercase;
               margin-top: 2px;
@@ -225,7 +225,7 @@ export function exportToPDF({
             .report-title {
               font-size: 22px;
               font-weight: 900;
-              color: #0f172a;
+              color: #1F2A44;
               margin: 0 0 4px 0;
             }
             .report-subtitle {
@@ -244,7 +244,7 @@ export function exportToPDF({
               margin-top: 10px;
             }
             th {
-              background-color: #0f172a;
+              background-color: #1F2A44;
               color: #ffffff;
               font-size: 10px;
               font-weight: 800;
@@ -256,7 +256,7 @@ export function exportToPDF({
             .footer-note {
               margin-top: 24px;
               padding-top: 12px;
-              border-top: 1px solid #e2e8f0;
+              border-top: 1px solid #D8C7AE;
               font-size: 10px;
               color: #94a3b8;
               display: flex;
