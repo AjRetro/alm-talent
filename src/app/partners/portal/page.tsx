@@ -175,10 +175,10 @@ export default function PartnerPortalPage() {
                 <ArrowLeft className="w-3.5 h-3.5" /> Back
               </a>
               <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-white/20 bg-white/10 backdrop-blur-md mb-5">
-                <Handshake className="w-3.5 h-3.5 text-brand" />
-                <span className="text-[9px] font-black uppercase tracking-widest text-white">Partner Portal</span>
+                <Handshake className="w-3.5 h-3.5 text-[#C6A75E]" />
+                <span className="text-[9px] font-black uppercase tracking-widest text-[#E8DCC8]">Partner Portal</span>
               </div>
-              <h1 className="text-3xl sm:text-4xl font-black tracking-tighter text-white leading-tight mb-2">Your Partnership</h1>
+              <h1 className="text-3xl sm:text-4xl font-black tracking-tighter text-[#FAF6F0] leading-tight mb-2">Your <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#E8DCC8] via-[#FAF6F0] to-[#C6A75E]">Partnership</span></h1>
               <p className="text-xs text-white/50">Track your proposal and communicate directly with our team.</p>
             </div>
 

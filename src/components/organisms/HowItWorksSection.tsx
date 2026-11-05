@@ -20,7 +20,7 @@ export default function HowItWorksSection() {
             <div className="h-2 w-24 bg-white/20 rounded-full"></div>
           </div>
           <div className="flex gap-4">
-            <div className="w-12 h-12 rounded-full bg-gradient-to-br from-blue-500 to-blue-600 shrink-0 border-2 border-white/10"></div>
+            <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#C6A75E] to-[#B3934B] shrink-0 border-2 border-white/10"></div>
             <div className="flex flex-col justify-center gap-2 flex-1">
               <div className="h-3 w-32 bg-white/80 rounded-full"></div>
               <div className="h-2 w-16 bg-white/40 rounded-full"></div>
