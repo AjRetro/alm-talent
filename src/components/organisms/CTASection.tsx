@@ -7,7 +7,7 @@ import { ArrowRight, Sparkles } from "lucide-react";
 
 export default function CTASection() {
   return (
-    <section className="relative z-20 py-24 lg:py-32 w-full overflow-hidden bg-midnight">
+    <section className="relative z-20 py-24 lg:py-32 w-full overflow-hidden bg-[#0B1120]">
       {/* Background Glow - Desktop full blur, Mobile lightweight radial shader */}
       <div className="hidden md:block pointer-events-none">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-white/5 rounded-full blur-[120px]"></div>
@@ -27,15 +27,15 @@ export default function CTASection() {
           </div>
           
           <h2 className="text-4xl md:text-6xl lg:text-7xl font-black tracking-tighter text-white mb-6 leading-tight">
-            Ready to curate your <span className="text-transparent bg-clip-text bg-gradient-to-r from-zinc-200 to-zinc-500">masterpiece?</span>
+            Ready to curate your <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-200 via-sky-300 to-white">masterpiece?</span>
           </h2>
           
-          <p className="text-white/60 font-medium max-w-2xl mx-auto mb-10 text-sm md:text-base leading-relaxed">
+          <p className="text-[#94A3B8] font-medium max-w-2xl mx-auto mb-10 text-sm md:text-base leading-relaxed">
             Join the premier network of brands and event organizers. Secure world-class talent, protected by our global escrow system, and deliver an unforgettable experience.
           </p>
           
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto">
-            <Link href="/roster" className="w-full sm:w-auto inline-flex px-10 py-5 text-sm font-black uppercase tracking-widest rounded-full transition-all items-center justify-center gap-3 bg-white text-midnight hover:bg-zinc-200 shadow-[0_0_30px_rgba(255,255,255,0.15)] hover:-translate-y-1 hover:scale-105">
+            <Link href="/roster" className="w-full sm:w-auto inline-flex px-10 py-5 text-sm font-black uppercase tracking-widest rounded-full transition-all items-center justify-center gap-3 bg-white text-[#0B1120] hover:bg-slate-100 shadow-[0_10px_30px_rgba(255,255,255,0.2)] shadow-[0_0_30px_rgba(255,255,255,0.15)] hover:-translate-y-1 hover:scale-105">
               Book Talent Now <ArrowRight className="w-5 h-5" />
             </Link>
             <Link href="/partners" className="w-full sm:w-auto inline-flex px-10 py-5 text-sm font-black uppercase tracking-widest rounded-full transition-all items-center justify-center gap-3 border-2 border-white/20 bg-transparent text-white hover:bg-white/10 hover:-translate-y-1">

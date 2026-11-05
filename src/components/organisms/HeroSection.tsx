@@ -39,7 +39,7 @@ export default function HeroSection() {
         talents={talents.length > 0 ? talents : []} 
         headerContent={<HeroHeaderContent stats={stats} />} 
       />
-      <div className="absolute bottom-0 left-0 w-full h-16 sm:h-32 bg-gradient-to-t from-[#F8FAFC] to-transparent z-30 pointer-events-none"></div>
+      <div className="absolute bottom-0 left-0 w-full h-16 sm:h-32 bg-gradient-to-t from-[#F8FBFF] to-transparent z-30 pointer-events-none"></div>
     </div>
   );
 }
@@ -71,7 +71,7 @@ function HeroHeaderContent({ stats }: { stats: { talentsCount: string; eventsCou
 
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-black/10 bg-white/90 backdrop-blur-md shadow-[0_0_30px_rgba(255,255,255,0.8)] relative">
         <Sparkles className="w-4 h-4 text-midnight" />
-        <span className="text-[10px] sm:text-xs font-black uppercase tracking-widest text-midnight">The Agency Roster</span>
+        <span className="text-[10px] sm:text-xs font-black uppercase tracking-widest text-[#2B4C7E]">The Agency Roster</span>
       </motion.div>
       
       <div className="relative flex items-center h-[125px] xs:h-[135px] sm:h-[140px] md:h-[160px] lg:h-[180px] w-full">
@@ -83,22 +83,22 @@ function HeroHeaderContent({ stats }: { stats: { talentsCount: string; eventsCou
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -15 }}
             transition={{ duration: 0.45, ease: "easeOut" }}
-            className="absolute inset-0 text-[1.95rem] xs:text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black leading-[1.08] sm:leading-[1.1] tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-midnight via-slate-800 to-black drop-shadow-[0_0_40px_rgba(255,255,255,1)] pb-1 sm:pb-2 flex items-center"
+            className="absolute inset-0 text-[1.95rem] xs:text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black leading-[1.08] sm:leading-[1.1] tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-[#0F172A] via-[#334E68] to-[#64748B] drop-shadow-[0_0_40px_rgba(255,255,255,1)] pb-1 sm:pb-2 flex items-center"
           >
             {phrases[index]}
           </motion.h1>
         </AnimatePresence>
       </div>
 
-      <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="text-sm sm:text-base md:text-lg max-w-lg leading-relaxed font-medium text-carbon bg-white/80 backdrop-blur-md p-5 sm:p-6 rounded-3xl border border-white/50 shadow-[0_20px_40px_rgb(0,0,0,0.08)] ring-1 ring-black/5 relative">
+      <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="text-sm sm:text-base md:text-lg max-w-lg leading-relaxed font-medium text-[#486581] bg-white/90 backdrop-blur-md p-5 sm:p-6 rounded-3xl border border-[#D8E4F2] shadow-[0_10px_30px_-10px_rgba(30,64,175,0.08)] relative">
         Discover the creative forces behind unforgettable events. ALM Agency represents the region's top models, hosts, influencers, and event professionals.
       </motion.p>
       
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }} className="flex flex-col sm:flex-row gap-4 pt-4 relative">
-        <Link href="/roster" className="inline-flex px-8 py-4 text-sm font-black uppercase tracking-widest rounded-full transition-all items-center justify-center gap-2 shadow-[0_10px_30px_rgba(59,130,246,0.3)] bg-brand text-white hover:bg-blue-600 hover:-translate-y-1 hover:shadow-[0_20px_40px_rgba(59,130,246,0.4)]">
+        <Link href="/roster" className="inline-flex px-8 py-4 text-sm font-black uppercase tracking-widest rounded-full transition-all items-center justify-center gap-2 shadow-[0_10px_30px_rgba(37,99,235,0.3)] bg-brand text-white hover:bg-blue-600 hover:-translate-y-1 hover:shadow-[0_20px_40px_rgba(37,99,235,0.4)]">
           Explore Roster <ArrowRight className="w-5 h-5" />
         </Link>
-        <Link href="/partners" className="inline-flex px-8 py-4 text-sm font-black uppercase tracking-widest rounded-full transition-all items-center justify-center gap-2 border border-slate-300 bg-white/90 backdrop-blur-md text-slate-800 hover:border-brand hover:text-brand hover:bg-white hover:shadow-xl hover:-translate-y-1">
+        <Link href="/partners" className="inline-flex px-8 py-4 text-sm font-black uppercase tracking-widest rounded-full transition-all items-center justify-center gap-2 border border-[#D8E4F2] bg-white/90 backdrop-blur-md text-slate-800 hover:border-brand hover:text-brand hover:bg-white hover:shadow-xl hover:-translate-y-1">
           Our Partners
         </Link>
       </motion.div>
@@ -108,21 +108,21 @@ function HeroHeaderContent({ stats }: { stats: { talentsCount: string; eventsCou
           <p className="text-3xl sm:text-4xl font-black text-midnight tracking-tighter drop-shadow-[0_0_15px_rgba(255,255,255,1)]">
             {stats.talentsCount}
           </p>
-          <p className="text-[9px] sm:text-[10px] uppercase tracking-widest text-midnight/70 font-bold mt-1">Elite Talents</p>
+          <p className="text-[9px] sm:text-[10px] uppercase tracking-widest text-[#2B4C7E] font-bold mt-1">Elite Talents</p>
         </div>
         <div className="w-px h-10 bg-black/15 hidden sm:block"></div>
         <div>
           <p className="text-3xl sm:text-4xl font-black text-midnight tracking-tighter drop-shadow-[0_0_15px_rgba(255,255,255,1)]">
             {stats.eventsCount}
           </p>
-          <p className="text-[9px] sm:text-[10px] uppercase tracking-widest text-midnight/70 font-bold mt-1">Events Curated</p>
+          <p className="text-[9px] sm:text-[10px] uppercase tracking-widest text-[#2B4C7E] font-bold mt-1">Events Curated</p>
         </div>
         <div className="w-px h-10 bg-black/15 hidden sm:block"></div>
         <div>
           <p className="text-3xl sm:text-4xl font-black text-midnight tracking-tighter flex items-center gap-1.5 drop-shadow-[0_0_15px_rgba(255,255,255,1)]">
             {stats.overallRating} <Star className="w-6 h-6 text-brand fill-brand drop-shadow-[0_0_10px_rgba(59,130,246,0.4)] mb-1" />
           </p>
-          <p className="text-[9px] sm:text-[10px] uppercase tracking-widest text-midnight/70 font-bold mt-1">Overall Rating</p>
+          <p className="text-[9px] sm:text-[10px] uppercase tracking-widest text-[#2B4C7E] font-bold mt-1">Overall Rating</p>
         </div>
       </motion.div>
     </div>

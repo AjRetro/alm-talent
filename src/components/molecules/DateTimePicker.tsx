@@ -113,7 +113,7 @@ export default function DateTimePicker({
           <Button
             variant="outline"
             className={cn(
-              "w-full justify-start text-left font-medium rounded-xl h-12 bg-surface border-stone hover:border-brand/40 focus:outline-none focus:ring-1 focus:ring-brand transition-all px-4 text-sm shadow-sm",
+              "w-full justify-start text-left font-medium rounded-xl h-12 bg-surface border-border hover:border-brand/40 focus:outline-none focus:ring-1 focus:ring-brand transition-all px-4 text-sm shadow-sm",
               (variant === "standard" && !range) || (variant === "birthdate" && !date) ? "text-charcoal-muted" : "text-charcoal"
             )}
           >
@@ -123,13 +123,13 @@ export default function DateTimePicker({
         </PopoverTrigger>
         
         <PopoverContent 
-          className="w-auto p-0 rounded-[2rem] bg-surface backdrop-blur-xl border border-stone shadow-[0_40px_80px_-20px_rgba(20,20,19,0.15)] z-50 overflow-hidden" 
+          className="w-auto p-0 rounded-[2rem] bg-surface backdrop-blur-xl border border-border shadow-[0_40px_80px_-20px_rgba(20,20,19,0.15)] z-50 overflow-hidden" 
           align="start"
         >
           {variant === "birthdate" ? (
             /* --- BIRTHDATE FLOW --- */
             <div className="flex flex-col h-[340px] w-[300px] sm:w-[320px] p-5">
-              <div className="flex items-center justify-between mb-4 pb-2 border-b border-stone/60 text-xs font-bold uppercase tracking-widest text-charcoal">
+              <div className="flex items-center justify-between mb-4 pb-2 border-b border-border/60 text-xs font-bold uppercase tracking-widest text-charcoal">
                 <button 
                   type="button"
                   disabled={currentView === "year"}
@@ -151,7 +151,7 @@ export default function DateTimePicker({
                   {currentView === "year" && (
                     <motion.div key="years" initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 10 }} className="grid grid-cols-3 gap-2">
                       {years.map((y) => (
-                        <button key={y} type="button" onClick={() => { setSelectedYear(y); setCurrentView("month"); }} className={cn("py-3 rounded-xl text-sm font-bold transition-all", selectedYear === y ? "bg-charcoal text-white shadow-md" : "bg-stone/20 hover:bg-stone/40 text-charcoal")}>
+                        <button key={y} type="button" onClick={() => { setSelectedYear(y); setCurrentView("month"); }} className={cn("py-3 rounded-xl text-sm font-bold transition-all", selectedYear === y ? "bg-charcoal text-white shadow-md" : "bg-slate-100 hover:bg-slate-200/60 text-charcoal")}>
                           {y}
                         </button>
                       ))}
@@ -160,7 +160,7 @@ export default function DateTimePicker({
                   {currentView === "month" && (
                     <motion.div key="months" initial={{ opacity: 0, x: 10 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 10 }} className="grid grid-cols-3 gap-2 pt-2">
                       {MONTHS.map((m, idx) => (
-                        <button key={m} type="button" onClick={() => { setSelectedMonth(idx); setCurrentView("day"); }} className={cn("py-4 rounded-xl text-sm font-bold transition-all", selectedMonth === idx && date?.getFullYear() === selectedYear ? "bg-charcoal text-white shadow-md" : "bg-stone/20 hover:bg-stone/40 text-charcoal")}>
+                        <button key={m} type="button" onClick={() => { setSelectedMonth(idx); setCurrentView("day"); }} className={cn("py-4 rounded-xl text-sm font-bold transition-all", selectedMonth === idx && date?.getFullYear() === selectedYear ? "bg-charcoal text-white shadow-md" : "bg-slate-100 hover:bg-slate-200/60 text-charcoal")}>
                           {m}
                         </button>
                       ))}
@@ -176,7 +176,7 @@ export default function DateTimePicker({
                             setDate(newDate); 
                             setIsOpen(false); 
                             if(onChange) onChange(newDate); 
-                          }} className={cn("aspect-square flex items-center justify-center rounded-xl text-sm font-bold transition-all", isSelected ? "bg-charcoal text-white shadow-md" : "bg-stone/20 hover:bg-stone/40 text-charcoal")}>
+                          }} className={cn("aspect-square flex items-center justify-center rounded-xl text-sm font-bold transition-all", isSelected ? "bg-charcoal text-white shadow-md" : "bg-slate-100 hover:bg-slate-200/60 text-charcoal")}>
                             {d}
                           </button>
                         )
@@ -191,7 +191,7 @@ export default function DateTimePicker({
             <div className="flex flex-col min-w-[280px]">
               
               {/* Range Status Header */}
-              <div className="px-5 pt-3.5 pb-2.5 border-b border-stone/60 flex items-center justify-between bg-stone/20">
+              <div className="px-5 pt-3.5 pb-2.5 border-b border-border/60 flex items-center justify-between bg-slate-100">
                 <div>
                   <span className="text-[9px] font-bold uppercase tracking-wider text-charcoal-muted block">
                     Availability Range
@@ -226,7 +226,7 @@ export default function DateTimePicker({
               </div>
 
               {/* ACTION FOOTER */}
-              <div className="flex items-center justify-between px-4 py-3 border-t border-stone/60 bg-stone/10 mt-1">
+              <div className="flex items-center justify-between px-4 py-3 border-t border-border/60 bg-slate-50 mt-1">
                 <button 
                   onClick={handleClear}
                   className="text-[10px] font-bold uppercase tracking-widest text-charcoal-muted hover:text-charcoal transition-colors px-2 py-1"

@@ -31,7 +31,7 @@ export default function RememberMeCheckbox({
         className={`relative w-4 h-4 rounded-[5px] flex items-center justify-center transition-all duration-200 cursor-pointer shrink-0 border ${
           checked
             ? "bg-brand border-brand text-white shadow-sm shadow-blue-500/20"
-            : "bg-white border-stone group-hover:border-brand"
+            : "bg-white border-border group-hover:border-brand"
         } ${disabled ? "opacity-50 cursor-not-allowed" : "active:scale-95"}`}
       >
         <AnimatePresence initial={false}>

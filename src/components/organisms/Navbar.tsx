@@ -149,7 +149,7 @@ export default function Navbar() {
                         transition={{ duration: 0.2 }}
                         className="absolute right-0 mt-3 w-56 bg-white/95 dark:bg-midnight/95 backdrop-blur-xl border border-black/10 dark:border-white/10 rounded-2xl shadow-[0_10px_40px_rgba(0,0,0,0.1)] dark:shadow-[0_10px_40px_rgba(0,0,0,0.4)] overflow-hidden origin-top-right z-50"
                       >
-                        <div className="p-4 border-b border-black/5 dark:border-white/5 bg-[#fafafa] dark:bg-white/5">
+                        <div className="p-4 border-b border-black/5 dark:border-white/5 bg-[#F8FBFF] dark:bg-white/5">
                           <p className="text-sm font-black text-midnight dark:text-frost truncate">{user.name}</p>
                           <p className="text-[10px] font-bold text-neutral-500 dark:text-chrome truncate mt-0.5">{user.email}</p>
                         </div>
@@ -266,7 +266,7 @@ export default function Navbar() {
                         onClick={() => setMobileMenuOpen(false)} 
                         className="w-full flex items-center gap-3 px-4 py-3.5 min-h-[44px] rounded-xl text-xs font-black uppercase tracking-widest text-midnight dark:text-frost bg-white dark:bg-white/5 border border-black/10 dark:border-white/10 active:scale-98 transition-all shadow-sm hover:bg-black/5 dark:hover:bg-white/10"
                       >
-                        <Handshake className="w-4 h-4 text-gold shrink-0" /> 
+                        <Handshake className="w-4 h-4 text-brand shrink-0" /> 
                         <span>Partnerships & Chat</span>
                       </Link>
                       <Link 
@@ -281,9 +281,9 @@ export default function Navbar() {
                       {/* Secure Log Out Button */}
                       <button 
                         onClick={handleLogout} 
-                        className="w-full flex items-center justify-center gap-2.5 px-4 py-3.5 min-h-[48px] rounded-xl text-xs font-black uppercase tracking-widest text-danger bg-danger-tint border border-danger-border hover:bg-terracotta-tint/80 active:scale-98 transition-all shadow-sm mt-1"
+                        className="w-full flex items-center justify-center gap-2.5 px-4 py-3.5 min-h-[48px] rounded-xl text-xs font-black uppercase tracking-widest text-danger bg-danger-tint border border-danger-border hover:bg-danger-tint/80 active:scale-98 transition-all shadow-sm mt-1"
                       >
-                        <LogOut className="w-4 h-4 text-terracotta shrink-0" /> 
+                        <LogOut className="w-4 h-4 text-danger shrink-0" /> 
                         <span>Log Out</span>
                       </button>
                     </div>

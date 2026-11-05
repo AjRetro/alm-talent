@@ -80,7 +80,7 @@ export const TypewriterEffectSmooth = ({
         }}
         className={cn(
           // SHRUNK CURSOR HEIGHT HERE:
-          "block rounded-sm w-[4px] h-6 sm:h-8 lg:h-10 bg-gold",
+          "block rounded-sm w-[4px] h-6 sm:h-8 lg:h-10 bg-brand",
           cursorClassName
         )}
       ></motion.span>

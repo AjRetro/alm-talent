@@ -3,13 +3,13 @@
 import prisma from "@/lib/prisma";
 
 const COLORS = [
-  { color: "from-stone/20 via-surface to-stone/30", text: "text-gold", border: "border-gold-border" },
-  { color: "from-stone/20 via-surface to-stone/30", text: "text-gold", border: "border-gold-border" },
-  { color: "from-stone/20 via-surface to-stone/30", text: "text-gold", border: "border-gold-border" },
-  { color: "from-stone/20 via-surface to-stone/30", text: "text-gold", border: "border-gold-border" },
-  { color: "from-stone/20 via-surface to-stone/30", text: "text-gold", border: "border-gold-border" },
-  { color: "from-stone/20 via-surface to-stone/30", text: "text-gold", border: "border-gold-border" },
-  { color: "from-stone/20 via-surface to-stone/30", text: "text-gold", border: "border-gold-border" }
+  { color: "from-slate-200/20 via-surface to-slate-100/30", text: "text-brand", border: "border-brand-border" },
+  { color: "from-slate-200/20 via-surface to-slate-100/30", text: "text-brand", border: "border-brand-border" },
+  { color: "from-slate-200/20 via-surface to-slate-100/30", text: "text-brand", border: "border-brand-border" },
+  { color: "from-slate-200/20 via-surface to-slate-100/30", text: "text-brand", border: "border-brand-border" },
+  { color: "from-slate-200/20 via-surface to-slate-100/30", text: "text-brand", border: "border-brand-border" },
+  { color: "from-slate-200/20 via-surface to-slate-100/30", text: "text-brand", border: "border-brand-border" },
+  { color: "from-slate-200/20 via-surface to-slate-100/30", text: "text-brand", border: "border-brand-border" }
 ];
 
 export async function getLandingStats() {
@@ -105,10 +105,10 @@ export async function getLandingTalents() {
 export async function getLandingGallery() {
   const GRADIENTS = [
     "from-charcoal to-charcoal",
-    "from-gold to-gold-hover",
-    "from-stone to-stone/80",
-    "from-charcoal to-stone",
-    "from-gold/80 to-gold"
+    "from-brand to-brand-hover",
+    "from-slate-200 to-slate-100/80",
+    "from-charcoal to-slate-100",
+    "from-brand/80 to-brand"
   ];
 
   try {

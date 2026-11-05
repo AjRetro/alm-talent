@@ -20,8 +20,8 @@ export default function GlobalError({
   return (
     <div className="min-h-screen w-full flex flex-col items-center justify-center p-6 bg-frost dark:bg-midnight text-midnight dark:text-white font-sans relative overflow-hidden select-none">
       {/* Background glow orbs */}
-      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-terracotta-tint rounded-full blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-10 right-10 w-72 h-72 bg-gold/10 rounded-full blur-[100px] pointer-events-none" />
+      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-danger-tint rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute bottom-10 right-10 w-72 h-72 bg-brand/10 rounded-full blur-[100px] pointer-events-none" />
 
       <motion.div
         initial={{ opacity: 0, y: 20, scale: 0.96 }}
@@ -32,12 +32,12 @@ export default function GlobalError({
         aria-live="assertive"
       >
         {/* Metallic Alert Icon Badge */}
-        <div className="w-16 h-16 rounded-2xl bg-terracotta-tint text-terracotta border border-terracotta-border flex items-center justify-center mb-6 shadow-sm">
+        <div className="w-16 h-16 rounded-2xl bg-danger-tint text-danger border border-danger-border flex items-center justify-center mb-6 shadow-sm">
           <AlertTriangle className="w-8 h-8" />
         </div>
 
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/[0.03] dark:bg-white/[0.04] border border-black/5 dark:border-white/10 text-[9px] font-black uppercase tracking-widest text-carbon dark:text-white/60 mb-3">
-          <ShieldAlert size={12} className="text-terracotta" />
+          <ShieldAlert size={12} className="text-danger" />
           <span>System Interruption</span>
         </div>
 

@@ -187,7 +187,7 @@ export default function LegalAgreementModal({
           {/* TAB 2: PRIVACY POLICY */}
           {activeTab === "privacy" && (
             <div className="space-y-6">
-              <div className="p-4 rounded-2xl bg-stone/30 border border-stone text-xs text-charcoal flex items-start gap-2.5">
+              <div className="p-4 rounded-2xl bg-slate-100 border border-border text-xs text-charcoal flex items-start gap-2.5">
                 <ShieldCheck size={16} className="shrink-0 mt-0.5 text-charcoal" />
                 <span>
                   <strong>Data Privacy Act of 2012 (RA 10173):</strong> ALM Agency complies fully with Philippine and international privacy laws regarding the protection and handling of your personal information.
@@ -246,7 +246,7 @@ export default function LegalAgreementModal({
           {activeTab === "disclosure" && (
             <div className="space-y-6">
               <div className="p-4 rounded-2xl bg-blue-50/60 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-900/50 text-xs text-slate-800 dark:text-slate-200 flex items-start gap-2.5">
-                <AlertCircle size={16} className="shrink-0 mt-0.5 text-gold" />
+                <AlertCircle size={16} className="shrink-0 mt-0.5 text-brand" />
                 <span>
                   <strong>Important Booking Disclosure:</strong> Please review payment milestones and cancellation fee tiers before confirming talent reservations.
                 </span>
@@ -276,15 +276,15 @@ export default function LegalAgreementModal({
                 </h4>
                 <ul className="text-xs sm:text-sm text-carbon dark:text-chrome font-medium space-y-2">
                   <li className="flex items-start gap-2">
-                    <CheckCircle2 size={14} className="text-gold shrink-0 mt-0.5" />
+                    <CheckCircle2 size={14} className="text-brand shrink-0 mt-0.5" />
                     <span><strong>More than 30 days prior:</strong> Full refund minus a 10% administrative processing fee.</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <CheckCircle2 size={14} className="text-gold shrink-0 mt-0.5" />
+                    <CheckCircle2 size={14} className="text-brand shrink-0 mt-0.5" />
                     <span><strong>14 to 30 days prior:</strong> 50% deposit retained; any advance balance payments fully refunded.</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <CheckCircle2 size={14} className="text-terracotta shrink-0 mt-0.5" />
+                    <CheckCircle2 size={14} className="text-danger shrink-0 mt-0.5" />
                     <span><strong>Less than 14 days prior:</strong> 100% of the deposit is non-refundable due to talent schedule exclusivity lock.</span>
                   </li>
                 </ul>

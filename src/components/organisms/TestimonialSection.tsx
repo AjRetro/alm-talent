@@ -62,7 +62,7 @@ export default function TestimonialSection({ initialItems }: { initialItems?: Te
   // Prepared for database wiring: uses initialItems if passed, otherwise default testimonials
   const [items] = useState<TestimonialItem[]>(initialItems || DEFAULT_TESTIMONIALS);
   return (
-    <section className="relative z-20 py-24 w-full overflow-hidden bg-[#fafafa] border-t border-black/5">
+    <section className="relative z-20 py-24 w-full overflow-hidden bg-[#F8FBFF] border-t border-black/5">
       <div className="max-w-7xl mx-auto px-6 lg:px-12 mb-12">
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
@@ -81,8 +81,8 @@ export default function TestimonialSection({ initialItems }: { initialItems?: Te
       {/* Infinite Marquee Container */}
       <div className="relative w-full flex overflow-hidden">
         {/* Soft gradient fades on the edges for a premium look */}
-        <div className="absolute top-0 bottom-0 left-0 w-24 bg-gradient-to-r from-[#fafafa] to-transparent z-10 pointer-events-none"></div>
-        <div className="absolute top-0 bottom-0 right-0 w-24 bg-gradient-to-l from-[#fafafa] to-transparent z-10 pointer-events-none"></div>
+        <div className="absolute top-0 bottom-0 left-0 w-24 bg-gradient-to-r from-[#F8FBFF] to-transparent z-10 pointer-events-none"></div>
+        <div className="absolute top-0 bottom-0 right-0 w-24 bg-gradient-to-l from-[#F8FBFF] to-transparent z-10 pointer-events-none"></div>
 
         <div className="flex w-max animate-marquee hover:[animation-play-state:paused] gap-6 px-3">
           
@@ -94,7 +94,7 @@ export default function TestimonialSection({ initialItems }: { initialItems?: Te
             >
               <div className="flex items-center gap-1 mb-6">
                 {[1, 2, 3, 4, 5].map((star) => (
-                  <Star key={star} className="w-4 h-4 text-gold fill-gold fill-current" />
+                  <Star key={star} className="w-4 h-4 text-brand fill-brand fill-current" />
                 ))}
               </div>
               

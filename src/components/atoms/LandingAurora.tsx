@@ -17,7 +17,7 @@ export const LandingAurora = ({
   return (
     <div
       className={cn(
-        "fixed inset-0 z-[-1] overflow-hidden bg-[#fafafa]",
+        "fixed inset-0 z-[-1] overflow-hidden bg-[#F8FBFF]",
         className
       )}
       {...props}
@@ -43,11 +43,11 @@ export const LandingAurora = ({
         className="hidden md:block absolute inset-0 overflow-hidden transform-gpu"
         style={
           {
-            "--color-1": "#cbd5e1",
-            "--color-2": "#94a3b8",
-            "--color-3": "#64748b",
-            "--color-4": "#94a3b8",
-            "--color-5": "#e2e8f0",
+            "--color-1": "#BFDBFE",
+            "--color-2": "#93C5FD",
+            "--color-3": "#64748B",
+            "--color-4": "#94A3B8",
+            "--color-5": "#DBEAFE",
             "--black": "#000",
             "--white": "#fff",
             "--transparent": "transparent",

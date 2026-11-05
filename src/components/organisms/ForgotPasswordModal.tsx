@@ -129,17 +129,17 @@ export default function ForgotPasswordModal({ isOpen, onClose }: ForgotPasswordM
       />
 
       {/* Modal Dialog Card */}
-      <div className="w-full max-w-sm bg-surface border border-stone rounded-[2rem] shadow-2xl relative z-10 overflow-hidden animate-in zoom-in-95 duration-300">
+      <div className="w-full max-w-sm bg-surface border border-border rounded-[2rem] shadow-2xl relative z-10 overflow-hidden animate-in zoom-in-95 duration-300">
         
         {/* Header */}
-        <div className="p-6 border-b border-stone flex justify-between items-center bg-stone/20">
+        <div className="p-6 border-b border-border flex justify-between items-center bg-slate-100">
           <h3 id="forgot-password-title" className="font-heading text-lg font-bold tracking-tight text-charcoal">
             Account Recovery
           </h3>
           <button 
             type="button"
             onClick={handleClose} 
-            className="w-10 h-10 rounded-xl flex items-center justify-center text-charcoal-muted hover:text-charcoal hover:bg-stone/30 transition-colors focus:outline-none focus:ring-2 focus:ring-brand"
+            className="w-10 h-10 rounded-xl flex items-center justify-center text-charcoal-muted hover:text-charcoal hover:bg-slate-100 transition-colors focus:outline-none focus:ring-2 focus:ring-brand"
             aria-label="Close modal"
           >
             {Icons.Close}
@@ -150,7 +150,7 @@ export default function ForgotPasswordModal({ isOpen, onClose }: ForgotPasswordM
         <div className="p-6 sm:p-8">
           {/* Global Error Display */}
           {error && (
-            <p className="text-xs font-bold text-terracotta text-center bg-terracotta-tint py-3 px-4 rounded-xl mb-4 border border-terracotta-border animate-in fade-in">
+            <p className="text-xs font-bold text-danger text-center bg-danger-tint py-3 px-4 rounded-xl mb-4 border border-danger-border animate-in fade-in">
               {error}
             </p>
           )}
@@ -177,7 +177,7 @@ export default function ForgotPasswordModal({ isOpen, onClose }: ForgotPasswordM
                     (e.target as HTMLInputElement).value = (e.target as HTMLInputElement).value.toLowerCase();
                   }}
                   placeholder="client@company.com" 
-                  className="min-h-[48px] bg-stone/10 border-stone text-charcoal placeholder:text-charcoal-muted/50 focus:border-brand lowercase" 
+                  className="min-h-[48px] bg-slate-50 border-border text-charcoal placeholder:text-charcoal-muted/50 focus:border-brand lowercase" 
                 />
               </div>
               <Button 
@@ -208,7 +208,7 @@ export default function ForgotPasswordModal({ isOpen, onClose }: ForgotPasswordM
                   autoFocus
                   placeholder="000000" 
                   onChange={(e) => { e.target.value = e.target.value.replace(/\D/g, ""); }} // Strip non-numbers
-                  className="min-h-[56px] text-2xl font-mono font-bold text-center tracking-[0.5em] bg-stone/10 border-stone text-charcoal focus:border-brand py-4" 
+                  className="min-h-[56px] text-2xl font-mono font-bold text-center tracking-[0.5em] bg-slate-50 border-border text-charcoal focus:border-brand py-4" 
                 />
               </div>
               <Button 
@@ -240,7 +240,7 @@ export default function ForgotPasswordModal({ isOpen, onClose }: ForgotPasswordM
                       type={showNewPassword ? "text" : "password"} 
                       required 
                       placeholder="••••••••" 
-                      className="min-h-[48px] bg-stone/10 border-stone text-charcoal placeholder:text-charcoal-muted/50 focus:border-brand pr-12 [&::-ms-reveal]:hidden [&::-webkit-reveal]:hidden" 
+                      className="min-h-[48px] bg-slate-50 border-border text-charcoal placeholder:text-charcoal-muted/50 focus:border-brand pr-12 [&::-ms-reveal]:hidden [&::-webkit-reveal]:hidden" 
                     />
                     <button 
                       type="button" 
@@ -264,7 +264,7 @@ export default function ForgotPasswordModal({ isOpen, onClose }: ForgotPasswordM
                       type={showConfirmPassword ? "text" : "password"} 
                       required 
                       placeholder="••••••••" 
-                      className="min-h-[48px] bg-stone/10 border-stone text-charcoal placeholder:text-charcoal-muted/50 focus:border-brand pr-12 [&::-ms-reveal]:hidden [&::-webkit-reveal]:hidden" 
+                      className="min-h-[48px] bg-slate-50 border-border text-charcoal placeholder:text-charcoal-muted/50 focus:border-brand pr-12 [&::-ms-reveal]:hidden [&::-webkit-reveal]:hidden" 
                     />
                     <button 
                       type="button" 
@@ -291,7 +291,7 @@ export default function ForgotPasswordModal({ isOpen, onClose }: ForgotPasswordM
           {/* STEP 4: Success Screen */}
           {forgotStep === 4 && (
             <div className="text-center py-6 animate-in zoom-in-95 duration-500">
-              <div className="w-16 h-16 bg-gold-tint text-gold rounded-full flex items-center justify-center mx-auto mb-4 border border-gold-border">
+              <div className="w-16 h-16 bg-brand-tint text-brand rounded-full flex items-center justify-center mx-auto mb-4 border border-brand-border">
                 {Icons.CheckCircle}
               </div>
               <h3 className="font-heading text-2xl font-bold text-charcoal mb-2">Password Reset</h3>

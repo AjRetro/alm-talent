@@ -76,7 +76,7 @@ export function ConfirmActionModal({
       confirmBtn: "bg-danger hover:bg-red-600 text-white shadow-lg shadow-red-500/25 border-transparent",
     },
     warning: {
-      iconBg: "bg-amber-50 text-amber-600 border-amber-200 dark:bg-amber-950/40 dark:text-amber-400 dark:border-amber-800",
+      iconBg: "bg-slate-100 text-slate-800 border-border dark:bg-slate-800/80 dark:text-slate-200 dark:border-slate-700",
       defaultIcon: <AlertCircle className="w-5 h-5" />,
       confirmBtn: "bg-slate-900 hover:bg-slate-800 text-white shadow-lg shadow-slate-900/25 border-transparent",
     },
@@ -115,13 +115,13 @@ export function ConfirmActionModal({
             animate={{ scale: 1, opacity: 1, y: 0 }}
             exit={{ scale: 0.95, opacity: 0, y: 10 }}
             transition={{ type: "spring", damping: 25, stiffness: 320 }}
-            className="relative w-full max-w-md bg-surface rounded-[1.8rem] sm:rounded-[2.2rem] p-6 sm:p-8 shadow-[0_25px_60px_-15px_rgba(20,20,19,0.35)] border border-stone z-10 overflow-hidden"
+            className="relative w-full max-w-md bg-surface rounded-[1.8rem] sm:rounded-[2.2rem] p-6 sm:p-8 shadow-[0_25px_60px_-15px_rgba(30,64,175,0.18)] border border-border z-10 overflow-hidden"
           >
             {/* Top Close Button */}
             <button
               onClick={busy ? undefined : onClose}
               disabled={busy}
-              className="absolute top-5 right-5 w-8 h-8 rounded-full bg-stone/20 hover:bg-stone/40 text-charcoal flex items-center justify-center transition-colors disabled:opacity-40"
+              className="absolute top-5 right-5 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200/60 text-charcoal flex items-center justify-center transition-colors disabled:opacity-40"
               aria-label="Close dialog"
             >
               <X className="w-4 h-4" />
@@ -158,7 +158,7 @@ export function ConfirmActionModal({
                 type="button"
                 onClick={onClose}
                 disabled={busy}
-                className="w-full min-h-[44px] py-3 px-4 rounded-xl text-[10px] font-bold uppercase tracking-widest text-charcoal-muted hover:text-charcoal bg-stone/20 hover:bg-stone/40 border border-stone transition-all flex items-center justify-center disabled:opacity-50 active:scale-98"
+                className="w-full min-h-[44px] py-3 px-4 rounded-xl text-[10px] font-bold uppercase tracking-widest text-charcoal-muted hover:text-charcoal bg-slate-100 hover:bg-slate-200/60 border border-border transition-all flex items-center justify-center disabled:opacity-50 active:scale-98"
               >
                 {cancelLabel}
               </button>

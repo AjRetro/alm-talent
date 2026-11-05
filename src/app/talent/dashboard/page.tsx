@@ -30,23 +30,23 @@ const item: Variants = {
 const COLOR_STYLES: Record<string, { orb: string; iconBg: string; pill: string }> = {
   blue: {
     orb: "bg-charcoal",
-    iconBg: "bg-stone/20 text-charcoal border-stone dark:bg-charcoal/10 text-charcoal border-stone",
-    pill: "text-charcoal bg-stone/20 border-stone text-charcoal dark:bg-charcoal/10 border-stone"
+    iconBg: "bg-slate-100 text-charcoal border-border dark:bg-charcoal/10 text-charcoal border-border",
+    pill: "text-charcoal bg-slate-100 border-border text-charcoal dark:bg-charcoal/10 border-border"
   },
   emerald: {
-    orb: "bg-gold",
-    iconBg: "bg-gold-tint text-gold border-gold-border dark:bg-gold/10 text-gold border-gold-border",
-    pill: "text-gold bg-gold-tint border-gold-border text-gold dark:bg-gold/10 border-gold-border"
+    orb: "bg-brand",
+    iconBg: "bg-brand-tint text-brand border-brand-border dark:bg-brand/10 text-brand border-brand-border",
+    pill: "text-brand bg-brand-tint border-brand-border text-brand dark:bg-brand/10 border-brand-border"
   },
   rose: {
-    orb: "bg-terracotta",
-    iconBg: "bg-terracotta-tint text-terracotta border-terracotta-border dark:bg-terracotta/10 text-terracotta border-terracotta-border",
-    pill: "text-terracotta bg-terracotta-tint border-terracotta-border text-terracotta dark:bg-terracotta/10 border-terracotta-border"
+    orb: "bg-danger",
+    iconBg: "bg-danger-tint text-danger border-danger-border dark:bg-danger/10 text-danger border-danger-border",
+    pill: "text-danger bg-danger-tint border-danger-border text-danger dark:bg-danger/10 border-danger-border"
   },
   amber: {
-    orb: "bg-gold",
-    iconBg: "bg-gold-tint text-gold border-gold-border dark:bg-gold/10 text-gold border-gold-border",
-    pill: "text-gold bg-gold-tint border-gold-border text-gold dark:bg-gold/10 border-gold-border"
+    orb: "bg-brand",
+    iconBg: "bg-brand-tint text-brand border-brand-border dark:bg-brand/10 text-brand border-brand-border",
+    pill: "text-brand bg-brand-tint border-brand-border text-brand dark:bg-brand/10 border-brand-border"
   }
 };
 
@@ -145,22 +145,22 @@ export default function TalentDashboard() {
       
       {isLoading && (
         <div className="absolute inset-0 z-50 flex items-center justify-center bg-white/50 dark:bg-midnight/50 backdrop-blur-sm rounded-[2.5rem] min-h-[500px]">
-          <Loader2 className="w-8 h-8 text-gold animate-spin" />
+          <Loader2 className="w-8 h-8 text-brand animate-spin" />
         </div>
       )}
 
       {fetchError && (
-        <div className="col-span-full p-4 sm:p-5 rounded-2xl bg-terracotta-tint border border-terracotta-border flex flex-col sm:flex-row items-center justify-between gap-4 text-terracotta">
+        <div className="col-span-full p-4 sm:p-5 rounded-2xl bg-danger-tint border border-danger-border flex flex-col sm:flex-row items-center justify-between gap-4 text-danger">
           <div className="flex items-center gap-3">
             <AlertCircle className="w-5 h-5 shrink-0" />
             <div>
               <p className="text-xs sm:text-sm font-bold">Failed to load talent metrics & activities.</p>
-              <p className="text-[10px] text-terracotta/80">Could not connect to talent records.</p>
+              <p className="text-[10px] text-danger/80">Could not connect to talent records.</p>
             </div>
           </div>
           <button
             onClick={() => loadDashboard()}
-            className="w-full sm:w-auto px-4 py-2 rounded-xl bg-terracotta text-white font-black uppercase text-[10px] tracking-wider hover:bg-terracotta/90 transition-all cursor-pointer"
+            className="w-full sm:w-auto px-4 py-2 rounded-xl bg-danger text-white font-black uppercase text-[10px] tracking-wider hover:bg-danger/90 transition-all cursor-pointer"
           >
             Retry Connection
           </button>
@@ -174,7 +174,7 @@ export default function TalentDashboard() {
         const style = COLOR_STYLES[stat.color];
         return (
           <Link key={stat.id} href={stat.href} className="block">
-            <motion.div variants={item} className="h-full bg-white/90 dark:bg-midnight/90 backdrop-blur-xl p-6 rounded-[2rem] border border-black/10 dark:border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none flex flex-col justify-between group hover:-translate-y-1 hover:border-gold-border transition-all cursor-pointer relative overflow-hidden">
+            <motion.div variants={item} className="h-full bg-white/90 dark:bg-midnight/90 backdrop-blur-xl p-6 rounded-[2rem] border border-black/10 dark:border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none flex flex-col justify-between group hover:-translate-y-1 hover:border-brand-border transition-all cursor-pointer relative overflow-hidden">
               
               {/* Soft Glowing Hover Orb */}
               <div className={`absolute -right-10 -top-10 w-32 h-32 rounded-full blur-3xl opacity-0 group-hover:opacity-15 transition-opacity duration-500 ${style.orb}`} />
@@ -204,18 +204,18 @@ export default function TalentDashboard() {
         
         {/* VIP Glowing Gradients */}
         <div className="absolute inset-0 z-0 opacity-40 group-hover:opacity-60 transition-opacity duration-700 pointer-events-none">
-          <div className="absolute -top-[30%] -right-[10%] w-[80%] h-[80%] bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-gold/20 via-transparent to-transparent blur-3xl rounded-full" />
-          <div className="absolute -bottom-[30%] -left-[10%] w-[80%] h-[80%] bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-gold/10 via-transparent to-transparent blur-3xl rounded-full" />
+          <div className="absolute -top-[30%] -right-[10%] w-[80%] h-[80%] bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-brand/20 via-transparent to-transparent blur-3xl rounded-full" />
+          <div className="absolute -bottom-[30%] -left-[10%] w-[80%] h-[80%] bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-brand/10 via-transparent to-transparent blur-3xl rounded-full" />
         </div>
         
         <div className="relative z-10 flex flex-col h-full">
           <div className="flex items-center justify-between mb-2 shrink-0">
             <div className="flex items-center gap-2">
-              <Sparkles className="w-5 h-5 text-gold fill-gold/20" />
+              <Sparkles className="w-5 h-5 text-brand fill-brand/20" />
               <h2 className="text-2xl font-black tracking-tight leading-none">Needs Your Attention</h2>
             </div>
             {tasks.filter((t: any) => t.urgent).length > 0 && (
-              <span className="bg-terracotta-tint text-terracotta border border-terracotta-border px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest flex items-center gap-1.5 shadow-sm">
+              <span className="bg-danger-tint text-danger border border-danger-border px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest flex items-center gap-1.5 shadow-sm">
                 <BellRing className="w-3 h-3" /> {tasks.filter((t: any) => t.urgent).length} Urgent
               </span>
             )}
@@ -235,7 +235,7 @@ export default function TalentDashboard() {
               ))
             ) : (
               <div className="h-full flex flex-col items-center justify-center text-center opacity-50 py-10">
-                <CheckCircle2 className="w-10 h-10 text-gold mb-3" />
+                <CheckCircle2 className="w-10 h-10 text-brand mb-3" />
                 <p className="text-sm font-black text-white">You&apos;re all caught up!</p>
                 <p className="text-[10px] font-medium text-white/70 mt-1 uppercase tracking-widest">No pending deliverables, payouts, or requests.</p>
               </div>
@@ -245,7 +245,7 @@ export default function TalentDashboard() {
           {tasks.length > 0 && (
             <Link 
               href={tasks[0].href}
-              className="relative z-10 mt-6 shrink-0 w-full bg-white text-midnight py-4 rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-gold hover:text-white transition-all flex items-center justify-center gap-2 shadow-xl border border-transparent"
+              className="relative z-10 mt-6 shrink-0 w-full bg-white text-midnight py-4 rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-brand hover:text-white transition-all flex items-center justify-center gap-2 shadow-xl border border-transparent"
             >
               Resolve Next Task <ArrowRight className="w-4 h-4" />
             </Link>
@@ -259,7 +259,7 @@ export default function TalentDashboard() {
       <motion.div variants={item} className="md:col-span-2 xl:col-span-2 bg-white/90 dark:bg-midnight/90 backdrop-blur-xl p-5 sm:p-8 rounded-2xl sm:rounded-[2.5rem] border border-black/10 dark:border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none flex flex-col min-h-[420px]">
         <div className="flex items-center justify-between mb-8 shrink-0">
           <div className="flex items-center gap-2">
-            <BellRing className="w-5 h-5 text-gold" />
+            <BellRing className="w-5 h-5 text-brand" />
             <h2 className="text-xl font-black tracking-tight text-midnight dark:text-white">Recent Updates</h2>
           </div>
           <Link 
@@ -281,16 +281,16 @@ export default function TalentDashboard() {
                 
                 {/* Timeline Icon */}
                 <div className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 shadow-sm border relative z-10 ${
-                  activity.status === "pending" ? "bg-stone/30 text-charcoal border-stone" :
-                  activity.status === "success" ? "bg-gold-tint text-gold border-gold-border" :
-                  "bg-stone/20 text-charcoal border-stone"
+                  activity.status === "pending" ? "bg-slate-100 text-charcoal border-border" :
+                  activity.status === "success" ? "bg-brand-tint text-brand border-brand-border" :
+                  "bg-slate-100 text-charcoal border-border"
                 }`}>
                   {activity.type === "money" && <Wallet className="w-4 h-4" />}
                   {activity.type === "gig" && <CalendarRange className="w-4 h-4" />}
                   {activity.type === "message" && <MessageSquare className="w-4 h-4" />}
                   {activity.type === "profile" && <Star className="w-4 h-4 fill-current" />}
                    
-                  {i === 0 && <span className="absolute inset-0 rounded-full border-2 border-gold animate-ping opacity-50"></span>}
+                  {i === 0 && <span className="absolute inset-0 rounded-full border-2 border-brand animate-ping opacity-50"></span>}
                 </div>
                 
                 {/* Timeline Content */}
@@ -334,10 +334,10 @@ function ActionRow({
   href: string;
 }) {
   const badgeColors = 
-    category === "TO UPLOAD" || category === "REVISION" ? "bg-terracotta-tint text-terracotta border-terracotta-border" :
-    category === "VENUE PICKUP" ? "bg-gold-tint text-gold border-gold-border" :
-    category === "CHAT REQUEST" ? "bg-gold-tint text-gold border-gold-border" :
-    "bg-stone/30 text-charcoal border-stone";
+    category === "TO UPLOAD" || category === "REVISION" ? "bg-danger-tint text-danger border-danger-border" :
+    category === "VENUE PICKUP" ? "bg-brand-tint text-brand border-brand-border" :
+    category === "CHAT REQUEST" ? "bg-brand-tint text-brand border-brand-border" :
+    "bg-slate-100 text-charcoal border-border";
 
   const getIcon = () => {
     if (category === "TO UPLOAD") return <UploadCloud className="w-3 h-3" />;
@@ -354,10 +354,10 @@ function ActionRow({
       className="flex items-center justify-between p-4 bg-white/5 rounded-2xl border border-white/5 hover:bg-white/10 hover:border-white/20 transition-all cursor-pointer group"
     >
       <div className="flex items-center gap-4 min-w-0">
-        <div className={`w-2 h-2 rounded-full shrink-0 ${urgent ? "bg-terracotta animate-pulse" : "bg-gold/60"}`}></div>
+        <div className={`w-2 h-2 rounded-full shrink-0 ${urgent ? "bg-danger animate-pulse" : "bg-brand/60"}`}></div>
         
         <div className="min-w-0">
-          <h4 className="text-sm font-black text-white group-hover:text-gold transition-colors truncate">{title}</h4>
+          <h4 className="text-sm font-black text-white group-hover:text-brand transition-colors truncate">{title}</h4>
           <p className="text-[10px] font-medium text-white/60 mt-0.5 max-w-[220px] sm:max-w-md truncate">{desc}</p>
         </div>
       </div>

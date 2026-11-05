@@ -31,7 +31,7 @@ const fontBody = Inter({
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#FAF8F5" },
+    { media: "(prefers-color-scheme: light)", color: "#F8FBFF" },
     { media: "(prefers-color-scheme: dark)", color: "#141413" },
   ],
   width: "device-width",

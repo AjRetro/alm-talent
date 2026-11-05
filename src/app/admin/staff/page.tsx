@@ -322,9 +322,9 @@ export default function StaffAccessPage() {
               {/* TOP METRICS */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
                 <div className="bg-white/90 dark:bg-midnight/60 backdrop-blur-xl p-5 sm:p-6 rounded-[1.5rem] sm:rounded-[2rem] border border-black/10 dark:border-white/5 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none relative overflow-hidden group hover:-translate-y-1 transition-transform cursor-default">
-                  <div className="absolute -right-10 -top-10 w-32 h-32 rounded-full blur-3xl opacity-0 group-hover:opacity-10 transition-opacity duration-500 bg-gold" />
+                  <div className="absolute -right-10 -top-10 w-32 h-32 rounded-full blur-3xl opacity-0 group-hover:opacity-10 transition-opacity duration-500 bg-brand" />
                   <div className="flex justify-between items-start mb-4 relative z-10">
-                    <div className="w-10 h-10 bg-gold-tint rounded-2xl flex items-center justify-center text-gold border border-gold-border shadow-sm dark:shadow-none">
+                    <div className="w-10 h-10 bg-brand-tint rounded-2xl flex items-center justify-center text-brand border border-brand-border shadow-sm dark:shadow-none">
                       <Users className="w-4 h-4" />
                     </div>
                   </div>
@@ -337,9 +337,9 @@ export default function StaffAccessPage() {
                 </div>
                 
                 <div className="bg-white/90 dark:bg-midnight/60 backdrop-blur-xl p-5 sm:p-6 rounded-[1.5rem] sm:rounded-[2rem] border border-black/10 dark:border-white/5 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none relative overflow-hidden group hover:-translate-y-1 transition-transform cursor-default">
-                  <div className="absolute -right-10 -top-10 w-32 h-32 rounded-full blur-3xl opacity-0 group-hover:opacity-10 transition-opacity duration-500 bg-stone" />
+                  <div className="absolute -right-10 -top-10 w-32 h-32 rounded-full blur-3xl opacity-0 group-hover:opacity-10 transition-opacity duration-500 bg-slate-100" />
                   <div className="flex justify-between items-start mb-4 relative z-10">
-                    <div className="w-10 h-10 bg-stone/20 rounded-2xl flex items-center justify-center text-charcoal border border-stone shadow-sm dark:shadow-none">
+                    <div className="w-10 h-10 bg-slate-100 rounded-2xl flex items-center justify-center text-charcoal border border-border shadow-sm dark:shadow-none">
                       <Key className="w-4 h-4" />
                     </div>
                   </div>
@@ -352,9 +352,9 @@ export default function StaffAccessPage() {
                 </div>
 
                 <div className="bg-white/90 dark:bg-midnight/60 backdrop-blur-xl p-5 sm:p-6 rounded-[1.5rem] sm:rounded-[2rem] border border-black/10 dark:border-white/5 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none relative overflow-hidden group hover:-translate-y-1 transition-transform cursor-default">
-                  <div className="absolute -right-10 -top-10 w-32 h-32 rounded-full blur-3xl opacity-0 group-hover:opacity-10 transition-opacity duration-500 bg-gold" />
+                  <div className="absolute -right-10 -top-10 w-32 h-32 rounded-full blur-3xl opacity-0 group-hover:opacity-10 transition-opacity duration-500 bg-brand" />
                   <div className="flex justify-between items-start mb-4 relative z-10">
-                    <div className="w-10 h-10 bg-gold-tint rounded-2xl flex items-center justify-center text-gold border border-gold-border shadow-sm dark:shadow-none">
+                    <div className="w-10 h-10 bg-brand-tint rounded-2xl flex items-center justify-center text-brand border border-brand-border shadow-sm dark:shadow-none">
                       <ShieldAlert className="w-4 h-4" />
                     </div>
                   </div>
@@ -402,7 +402,7 @@ export default function StaffAccessPage() {
                             <p className="text-[10px] font-bold text-carbon/60 dark:text-white/50 truncate">{user.email}</p>
                           </div>
                         </div>
-                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[8.5px] font-black uppercase tracking-widest border border-gold-border bg-gold-tint text-gold shrink-0">
+                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[8.5px] font-black uppercase tracking-widest border border-brand-border bg-brand-tint text-brand shrink-0">
                           <CheckCircle2 className="w-2.5 h-2.5" /> Active
                         </span>
                       </div>
@@ -415,8 +415,8 @@ export default function StaffAccessPage() {
                           onChange={(e) => handleRoleChange(user, e.target.value)}
                           className={`w-full min-h-[44px] text-[10px] font-black uppercase tracking-widest px-3 py-2.5 rounded-xl border outline-none cursor-pointer appearance-none text-center shadow-sm transition-colors ${
                             user.role === "CEO" ? "bg-blue-50 text-blue-700 border border-blue-200" :
-                            user.role === "FINANCE_ADMIN" ? "bg-stone/30 text-charcoal border-stone" :
-                            user.role === "COMMS_ADMIN" ? "bg-stone/20 text-charcoal border-stone" :
+                            user.role === "FINANCE_ADMIN" ? "bg-slate-100 text-charcoal border-border" :
+                            user.role === "COMMS_ADMIN" ? "bg-slate-100 text-charcoal border-border" :
                             "bg-black/5 text-carbon border-black/10"
                           } ${user.id === activeUserId ? "opacity-50 cursor-not-allowed" : ""}`}
                         >
@@ -430,7 +430,7 @@ export default function StaffAccessPage() {
                         <button 
                           onClick={() => handleRevoke(user)}
                           disabled={isProcessing === user.id || user.id === activeUserId}
-                          className="w-full min-h-[44px] py-2.5 rounded-xl border border-terracotta-border bg-terracotta-tint text-terracotta text-[9px] font-black uppercase tracking-widest hover:bg-terracotta hover:text-white transition-all flex items-center justify-center gap-1.5 disabled:opacity-50 active:scale-95 shadow-sm"
+                          className="w-full min-h-[44px] py-2.5 rounded-xl border border-danger-border bg-danger-tint text-danger text-[9px] font-black uppercase tracking-widest hover:bg-danger hover:text-white transition-all flex items-center justify-center gap-1.5 disabled:opacity-50 active:scale-95 shadow-sm"
                         >
                           {isProcessing === user.id ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Unlock className="w-3.5 h-3.5" />} 
                           Revoke Access
@@ -470,9 +470,9 @@ export default function StaffAccessPage() {
                               value={user.role}
                               onChange={(e) => handleRoleChange(user, e.target.value)}
                               className={`text-[9px] font-black uppercase tracking-widest px-4 py-2 rounded-lg border outline-none cursor-pointer appearance-none text-center shadow-sm dark:shadow-none transition-colors ${
-                                user.role === "CEO" ? "bg-gold-tint text-gold border-gold-border hover:bg-gold-tint/80" :
-                                user.role === "FINANCE_ADMIN" ? "bg-stone/30 text-charcoal border-stone hover:bg-stone/40" :
-                                user.role === "COMMS_ADMIN" ? "bg-stone/20 text-charcoal border-stone hover:bg-stone/30" :
+                                user.role === "CEO" ? "bg-brand-tint text-brand border-brand-border hover:bg-brand-tint/80" :
+                                user.role === "FINANCE_ADMIN" ? "bg-slate-100 text-charcoal border-border hover:bg-slate-200/60" :
+                                user.role === "COMMS_ADMIN" ? "bg-slate-100 text-charcoal border-border hover:bg-slate-100" :
                                 "bg-black/5 text-carbon dark:text-white/60 border-black/10 dark:border-white/5 hover:bg-black/10 dark:bg-white/10"
                               } ${user.id === activeUserId ? "opacity-50 cursor-not-allowed" : ""}`}
                             >
@@ -482,7 +482,7 @@ export default function StaffAccessPage() {
                             </select>
                           </td>
                           <td className="px-6 py-4">
-                            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[9px] font-black uppercase tracking-widest border border-gold-border bg-gold-tint text-gold shadow-sm dark:shadow-none whitespace-nowrap">
+                            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[9px] font-black uppercase tracking-widest border border-brand-border bg-brand-tint text-brand shadow-sm dark:shadow-none whitespace-nowrap">
                               <CheckCircle2 className="w-3 h-3" /> Active
                             </span>
                           </td>
@@ -490,7 +490,7 @@ export default function StaffAccessPage() {
                             <button 
                               onClick={() => handleRevoke(user)}
                               disabled={isProcessing === user.id || user.id === activeUserId}
-                              className="px-4 py-2 rounded-xl border border-terracotta-border text-terracotta text-[9px] font-black uppercase tracking-widest hover:bg-terracotta-tint hover:text-white transition-all inline-flex items-center gap-1.5 whitespace-nowrap shadow-sm dark:shadow-none disabled:opacity-50 disabled:cursor-not-allowed"
+                              className="px-4 py-2 rounded-xl border border-danger-border text-danger text-[9px] font-black uppercase tracking-widest hover:bg-danger-tint hover:text-white transition-all inline-flex items-center gap-1.5 whitespace-nowrap shadow-sm dark:shadow-none disabled:opacity-50 disabled:cursor-not-allowed"
                             >
                               {isProcessing === user.id ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Unlock className="w-3.5 h-3.5" />} 
                               Revoke Access
@@ -528,10 +528,10 @@ export default function StaffAccessPage() {
               <div className="bg-white/90 dark:bg-midnight/60 backdrop-blur-xl p-5 sm:p-8 rounded-[1.5rem] sm:rounded-[2rem] border border-black/10 dark:border-white/5 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none min-h-[500px] flex flex-col">
                 <div className="flex items-center justify-between mb-6 sm:mb-8 shrink-0">
                   <div className="flex items-center gap-2">
-                    <Activity className="w-5 h-5 text-gold" />
+                    <Activity className="w-5 h-5 text-brand" />
                     <h2 className="text-xl font-black tracking-tight text-midnight dark:text-white">System Activity Log</h2>
                   </div>
-                  <span className="bg-stone/30 text-charcoal border border-stone dark:border-stone px-3 py-1.5 rounded-full text-[9px] font-black uppercase tracking-widest shadow-sm dark:shadow-none">
+                  <span className="bg-slate-100 text-charcoal border border-border dark:border-border px-3 py-1.5 rounded-full text-[9px] font-black uppercase tracking-widest shadow-sm dark:shadow-none">
                     Live Feed
                   </span>
                 </div>
@@ -546,13 +546,13 @@ export default function StaffAccessPage() {
                       
                       {/* Timeline Icon */}
                       <div className={`w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center shrink-0 shadow-sm dark:shadow-none border relative z-10 ${
-                        log.status === "warning" ? "bg-stone/30 text-charcoal border-stone" :
-                        log.status === "danger" ? "bg-terracotta-tint text-terracotta border-terracotta-border" :
-                        log.status === "success" ? "bg-gold-tint text-gold border-gold-border" :
-                        "bg-stone/20 text-charcoal border-stone"
+                        log.status === "warning" ? "bg-slate-100 text-charcoal border-border" :
+                        log.status === "danger" ? "bg-danger-tint text-danger border-danger-border" :
+                        log.status === "success" ? "bg-brand-tint text-brand border-brand-border" :
+                        "bg-slate-100 text-charcoal border-border"
                       }`}>
                         {log.status === "danger" ? <AlertTriangle className="w-4 h-4" /> : <Activity className="w-4 h-4" />}
-                        {i === 0 && <span className="absolute inset-0 rounded-full border-2 border-gold animate-ping opacity-50"></span>}
+                        {i === 0 && <span className="absolute inset-0 rounded-full border-2 border-brand animate-ping opacity-50"></span>}
                       </div>
                       
                       {/* Timeline Content */}
@@ -594,7 +594,7 @@ export default function StaffAccessPage() {
             >
               <div className="p-8 bg-black/[0.02] border-b border-black/5 dark:border-white/5 flex justify-between items-start shrink-0">
                 <div>
-                  <span className="bg-gold-tint text-gold border-gold-border px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest mb-3 inline-flex items-center gap-1.5 shadow-sm dark:shadow-none border">
+                  <span className="bg-brand-tint text-brand border-brand-border px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest mb-3 inline-flex items-center gap-1.5 shadow-sm dark:shadow-none border">
                     <UserPlus className="w-3 h-3" /> System Access
                   </span>
                   <h2 className="text-2xl font-black text-midnight dark:text-white tracking-tight">Provision Staff</h2>
@@ -607,7 +607,7 @@ export default function StaffAccessPage() {
               <div className="p-8 space-y-6">
                 
                 {provisionError && (
-                  <p className="text-[10px] font-bold text-terracotta bg-terracotta-tint border border-terracotta-border rounded-xl py-2 px-3 text-center">
+                  <p className="text-[10px] font-bold text-danger bg-danger-tint border border-danger-border rounded-xl py-2 px-3 text-center">
                     {provisionError}
                   </p>
                 )}
@@ -620,7 +620,7 @@ export default function StaffAccessPage() {
                       placeholder="John Doe"
                       value={newAdminForm.name}
                       onChange={(e) => setNewAdminForm({...newAdminForm, name: e.target.value})}
-                      className="w-full bg-black/[0.03] dark:bg-white/[0.05] border border-black/5 dark:border-white/5 rounded-2xl py-3.5 px-5 text-sm font-bold text-midnight dark:text-white focus:bg-white dark:bg-midnight/40 focus:border-gold focus:ring-4 focus:ring-gold/10 outline-none transition-all shadow-inner"
+                      className="w-full bg-black/[0.03] dark:bg-white/[0.05] border border-black/5 dark:border-white/5 rounded-2xl py-3.5 px-5 text-sm font-bold text-midnight dark:text-white focus:bg-white dark:bg-midnight/40 focus:border-brand focus:ring-4 focus:ring-brand/10 outline-none transition-all shadow-inner"
                     />
                   </div>
                   <div>
@@ -630,7 +630,7 @@ export default function StaffAccessPage() {
                       placeholder="john@example.com"
                       value={newAdminForm.email}
                       onChange={(e) => setNewAdminForm({...newAdminForm, email: e.target.value})}
-                      className="w-full bg-black/[0.03] dark:bg-white/[0.05] border border-black/5 dark:border-white/5 rounded-2xl py-3.5 px-5 text-sm font-bold text-midnight dark:text-white focus:bg-white dark:bg-midnight/40 focus:border-gold focus:ring-4 focus:ring-gold/10 outline-none transition-all shadow-inner"
+                      className="w-full bg-black/[0.03] dark:bg-white/[0.05] border border-black/5 dark:border-white/5 rounded-2xl py-3.5 px-5 text-sm font-bold text-midnight dark:text-white focus:bg-white dark:bg-midnight/40 focus:border-brand focus:ring-4 focus:ring-brand/10 outline-none transition-all shadow-inner"
                     />
                   </div>
                   <div>
@@ -640,7 +640,7 @@ export default function StaffAccessPage() {
                       placeholder="••••••••"
                       value={newAdminForm.password}
                       onChange={(e) => setNewAdminForm({...newAdminForm, password: e.target.value})}
-                      className="w-full bg-black/[0.03] dark:bg-white/[0.05] border border-black/5 dark:border-white/5 rounded-2xl py-3.5 px-5 text-sm font-bold text-midnight dark:text-white focus:bg-white dark:bg-midnight/40 focus:border-gold focus:ring-4 focus:ring-gold/10 outline-none transition-all shadow-inner"
+                      className="w-full bg-black/[0.03] dark:bg-white/[0.05] border border-black/5 dark:border-white/5 rounded-2xl py-3.5 px-5 text-sm font-bold text-midnight dark:text-white focus:bg-white dark:bg-midnight/40 focus:border-brand focus:ring-4 focus:ring-brand/10 outline-none transition-all shadow-inner"
                     />
                   </div>
                 </div>
@@ -651,7 +651,7 @@ export default function StaffAccessPage() {
                     <select 
                       value={selectedNewRole} 
                       onChange={(e) => setSelectedNewRole(e.target.value)}
-                      className="w-full bg-black/[0.03] dark:bg-white/[0.05] border border-black/5 dark:border-white/5 rounded-2xl py-3.5 px-5 text-sm font-bold text-midnight dark:text-white focus:bg-white dark:bg-midnight/40 focus:border-gold focus:ring-4 focus:ring-gold/10 outline-none transition-all shadow-inner appearance-none cursor-pointer"
+                      className="w-full bg-black/[0.03] dark:bg-white/[0.05] border border-black/5 dark:border-white/5 rounded-2xl py-3.5 px-5 text-sm font-bold text-midnight dark:text-white focus:bg-white dark:bg-midnight/40 focus:border-brand focus:ring-4 focus:ring-brand/10 outline-none transition-all shadow-inner appearance-none cursor-pointer"
                     >
                       <option value="FINANCE_ADMIN" className="bg-white dark:bg-midnight text-midnight dark:text-white">Finance Director</option>
                       <option value="COMMS_ADMIN" className="bg-white dark:bg-midnight text-midnight dark:text-white">Comms Director</option>

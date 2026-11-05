@@ -49,7 +49,7 @@ function parseInline(text: string): React.ReactNode[] {
       parts.push(
         <code
           key={`c-${key++}`}
-          className="rounded bg-stone/30 px-1 py-0.5 font-mono text-[11px] font-semibold text-gold"
+          className="rounded bg-slate-100 px-1 py-0.5 font-mono text-[11px] font-semibold text-brand"
         >
           {inner}
         </code>
@@ -80,7 +80,7 @@ function renderPlainText(text: string, baseKey: number): React.ReactNode {
             return (
               <span
                 key={`curr-${sIdx}`}
-                className="font-bold text-gold"
+                className="font-bold text-brand"
               >
                 {seg}
               </span>
@@ -116,7 +116,7 @@ export default function FormattedMessage({ content, className = "" }: FormattedM
       elements.push(
         <hr
           key={`hr-${i}`}
-          className="my-2.5 border-stone"
+          className="my-2.5 border-border"
         />
       );
       continue;
@@ -143,7 +143,7 @@ export default function FormattedMessage({ content, className = "" }: FormattedM
       const bulletText = bulletMatch[2];
       elements.push(
         <div key={`bl-${i}`} className="flex items-start gap-2 my-1 text-xs leading-relaxed">
-          <span className="text-gold font-bold shrink-0 mt-0.5">•</span>
+          <span className="text-brand font-bold shrink-0 mt-0.5">•</span>
           <span className="flex-1 text-charcoal">{parseInline(bulletText)}</span>
         </div>
       );
@@ -157,7 +157,7 @@ export default function FormattedMessage({ content, className = "" }: FormattedM
       const itemText = numberedMatch[2];
       elements.push(
         <div key={`nl-${i}`} className="flex items-start gap-2 my-1 text-xs leading-relaxed">
-          <span className="w-4 h-4 rounded-full bg-gold-tint text-gold text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">
+          <span className="w-4 h-4 rounded-full bg-brand-tint text-brand text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">
             {num}
           </span>
           <span className="flex-1 text-charcoal">{parseInline(itemText)}</span>
@@ -172,7 +172,7 @@ export default function FormattedMessage({ content, className = "" }: FormattedM
       elements.push(
         <div
           key={`bq-${i}`}
-          className="border-l-2 border-gold/50 pl-2.5 py-0.5 my-1.5 italic text-xs text-charcoal-muted bg-gold-tint/40 rounded-r"
+          className="border-l-2 border-brand/50 pl-2.5 py-0.5 my-1.5 italic text-xs text-charcoal-muted bg-brand-tint/40 rounded-r"
         >
           {parseInline(quoteText)}
         </div>

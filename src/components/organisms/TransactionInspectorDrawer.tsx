@@ -122,7 +122,7 @@ export function TransactionInspectorDrawer({
   const statusConfig = {
     PROCESSING: {
       label: "Locked in Safe Escrow",
-      badgeClass: "bg-stone/30 text-charcoal border-stone",
+      badgeClass: "bg-slate-100 text-charcoal border-border",
       icon: <Lock className="w-4 h-4 text-charcoal" />,
       subtext: "Funds are securely locked by the platform awaiting event sign-off.",
     },
@@ -333,7 +333,7 @@ export function TransactionInspectorDrawer({
                     <div className="min-w-0 flex-1 pt-0.5">
                       <div className="flex items-center justify-between">
                         <p className="text-xs font-black text-midnight dark:text-white">3. Event Executed</p>
-                        <span className={`text-[9px] font-bold ${isEventCompleted ? "text-gold" : "text-charcoal-muted"}`}>
+                        <span className={`text-[9px] font-bold ${isEventCompleted ? "text-brand" : "text-charcoal-muted"}`}>
                           {isEventCompleted ? "Verified" : "Pending Execution"}
                         </span>
                       </div>
@@ -346,14 +346,14 @@ export function TransactionInspectorDrawer({
                   {/* Step 4: Escrow Released */}
                   <div className="flex items-start gap-3.5 relative">
                     <div className={`w-6 h-6 rounded-full flex items-center justify-center shrink-0 text-xs shadow-sm z-10 ${
-                      isReleased ? "bg-gold text-white" : "bg-black/10 dark:bg-white/10 text-carbon dark:text-white/60"
+                      isReleased ? "bg-brand text-white" : "bg-black/10 dark:bg-white/10 text-carbon dark:text-white/60"
                     }`}>
                       {isReleased ? "✓" : "4"}
                     </div>
                     <div className="min-w-0 flex-1 pt-0.5">
                       <div className="flex items-center justify-between">
                         <p className="text-xs font-black text-midnight dark:text-white">4. Authorized for Talent Release</p>
-                        <span className={`text-[9px] font-bold ${isReleased ? "text-gold" : "text-carbon/60"}`}>
+                        <span className={`text-[9px] font-bold ${isReleased ? "text-brand" : "text-carbon/60"}`}>
                           {isReleased ? "Clearance Granted" : "Awaiting Authorization"}
                         </span>
                       </div>
@@ -389,7 +389,7 @@ export function TransactionInspectorDrawer({
               <div className="p-5 rounded-2xl bg-white dark:bg-midnight/40 border border-black/10 dark:border-white/5 shadow-sm space-y-4">
                 <div className="flex items-center justify-between pb-3 border-b border-black/5 dark:border-white/5">
                   <div className="flex items-center gap-2">
-                    <Banknote className="w-4 h-4 text-gold" />
+                    <Banknote className="w-4 h-4 text-brand" />
                     <h4 className="text-xs font-black uppercase tracking-widest text-midnight dark:text-white">
                       Itemized Financial Breakdown
                     </h4>
@@ -407,7 +407,7 @@ export function TransactionInspectorDrawer({
                     </span>
                   </div>
 
-                  <div className="flex justify-between items-center text-terracotta">
+                  <div className="flex justify-between items-center text-danger">
                     <span>Agency Retainer Fee ({transaction.agencyPercent}%)</span>
                     <span className="font-bold">
                       -₱{transaction.agencyAmount.toLocaleString(undefined, { minimumFractionDigits: 2 })}
@@ -428,7 +428,7 @@ export function TransactionInspectorDrawer({
 
                   <div className="pt-3 border-t border-black/10 dark:border-white/10 flex justify-between items-center text-sm font-black text-midnight dark:text-white">
                     <span>Final Talent Payout</span>
-                    <span className="text-gold text-base">
+                    <span className="text-brand text-base">
                       ₱{transaction.talentPayout.toLocaleString(undefined, { minimumFractionDigits: 2 })}
                     </span>
                   </div>
@@ -462,14 +462,14 @@ export function TransactionInspectorDrawer({
                   onClick={handleExportPDF}
                   className="flex-1 min-h-[44px] py-2.5 px-4 rounded-xl bg-white dark:bg-midnight/60 border border-black/10 dark:border-white/10 text-midnight dark:text-white text-[10px] font-black uppercase tracking-widest hover:bg-black/5 dark:hover:bg-white/5 transition-all flex items-center justify-center gap-2 shadow-sm"
                 >
-                  <FileText className="w-3.5 h-3.5 text-gold" />
+                  <FileText className="w-3.5 h-3.5 text-brand" />
                   Official PDF Receipt
                 </button>
                 <button
                   onClick={handleExportCSV}
                   className="flex-1 min-h-[44px] py-2.5 px-4 rounded-xl bg-white dark:bg-midnight/60 border border-black/10 dark:border-white/10 text-midnight dark:text-white text-[10px] font-black uppercase tracking-widest hover:bg-black/5 dark:hover:bg-white/5 transition-all flex items-center justify-center gap-2 shadow-sm"
                 >
-                  <Download className="w-3.5 h-3.5 text-gold" />
+                  <Download className="w-3.5 h-3.5 text-brand" />
                   Export CSV
                 </button>
               </div>
@@ -490,7 +490,7 @@ export function TransactionInspectorDrawer({
                   onClick={() => onRequestStatusChange(transaction.id, "CLAIMED")}
                   className="w-full min-h-[44px] py-3 px-4 rounded-xl bg-midnight hover:bg-carbon text-white text-[10px] font-black uppercase tracking-widest shadow-lg shadow-midnight/20 transition-all flex items-center justify-center gap-2 active:scale-95"
                 >
-                  <CheckCircle2 className="w-4 h-4 text-gold" />
+                  <CheckCircle2 className="w-4 h-4 text-brand" />
                   Mark Payout as Claimed / Delivered
                 </button>
               )}

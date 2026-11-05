@@ -18,7 +18,7 @@ import { toast } from "sonner";
 const KPI_COLORS: Record<string, { bg: string, iconBg: string, badge: string, hoverBorder: string }> = {
   emerald: { bg: "bg-brand", iconBg: "bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-950/40 dark:text-blue-300 dark:border-blue-900/50", badge: "text-blue-700 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/40 border-blue-200 dark:border-blue-900/50", hoverBorder: "hover:border-brand" },
   blue: { bg: "bg-slate-900", iconBg: "bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700", badge: "text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 border-slate-200", hoverBorder: "hover:border-slate-400" },
-  indigo: { bg: "bg-charcoal", iconBg: "bg-stone/30 text-charcoal border-stone", badge: "text-charcoal bg-stone/30 border-stone", hoverBorder: "hover:border-charcoal" },
+  indigo: { bg: "bg-charcoal", iconBg: "bg-slate-100 text-charcoal border-border", badge: "text-charcoal bg-slate-100 border-border", hoverBorder: "hover:border-charcoal" },
   amber: { bg: "bg-brand", iconBg: "bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-950/40 dark:text-blue-300", badge: "text-blue-700 dark:text-blue-300 bg-blue-50 border-blue-200", hoverBorder: "hover:border-brand" },
   rose: { bg: "bg-danger", iconBg: "bg-danger-tint text-danger border-danger-border", badge: "text-danger bg-danger-tint border-danger-border", hoverBorder: "hover:border-danger" },
 };
@@ -132,17 +132,17 @@ export default function AdminDashboardPage() {
     <motion.div variants={container} initial="hidden" animate="show" className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-6 relative pb-10">
       
       {loadError && (
-        <div className="col-span-full p-4 sm:p-5 rounded-2xl bg-terracotta-tint border border-terracotta-border flex flex-col sm:flex-row items-center justify-between gap-4 text-terracotta">
+        <div className="col-span-full p-4 sm:p-5 rounded-2xl bg-danger-tint border border-danger-border flex flex-col sm:flex-row items-center justify-between gap-4 text-danger">
           <div className="flex items-center gap-3">
             <AlertCircle className="w-5 h-5 shrink-0" />
             <div>
               <p className="text-xs sm:text-sm font-bold">Failed to sync live executive analytics.</p>
-              <p className="text-[10px] text-terracotta/80">Database request timed out or returned an error.</p>
+              <p className="text-[10px] text-danger/80">Database request timed out or returned an error.</p>
             </div>
           </div>
           <button
             onClick={() => load()}
-            className="w-full sm:w-auto px-4 py-2 rounded-xl bg-terracotta text-white font-bold uppercase text-[10px] tracking-wider hover:bg-terracotta/90 transition-all cursor-pointer"
+            className="w-full sm:w-auto px-4 py-2 rounded-xl bg-danger text-white font-bold uppercase text-[10px] tracking-wider hover:bg-danger/90 transition-all cursor-pointer"
           >
             Retry Sync
           </button>
@@ -181,7 +181,7 @@ export default function AdminDashboardPage() {
       <motion.div variants={item} className="md:col-span-2 xl:col-span-2 bg-midnight text-white p-6 sm:p-8 rounded-[1.5rem] sm:rounded-[2rem] shadow-2xl relative overflow-hidden flex flex-col border border-white/10 group min-h-[400px]">
         
         <div className="absolute inset-0 z-0 opacity-40 group-hover:opacity-60 transition-opacity duration-700 pointer-events-none">
-          <div className="absolute -top-[30%] -right-[10%] w-[80%] h-[80%] bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-gold/15 via-transparent to-transparent blur-3xl rounded-full" />
+          <div className="absolute -top-[30%] -right-[10%] w-[80%] h-[80%] bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-brand/15 via-transparent to-transparent blur-3xl rounded-full" />
           <div className="absolute -bottom-[30%] -left-[10%] w-[80%] h-[80%] bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-charcoal/10 via-transparent to-transparent blur-3xl rounded-full" />
         </div>
         
@@ -191,7 +191,7 @@ export default function AdminDashboardPage() {
               <Zap className="w-5 h-5 text-brand fill-brand/20" />
               <h2 className="text-xl sm:text-2xl font-black tracking-tight leading-none">{triageTitle}</h2>
             </div>
-            <span className="bg-terracotta-tint text-terracotta border border-terracotta-border px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest flex items-center gap-1.5">
+            <span className="bg-danger-tint text-danger border border-danger-border px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest flex items-center gap-1.5">
               <ShieldAlert className="w-3 h-3" /> {filteredTasks.filter(t => t.urgent).length} Critical
             </span>
           </div>
@@ -244,9 +244,9 @@ export default function AdminDashboardPage() {
                 
                 {/* Timeline Icon */}
                 <div className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 shadow-sm border relative z-10 ${
-                  activity.status === "pending" ? "bg-stone/30 text-charcoal border-stone" :
+                  activity.status === "pending" ? "bg-slate-100 text-charcoal border-border" :
                   activity.status === "success" ? "bg-blue-50 text-blue-700 border-blue-200" :
-                  "bg-stone/30 text-charcoal border-stone"
+                  "bg-slate-100 text-charcoal border-border"
                 }`}>
                   {activity.type === "finance" && <Wallet className="w-4 h-4" />}
                   {activity.type === "ops" && <Calendar className="w-4 h-4" />}
@@ -284,8 +284,8 @@ export default function AdminDashboardPage() {
 function ActionRow({ category, title, desc, urgent = false, onClick }: { category: string, title: string, desc: string, urgent?: boolean, onClick?: () => void }) {
   const badgeColors = 
     category === "FINANCE" ? "bg-blue-50 text-blue-700 border-blue-200" :
-    category === "COMMS" ? "bg-stone/30 text-charcoal border-stone" :
-    category === "OPS" ? "bg-stone/30 text-charcoal border-stone" :
+    category === "COMMS" ? "bg-slate-100 text-charcoal border-border" :
+    category === "OPS" ? "bg-slate-100 text-charcoal border-border" :
     "bg-white/10 text-white/70 border-white/10";
 
   const getIcon = () => {
@@ -298,10 +298,10 @@ function ActionRow({ category, title, desc, urgent = false, onClick }: { categor
   return (
     <div onClick={onClick} className="flex items-center justify-between p-4 bg-white/5 rounded-2xl border border-white/5 hover:bg-white/10 hover:border-white/20 transition-all cursor-pointer group">
       <div className="flex items-center gap-4 min-w-0">
-        <div className={`w-2 h-2 rounded-full shrink-0 ${urgent ? "bg-terracotta animate-pulse" : "bg-white/20"}`}></div>
+        <div className={`w-2 h-2 rounded-full shrink-0 ${urgent ? "bg-danger animate-pulse" : "bg-white/20"}`}></div>
         
         <div className="min-w-0">
-          <h4 className="text-sm font-black text-white group-hover:text-gold transition-colors truncate">{title}</h4>
+          <h4 className="text-sm font-black text-white group-hover:text-brand transition-colors truncate">{title}</h4>
           <p className="text-[10px] font-medium text-white/50 mt-0.5 max-w-[220px] sm:max-w-md truncate">{desc}</p>
         </div>
       </div>
