@@ -197,13 +197,13 @@ export function TalentProfileModal({
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: "100%", opacity: 0 }}
           transition={{ type: "spring", damping: 28, stiffness: 320 }}
-          className="relative z-10 w-full h-[92%] max-h-[92%] bg-white dark:bg-[#060F1E] rounded-t-[2rem] flex flex-col shadow-2xl overflow-hidden border-t border-black/10 dark:border-white/10 touch-pan-y transform-gpu will-change-transform"
+          className="relative z-10 w-full h-[92%] max-h-[92%] bg-white dark:bg-[#09090B] rounded-t-[2rem] flex flex-col shadow-2xl overflow-hidden border-t border-black/10 dark:border-white/10 touch-pan-y transform-gpu will-change-transform"
           role="dialog"
           aria-modal="true"
           aria-label="Talent Profile Drawer"
         >
           {/* Tactile Drag Handle */}
-          <div className="w-full flex flex-col items-center pt-2.5 pb-1 bg-[#0A1931] text-white shrink-0 cursor-grab active:cursor-grabbing select-none border-b border-white/5">
+          <div className="w-full flex flex-col items-center pt-2.5 pb-1 bg-[#18181B] text-white shrink-0 cursor-grab active:cursor-grabbing select-none border-b border-white/5">
             <div className="w-12 h-1.5 rounded-full bg-white/30 hover:bg-white/50 active:bg-white/60 transition-colors" />
             <span className="text-[8px] font-bold text-white/40 uppercase tracking-widest mt-1">
               Drag down to close
@@ -211,7 +211,7 @@ export function TalentProfileModal({
           </div>
 
           {/* Top Header App Bar */}
-          <div className="flex items-center justify-between px-4 py-2.5 bg-[#0A1931] text-white border-b border-white/10 shrink-0">
+          <div className="flex items-center justify-between px-4 py-2.5 bg-[#18181B] text-white border-b border-white/10 shrink-0">
             <button
               onClick={onClose}
               className="flex items-center gap-1 text-xs font-bold text-white/80 hover:text-white transition-colors"
@@ -258,7 +258,7 @@ export function TalentProfileModal({
           </div>
 
           {/* Scrollable Content or Skeleton Loader */}
-          <div className="flex-1 overflow-y-auto custom-scrollbar bg-white dark:bg-[#060F1E] text-midnight dark:text-white pb-24 overscroll-contain">
+          <div className="flex-1 overflow-y-auto custom-scrollbar bg-white dark:bg-[#09090B] text-midnight dark:text-white pb-24 overscroll-contain">
             {isLoading ? (
               <TalentProfileSkeleton />
             ) : !profile ? (
@@ -293,17 +293,17 @@ export function TalentProfileModal({
 
                   <div className="absolute bottom-3 left-4 right-4 text-white">
                     <div className="flex items-center gap-2 mb-1">
-                      <span className="px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-[#D4AF37] text-[#0A1931] shadow-sm">
+                      <span className="px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-[#18181B] text-[#18181B] shadow-sm">
                         {profile.category}
                       </span>
-                      <span className="px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-[#0A1931] text-[#E8F1FC] border border-[#D4AF37]/40 flex items-center gap-1 shadow-sm">
+                      <span className="px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-[#18181B] text-[#F4F4F5] border border-[#18181B]/40 flex items-center gap-1 shadow-sm">
                         <CheckCircle2 size={10} /> Verified Roster
                       </span>
                     </div>
                     <h2 className="text-xl font-black tracking-tight">{profile.name}</h2>
                     <div className="flex items-center gap-2 text-xs text-white/80 mt-0.5 font-bold">
                       <span className="flex items-center gap-1 text-brand">
-                        <Star size={12} className="fill-[#D4AF37] text-[#D4AF37]" />
+                        <Star size={12} className="fill-[#18181B] text-[#18181B]" />
                         {profile.rating?.toFixed(1) || "5.0"}
                       </span>
                       <span>•</span>
@@ -343,18 +343,18 @@ export function TalentProfileModal({
                 )}
 
                 {/* Verified Pricing Anchor */}
-                <div className="mx-4 p-3.5 rounded-2xl bg-[#FDF8E7] border border-[#E6C762]/70 flex items-center justify-between">
+                <div className="mx-4 p-3.5 rounded-2xl bg-[#F4F4F5] border border-[#E4E4E7]/70 flex items-center justify-between">
                   <div>
                     <p className="text-[9px] font-black uppercase tracking-widest text-carbon/60 dark:text-white/60">
                       Standard Booking Rate
                     </p>
-                    <p className="text-base font-black text-[#0A1931] mt-0.5">
+                    <p className="text-base font-black text-[#18181B] mt-0.5">
                       ₱{profile.baseRate?.toLocaleString() || "0"}
                     </p>
                   </div>
                   <div className="text-right">
-                    <span className="inline-flex items-center gap-1 text-[9px] font-bold text-[#0A1931] bg-[#FFFFFF] border border-[#C8DBF5]/60 px-2 py-1 rounded-lg">
-                      <Flame size={11} className="text-[#D4AF37]" /> Star Power: {profile.score || 95}
+                    <span className="inline-flex items-center gap-1 text-[9px] font-bold text-[#18181B] bg-[#FFFFFF] border border-[#E4E4E7]/60 px-2 py-1 rounded-lg">
+                      <Flame size={11} className="text-[#18181B]" /> Star Power: {profile.score || 95}
                     </span>
                   </div>
                 </div>
@@ -405,12 +405,12 @@ export function TalentProfileModal({
 
           {/* Sticky Bottom Booking Bar */}
           {profile && (
-            <div className="absolute bottom-0 left-0 right-0 p-3.5 bg-white/95 dark:bg-[#121215]/95 backdrop-blur-xl border-t border-black/10 dark:border-white/10 flex items-center justify-between gap-3 shrink-0">
+            <div className="absolute bottom-0 left-0 right-0 p-3.5 bg-white/95 dark:bg-[#18181B]/95 backdrop-blur-xl border-t border-black/10 dark:border-white/10 flex items-center justify-between gap-3 shrink-0">
               <div>
                 <p className="text-[8.5px] font-black uppercase tracking-wider text-carbon/50 dark:text-white/50">
                   Starting Rate
                 </p>
-                <p className="text-sm font-black text-[#0A1931]">
+                <p className="text-sm font-black text-[#18181B]">
                   ₱{profile.baseRate?.toLocaleString() || "0"}
                 </p>
               </div>
@@ -429,7 +429,7 @@ export function TalentProfileModal({
                     rating: profile.rating,
                   });
                 }}
-                className="flex-1 py-3 px-4 rounded-xl bg-[#D4AF37] hover:bg-[#C5A028] text-[#0A1931] shadow-md font-black uppercase tracking-widest text-[10px] shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2 cursor-pointer"
+                className="flex-1 py-3 px-4 rounded-xl bg-[#18181B] hover:bg-[#27272A] text-[#18181B] shadow-md font-black uppercase tracking-widest text-[10px] shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2 cursor-pointer"
               >
                 <Sparkles size={13} />
                 <span>Book with AI Concierge</span>

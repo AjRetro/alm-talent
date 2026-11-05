@@ -544,7 +544,7 @@ export default function FinancialOperationsPage() {
         title="Financial Operations"
         breadcrumb="Ledger & Treasury"
         badge={
-          <span className="px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-[#E8F1FC] text-[#0F52BA] border border-[#93B8EF]/60">
+          <span className="px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-[#F4F4F5] text-[#18181B] border border-[#E4E4E7]/60">
             Escrow Guarded
           </span>
         }
@@ -620,7 +620,7 @@ export default function FinancialOperationsPage() {
                       <div className="flex items-center justify-between">
                         <label className="text-[10px] font-black uppercase tracking-widest text-carbon dark:text-white/60">Select Un-Billed Event</label>
                         {selectedEvent?.deliverables?.some((d: any) => d.status === "VERIFIED") && (
-                          <span className="text-[9px] font-black uppercase tracking-wider text-[#0F52BA] bg-[#E8F1FC] px-2 py-0.5 rounded-full border border-[#93B8EF]/60 flex items-center gap-1">
+                          <span className="text-[9px] font-black uppercase tracking-wider text-[#18181B] bg-[#F4F4F5] px-2 py-0.5 rounded-full border border-[#E4E4E7]/60 flex items-center gap-1">
                             <Sparkles className="w-2.5 h-2.5" /> Deliverable Approved
                           </span>
                         )}
@@ -646,7 +646,7 @@ export default function FinancialOperationsPage() {
 
                       {/* Callout banner if selected event has approved deliverable */}
                       {selectedEvent?.deliverables?.some((d: any) => d.status === "VERIFIED") && (
-                        <div className="p-3 bg-[#E8F1FC]/80 dark:bg-[#0A1931]/60 border border-[#93B8EF]/60 dark:border-[#1D3557] rounded-xl flex items-start gap-2.5 text-[#0A1931] dark:text-[#E8F1FC] text-xs mt-2 shadow-xs">
+                        <div className="p-3 bg-[#F4F4F5]/80 dark:bg-[#18181B]/60 border border-[#E4E4E7]/60 dark:border-[#27272A] rounded-xl flex items-start gap-2.5 text-[#18181B] dark:text-[#F4F4F5] text-xs mt-2 shadow-xs">
                           <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-brand" />
                           <div>
                             <p className="font-black text-[11px] uppercase tracking-wide">Proof of Work Verified</p>
@@ -706,7 +706,7 @@ export default function FinancialOperationsPage() {
                         <h3 className="text-sm font-black uppercase tracking-widest text-midnight dark:text-white">Distribution Engine</h3>
                       </div>
                       <span className={`px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest shadow-sm dark:shadow-none border ${
-                        totalAllocation === 100 ? "bg-[#E8F1FC] text-[#0F52BA] border border-[#93B8EF]/60" : "bg-danger-tint text-danger border border-danger-border animate-pulse"
+                        totalAllocation === 100 ? "bg-[#F4F4F5] text-[#18181B] border border-[#E4E4E7]/60" : "bg-danger-tint text-danger border border-danger-border animate-pulse"
                       }`}>
                         Allocation: {totalAllocation}%
                       </span>
@@ -779,7 +779,7 @@ export default function FinancialOperationsPage() {
                         )}
                       </AnimatePresence>
                       
-                      <button onClick={addAdHocTalent} className="mt-4 px-4 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest text-charcoal hover:bg-[#E8F1FC] transition-colors flex items-center gap-1.5 border border-dashed border-border bg-surface">
+                      <button onClick={addAdHocTalent} className="mt-4 px-4 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest text-charcoal hover:bg-[#F4F4F5] transition-colors flex items-center gap-1.5 border border-dashed border-border bg-surface">
                         <UserPlus className="w-3 h-3" /> Add Ad-Hoc Talent
                       </button>
                     </div>
@@ -932,9 +932,9 @@ export default function FinancialOperationsPage() {
                             onChange={(e) => handleStatusChange(log.id, e.target.value as any)}
                             disabled={isStatusUpdating}
                             className={`min-h-[38px] text-[9px] font-black uppercase tracking-widest px-3 py-1.5 rounded-lg border outline-none cursor-pointer appearance-none text-center shadow-sm transition-colors ${
-                              log.status === "CLAIMED" ? "bg-emerald-50 text-emerald-700 border border-emerald-200" :
-                              log.status === "READY_TO_CLAIM" ? "bg-[#E8F1FC] text-[#0F52BA] border border-[#93B8EF]/60" :
-                              "bg-[#FDF8E7] text-[#8C6713] border border-[#E6C762]/70"
+                              log.status === "CLAIMED" ? "bg-[#F4F4F5] text-[#18181B] border border-[#E4E4E7]" :
+                              log.status === "READY_TO_CLAIM" ? "bg-[#F4F4F5] text-[#18181B] border border-[#E4E4E7]/60" :
+                              "bg-[#F4F4F5] text-[#52525B] border border-[#E4E4E7]/70"
                             }`}
                           >
                             <option value="PROCESSING" className="bg-white dark:bg-midnight text-midnight dark:text-white">🔒 Locked Escrow</option>
@@ -995,9 +995,9 @@ export default function FinancialOperationsPage() {
                               onChange={(e) => handleStatusChange(log.id, e.target.value as any)}
                               disabled={isStatusUpdating}
                               className={`text-[9px] font-black uppercase tracking-widest px-3 py-2 rounded-lg border outline-none cursor-pointer appearance-none text-center shadow-sm dark:shadow-none transition-colors ${
-                                log.status === "CLAIMED" ? "bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100" :
-                                log.status === "READY_TO_CLAIM" ? "bg-[#E8F1FC] text-[#0F52BA] border border-[#93B8EF]/60 hover:bg-[#D0E3FA]" :
-                                "bg-[#FDF8E7] text-[#8C6713] border border-[#E6C762]/70 hover:bg-[#FAF6F0]"
+                                log.status === "CLAIMED" ? "bg-[#F4F4F5] text-[#18181B] border border-[#E4E4E7] hover:bg-[#F4F4F5]" :
+                                log.status === "READY_TO_CLAIM" ? "bg-[#F4F4F5] text-[#18181B] border border-[#E4E4E7]/60 hover:bg-[#F4F4F5]" :
+                                "bg-[#F4F4F5] text-[#52525B] border border-[#E4E4E7]/70 hover:bg-[#FAFAFA]"
                               }`}
                             >
                               <option value="PROCESSING" className="bg-white dark:bg-midnight text-midnight dark:text-white">🔒 Locked Escrow</option>
@@ -1074,7 +1074,7 @@ export default function FinancialOperationsPage() {
                 <div className="bg-white/90 dark:bg-midnight/60 backdrop-blur-xl p-6 rounded-[2rem] border border-black/10 dark:border-white/5 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
                   <div className="flex items-center justify-between mb-3">
                     <span className="text-[10px] font-black uppercase tracking-widest text-carbon dark:text-white/60">Gross Flow</span>
-                    <span className="px-2 py-0.5 rounded-full text-[8.5px] font-black uppercase tracking-wider bg-[#E8F1FC] text-[#0F52BA] border border-[#93B8EF]/60 flex items-center gap-1">
+                    <span className="px-2 py-0.5 rounded-full text-[8.5px] font-black uppercase tracking-wider bg-[#F4F4F5] text-[#18181B] border border-[#E4E4E7]/60 flex items-center gap-1">
                       <TrendingUp className="w-2.5 h-2.5" /> +14.2%
                     </span>
                   </div>
@@ -1090,7 +1090,7 @@ export default function FinancialOperationsPage() {
                 <div className="bg-white/90 dark:bg-midnight/60 backdrop-blur-xl p-6 rounded-[2rem] border border-black/10 dark:border-white/5 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
                   <div className="flex items-center justify-between mb-3">
                     <span className="text-[10px] font-black uppercase tracking-widest text-carbon dark:text-white/60">Safe in Escrow</span>
-                    <span className="px-2 py-0.5 rounded-full text-[8.5px] font-black uppercase tracking-wider bg-[#E8F1FC] text-[#0F52BA] border border-[#93B8EF]/60 flex items-center gap-1">
+                    <span className="px-2 py-0.5 rounded-full text-[8.5px] font-black uppercase tracking-wider bg-[#F4F4F5] text-[#18181B] border border-[#E4E4E7]/60 flex items-center gap-1">
                       <Lock className="w-2.5 h-2.5" /> {escrowPct.toFixed(0)}% Locked
                     </span>
                   </div>
@@ -1106,7 +1106,7 @@ export default function FinancialOperationsPage() {
                 <div className="bg-white/90 dark:bg-midnight/60 backdrop-blur-xl p-6 rounded-[2rem] border border-black/10 dark:border-white/5 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
                   <div className="flex items-center justify-between mb-3">
                     <span className="text-[10px] font-black uppercase tracking-widest text-carbon dark:text-white/60">Avg Turnaround</span>
-                    <span className="px-2 py-0.5 rounded-full text-[8.5px] font-black uppercase tracking-wider bg-[#E8F1FC] text-[#0F52BA] border border-[#93B8EF]/60 flex items-center gap-1">
+                    <span className="px-2 py-0.5 rounded-full text-[8.5px] font-black uppercase tracking-wider bg-[#F4F4F5] text-[#18181B] border border-[#E4E4E7]/60 flex items-center gap-1">
                       <Zap className="w-2.5 h-2.5" /> 12% Faster
                     </span>
                   </div>
@@ -1228,7 +1228,7 @@ export default function FinancialOperationsPage() {
                         <span className="w-2.5 h-2.5 rounded-full bg-charcoal"></span> Net Talent
                       </span>
                       <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[9px] font-black uppercase tracking-widest text-charcoal">
-                        <span className="w-2.5 h-2.5 rounded-full bg-[#D4AF37]"></span> Agency Cut
+                        <span className="w-2.5 h-2.5 rounded-full bg-[#18181B]"></span> Agency Cut
                       </span>
                     </div>
                     
@@ -1303,7 +1303,7 @@ export default function FinancialOperationsPage() {
                           initial={{ height: 0 }} 
                           animate={{ height: `${(data.gross / maxChartValue) * 100}%` }} 
                           transition={{ duration: 0.8, type: "spring", bounce: 0.25 }}
-                          className="w-1/3 max-w-[28px] bg-gradient-to-t from-brand to-brand-hover rounded-t-md relative shadow-[0_0_15px_rgba(16,185,129,0.2)] group-hover:shadow-[0_0_20px_rgba(16,185,129,0.4)] transition-shadow min-h-[4px]"
+                          className="w-1/3 max-w-[28px] bg-gradient-to-t from-brand to-brand-hover rounded-t-md relative shadow-[0_0_15px_rgba(24,24,27,0.12)] group-hover:shadow-[0_0_20px_rgba(24,24,27,0.20)] transition-shadow min-h-[4px]"
                         />
                         
                         {/* Net Talent Bar */}
@@ -1311,7 +1311,7 @@ export default function FinancialOperationsPage() {
                           initial={{ height: 0 }} 
                           animate={{ height: `${(data.net / maxChartValue) * 100}%` }} 
                           transition={{ duration: 0.8, delay: 0.1, type: "spring", bounce: 0.25 }}
-                          className="w-1/3 max-w-[28px] bg-gradient-to-t from-charcoal to-charcoal-light rounded-t-md relative shadow-[0_0_15px_rgba(15,82,186,0.2)] group-hover:shadow-[0_0_20px_rgba(15,82,186,0.4)] transition-shadow min-h-[4px]"
+                          className="w-1/3 max-w-[28px] bg-gradient-to-t from-charcoal to-charcoal-light rounded-t-md relative shadow-[0_0_15px_rgba(24,24,27,0.12)] group-hover:shadow-[0_0_20px_rgba(24,24,27,0.25)] transition-shadow min-h-[4px]"
                         />
                         
                         {/* Agency Cut Bar */}
@@ -1319,7 +1319,7 @@ export default function FinancialOperationsPage() {
                           initial={{ height: 0 }} 
                           animate={{ height: `${(data.agency / maxChartValue) * 100}%` }} 
                           transition={{ duration: 0.8, delay: 0.2, type: "spring", bounce: 0.25 }}
-                          className="w-1/3 max-w-[28px] bg-gradient-to-t from-[#B58E24] to-[#D4AF37] rounded-t-md relative shadow-[0_0_15px_rgba(212,175,55,0.25)] group-hover:shadow-[0_0_20px_rgba(212,175,55,0.45)] transition-shadow min-h-[4px]"
+                          className="w-1/3 max-w-[28px] bg-gradient-to-t from-[#27272A] to-[#18181B] rounded-t-md relative shadow-[0_0_15px_rgba(24,24,27,0.15)] group-hover:shadow-[0_0_20px_rgba(24,24,27,0.25)] transition-shadow min-h-[4px]"
                         />
                       </div>
                       

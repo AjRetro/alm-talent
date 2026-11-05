@@ -25,9 +25,9 @@ export function AiMessageSkeletonLoader() {
 
       {/* Primary Message Bubble Shimmer Skeleton */}
       <div className="rounded-2xl px-4 py-3.5 bg-surface border border-border shadow-sm rounded-bl-sm space-y-2.5 animate-pulse">
-        <div className="h-3 bg-[#D8E6F8] rounded-md w-4/5" />
-        <div className="h-3 bg-[#D8E6F8] rounded-md w-full" />
-        <div className="h-3 bg-[#D8E6F8] rounded-md w-2/3" />
+        <div className="h-3 bg-[#F4F4F5] rounded-md w-4/5" />
+        <div className="h-3 bg-[#F4F4F5] rounded-md w-full" />
+        <div className="h-3 bg-[#F4F4F5] rounded-md w-2/3" />
       </div>
 
       {/* Suggested Talent Card Skeleton Placeholders */}
@@ -38,10 +38,10 @@ export function AiMessageSkeletonLoader() {
             className="p-3 rounded-2xl bg-surface border border-border shadow-sm flex items-center justify-between gap-2.5"
           >
             <div className="flex items-center gap-2.5 min-w-0">
-              <div className="w-9 h-9 rounded-full bg-[#D8E6F8] shrink-0" />
+              <div className="w-9 h-9 rounded-full bg-[#F4F4F5] shrink-0" />
               <div className="space-y-1.5">
-                <div className="w-24 h-3 bg-[#D8E6F8] rounded" />
-                <div className="w-16 h-2.5 bg-[#D8E6F8] rounded" />
+                <div className="w-24 h-3 bg-[#F4F4F5] rounded" />
+                <div className="w-16 h-2.5 bg-[#F4F4F5] rounded" />
               </div>
             </div>
             <div className="w-12 h-6 bg-brand/20 rounded-lg shrink-0" />
@@ -61,13 +61,13 @@ export function RoomsListSkeletonLoader() {
           className="bg-surface border border-border rounded-2xl p-3.5 flex items-center justify-between"
         >
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-[#D8E6F8]" />
+            <div className="w-10 h-10 rounded-full bg-[#F4F4F5]" />
             <div className="space-y-1.5">
-              <div className="w-28 h-3.5 bg-[#D8E6F8] rounded" />
-              <div className="w-20 h-2.5 bg-[#D8E6F8] rounded" />
+              <div className="w-28 h-3.5 bg-[#F4F4F5] rounded" />
+              <div className="w-20 h-2.5 bg-[#F4F4F5] rounded" />
             </div>
           </div>
-          <div className="w-8 h-8 rounded-full bg-[#E8F1FC]" />
+          <div className="w-8 h-8 rounded-full bg-[#F4F4F5]" />
         </div>
       ))}
     </div>

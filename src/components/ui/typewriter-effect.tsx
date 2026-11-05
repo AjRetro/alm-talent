@@ -32,7 +32,7 @@ export const TypewriterEffectSmooth = ({
               {word.text.map((char, index) => (
                 <span
                   key={`char-${index}`}
-                  className={cn(`text-[#E8F1FC]`, word.className)}
+                  className={cn(`text-[#F4F4F5]`, word.className)}
                 >
                   {char}
                 </span>
@@ -80,7 +80,7 @@ export const TypewriterEffectSmooth = ({
         }}
         className={cn(
           // SHRUNK CURSOR HEIGHT HERE:
-          "block rounded-sm w-[4px] h-6 sm:h-8 lg:h-10 bg-[#D4AF37]",
+          "block rounded-sm w-[4px] h-6 sm:h-8 lg:h-10 bg-[#18181B]",
           cursorClassName
         )}
       ></motion.span>

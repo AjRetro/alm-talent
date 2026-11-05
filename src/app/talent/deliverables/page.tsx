@@ -255,7 +255,7 @@ export default function TalentDeliverables() {
           </button>
           <button
             onClick={() => openSubmitModal()}
-            className="flex-1 sm:flex-initial bg-midnight dark:bg-white text-white dark:text-midnight px-6 py-3.5 rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-carbon bg-brand dark:hover:text-midnight hover:scale-[1.02] active:scale-[0.98] transition-all shadow-xl shadow-midnight/20 flex items-center justify-center gap-2 shrink-0"
+            className="flex-1 sm:flex-initial bg-midnight dark:bg-white text-white dark:text-midnight px-6 py-3.5 rounded-xl text-[10px] font-black uppercase tracking-widest bg-brand hover:brightness-110 dark:hover:text-midnight hover:scale-[1.02] active:scale-[0.98] transition-all shadow-xl shadow-midnight/20 flex items-center justify-center gap-2 shrink-0"
           >
             <Plus className="w-4 h-4" /> Unlisted Event
           </button>
@@ -282,7 +282,7 @@ export default function TalentDeliverables() {
 
             <div className="flex-1 space-y-4">
               {pendingActions.map((deliv) => (
-                <div key={deliv.id} className="p-5 bg-danger-tint/50 dark:bg-danger/5 border border-danger-border border-danger-border rounded-2xl group hover:bg-danger-tint dark:bg-danger/10 transition-colors">
+                <div key={deliv.id} className="p-5 bg-danger-tint/50 dark:bg-danger/5 border border-danger-border rounded-2xl group hover:bg-danger-tint dark:bg-danger/10 transition-colors">
                   <div className="flex justify-between items-start mb-3">
                     <span className="bg-danger-tint text-danger px-2 py-1 rounded-md text-[8px] font-black uppercase tracking-widest">
                       {deliv.status === "REJECTED" ? "REVISION NEEDED" : "AWAITING PROOF"}
@@ -293,14 +293,14 @@ export default function TalentDeliverables() {
                   <p className="text-[10px] font-bold text-carbon dark:text-white/60 uppercase tracking-widest truncate">{deliv.event.location || "TBA"}</p>
                   
                   {deliv.feedback && (
-                    <div className="mt-3 bg-white dark:bg-midnight p-2.5 rounded-lg border border-danger-border text-[9px] font-medium text-danger text-danger">
+                    <div className="mt-3 bg-white dark:bg-midnight p-2.5 rounded-lg border border-danger-border text-[9px] font-medium text-danger">
                       <MessageSquare className="w-3 h-3 inline mr-1" /> {deliv.feedback}
                     </div>
                   )}
 
                   <button 
                     onClick={() => openSubmitModal(deliv)}
-                    className="w-full mt-4 bg-white dark:bg-midnight border border-danger-border text-danger text-danger py-2.5 rounded-xl text-[9px] font-black uppercase tracking-widest bg-danger hover:text-white dark:bg-danger dark:hover:text-white transition-all shadow-sm flex items-center justify-center gap-2"
+                    className="w-full mt-4 bg-white dark:bg-midnight border border-danger-border text-danger py-2.5 rounded-xl text-[9px] font-black uppercase tracking-widest hover:bg-danger hover:text-white dark:hover:bg-danger dark:hover:text-white transition-all shadow-sm flex items-center justify-center gap-2"
                   >
                     {deliv.status === "REJECTED" ? <RefreshCw className="w-3.5 h-3.5" /> : <UploadCloud className="w-3.5 h-3.5" />}
                     {deliv.status === "REJECTED" ? "Resubmit" : "Submit Now"}
@@ -360,7 +360,7 @@ export default function TalentDeliverables() {
                         </div>
                         
                         {log.status === "REJECTED" && log.feedback && (
-                          <div className="mt-2 flex items-start gap-1.5 p-2 bg-danger-tint dark:bg-danger/10 border border-danger-border border-danger-border rounded-lg text-[9px] font-medium text-danger text-danger leading-relaxed max-w-[250px]">
+                          <div className="mt-2 flex items-start gap-1.5 p-2 bg-danger-tint dark:bg-danger/10 border border-danger-border rounded-lg text-[9px] font-medium text-danger leading-relaxed max-w-[250px]">
                             <MessageSquare className="w-3 h-3 shrink-0 mt-0.5" />
                             {log.feedback}
                           </div>
@@ -391,7 +391,7 @@ export default function TalentDeliverables() {
                                 </a>
                               )}
                               {log.attachments && log.attachments.length > 0 && (
-                                <span className="inline-flex items-center gap-1 text-[9px] font-black uppercase tracking-wider text-brand bg-[#E8F1FC] dark:bg-[#E8F1FC] px-2 py-1 rounded-md border border-border border-border">
+                                <span className="inline-flex items-center gap-1 text-[9px] font-black uppercase tracking-wider text-brand bg-[#F4F4F5] dark:bg-[#F4F4F5] px-2 py-1 rounded-md border border-border border-border">
                                   <ImageIcon className="w-3 h-3" /> {log.attachments.length}
                                 </span>
                               )}
@@ -433,7 +433,7 @@ export default function TalentDeliverables() {
             <motion.div 
               initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
               onClick={() => setIsSubmitModalOpen(false)}
-              className="fixed inset-0 bg-midnight/60 dark:bg-[#0A1931]/80 backdrop-blur-md z-50 rounded-3xl"
+              className="fixed inset-0 bg-midnight/60 dark:bg-[#18181B]/80 backdrop-blur-md z-50 rounded-3xl"
             />
             <motion.div 
               initial={{ x: "100%", opacity: 0 }} animate={{ x: 0, opacity: 1 }} exit={{ x: "100%", opacity: 0 }}
@@ -610,21 +610,21 @@ export default function TalentDeliverables() {
 function StatusBadge({ status }: { status: string }) {
   if (status === "VERIFIED") {
     return (
-      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#E8F1FC] text-[#0F52BA] border border-[#93B8EF]/60 text-[8px] font-black uppercase tracking-widest shadow-sm whitespace-nowrap">
+      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#F4F4F5] text-[#18181B] border border-[#E4E4E7]/60 text-[8px] font-black uppercase tracking-widest shadow-sm whitespace-nowrap">
         <CheckCircle2 className="w-3 h-3" /> Verified & Paid
       </span>
     );
   }
   if (status === "UNDER_REVIEW") {
     return (
-      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#FDF8E7] text-[#8C6713] border border-[#E6C762]/70 text-[8px] font-black uppercase tracking-widest shadow-sm relative whitespace-nowrap">
+      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#F4F4F5] text-[#52525B] border border-[#E4E4E7]/70 text-[8px] font-black uppercase tracking-widest shadow-sm relative whitespace-nowrap">
         <Clock className="w-3 h-3 relative z-10" /> Under Review
       </span>
     );
   }
   if (status === "REJECTED") {
     return (
-      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-rose-50 text-rose-700 border border-rose-200 text-[8px] font-black uppercase tracking-widest shadow-sm whitespace-nowrap">
+      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#F4F4F5] text-[#18181B] border border-[#E4E4E7] text-[8px] font-black uppercase tracking-widest shadow-sm whitespace-nowrap">
         <AlertCircle className="w-3 h-3" /> Revision Needed
       </span>
     );

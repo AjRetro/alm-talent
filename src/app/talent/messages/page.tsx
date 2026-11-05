@@ -312,7 +312,7 @@ export default function TalentDirectMessages() {
           ========================================= */}
       <motion.div variants={item} className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white/90 dark:bg-midnight/90 backdrop-blur-xl p-6 rounded-[2rem] border border-black/10 dark:border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none shrink-0">
         <div className="flex items-center gap-4">
-          <div className="w-12 h-12 bg-charcoal text-brand border border-brand-border rounded-[1.2rem] flex items-center justify-center text-white shadow-lg shadow-blue-500/20 shrink-0">
+          <div className="w-12 h-12 bg-charcoal text-brand border border-brand-border rounded-[1.2rem] flex items-center justify-center text-white shadow-lg shadow-black/10 shrink-0">
             <MessageSquare className="w-5 h-5" />
           </div>
           <div>
@@ -401,7 +401,7 @@ export default function TalentDirectMessages() {
                   key={room.id}
                   onClick={() => { setSelectedRoomId(room.id); setMobileShowChat(true); }}
                   className={`w-full p-4 text-left transition-all flex items-start gap-3.5 hover:bg-black/[0.02] dark:hover:bg-white/[0.02] ${
-                    isSelected ? "bg-brand-tint/70 dark:bg-brand/10 hover:bg-brand-tint/90 bg-brand/20 border-l-4 border-l-amber-500" : ""
+                    isSelected ? "bg-[#F4F4F5] dark:bg-[#18181B]/20 hover:bg-[#F4F4F5]/90 border-l-4 border-l-[#18181B]" : ""
                   }`}
                 >
                   {/* User Avatar */}

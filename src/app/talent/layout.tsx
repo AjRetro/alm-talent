@@ -21,27 +21,22 @@ import { ConfirmActionModal } from "@/components/molecules/ConfirmActionModal";
 
 // ─── Sidebar link ─────────────────────────────────────────────────────────────
 function SidebarItem({
-  href, icon, label, active, colorClass = "bg-[#D4AF37]/20 text-[#0A1931]",
+  href, icon, label, active,
 }: {
   href: string; icon: React.ReactNode; label: string; active: boolean; colorClass?: string;
 }) {
   return (
     <Link
       href={href}
-      className={`w-full flex items-center gap-3 px-5 py-3 rounded-2xl text-[10px] font-black uppercase tracking-widest transition-all relative overflow-hidden group ${
-        active ? "text-[#0A1931] bg-[#FFFFFF] shadow-lg" : "text-[#E8F1FC]/70 hover:bg-white/10 hover:text-[#FFFFFF]"
+      className={`w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-[10px] font-black uppercase tracking-widest transition-all relative overflow-hidden group ${
+        active 
+          ? "text-[#FFFFFF] bg-[#18181B] shadow-[0_4px_14px_rgba(24,24,27,0.18)]" 
+          : "text-[#71717A] hover:bg-[#F4F4F5] hover:text-[#18181B]"
       }`}
     >
-      {active && (
-        <motion.div
-          layoutId="talentActiveTab"
-          className="absolute inset-0 bg-[#FFFFFF] z-0"
-          transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
-        />
-      )}
       <span className="relative z-10 flex items-center gap-3">
         <div className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
-          active ? colorClass : "bg-white/10 text-[#E8F1FC]/70 group-hover:bg-white/20 group-hover:text-[#FFFFFF]"
+          active ? "bg-white/15 text-[#FFFFFF]" : "bg-[#F4F4F5] text-[#71717A] group-hover:bg-[#E4E4E7] group-hover:text-[#18181B]"
         }`}>
           {icon}
         </div>
@@ -53,11 +48,11 @@ function SidebarItem({
 
 // ─── Category badge style map ─────────────────────────────────────────────────
 const categoryStyle: Record<string, string> = {
-  "TO UPLOAD": "bg-danger-tint text-danger border border-danger-border",
-  "REVISION": "bg-danger-tint text-danger border border-danger-border",
-  "VENUE PICKUP": "bg-brand-tint text-brand border border-brand-border",
-  "CHAT REQUEST": "bg-[#E8F1FC] text-charcoal border border-border",
-  "PORTFOLIO": "bg-brand-tint text-brand border border-brand-border",
+  "TO UPLOAD": "bg-[#18181B] text-[#FFFFFF] border border-[#18181B]",
+  "REVISION": "bg-[#F4F4F5] text-[#18181B] border border-[#A1A1AA]",
+  "VENUE PICKUP": "bg-[#FFFFFF] text-[#18181B] border border-[#18181B]/30",
+  "CHAT REQUEST": "bg-[#F4F4F5] text-[#52525B] border border-[#E4E4E7]",
+  "PORTFOLIO": "bg-[#FFFFFF] text-[#18181B] border border-[#18181B]/30",
 };
 
 // ─── Sidebar Content Component ──────────────────────────────────────────────────
@@ -65,14 +60,13 @@ const SidebarContent = ({ pathname, setIsSettingsOpen, onLogoutClick, session, s
   return (
     <>
       {/* Logo */}
-      <div className="p-8 flex items-center gap-4 shrink-0 border-b border-white/5">
-        <div className="w-12 h-12 bg-[#0A1931] border border-[#D4AF37]/40 rounded-[1.2rem] flex items-center justify-center text-[#D4AF37] shadow-lg shadow-black/20 shrink-0 relative overflow-hidden">
-          <div className="absolute inset-0 bg-[linear-gradient(45deg,transparent_25%,rgba(212,175,55,0.3)_50%,transparent_75%)]" />
+      <div className="p-8 flex items-center gap-4 shrink-0 border-b border-[#E4E4E7]">
+        <div className="w-12 h-12 bg-[#18181B] border border-[#27272A] rounded-[1.2rem] flex items-center justify-center text-white shadow-sm shrink-0 relative overflow-hidden">
           <Award className="w-6 h-6 relative z-10" />
         </div>
         <div>
-          <span className="text-xl font-black tracking-widest uppercase leading-none block text-[#FFFFFF]">ALM</span>
-          <span className="text-[9px] font-bold text-[#D4AF37] tracking-[0.2em] uppercase block mt-1">Talent Studio</span>
+          <span className="text-xl font-black tracking-widest uppercase leading-none block text-[#18181B]">ALM</span>
+          <span className="text-[9px] font-bold text-[#71717A] tracking-[0.2em] uppercase block mt-1">Talent Studio</span>
         </div>
       </div>
 
@@ -80,15 +74,15 @@ const SidebarContent = ({ pathname, setIsSettingsOpen, onLogoutClick, session, s
       <div className="flex-1 min-h-0 py-6 px-4 overflow-y-auto custom-scrollbar space-y-8">
         {/* Workspace */}
         <div className="space-y-1">
-          <p className="text-[9px] font-black uppercase tracking-widest text-[#D4AF37] px-4 mb-4">Workspace</p>
+          <p className="text-[9px] font-black uppercase tracking-widest text-[#71717A] px-4 mb-4">Workspace</p>
           <SidebarItem href="/talent/dashboard"  icon={<LayoutDashboard size={16}/>} label="Studio Home"     active={pathname === "/talent/dashboard"}           />
           <SidebarItem href="/talent/calendar"   icon={<Calendar size={16}/>}        label="Master Calendar"  active={pathname.includes("/talent/calendar")}       />
           <SidebarItem href="/talent/messages"   icon={<MessageSquare size={16}/>}   label="Direct Messages"  active={pathname.includes("/talent/messages")}       />
         </div>
 
         {/* Career & Finance */}
-        <div className="space-y-1 pt-2 border-t border-white/5">
-          <p className="text-[9px] font-black uppercase tracking-widest text-[#D4AF37] px-4 mb-4 mt-4">Career &amp; Finance</p>
+        <div className="space-y-1 pt-2 border-t border-[#E4E4E7]">
+          <p className="text-[9px] font-black uppercase tracking-widest text-[#71717A] px-4 mb-4 mt-4">Career &amp; Finance</p>
           <SidebarItem href="/talent/portfolio"    icon={<UserCircle size={16}/>} label="My Portfolio"       active={pathname.includes("/talent/portfolio")}      />
           <SidebarItem href="/talent/wallet"       icon={<Wallet size={16}/>}     label="Earnings &amp; Escrow" active={pathname.includes("/talent/wallet")}      />
           <SidebarItem href="/talent/deliverables" icon={<FileUp size={16}/>}     label="Deliverables"       active={pathname.includes("/talent/deliverables")}    />
@@ -96,32 +90,32 @@ const SidebarContent = ({ pathname, setIsSettingsOpen, onLogoutClick, session, s
       </div>
 
       {/* Bottom profile card */}
-      <div className="p-5 sm:p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] shrink-0 border-t border-white/5 bg-black/10">
+      <div className="p-5 sm:p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] shrink-0 border-t border-[#E4E4E7] bg-[#FAFAFA]">
         <div
           onClick={() => setIsSettingsOpen(true)}
-          className="p-3.5 sm:p-4 bg-white/5 rounded-2xl border border-white/10 mb-3 sm:mb-4 flex items-center justify-between group cursor-pointer hover:bg-white/10 transition-colors"
+          className="p-3.5 sm:p-4 bg-white rounded-2xl border border-[#E4E4E7] shadow-[0_2px_8px_rgb(0,0,0,0.02)] mb-3 sm:mb-4 flex items-center justify-between group cursor-pointer hover:bg-[#F4F4F5] transition-colors"
         >
           <div className="flex items-center gap-3 overflow-hidden">
-            <div className="w-10 h-10 rounded-full overflow-hidden border border-brand/40 shrink-0 shadow-lg shadow-blue-500/10 group-hover:scale-105 transition-transform">
+            <div className="w-10 h-10 rounded-full overflow-hidden border border-[#E4E4E7] shrink-0 shadow-sm group-hover:scale-105 transition-transform">
               {session?.user?.image ? (
                 <img src={session.user.image} alt="Profile" className="w-full h-full object-cover" />
               ) : (
-                <div className="w-full h-full bg-charcoal border border-brand/40 flex items-center justify-center text-brand font-bold">
+                <div className="w-full h-full bg-[#18181B] border border-[#27272A] flex items-center justify-center text-white font-bold">
                   {shownName.charAt(0)}
                 </div>
               )}
             </div>
             <div className="overflow-hidden flex flex-col justify-center">
-              {/* Optimistic name display */}
-              <p className="text-xs font-bold text-white truncate">{shownName}</p>
+              <p className="text-xs font-bold text-[#18181B] truncate">{shownName}</p>
+              <p className="text-[9px] font-bold uppercase tracking-widest text-[#71717A] mt-0.5">Verified Talent</p>
             </div>
           </div>
-          <Settings className="w-4 h-4 text-white/30 group-hover:text-white transition-colors shrink-0" />
+          <Settings className="w-4 h-4 text-[#71717A] group-hover:text-[#18181B] transition-colors shrink-0" />
         </div>
 
         <button
           onClick={onLogoutClick}
-          className="w-full flex items-center justify-center gap-2 py-3.5 sm:py-4 min-h-[44px] rounded-xl text-[10px] font-black uppercase tracking-widest text-white/60 hover:text-danger hover:bg-danger-tint transition-colors border border-transparent hover:border-danger-border active:scale-98"
+          className="w-full flex items-center justify-center gap-2 py-3.5 sm:py-4 min-h-[44px] rounded-xl text-[10px] font-black uppercase tracking-widest text-[#71717A] hover:text-[#18181B] hover:bg-[#F4F4F5] transition-colors border border-[#E4E4E7] active:scale-98"
         >
           <LogOut size={14} /> Secure Logout
         </button>
@@ -297,8 +291,8 @@ export default function TalentLayout({ children }: { children: React.ReactNode }
           className="absolute bottom-[-10%] left-[-5%] w-[500px] h-[500px] bg-midnight/5 rounded-full blur-[120px]" />
       </div>
 
-      {/* Desktop sidebar — always dark (midnight), same as admin */}
-      <aside className="hidden lg:flex flex-col w-[280px] bg-midnight/95 backdrop-blur-3xl text-white fixed h-[calc(100vh-32px)] top-4 left-4 z-20 rounded-[1.5rem] sm:rounded-[2rem] shadow-[0_20px_40px_rgba(0,0,0,0.2)] border border-white/10 overflow-hidden">
+      {/* Desktop sidebar — architectural white */}
+      <aside className="hidden lg:flex flex-col w-[280px] bg-white/95 backdrop-blur-3xl text-[#18181B] fixed h-[calc(100vh-32px)] top-4 left-4 z-20 rounded-[1.5rem] sm:rounded-[2rem] shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-[#E4E4E7] overflow-hidden">
         <SidebarContent 
           pathname={pathname}
           setIsSettingsOpen={setIsSettingsOpen}
@@ -314,12 +308,12 @@ export default function TalentLayout({ children }: { children: React.ReactNode }
           <>
             <motion.div initial={{ opacity:0 }} animate={{ opacity:1 }} exit={{ opacity:0 }}
               onClick={() => setIsMobileMenuOpen(false)}
-              className="fixed inset-0 bg-midnight/60 backdrop-blur-sm z-40 lg:hidden" />
+              className="fixed inset-0 bg-[#18181B]/60 backdrop-blur-sm z-40 lg:hidden" />
             <motion.aside initial={{ x:"-100%" }} animate={{ x:0 }} exit={{ x:"-100%" }}
               transition={{ type:"spring", bounce:0, duration:0.4 }}
-              className="fixed top-0 left-0 bottom-0 h-dvh max-h-dvh w-[300px] bg-midnight/95 backdrop-blur-3xl text-white z-50 shadow-2xl flex flex-col lg:hidden border-r border-white/10 overflow-hidden">
+              className="fixed top-0 left-0 bottom-0 h-dvh max-h-dvh w-[300px] bg-white/95 backdrop-blur-3xl text-[#18181B] z-50 shadow-2xl flex flex-col lg:hidden border-r border-[#E4E4E7] overflow-hidden">
               <button onClick={() => setIsMobileMenuOpen(false)}
-                className="absolute top-8 right-6 w-10 h-10 bg-white/10 rounded-full flex items-center justify-center text-white hover:bg-white/20 transition-colors">
+                className="absolute top-8 right-6 w-10 h-10 bg-[#F4F4F5] rounded-full flex items-center justify-center text-[#18181B] hover:bg-[#E4E4E7] border border-[#E4E4E7] transition-colors">
                 <X size={18} />
               </button>
               <SidebarContent 
@@ -423,7 +417,7 @@ export default function TalentLayout({ children }: { children: React.ReactNode }
               >
                 <Bell className="w-5 h-5" />
                 {urgentCount > 0 && (
-                  <span className="absolute top-3 right-3 w-2 h-2 bg-danger rounded-full border-2 border-surface animate-pulse shadow-[0_0_8px_rgba(244,63,94,0.6)]" />
+                  <span className="absolute top-3 right-3 w-2 h-2 bg-danger rounded-full border-2 border-surface animate-pulse shadow-[0_0_8px_rgba(24,24,27,0.30)]" />
                 )}
               </button>
 
@@ -445,7 +439,7 @@ export default function TalentLayout({ children }: { children: React.ReactNode }
                             className="w-full text-left p-4 rounded-2xl hover:bg-black/5 dark:hover:bg-white/5 transition-colors cursor-pointer border border-transparent hover:border-black/5 dark:hover:border-white/5 group">
                             <div className="flex items-start justify-between mb-1">
                               <h4 className="text-xs font-black text-midnight dark:text-white group-hover:text-brand transition-colors">{n.title}</h4>
-                              <span className={`text-[8px] font-black uppercase tracking-widest px-2 py-0.5 rounded-md shrink-0 ml-2 ${categoryStyle[n.category] || "bg-[#E8F1FC] text-[#243B61]"}`}>
+                              <span className={`text-[8px] font-black uppercase tracking-widest px-2 py-0.5 rounded-md shrink-0 ml-2 ${categoryStyle[n.category] || "bg-[#F4F4F5] text-[#71717A]"}`}>
                                 {n.category}
                               </span>
                             </div>
@@ -523,7 +517,7 @@ export default function TalentLayout({ children }: { children: React.ReactNode }
 
                   {/* Avatar */}
                   <div className="flex items-center gap-5 mb-6">
-                    <div className="w-20 h-20 rounded-2xl overflow-hidden bg-charcoal border border-brand/40 flex items-center justify-center text-3xl text-brand font-bold shadow-lg shadow-blue-500/10 relative group cursor-pointer shrink-0">
+                    <div className="w-20 h-20 rounded-2xl overflow-hidden bg-charcoal border border-brand/40 flex items-center justify-center text-3xl text-brand font-bold shadow-lg shadow-black/5 relative group cursor-pointer shrink-0">
                       {session?.user?.image ? (
                         <img src={session.user.image} alt="Avatar" className="w-full h-full object-cover" />
                       ) : (

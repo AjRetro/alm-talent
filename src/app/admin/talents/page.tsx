@@ -282,13 +282,13 @@ export default function AdminTalentsPage() {
         title="Talent Roster"
         breadcrumb="Roster Management"
         badge={
-          <span className="px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-[#E8F1FC] text-[#0F52BA] border border-[#93B8EF]/60">
+          <span className="px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-[#F4F4F5] text-[#18181B] border border-[#E4E4E7]/60">
             {dbTalents.length} Profiles
           </span>
         }
         gradientFrom="from-charcoal"
         gradientTo="to-charcoal"
-        shadowColor="shadow-blue-500/10"
+        shadowColor="shadow-black/5"
         actionButtons={
           <div className="flex flex-wrap items-center gap-2.5 w-full sm:w-auto">
             <button
@@ -301,7 +301,7 @@ export default function AdminTalentsPage() {
             </button>
             <button 
               onClick={handleOpenProvisioning}
-              className="flex-1 sm:flex-none min-h-[44px] bg-brand hover:bg-blue-600 text-white px-5 py-3 rounded-xl text-[10px] font-black uppercase tracking-widest hover:scale-[1.02] active:scale-[0.98] transition-all shadow-lg shadow-blue-500/25 flex items-center justify-center gap-2"
+              className="flex-1 sm:flex-none min-h-[44px] bg-brand hover:bg-[#18181B] text-white px-5 py-3 rounded-xl text-[10px] font-black uppercase tracking-widest hover:scale-[1.02] active:scale-[0.98] transition-all shadow-lg shadow-black/10 flex items-center justify-center gap-2"
             >
               <UserPlus className="w-4 h-4" /> Provision
             </button>
@@ -391,7 +391,7 @@ export default function AdminTalentsPage() {
                 </button>
                 <button 
                   onClick={() => handleToggleSuspend(talent)} 
-                  className="min-h-[44px] py-2.5 px-2.5 rounded-xl bg-[#E8F1FC] text-[#0F52BA] border border-[#93B8EF]/60 text-[9px] font-black uppercase tracking-wider flex items-center justify-center gap-1.5 active:scale-95 transition-all shadow-sm"
+                  className="min-h-[44px] py-2.5 px-2.5 rounded-xl bg-[#F4F4F5] text-[#18181B] border border-[#E4E4E7]/60 text-[9px] font-black uppercase tracking-wider flex items-center justify-center gap-1.5 active:scale-95 transition-all shadow-sm"
                 >
                   <Ban className="w-3.5 h-3.5" /> {talent.status === 'Active' ? "Suspend" : "Activate"}
                 </button>
@@ -452,10 +452,10 @@ export default function AdminTalentsPage() {
                   {/* HOVER ACTIONS */}
                   <td className="px-8 py-4">
                     <div className="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                      <button onClick={() => handleOpenEdit(talent)} className="w-8 h-8 rounded-lg bg-surface border border-border text-charcoal flex items-center justify-center hover:bg-[#E8F1FC] transition-all shadow-sm dark:shadow-none" title="Edit Profile">
+                      <button onClick={() => handleOpenEdit(talent)} className="w-8 h-8 rounded-lg bg-surface border border-border text-charcoal flex items-center justify-center hover:bg-[#F4F4F5] transition-all shadow-sm dark:shadow-none" title="Edit Profile">
                         <Pencil className="w-3.5 h-3.5" />
                       </button>
-                      <button onClick={() => handleToggleSuspend(talent)} className="w-8 h-8 rounded-lg bg-surface border border-border text-brand flex items-center justify-center hover:bg-blue-50 hover:border-blue-200 transition-all shadow-sm dark:shadow-none" title={talent.status === 'Active' ? "Suspend Account" : "Reactivate"}>
+                      <button onClick={() => handleToggleSuspend(talent)} className="w-8 h-8 rounded-lg bg-surface border border-border text-brand flex items-center justify-center hover:bg-[#F4F4F5] hover:border-[#E4E4E7] transition-all shadow-sm dark:shadow-none" title={talent.status === 'Active' ? "Suspend Account" : "Reactivate"}>
                         <Ban className="w-3.5 h-3.5" />
                       </button>
                       <button onClick={() => handleDelete(talent)} className="w-8 h-8 rounded-lg bg-surface border border-border text-danger flex items-center justify-center hover:bg-danger-tint hover:border-danger-border transition-all shadow-sm dark:shadow-none" title="Delete Account">
@@ -508,7 +508,7 @@ export default function AdminTalentsPage() {
             >
               <div className="p-8 bg-gradient-to-br from-black/[0.02] to-white border-b border-black/10 dark:border-white/5 flex justify-between items-start shrink-0">
                 <div>
-                  <span className={`${editingId ? 'bg-[#E8F1FC] text-charcoal border-border' : 'bg-danger-tint text-danger border-danger-border'} px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest mb-3 inline-flex items-center gap-1.5 shadow-sm dark:shadow-none border`}>
+                  <span className={`${editingId ? 'bg-[#F4F4F5] text-charcoal border-border' : 'bg-danger-tint text-danger border-danger-border'} px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest mb-3 inline-flex items-center gap-1.5 shadow-sm dark:shadow-none border`}>
                     {editingId ? <Pencil className="w-3 h-3" /> : <Sparkles className="w-3 h-3" />}
                     {editingId ? "Edit Roster" : "System Access"}
                   </span>
@@ -619,7 +619,7 @@ export default function AdminTalentsPage() {
 function StatusBadge({ status }: { status: TalentData["status"] }) {
   if (status === "Active") {
     return (
-      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#E8F1FC] text-[#0F52BA] border border-[#93B8EF]/60 text-[9px] font-black uppercase tracking-widest shadow-sm dark:shadow-none whitespace-nowrap">
+      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F4F4F5] text-[#18181B] border border-[#E4E4E7]/60 text-[9px] font-black uppercase tracking-widest shadow-sm dark:shadow-none whitespace-nowrap">
         <CheckCircle2 className="w-3 h-3" /> Active
       </span>
     );

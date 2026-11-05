@@ -291,13 +291,13 @@ export default function CommunicationsPage() {
         title="Partner Relations"
         breadcrumb="Partnerships"
         badge={
-          <span className="px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-[#E8F1FC] text-[#0F52BA] border border-[#93B8EF]/60">
+          <span className="px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-[#F4F4F5] text-[#18181B] border border-[#E4E4E7]/60">
             Client Matrix
           </span>
         }
         gradientFrom="from-charcoal"
         gradientTo="to-charcoal"
-        shadowColor="shadow-blue-500/10"
+        shadowColor="shadow-black/5"
         actionButtons={
           activeTab === "Pipeline" ? (
             <button
@@ -368,9 +368,9 @@ export default function CommunicationsPage() {
                 </div>
                 
                 <div className="bg-white/90 dark:bg-midnight/60 backdrop-blur-xl p-5 sm:p-6 rounded-[1.5rem] sm:rounded-[2rem] border border-black/10 dark:border-white/5 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none relative overflow-hidden group hover:-translate-y-1 transition-transform cursor-default">
-                  <div className="absolute -right-10 -top-10 w-32 h-32 rounded-full blur-3xl opacity-0 group-hover:opacity-10 transition-opacity duration-500 bg-[#E8F1FC]" />
+                  <div className="absolute -right-10 -top-10 w-32 h-32 rounded-full blur-3xl opacity-0 group-hover:opacity-10 transition-opacity duration-500 bg-[#F4F4F5]" />
                   <div className="flex justify-between items-start mb-4 relative z-10">
-                    <div className="w-10 h-10 bg-[#E8F1FC] rounded-2xl flex items-center justify-center text-charcoal border border-border shadow-sm dark:shadow-none">
+                    <div className="w-10 h-10 bg-[#F4F4F5] rounded-2xl flex items-center justify-center text-charcoal border border-border shadow-sm dark:shadow-none">
                       <Clock className="w-4 h-4" />
                     </div>
                   </div>
@@ -433,9 +433,9 @@ export default function CommunicationsPage() {
                           <p className="text-[9px] text-carbon/60 dark:text-white/50">Submitted: {new Date(ptn.submittedAt).toLocaleDateString()}</p>
                         </div>
                         <span className={`inline-flex px-2.5 py-1 rounded-full text-[8.5px] font-black uppercase tracking-widest border shrink-0 ${
-                          ptn.status === "ACCEPTED" ? "bg-[#E8F1FC] text-[#0F52BA] border border-[#93B8EF]/60" :
-                          ptn.status === "UNDER_REVIEW" ? "bg-[#FDF8E7] text-[#8C6713] border border-[#E6C762]/70" :
-                          ptn.status === "REJECTED" ? "bg-rose-50 text-rose-700 border border-rose-200" :
+                          ptn.status === "ACCEPTED" ? "bg-[#F4F4F5] text-[#18181B] border border-[#E4E4E7]/60" :
+                          ptn.status === "UNDER_REVIEW" ? "bg-[#F4F4F5] text-[#52525B] border border-[#E4E4E7]/70" :
+                          ptn.status === "REJECTED" ? "bg-[#F4F4F5] text-[#18181B] border border-[#E4E4E7]" :
                           "bg-black/5 text-carbon border-black/10"
                         }`}>
                           {formatEnum(ptn.status)}
@@ -443,7 +443,7 @@ export default function CommunicationsPage() {
                       </div>
 
                       <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-black/5 dark:border-white/5 text-[10px]">
-                        <span className="bg-[#E8F1FC] text-charcoal border border-border px-2 py-0.5 rounded text-[8.5px] font-black uppercase tracking-wider">
+                        <span className="bg-[#F4F4F5] text-charcoal border border-border px-2 py-0.5 rounded text-[8.5px] font-black uppercase tracking-wider">
                           {formatEnum(ptn.type)}
                         </span>
                         {ptn.budget && (
@@ -504,7 +504,7 @@ export default function CommunicationsPage() {
                             <p className="text-[10px] font-bold text-carbon/60 dark:text-white/50 mt-0.5 truncate">{ptn.email}</p>
                           </td>
                           <td className="px-6 py-4">
-                            <span className="bg-[#E8F1FC] text-charcoal px-3 py-1.5 rounded-md text-[9px] font-black uppercase tracking-widest border border-border truncate inline-block max-w-full">
+                            <span className="bg-[#F4F4F5] text-charcoal px-3 py-1.5 rounded-md text-[9px] font-black uppercase tracking-widest border border-border truncate inline-block max-w-full">
                               {formatEnum(ptn.type)}
                             </span>
                             {ptn.budget && (
@@ -516,9 +516,9 @@ export default function CommunicationsPage() {
                           </td>
                           <td className="px-6 py-4">
                             <span className={`inline-flex px-3 py-1.5 rounded-full text-[9px] font-black uppercase tracking-widest border shadow-sm dark:shadow-none whitespace-nowrap ${
-                              ptn.status === "ACCEPTED" ? "bg-[#E8F1FC] text-[#0F52BA] border border-[#93B8EF]/60" :
-                              ptn.status === "UNDER_REVIEW" ? "bg-[#FDF8E7] text-[#8C6713] border border-[#E6C762]/70" :
-                              ptn.status === "REJECTED" ? "bg-rose-50 text-rose-700 border border-rose-200" :
+                              ptn.status === "ACCEPTED" ? "bg-[#F4F4F5] text-[#18181B] border border-[#E4E4E7]/60" :
+                              ptn.status === "UNDER_REVIEW" ? "bg-[#F4F4F5] text-[#52525B] border border-[#E4E4E7]/70" :
+                              ptn.status === "REJECTED" ? "bg-[#F4F4F5] text-[#18181B] border border-[#E4E4E7]" :
                               "bg-black/5 text-carbon dark:text-white/60 border-black/10 dark:border-white/5"
                             }`}>
                               {formatEnum(ptn.status)}
@@ -718,7 +718,7 @@ export default function CommunicationsPage() {
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: 60 }}
                 transition={{ type: "spring", stiffness: 300, damping: 30 }}
-                className="fixed right-0 top-0 h-full w-full sm:w-[420px] bg-white dark:bg-[#0d0d14] border-l border-black/10 dark:border-white/5 shadow-2xl z-50 flex flex-col"
+                className="fixed right-0 top-0 h-full w-full sm:w-[420px] bg-white dark:bg-[#18181B] border-l border-black/10 dark:border-white/5 shadow-2xl z-50 flex flex-col"
               >
                 <div className="p-6 border-b border-black/10 dark:border-white/5 flex items-center justify-between shrink-0">
                   <div>
@@ -731,8 +731,8 @@ export default function CommunicationsPage() {
                 </div>
                 <div className="p-4 border-b border-black/10 dark:border-white/5 flex items-center justify-between gap-3 shrink-0">
                   <span className={`inline-flex px-3 py-1.5 rounded-full text-[9px] font-black uppercase tracking-widest border ${
-                    ptn?.status === "ACCEPTED" ? "bg-[#E8F1FC] text-[#0F52BA] border border-[#93B8EF]/60" :
-                    ptn?.status === "UNDER_REVIEW" ? "bg-[#FDF8E7] text-[#8C6713] border border-[#E6C762]/70" :
+                    ptn?.status === "ACCEPTED" ? "bg-[#F4F4F5] text-[#18181B] border border-[#E4E4E7]/60" :
+                    ptn?.status === "UNDER_REVIEW" ? "bg-[#F4F4F5] text-[#52525B] border border-[#E4E4E7]/70" :
                     "bg-black/5 text-carbon border-black/10"
                   }`}>{formatEnum(ptn?.status || "")}</span>
                   <div className="flex gap-2">

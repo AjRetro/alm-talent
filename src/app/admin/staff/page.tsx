@@ -254,13 +254,13 @@ export default function StaffAccessPage() {
         title="System Administration"
         breadcrumb="Access & Security"
         badge={
-          <span className="px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-[#E8F1FC] text-[#0F52BA] border border-[#93B8EF]/60">
+          <span className="px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-[#F4F4F5] text-[#18181B] border-[#E4E4E7]/60">
             CEO Exclusive
           </span>
         }
         gradientFrom="from-charcoal"
-        gradientTo="to-red-600"
-        shadowColor="shadow-blue-500/10"
+        gradientTo="to-[#27272A]"
+        shadowColor="shadow-black/5"
         actionButtons={
           <div className="flex flex-wrap items-center gap-2.5 w-full sm:w-auto">
             <button 
@@ -337,9 +337,9 @@ export default function StaffAccessPage() {
                 </div>
                 
                 <div className="bg-white/90 dark:bg-midnight/60 backdrop-blur-xl p-5 sm:p-6 rounded-[1.5rem] sm:rounded-[2rem] border border-black/10 dark:border-white/5 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none relative overflow-hidden group hover:-translate-y-1 transition-transform cursor-default">
-                  <div className="absolute -right-10 -top-10 w-32 h-32 rounded-full blur-3xl opacity-0 group-hover:opacity-10 transition-opacity duration-500 bg-[#E8F1FC]" />
+                  <div className="absolute -right-10 -top-10 w-32 h-32 rounded-full blur-3xl opacity-0 group-hover:opacity-10 transition-opacity duration-500 bg-[#F4F4F5]" />
                   <div className="flex justify-between items-start mb-4 relative z-10">
-                    <div className="w-10 h-10 bg-[#E8F1FC] rounded-2xl flex items-center justify-center text-charcoal border border-border shadow-sm dark:shadow-none">
+                    <div className="w-10 h-10 bg-[#F4F4F5] rounded-2xl flex items-center justify-center text-charcoal border border-border shadow-sm dark:shadow-none">
                       <Key className="w-4 h-4" />
                     </div>
                   </div>
@@ -414,10 +414,10 @@ export default function StaffAccessPage() {
                           value={user.role}
                           onChange={(e) => handleRoleChange(user, e.target.value)}
                           className={`w-full min-h-[44px] text-[10px] font-black uppercase tracking-widest px-3 py-2.5 rounded-xl border outline-none cursor-pointer appearance-none text-center shadow-sm transition-colors ${
-                            user.role === "CEO" ? "bg-[#E8F1FC] text-[#0F52BA] border border-[#93B8EF]/60" :
-                            user.role === "FINANCE_ADMIN" ? "bg-[#E8F1FC] text-charcoal border-border" :
-                            user.role === "COMMS_ADMIN" ? "bg-[#E8F1FC] text-charcoal border-border" :
-                            "bg-black/5 text-carbon border-black/10"
+                            user.role === "CEO" ? "bg-[#F4F4F5] text-[#18181B] border-[#E4E4E7]/60" :
+                            user.role === "FINANCE_ADMIN" ? "bg-[#F4F4F5] text-charcoal border-border" :
+                            user.role === "COMMS_ADMIN" ? "bg-[#F4F4F5] text-charcoal border-border" :
+                            "bg-[#FAFAFA] text-[#71717A] border-[#E4E4E7]/60"
                           } ${user.id === activeUserId ? "opacity-50 cursor-not-allowed" : ""}`}
                         >
                           <option value="CEO" className="bg-white dark:bg-midnight text-midnight dark:text-white">Chief Executive (CEO)</option>
@@ -471,9 +471,9 @@ export default function StaffAccessPage() {
                               onChange={(e) => handleRoleChange(user, e.target.value)}
                               className={`text-[9px] font-black uppercase tracking-widest px-4 py-2 rounded-lg border outline-none cursor-pointer appearance-none text-center shadow-sm dark:shadow-none transition-colors ${
                                 user.role === "CEO" ? "bg-brand-tint text-brand border-brand-border hover:bg-brand-tint/80" :
-                                user.role === "FINANCE_ADMIN" ? "bg-[#E8F1FC] text-charcoal border-border hover:bg-[#D8E6F8]/60" :
-                                user.role === "COMMS_ADMIN" ? "bg-[#E8F1FC] text-charcoal border-border hover:bg-[#E8F1FC]" :
-                                "bg-black/5 text-carbon dark:text-white/60 border-black/10 dark:border-white/5 hover:bg-black/10 dark:bg-white/10"
+                                user.role === "FINANCE_ADMIN" ? "bg-[#F4F4F5] text-charcoal border-border hover:bg-[#F4F4F5]/60" :
+                                user.role === "COMMS_ADMIN" ? "bg-[#F4F4F5] text-charcoal border-border hover:bg-[#F4F4F5]" :
+                                "bg-[#FAFAFA] dark:bg-white/5 text-[#71717A] dark:text-white/60 border-[#E4E4E7]/60 dark:border-white/10 hover:bg-[#F4F4F5]"
                               } ${user.id === activeUserId ? "opacity-50 cursor-not-allowed" : ""}`}
                             >
                               <option value="CEO" className="bg-white dark:bg-midnight text-midnight dark:text-white">Chief Executive (CEO)</option>
@@ -531,7 +531,7 @@ export default function StaffAccessPage() {
                     <Activity className="w-5 h-5 text-brand" />
                     <h2 className="text-xl font-black tracking-tight text-midnight dark:text-white">System Activity Log</h2>
                   </div>
-                  <span className="bg-[#E8F1FC] text-charcoal border border-border dark:border-border px-3 py-1.5 rounded-full text-[9px] font-black uppercase tracking-widest shadow-sm dark:shadow-none">
+                  <span className="bg-[#F4F4F5] text-charcoal border border-border dark:border-border px-3 py-1.5 rounded-full text-[9px] font-black uppercase tracking-widest shadow-sm dark:shadow-none">
                     Live Feed
                   </span>
                 </div>
@@ -546,10 +546,10 @@ export default function StaffAccessPage() {
                       
                       {/* Timeline Icon */}
                       <div className={`w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center shrink-0 shadow-sm dark:shadow-none border relative z-10 ${
-                        log.status === "warning" ? "bg-[#E8F1FC] text-charcoal border-border" :
+                        log.status === "warning" ? "bg-[#F4F4F5] text-charcoal border-border" :
                         log.status === "danger" ? "bg-danger-tint text-danger border-danger-border" :
                         log.status === "success" ? "bg-brand-tint text-brand border-brand-border" :
-                        "bg-[#E8F1FC] text-charcoal border-border"
+                        "bg-[#F4F4F5] text-charcoal border-border"
                       }`}>
                         {log.status === "danger" ? <AlertTriangle className="w-4 h-4" /> : <Activity className="w-4 h-4" />}
                         {i === 0 && <span className="absolute inset-0 rounded-full border-2 border-brand animate-ping opacity-50"></span>}
