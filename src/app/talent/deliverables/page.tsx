@@ -391,7 +391,7 @@ export default function TalentDeliverables() {
                                 </a>
                               )}
                               {log.attachments && log.attachments.length > 0 && (
-                                <span className="inline-flex items-center gap-1 text-[9px] font-black uppercase tracking-wider text-brand bg-slate-100 dark:bg-slate-100 px-2 py-1 rounded-md border border-border border-border">
+                                <span className="inline-flex items-center gap-1 text-[9px] font-black uppercase tracking-wider text-brand bg-[#E8F1FC] dark:bg-[#E8F1FC] px-2 py-1 rounded-md border border-border border-border">
                                   <ImageIcon className="w-3 h-3" /> {log.attachments.length}
                                 </span>
                               )}
@@ -433,7 +433,7 @@ export default function TalentDeliverables() {
             <motion.div 
               initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
               onClick={() => setIsSubmitModalOpen(false)}
-              className="fixed inset-0 bg-midnight/60 dark:bg-[#1F2A44]/80 backdrop-blur-md z-50 rounded-3xl"
+              className="fixed inset-0 bg-midnight/60 dark:bg-[#0A1931]/80 backdrop-blur-md z-50 rounded-3xl"
             />
             <motion.div 
               initial={{ x: "100%", opacity: 0 }} animate={{ x: 0, opacity: 1 }} exit={{ x: "100%", opacity: 0 }}
@@ -610,21 +610,21 @@ export default function TalentDeliverables() {
 function StatusBadge({ status }: { status: string }) {
   if (status === "VERIFIED") {
     return (
-      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-brand-tint text-brand border border-brand-border text-[8px] font-black uppercase tracking-widest shadow-sm whitespace-nowrap">
+      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#E8F1FC] text-[#0F52BA] border border-[#93B8EF]/60 text-[8px] font-black uppercase tracking-widest shadow-sm whitespace-nowrap">
         <CheckCircle2 className="w-3 h-3" /> Verified & Paid
       </span>
     );
   }
   if (status === "UNDER_REVIEW") {
     return (
-      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-100 text-charcoal border border-border text-[8px] font-black uppercase tracking-widest shadow-sm relative whitespace-nowrap">
+      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#FDF8E7] text-[#8C6713] border border-[#E6C762]/70 text-[8px] font-black uppercase tracking-widest shadow-sm relative whitespace-nowrap">
         <Clock className="w-3 h-3 relative z-10" /> Under Review
       </span>
     );
   }
   if (status === "REJECTED") {
     return (
-      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-danger-tint dark:bg-danger/10 text-danger text-danger border border-danger-border text-[8px] font-black uppercase tracking-widest shadow-sm whitespace-nowrap">
+      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-rose-50 text-rose-700 border border-rose-200 text-[8px] font-black uppercase tracking-widest shadow-sm whitespace-nowrap">
         <AlertCircle className="w-3 h-3" /> Revision Needed
       </span>
     );

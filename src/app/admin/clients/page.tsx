@@ -307,7 +307,7 @@ export default function AdminClientsPage() {
         title="Client Roster"
         breadcrumb="Client Partnerships"
         badge={
-          <span className="px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-blue-50 text-blue-700 border border-blue-200">
+          <span className="px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-[#E8F1FC] text-[#0F52BA] border border-[#93B8EF]/60">
             {dbClients.length} Accounts
           </span>
         }
@@ -410,7 +410,7 @@ export default function AdminClientsPage() {
                 </button>
                 <button 
                   onClick={() => handleToggleSuspend(client)} 
-                  className="min-h-[44px] py-2.5 px-2.5 rounded-xl bg-blue-50 text-blue-700 border border-blue-200 text-[9px] font-black uppercase tracking-wider flex items-center justify-center gap-1.5 active:scale-95 transition-all shadow-sm"
+                  className="min-h-[44px] py-2.5 px-2.5 rounded-xl bg-[#E8F1FC] text-[#0F52BA] border border-[#93B8EF]/60 text-[9px] font-black uppercase tracking-wider flex items-center justify-center gap-1.5 active:scale-95 transition-all shadow-sm"
                 >
                   <Ban className="w-3.5 h-3.5" /> {client.status === 'Active' ? "Suspend" : "Activate"}
                 </button>
@@ -478,7 +478,7 @@ export default function AdminClientsPage() {
                   {/* HOVER ACTIONS */}
                   <td className="px-8 py-4">
                     <div className="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                      <button onClick={() => handleOpenEdit(client)} className="w-8 h-8 rounded-lg bg-surface border border-border text-charcoal flex items-center justify-center hover:bg-slate-100 transition-all shadow-sm dark:shadow-none" title="Edit Profile">
+                      <button onClick={() => handleOpenEdit(client)} className="w-8 h-8 rounded-lg bg-surface border border-border text-charcoal flex items-center justify-center hover:bg-[#E8F1FC] transition-all shadow-sm dark:shadow-none" title="Edit Profile">
                         <Pencil className="w-3.5 h-3.5" />
                       </button>
                       <button onClick={() => handleToggleSuspend(client)} className="w-8 h-8 rounded-lg bg-surface border border-border text-brand flex items-center justify-center hover:bg-blue-50 hover:border-blue-200 transition-all shadow-sm dark:shadow-none" title={client.status === 'Active' ? "Suspend Account" : "Reactivate"}>
@@ -551,9 +551,9 @@ export default function AdminClientsPage() {
               transition={{ type: "spring", damping: 25, stiffness: 200 }}
               className="fixed inset-y-0 right-0 sm:top-4 sm:bottom-4 sm:right-4 w-full sm:max-w-md bg-white dark:bg-midnight rounded-none sm:rounded-[1.5rem] sm:rounded-[2rem] shadow-2xl z-50 flex flex-col border border-black/10 dark:border-white/10 overflow-hidden transform-gpu will-change-transform"
             >
-              <div className="p-8 bg-gradient-to-br from-[#F4EFE6] to-white border-b border-black/5 dark:border-white/5 flex justify-between items-start shrink-0">
+              <div className="p-8 bg-gradient-to-br from-[#F0F5FC] to-white border-b border-black/5 dark:border-white/5 flex justify-between items-start shrink-0">
                 <div>
-                  <span className={`${editingId ? 'bg-slate-100 text-charcoal border-border' : 'bg-brand-tint text-brand border-brand-border'} px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest mb-3 inline-flex items-center gap-1.5 shadow-sm dark:shadow-none border`}>
+                  <span className={`${editingId ? 'bg-[#E8F1FC] text-charcoal border-border' : 'bg-brand-tint text-brand border-brand-border'} px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest mb-3 inline-flex items-center gap-1.5 shadow-sm dark:shadow-none border`}>
                     {editingId ? <Pencil className="w-3 h-3" /> : <Sparkles className="w-3 h-3" />}
                     {editingId ? "Edit Client" : "Partner Access"}
                   </span>
@@ -668,14 +668,14 @@ export default function AdminClientsPage() {
 function StatusBadge({ status }: { status: ClientData["status"] }) {
   if (status === "Active") {
     return (
-      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200 text-[9px] font-black uppercase tracking-widest shadow-sm dark:shadow-none whitespace-nowrap">
+      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#E8F1FC] text-[#0F52BA] border border-[#93B8EF]/60 text-[9px] font-black uppercase tracking-widest shadow-sm dark:shadow-none whitespace-nowrap">
         <CheckCircle2 className="w-3 h-3" /> Verified
       </span>
     );
   }
   if (status === "Pending Verification") {
     return (
-      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-100 text-charcoal border border-border text-[9px] font-black uppercase tracking-widest shadow-sm dark:shadow-none relative whitespace-nowrap">
+      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#E8F1FC] text-charcoal border border-border text-[9px] font-black uppercase tracking-widest shadow-sm dark:shadow-none relative whitespace-nowrap">
         <span className="animate-ping absolute left-3 w-2 h-2 rounded-full bg-brand opacity-50"></span>
         <ShieldAlert className="w-3 h-3 relative z-10" /> Pending KYC
       </span>

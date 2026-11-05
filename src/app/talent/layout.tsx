@@ -21,7 +21,7 @@ import { ConfirmActionModal } from "@/components/molecules/ConfirmActionModal";
 
 // ─── Sidebar link ─────────────────────────────────────────────────────────────
 function SidebarItem({
-  href, icon, label, active, colorClass = "bg-[#C6A75E]/20 text-[#1F2A44]",
+  href, icon, label, active, colorClass = "bg-[#D4AF37]/20 text-[#0A1931]",
 }: {
   href: string; icon: React.ReactNode; label: string; active: boolean; colorClass?: string;
 }) {
@@ -29,19 +29,19 @@ function SidebarItem({
     <Link
       href={href}
       className={`w-full flex items-center gap-3 px-5 py-3 rounded-2xl text-[10px] font-black uppercase tracking-widest transition-all relative overflow-hidden group ${
-        active ? "text-[#1F2A44] bg-[#FAF6F0] shadow-lg" : "text-[#E8DCC8]/70 hover:bg-white/10 hover:text-[#FAF6F0]"
+        active ? "text-[#0A1931] bg-[#FFFFFF] shadow-lg" : "text-[#E8F1FC]/70 hover:bg-white/10 hover:text-[#FFFFFF]"
       }`}
     >
       {active && (
         <motion.div
           layoutId="talentActiveTab"
-          className="absolute inset-0 bg-[#FAF6F0] z-0"
+          className="absolute inset-0 bg-[#FFFFFF] z-0"
           transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
         />
       )}
       <span className="relative z-10 flex items-center gap-3">
         <div className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
-          active ? colorClass : "bg-white/10 text-[#E8DCC8]/70 group-hover:bg-white/20 group-hover:text-[#FAF6F0]"
+          active ? colorClass : "bg-white/10 text-[#E8F1FC]/70 group-hover:bg-white/20 group-hover:text-[#FFFFFF]"
         }`}>
           {icon}
         </div>
@@ -56,7 +56,7 @@ const categoryStyle: Record<string, string> = {
   "TO UPLOAD": "bg-danger-tint text-danger border border-danger-border",
   "REVISION": "bg-danger-tint text-danger border border-danger-border",
   "VENUE PICKUP": "bg-brand-tint text-brand border border-brand-border",
-  "CHAT REQUEST": "bg-slate-100 text-charcoal border border-border",
+  "CHAT REQUEST": "bg-[#E8F1FC] text-charcoal border border-border",
   "PORTFOLIO": "bg-brand-tint text-brand border border-brand-border",
 };
 
@@ -66,13 +66,13 @@ const SidebarContent = ({ pathname, setIsSettingsOpen, onLogoutClick, session, s
     <>
       {/* Logo */}
       <div className="p-8 flex items-center gap-4 shrink-0 border-b border-white/5">
-        <div className="w-12 h-12 bg-[#1F2A44] border border-[#C6A75E]/40 rounded-[1.2rem] flex items-center justify-center text-[#C6A75E] shadow-lg shadow-black/20 shrink-0 relative overflow-hidden">
-          <div className="absolute inset-0 bg-[linear-gradient(45deg,transparent_25%,rgba(198,167,94,0.3)_50%,transparent_75%)]" />
+        <div className="w-12 h-12 bg-[#0A1931] border border-[#D4AF37]/40 rounded-[1.2rem] flex items-center justify-center text-[#D4AF37] shadow-lg shadow-black/20 shrink-0 relative overflow-hidden">
+          <div className="absolute inset-0 bg-[linear-gradient(45deg,transparent_25%,rgba(212,175,55,0.3)_50%,transparent_75%)]" />
           <Award className="w-6 h-6 relative z-10" />
         </div>
         <div>
-          <span className="text-xl font-black tracking-widest uppercase leading-none block text-[#FAF6F0]">ALM</span>
-          <span className="text-[9px] font-bold text-[#C6A75E] tracking-[0.2em] uppercase block mt-1">Talent Studio</span>
+          <span className="text-xl font-black tracking-widest uppercase leading-none block text-[#FFFFFF]">ALM</span>
+          <span className="text-[9px] font-bold text-[#D4AF37] tracking-[0.2em] uppercase block mt-1">Talent Studio</span>
         </div>
       </div>
 
@@ -80,7 +80,7 @@ const SidebarContent = ({ pathname, setIsSettingsOpen, onLogoutClick, session, s
       <div className="flex-1 min-h-0 py-6 px-4 overflow-y-auto custom-scrollbar space-y-8">
         {/* Workspace */}
         <div className="space-y-1">
-          <p className="text-[9px] font-black uppercase tracking-widest text-[#C6A75E] px-4 mb-4">Workspace</p>
+          <p className="text-[9px] font-black uppercase tracking-widest text-[#D4AF37] px-4 mb-4">Workspace</p>
           <SidebarItem href="/talent/dashboard"  icon={<LayoutDashboard size={16}/>} label="Studio Home"     active={pathname === "/talent/dashboard"}           />
           <SidebarItem href="/talent/calendar"   icon={<Calendar size={16}/>}        label="Master Calendar"  active={pathname.includes("/talent/calendar")}       />
           <SidebarItem href="/talent/messages"   icon={<MessageSquare size={16}/>}   label="Direct Messages"  active={pathname.includes("/talent/messages")}       />
@@ -88,7 +88,7 @@ const SidebarContent = ({ pathname, setIsSettingsOpen, onLogoutClick, session, s
 
         {/* Career & Finance */}
         <div className="space-y-1 pt-2 border-t border-white/5">
-          <p className="text-[9px] font-black uppercase tracking-widest text-[#C6A75E] px-4 mb-4 mt-4">Career &amp; Finance</p>
+          <p className="text-[9px] font-black uppercase tracking-widest text-[#D4AF37] px-4 mb-4 mt-4">Career &amp; Finance</p>
           <SidebarItem href="/talent/portfolio"    icon={<UserCircle size={16}/>} label="My Portfolio"       active={pathname.includes("/talent/portfolio")}      />
           <SidebarItem href="/talent/wallet"       icon={<Wallet size={16}/>}     label="Earnings &amp; Escrow" active={pathname.includes("/talent/wallet")}      />
           <SidebarItem href="/talent/deliverables" icon={<FileUp size={16}/>}     label="Deliverables"       active={pathname.includes("/talent/deliverables")}    />
@@ -445,7 +445,7 @@ export default function TalentLayout({ children }: { children: React.ReactNode }
                             className="w-full text-left p-4 rounded-2xl hover:bg-black/5 dark:hover:bg-white/5 transition-colors cursor-pointer border border-transparent hover:border-black/5 dark:hover:border-white/5 group">
                             <div className="flex items-start justify-between mb-1">
                               <h4 className="text-xs font-black text-midnight dark:text-white group-hover:text-brand transition-colors">{n.title}</h4>
-                              <span className={`text-[8px] font-black uppercase tracking-widest px-2 py-0.5 rounded-md shrink-0 ml-2 ${categoryStyle[n.category] || "bg-gray-100 text-gray-600"}`}>
+                              <span className={`text-[8px] font-black uppercase tracking-widest px-2 py-0.5 rounded-md shrink-0 ml-2 ${categoryStyle[n.category] || "bg-[#E8F1FC] text-[#243B61]"}`}>
                                 {n.category}
                               </span>
                             </div>

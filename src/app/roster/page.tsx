@@ -57,7 +57,7 @@ export default function RosterPage() {
     { label: "Elite Talents", value: "10 Talents", icon: <Globe className="w-4 h-4 text-brand" /> },
     { label: "Overall Rating", value: "5.0 Rating", icon: <Award className="w-4 h-4 text-brand" /> },
     { label: "Events Curated", value: "9 Events", icon: <Activity className="w-4 h-4 text-brand" /> },
-    { label: "Fast Booking", value: "< 2 Hours", icon: <Zap className="w-4 h-4 text-[#C6A75E]" /> },
+    { label: "Fast Booking", value: "< 2 Hours", icon: <Zap className="w-4 h-4 text-[#D4AF37]" /> },
   ]);
   
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -90,15 +90,15 @@ export default function RosterPage() {
         }
         if (vitalsRes && vitalsRes.length > 0) {
           const iconMap: Record<string, React.ReactNode> = {
-            talents: <Globe className="w-4 h-4 text-[#C6A75E]" />,
-            rating: <Award className="w-4 h-4 text-[#C6A75E]" />,
-            events: <Activity className="w-4 h-4 text-[#C6A75E]" />,
-            speed: <Zap className="w-4 h-4 text-[#C6A75E]" />,
+            talents: <Globe className="w-4 h-4 text-[#D4AF37]" />,
+            rating: <Award className="w-4 h-4 text-[#D4AF37]" />,
+            events: <Activity className="w-4 h-4 text-[#D4AF37]" />,
+            speed: <Zap className="w-4 h-4 text-[#D4AF37]" />,
           };
           setAgencyVitals(vitalsRes.map((v: any) => ({
             label: v.label,
             value: v.value,
-            icon: iconMap[v.key] || <Zap className="w-4 h-4 text-[#C6A75E]" />
+            icon: iconMap[v.key] || <Zap className="w-4 h-4 text-[#D4AF37]" />
           })));
         }
       } catch (err) {
@@ -209,7 +209,7 @@ export default function RosterPage() {
 
   return (
     // THE FIX: Plain white background applied here (`bg-white`)
-    <div className="min-h-screen font-sans text-midnight bg-[#F4EFE6] overflow-x-hidden flex flex-col relative z-0 selection:bg-midnight selection:text-white">
+    <div className="min-h-screen font-sans text-midnight bg-[#F0F5FC] overflow-x-hidden flex flex-col relative z-0 selection:bg-midnight selection:text-white">
       
       <Navbar />
 
@@ -222,12 +222,12 @@ export default function RosterPage() {
           
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 sm:mb-12">
             <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#D8C7AE] bg-[#F3EBD8] mb-4 shadow-sm">
-                <Sparkles className="w-3.5 h-3.5 text-[#C6A75E]" />
-                <span className="text-[10px] font-black uppercase tracking-widest text-[#1F2A44]">Elite Roster '26</span>
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#E6C762]/70 bg-[#FDF8E7] mb-4 shadow-sm">
+                <Sparkles className="w-3.5 h-3.5 text-[#D4AF37]" />
+                <span className="text-[10px] font-black uppercase tracking-widest text-[#0A1931]">Elite Roster '26</span>
               </div>
-              <h1 className="text-4xl sm:text-6xl md:text-8xl font-black tracking-tighter text-[#1F2A44] leading-[0.9] drop-shadow-sm">
-                The Agency <br /><span className="text-transparent bg-clip-text bg-gradient-to-r from-[#1F2A44] via-[#2E3F66] to-[#C6A75E]">Spotlight.</span>
+              <h1 className="text-4xl sm:text-6xl md:text-8xl font-black tracking-tighter text-[#0A1931] leading-[0.9] drop-shadow-sm">
+                The Agency <br /><span className="text-transparent bg-clip-text bg-gradient-to-r from-[#0A1931] via-[#0F52BA] to-[#D4AF37]">Spotlight.</span>
               </h1>
             </motion.div>
 
@@ -244,7 +244,7 @@ export default function RosterPage() {
               </div>
               <button 
                 onClick={scrollToRoster}
-                className="w-10 h-10 shrink-0 rounded-full border border-[#D8C7AE] flex items-center justify-center bg-[#FAF6F0] shadow-sm hover:border-[#C6A75E] hover:text-[#C6A75E] hover:scale-110 transition-all cursor-pointer group"
+                className="w-10 h-10 shrink-0 rounded-full border border-[#C8DBF5]/60 flex items-center justify-center bg-[#FFFFFF] shadow-sm hover:border-[#D4AF37]/60 hover:text-[#0F52BA] hover:scale-110 transition-all cursor-pointer group"
               >
                 <ArrowDown className="w-4 h-4 text-midnight group-hover:translate-y-0.5 transition-transform animate-bounce" />
               </button>
@@ -272,11 +272,11 @@ export default function RosterPage() {
                     <Image src={talent.image} alt={talent.name} fill className="object-cover transition-transform duration-[2000ms] group-hover:scale-110" />
                     
                     <div className="absolute bottom-6 sm:bottom-10 left-6 sm:left-10 z-30">
-                       <p className="text-[#C6A75E] text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] mb-1.5 sm:mb-2">Top Performer No. {i+1}</p>
-                       <h2 className="text-[#FAF6F0] text-3xl sm:text-5xl font-black tracking-tighter leading-none">{talent.name}</h2>
+                       <p className="text-[#D4AF37] text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] mb-1.5 sm:mb-2">Top Performer No. {i+1}</p>
+                       <h2 className="text-[#FFFFFF] text-3xl sm:text-5xl font-black tracking-tighter leading-none">{talent.name}</h2>
                        <div className="mt-3 sm:mt-4 flex gap-3 sm:gap-4 items-center">
-                          <div className="h-px w-8 sm:w-12 bg-[#C6A75E]/30" />
-                          <span className="text-[#D8C7AE] text-[10px] sm:text-xs font-bold uppercase tracking-widest">{talent.category}</span>
+                          <div className="h-px w-8 sm:w-12 bg-[#D4AF37]/30" />
+                          <span className="text-[#C8DBF5] text-[10px] sm:text-xs font-bold uppercase tracking-widest">{talent.category}</span>
                        </div>
                     </div>
                   </div>
@@ -284,27 +284,27 @@ export default function RosterPage() {
               </div>
 
               <div className="absolute top-6 sm:top-10 right-6 sm:right-10 z-30 flex items-center gap-2">
-                <span className="text-[#FAF6F0] font-black text-2xl sm:text-4xl leading-none">0{ (cycleIndex % spotlightTalents.length) + 1 }</span>
-                <div className="w-6 sm:w-8 h-px bg-[#C6A75E]/40" />
-                <span className="text-[#D8C7AE]/60 font-black text-lg sm:text-xl leading-none">0{spotlightTalents.length}</span>
+                <span className="text-[#FFFFFF] font-black text-2xl sm:text-4xl leading-none">0{ (cycleIndex % spotlightTalents.length) + 1 }</span>
+                <div className="w-6 sm:w-8 h-px bg-[#D4AF37]/40" />
+                <span className="text-[#C8DBF5]/60 font-black text-lg sm:text-xl leading-none">0{spotlightTalents.length}</span>
               </div>
                 </>
               )}
             </div>
 
             {/* 2. AGENCY VITALS BOX */}
-            <div className="md:col-span-2 bg-[#FAF6F0] rounded-[2rem] sm:rounded-[2.5rem] p-6 sm:p-10 flex flex-col justify-between relative overflow-hidden border border-[#D8C7AE] h-auto md:h-full shadow-sm">
+            <div className="md:col-span-2 bg-[#FFFFFF] rounded-[2rem] sm:rounded-[2.5rem] p-6 sm:p-10 flex flex-col justify-between relative overflow-hidden border border-[#C8DBF5]/60 h-auto md:h-full shadow-[0_10px_30px_rgba(10,25,49,0.05)]">
               <div className="absolute top-0 right-0 p-8 opacity-[0.03] scale-[4] rotate-12 pointer-events-none"><Zap size={120} /></div>
               
               <div className="relative z-10 flex justify-between items-start mb-6 md:mb-0">
                 <div>
-                  <h3 className="text-[10px] sm:text-xs font-black uppercase tracking-[0.2em] text-[#435274] mb-1">Agency Pulse</h3>
+                  <h3 className="text-[10px] sm:text-xs font-black uppercase tracking-[0.2em] text-[#243B61] mb-1">Agency Pulse</h3>
                   <div className="flex items-center gap-2">
-                    <div className="w-2 h-2 rounded-full bg-[#C6A75E] animate-pulse" />
-                    <span className="text-[9px] sm:text-[10px] font-black uppercase text-[#C6A75E] font-bold">Live Metrics</span>
+                    <div className="w-2 h-2 rounded-full bg-[#D4AF37] animate-pulse" />
+                    <span className="text-[9px] sm:text-[10px] font-black uppercase text-[#8C6713] font-bold">Live Metrics</span>
                   </div>
                 </div>
-                <Users className="w-5 h-5 sm:w-6 sm:h-6 text-[#1F2A44]/30 hidden sm:block" />
+                <Users className="w-5 h-5 sm:w-6 sm:h-6 text-[#0A1931]/30 hidden sm:block" />
               </div>
 
               <div className="relative z-10 py-6 md:py-0 flex items-center">
@@ -316,12 +316,12 @@ export default function RosterPage() {
                     exit={{ y: -20, opacity: 0 }}
                     className="flex items-center gap-4 sm:gap-6"
                   >
-                    <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-2xl sm:rounded-3xl bg-[#1F2A44] border border-[#C6A75E]/30 flex items-center justify-center shadow-lg shrink-0">
+                    <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-2xl sm:rounded-3xl bg-[#0A1931] border border-[#D4AF37]/30 flex items-center justify-center shadow-lg shrink-0">
                       {agencyVitals[vitalIndex].icon}
                     </div>
                     <div>
-                      <p className="text-3xl sm:text-5xl font-black text-[#1F2A44] tracking-tighter leading-none">{agencyVitals[vitalIndex].value}</p>
-                      <p className="text-[10px] sm:text-sm font-bold text-[#435274] mt-1 uppercase tracking-widest">{agencyVitals[vitalIndex].label}</p>
+                      <p className="text-3xl sm:text-5xl font-black text-[#0A1931] tracking-tighter leading-none">{agencyVitals[vitalIndex].value}</p>
+                      <p className="text-[10px] sm:text-sm font-bold text-[#243B61] mt-1 uppercase tracking-widest">{agencyVitals[vitalIndex].label}</p>
                     </div>
                   </motion.div>
                 </AnimatePresence>
@@ -330,12 +330,12 @@ export default function RosterPage() {
               <div className="relative z-10 flex items-end justify-between mt-6 md:mt-4">
                 <div className="grid grid-cols-4 gap-2 w-24 sm:w-32 pb-2">
                   {agencyVitals.map((_, i) => (
-                    <div key={i} className={`h-1 sm:h-1.5 rounded-full transition-all duration-500 ${vitalIndex === i ? "bg-[#1F2A44] w-full" : "bg-[#D8C7AE] w-3 sm:w-4"}`} />
+                    <div key={i} className={`h-1 sm:h-1.5 rounded-full transition-all duration-500 ${vitalIndex === i ? "bg-[#0A1931] w-full" : "bg-[#C8DBF5] w-3 sm:w-4"}`} />
                   ))}
                 </div>
                 <button 
                   onClick={scrollToRoster} 
-                  className="flex items-center gap-2 sm:gap-3 px-4 py-2 sm:px-6 sm:py-3 bg-[#1F2A44] hover:bg-[#2A3859] text-[#E8DCC8] border border-[#C6A75E]/40 rounded-full font-black uppercase tracking-widest text-[9px] sm:text-[10px] hover:scale-105 transition-all group shadow-md"
+                  className="flex items-center gap-2 sm:gap-3 px-4 py-2 sm:px-6 sm:py-3 bg-gradient-to-r from-[#0A1931] via-[#0F52BA] to-[#1D63D2] text-white border border-[#D4AF37]/50 shadow-[0_4px_16px_rgba(15,82,186,0.3)] rounded-full font-black uppercase tracking-widest text-[9px] sm:text-[10px] hover:scale-105 transition-all group"
                 >
                   Explore Roster 
                   <ArrowDown className="w-3 h-3 group-hover:translate-y-1 transition-transform" />
@@ -344,14 +344,14 @@ export default function RosterPage() {
             </div>
 
             {/* 3. LEADERBOARD */}
-            <div className="md:col-span-2 bg-[#1F2A44] rounded-[2rem] sm:rounded-[2.5rem] p-6 sm:p-8 relative overflow-hidden shadow-xl border border-white/10 h-auto md:h-full">
-              <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(198,167,94,0.08),transparent)]" />
+            <div className="md:col-span-2 bg-[#0A1931] rounded-[2rem] sm:rounded-[2.5rem] p-6 sm:p-8 relative overflow-hidden shadow-xl border border-white/10 h-auto md:h-full">
+              <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(212,175,55,0.08),transparent)]" />
               <div className="relative z-10 flex justify-between items-center mb-6">
                  <div className="flex items-center gap-2">
-                    <Trophy className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#C6A75E]" />
-                    <span className="text-[9px] sm:text-[10px] font-black uppercase tracking-[0.2em] text-[#D8C7AE]">Current Rankings</span>
+                    <Trophy className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#D4AF37]" />
+                    <span className="text-[9px] sm:text-[10px] font-black uppercase tracking-[0.2em] text-[#C8DBF5]">Current Rankings</span>
                  </div>
-                 <Link href="/hall-of-fame" className="text-[9px] sm:text-[10px] font-black uppercase text-[#D8C7AE]/60 hover:text-[#FAF6F0] transition-colors">View All</Link>
+                 <Link href="/hall-of-fame" className="text-[9px] sm:text-[10px] font-black uppercase text-[#C8DBF5]/60 hover:text-[#FFFFFF] transition-colors">View All</Link>
               </div>
               
               <div className="relative z-10 space-y-2 sm:space-y-3">
@@ -359,7 +359,7 @@ export default function RosterPage() {
                   [1, 2, 3].map((idx) => (
                     <div key={idx} className="flex items-center justify-between p-2.5 sm:p-3 rounded-2xl bg-white/5 border border-white/5 animate-pulse">
                       <div className="flex items-center gap-3 sm:gap-4">
-                        <span className="text-xs sm:text-sm font-black text-[#D8C7AE]/40">0{idx}</span>
+                        <span className="text-xs sm:text-sm font-black text-[#C8DBF5]/40">0{idx}</span>
                         <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-white/10 shrink-0" />
                         <div className="space-y-1.5">
                           <div className="h-3 w-28 bg-white/20 rounded" />
@@ -373,16 +373,16 @@ export default function RosterPage() {
                   leaderboards.map((leader, i) => (
                   <div key={leader.id} className="flex items-center justify-between p-2.5 sm:p-3 rounded-2xl bg-white/5 border border-white/5 hover:bg-white/10 transition-all group">
                     <div className="flex items-center gap-3 sm:gap-4">
-                      <span className="text-xs sm:text-sm font-black text-[#D8C7AE]/40 group-hover:text-[#FAF6F0]">0{i+1}</span>
-                      <div className="relative w-8 h-8 sm:w-10 sm:h-10 rounded-xl overflow-hidden ring-1 ring-[#C6A75E]/30"><Image src={leader.image} alt={leader.name} fill className="object-cover" /></div>
+                      <span className="text-xs sm:text-sm font-black text-[#C8DBF5]/40 group-hover:text-[#FFFFFF]">0{i+1}</span>
+                      <div className="relative w-8 h-8 sm:w-10 sm:h-10 rounded-xl overflow-hidden ring-1 ring-[#D4AF37]/30"><Image src={leader.image} alt={leader.name} fill className="object-cover" /></div>
                       <div>
-                        <p className="text-xs sm:text-sm font-black text-[#FAF6F0]">{leader.name}</p>
-                        <p className="text-[8px] sm:text-[10px] font-bold text-[#D8C7AE] uppercase">{leader.category}</p>
+                        <p className="text-xs sm:text-sm font-black text-[#FFFFFF]">{leader.name}</p>
+                        <p className="text-[8px] sm:text-[10px] font-bold text-[#C8DBF5] uppercase">{leader.category}</p>
                       </div>
                     </div>
                     <div className="text-right">
-                      <p className="text-xs sm:text-sm font-black text-[#C6A75E] font-bold">{leader.score}</p>
-                      <p className="text-[7px] sm:text-[8px] font-black text-[#D8C7AE]/60 uppercase">PTS</p>
+                      <p className="text-xs sm:text-sm font-black text-[#D4AF37] font-bold">{leader.score}</p>
+                      <p className="text-[7px] sm:text-[8px] font-black text-[#C8DBF5]/60 uppercase">PTS</p>
                     </div>
                   </div>
                 ))
@@ -421,16 +421,16 @@ export default function RosterPage() {
                   
                   {/* Category Tag + Date + Location */}
                   <motion.div initial={{ y: 15, opacity: 0 }} animate={{ y: 0, opacity: 1 }} className="flex flex-wrap items-center gap-2 sm:gap-3">
-                    <div className="w-max px-3 py-1 sm:px-3.5 sm:py-1 rounded-full bg-white/10 backdrop-blur-xl border border-[#C6A75E]/30 text-[#E8DCC8] text-[8px] sm:text-[9px] font-black uppercase tracking-[0.25em]">
+                    <div className="w-max px-3 py-1 sm:px-3.5 sm:py-1 rounded-full bg-white/10 backdrop-blur-xl border border-[#D4AF37]/30 text-[#E8F1FC] text-[8px] sm:text-[9px] font-black uppercase tracking-[0.25em]">
                       {currentEvent.tag}
                     </div>
-                    <div className="flex items-center gap-1.5 text-[#D8C7AE]">
-                      <CalendarDays className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#C6A75E]" />
+                    <div className="flex items-center gap-1.5 text-[#C8DBF5]">
+                      <CalendarDays className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#D4AF37]" />
                       <span className="text-[9px] sm:text-[10px] font-bold uppercase tracking-widest">{currentEvent.date}</span>
                     </div>
                     {currentEvent.location && (
-                      <div className="hidden sm:flex items-center gap-1.5 text-[#D8C7AE]/70 text-[9px] sm:text-[10px] font-semibold uppercase tracking-wider">
-                        <MapPin className="w-3 h-3 text-[#C6A75E]" />
+                      <div className="hidden sm:flex items-center gap-1.5 text-[#C8DBF5]/70 text-[9px] sm:text-[10px] font-semibold uppercase tracking-wider">
+                        <MapPin className="w-3 h-3 text-[#D4AF37]" />
                         <span>{currentEvent.location}</span>
                       </div>
                     )}
@@ -442,26 +442,26 @@ export default function RosterPage() {
                       initial={{ y: 15, opacity: 0 }}
                       animate={{ y: 0, opacity: 1 }}
                       transition={{ delay: 0.05 }}
-                      className="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-black/45 backdrop-blur-xl border border-white/15 text-[#E8DCC8] shadow-xl max-w-full"
+                      className="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-black/45 backdrop-blur-xl border border-white/15 text-[#E8F1FC] shadow-xl max-w-full"
                     >
                       {currentEvent.talentImage ? (
                         <div className="w-5 h-5 rounded-full overflow-hidden relative border border-white/30 shrink-0">
                           <Image src={currentEvent.talentImage} alt={currentEvent.talentName} fill className="object-cover" />
                         </div>
                       ) : (
-                        <div className="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center text-[10px] font-black text-[#FAF6F0] shrink-0">
+                        <div className="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center text-[10px] font-black text-[#FFFFFF] shrink-0">
                           {currentEvent.talentName.charAt(0)}
                         </div>
                       )}
-                      <span className="text-[10px] sm:text-xs font-medium text-[#E8DCC8] truncate">
-                        Showcase by <strong className="text-[#FAF6F0] font-bold">{currentEvent.talentName}</strong>
+                      <span className="text-[10px] sm:text-xs font-medium text-[#E8F1FC] truncate">
+                        Showcase by <strong className="text-[#FFFFFF] font-bold">{currentEvent.talentName}</strong>
                         {currentEvent.talentCategory && (
-                          <span className="text-[#D8C7AE] text-[9px] font-semibold ml-1.5 uppercase tracking-wider hidden sm:inline">({currentEvent.talentCategory})</span>
+                          <span className="text-[#C8DBF5] text-[9px] font-semibold ml-1.5 uppercase tracking-wider hidden sm:inline">({currentEvent.talentCategory})</span>
                         )}
                       </span>
                       {currentEvent.hasDeliverable && (
-                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#C6A75E]/20 border border-[#C6A75E]/40 text-[8px] font-bold text-[#FAF6F0] uppercase tracking-wider shrink-0">
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#C6A75E] animate-pulse" />
+                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#D4AF37]/20 border border-[#D4AF37]/40 text-[8px] font-bold text-[#FFFFFF] uppercase tracking-wider shrink-0">
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37] animate-pulse" />
                           Verified Deliverable
                         </span>
                       )}
@@ -473,9 +473,9 @@ export default function RosterPage() {
                     initial={{ y: 20, opacity: 0 }} 
                     animate={{ y: 0, opacity: 1 }} 
                     transition={{ delay: 0.1 }} 
-                    className="text-2xl sm:text-4xl md:text-6xl font-black tracking-tight leading-[1.05] max-w-4xl mt-1 drop-shadow-xl text-[#FAF6F0]"
+                    className="text-2xl sm:text-4xl md:text-6xl font-black tracking-tight leading-[1.05] max-w-4xl mt-1 drop-shadow-xl text-[#FFFFFF]"
                   >
-                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#E8DCC8] via-[#FAF6F0] to-[#C6A75E]">
+                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFFFFF] via-[#E8F1FC] to-[#D4AF37]">
                       {currentEvent.title}
                     </span>
                   </motion.h2>
@@ -485,7 +485,7 @@ export default function RosterPage() {
                     initial={{ y: 20, opacity: 0 }} 
                     animate={{ y: 0, opacity: 1 }} 
                     transition={{ delay: 0.15 }} 
-                    className="text-[#D8C7AE] font-normal text-xs sm:text-base md:text-lg max-w-2xl leading-relaxed mt-1 drop-shadow-md line-clamp-2 sm:line-clamp-none"
+                    className="text-[#C8DBF5] font-normal text-xs sm:text-base md:text-lg max-w-2xl leading-relaxed mt-1 drop-shadow-md line-clamp-2 sm:line-clamp-none"
                   >
                     {currentEvent.subtitle}
                   </motion.p>
@@ -516,7 +516,7 @@ export default function RosterPage() {
           
           {/* Pagination Counter & Dots */}
           <div className="absolute bottom-6 sm:bottom-8 right-4 sm:right-12 z-30 flex items-center gap-3">
-            <span className="text-[10px] sm:text-xs font-mono font-bold tracking-widest text-[#D8C7AE]">
+            <span className="text-[10px] sm:text-xs font-mono font-bold tracking-widest text-[#C8DBF5]">
               {String(eventIndex + 1).padStart(2, '0')} / {String(recentEvents.length).padStart(2, '0')}
             </span>
             <div className="flex gap-1.5 sm:gap-2">
@@ -525,7 +525,7 @@ export default function RosterPage() {
                   key={i}
                   onClick={() => setEventIndex(i)}
                   className={`h-1.5 rounded-full transition-all duration-500 cursor-pointer ${
-                    eventIndex === i ? "w-6 sm:w-8 bg-[#C6A75E] shadow-[0_0_8px_rgba(198,167,94,0.7)]" : "w-1.5 bg-[#D8C7AE]/30 hover:bg-[#D8C7AE]/60"
+                    eventIndex === i ? "w-6 sm:w-8 bg-[#D4AF37] shadow-[0_0_8px_rgba(212,175,55,0.7)]" : "w-1.5 bg-[#C8DBF5]/30 hover:bg-[#C8DBF5]/60"
                   }`}
                   aria-label={`Go to slide ${i + 1}`}
                 />
@@ -537,45 +537,45 @@ export default function RosterPage() {
         {/* =========================================
             SECTION 3: COMMAND CONSOLE & E-COMMERCE ROSTER GRID
             ========================================= */}
-        <div className="sticky top-20 sm:top-24 z-40 mx-auto w-full max-w-6xl bg-[#1F2A44]/95 backdrop-blur-2xl border border-[#C6A75E]/20 p-4 sm:p-5 rounded-[1.5rem] sm:rounded-[2.5rem] shadow-2xl mb-8 sm:mb-12">
+        <div className="sticky top-20 sm:top-24 z-40 mx-auto w-full max-w-6xl bg-[#0A1931]/95 backdrop-blur-2xl border border-[#D4AF37]/20 p-4 sm:p-5 rounded-[1.5rem] sm:rounded-[2.5rem] shadow-2xl mb-8 sm:mb-12">
           
           {/* Mobile optimized stacked search/date filters */}
           <div className="flex flex-col md:flex-row gap-3 mb-3 sm:mb-4">
              <div className="relative flex-1 group">
-                <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#D8C7AE]/60 group-focus-within:text-[#C6A75E] transition-colors" />
+                <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#C8DBF5]/60 group-focus-within:text-[#D4AF37] transition-colors" />
                 <input 
                   type="text" placeholder="Search roster..." value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full bg-white/5 border border-white/10 text-[#FAF6F0] placeholder-[#D8C7AE]/60 rounded-xl sm:rounded-2xl h-12 sm:h-14 pl-10 sm:pl-12 pr-4 text-xs sm:text-sm font-medium focus:outline-none focus:ring-1 focus:ring-[#C6A75E] focus:bg-white/10 transition-all"
+                  className="w-full bg-white/5 border border-white/10 text-[#FFFFFF] placeholder-[#C8DBF5]/60 rounded-xl sm:rounded-2xl h-12 sm:h-14 pl-10 sm:pl-12 pr-4 text-xs sm:text-sm font-medium focus:outline-none focus:ring-1 focus:ring-[#D4AF37] focus:bg-white/10 transition-all"
                 />
              </div>
              <div className="w-full md:w-[280px] shrink-0">
                 <DateTimePicker 
                   placeholder="Check availability..." onChange={(val) => setDateRange(val as DateRange)} 
-                  className="[&>button]:bg-white/5 [&>button]:border-white/10 [&>button]:text-[#FAF6F0] [&>button]:h-12 sm:[&>button]:h-14 [&>button]:rounded-xl sm:[&>button]:rounded-2xl [&_svg]:text-[#D8C7AE] hover:[&_svg]:text-[#FAF6F0] [&_svg]:transition-colors"
+                  className="[&>button]:bg-white/5 [&>button]:border-white/10 [&>button]:text-[#FFFFFF] [&>button]:h-12 sm:[&>button]:h-14 [&>button]:rounded-xl sm:[&>button]:rounded-2xl [&_svg]:text-[#C8DBF5] hover:[&_svg]:text-[#FFFFFF] [&_svg]:transition-colors"
                 />
              </div>
           </div>
 
           <div className="relative w-full rounded-xl sm:rounded-2xl overflow-hidden bg-white/5 border border-white/5">
-            <button onClick={() => scrollCategories('left')} className="absolute left-0 top-0 bottom-0 w-11 sm:w-12 z-10 flex items-center justify-center bg-gradient-to-r from-[#1F2A44] to-transparent text-[#D8C7AE]/70 hover:text-[#FAF6F0]" aria-label="Scroll categories left"><ChevronLeft size={18}/></button>
+            <button onClick={() => scrollCategories('left')} className="absolute left-0 top-0 bottom-0 w-11 sm:w-12 z-10 flex items-center justify-center bg-gradient-to-r from-[#0A1931] to-transparent text-[#C8DBF5]/70 hover:text-[#FFFFFF]" aria-label="Scroll categories left"><ChevronLeft size={18}/></button>
             <div ref={scrollRef} className="flex overflow-x-auto no-scrollbar gap-2 items-center w-full px-12 py-2.5 sm:py-3 overscroll-x-contain" style={{ WebkitOverflowScrolling: "touch" }}>
               {categories.map((category) => (
                 <button key={category} onClick={() => setActiveCategory(category)}
                   className={`px-4 py-2 sm:px-5 sm:py-2.5 min-h-[44px] flex items-center justify-center rounded-full text-[9px] sm:text-[10px] font-black uppercase tracking-widest transition-all shrink-0 border ${
-                    activeCategory === category ? "bg-[#C6A75E] text-[#1F2A44] font-black border-[#C6A75E] shadow-[0_0_20px_rgba(198,167,94,0.4)]" : "bg-transparent text-[#E8DCC8]/70 border-transparent hover:text-[#FAF6F0] hover:bg-white/5"
+                    activeCategory === category ? "bg-[#D4AF37] text-[#0A1931] font-black border-[#D4AF37] shadow-[0_0_20px_rgba(212,175,55,0.4)]" : "bg-transparent text-[#E8F1FC]/70 border-transparent hover:text-[#FFFFFF] hover:bg-white/5"
                   }`}>{category}</button>
               ))}
             </div>
-            <button onClick={() => scrollCategories('right')} className="absolute right-0 top-0 bottom-0 w-11 sm:w-12 z-10 flex items-center justify-center bg-gradient-to-l from-[#1F2A44] to-transparent text-[#D8C7AE]/70 hover:text-[#FAF6F0]" aria-label="Scroll categories right"><ChevronRight size={18}/></button>
+            <button onClick={() => scrollCategories('right')} className="absolute right-0 top-0 bottom-0 w-11 sm:w-12 z-10 flex items-center justify-center bg-gradient-to-l from-[#0A1931] to-transparent text-[#C8DBF5]/70 hover:text-[#FFFFFF]" aria-label="Scroll categories right"><ChevronRight size={18}/></button>
           </div>
         </div>
 
         <div ref={rosterGridRef} className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 sm:mb-8 mt-4 px-1 sm:px-2 relative z-20 scroll-mt-32">
           <div className="flex items-center gap-2 sm:gap-3 flex-wrap">
             <Users className="w-5 h-5 sm:w-6 sm:h-6 text-midnight/40 hidden sm:block" />
-            <h2 className="text-2xl sm:text-4xl font-black text-[#1F2A44] tracking-tight uppercase">
-              <span className="bg-gradient-to-r from-[#1F2A44] via-[#2E3F66] to-[#C6A75E] bg-clip-text text-transparent">{activeCategory === "OVERALL" ? "All Talents" : activeCategory}</span>
+            <h2 className="text-2xl sm:text-4xl font-black text-[#0A1931] tracking-tight uppercase">
+              <span className="bg-gradient-to-r from-[#0A1931] via-[#0F52BA] to-[#D4AF37] bg-clip-text text-transparent">{activeCategory === "OVERALL" ? "All Talents" : activeCategory}</span>
             </h2>
             <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-midnight/5 text-midnight/70">
               {sortedTalents.length} available
@@ -599,7 +599,7 @@ export default function RosterPage() {
           </div>
 
           <div ref={sortDropdownRef} className="relative w-full sm:w-auto">
-            <button onClick={() => setIsSortOpen(!isSortOpen)} className="w-full sm:w-auto flex justify-between items-center gap-2 px-4 py-2.5 sm:px-5 sm:py-3 rounded-xl sm:rounded-2xl border border-[#D8C7AE] bg-[#FAF6F0] shadow-sm text-[10px] sm:text-xs font-black uppercase tracking-widest text-[#1F2A44] hover:bg-[#E8DCC8] transition-all">
+            <button onClick={() => setIsSortOpen(!isSortOpen)} className="w-full sm:w-auto flex justify-between items-center gap-2 px-4 py-2.5 sm:px-5 sm:py-3 rounded-xl sm:rounded-2xl border border-[#C8DBF5]/60 bg-[#FFFFFF] shadow-sm text-[10px] sm:text-xs font-black uppercase tracking-widest text-[#0A1931] hover:bg-[#E8F1FC] transition-all">
               <div className="flex items-center gap-2">
                 <SlidersHorizontal size={14} />
                 <span>Sort: {sortOptions.find(o => o.value === sortBy)?.label}</span>
@@ -608,9 +608,9 @@ export default function RosterPage() {
             </button>
             <AnimatePresence>
               {isSortOpen && (
-                <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 10 }} className="absolute right-0 sm:right-0 left-0 sm:left-auto mt-2 w-full sm:w-56 bg-[#1F2A44] text-[#FAF6F0] rounded-xl sm:rounded-2xl p-2 shadow-2xl z-50 border border-[#C6A75E]/30 overflow-hidden">
+                <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 10 }} className="absolute right-0 sm:right-0 left-0 sm:left-auto mt-2 w-full sm:w-56 bg-[#0A1931] text-[#FFFFFF] rounded-xl sm:rounded-2xl p-2 shadow-2xl z-50 border border-[#D4AF37]/30 overflow-hidden">
                   {sortOptions.map((opt) => (
-                    <button key={opt.value} onClick={() => { setSortBy(opt.value); setIsSortOpen(false); }} className={`w-full text-left px-4 py-3 rounded-lg sm:rounded-xl text-xs font-bold transition-all ${sortBy === opt.value ? "bg-[#C6A75E] text-[#1F2A44] font-black" : "hover:bg-white/10 text-[#E8DCC8]/70 hover:text-[#FAF6F0]"}`}>
+                    <button key={opt.value} onClick={() => { setSortBy(opt.value); setIsSortOpen(false); }} className={`w-full text-left px-4 py-3 rounded-lg sm:rounded-xl text-xs font-bold transition-all ${sortBy === opt.value ? "bg-[#D4AF37] text-[#0A1931] font-black" : "hover:bg-white/10 text-[#E8F1FC]/70 hover:text-[#FFFFFF]"}`}>
                       {opt.label}
                     </button>
                   ))}
@@ -637,7 +637,7 @@ export default function RosterPage() {
             ))}
           </div>
         ) : sortedTalents.length === 0 ? (
-          <div className="py-20 text-center bg-[#F4EFE6] rounded-[2rem] border border-black/5 p-8 flex flex-col items-center justify-center my-6 relative z-10">
+          <div className="py-20 text-center bg-white rounded-[2rem] border border-[#C8DBF5]/60 shadow-[0_10px_30px_rgba(10,25,49,0.05)] p-8 flex flex-col items-center justify-center my-6 relative z-10">
             <CalendarDays className="w-12 h-12 text-midnight/30 mb-3" />
             <h3 className="text-lg font-black text-midnight">No Talents Available</h3>
             <p className="text-sm text-carbon max-w-md mt-1 mb-4">

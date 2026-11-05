@@ -38,7 +38,7 @@ export default function NotFound() {
       />
       <div 
         aria-hidden="true" 
-        className="pointer-events-none absolute -bottom-40 left-1/2 -translate-x-1/2 w-[30rem] h-[30rem] bg-gradient-to-t from-[#D8C7AE]/20 via-[#FAF6F0]/10 to-transparent rounded-full blur-3xl opacity-60 dark:opacity-30" 
+        className="pointer-events-none absolute -bottom-40 left-1/2 -translate-x-1/2 w-[30rem] h-[30rem] bg-gradient-to-t from-[#C8DBF5]/20 via-[#FFFFFF]/10 to-transparent rounded-full blur-3xl opacity-60 dark:opacity-30" 
       />
 
       <div className="relative z-10 max-w-xl w-full text-center flex flex-col items-center">
@@ -49,9 +49,9 @@ export default function NotFound() {
           transition={{ duration: 0.5, ease: "easeOut" }}
           className="relative inline-flex items-center justify-center mb-6"
         >
-          <div className="absolute inset-0 bg-gradient-to-tr from-brand/20 to-[#F3EBD8]/20 rounded-3xl blur-xl animate-pulse" />
+          <div className="absolute inset-0 bg-gradient-to-tr from-brand/20 to-[#FDF8E7]/20 rounded-3xl blur-xl animate-pulse" />
           <div className="relative p-5 rounded-3xl bg-white/80 dark:bg-white/[0.04] border border-black/10 dark:border-white/10 shadow-2xl backdrop-blur-xl">
-            <span className="text-4xl sm:text-5xl font-black tracking-tighter bg-gradient-to-br from-[#1F2A44] via-[#2E3F66] to-[#C6A75E] dark:from-white dark:via-neutral-200 dark:to-brand bg-clip-text text-transparent">
+            <span className="text-4xl sm:text-5xl font-black tracking-tighter bg-gradient-to-br from-[#0A1931] via-[#0F52BA] to-[#D4AF37] dark:from-white dark:via-neutral-200 dark:to-brand bg-clip-text text-transparent">
               404
             </span>
           </div>
@@ -141,7 +141,7 @@ export default function NotFound() {
             href="/partners"
             className="min-h-[48px] p-3.5 rounded-2xl bg-white dark:bg-white/[0.04] border border-black/10 dark:border-white/10 hover:border-brand-border hover:bg-black/[0.02] dark:hover:bg-white/[0.08] transition-all flex items-center justify-center sm:justify-start gap-2.5 group shadow-sm text-left"
           >
-            <div className="w-8 h-8 rounded-xl bg-slate-100 text-charcoal flex items-center justify-center shrink-0">
+            <div className="w-8 h-8 rounded-xl bg-[#E8F1FC] text-charcoal flex items-center justify-center shrink-0">
               <Building2 className="w-4 h-4 group-hover:scale-110 transition-transform" />
             </div>
             <div className="min-w-0">

@@ -42,7 +42,7 @@ export function FilterSortBar({
   sortDir = "asc",
   onSortChange,
   accentClass = "focus:ring-brand/10 focus:border-brand",
-  activeTabClass = "bg-blue-50 text-blue-700 border-blue-200 shadow-sm",
+  activeTabClass = "bg-[#E8F1FC] text-[#0F52BA] border-[#93B8EF]/60 shadow-sm",
 }: Props) {
   const [sortOpen, setSortOpen] = useState(false);
   const dropRef = useRef<HTMLDivElement>(null);

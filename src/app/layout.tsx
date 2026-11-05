@@ -19,20 +19,18 @@ const fontHeading = Plus_Jakarta_Sans({
   subsets: ["latin"],
   variable: "--font-heading",
   display: "swap",
-  weight: ["500", "600", "700", "800"],
 });
 
 const fontBody = Inter({
   subsets: ["latin"],
   variable: "--font-body",
   display: "swap",
-  weight: ["400", "500", "600", "700"],
 });
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#F4EFE6" },
-    { media: "(prefers-color-scheme: dark)", color: "#1F2A44" },
+    { media: "(prefers-color-scheme: light)", color: "#F0F5FC" },
+    { media: "(prefers-color-scheme: dark)", color: "#0A1931" },
   ],
   width: "device-width",
   initialScale: 1,

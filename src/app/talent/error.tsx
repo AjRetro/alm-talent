@@ -26,7 +26,7 @@ export default function TalentError({
             <Sparkles className="w-7 h-7" />
           </div>
 
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 border border-border text-[9px] font-bold uppercase tracking-widest text-charcoal-muted mb-2">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E8F1FC] border border-border text-[9px] font-bold uppercase tracking-widest text-charcoal-muted mb-2">
             <span>Talent Studio Guard</span>
           </div>
 
@@ -39,7 +39,7 @@ export default function TalentError({
           </p>
 
           {error.digest && (
-            <div className="mb-6 px-3 py-1.5 rounded-lg bg-slate-100 text-[10px] font-mono text-charcoal-muted border border-border">
+            <div className="mb-6 px-3 py-1.5 rounded-lg bg-[#E8F1FC] text-[10px] font-mono text-charcoal-muted border border-border">
               Ref: {error.digest}
             </div>
           )}
@@ -55,7 +55,7 @@ export default function TalentError({
 
             <Link
               href="/talent/dashboard"
-              className="w-full sm:flex-1 py-3 px-4 rounded-xl bg-slate-100 hover:bg-slate-200/60 text-charcoal font-bold uppercase tracking-widest text-[10px] border border-border transition-all flex items-center justify-center gap-2"
+              className="w-full sm:flex-1 py-3 px-4 rounded-xl bg-[#E8F1FC] hover:bg-[#D8E6F8]/60 text-charcoal font-bold uppercase tracking-widest text-[10px] border border-border transition-all flex items-center justify-center gap-2"
             >
               <Home size={13} />
               <span>Studio Home</span>

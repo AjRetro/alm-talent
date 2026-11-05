@@ -17,16 +17,16 @@ import { uploadSingleImage } from "@/lib/upload-engine";
 import { toast } from "sonner";
 
 const STATUS_CONFIG: Record<string, { label: string; color: string; bg: string; icon: any }> = {
-  SUBMITTED:    { label: "Submitted",    color: "text-charcoal", bg: "bg-slate-100 border-border",  icon: Clock },
-  UNDER_REVIEW: { label: "Under Review", color: "text-blue-700", bg: "bg-blue-50 border-blue-200", icon: MessageSquare },
-  ACCEPTED:     { label: "Accepted",     color: "text-blue-700", bg: "bg-blue-50 border-blue-200", icon: BadgeCheck },
+  SUBMITTED:    { label: "Submitted",    color: "text-charcoal", bg: "bg-[#E8F1FC] border-border",  icon: Clock },
+  UNDER_REVIEW: { label: "Under Review", color: "text-[#8C6713]", bg: "bg-[#FDF8E7] border-[#E6C762]/70", icon: MessageSquare },
+  ACCEPTED:     { label: "Accepted",     color: "text-[#0F52BA]", bg: "bg-[#E8F1FC] border-[#93B8EF]/60", icon: BadgeCheck },
   REJECTED:     { label: "Rejected",     color: "text-danger", bg: "bg-danger-tint border-danger-border",    icon: XCircle },
 };
 
 const whatHappensNext = [
-  { icon: Clock,         title: "Proposal Under Review",      desc: "Our team will review your inquiry within 1-2 business days.", color: "text-charcoal", bg: "bg-slate-100 border-border",     step: "SUBMITTED" },
-  { icon: MessageSquare, title: "Channel Being Opened",       desc: "An admin will personally open your private conversation soon.", color: "text-blue-700", bg: "bg-blue-50 border-blue-200", step: "UNDER_REVIEW" },
-  { icon: BadgeCheck,    title: "Negotiate & Close",          desc: "Discuss details and terms directly with the ALM team here.", color: "text-blue-700", bg: "bg-blue-50 border-blue-200", step: "ACCEPTED" },
+  { icon: Clock,         title: "Proposal Under Review",      desc: "Our team will review your inquiry within 1-2 business days.", color: "text-charcoal", bg: "bg-[#E8F1FC] border-border",     step: "SUBMITTED" },
+  { icon: MessageSquare, title: "Channel Being Opened",       desc: "An admin will personally open your private conversation soon.", color: "text-[#8C6713]", bg: "bg-[#FDF8E7] border-[#E6C762]/70", step: "UNDER_REVIEW" },
+  { icon: BadgeCheck,    title: "Negotiate & Close",          desc: "Discuss details and terms directly with the ALM team here.", color: "text-[#0F52BA]", bg: "bg-[#E8F1FC] border-[#93B8EF]/60", step: "ACCEPTED" },
 ];
 
 function FileAttachment({ fileUrl, fileName, isMe }: { fileUrl: string; fileName?: string; isMe: boolean }) {
@@ -57,7 +57,7 @@ function FileAttachment({ fileUrl, fileName, isMe }: { fileUrl: string; fileName
           : "bg-white/10 border-white/20 hover:bg-white/20"
       }`}
     >
-      <div className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${isPdf ? "bg-danger-tint" : "bg-slate-100"}`}>
+      <div className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${isPdf ? "bg-danger-tint" : "bg-[#E8F1FC]"}`}>
         <FileText className={`w-3.5 h-3.5 ${isPdf ? "text-danger" : "text-charcoal"}`} />
       </div>
       <div className="min-w-0">
@@ -152,7 +152,7 @@ export default function PartnerPortalPage() {
 
   if (isLoading || status === "loading") {
     return (
-      <div className="min-h-screen bg-[#F4EFE6] flex items-center justify-center">
+      <div className="min-h-screen bg-[#F0F5FC] flex items-center justify-center">
         <div className="fixed inset-0 z-[-1]"><AnimatedBackground /></div>
         <Loader2 className="w-8 h-8 text-midnight dark:text-white animate-spin" />
       </div>
@@ -160,7 +160,7 @@ export default function PartnerPortalPage() {
   }
 
   return (
-    <div className="min-h-screen font-sans text-midnight bg-[#F4EFE6] flex flex-col relative z-0">
+    <div className="min-h-screen font-sans text-midnight bg-[#F0F5FC] flex flex-col relative z-0">
       <div className="fixed inset-0 z-[-1]"><AnimatedBackground /></div>
       <Navbar />
 
@@ -175,10 +175,10 @@ export default function PartnerPortalPage() {
                 <ArrowLeft className="w-3.5 h-3.5" /> Back
               </a>
               <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-white/20 bg-white/10 backdrop-blur-md mb-5">
-                <Handshake className="w-3.5 h-3.5 text-[#C6A75E]" />
-                <span className="text-[9px] font-black uppercase tracking-widest text-[#E8DCC8]">Partner Portal</span>
+                <Handshake className="w-3.5 h-3.5 text-[#D4AF37]" />
+                <span className="text-[9px] font-black uppercase tracking-widest text-[#E8F1FC]">Partner Portal</span>
               </div>
-              <h1 className="text-3xl sm:text-4xl font-black tracking-tighter text-[#FAF6F0] leading-tight mb-2">Your <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#E8DCC8] via-[#FAF6F0] to-[#C6A75E]">Partnership</span></h1>
+              <h1 className="text-3xl sm:text-4xl font-black tracking-tighter text-[#FFFFFF] leading-tight mb-2">Your <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFFFFF] via-[#E8F1FC] to-[#D4AF37]">Partnership</span></h1>
               <p className="text-xs text-white/50">Track your proposal and communicate directly with our team.</p>
             </div>
 
@@ -228,7 +228,7 @@ export default function PartnerPortalPage() {
                           <div className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${step.color} bg-white/5`}><Icon className="w-3.5 h-3.5" /></div>
                           <div>
                             <p className={`text-[9px] font-black ${step.color}`}>{step.title}</p>
-                            <p className="text-[10px] text-[#D8C7AE] leading-relaxed mt-0.5">{step.desc}</p>
+                            <p className="text-[10px] text-[#C8DBF5] leading-relaxed mt-0.5">{step.desc}</p>
                           </div>
                         </div>
                       );
@@ -250,9 +250,9 @@ export default function PartnerPortalPage() {
                 <p className="text-sm text-white/40 max-w-xs leading-relaxed">
                   Once our team reviews your proposal, we will open a private communication channel here so you can talk directly with the ALM team.
                 </p>
-                <div className="flex items-center gap-2 px-4 py-2 bg-[#C6A75E]/20 border border-[#C6A75E]/40 rounded-full mt-2">
-                  <Clock className="w-3.5 h-3.5 text-[#C6A75E]" />
-                  <span className="text-[10px] font-black uppercase tracking-widest text-[#FAF6F0]">Awaiting Review</span>
+                <div className="flex items-center gap-2 px-4 py-2 bg-[#D4AF37]/20 border border-[#D4AF37]/40 rounded-full mt-2">
+                  <Clock className="w-3.5 h-3.5 text-[#D4AF37]" />
+                  <span className="text-[10px] font-black uppercase tracking-widest text-[#FFFFFF]">Awaiting Review</span>
                 </div>
               </div>
             ) : (
@@ -307,7 +307,7 @@ export default function PartnerPortalPage() {
                       exit={{ opacity: 0, y: 8 }}
                       className="mx-4 sm:mx-6 mb-2 flex items-center gap-3 p-3 bg-white/10 rounded-2xl border border-white/20"
                     >
-                      <div className="w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center shrink-0">
+                      <div className="w-8 h-8 rounded-lg bg-[#E8F1FC] flex items-center justify-center shrink-0">
                         {/\.(jpg|jpeg|png|gif|webp)$/i.test(pendingFile.url) 
                           ? <ImageIcon className="w-4 h-4 text-charcoal" />
                           : <FileText className="w-4 h-4 text-charcoal" />

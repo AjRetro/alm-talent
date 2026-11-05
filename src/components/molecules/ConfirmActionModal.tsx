@@ -76,9 +76,9 @@ export function ConfirmActionModal({
       confirmBtn: "bg-danger hover:bg-red-600 text-white shadow-lg shadow-red-500/25 border-transparent",
     },
     warning: {
-      iconBg: "bg-slate-100 text-slate-800 border-border dark:bg-slate-800/80 dark:text-slate-200 dark:border-slate-700",
+      iconBg: "bg-[#E8F1FC] text-[#0A1931] border-border dark:bg-[#0A1931] dark:text-[#E8F1FC] dark:border-[#1E3A5F]",
       defaultIcon: <AlertCircle className="w-5 h-5" />,
-      confirmBtn: "bg-slate-900 hover:bg-slate-800 text-white shadow-lg shadow-slate-900/25 border-transparent",
+      confirmBtn: "bg-[#0A1931] hover:bg-[#0F52BA] text-white shadow-lg shadow-[#0A1931]/25 border-transparent",
     },
     info: {
       iconBg: "bg-blue-50 text-blue-600 border-blue-200 dark:bg-blue-950/40 dark:text-blue-400 dark:border-blue-900/50",
@@ -121,7 +121,7 @@ export function ConfirmActionModal({
             <button
               onClick={busy ? undefined : onClose}
               disabled={busy}
-              className="absolute top-5 right-5 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200/60 text-charcoal flex items-center justify-center transition-colors disabled:opacity-40"
+              className="absolute top-5 right-5 w-8 h-8 rounded-full bg-[#E8F1FC] hover:bg-[#D8E6F8]/60 text-charcoal flex items-center justify-center transition-colors disabled:opacity-40"
               aria-label="Close dialog"
             >
               <X className="w-4 h-4" />
@@ -158,7 +158,7 @@ export function ConfirmActionModal({
                 type="button"
                 onClick={onClose}
                 disabled={busy}
-                className="w-full min-h-[44px] py-3 px-4 rounded-xl text-[10px] font-bold uppercase tracking-widest text-charcoal-muted hover:text-charcoal bg-slate-100 hover:bg-slate-200/60 border border-border transition-all flex items-center justify-center disabled:opacity-50 active:scale-98"
+                className="w-full min-h-[44px] py-3 px-4 rounded-xl text-[10px] font-bold uppercase tracking-widest text-charcoal-muted hover:text-charcoal bg-[#E8F1FC] hover:bg-[#D8E6F8]/60 border border-border transition-all flex items-center justify-center disabled:opacity-50 active:scale-98"
               >
                 {cancelLabel}
               </button>

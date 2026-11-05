@@ -23,12 +23,12 @@ const Sidebar = ({ pathname, isCEO, isFinance, isComms, setIsSettingsOpen, onLog
   
     <>
       <div className="p-8 flex items-center gap-4 shrink-0 border-b border-white/5">
-        <div className="w-12 h-12 bg-[#1F2A44] border border-[#C6A75E]/40 rounded-[1.2rem] flex items-center justify-center text-[#C6A75E] shadow-lg shadow-black/20 shrink-0">
+        <div className="w-12 h-12 bg-[#0A1931] border border-[#D4AF37]/40 rounded-[1.2rem] flex items-center justify-center text-[#D4AF37] shadow-lg shadow-black/20 shrink-0">
           <Command className="w-6 h-6" />
         </div>
         <div>
-          <span className="text-xl font-black tracking-widest uppercase leading-none block text-[#FAF6F0]">ALM</span>
-          <span className="text-[9px] font-bold text-[#C6A75E] tracking-[0.2em] uppercase block mt-1">Command Center</span>
+          <span className="text-xl font-black tracking-widest uppercase leading-none block text-[#FFFFFF]">ALM</span>
+          <span className="text-[9px] font-bold text-[#D4AF37] tracking-[0.2em] uppercase block mt-1">Command Center</span>
         </div>
       </div>
 
@@ -36,7 +36,7 @@ const Sidebar = ({ pathname, isCEO, isFinance, isComms, setIsSettingsOpen, onLog
         
         {/* OPERATIONS CATEGORY */}
         <div className="space-y-2">
-          <p className="text-[9px] font-black uppercase tracking-widest text-[#C6A75E] px-4 mb-4">Operations</p>
+          <p className="text-[9px] font-black uppercase tracking-widest text-[#D4AF37] px-4 mb-4">Operations</p>
           <SidebarItem href="/admin/dashboard" icon={<LayoutDashboard size={16} />} label="Overview" active={pathname === "/admin/dashboard"} />
           <SidebarItem href="/admin/events" icon={<Calendar size={16} />} label="Master Calendar" active={pathname.includes("/admin/events")} />
           <SidebarItem href="/admin/talents" icon={<Users size={16} />} label="Talent Rosters" active={pathname.includes("/admin/talents")} />
@@ -46,7 +46,7 @@ const Sidebar = ({ pathname, isCEO, isFinance, isComms, setIsSettingsOpen, onLog
         {/* COMMUNICATIONS CATEGORY */}
         {(isCEO || isComms) && (
           <div className="space-y-2 pt-2">
-            <p className="text-[9px] font-black uppercase tracking-widest text-[#C6A75E] px-4 mb-4">Communications</p>
+            <p className="text-[9px] font-black uppercase tracking-widest text-[#D4AF37] px-4 mb-4">Communications</p>
             <SidebarItem href="/admin/communications" icon={<MessageSquare size={16} />} label="Partner & Roster Hub" active={pathname.includes("/admin/communications")} />
             <SidebarItem href="/admin/reports" icon={<FileCheck size={16} />} label="Report Reviewer" active={pathname.includes("/admin/reports")} />
             <SidebarItem href="/admin/leaderboard" icon={<Trophy size={16} />} label="Leaderboard Engine" active={pathname.includes("/admin/leaderboard")} />
@@ -56,7 +56,7 @@ const Sidebar = ({ pathname, isCEO, isFinance, isComms, setIsSettingsOpen, onLog
         {/* FINANCIALS CATEGORY */}
         {(isCEO || isFinance) && (
           <div className="space-y-2 pt-2">
-            <p className="text-[9px] font-black uppercase tracking-widest text-[#C6A75E] px-4 mb-4">Financials</p>
+            <p className="text-[9px] font-black uppercase tracking-widest text-[#D4AF37] px-4 mb-4">Financials</p>
             <SidebarItem href="/admin/finance" icon={<Wallet size={16} />} label="Escrow & Ledgers" active={pathname.includes("/admin/finance")} />
           </div>
         )}
@@ -64,7 +64,7 @@ const Sidebar = ({ pathname, isCEO, isFinance, isComms, setIsSettingsOpen, onLog
         {/* EXECUTIVE CATEGORY */}
         {isCEO && (
           <div className="space-y-2 pt-2 border-t border-white/5 mt-4">
-            <p className="text-[9px] font-black uppercase tracking-widest text-[#C6A75E] px-4 mb-4 flex items-center gap-1.5 mt-4">
+            <p className="text-[9px] font-black uppercase tracking-widest text-[#D4AF37] px-4 mb-4 flex items-center gap-1.5 mt-4">
               <Shield size={10} /> System Administration
             </p>
             <SidebarItem href="/admin/staff" icon={<Shield size={16} />} label="Staff & Access" active={pathname.includes("/admin/staff")} />
@@ -78,19 +78,19 @@ const Sidebar = ({ pathname, isCEO, isFinance, isComms, setIsSettingsOpen, onLog
           className="p-3.5 sm:p-4 bg-white/5 rounded-2xl border border-white/10 backdrop-blur-xl mb-3 sm:mb-4 flex items-center justify-between group cursor-pointer hover:bg-white/10 transition-colors"
         >
           <div className="flex items-center gap-3.5 overflow-hidden">
-            <div className="w-10 h-10 rounded-full bg-[#1F2A44] border border-[#C6A75E]/40 flex items-center justify-center text-[#C6A75E] font-bold shadow-md group-hover:scale-105 transition-transform shrink-0">
+            <div className="w-10 h-10 rounded-full bg-[#0A1931] border border-[#D4AF37]/40 flex items-center justify-center text-[#D4AF37] font-bold shadow-md group-hover:scale-105 transition-transform shrink-0">
               {session?.user?.name?.charAt(0) || "A"}
             </div>
             <div className="overflow-hidden">
-              <p className="text-xs font-bold text-[#FAF6F0] truncate">{displayName || session?.user?.name || "Admin User"}</p>
-              <p className="text-[9px] font-bold uppercase tracking-widest text-[#C6A75E] mt-0.5">{roleDisplay}</p>
+              <p className="text-xs font-bold text-[#FFFFFF] truncate">{displayName || session?.user?.name || "Admin User"}</p>
+              <p className="text-[9px] font-bold uppercase tracking-widest text-[#D4AF37] mt-0.5">{roleDisplay}</p>
             </div>
           </div>
-          <Settings className="w-4 h-4 text-[#D8C7AE]/60 group-hover:text-[#FAF6F0] transition-colors" />
+          <Settings className="w-4 h-4 text-[#C8DBF5]/60 group-hover:text-[#FFFFFF] transition-colors" />
         </div>
         <button 
           onClick={onLogoutClick}
-          className="w-full flex items-center justify-center gap-2 py-3.5 sm:py-4 min-h-[44px] rounded-xl text-[10px] font-black uppercase tracking-widest text-[#E8DCC8]/70 hover:text-danger hover:bg-danger-tint transition-colors border border-transparent hover:border-danger-border active:scale-98"
+          className="w-full flex items-center justify-center gap-2 py-3.5 sm:py-4 min-h-[44px] rounded-xl text-[10px] font-black uppercase tracking-widest text-[#E8F1FC]/70 hover:text-danger hover:bg-danger-tint transition-colors border border-transparent hover:border-danger-border active:scale-98"
         >
           <LogOut size={14} /> Secure Logout
         </button>
@@ -266,7 +266,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     <div className="min-h-screen bg-background flex relative z-10 font-sans overflow-hidden">
       <div className="fixed inset-0 z-0 pointer-events-none opacity-60">
         <motion.div animate={{ x: [0, 50, 0], y: [0, 30, 0] }} transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }} className="absolute top-[-10%] right-[-5%] w-[600px] h-[600px] bg-brand/5 rounded-full blur-[120px]" />
-        <motion.div animate={{ x: [0, -50, 0], y: [0, -30, 0] }} transition={{ duration: 20, repeat: Infinity, ease: "easeInOut" }} className="absolute bottom-[-10%] left-[-5%] w-[500px] h-[500px] bg-slate-50 rounded-full blur-[120px]" />
+        <motion.div animate={{ x: [0, -50, 0], y: [0, -30, 0] }} transition={{ duration: 20, repeat: Infinity, ease: "easeInOut" }} className="absolute bottom-[-10%] left-[-5%] w-[500px] h-[500px] bg-[#F0F5FC] rounded-full blur-[120px]" />
       </div>
 
       <aside className="hidden lg:flex flex-col w-[280px] bg-midnight/95 backdrop-blur-3xl text-white fixed h-[calc(100vh-32px)] top-4 left-4 z-20 rounded-[1.5rem] sm:rounded-[2rem] shadow-[0_20px_40px_rgba(0,0,0,0.2)] border border-white/10 overflow-hidden">
@@ -411,7 +411,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                             <div className="flex items-start justify-between mb-1">
                               <h4 className="text-xs font-black text-midnight dark:text-white">{n.title}</h4>
                               <span className={`text-[8px] font-black uppercase tracking-widest px-2 py-0.5 rounded-md ${
-                                n.urgent ? 'bg-danger-tint text-danger border border-danger-border' : 'bg-slate-100 text-charcoal'
+                                n.urgent ? 'bg-danger-tint text-danger border border-danger-border' : 'bg-[#E8F1FC] text-charcoal'
                               }`}>{n.category}</span>
                             </div>
                             <p className="text-[10px] font-bold text-carbon/70 dark:text-white/50">{n.desc}</p>
@@ -526,14 +526,14 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                   <div className="grid grid-cols-2 gap-4">
                     <button 
                       onClick={() => setTheme('light')}
-                      className={`p-4 border-2 rounded-2xl flex flex-col items-center justify-center gap-3 transition-colors ${theme === 'light' ? 'border-brand bg-blue-50 text-blue-700' : 'border-transparent bg-black/5 dark:bg-white/5 text-carbon dark:text-white/60 hover:bg-black/10 dark:hover:bg-white/10'}`}
+                      className={`p-4 border-2 rounded-2xl flex flex-col items-center justify-center gap-3 transition-colors ${theme === 'light' ? 'border-[#0F52BA] bg-[#E8F1FC] text-[#0F52BA]' : 'border-transparent bg-black/5 dark:bg-white/5 text-carbon dark:text-white/60 hover:bg-black/10 dark:hover:bg-white/10'}`}
                     >
                       <Sun className="w-6 h-6" />
                       <span className="text-[10px] font-black uppercase tracking-widest">Light Mode</span>
                     </button>
                     <button 
                       onClick={() => setTheme('dark')}
-                      className={`p-4 border-2 rounded-2xl flex flex-col items-center justify-center gap-3 transition-colors ${theme === 'dark' ? 'border-brand bg-blue-50 text-blue-700 dark:bg-brand-tint/40 dark:text-brand' : 'border-transparent bg-black/5 dark:bg-white/5 text-carbon dark:text-white/60 hover:bg-black/10 dark:hover:bg-white/10'}`}
+                      className={`p-4 border-2 rounded-2xl flex flex-col items-center justify-center gap-3 transition-colors ${theme === 'dark' ? 'border-[#0F52BA] bg-[#E8F1FC] text-[#0F52BA] dark:bg-brand-tint/40 dark:text-brand' : 'border-transparent bg-black/5 dark:bg-white/5 text-carbon dark:text-white/60 hover:bg-black/10 dark:hover:bg-white/10'}`}
                     >
                       <Moon className="w-6 h-6" />
                       <span className="text-[10px] font-black uppercase tracking-widest">Dark Mode</span>
@@ -598,7 +598,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                   </p>
                 )}
                 {settingsSaved && (
-                  <p className="text-xs font-bold text-brand bg-blue-50 border border-blue-200 rounded-xl py-2.5 px-4 text-center flex items-center justify-center gap-2">
+                  <p className="text-xs font-bold text-[#0F52BA] bg-[#E8F1FC] border border-[#93B8EF]/60 rounded-xl py-2.5 px-4 text-center flex items-center justify-center gap-2">
                     <CheckCircle2 className="w-4 h-4" /> Changes saved — name updated!
                   </p>
                 )}
@@ -647,17 +647,17 @@ function formatDate() {
   return new Date().toLocaleDateString('en-US', options);
 }
 
-function SidebarItem({ href, icon, label, active, colorClass = "bg-[#C6A75E]/20 text-[#1F2A44]" }: { href: string, icon: React.ReactNode, label: string, active: boolean, colorClass?: string }) {
+function SidebarItem({ href, icon, label, active, colorClass = "bg-[#D4AF37]/20 text-[#0A1931]" }: { href: string, icon: React.ReactNode, label: string, active: boolean, colorClass?: string }) {
   return (
     <Link 
       href={href}
       className={`w-full flex items-center gap-3 px-5 py-3 rounded-2xl text-[10px] font-black uppercase tracking-widest transition-all relative overflow-hidden group ${
-        active ? "text-[#1F2A44] bg-[#FAF6F0] shadow-lg" : "text-[#E8DCC8]/70 hover:bg-white/10 hover:text-[#FAF6F0]"
+        active ? "text-[#0A1931] bg-[#FFFFFF] shadow-lg" : "text-[#E8F1FC]/70 hover:bg-white/10 hover:text-[#FFFFFF]"
       }`}
     >
-      {active && <motion.div layoutId="activeTab" className="absolute inset-0 bg-[#FAF6F0] z-0" transition={{ type: "spring", bounce: 0.2, duration: 0.6 }} />}
+      {active && <motion.div layoutId="activeTab" className="absolute inset-0 bg-[#FFFFFF] z-0" transition={{ type: "spring", bounce: 0.2, duration: 0.6 }} />}
       <span className="relative z-10 flex items-center gap-3">
-        <div className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 transition-colors ${active ? colorClass : 'bg-white/10 text-[#E8DCC8]/70 group-hover:bg-white/20 group-hover:text-[#FAF6F0]'}`}>
+        <div className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 transition-colors ${active ? colorClass : 'bg-white/10 text-[#E8F1FC]/70 group-hover:bg-white/20 group-hover:text-[#FFFFFF]'}`}>
           {icon}
         </div>
         {label}

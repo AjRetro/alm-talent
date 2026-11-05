@@ -8,31 +8,31 @@ import { Handshake, Crown, Sparkles, ArrowRight } from "lucide-react";
 
 export default function PartnershipSection() {
   const typeWriterWords = [
-    { text: "Elevate", className: "text-[#E8DCC8]" },
-    { text: "Your", className: "text-[#E8DCC8]" },
-    { text: "Brand", className: "text-[#FAF6F0]" },
-    { text: "with", className: "text-[#E8DCC8]" },
-    { text: "ALM.", className: "text-[#C6A75E]" },
+    { text: "Elevate", className: "text-[#E8F1FC]" },
+    { text: "Your", className: "text-[#E8F1FC]" },
+    { text: "Brand", className: "text-[#FFFFFF]" },
+    { text: "with", className: "text-[#E8F1FC]" },
+    { text: "ALM.", className: "text-[#D4AF37]" },
   ];
 
   return (
     <>
-      <div className="w-full bg-[#1F2A44] py-4 border-y border-white/5 overflow-hidden flex whitespace-nowrap relative z-20">
-        <div className="flex animate-marquee text-[10px] sm:text-xs font-black uppercase tracking-[0.2em] text-[#D8C7AE]">
-          <span className="mx-6 sm:mx-10">Corporate Sponsors</span><span className="mx-2 text-[#C6A75E]">✦</span>
-          <span className="mx-6 sm:mx-10">Media Broadcasters</span><span className="mx-2 text-[#C6A75E]">✦</span>
-          <span className="mx-6 sm:mx-10">Luxury Venues</span><span className="mx-2 text-[#C6A75E]">✦</span>
-          <span className="mx-6 sm:mx-10">Brand Activations</span><span className="mx-2 text-[#C6A75E]">✦</span>
+      <div className="w-full bg-[#0A1931] py-4 border-y border-white/5 overflow-hidden flex whitespace-nowrap relative z-20">
+        <div className="flex animate-marquee text-[10px] sm:text-xs font-black uppercase tracking-[0.2em] text-[#C8DBF5]">
+          <span className="mx-6 sm:mx-10">Corporate Sponsors</span><span className="mx-2 text-[#D4AF37]">✦</span>
+          <span className="mx-6 sm:mx-10">Media Broadcasters</span><span className="mx-2 text-[#D4AF37]">✦</span>
+          <span className="mx-6 sm:mx-10">Luxury Venues</span><span className="mx-2 text-[#D4AF37]">✦</span>
+          <span className="mx-6 sm:mx-10">Brand Activations</span><span className="mx-2 text-[#D4AF37]">✦</span>
         </div>
-        <div className="flex animate-marquee text-[10px] sm:text-xs font-black uppercase tracking-[0.2em] text-[#D8C7AE]" aria-hidden="true">
-          <span className="mx-6 sm:mx-10">Corporate Sponsors</span><span className="mx-2 text-[#C6A75E]">✦</span>
-          <span className="mx-6 sm:mx-10">Media Broadcasters</span><span className="mx-2 text-[#C6A75E]">✦</span>
-          <span className="mx-6 sm:mx-10">Luxury Venues</span><span className="mx-2 text-[#C6A75E]">✦</span>
-          <span className="mx-6 sm:mx-10">Brand Activations</span><span className="mx-2 text-[#C6A75E]">✦</span>
+        <div className="flex animate-marquee text-[10px] sm:text-xs font-black uppercase tracking-[0.2em] text-[#C8DBF5]" aria-hidden="true">
+          <span className="mx-6 sm:mx-10">Corporate Sponsors</span><span className="mx-2 text-[#D4AF37]">✦</span>
+          <span className="mx-6 sm:mx-10">Media Broadcasters</span><span className="mx-2 text-[#D4AF37]">✦</span>
+          <span className="mx-6 sm:mx-10">Luxury Venues</span><span className="mx-2 text-[#D4AF37]">✦</span>
+          <span className="mx-6 sm:mx-10">Brand Activations</span><span className="mx-2 text-[#D4AF37]">✦</span>
         </div>
       </div>
 
-      <section className="relative py-24 lg:py-32 overflow-hidden w-full z-10 bg-[#1F2A44]">
+      <section className="relative py-24 lg:py-32 overflow-hidden w-full z-10 bg-[#0A1931]">
         {/* Desktop glow blurs (100% Intact on Desktop) */}
         <div className="hidden md:block pointer-events-none">
           <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-white/5 rounded-full blur-[120px] translate-x-1/3 -translate-y-1/3"></div>
@@ -44,17 +44,17 @@ export default function PartnershipSection() {
         <div className="relative max-w-7xl mx-auto px-6 lg:px-12 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center z-10">
           <div className="flex flex-col items-start">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-white/10 bg-white/5 backdrop-blur-md mb-6 shadow-sm">
-              <Handshake className="w-4 h-4 text-[#C6A75E]" />
-              <span className="text-[10px] font-black uppercase tracking-widest text-[#E8DCC8]">The Ecosystem</span>
+              <Handshake className="w-4 h-4 text-[#D4AF37]" />
+              <span className="text-[10px] font-black uppercase tracking-widest text-[#E8F1FC]">The Ecosystem</span>
             </div>
 
-            <TypewriterEffectSmooth words={typeWriterWords} cursorClassName="bg-[#C6A75E]" />
+            <TypewriterEffectSmooth words={typeWriterWords} cursorClassName="bg-[#D4AF37]" />
 
-            <p className="text-[#D8C7AE] font-medium mb-10 leading-relaxed text-sm sm:text-base max-w-md">
+            <p className="text-[#C8DBF5] font-medium mb-10 leading-relaxed text-sm sm:text-base max-w-md">
               We don't just supply talent; we build ecosystems. Partner with us to co-create visionary events, secure premier talent access, and align your brand with excellence.
             </p>
             
-            <Link href="/partners" className="group inline-flex px-8 py-4 text-xs font-black uppercase tracking-widest rounded-full transition-all items-center justify-center gap-3 bg-[#C6A75E] text-[#1F2A44] hover:bg-[#B3934B] shadow-[0_0_30px_rgba(255,255,255,0.15)] hover:shadow-[0_0_50px_rgba(255,255,255,0.3)] hover:-translate-y-1">
+            <Link href="/partners" className="group inline-flex px-8 py-4 text-xs font-black uppercase tracking-widest rounded-full transition-all items-center justify-center gap-3 bg-[#D4AF37] text-[#0A1931] hover:bg-[#C5A028] shadow-[0_0_30px_rgba(255,255,255,0.15)] hover:shadow-[0_0_50px_rgba(255,255,255,0.3)] hover:-translate-y-1">
               Explore Partnerships <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </Link>
           </div>
@@ -71,9 +71,9 @@ export default function PartnershipSection() {
               className="absolute z-30 w-32 h-32 sm:w-40 sm:h-40 bg-white/10 backdrop-blur-xl rounded-full border border-white/20 flex flex-col items-center justify-center shadow-[0_0_40px_rgba(255,255,255,0.1)]"
             >
               <div className="w-12 h-12 rounded-full bg-white/20 flex items-center justify-center mb-2 shadow-inner">
-                 <Crown className="w-6 h-6 text-[#C6A75E]" />
+                 <Crown className="w-6 h-6 text-[#D4AF37]" />
               </div>
-              <span className="text-[10px] font-black uppercase tracking-widest text-[#E8DCC8]">ALM Hub</span>
+              <span className="text-[10px] font-black uppercase tracking-widest text-[#E8F1FC]">ALM Hub</span>
             </motion.div>
 
             <motion.div 
@@ -93,7 +93,7 @@ export default function PartnershipSection() {
               transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: 2 }}
               className="absolute bottom-10 left-0 sm:left-10 z-20 bg-white/5 backdrop-blur-md border border-white/10 p-4 rounded-2xl shadow-2xl flex items-center gap-3 w-48"
             >
-              <div className="w-10 h-10 rounded-full bg-[#1F2A44] border border-[#C6A75E]/30 flex shrink-0 items-center justify-center text-[#C6A75E]"><Sparkles className="w-5 h-5" /></div>
+              <div className="w-10 h-10 rounded-full bg-[#0A1931] border border-[#D4AF37]/30 flex shrink-0 items-center justify-center text-[#D4AF37]"><Sparkles className="w-5 h-5" /></div>
               <div>
                 <p className="text-[11px] font-black text-white uppercase tracking-wider">Venues</p>
                 <p className="text-[9px] uppercase tracking-widest text-white/50">Exclusive Access</p>

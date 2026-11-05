@@ -141,7 +141,7 @@ export default function LeaderboardEnginePage() {
         title="Leaderboard Engine"
         breadcrumb="Algorithm & Scoring"
         badge={
-          <span className="px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-blue-50 text-blue-700 border border-blue-200">
+          <span className="px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-[#E8F1FC] text-[#0F52BA] border border-[#93B8EF]/60">
             Live Simulation
           </span>
         }
@@ -183,7 +183,7 @@ export default function LeaderboardEnginePage() {
               <div className="bg-surface border border-border rounded-2xl p-5 mb-8 shadow-sm dark:shadow-none">
                 <p className="text-[10px] font-black uppercase tracking-widest text-brand mb-2">Live Algorithm Simulation</p>
                 <p className="font-mono text-sm sm:text-base font-bold text-midnight dark:text-white tracking-tight">
-                  Score = <span className="text-brand font-bold">(Evt × {weightEvents})</span> + <span className="text-slate-800 dark:text-slate-200 font-bold">(Rtg × {weightRating})</span>
+                  Score = <span className="text-brand font-bold">(Evt × {weightEvents})</span> + <span className="text-[#0A1931] dark:text-[#E8F1FC] font-bold">(Rtg × {weightRating})</span>
                 </p>
               </div>
 
@@ -231,7 +231,7 @@ export default function LeaderboardEnginePage() {
                       <p className="text-[10px] font-black text-midnight dark:text-white">{t.events} Evt</p>
                       <p className="text-[10px] font-bold text-brand flex items-center justify-end gap-1"><Star className="w-3 h-3 fill-current" /> {t.rating.toFixed(1)}</p>
                     </div>
-                    <div className="text-[10px] font-black text-blue-700 bg-blue-50 px-2.5 py-1.5 rounded-lg border border-blue-200 flex items-center gap-1 shadow-sm dark:shadow-none">
+                    <div className="text-[10px] font-black text-[#0F52BA] bg-[#E8F1FC] px-2.5 py-1.5 rounded-lg border border-[#93B8EF]/60 flex items-center gap-1 shadow-sm dark:shadow-none">
                       Base Data <Users className="w-3 h-3" />
                     </div>
                   </div>

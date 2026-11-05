@@ -286,7 +286,7 @@ export default function ClientAuthPage() {
 
         <div className="w-full lg:w-7/12 flex flex-col relative min-h-screen">
           {/* 1. ZERO-LAG STATIC MOBILE BACKGROUND (Optimized for Mobile Performance) */}
-          <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none lg:hidden bg-gradient-to-b from-[#F4EFE6] via-[#F4F1EA] to-[#E6E1D6] dark:from-[#1F2A44] dark:to-[#1F2A44]">
+          <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none lg:hidden bg-gradient-to-b from-[#F0F5FC] via-[#F4F1EA] to-[#C8DBF5] dark:from-[#0A1931] dark:to-[#0A1931]">
             <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(255,255,255,0.85)_0%,transparent_70%)] dark:bg-[radial-gradient(ellipse_at_top,rgba(255,255,255,0.03)_0%,transparent_70%)]" />
           </div>
 
@@ -467,7 +467,7 @@ export default function ClientAuthPage() {
                           <motion.div
                             initial={{ opacity: 0, y: -4 }}
                             animate={{ opacity: 1, y: 0 }}
-                            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-900 text-white text-[10px] font-bold tracking-wider uppercase mb-2.5 shadow-sm"
+                            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0A1931] text-white text-[10px] font-bold border border-[#D4AF37]/40 tracking-wider uppercase mb-2.5 shadow-sm"
                           >
                             <span className="w-1.5 h-1.5 rounded-full bg-brand animate-pulse" />
                             Operations Portal Sign In

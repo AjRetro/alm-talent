@@ -151,7 +151,7 @@ export default function DateTimePicker({
                   {currentView === "year" && (
                     <motion.div key="years" initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 10 }} className="grid grid-cols-3 gap-2">
                       {years.map((y) => (
-                        <button key={y} type="button" onClick={() => { setSelectedYear(y); setCurrentView("month"); }} className={cn("py-3 rounded-xl text-sm font-bold transition-all", selectedYear === y ? "bg-charcoal text-white shadow-md" : "bg-slate-100 hover:bg-slate-200/60 text-charcoal")}>
+                        <button key={y} type="button" onClick={() => { setSelectedYear(y); setCurrentView("month"); }} className={cn("py-3 rounded-xl text-sm font-bold transition-all", selectedYear === y ? "bg-charcoal text-white shadow-md" : "bg-[#E8F1FC] hover:bg-[#D8E6F8]/60 text-charcoal")}>
                           {y}
                         </button>
                       ))}
@@ -160,7 +160,7 @@ export default function DateTimePicker({
                   {currentView === "month" && (
                     <motion.div key="months" initial={{ opacity: 0, x: 10 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 10 }} className="grid grid-cols-3 gap-2 pt-2">
                       {MONTHS.map((m, idx) => (
-                        <button key={m} type="button" onClick={() => { setSelectedMonth(idx); setCurrentView("day"); }} className={cn("py-4 rounded-xl text-sm font-bold transition-all", selectedMonth === idx && date?.getFullYear() === selectedYear ? "bg-charcoal text-white shadow-md" : "bg-slate-100 hover:bg-slate-200/60 text-charcoal")}>
+                        <button key={m} type="button" onClick={() => { setSelectedMonth(idx); setCurrentView("day"); }} className={cn("py-4 rounded-xl text-sm font-bold transition-all", selectedMonth === idx && date?.getFullYear() === selectedYear ? "bg-charcoal text-white shadow-md" : "bg-[#E8F1FC] hover:bg-[#D8E6F8]/60 text-charcoal")}>
                           {m}
                         </button>
                       ))}
@@ -176,7 +176,7 @@ export default function DateTimePicker({
                             setDate(newDate); 
                             setIsOpen(false); 
                             if(onChange) onChange(newDate); 
-                          }} className={cn("aspect-square flex items-center justify-center rounded-xl text-sm font-bold transition-all", isSelected ? "bg-charcoal text-white shadow-md" : "bg-slate-100 hover:bg-slate-200/60 text-charcoal")}>
+                          }} className={cn("aspect-square flex items-center justify-center rounded-xl text-sm font-bold transition-all", isSelected ? "bg-charcoal text-white shadow-md" : "bg-[#E8F1FC] hover:bg-[#D8E6F8]/60 text-charcoal")}>
                             {d}
                           </button>
                         )
@@ -191,7 +191,7 @@ export default function DateTimePicker({
             <div className="flex flex-col min-w-[280px]">
               
               {/* Range Status Header */}
-              <div className="px-5 pt-3.5 pb-2.5 border-b border-border/60 flex items-center justify-between bg-slate-100">
+              <div className="px-5 pt-3.5 pb-2.5 border-b border-border/60 flex items-center justify-between bg-[#E8F1FC]">
                 <div>
                   <span className="text-[9px] font-bold uppercase tracking-wider text-charcoal-muted block">
                     Availability Range
@@ -208,7 +208,7 @@ export default function DateTimePicker({
                   </span>
                 </div>
                 {tempRange?.from && tempRange?.to && (
-                  <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">
+                  <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#E8F1FC] text-[#0F52BA] border border-[#93B8EF]/60">
                     {differenceInDays(tempRange.to, tempRange.from) + 1} {differenceInDays(tempRange.to, tempRange.from) === 0 ? "Day" : "Days"}
                   </span>
                 )}
@@ -226,7 +226,7 @@ export default function DateTimePicker({
               </div>
 
               {/* ACTION FOOTER */}
-              <div className="flex items-center justify-between px-4 py-3 border-t border-border/60 bg-slate-50 mt-1">
+              <div className="flex items-center justify-between px-4 py-3 border-t border-border/60 bg-[#F0F5FC] mt-1">
                 <button 
                   onClick={handleClear}
                   className="text-[10px] font-bold uppercase tracking-widest text-charcoal-muted hover:text-charcoal transition-colors px-2 py-1"

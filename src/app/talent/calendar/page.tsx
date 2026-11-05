@@ -606,7 +606,7 @@ export default function TalentCalendarPage() {
                   <span className="w-2 h-2 rounded-full bg-brand shadow-sm" /> Confirmed
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-slate-100/60 shadow-sm" /> Looking for Talent
+                  <span className="w-2 h-2 rounded-full bg-[#E8F1FC]/60 shadow-sm" /> Looking for Talent
                 </span>
               </div>
               <span className="text-[8.5px] uppercase font-black tracking-wider text-carbon/40 dark:text-white/40 sm:hidden">
@@ -691,10 +691,10 @@ export default function TalentCalendarPage() {
                         <div key={i} className={`flex items-center gap-1.5 text-[8.5px] font-bold truncate px-2 py-1 rounded-md border ${
                           isSelected ? "bg-white/20 text-midnight font-black border-transparent" :
                           evt.status === "confirmed" ? "bg-brand-tint text-brand border-brand-border" :
-                          "bg-slate-100 text-charcoal border-border"
+                          "bg-[#E8F1FC] text-charcoal border-border"
                         }`}>
                           <div className={`w-1.5 h-1.5 rounded-full shrink-0 ${
-                            isSelected ? "bg-white" : evt.status === "confirmed" ? "bg-brand" : "bg-slate-100/60"
+                            isSelected ? "bg-white" : evt.status === "confirmed" ? "bg-brand" : "bg-[#E8F1FC]/60"
                           }`} />
                           <span className="truncate">{evt.time} - {evt.title}</span>
                         </div>
@@ -814,7 +814,7 @@ export default function TalentCalendarPage() {
 
                         if (myBid?.status === "PENDING") {
                           return (
-                            <div className="mt-1 p-2 rounded-xl bg-slate-100 border border-border flex items-center gap-2 text-brand text-brand text-[10px] font-black">
+                            <div className="mt-1 p-2 rounded-xl bg-[#E8F1FC] border border-border flex items-center gap-2 text-brand text-brand text-[10px] font-black">
                               <Clock className="w-3.5 h-3.5 shrink-0" />
                               <span>Interest Registered (Pending Review)</span>
                             </div>
@@ -957,7 +957,7 @@ export default function TalentCalendarPage() {
 
                     if (myBid?.status === "PENDING") {
                       return (
-                        <div className="mt-1 p-2 rounded-xl bg-slate-100 border border-border flex items-center gap-2 text-brand text-brand text-[10px] font-black">
+                        <div className="mt-1 p-2 rounded-xl bg-[#E8F1FC] border border-border flex items-center gap-2 text-brand text-brand text-[10px] font-black">
                           <Clock className="w-3.5 h-3.5 shrink-0" />
                           <span>Interest Registered (Pending Review)</span>
                         </div>
@@ -1006,7 +1006,7 @@ export default function TalentCalendarPage() {
             <motion.div 
               initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
               onClick={() => setIsDrafting(false)}
-              className="fixed inset-0 bg-midnight/60 dark:bg-[#1F2A44]/80 backdrop-blur-md z-50 rounded-3xl"
+              className="fixed inset-0 bg-midnight/60 dark:bg-[#0A1931]/80 backdrop-blur-md z-50 rounded-3xl"
             />
             <motion.div 
               initial={{ x: "100%", opacity: 0 }} animate={{ x: 0, opacity: 1 }} exit={{ x: "100%", opacity: 0 }}
