@@ -427,7 +427,7 @@ export default function AdminTalentsPage() {
                         <Image src={talent.image} alt={talent.name} fill className="object-cover" />
                       </div>
                       <div className="min-w-0 flex-1">
-                        <p className="text-sm font-black text-midnight dark:text-white group-hover:text-brand transition-colors truncate">{talent.name}</p>
+                        <p className="text-sm font-black text-midnight dark:text-white group-hover:text-[#18181B] dark:group-hover:text-[#FFFFFF] transition-colors truncate">{talent.name}</p>
                         <p className="text-[10px] font-bold text-carbon dark:text-white/60 uppercase tracking-widest mt-0.5 truncate">{talent.email} • {talent.role}</p>
                       </div>
                     </div>

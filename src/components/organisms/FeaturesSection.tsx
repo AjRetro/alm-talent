@@ -7,19 +7,19 @@ import { ShieldCheck, Calendar, Handshake } from "lucide-react";
 export default function FeaturesSection() {
   const features = [
     {
-      icon: <ShieldCheck className="w-8 h-8 text-[#18181B]" />,
+      icon: <ShieldCheck className="w-8 h-8 text-current" />,
       title: "Vetted Professionals",
       description: "Every talent undergoes rigorous performance and professionalism assessments before joining our elite roster.",
       delay: 0.1
     },
     {
-      icon: <Calendar className="w-8 h-8 text-[#18181B]" />,
+      icon: <Calendar className="w-8 h-8 text-current" />,
       title: "Seamless Scheduling",
       description: "Submit real-time availability requests and let our system handle automated logistical coordination.",
       delay: 0.2
     },
     {
-      icon: <Handshake className="w-8 h-8 text-[#18181B]" />,
+      icon: <Handshake className="w-8 h-8 text-current" />,
       title: "Escrow Protected",
       description: "Payments are secured globally. Talents are paid strictly upon deliverable verification, ensuring peace of mind.",
       delay: 0.3

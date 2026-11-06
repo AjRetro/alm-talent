@@ -76,11 +76,11 @@ export default function HallOfFameSection() {
           className="text-center mb-12 sm:mb-16 px-6 sm:px-0"
         >
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-white/10 bg-white/5 backdrop-blur-md mb-6 shadow-lg">
-            <Trophy className="w-4 h-4 text-[#18181B] drop-shadow-[0_0_10px_rgba(24,24,27,0.30)]" />
+            <Trophy className="w-4 h-4 text-[#FFFFFF] drop-shadow-[0_0_10px_rgba(255,255,255,0.30)]" />
             <span className="text-[10px] font-black uppercase tracking-widest text-[#F4F4F5]">The Apex Tier</span>
           </div>
-          <h2 className="text-4xl sm:text-5xl lg:text-7xl font-black tracking-tighter leading-none mb-6 uppercase text-[#FFFFFF] drop-shadow-[0_0_40px_rgba(24,24,27,0.12)]">
-            Hall of <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFFFFF] via-[#F4F4F5] to-[#18181B]">Fame.</span>
+          <h2 className="text-4xl sm:text-5xl lg:text-7xl font-black tracking-tighter leading-none mb-6 uppercase text-[#FFFFFF] drop-shadow-[0_0_40px_rgba(255,255,255,0.12)]">
+            Hall of <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFFFFF] via-[#F4F4F5] to-[#A1A1AA]">Fame.</span>
           </h2>
           <p className="text-[#E4E4E7] max-w-xl mx-auto font-medium text-sm sm:text-base">
             The definitive ranking of our most requested, highest-rated, and flawlessly executed event professionals.
@@ -96,7 +96,7 @@ export default function HallOfFameSection() {
                 onClick={() => setActiveCategory(cat)}
                 className={`px-4 sm:px-6 py-2.5 text-[10px] sm:text-xs font-black uppercase tracking-widest rounded-full transition-all duration-300 shrink-0 snap-center min-h-[40px] ${
                   activeCategory === cat 
-                    ? "bg-[#18181B] text-[#18181B] shadow-[0_0_20px_rgba(24,24,27,0.22)] scale-105 ring-2 ring-[#18181B]/50" 
+                    ? "bg-[#FFFFFF] text-[#18181B] font-black shadow-lg scale-105" 
                     : "bg-white/5 text-[#F4F4F5]/70 hover:bg-white/10 hover:text-[#FFFFFF] border border-white/5"
                 }`}
               >
@@ -147,8 +147,8 @@ export default function HallOfFameSection() {
             className="max-w-4xl mx-auto space-y-3 mt-4 px-6 sm:px-0"
           >
             <div className="flex items-center gap-2 mb-6 border-b border-white/10 pb-4">
-              <Award className="w-4 h-4 text-[#18181B]" />
-              <h3 className="text-xs font-black text-[#18181B] uppercase tracking-[0.2em]">Elite Performers</h3>
+              <Award className="w-4 h-4 text-[#FFFFFF]" />
+              <h3 className="text-xs font-black text-[#FFFFFF] uppercase tracking-[0.2em]">Elite Performers</h3>
             </div>
             
             {runnersUp.map((talent, idx) => {
@@ -173,16 +173,16 @@ export default function HallOfFameSection() {
                       </div>
                       
                       <div className="flex-1 min-w-0">
-                        <h4 className="text-sm sm:text-lg font-black text-[#FFFFFF] group-hover:text-[#18181B] transition-colors truncate max-w-[140px] sm:max-w-full">{talent.name}</h4>
+                        <h4 className="text-sm sm:text-lg font-black text-[#FFFFFF] group-hover:text-[#FFFFFF] transition-colors truncate max-w-[140px] sm:max-w-full">{talent.name}</h4>
                         <p className={`text-[8px] sm:text-[10px] uppercase tracking-widest mt-0.5 ${talent.text}`}>{talent.category}</p>
                       </div>
                       
                       <div className="hidden sm:block text-right pr-4 sm:pr-8">
-                        <p className="text-lg sm:text-xl font-mono font-black text-[#FFFFFF] group-hover:text-[#18181B] transition-colors">{talent.score.toLocaleString()}</p>
+                        <p className="text-lg sm:text-xl font-mono font-black text-[#FFFFFF] group-hover:text-[#FFFFFF] transition-colors">{talent.score.toLocaleString()}</p>
                         <p className="text-[9px] uppercase tracking-widest text-[#E4E4E7]/60">Power Score</p>
                       </div>
                       
-                      <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-white/5 flex shrink-0 items-center justify-center text-[#F4F4F5] group-hover:bg-[#18181B] group-hover:text-[#18181B] transition-all shadow-sm">
+                      <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-white/5 flex shrink-0 items-center justify-center text-[#F4F4F5] group-hover:bg-[#FFFFFF] group-hover:text-[#18181B] transition-all shadow-sm">
                         <ArrowRight className="w-3 h-3 sm:w-4 sm:h-4 transform group-hover:translate-x-0.5 transition-transform" />
                       </div>
 
@@ -220,13 +220,13 @@ function PodiumCard({ talent, rank, themeColor, borderColor, isCenter = false, d
           
           <div className={`absolute ${badgeSize} bg-midnight border-2 ${borderColor} rounded-full flex items-center justify-center shadow-[0_0_30px_rgba(0,0,0,0.5)] z-50 transition-transform duration-500 group-hover:scale-110 group-hover:rotate-3`}>
             {rank === 1 ? (
-              <Crown className={`${iconSize} text-[#18181B] fill-[#18181B] drop-shadow-[0_0_8px_rgba(24,24,27,0.30)]`} />
+              <Crown className={`${iconSize} text-[#FFFFFF] fill-[#FFFFFF] drop-shadow-[0_0_12px_rgba(255,255,255,0.40)]`} />
             ) : (
               <span className={`font-black ${iconSize} drop-shadow-md ${themeColor}`}>#{rank}</span>
             )}
           </div>
 
-          {rank === 1 && <div className="absolute -top-10 w-32 h-32 bg-[#18181B]/20 rounded-full blur-[40px] pointer-events-none animate-pulse"></div>}
+          {rank === 1 && <div className="absolute -top-10 w-32 h-32 bg-white/10 rounded-full blur-[40px] pointer-events-none animate-pulse"></div>}
           
           <div className={`relative ${avatarSize} rounded-full ${marginTop} mb-4 md:mb-6 overflow-hidden border-4 ${borderColor} z-20 transition-transform duration-500 group-hover:scale-110 shrink-0 shadow-xl`}>
             {talent.image ? (
@@ -236,7 +236,7 @@ function PodiumCard({ talent, rank, themeColor, borderColor, isCenter = false, d
             )}
           </div>
           
-          <h3 className={`${nameSize} font-black tracking-tight text-[#FFFFFF] mb-1.5 z-20 text-center drop-shadow-sm group-hover:text-[#18181B] transition-all truncate max-w-full px-2`}>{talent.name}</h3>
+          <h3 className={`${nameSize} font-black tracking-tight text-[#FFFFFF] mb-1.5 z-20 text-center drop-shadow-sm group-hover:text-[#FFFFFF] transition-all truncate max-w-full px-2`}>{talent.name}</h3>
           <p className="text-[9px] md:text-[10px] uppercase tracking-[0.2em] text-[#E4E4E7] z-20 text-center mb-6 md:mb-8 truncate max-w-full">{talent.category}</p>
           
           <div className="w-full pt-4 md:pt-5 border-t border-white/10 z-20 flex justify-between items-end mt-auto group-hover:border-white/20 transition-colors">
@@ -245,7 +245,7 @@ function PodiumCard({ talent, rank, themeColor, borderColor, isCenter = false, d
               <p className={`font-mono text-lg md:text-2xl font-black drop-shadow-sm ${themeColor}`}>{talent.score.toLocaleString()}</p>
             </div>
             <div className="flex items-center gap-1.5 bg-white/10 px-2 md:px-3 py-1 md:py-1.5 rounded-full shrink-0">
-              <Star className="w-3 h-3 md:w-3.5 md:h-3.5 text-[#18181B] fill-[#18181B]" />
+              <Star className="w-3 h-3 md:w-3.5 md:h-3.5 text-[#FFFFFF] fill-[#FFFFFF]" />
               <span className="text-[10px] md:text-xs font-black text-[#FFFFFF]">{talent.rating}</span>
             </div>
           </div>

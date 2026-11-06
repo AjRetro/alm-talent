@@ -989,10 +989,10 @@ export default function ReportReviewerPage() {
               transition={{ type: "spring", damping: 25, stiffness: 300 }}
               className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[calc(100vw-2rem)] sm:max-w-md bg-white dark:bg-midnight rounded-[1.5rem] sm:rounded-[2rem] shadow-[0_20px_60px_-15px_rgba(0,0,0,0.3)] z-50 flex flex-col overflow-hidden border border-[#E4E4E7]/60 dark:border-white/10"
             >
-              <div className="p-6 sm:p-7 bg-gradient-to-r from-[#18181B] to-[#27272A] border-b border-[#18181B]/30 flex justify-between items-start shrink-0 text-white">
+              <div className="p-6 sm:p-7 bg-gradient-to-r from-[#18181B] to-[#27272A] border-b border-white/10 flex justify-between items-start shrink-0 text-white">
                 <div>
-                  <span className="bg-[#18181B]/20 text-[#18181B] border border-[#18181B]/40 px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest mb-2.5 inline-flex items-center gap-1.5 shadow-xs">
-                    <Sparkles className="w-3 h-3 text-[#18181B]" /> Visual Mastery Showcase
+                  <span className="bg-white/10 text-[#FFFFFF] border border-white/20 px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest mb-2.5 inline-flex items-center gap-1.5 shadow-xs">
+                    <Sparkles className="w-3 h-3 text-[#FFFFFF]" /> Visual Mastery Showcase
                   </span>
                   <h2 className="text-xl sm:text-2xl font-black text-white tracking-tight">Feature on Landing Page</h2>
                 </div>

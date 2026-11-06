@@ -438,13 +438,13 @@ export default function TalentLayout({ children }: { children: React.ReactNode }
                             onClick={() => { router.push(n.href); setIsNotificationsOpen(false); }}
                             className="w-full text-left p-4 rounded-2xl hover:bg-black/5 dark:hover:bg-white/5 transition-colors cursor-pointer border border-transparent hover:border-black/5 dark:hover:border-white/5 group">
                             <div className="flex items-start justify-between mb-1">
-                              <h4 className="text-xs font-black text-midnight dark:text-white group-hover:text-brand transition-colors">{n.title}</h4>
+                              <h4 className="text-xs font-black text-midnight dark:text-white group-hover:text-[#18181B] dark:group-hover:text-[#FFFFFF] transition-colors">{n.title}</h4>
                               <span className={`text-[8px] font-black uppercase tracking-widest px-2 py-0.5 rounded-md shrink-0 ml-2 ${categoryStyle[n.category] || "bg-[#F4F4F5] text-[#71717A]"}`}>
                                 {n.category}
                               </span>
                             </div>
                             <p className="text-[10px] font-bold text-carbon/70 dark:text-white/50">{n.desc}</p>
-                            <span className="text-[9px] font-black text-brand mt-1.5 flex items-center gap-1 group-hover:gap-2 transition-all">
+                            <span className="text-[9px] font-black text-[#18181B] dark:text-[#FFFFFF] mt-1.5 flex items-center gap-1 group-hover:gap-2 transition-all">
                               Open <ChevronRight className="w-3 h-3" />
                             </span>
                           </button>
