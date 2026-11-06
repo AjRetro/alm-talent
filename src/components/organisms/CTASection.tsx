@@ -22,12 +22,12 @@ export default function CTASection() {
           className="flex flex-col items-center"
         >
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-white/10 bg-white/5 backdrop-blur-md mb-8 shadow-sm">
-            <Sparkles className="w-4 h-4 text-[#18181B]" />
+            <Sparkles className="w-4 h-4 text-[#FFFFFF]" />
             <span className="text-[10px] font-black uppercase tracking-widest text-[#F4F4F5]">Your Next Event Starts Here</span>
           </div>
           
           <h2 className="text-4xl md:text-6xl lg:text-7xl font-black tracking-tighter text-[#FFFFFF] mb-6 leading-tight">
-            Ready to curate your <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFFFFF] via-[#F4F4F5] to-[#18181B]">masterpiece?</span>
+            Ready to curate your <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFFFFF] via-[#F4F4F5] to-[#A1A1AA]">masterpiece?</span>
           </h2>
           
           <p className="text-[#E4E4E7] font-medium max-w-2xl mx-auto mb-10 text-sm md:text-base leading-relaxed">
@@ -35,7 +35,7 @@ export default function CTASection() {
           </p>
           
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto">
-            <Link href="/roster" className="w-full sm:w-auto inline-flex px-10 py-5 text-sm font-black uppercase tracking-widest rounded-full transition-all items-center justify-center gap-3 bg-[#18181B] text-[#18181B] hover:bg-[#27272A] shadow-[0_10px_30px_rgba(24,24,27,0.18)] hover:-translate-y-1 hover:scale-105">
+            <Link href="/roster" className="w-full sm:w-auto inline-flex px-10 py-5 text-sm font-black uppercase tracking-widest rounded-full transition-all items-center justify-center gap-3 bg-[#FFFFFF] text-[#18181B] hover:bg-[#F4F4F5] shadow-[0_10px_30px_rgba(255,255,255,0.20)] hover:-translate-y-1 hover:scale-105">
               Book Talent Now <ArrowRight className="w-5 h-5" />
             </Link>
             <Link href="/partners" className="w-full sm:w-auto inline-flex px-10 py-5 text-sm font-black uppercase tracking-widest rounded-full transition-all items-center justify-center gap-3 border-2 border-[#E4E4E7]/40 bg-transparent text-[#F4F4F5] hover:bg-white/10 hover:-translate-y-1">

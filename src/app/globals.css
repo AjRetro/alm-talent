@@ -261,6 +261,25 @@
   --sidebar-accent-foreground: #FFFFFF;
   --sidebar-border: #27272A;
   --sidebar-ring: #FFFFFF;
+
+  /* Dynamic Brand Polarity Inversion in Dark Context */
+  --color-brand: #FFFFFF;
+  --color-brand-hover: #F4F4F5;
+  --color-brand-tint: rgba(255, 255, 255, 0.12);
+  --color-brand-border: rgba(255, 255, 255, 0.20);
+  --color-gold: #FFFFFF;
+  --color-gold-deep: #F4F4F5;
+  --color-sapphire: #FFFFFF;
+}
+
+.bg-midnight, [data-theme="dark"], .bg-\[\#18181B\] {
+  --color-brand: #FFFFFF;
+  --color-brand-hover: #F4F4F5;
+  --color-brand-tint: rgba(255, 255, 255, 0.12);
+  --color-brand-border: rgba(255, 255, 255, 0.20);
+  --color-gold: #FFFFFF;
+  --color-gold-deep: #F4F4F5;
+  --color-sapphire: #FFFFFF;
 }
 
 @layer base {

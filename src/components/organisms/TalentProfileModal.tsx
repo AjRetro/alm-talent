@@ -220,7 +220,7 @@ export function TalentProfileModal({
               <span>Back to Chat</span>
             </button>
 
-            <span className="text-[10px] font-black uppercase tracking-widest text-brand">
+            <span className="text-[10px] font-black uppercase tracking-widest text-[#FFFFFF]">
               Artist Portfolio
             </span>
 
@@ -235,12 +235,12 @@ export function TalentProfileModal({
                 >
                   {isCopied ? (
                     <>
-                      <Check size={13} className="text-brand" />
-                      <span className="text-[10px] text-brand">Copied!</span>
+                      <Check size={13} className="text-[#FFFFFF]" />
+                      <span className="text-[10px] text-[#FFFFFF]">Copied!</span>
                     </>
                   ) : (
                     <>
-                      <Share2 size={13} className="text-brand" />
+                      <Share2 size={13} className="text-[#FFFFFF]" />
                       <span className="text-[10px]">Share</span>
                     </>
                   )}
@@ -293,17 +293,17 @@ export function TalentProfileModal({
 
                   <div className="absolute bottom-3 left-4 right-4 text-white">
                     <div className="flex items-center gap-2 mb-1">
-                      <span className="px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-[#18181B] text-[#18181B] shadow-sm">
+                      <span className="px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-[#FFFFFF] text-[#18181B] shadow-sm">
                         {profile.category}
                       </span>
-                      <span className="px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-[#18181B] text-[#F4F4F5] border border-[#18181B]/40 flex items-center gap-1 shadow-sm">
+                      <span className="px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-white/20 text-[#F4F4F5] border border-white/30 flex items-center gap-1 shadow-sm">
                         <CheckCircle2 size={10} /> Verified Roster
                       </span>
                     </div>
                     <h2 className="text-xl font-black tracking-tight">{profile.name}</h2>
                     <div className="flex items-center gap-2 text-xs text-white/80 mt-0.5 font-bold">
-                      <span className="flex items-center gap-1 text-brand">
-                        <Star size={12} className="fill-[#18181B] text-[#18181B]" />
+                      <span className="flex items-center gap-1 text-[#FFFFFF]">
+                        <Star size={12} className="fill-[#FFFFFF] text-[#FFFFFF]" />
                         {profile.rating?.toFixed(1) || "5.0"}
                       </span>
                       <span>•</span>
@@ -429,7 +429,7 @@ export function TalentProfileModal({
                     rating: profile.rating,
                   });
                 }}
-                className="flex-1 py-3 px-4 rounded-xl bg-[#18181B] hover:bg-[#27272A] text-[#18181B] shadow-md font-black uppercase tracking-widest text-[10px] shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2 cursor-pointer"
+                className="flex-1 py-3 px-4 rounded-xl bg-[#18181B] hover:bg-[#27272A] text-[#FFFFFF] shadow-md font-black uppercase tracking-widest text-[10px] shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2 cursor-pointer"
               >
                 <Sparkles size={13} />
                 <span>Book with AI Concierge</span>

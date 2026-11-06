@@ -64,7 +64,7 @@ export default function NotFound() {
           transition={{ duration: 0.5, delay: 0.1 }}
           className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 mb-4"
         >
-          <ShieldAlert className="w-3.5 h-3.5 text-brand" />
+          <ShieldAlert className="w-3.5 h-3.5 text-midnight dark:text-white" />
           <span className="text-[10px] font-black uppercase tracking-[0.2em] text-neutral-600 dark:text-neutral-400">
             Portfolio Record Relocated
           </span>

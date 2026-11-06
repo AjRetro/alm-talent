@@ -293,12 +293,12 @@ ${description}`;
                 >
                   {isCopied ? (
                     <>
-                      <Check className="w-4 h-4 text-[#18181B]" />
-                      <span className="text-[11px] font-bold text-[#18181B] tracking-wide">Copied!</span>
+                      <Check className="w-4 h-4 text-[#FFFFFF]" />
+                      <span className="text-[11px] font-bold text-[#FFFFFF] tracking-wide">Copied!</span>
                     </>
                   ) : (
                     <>
-                      <Share2 className="w-4 h-4 text-[#FFFFFF] group-hover:text-[#18181B] transition-colors" />
+                      <Share2 className="w-4 h-4 text-[#FFFFFF] group-hover:text-white transition-colors" />
                       <span className="text-[11px] font-bold text-[#FFFFFF]/90 group-hover:text-[#FFFFFF] transition-colors">Share</span>
                     </>
                   )}
@@ -307,7 +307,7 @@ ${description}`;
 
               <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
                 <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/20 backdrop-blur-md border border-white/20 mb-3 lg:mb-4 shadow-sm">
-                  <Sparkles className="w-3 h-3 text-[#18181B]" />
+                  <Sparkles className="w-3 h-3 text-[#FFFFFF]" />
                   <span className="text-[9px] font-black uppercase tracking-[0.2em] text-[#FFFFFF]">{talent.category}</span>
                 </div>
                 {/* Scaled down text for mobile */}
@@ -317,10 +317,10 @@ ${description}`;
                 
                 <div className="flex items-center gap-3 lg:gap-4 flex-wrap">
                   <div className="flex items-center gap-1.5 text-[#F4F4F5] text-xs lg:text-sm font-bold bg-white/10 backdrop-blur-md px-3 lg:px-4 py-2 rounded-xl border border-white/10">
-                    <Star className="w-3.5 h-3.5 text-[#18181B] fill-[#18181B]" /> {talent.rating} Rating
+                    <Star className="w-3.5 h-3.5 text-[#FFFFFF] fill-[#FFFFFF]" /> {talent.rating} Rating
                   </div>
                   <div className="flex items-center gap-1.5 text-[#F4F4F5] text-xs lg:text-sm font-bold bg-white/10 backdrop-blur-md px-3 lg:px-4 py-2 rounded-xl border border-white/10">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#18181B]" /> {info.completedEvents} Bookings
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#FFFFFF]" /> {info.completedEvents} Bookings
                   </div>
                 </div>
               </motion.div>
@@ -736,7 +736,7 @@ ${description}`;
                 <button 
                   disabled={isSubmittingBooking} 
                   onClick={handleBookingSubmit} 
-                  className="w-full sm:w-auto bg-[#18181B] hover:bg-[#27272A] text-[#18181B] px-8 py-3.5 lg:py-4 rounded-full font-black uppercase tracking-widest text-[9px] lg:text-[10px] shadow-lg hover:shadow-xl hover:scale-105 active:scale-95 disabled:opacity-50 transition-all flex justify-center items-center gap-2 cursor-pointer"
+                  className="w-full sm:w-auto bg-[#18181B] hover:bg-[#27272A] text-[#FFFFFF] px-8 py-3.5 lg:py-4 rounded-full font-black uppercase tracking-widest text-[9px] lg:text-[10px] shadow-[0_4px_14px_rgba(24,24,27,0.18)] hover:shadow-xl hover:scale-105 active:scale-95 disabled:opacity-50 transition-all flex justify-center items-center gap-2 cursor-pointer"
                 >
                   {isSubmittingBooking && <Loader2 className="w-4 h-4 animate-spin" />}
                   Submit Request

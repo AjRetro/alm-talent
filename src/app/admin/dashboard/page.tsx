@@ -188,7 +188,7 @@ export default function AdminDashboardPage() {
         <div className="relative z-10 flex flex-col h-full">
           <div className="flex items-center justify-between mb-2 shrink-0">
             <div className="flex items-center gap-2">
-              <Zap className="w-5 h-5 text-[#18181B] fill-[#18181B]/20" />
+              <Zap className="w-5 h-5 text-[#FFFFFF] fill-white/20" />
               <h2 className="text-xl sm:text-2xl font-black tracking-tight leading-none text-[#FFFFFF]">{triageTitle}</h2>
             </div>
             <span className="bg-danger-tint text-danger border border-danger-border px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest flex items-center gap-1.5">
@@ -283,7 +283,7 @@ export default function AdminDashboardPage() {
 
 function ActionRow({ category, title, desc, urgent = false, onClick }: { category: string, title: string, desc: string, urgent?: boolean, onClick?: () => void }) {
   const badgeColors = 
-    category === "FINANCE" ? "bg-white/10 text-[#18181B] border-white/15" :
+    category === "FINANCE" ? "bg-white/10 text-[#FFFFFF] border-white/15" :
     category === "COMMS" ? "bg-white/10 text-[#F4F4F5] border-white/15" :
     category === "OPS" ? "bg-white/10 text-[#F4F4F5] border-white/15" :
     "bg-white/10 text-[#FFFFFF] border-white/15";
@@ -301,7 +301,7 @@ function ActionRow({ category, title, desc, urgent = false, onClick }: { categor
         <div className={`w-2 h-2 rounded-full shrink-0 ${urgent ? "bg-danger animate-pulse" : "bg-white/20"}`}></div>
         
         <div className="min-w-0">
-          <h4 className="text-sm font-black text-[#FFFFFF] group-hover:text-[#18181B] transition-colors truncate">{title}</h4>
+          <h4 className="text-sm font-black text-[#FFFFFF] group-hover:text-[#FFFFFF] transition-colors truncate">{title}</h4>
           <p className="text-[10px] font-medium text-[#E4E4E7] mt-0.5 max-w-[220px] sm:max-w-md truncate">{desc}</p>
         </div>
       </div>

@@ -211,7 +211,7 @@ export default function TalentDashboard() {
         <div className="relative z-10 flex flex-col h-full">
           <div className="flex items-center justify-between mb-2 shrink-0">
             <div className="flex items-center gap-2">
-              <Sparkles className="w-5 h-5 text-brand fill-brand/20" />
+              <Sparkles className="w-5 h-5 text-[#FFFFFF] fill-white/20" />
               <h2 className="text-2xl font-black tracking-tight leading-none">Needs Your Attention</h2>
             </div>
             {tasks.filter((t: any) => t.urgent).length > 0 && (
@@ -354,10 +354,10 @@ function ActionRow({
       className="flex items-center justify-between p-4 bg-white/5 rounded-2xl border border-white/5 hover:bg-white/10 hover:border-white/20 transition-all cursor-pointer group"
     >
       <div className="flex items-center gap-4 min-w-0">
-        <div className={`w-2 h-2 rounded-full shrink-0 ${urgent ? "bg-danger animate-pulse" : "bg-brand/60"}`}></div>
+        <div className={`w-2 h-2 rounded-full shrink-0 ${urgent ? "bg-danger animate-pulse" : "bg-white/40"}`}></div>
         
         <div className="min-w-0">
-          <h4 className="text-sm font-black text-white group-hover:text-brand transition-colors truncate">{title}</h4>
+          <h4 className="text-sm font-black text-white group-hover:text-white transition-colors truncate">{title}</h4>
           <p className="text-[10px] font-medium text-white/60 mt-0.5 max-w-[220px] sm:max-w-md truncate">{desc}</p>
         </div>
       </div>

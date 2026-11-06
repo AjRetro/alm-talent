@@ -452,7 +452,7 @@ export default function AdminClientsPage() {
                         )}
                       </div>
                       <div className="min-w-0 flex-1">
-                        <p className="text-sm font-black text-midnight dark:text-white group-hover:text-brand transition-colors truncate">{client.orgType}</p>
+                        <p className="text-sm font-black text-midnight dark:text-white group-hover:text-[#18181B] dark:group-hover:text-[#FFFFFF] transition-colors truncate">{client.orgType}</p>
                       </div>
                     </div>
                   </td>

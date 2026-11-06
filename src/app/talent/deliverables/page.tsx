@@ -546,7 +546,7 @@ export default function TalentDeliverables() {
                       </div>
                     ) : (
                       <>
-                        <UploadCloud className="w-7 h-7 text-carbon/50 dark:text-white/30 mb-2 group-hover:text-brand transition-colors group-hover:scale-110" />
+                        <UploadCloud className="w-7 h-7 text-carbon/50 dark:text-white/30 mb-2 group-hover:text-[#18181B] dark:group-hover:text-white transition-colors group-hover:scale-110" />
                         <p className="text-xs font-black text-midnight dark:text-white text-center">
                           Click to upload or drag & drop pictures
                         </p>

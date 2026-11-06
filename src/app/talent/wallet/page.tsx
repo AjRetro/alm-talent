@@ -191,7 +191,7 @@ export default function TalentWallet() {
           ========================================= */}
       <motion.div variants={item} className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white/90 dark:bg-midnight/90 backdrop-blur-xl p-6 rounded-[2rem] border border-black/10 dark:border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none shrink-0">
         <div className="flex items-center gap-4">
-          <div className="w-12 h-12 bg-[#18181B] border border-[#18181B]/40 rounded-[1.2rem] flex items-center justify-center text-[#18181B] shadow-lg shadow-black/20 shrink-0">
+          <div className="w-12 h-12 bg-[#18181B] border border-[#27272A] rounded-[1.2rem] flex items-center justify-center text-[#FFFFFF] shadow-lg shadow-black/20 shrink-0">
             <Wallet className="w-5 h-5" />
           </div>
           <div>
@@ -204,7 +204,7 @@ export default function TalentWallet() {
             className="flex-1 sm:flex-initial px-4 py-3 rounded-xl bg-white dark:bg-white/5 border border-black/10 dark:border-white/10 text-midnight dark:text-white text-[10px] font-black uppercase tracking-widest hover:bg-black/5 dark:hover:bg-white/10 transition-all flex items-center justify-center gap-2 shadow-sm"
             title="Export Ledger to CSV"
           >
-            <Download className="w-3.5 h-3.5 text-brand" />
+            <Download className="w-3.5 h-3.5 text-midnight dark:text-white" />
             <span>Export CSV</span>
           </button>
           <button

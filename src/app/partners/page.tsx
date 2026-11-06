@@ -332,14 +332,14 @@ export default function PartnershipPage() {
                     onClick={() => setActiveView("chat")}
                     className={`flex items-center gap-2 px-4 py-2 min-h-[44px] rounded-full text-[10px] font-black uppercase tracking-wider transition-all ${
                       activeView === "chat" 
-                        ? "bg-[#18181B] text-[#18181B] shadow-md font-black" 
+                        ? "bg-[#FFFFFF] text-[#18181B] shadow-md font-black" 
                         : "text-[#F4F4F5]/70 hover:text-[#FFFFFF]"
                     }`}
                   >
-                    <MessageSquare className="w-3.5 h-3.5 text-brand" />
+                    <MessageSquare className="w-3.5 h-3.5" />
                     My Inquiry & Chat
                     {messages.length > 0 && (
-                      <span className="w-1.5 h-1.5 rounded-full bg-brand animate-pulse" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
                     )}
                   </button>
                   <button
@@ -347,7 +347,7 @@ export default function PartnershipPage() {
                     onClick={() => setActiveView("overview")}
                     className={`flex items-center gap-2 px-4 py-2 min-h-[44px] rounded-full text-[10px] font-black uppercase tracking-wider transition-all ${
                       activeView === "overview" || activeView === "form"
-                        ? "bg-[#18181B] text-[#18181B] shadow-md font-black" 
+                        ? "bg-[#FFFFFF] text-[#18181B] shadow-md font-black" 
                         : "text-[#F4F4F5]/70 hover:text-[#FFFFFF]"
                     }`}
                   >
@@ -465,7 +465,7 @@ export default function PartnershipPage() {
                             return (
                               <div key={msg.id} className={`flex items-end gap-2 ${isMe ? "justify-end" : "justify-start"}`}>
                                 {!isMe && (
-                                  <div className="w-7 h-7 rounded-full bg-[#18181B] flex items-center justify-center text-[10px] font-black text-[#18181B] shrink-0">
+                                  <div className="w-7 h-7 rounded-full bg-[#FFFFFF] flex items-center justify-center text-[10px] font-black text-[#18181B] shrink-0">
                                     ALM
                                   </div>
                                 )}
@@ -545,7 +545,7 @@ export default function PartnershipPage() {
                           <button
                             type="submit"
                             disabled={isSending || isUploading || (!messageText.trim() && !pendingFile)}
-                            className="w-12 h-12 bg-[#18181B] text-[#18181B] rounded-2xl flex items-center justify-center hover:bg-[#27272A] hover:scale-105 transition-all shadow-lg disabled:opacity-40 disabled:hover:scale-100 shrink-0"
+                            className="w-12 h-12 bg-[#FFFFFF] text-[#18181B] rounded-2xl flex items-center justify-center hover:bg-[#F4F4F5] hover:scale-105 transition-all shadow-lg disabled:opacity-40 disabled:hover:scale-100 shrink-0"
                           >
                             {isSending ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
                           </button>
@@ -575,7 +575,7 @@ export default function PartnershipPage() {
                             <div key={index} onClick={() => setActiveAccordion(isActive ? -1 : index)} className={`border rounded-2xl cursor-pointer transition-colors overflow-hidden ${isActive ? "bg-white/10 border-white/20" : "bg-transparent border-white/5 hover:border-white/10"}`}>
                               <div className="px-5 py-4 sm:px-6 sm:py-5 flex items-center justify-between">
                                 <div className="flex items-center gap-3 sm:gap-4">
-                                  <div className={`w-8 h-8 sm:w-10 sm:h-10 rounded-xl flex shrink-0 items-center justify-center transition-colors ${isActive ? "bg-[#18181B] text-[#18181B]" : "bg-white/5 text-[#18181B]"}`}>
+                                  <div className={`w-8 h-8 sm:w-10 sm:h-10 rounded-xl flex shrink-0 items-center justify-center transition-colors ${isActive ? "bg-[#FFFFFF] text-[#18181B] [&_svg]:text-[#18181B]" : "bg-white/5 text-[#FFFFFF] [&_svg]:text-[#FFFFFF]"}`}>
                                     <Icon className="w-5 h-5" />
                                   </div>
                                   <h3 className={`text-sm sm:text-base font-black tracking-tight ${isActive ? "text-[#FFFFFF]" : "text-[#E4E4E7]"}`}>{model.title}</h3>
@@ -590,7 +590,7 @@ export default function PartnershipPage() {
                                       <ul className="flex flex-wrap gap-2 sm:gap-3 pl-11 sm:pl-14">
                                         {model.features.map((feature, i) => (
                                           <li key={i} className="flex items-center gap-1.5 text-[8px] sm:text-[9px] font-black uppercase tracking-widest text-[#FFFFFF] bg-white/5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full">
-                                            <CheckCircle2 className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#18181B]" />{feature}
+                                            <CheckCircle2 className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#FFFFFF]" />{feature}
                                           </li>
                                         ))}
                                       </ul>
@@ -608,7 +608,7 @@ export default function PartnershipPage() {
                       {session?.user ? (
                         <p className="text-[10px] text-white/40 font-medium">Signed in as <span className="text-white/60">{session.user.email}</span></p>
                       ) : (
-                        <p className="text-[10px] text-white/40 font-medium">You will need to <a href="/client/auth" className="text-brand hover:underline">log in</a> to submit.</p>
+                        <p className="text-[10px] text-white/40 font-medium">You will need to <a href="/client/auth" className="text-white hover:underline">log in</a> to submit.</p>
                       )}
 
                       <div className="flex items-center gap-3 w-full sm:w-auto">
@@ -616,16 +616,16 @@ export default function PartnershipPage() {
                           <button 
                             type="button" 
                             onClick={() => setActiveView("chat")} 
-                            className="w-full sm:w-auto bg-[#18181B] text-[#18181B] hover:bg-[#27272A] px-8 py-4 lg:px-10 lg:py-5 rounded-full font-black uppercase tracking-widest text-[10px] lg:text-[11px] shadow-lg hover:scale-105 transition-all flex items-center justify-center gap-3 group"
+                            className="w-full sm:w-auto bg-[#FFFFFF] text-[#18181B] hover:bg-[#F4F4F5] px-8 py-4 lg:px-10 lg:py-5 rounded-full font-black uppercase tracking-widest text-[10px] lg:text-[11px] shadow-lg hover:scale-105 transition-all flex items-center justify-center gap-3 group"
                           >
-                            <MessageSquare className="w-4 h-4 text-brand" />
+                            <MessageSquare className="w-4 h-4 text-[#18181B]" />
                             Open My Chat & Status <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                           </button>
                         ) : (
                           <button 
                             type="button" 
                             onClick={() => setActiveView("form")} 
-                            className="w-full sm:w-auto bg-[#18181B] text-[#18181B] hover:bg-[#27272A] px-8 py-4 lg:px-10 lg:py-5 rounded-full font-black uppercase tracking-widest text-[10px] lg:text-[11px] shadow-lg hover:scale-105 transition-all flex items-center justify-center gap-3 group"
+                            className="w-full sm:w-auto bg-[#FFFFFF] text-[#18181B] hover:bg-[#F4F4F5] px-8 py-4 lg:px-10 lg:py-5 rounded-full font-black uppercase tracking-widest text-[10px] lg:text-[11px] shadow-lg hover:scale-105 transition-all flex items-center justify-center gap-3 group"
                           >
                             Start Inquiry <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                           </button>
@@ -710,7 +710,7 @@ export default function PartnershipPage() {
                             <textarea required id="details" rows={3} value={details} onChange={e => setDetails(e.target.value)} className="peer w-full h-full min-h-[80px] bg-transparent border-b border-white/20 px-0 py-2 text-white text-sm placeholder-transparent focus:outline-none focus:border-white transition-colors resize-none" placeholder="Details"></textarea>
                             <label htmlFor="details" className="absolute left-0 -top-4 text-[9px] font-bold uppercase tracking-widest text-white/40 transition-all peer-placeholder-shown:text-sm peer-placeholder-shown:text-white/60 peer-placeholder-shown:top-2 peer-focus:-top-4 peer-focus:text-[9px] peer-focus:text-white/40 cursor-text">Project Overview</label>
                           </div>
-                          <button type="submit" disabled={formStatus === "submitting"} className="w-full mt-4 sm:mt-auto bg-[#18181B] text-[#18181B] hover:bg-[#27272A] px-8 py-4 sm:px-10 sm:py-5 rounded-full font-black uppercase tracking-widest text-[10px] sm:text-[11px] shadow-lg sm:hover:scale-[1.02] transition-all flex items-center justify-center gap-3 disabled:opacity-50 disabled:cursor-not-allowed group">
+                          <button type="submit" disabled={formStatus === "submitting"} className="w-full mt-4 sm:mt-auto bg-[#FFFFFF] text-[#18181B] hover:bg-[#F4F4F5] px-8 py-4 sm:px-10 sm:py-5 rounded-full font-black uppercase tracking-widest text-[10px] sm:text-[11px] shadow-lg sm:hover:scale-[1.02] transition-all flex items-center justify-center gap-3 disabled:opacity-50 disabled:cursor-not-allowed group">
                             {formStatus === "submitting" ? "Sending..." : "Submit Proposal"}
                             {formStatus === "idle" && <ArrowRight className="w-4 h-4 sm:group-hover:translate-x-1 transition-transform" />}
                           </button>
