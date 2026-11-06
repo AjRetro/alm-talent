@@ -347,14 +347,14 @@ export default function TalentDirectMessages() {
             ----------------------------------------- */}
         <div className={`${
     mobileShowChat ? "hidden lg:flex" : "flex"
-  } lg:col-span-4 bg-white/90 dark:bg-midnight/90 backdrop-blur-xl rounded-[2.5rem] border border-black/10 dark:border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none flex flex-col overflow-hidden h-full`}>
+  }lg:col-span-4 bg-white/90 dark:bg-midnight/90 backdrop-blur-xl rounded-[2.5rem] border border-black/10 dark:border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none flex flex-col overflow-hidden h-full`}>
           
           {/* Tabs: Active vs Requests */}
           <div className="p-4 border-b border-black/5 dark:border-white/10 bg-black/[0.02] dark:bg-white/[0.02] space-y-3 shrink-0">
             <div className="flex bg-black/[0.04] dark:bg-white/5 p-1.5 rounded-2xl border border-black/5 dark:border-white/10">
               <button
                 onClick={() => handleTabSwitch("Active")}
-                className={`flex-1 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all flex items-center justify-center gap-1.5 ${
+                className={`flex-1 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all flex items-center justify-center gap-1.5${
                   activeTab === "Active"
                     ? "bg-white dark:bg-white/10 text-midnight dark:text-white shadow-sm border border-black/5 dark:border-white/5"
                     : "text-carbon dark:text-white/50 hover:text-midnight dark:hover:text-white"
@@ -364,7 +364,7 @@ export default function TalentDirectMessages() {
               </button>
               <button
                 onClick={() => handleTabSwitch("Requests")}
-                className={`flex-1 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all flex items-center justify-center gap-1.5 relative ${
+                className={`flex-1 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all flex items-center justify-center gap-1.5 relative${
                   activeTab === "Requests"
                     ? "bg-white dark:bg-white/10 text-midnight dark:text-white shadow-sm border border-black/5 dark:border-white/5"
                     : "text-carbon dark:text-white/50 hover:text-midnight dark:hover:text-white"
@@ -400,7 +400,7 @@ export default function TalentDirectMessages() {
                 <button
                   key={room.id}
                   onClick={() => { setSelectedRoomId(room.id); setMobileShowChat(true); }}
-                  className={`w-full p-4 text-left transition-all flex items-start gap-3.5 hover:bg-black/[0.02] dark:hover:bg-white/[0.02] ${
+                  className={`w-full p-4 text-left transition-all flex items-start gap-3.5 hover:bg-black/[0.02] dark:hover:bg-white/[0.02]${
                     isSelected ? "bg-[#F4F4F5] dark:bg-[#18181B]/20 hover:bg-[#F4F4F5]/90 border-l-4 border-l-[#18181B]" : ""
                   }`}
                 >
@@ -459,7 +459,7 @@ export default function TalentDirectMessages() {
             ----------------------------------------- */}
         <div className={`${
     mobileShowChat ? "flex" : "hidden lg:flex"
-  } lg:col-span-8 bg-white/90 dark:bg-midnight/90 backdrop-blur-xl rounded-[2.5rem] border border-black/10 dark:border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none flex flex-col overflow-hidden h-full`}>
+  }lg:col-span-8 bg-white/90 dark:bg-midnight/90 backdrop-blur-xl rounded-[2.5rem] border border-black/10 dark:border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none flex flex-col overflow-hidden h-full`}>
           {selectedRoom ? (
             <>
               {/* Chat Header */}
@@ -504,7 +504,7 @@ export default function TalentDirectMessages() {
                   return (
                     <div
                       key={msg.id}
-                      className={`flex flex-col ${isMe ? "items-end" : "items-start"}`}
+                      className={`flex flex-col${isMe ? "items-end" : "items-start"}`}
                     >
                       <div className="flex items-center gap-2 mb-1 px-1">
                         <span className="text-[9px] font-black uppercase tracking-widest text-carbon/60 dark:text-white/50">
@@ -516,7 +516,7 @@ export default function TalentDirectMessages() {
                       </div>
 
                       <div
-                        className={`max-w-[75%] px-5 py-3.5 rounded-2xl text-xs font-bold leading-relaxed shadow-sm whitespace-pre-wrap ${
+                        className={`max-w-[75%] px-5 py-3.5 rounded-2xl text-xs font-bold leading-relaxed shadow-sm whitespace-pre-wrap${
                           isMe
                             ? "bg-midnight dark:bg-white text-white dark:text-midnight rounded-br-none"
                             : "bg-white dark:bg-[#1a1a1a] border border-black/10 dark:border-white/10 text-midnight dark:text-white rounded-bl-none"

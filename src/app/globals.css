@@ -2,7 +2,7 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
-@custom-variant dark (&:is(.dark *));
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
   /* =========================================
@@ -234,7 +234,7 @@
   --card-foreground: #FAFAFA;
   --popover: #18181B;
   --popover-foreground: #FAFAFA;
-  --primary: #FFFFFF;
+  --primary: #FAFAFA;
   --primary-foreground: #18181B;
   --secondary: #27272A;
   --secondary-foreground: #FAFAFA;
@@ -246,7 +246,7 @@
   --destructive-foreground: #FFFFFF;
   --border: #27272A;
   --input: #27272A;
-  --ring: #FFFFFF;
+  --ring: #FAFAFA;
 
   --chart-1: #FAFAFA;
   --chart-2: #A1A1AA;
@@ -255,31 +255,86 @@
   --chart-5: #27272A;
   --sidebar: #18181B;
   --sidebar-foreground: #FAFAFA;
-  --sidebar-primary: #FFFFFF;
+  --sidebar-primary: #FAFAFA;
   --sidebar-primary-foreground: #18181B;
   --sidebar-accent: #27272A;
-  --sidebar-accent-foreground: #FFFFFF;
+  --sidebar-accent-foreground: #FAFAFA;
   --sidebar-border: #27272A;
-  --sidebar-ring: #FFFFFF;
+  --sidebar-ring: #FAFAFA;
+
+  /* Monochromatic Surface & Token Inversion in Dark Context */
+  --color-canvas: #09090B;
+  --color-canvas-subtle: #18181B;
+  --color-surface: #18181B;
+  --color-surface-well: #27272A;
+  --color-border: #27272A;
+  --color-border-subtle: rgba(39, 39, 42, 0.7);
+  --color-stone: #27272A;
+  --color-stone-muted: #18181B;
+  --color-imperial: #FAFAFA;
+  --color-imperial-deep: #FFFFFF;
+  --color-imperial-surface: #18181B;
+  --color-ink: #FAFAFA;
+  --color-ink-midnight: #FAFAFA;
+  --color-ink-steel: #A1A1AA;
+  --color-ink-muted: #A1A1AA;
+  --color-charcoal: #FAFAFA;
+  --color-charcoal-muted: #A1A1AA;
+  --color-charcoal-light: #27272A;
+  --color-navy: #FAFAFA;
+  --color-navy-muted: #A1A1AA;
+  --color-navy-light: #27272A;
+  --color-carbon: #A1A1AA;
+  --color-nickel: #A1A1AA;
+  --color-midnight: #09090B;
 
   /* Dynamic Brand Polarity Inversion in Dark Context */
-  --color-brand: #FFFFFF;
-  --color-brand-hover: #F4F4F5;
+  --color-brand: #FAFAFA;
+  --color-brand-hover: #E4E4E7;
   --color-brand-tint: rgba(255, 255, 255, 0.12);
   --color-brand-border: rgba(255, 255, 255, 0.20);
-  --color-gold: #FFFFFF;
-  --color-gold-deep: #F4F4F5;
-  --color-sapphire: #FFFFFF;
+  --color-gold: #FAFAFA;
+  --color-gold-deep: #E4E4E7;
+  --color-gold-hover: #FFFFFF;
+  --color-gold-tint: #27272A;
+  --color-gold-border: #3F3F46;
+  --color-gold-burnished: #A1A1AA;
+  --color-gold-light: #A1A1AA;
+  --color-gold-dark: #FAFAFA;
+  --color-ink-eyebrow: #A1A1AA;
+  --color-pewter: #A1A1AA;
+  --color-sapphire: #FAFAFA;
+  --color-sapphire-hover: #E4E4E7;
+  --color-sapphire-light: #A1A1AA;
+  --color-sapphire-ice: #27272A;
+  --color-sapphire-border: #3F3F46;
+
+  --color-danger: #3F3F46;
+  --color-danger-tint: #27272A;
+  --color-danger-border: #3F3F46;
+  --color-terracotta: #3F3F46;
+  --color-terracotta-tint: #27272A;
+  --color-terracotta-border: #3F3F46;
+
+  --color-frost: #18181B;
+  --color-chrome: #27272A;
+  --color-beige: #18181B;
+  --color-beige-light: #09090B;
+  --color-beige-card: #18181B;
+  --color-beige-border: #27272A;
 }
 
 .bg-midnight, [data-theme="dark"], .bg-\[\#18181B\] {
-  --color-brand: #FFFFFF;
-  --color-brand-hover: #F4F4F5;
+  --color-brand: #FAFAFA;
+  --color-brand-hover: #E4E4E7;
   --color-brand-tint: rgba(255, 255, 255, 0.12);
   --color-brand-border: rgba(255, 255, 255, 0.20);
-  --color-gold: #FFFFFF;
-  --color-gold-deep: #F4F4F5;
-  --color-sapphire: #FFFFFF;
+  --color-gold: #FAFAFA;
+  --color-gold-deep: #E4E4E7;
+  --color-gold-hover: #FFFFFF;
+  --color-gold-tint: #27272A;
+  --color-gold-border: #3F3F46;
+  --color-sapphire: #FAFAFA;
 }
 
 @layer base {
@@ -290,14 +345,12 @@
   body {
     @apply bg-background text-foreground;
     font-family: var(--font-body), system-ui, -apple-system, sans-serif;
-    color: #18181B;
-    background-color: #FAFAFA;
   }
 
   h1, h2, h3, h4, h5, h6, .font-heading {
     font-family: var(--font-heading), system-ui, -apple-system, sans-serif;
     letter-spacing: -0.02em;
-    color: #18181B;
+    color: var(--foreground);
   }
 
   .dark h1, .dark h2, .dark h3, .dark h4, .dark h5, .dark h6 {
@@ -313,6 +366,17 @@
     color: #18181B;
     font-weight: 800;
     border-color: #E4E4E7;
+  }
+
+  .dark table th {
+    background-color: #27272A;
+    color: #FAFAFA;
+    font-weight: 800;
+    border-color: #3F3F46;
+  }
+
+  .dark table td {
+    border-color: #27272A;
   }
 
   html {
@@ -389,6 +453,42 @@
 @utility well-glacier {
   background: #F4F4F5;
   border: 1px solid #E4E4E7;
+}
+
+.dark .card-luxury-white {
+  background: #18181B;
+  border-color: #27272A;
+  box-shadow: 0 8px 30px rgb(0, 0, 0, 0.25);
+}
+
+.dark .surface-gem-card {
+  background: #18181B;
+  border-color: #27272A;
+  box-shadow: 0 8px 30px -10px rgba(0, 0, 0, 0.25);
+}
+
+.dark .card-frosted-slate {
+  background: rgba(24, 24, 27, 0.90);
+  border-color: #27272A;
+}
+
+.dark .well-glacier {
+  background: #27272A;
+  border-color: #3F3F46;
+}
+
+.dark .btn-gem-gradient {
+  background-color: #FAFAFA;
+  color: #18181B;
+  border-color: #FFFFFF;
+}
+
+.dark .text-luxury-gradient,
+.dark .text-gem-gold,
+.dark .text-metallic-steel {
+  background-image: linear-gradient(135deg, #FAFAFA 0%, #D4D4D8 50%, #A1A1AA 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 @utility animate-marquee {

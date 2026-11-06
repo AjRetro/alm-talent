@@ -640,7 +640,7 @@ export default function TalentCalendarPage() {
                 <div 
                   key={dayNum}
                   onClick={() => setSelectedDay(dayNum)}
-                  className={`aspect-square md:aspect-auto md:min-h-[105px] rounded-xl sm:rounded-2xl p-1 sm:p-2 md:p-3 flex flex-col justify-between cursor-pointer transition-all duration-200 border overflow-hidden ${
+                  className={`aspect-square md:aspect-auto md:min-h-[105px] rounded-xl sm:rounded-2xl p-1 sm:p-2 md:p-3 flex flex-col justify-between cursor-pointer transition-all duration-200 border overflow-hidden${
                     isSelected 
                       ? "bg-charcoal text-white border-charcoal shadow-sm scale-[0.98]" 
                       : isToday
@@ -649,7 +649,7 @@ export default function TalentCalendarPage() {
                   }`}
                 >
                   <div className="flex items-center justify-center md:justify-start">
-                    <span className={`w-6 h-6 sm:w-7 sm:h-7 rounded-full flex items-center justify-center text-xs sm:text-sm font-black transition-all ${
+                    <span className={`w-6 h-6 sm:w-7 sm:h-7 rounded-full flex items-center justify-center text-xs sm:text-sm font-black transition-all${
                       isSelected 
                         ? "bg-charcoal text-brand font-black shadow-sm" 
                         : isToday 
@@ -666,7 +666,7 @@ export default function TalentCalendarPage() {
                       {hasEvents.slice(0, 3).map((evt, i) => (
                         <span 
                           key={i} 
-                          className={`w-1.5 h-1.5 rounded-full ${
+                          className={`w-1.5 h-1.5 rounded-full${
                             isSelected 
                               ? "bg-midnight" 
                               : evt.status === "confirmed" 
@@ -676,7 +676,7 @@ export default function TalentCalendarPage() {
                         />
                       ))}
                       {hasEvents.length > 3 && (
-                        <span className={`text-[7px] font-black leading-none ${isSelected ? "text-midnight" : "text-carbon/60 dark:text-white/60"}`}>
+                        <span className={`text-[7px] font-black leading-none${isSelected ? "text-midnight" : "text-carbon/60 dark:text-white/60"}`}>
                           +
                         </span>
                       )}
@@ -687,19 +687,19 @@ export default function TalentCalendarPage() {
                   {hasEvents && hasEvents.length > 0 && (
                     <div className="hidden md:flex flex-col gap-1 w-full mt-2">
                       {hasEvents.slice(0, 3).map((evt, i) => (
-                        <div key={i} className={`flex items-center gap-1.5 text-[8.5px] font-bold truncate px-2 py-1 rounded-md border ${
+                        <div key={i} className={`flex items-center gap-1.5 text-[8.5px] font-bold truncate px-2 py-1 rounded-md border${
                           isSelected ? "bg-white/20 text-midnight font-black border-transparent" :
                           evt.status === "confirmed" ? "bg-brand-tint text-brand border-brand-border" :
                           "bg-[#F4F4F5] text-charcoal border-border"
                         }`}>
-                          <div className={`w-1.5 h-1.5 rounded-full shrink-0 ${
+                          <div className={`w-1.5 h-1.5 rounded-full shrink-0${
                             isSelected ? "bg-white" : evt.status === "confirmed" ? "bg-brand" : "bg-[#F4F4F5]/60"
                           }`} />
                           <span className="truncate">{evt.time} - {evt.title}</span>
                         </div>
                       ))}
                       {hasEvents.length > 3 && (
-                        <div className={`text-[8.5px] font-bold px-1 mt-0.5 ${isSelected ? "text-midnight/70" : "text-carbon/60 dark:text-white/50"}`}>
+                        <div className={`text-[8.5px] font-bold px-1 mt-0.5${isSelected ? "text-midnight/70" : "text-carbon/60 dark:text-white/50"}`}>
                           +{hasEvents.length - 3} more
                         </div>
                       )}
@@ -813,7 +813,7 @@ export default function TalentCalendarPage() {
 
                         if (myBid?.status === "PENDING") {
                           return (
-                            <div className="mt-1 p-2 rounded-xl bg-[#F4F4F5] border border-border flex items-center gap-2 text-brand text-brand text-[10px] font-black">
+                            <div className="mt-1 p-2 rounded-xl bg-[#F4F4F5] dark:bg-[#27272A] border border-border flex items-center gap-2 text-brand text-brand text-[10px] font-black">
                               <Clock className="w-3.5 h-3.5 shrink-0" />
                               <span>Interest Registered (Pending Review)</span>
                             </div>
@@ -956,7 +956,7 @@ export default function TalentCalendarPage() {
 
                     if (myBid?.status === "PENDING") {
                       return (
-                        <div className="mt-1 p-2 rounded-xl bg-[#F4F4F5] border border-border flex items-center gap-2 text-brand text-brand text-[10px] font-black">
+                        <div className="mt-1 p-2 rounded-xl bg-[#F4F4F5] dark:bg-[#27272A] border border-border flex items-center gap-2 text-brand text-brand text-[10px] font-black">
                           <Clock className="w-3.5 h-3.5 shrink-0" />
                           <span>Interest Registered (Pending Review)</span>
                         </div>
@@ -1014,7 +1014,7 @@ export default function TalentCalendarPage() {
             >
               <div className="p-8 bg-gradient-to-br from-black/[0.02] dark:from-white/[0.02] to-white dark:to-midnight border-b border-black/10 dark:border-white/10 flex justify-between items-start shrink-0">
                 <div>
-                  <span className={`${editingEventId ? 'bg-brand-tint dark:bg-brand/10 text-brand text-brand border-brand-border border-brand-border' : 'bg-brand-tint dark:bg-brand/10 text-brand text-brand border-brand-border border-brand-border'} px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest mb-3 inline-flex items-center gap-1.5 border shadow-sm`}>
+                  <span className={`${editingEventId ? 'bg-brand-tint dark:bg-brand/10 text-brand text-brand border-brand-border border-brand-border' : 'bg-brand-tint dark:bg-brand/10 text-brand text-brand border-brand-border border-brand-border'}px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest mb-3 inline-flex items-center gap-1.5 border shadow-sm`}>
                     {editingEventId ? <Pencil className="w-3 h-3" /> : <Sparkles className="w-3 h-3" />} 
                     {editingEventId ? "Event Editor" : "Event Creator"}
                   </span>
@@ -1089,7 +1089,7 @@ export default function TalentCalendarPage() {
                         <div key={tag.id} className="relative group inline-block">
                           <motion.span 
                             initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.8 }}
-                            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[10px] font-black uppercase tracking-widest shadow-sm border cursor-pointer ${
+                            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[10px] font-black uppercase tracking-widest shadow-sm border cursor-pointer${
                               tag.type === "role" ? "bg-brand-tint dark:bg-brand/10 text-brand text-brand border-brand-border border-brand-border" : "bg-brand-tint dark:bg-brand/10 text-brand text-brand border-brand-border border-brand-border"
                             }`}
                           >
@@ -1266,7 +1266,7 @@ export default function TalentCalendarPage() {
                             {bid.talent?.category ? ` • ${bid.talent.category}` : ""}
                           </p>
                           <div className="flex items-center gap-2 mt-1">
-                            <span className={`text-[8.5px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full ${
+                            <span className={`text-[8.5px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full${
                               bid.status === "ACCEPTED" ? "bg-brand/10 text-brand text-brand border border-brand-border" :
                               bid.status === "REJECTED" ? "bg-danger/10 text-danger text-danger border border-danger-border" :
                               "bg-brand-tint text-brand border border-brand-border"

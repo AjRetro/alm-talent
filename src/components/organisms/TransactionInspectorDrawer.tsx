@@ -122,19 +122,19 @@ export function TransactionInspectorDrawer({
   const statusConfig = {
     PROCESSING: {
       label: "Locked in Safe Escrow",
-      badgeClass: "bg-[#F4F4F5] text-[#52525B] border border-[#E4E4E7]/70",
+      badgeClass: "bg-[#F4F4F5] dark:bg-[#27272A] text-[#52525B] dark:text-[#A1A1AA] border border-[#E4E4E7]/70 dark:border-[#27272A]",
       icon: <Lock className="w-4 h-4 text-charcoal" />,
       subtext: "Funds are securely locked by the platform awaiting event sign-off.",
     },
     READY_TO_CLAIM: {
       label: "Ready to Release",
-      badgeClass: "bg-[#F4F4F5] text-[#18181B] border border-[#E4E4E7]/60",
+      badgeClass: "bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7]/60 dark:border-[#27272A]",
       icon: <Zap className="w-4 h-4 text-brand" />,
       subtext: "Event milestone verified. Talent can immediately claim their earnings.",
     },
     CLAIMED: {
       label: "Settled & Paid Out",
-      badgeClass: "bg-[#F4F4F5] text-[#18181B] border border-[#E4E4E7]",
+      badgeClass: "bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7] dark:border-[#27272A]",
       icon: <CheckCircle2 className="w-4 h-4 text-brand" />,
       subtext: "Funds have been paid out and received by the talent.",
     },
@@ -259,7 +259,7 @@ export function TransactionInspectorDrawer({
               {/* Highlight Status & Net Amount Card */}
               <div className="p-5 rounded-2xl bg-gradient-to-br from-black/[0.02] to-black/[0.05] dark:from-white/[0.03] dark:to-white/[0.06] border border-black/10 dark:border-white/10 flex flex-col gap-3">
                 <div className="flex items-center justify-between gap-2">
-                  <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest border ${statusConfig.badgeClass}`}>
+                  <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest border${statusConfig.badgeClass}`}>
                     {statusConfig.icon}
                     {statusConfig.label}
                   </span>
@@ -325,7 +325,7 @@ export function TransactionInspectorDrawer({
 
                   {/* Step 3: Event Completed */}
                   <div className="flex items-start gap-3.5 relative">
-                    <div className={`w-6 h-6 rounded-full flex items-center justify-center shrink-0 text-xs shadow-sm z-10 ${
+                    <div className={`w-6 h-6 rounded-full flex items-center justify-center shrink-0 text-xs shadow-sm z-10${
                       isEventCompleted ? "bg-brand text-white shadow-black/10" : "bg-[#F4F4F5] text-[#18181B] border border-[#E4E4E7]/60"
                     }`}>
                       {isEventCompleted ? "✓" : "3"}
@@ -333,7 +333,7 @@ export function TransactionInspectorDrawer({
                     <div className="min-w-0 flex-1 pt-0.5">
                       <div className="flex items-center justify-between">
                         <p className="text-xs font-black text-midnight dark:text-white">3. Event Executed</p>
-                        <span className={`text-[9px] font-bold ${isEventCompleted ? "text-brand" : "text-charcoal-muted"}`}>
+                        <span className={`text-[9px] font-bold${isEventCompleted ? "text-brand" : "text-charcoal-muted"}`}>
                           {isEventCompleted ? "Verified" : "Pending Execution"}
                         </span>
                       </div>
@@ -345,7 +345,7 @@ export function TransactionInspectorDrawer({
 
                   {/* Step 4: Escrow Released */}
                   <div className="flex items-start gap-3.5 relative">
-                    <div className={`w-6 h-6 rounded-full flex items-center justify-center shrink-0 text-xs shadow-sm z-10 ${
+                    <div className={`w-6 h-6 rounded-full flex items-center justify-center shrink-0 text-xs shadow-sm z-10${
                       isReleased ? "bg-brand text-white" : "bg-black/10 dark:bg-white/10 text-carbon dark:text-white/60"
                     }`}>
                       {isReleased ? "✓" : "4"}
@@ -353,7 +353,7 @@ export function TransactionInspectorDrawer({
                     <div className="min-w-0 flex-1 pt-0.5">
                       <div className="flex items-center justify-between">
                         <p className="text-xs font-black text-midnight dark:text-white">4. Authorized for Talent Release</p>
-                        <span className={`text-[9px] font-bold ${isReleased ? "text-brand" : "text-carbon/60"}`}>
+                        <span className={`text-[9px] font-bold${isReleased ? "text-brand" : "text-carbon/60"}`}>
                           {isReleased ? "Clearance Granted" : "Awaiting Authorization"}
                         </span>
                       </div>
@@ -365,7 +365,7 @@ export function TransactionInspectorDrawer({
 
                   {/* Step 5: Settled & Claimed */}
                   <div className="flex items-start gap-3.5 relative">
-                    <div className={`w-6 h-6 rounded-full flex items-center justify-center shrink-0 text-xs shadow-sm z-10 ${
+                    <div className={`w-6 h-6 rounded-full flex items-center justify-center shrink-0 text-xs shadow-sm z-10${
                       isClaimed ? "bg-charcoal text-white" : "bg-black/10 dark:bg-white/10 text-carbon dark:text-white/60"
                     }`}>
                       {isClaimed ? "💎" : "5"}
@@ -373,7 +373,7 @@ export function TransactionInspectorDrawer({
                     <div className="min-w-0 flex-1 pt-0.5">
                       <div className="flex items-center justify-between">
                         <p className="text-xs font-black text-midnight dark:text-white">5. Settled to Talent</p>
-                        <span className={`text-[9px] font-bold ${isClaimed ? "text-charcoal" : "text-carbon/60"}`}>
+                        <span className={`text-[9px] font-bold${isClaimed ? "text-charcoal" : "text-carbon/60"}`}>
                           {isClaimed ? "Paid Out" : "Pending Claim"}
                         </span>
                       </div>

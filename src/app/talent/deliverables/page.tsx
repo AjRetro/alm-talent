@@ -391,7 +391,7 @@ export default function TalentDeliverables() {
                                 </a>
                               )}
                               {log.attachments && log.attachments.length > 0 && (
-                                <span className="inline-flex items-center gap-1 text-[9px] font-black uppercase tracking-wider text-brand bg-[#F4F4F5] dark:bg-[#F4F4F5] px-2 py-1 rounded-md border border-border border-border">
+                                <span className="inline-flex items-center gap-1 text-[9px] font-black uppercase tracking-wider text-brand bg-[#F4F4F5] dark:bg-[#27272A] px-2 py-1 rounded-md border border-border border-border">
                                   <ImageIcon className="w-3 h-3" /> {log.attachments.length}
                                 </span>
                               )}
@@ -610,21 +610,21 @@ export default function TalentDeliverables() {
 function StatusBadge({ status }: { status: string }) {
   if (status === "VERIFIED") {
     return (
-      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#F4F4F5] text-[#18181B] border border-[#E4E4E7]/60 text-[8px] font-black uppercase tracking-widest shadow-sm whitespace-nowrap">
+      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7]/60 dark:border-[#27272A] text-[8px] font-black uppercase tracking-widest shadow-sm whitespace-nowrap">
         <CheckCircle2 className="w-3 h-3" /> Verified & Paid
       </span>
     );
   }
   if (status === "UNDER_REVIEW") {
     return (
-      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#F4F4F5] text-[#52525B] border border-[#E4E4E7]/70 text-[8px] font-black uppercase tracking-widest shadow-sm relative whitespace-nowrap">
+      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#F4F4F5] dark:bg-[#27272A] text-[#52525B] dark:text-[#A1A1AA] border border-[#E4E4E7]/70 dark:border-[#27272A] text-[8px] font-black uppercase tracking-widest shadow-sm relative whitespace-nowrap">
         <Clock className="w-3 h-3 relative z-10" /> Under Review
       </span>
     );
   }
   if (status === "REJECTED") {
     return (
-      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#F4F4F5] text-[#18181B] border border-[#E4E4E7] text-[8px] font-black uppercase tracking-widest shadow-sm whitespace-nowrap">
+      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7] dark:border-[#27272A] text-[8px] font-black uppercase tracking-widest shadow-sm whitespace-nowrap">
         <AlertCircle className="w-3 h-3" /> Revision Needed
       </span>
     );

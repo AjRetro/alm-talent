@@ -16,10 +16,10 @@ import { toast } from "sonner";
 
 // --- COLOR MAP TO PREVENT TAILWIND PURGING ---
 const KPI_COLORS: Record<string, { bg: string, iconBg: string, badge: string, hoverBorder: string }> = {
-  emerald: { bg: "bg-[#18181B]", iconBg: "bg-[#F4F4F5] text-[#18181B] border-[#E4E4E7]/60", badge: "text-[#18181B] bg-[#F4F4F5] border-[#E4E4E7]/60", hoverBorder: "hover:border-[#18181B]" },
-  blue: { bg: "bg-[#18181B]", iconBg: "bg-[#FAFAFA] text-[#18181B] border-[#E4E4E7]/60", badge: "text-[#18181B] bg-[#FAFAFA] border-[#E4E4E7]/60", hoverBorder: "hover:border-[#18181B]" },
-  indigo: { bg: "bg-[#18181B]", iconBg: "bg-[#FFFFFF] text-[#18181B] border-[#E4E4E7]/60", badge: "text-[#18181B] bg-[#FFFFFF] border-[#E4E4E7]/60", hoverBorder: "hover:border-[#18181B]" },
-  amber: { bg: "bg-[#18181B]", iconBg: "bg-[#F4F4F5] text-[#18181B] border-[#E4E4E7]/60", badge: "text-[#18181B] bg-[#F4F4F5] border-[#E4E4E7]/60", hoverBorder: "hover:border-[#18181B]" },
+  emerald: { bg: "bg-[#18181B]", iconBg: "bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border-[#E4E4E7]/60 dark:border-[#27272A]", badge: "text-[#18181B] dark:text-[#FAFAFA] bg-[#F4F4F5] dark:bg-[#27272A] border-[#E4E4E7]/60 dark:border-[#27272A]", hoverBorder: "hover:border-[#18181B]" },
+  blue: { bg: "bg-[#18181B]", iconBg: "bg-[#FAFAFA] dark:bg-[#18181B] text-[#18181B] dark:text-[#FAFAFA] border-[#E4E4E7]/60 dark:border-[#27272A]", badge: "text-[#18181B] dark:text-[#FAFAFA] bg-[#FAFAFA] dark:bg-[#18181B] border-[#E4E4E7]/60 dark:border-[#27272A]", hoverBorder: "hover:border-[#18181B]" },
+  indigo: { bg: "bg-[#18181B]", iconBg: "bg-[#FFFFFF] dark:bg-[#18181B] text-[#18181B] dark:text-[#FAFAFA] border-[#E4E4E7]/60 dark:border-[#27272A]", badge: "text-[#18181B] dark:text-[#FAFAFA] bg-[#FFFFFF] dark:bg-[#18181B] border-[#E4E4E7]/60 dark:border-[#27272A]", hoverBorder: "hover:border-[#18181B]" },
+  amber: { bg: "bg-[#18181B]", iconBg: "bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border-[#E4E4E7]/60 dark:border-[#27272A]", badge: "text-[#18181B] dark:text-[#FAFAFA] bg-[#F4F4F5] dark:bg-[#27272A] border-[#E4E4E7]/60 dark:border-[#27272A]", hoverBorder: "hover:border-[#18181B]" },
   rose: { bg: "bg-danger", iconBg: "bg-danger-tint text-danger border-danger-border", badge: "text-danger bg-danger-tint border-danger-border", hoverBorder: "hover:border-danger" },
 };
 
@@ -155,15 +155,15 @@ export default function AdminDashboardPage() {
           ROW 1: ROLE-SPECIFIC KPI STRIP
           ========================================= */}
       {currentKPIs.map((kpi) => (
-        <motion.div key={kpi.id} variants={item} className={`bg-surface backdrop-blur-xl p-5 sm:p-6 rounded-[1.8rem] sm:rounded-[2rem] border border-black/10 dark:border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none flex flex-col justify-between group hover:-translate-y-1 transition-all cursor-default relative overflow-hidden ${KPI_COLORS[kpi.color].hoverBorder}`}>
+        <motion.div key={kpi.id} variants={item} className={`bg-surface backdrop-blur-xl p-5 sm:p-6 rounded-[1.8rem] sm:rounded-[2rem] border border-black/10 dark:border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none flex flex-col justify-between group hover:-translate-y-1 transition-all cursor-default relative overflow-hidden${KPI_COLORS[kpi.color].hoverBorder}`}>
           
-          <div className={`absolute -right-10 -top-10 w-32 h-32 rounded-full blur-3xl opacity-0 group-hover:opacity-20 transition-opacity duration-500 ${KPI_COLORS[kpi.color].bg}`} />
+          <div className={`absolute -right-10 -top-10 w-32 h-32 rounded-full blur-3xl opacity-0 group-hover:opacity-20 transition-opacity duration-500${KPI_COLORS[kpi.color].bg}`} />
 
           <div className="flex justify-between items-start mb-6 relative z-10">
-            <div className={`w-12 h-12 rounded-[1.2rem] flex items-center justify-center group-hover:scale-110 transition-transform shadow-sm border ${KPI_COLORS[kpi.color].iconBg}`}>
+            <div className={`w-12 h-12 rounded-[1.2rem] flex items-center justify-center group-hover:scale-110 transition-transform shadow-sm border${KPI_COLORS[kpi.color].iconBg}`}>
               <kpi.icon className="w-5 h-5" />
             </div>
-            <span className={`flex items-center gap-1.5 text-[10px] font-black uppercase tracking-widest px-3 py-1.5 rounded-full border ${KPI_COLORS[kpi.color].badge}`}>
+            <span className={`flex items-center gap-1.5 text-[10px] font-black uppercase tracking-widest px-3 py-1.5 rounded-full border${KPI_COLORS[kpi.color].badge}`}>
               {kpi.trend}
             </span>
           </div>
@@ -243,7 +243,7 @@ export default function AdminDashboardPage() {
                 )}
                 
                 {/* Timeline Icon */}
-                <div className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 shadow-sm border relative z-10 ${
+                <div className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 shadow-sm border relative z-10${
                   activity.status === "pending" ? "bg-[#F4F4F5] text-[#52525B] border border-[#E4E4E7]/70" :
                   activity.status === "success" ? "bg-[#F4F4F5] text-[#18181B] border border-[#E4E4E7]/60" :
                   "bg-[#F4F4F5] text-charcoal border-border"
@@ -298,7 +298,7 @@ function ActionRow({ category, title, desc, urgent = false, onClick }: { categor
   return (
     <div onClick={onClick} className="flex items-center justify-between p-4 bg-white/5 rounded-2xl border border-white/5 hover:bg-white/10 hover:border-white/20 transition-all cursor-pointer group">
       <div className="flex items-center gap-4 min-w-0">
-        <div className={`w-2 h-2 rounded-full shrink-0 ${urgent ? "bg-danger animate-pulse" : "bg-white/20"}`}></div>
+        <div className={`w-2 h-2 rounded-full shrink-0${urgent ? "bg-danger animate-pulse" : "bg-white/20"}`}></div>
         
         <div className="min-w-0">
           <h4 className="text-sm font-black text-[#FFFFFF] group-hover:text-[#FFFFFF] transition-colors truncate">{title}</h4>
@@ -306,7 +306,7 @@ function ActionRow({ category, title, desc, urgent = false, onClick }: { categor
         </div>
       </div>
       
-      <span className={`text-[8px] font-black uppercase tracking-widest px-2.5 py-1.5 rounded-md border shrink-0 ml-3 flex items-center gap-1.5 ${badgeColors}`}>
+      <span className={`text-[8px] font-black uppercase tracking-widest px-2.5 py-1.5 rounded-md border shrink-0 ml-3 flex items-center gap-1.5${badgeColors}`}>
         {getIcon()} {category}
       </span>
     </div>

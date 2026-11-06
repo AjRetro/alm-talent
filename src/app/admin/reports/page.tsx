@@ -354,7 +354,7 @@ export default function ReportReviewerPage() {
         title="Report Reviewer"
         breadcrumb="Deliverables & QA"
         badge={
-          <span className="px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-[#F4F4F5] text-[#18181B] border border-[#E4E4E7]/60">
+          <span className="px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7]/60 dark:border-[#27272A]">
             {deliverables.filter(d => d.status === "UNDER_REVIEW").length} Pending Review
           </span>
         }
@@ -376,9 +376,9 @@ export default function ReportReviewerPage() {
       {/* Metric Cards */}
       <motion.div variants={item} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
         <div className="bg-white/90 dark:bg-midnight/60 backdrop-blur-xl p-5 sm:p-6 rounded-[1.5rem] sm:rounded-[2rem] border border-black/10 dark:border-white/5 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none relative overflow-hidden group hover:-translate-y-1 transition-transform cursor-default">
-          <div className="absolute -right-10 -top-10 w-32 h-32 rounded-full blur-3xl opacity-0 group-hover:opacity-20 transition-opacity duration-500 bg-[#F4F4F5]" />
+          <div className="absolute -right-10 -top-10 w-32 h-32 rounded-full blur-3xl opacity-0 group-hover:opacity-20 transition-opacity duration-500 bg-[#F4F4F5] dark:bg-[#27272A]" />
           <div className="flex justify-between items-start mb-4 relative z-10">
-            <div className="w-10 h-10 bg-[#F4F4F5] rounded-2xl flex items-center justify-center text-charcoal border border-border shadow-sm dark:shadow-none">
+            <div className="w-10 h-10 bg-[#F4F4F5] dark:bg-[#27272A] rounded-2xl flex items-center justify-center text-charcoal border border-border shadow-sm dark:shadow-none">
               <Clock className="w-4 h-4" />
             </div>
           </div>
@@ -393,7 +393,7 @@ export default function ReportReviewerPage() {
         <div className="bg-white/90 dark:bg-midnight/60 backdrop-blur-xl p-5 sm:p-6 rounded-[1.5rem] sm:rounded-[2rem] border border-black/10 dark:border-white/5 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none relative overflow-hidden group hover:-translate-y-1 transition-transform cursor-default">
           <div className="absolute -right-10 -top-10 w-32 h-32 rounded-full blur-3xl opacity-0 group-hover:opacity-20 transition-opacity duration-500 bg-brand/20" />
           <div className="flex justify-between items-start mb-4 relative z-10">
-            <div className="w-10 h-10 bg-[#F4F4F5] rounded-2xl flex items-center justify-center text-brand border border-[#E4E4E7] shadow-sm dark:shadow-none">
+            <div className="w-10 h-10 bg-[#F4F4F5] dark:bg-[#27272A] rounded-2xl flex items-center justify-center text-brand border border-[#E4E4E7] dark:border-[#27272A] shadow-sm dark:shadow-none">
               <CheckCircle2 className="w-4 h-4" />
             </div>
           </div>
@@ -423,7 +423,7 @@ export default function ReportReviewerPage() {
         <div className="bg-white/90 dark:bg-midnight/60 backdrop-blur-xl p-5 sm:p-6 rounded-[1.5rem] sm:rounded-[2rem] border border-black/10 dark:border-white/5 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none relative overflow-hidden group hover:-translate-y-1 transition-transform cursor-default">
           <div className="absolute -right-10 -top-10 w-32 h-32 rounded-full blur-3xl opacity-0 group-hover:opacity-20 transition-opacity duration-500 bg-brand/20" />
           <div className="flex justify-between items-start mb-4 relative z-10">
-            <div className="w-10 h-10 bg-[#F4F4F5] rounded-2xl flex items-center justify-center text-charcoal border border-border shadow-sm dark:shadow-none">
+            <div className="w-10 h-10 bg-[#F4F4F5] dark:bg-[#27272A] rounded-2xl flex items-center justify-center text-charcoal border border-border shadow-sm dark:shadow-none">
               <Sparkles className="w-4 h-4" />
             </div>
           </div>
@@ -494,7 +494,7 @@ export default function ReportReviewerPage() {
                       <p className="text-[9px] text-carbon/60 dark:text-white/50">Submitted: {new Date(deliv.submittedAt).toLocaleDateString()}</p>
                     </div>
                   </div>
-                  <span className={`inline-flex px-2.5 py-1 rounded-full text-[8.5px] font-black uppercase tracking-widest border shrink-0 ${
+                  <span className={`inline-flex px-2.5 py-1 rounded-full text-[8.5px] font-black uppercase tracking-widest border shrink-0${
                     deliv.status === "VERIFIED" ? "bg-[#F4F4F5] text-[#18181B] border border-[#E4E4E7]/60" :
                     deliv.status === "UNDER_REVIEW" ? "bg-[#F4F4F5] text-[#52525B] border border-[#E4E4E7]/70" :
                     deliv.status === "REJECTED" ? "bg-[#F4F4F5] text-[#18181B] border border-[#E4E4E7]" :
@@ -533,7 +533,7 @@ export default function ReportReviewerPage() {
                         href={safeLink} 
                         target="_blank" 
                         rel="noopener noreferrer"
-                        className={`flex-1 inline-flex items-center justify-center gap-2 px-3 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all border shadow-sm ${
+                        className={`flex-1 inline-flex items-center justify-center gap-2 px-3 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all border shadow-sm${
                           isGDrive 
                             ? "bg-[#F4F4F5] hover:bg-[#F4F4F5] text-charcoal border-border"
                             : isDropbox
@@ -602,13 +602,13 @@ export default function ReportReviewerPage() {
                   <button 
                     onClick={() => handleToggleFeatured(deliv)}
                     disabled={isProcessingAction || !deliv.attachments || deliv.attachments.length === 0}
-                    className={`flex-1 min-h-[44px] py-2.5 px-3 rounded-xl border text-[9px] font-black uppercase tracking-widest transition-all flex items-center justify-center gap-1.5 disabled:opacity-40 active:scale-95 ${
+                    className={`flex-1 min-h-[44px] py-2.5 px-3 rounded-xl border text-[9px] font-black uppercase tracking-widest transition-all flex items-center justify-center gap-1.5 disabled:opacity-40 active:scale-95${
                       deliv.isFeatured 
                         ? "bg-brand text-white border-brand shadow-md shadow-black/10" 
                         : "bg-white dark:bg-midnight/40 text-midnight dark:text-white border-black/10 dark:border-white/10"
                     }`}
                   >
-                    <Sparkles className={`w-3.5 h-3.5 ${deliv.isFeatured ? "text-brand fill-brand" : "text-brand"}`} />
+                    <Sparkles className={`w-3.5 h-3.5${deliv.isFeatured ? "text-brand fill-brand" : "text-brand"}`} />
                     {deliv.isFeatured ? "Featured" : "Showcase"}
                   </button>
 
@@ -701,7 +701,7 @@ export default function ReportReviewerPage() {
                               href={safeLink} 
                               target="_blank" 
                               rel="noopener noreferrer" 
-                              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[9px] font-black uppercase tracking-widest transition-all border shadow-sm truncate ${
+                              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[9px] font-black uppercase tracking-widest transition-all border shadow-sm truncate${
                                 isGDrive
                                   ? "bg-[#F4F4F5] hover:bg-[#F4F4F5] text-charcoal border-border dark:border-border"
                                   : isDropbox
@@ -776,7 +776,7 @@ export default function ReportReviewerPage() {
                     {/* Status Column */}
                     <td className="px-4 py-4">
                       <div className="flex flex-col gap-1.5 items-start shrink-0 min-w-[150px]">
-                        <span className={`inline-flex px-2.5 py-1 rounded-full text-[8.5px] font-black uppercase tracking-wider border shadow-xs whitespace-nowrap shrink-0 ${
+                        <span className={`inline-flex px-2.5 py-1 rounded-full text-[8.5px] font-black uppercase tracking-wider border shadow-xs whitespace-nowrap shrink-0${
                           deliv.status === "VERIFIED" ? "bg-[#F4F4F5] text-[#18181B] border border-[#E4E4E7]/60" :
                           deliv.status === "UNDER_REVIEW" ? "bg-[#F4F4F5] text-[#52525B] border border-[#E4E4E7]/70" :
                           deliv.status === "REJECTED" ? "bg-[#F4F4F5] text-[#18181B] border border-[#E4E4E7]" :
@@ -801,13 +801,13 @@ export default function ReportReviewerPage() {
                           onClick={() => handleToggleFeatured(deliv)}
                           disabled={isProcessingAction || !deliv.attachments || deliv.attachments.length === 0}
                           title={!deliv.attachments || deliv.attachments.length === 0 ? "Deliverable must have an uploaded image to feature on Visual Mastery" : "Toggle Showcase on Landing Page"}
-                          className={`px-2 py-1.5 rounded-lg border text-[8.5px] font-black uppercase tracking-wider transition-all flex items-center gap-1 whitespace-nowrap shrink-0 disabled:opacity-40 disabled:cursor-not-allowed ${
+                          className={`px-2 py-1.5 rounded-lg border text-[8.5px] font-black uppercase tracking-wider transition-all flex items-center gap-1 whitespace-nowrap shrink-0 disabled:opacity-40 disabled:cursor-not-allowed${
                             deliv.isFeatured 
                               ? "bg-brand text-white border-brand shadow-md shadow-black/10" 
                               : "bg-white hover:bg-black/5 text-midnight dark:text-white border-black/10 dark:border-white/10"
                           }`}
                         >
-                          <Sparkles className={`w-3 h-3 ${deliv.isFeatured ? "text-brand fill-brand" : "text-brand"}`} />
+                          <Sparkles className={`w-3 h-3${deliv.isFeatured ? "text-brand fill-brand" : "text-brand"}`} />
                           <span>{deliv.isFeatured ? "Featured" : "Showcase"}</span>
                         </button>
 
@@ -1137,7 +1137,7 @@ export default function ReportReviewerPage() {
                   <button
                     key={idx}
                     onClick={() => setPreviewModal(prev => ({ ...prev, currentIndex: idx }))}
-                    className={`w-12 h-12 rounded-xl overflow-hidden border-2 transition-all shrink-0 ${
+                    className={`w-12 h-12 rounded-xl overflow-hidden border-2 transition-all shrink-0${
                       idx === previewModal.currentIndex
                         ? "border-brand scale-105 shadow-lg shadow-black/10"
                         : "border-white/20 opacity-60 hover:opacity-100"

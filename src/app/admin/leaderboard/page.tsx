@@ -141,7 +141,7 @@ export default function LeaderboardEnginePage() {
         title="Leaderboard Engine"
         breadcrumb="Algorithm & Scoring"
         badge={
-          <span className="px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-[#F4F4F5] text-[#18181B] border border-[#E4E4E7]/60">
+          <span className="px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7]/60 dark:border-[#27272A]">
             Live Simulation
           </span>
         }
@@ -231,7 +231,7 @@ export default function LeaderboardEnginePage() {
                       <p className="text-[10px] font-black text-midnight dark:text-white">{t.events} Evt</p>
                       <p className="text-[10px] font-bold text-brand flex items-center justify-end gap-1"><Star className="w-3 h-3 fill-current" /> {t.rating.toFixed(1)}</p>
                     </div>
-                    <div className="text-[10px] font-black text-[#18181B] bg-[#F4F4F5] px-2.5 py-1.5 rounded-lg border border-[#E4E4E7]/60 flex items-center gap-1 shadow-sm dark:shadow-none">
+                    <div className="text-[10px] font-black text-[#18181B] dark:text-[#FAFAFA] bg-[#F4F4F5] dark:bg-[#27272A] px-2.5 py-1.5 rounded-lg border border-[#E4E4E7]/60 dark:border-[#27272A] flex items-center gap-1 shadow-sm dark:shadow-none">
                       Base Data <Users className="w-3 h-3" />
                     </div>
                   </div>
@@ -252,15 +252,15 @@ export default function LeaderboardEnginePage() {
             {/* Header & Publish Button */}
             <div className="flex flex-wrap items-center justify-between gap-3 mb-10 relative z-10">
               <span className="bg-white/10 text-white border border-white/20 px-3.5 py-1.5 rounded-full text-[9px] font-black uppercase tracking-widest flex items-center gap-2 backdrop-blur-md">
-                <span className="w-2 h-2 rounded-full bg-white animate-pulse"></span> Preview Output
+                <span className="w-2 h-2 rounded-full bg-white dark:bg-[#18181B] animate-pulse"></span> Preview Output
               </span>
               
               <button 
                 onClick={handlePublish}
                 disabled={isPublishing || baseTalents.length === 0}
-                className="bg-white hover:bg-[#F4F4F5] text-[#18181B] px-5 py-3 rounded-xl text-[10px] font-black uppercase tracking-widest hover:scale-[1.02] active:scale-[0.98] transition-all shadow-lg disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2 cursor-pointer"
+                className="bg-white dark:bg-[#18181B] hover:bg-[#F4F4F5] text-[#18181B] dark:text-[#FAFAFA] px-5 py-3 rounded-xl text-[10px] font-black uppercase tracking-widest hover:scale-[1.02] active:scale-[0.98] transition-all shadow-lg disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2 cursor-pointer"
               >
-                {isPublishing ? <Loader2 className="w-4 h-4 animate-spin text-[#18181B]" /> : publishSuccess ? <CheckCircle2 className="w-4 h-4 text-[#18181B]" /> : <ArrowUpRight className="w-4 h-4 text-[#18181B]" />}
+                {isPublishing ? <Loader2 className="w-4 h-4 animate-spin text-[#18181B] dark:text-[#FAFAFA]" /> : publishSuccess ? <CheckCircle2 className="w-4 h-4 text-[#18181B] dark:text-[#FAFAFA]" /> : <ArrowUpRight className="w-4 h-4 text-[#18181B] dark:text-[#FAFAFA]" />}
                 {isPublishing ? "Syncing DB..." : publishSuccess ? "Published!" : "Publish to Live"}
               </button>
             </div>
