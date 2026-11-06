@@ -291,7 +291,7 @@ export default function CommunicationsPage() {
         title="Partner Relations"
         breadcrumb="Partnerships"
         badge={
-          <span className="px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-[#F4F4F5] text-[#18181B] border border-[#E4E4E7]/60">
+          <span className="px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7]/60 dark:border-[#27272A]">
             Client Matrix
           </span>
         }
@@ -321,7 +321,7 @@ export default function CommunicationsPage() {
             <button 
               key={tab}
               onClick={() => setActiveTab(tab)}
-              className={`px-6 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all whitespace-nowrap flex items-center gap-2 ${
+              className={`px-6 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all whitespace-nowrap flex items-center gap-2${
                 activeTab === tab 
                   ? "bg-black/5 text-midnight dark:text-white shadow-sm dark:shadow-none border border-black/5 dark:border-white/5" 
                   : "text-carbon hover:text-midnight dark:text-white hover:bg-black/5 dark:bg-white/5"
@@ -368,9 +368,9 @@ export default function CommunicationsPage() {
                 </div>
                 
                 <div className="bg-white/90 dark:bg-midnight/60 backdrop-blur-xl p-5 sm:p-6 rounded-[1.5rem] sm:rounded-[2rem] border border-black/10 dark:border-white/5 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none relative overflow-hidden group hover:-translate-y-1 transition-transform cursor-default">
-                  <div className="absolute -right-10 -top-10 w-32 h-32 rounded-full blur-3xl opacity-0 group-hover:opacity-10 transition-opacity duration-500 bg-[#F4F4F5]" />
+                  <div className="absolute -right-10 -top-10 w-32 h-32 rounded-full blur-3xl opacity-0 group-hover:opacity-10 transition-opacity duration-500 bg-[#F4F4F5] dark:bg-[#27272A]" />
                   <div className="flex justify-between items-start mb-4 relative z-10">
-                    <div className="w-10 h-10 bg-[#F4F4F5] rounded-2xl flex items-center justify-center text-charcoal border border-border shadow-sm dark:shadow-none">
+                    <div className="w-10 h-10 bg-[#F4F4F5] dark:bg-[#27272A] rounded-2xl flex items-center justify-center text-charcoal border border-border shadow-sm dark:shadow-none">
                       <Clock className="w-4 h-4" />
                     </div>
                   </div>
@@ -432,7 +432,7 @@ export default function CommunicationsPage() {
                           <p className="text-[10px] font-bold text-brand mt-0.5">{ptn.contactPerson} · {ptn.email}</p>
                           <p className="text-[9px] text-carbon/60 dark:text-white/50">Submitted: {new Date(ptn.submittedAt).toLocaleDateString()}</p>
                         </div>
-                        <span className={`inline-flex px-2.5 py-1 rounded-full text-[8.5px] font-black uppercase tracking-widest border shrink-0 ${
+                        <span className={`inline-flex px-2.5 py-1 rounded-full text-[8.5px] font-black uppercase tracking-widest border shrink-0${
                           ptn.status === "ACCEPTED" ? "bg-[#F4F4F5] text-[#18181B] border border-[#E4E4E7]/60" :
                           ptn.status === "UNDER_REVIEW" ? "bg-[#F4F4F5] text-[#52525B] border border-[#E4E4E7]/70" :
                           ptn.status === "REJECTED" ? "bg-[#F4F4F5] text-[#18181B] border border-[#E4E4E7]" :
@@ -443,7 +443,7 @@ export default function CommunicationsPage() {
                       </div>
 
                       <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-black/5 dark:border-white/5 text-[10px]">
-                        <span className="bg-[#F4F4F5] text-charcoal border border-border px-2 py-0.5 rounded text-[8.5px] font-black uppercase tracking-wider">
+                        <span className="bg-[#F4F4F5] dark:bg-[#27272A] text-charcoal border border-border px-2 py-0.5 rounded text-[8.5px] font-black uppercase tracking-wider">
                           {formatEnum(ptn.type)}
                         </span>
                         {ptn.budget && (
@@ -463,7 +463,7 @@ export default function CommunicationsPage() {
                         {(ptn.status === "UNDER_REVIEW" || ptn.status === "ACCEPTED") && (
                           <button
                             onClick={() => handleSelectPartner(ptn.id)}
-                            className={`w-full py-2.5 rounded-xl border text-[10px] font-black uppercase tracking-widest flex items-center justify-center gap-2 active:scale-95 transition-all ${
+                            className={`w-full py-2.5 rounded-xl border text-[10px] font-black uppercase tracking-widest flex items-center justify-center gap-2 active:scale-95 transition-all${
                               activePtnId === ptn.id
                                 ? "border-brand text-brand bg-brand-tint"
                                 : "border-black/10 dark:border-white/10 text-midnight dark:text-white bg-white dark:bg-midnight/40"
@@ -504,7 +504,7 @@ export default function CommunicationsPage() {
                             <p className="text-[10px] font-bold text-carbon/60 dark:text-white/50 mt-0.5 truncate">{ptn.email}</p>
                           </td>
                           <td className="px-6 py-4">
-                            <span className="bg-[#F4F4F5] text-charcoal px-3 py-1.5 rounded-md text-[9px] font-black uppercase tracking-widest border border-border truncate inline-block max-w-full">
+                            <span className="bg-[#F4F4F5] dark:bg-[#27272A] text-charcoal px-3 py-1.5 rounded-md text-[9px] font-black uppercase tracking-widest border border-border truncate inline-block max-w-full">
                               {formatEnum(ptn.type)}
                             </span>
                             {ptn.budget && (
@@ -515,7 +515,7 @@ export default function CommunicationsPage() {
                             )}
                           </td>
                           <td className="px-6 py-4">
-                            <span className={`inline-flex px-3 py-1.5 rounded-full text-[9px] font-black uppercase tracking-widest border shadow-sm dark:shadow-none whitespace-nowrap ${
+                            <span className={`inline-flex px-3 py-1.5 rounded-full text-[9px] font-black uppercase tracking-widest border shadow-sm dark:shadow-none whitespace-nowrap${
                               ptn.status === "ACCEPTED" ? "bg-[#F4F4F5] text-[#18181B] border border-[#E4E4E7]/60" :
                               ptn.status === "UNDER_REVIEW" ? "bg-[#F4F4F5] text-[#52525B] border border-[#E4E4E7]/70" :
                               ptn.status === "REJECTED" ? "bg-[#F4F4F5] text-[#18181B] border border-[#E4E4E7]" :
@@ -537,7 +537,7 @@ export default function CommunicationsPage() {
                               {(ptn.status === "UNDER_REVIEW" || ptn.status === "ACCEPTED") && (
                                 <button
                                   onClick={() => handleSelectPartner(ptn.id)}
-                                  className={`px-3 py-1.5 rounded-lg border text-[9px] font-black uppercase tracking-widest shadow-sm transition-all whitespace-nowrap flex items-center gap-1.5 ${
+                                  className={`px-3 py-1.5 rounded-lg border text-[9px] font-black uppercase tracking-widest shadow-sm transition-all whitespace-nowrap flex items-center gap-1.5${
                                     activePtnId === ptn.id
                                       ? "border-brand text-brand bg-brand-tint"
                                       : "border-black/10 dark:border-white/10 text-midnight dark:text-white hover:bg-black/5"
@@ -583,7 +583,7 @@ export default function CommunicationsPage() {
               className="h-[calc(100vh-250px)] min-h-[500px] bg-white/90 dark:bg-midnight/60 backdrop-blur-xl rounded-[1.5rem] sm:rounded-[2rem] border border-black/10 dark:border-white/5 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none flex overflow-hidden"
             >
               {/* Left: Chat Room List */}
-              <div className={`w-full sm:w-[320px] border-r border-black/10 dark:border-white/5 flex flex-col bg-black/[0.02] shrink-0 ${mobileShowChat ? "hidden sm:flex" : "flex"}`}>
+              <div className={`w-full sm:w-[320px] border-r border-black/10 dark:border-white/5 flex flex-col bg-black/[0.02] shrink-0${mobileShowChat ? "hidden sm:flex" : "flex"}`}>
                 <div className="p-6 border-b border-black/10 dark:border-white/5 bg-white/90 dark:bg-midnight/60">
                   <h3 className="text-sm font-black text-midnight dark:text-white tracking-tight mb-3">Active Negotiations</h3>
                   <div className="relative">
@@ -596,7 +596,7 @@ export default function CommunicationsPage() {
                     <div 
                       key={room.id} 
                       onClick={() => loadMessages(room.id)}
-                      className={`p-5 border-b border-black/5 dark:border-white/5 cursor-pointer transition-colors flex items-center gap-4 ${activeRoomId === room.id ? "bg-white dark:bg-midnight/40 shadow-sm dark:shadow-none border-l-4 border-l-gold" : "hover:bg-white/60 dark:bg-midnight/80 border-l-4 border-l-transparent"}`}
+                      className={`p-5 border-b border-black/5 dark:border-white/5 cursor-pointer transition-colors flex items-center gap-4${activeRoomId === room.id ? "bg-white dark:bg-midnight/40 shadow-sm dark:shadow-none border-l-4 border-l-gold" : "hover:bg-white/60 dark:bg-midnight/80 border-l-4 border-l-transparent"}`}
                     >
                       <div className="w-10 h-10 rounded-full bg-black/5 dark:bg-white/5 flex items-center justify-center shrink-0 border border-black/10 dark:border-white/5 overflow-hidden">
                         {room.client.image ? <img src={room.client.image} alt="Client" /> : <Building2 className="w-4 h-4 text-midnight dark:text-white" />}
@@ -618,7 +618,7 @@ export default function CommunicationsPage() {
               </div>
 
               {/* Right: Active Chat Window */}
-              <div className={`${mobileShowChat ? "flex" : "hidden sm:flex"} flex-1 flex-col bg-white/90 dark:bg-midnight/60 relative`}>
+              <div className={`${mobileShowChat ? "flex" : "hidden sm:flex"}flex-1 flex-col bg-white/90 dark:bg-midnight/60 relative`}>
                 {activeRoomId ? (
                   <>
                     <div className="h-[84px] border-b border-black/10 dark:border-white/5 bg-white/90 dark:bg-midnight/60 px-4 sm:px-8 flex items-center justify-between shrink-0">
@@ -647,15 +647,15 @@ export default function CommunicationsPage() {
                       {activeMessages.map(msg => {
                         const isAdmin = msg.sender.role === "CEO" || msg.sender.role === "COMMS_ADMIN";
                         return (
-                          <div key={msg.id} className={`flex flex-col max-w-[80%] ${isAdmin ? "self-end" : "self-start"}`}>
-                            <div className={`p-4 rounded-[1.5rem] shadow-sm dark:shadow-none border ${
+                          <div key={msg.id} className={`flex flex-col max-w-[80%]${isAdmin ? "self-end" : "self-start"}`}>
+                            <div className={`p-4 rounded-[1.5rem] shadow-sm dark:shadow-none border${
                               isAdmin 
                                 ? "bg-charcoal text-white border-charcoal rounded-tr-none" 
                                 : "bg-white dark:bg-midnight/40 text-midnight dark:text-white border-black/10 dark:border-white/5 rounded-tl-none"
                             }`}>
                               <p className="text-sm font-medium leading-relaxed">{msg.text}</p>
                             </div>
-                            <div className={`mt-2 flex items-center gap-2 ${isAdmin ? "justify-end" : "justify-start"}`}>
+                            <div className={`mt-2 flex items-center gap-2${isAdmin ? "justify-end" : "justify-start"}`}>
                               <p className="text-[9px] font-black uppercase tracking-widest text-carbon dark:text-white/60">{msg.sender.name}</p>
                               <span className="w-1 h-1 rounded-full bg-black/20"></span>
                               <p className="text-[9px] font-bold text-carbon/60 uppercase tracking-widest">
@@ -730,7 +730,7 @@ export default function CommunicationsPage() {
                   </button>
                 </div>
                 <div className="p-4 border-b border-black/10 dark:border-white/5 flex items-center justify-between gap-3 shrink-0">
-                  <span className={`inline-flex px-3 py-1.5 rounded-full text-[9px] font-black uppercase tracking-widest border ${
+                  <span className={`inline-flex px-3 py-1.5 rounded-full text-[9px] font-black uppercase tracking-widest border${
                     ptn?.status === "ACCEPTED" ? "bg-[#F4F4F5] text-[#18181B] border border-[#E4E4E7]/60" :
                     ptn?.status === "UNDER_REVIEW" ? "bg-[#F4F4F5] text-[#52525B] border border-[#E4E4E7]/70" :
                     "bg-black/5 text-carbon border-black/10"
@@ -767,8 +767,8 @@ export default function CommunicationsPage() {
                         const isAdmin = msg.sender.role === "CEO" || msg.sender.role === "COMMS_ADMIN";
                         const isImage = msg.fileUrl && /\.(jpg|jpeg|png|gif|webp)$/i.test(msg.fileUrl);
                         return (
-                          <div key={msg.id} className={`flex flex-col max-w-[80%] ${isAdmin ? "ml-auto items-end" : "items-start"}`}>
-                            <div className={`px-4 py-3 rounded-2xl text-sm font-medium leading-relaxed ${
+                          <div key={msg.id} className={`flex flex-col max-w-[80%]${isAdmin ? "ml-auto items-end" : "items-start"}`}>
+                            <div className={`px-4 py-3 rounded-2xl text-sm font-medium leading-relaxed${
                               isAdmin ? "bg-charcoal text-white rounded-tr-sm" : "bg-black/5 dark:bg-white/5 text-midnight dark:text-white rounded-tl-sm"
                             }`}>
                               {msg.text && <p>{msg.text}</p>}
@@ -778,7 +778,7 @@ export default function CommunicationsPage() {
                                 </a>
                               )}
                               {msg.fileUrl && !isImage && (
-                                <a href={msg.fileUrl} target="_blank" rel="noopener noreferrer" className={`flex items-center gap-2 mt-1 px-2.5 py-2 rounded-xl border transition-colors ${
+                                <a href={msg.fileUrl} target="_blank" rel="noopener noreferrer" className={`flex items-center gap-2 mt-1 px-2.5 py-2 rounded-xl border transition-colors${
                                   isAdmin ? "bg-white/10 border-white/20 hover:bg-white/20" : "bg-black/5 border-black/10 hover:bg-black/10"
                                 }`}>
                                   <FileText className="w-3.5 h-3.5 shrink-0" />

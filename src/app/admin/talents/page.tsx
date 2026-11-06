@@ -282,7 +282,7 @@ export default function AdminTalentsPage() {
         title="Talent Roster"
         breadcrumb="Roster Management"
         badge={
-          <span className="px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-[#F4F4F5] text-[#18181B] border border-[#E4E4E7]/60">
+          <span className="px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7]/60 dark:border-[#27272A]">
             {dbTalents.length} Profiles
           </span>
         }
@@ -391,7 +391,7 @@ export default function AdminTalentsPage() {
                 </button>
                 <button 
                   onClick={() => handleToggleSuspend(talent)} 
-                  className="min-h-[44px] py-2.5 px-2.5 rounded-xl bg-[#F4F4F5] text-[#18181B] border border-[#E4E4E7]/60 text-[9px] font-black uppercase tracking-wider flex items-center justify-center gap-1.5 active:scale-95 transition-all shadow-sm"
+                  className="min-h-[44px] py-2.5 px-2.5 rounded-xl bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7]/60 dark:border-[#27272A] text-[9px] font-black uppercase tracking-wider flex items-center justify-center gap-1.5 active:scale-95 transition-all shadow-sm"
                 >
                   <Ban className="w-3.5 h-3.5" /> {talent.status === 'Active' ? "Suspend" : "Activate"}
                 </button>
@@ -508,7 +508,7 @@ export default function AdminTalentsPage() {
             >
               <div className="p-8 bg-gradient-to-br from-black/[0.02] to-white border-b border-black/10 dark:border-white/5 flex justify-between items-start shrink-0">
                 <div>
-                  <span className={`${editingId ? 'bg-[#F4F4F5] text-charcoal border-border' : 'bg-danger-tint text-danger border-danger-border'} px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest mb-3 inline-flex items-center gap-1.5 shadow-sm dark:shadow-none border`}>
+                  <span className={`${editingId ? 'bg-[#F4F4F5] text-charcoal border-border' : 'bg-danger-tint text-danger border-danger-border'}px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest mb-3 inline-flex items-center gap-1.5 shadow-sm dark:shadow-none border`}>
                     {editingId ? <Pencil className="w-3 h-3" /> : <Sparkles className="w-3 h-3" />}
                     {editingId ? "Edit Roster" : "System Access"}
                   </span>
@@ -619,7 +619,7 @@ export default function AdminTalentsPage() {
 function StatusBadge({ status }: { status: TalentData["status"] }) {
   if (status === "Active") {
     return (
-      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F4F4F5] text-[#18181B] border border-[#E4E4E7]/60 text-[9px] font-black uppercase tracking-widest shadow-sm dark:shadow-none whitespace-nowrap">
+      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7]/60 dark:border-[#27272A] text-[9px] font-black uppercase tracking-widest shadow-sm dark:shadow-none whitespace-nowrap">
         <CheckCircle2 className="w-3 h-3" /> Active
       </span>
     );

@@ -33,7 +33,7 @@ export function ModuleHeader({
   return (
     <motion.div 
       variants={itemVariants} 
-      className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white/95 dark:bg-midnight/70 backdrop-blur-xl p-4 sm:p-6 rounded-[1.5rem] sm:rounded-[2rem] border border-[#E4E4E7]/60 dark:border-white/10 shadow-[0_10px_30px_-10px_rgba(24,24,27,0.05)] dark:shadow-none shrink-0"
+      className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white/95 dark:bg-[#18181B]/95 backdrop-blur-xl p-4 sm:p-6 rounded-[1.5rem] sm:rounded-[2rem] border border-[#E4E4E7]/60 dark:border-[#27272A] shadow-[0_10px_30px_-10px_rgba(24,24,27,0.05)] dark:shadow-none shrink-0"
     >
       <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
         <div className={`w-11 h-11 sm:w-12 sm:h-12 bg-gradient-to-br ${gradientFrom} ${gradientTo} rounded-2xl flex items-center justify-center text-white shadow-lg ${shadowColor} shrink-0`}>
@@ -41,20 +41,20 @@ export function ModuleHeader({
         </div>
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2 mb-0.5">
-            <span className="text-[10px] font-bold uppercase tracking-widest text-[#52525B] dark:text-[#18181B] truncate">
+            <span className="text-[10px] font-bold uppercase tracking-widest text-[#52525B] dark:text-[#A1A1AA] truncate">
               {breadcrumb}
             </span>
             <span className="text-[10px] text-[#A1A1AA] dark:text-white/20 select-none">/</span>
-            <span className="text-[10px] font-bold uppercase tracking-wider text-[#52525B] dark:text-[#18181B] truncate">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-[#52525B] dark:text-[#A1A1AA] truncate">
               {title}
             </span>
             {badge && <div className="inline-flex items-center shrink-0">{badge}</div>}
           </div>
-          <h2 className="text-xl sm:text-2xl font-black bg-gradient-to-r from-[#18181B] to-[#18181B] dark:from-[#FFFFFF] dark:to-[#F4F4F5] bg-clip-text text-transparent tracking-tight truncate">
+          <h2 className="text-xl sm:text-2xl font-black bg-gradient-to-r from-[#18181B] to-[#18181B] dark:from-[#FAFAFA] dark:to-[#E4E4E7] bg-clip-text text-transparent tracking-tight truncate">
             {title}
           </h2>
           {description && (
-            <p className="text-xs sm:text-sm font-medium text-[#71717A] dark:text-[#E4E4E7] mt-0.5 line-clamp-1">
+            <p className="text-xs sm:text-sm font-medium text-[#71717A] dark:text-[#A1A1AA] mt-0.5 line-clamp-1">
               {description}
             </p>
           )}

@@ -26,7 +26,7 @@ export default function AdminError({
             <AlertCircle className="w-7 h-7" />
           </div>
 
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F4F5] border border-border text-[9px] font-bold uppercase tracking-widest text-charcoal-muted mb-2">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F4F5] dark:bg-[#27272A] border border-border text-[9px] font-bold uppercase tracking-widest text-charcoal-muted mb-2">
             <ShieldCheck size={12} className="text-danger" />
             <span>Admin Module Guard</span>
           </div>
@@ -40,7 +40,7 @@ export default function AdminError({
           </p>
 
           {error.digest && (
-            <div className="mb-6 px-3 py-1.5 rounded-lg bg-[#F4F4F5] text-[10px] font-mono text-charcoal-muted border border-border">
+            <div className="mb-6 px-3 py-1.5 rounded-lg bg-[#F4F4F5] dark:bg-[#27272A] text-[10px] font-mono text-charcoal-muted border border-border">
               Ref: {error.digest}
             </div>
           )}
@@ -56,7 +56,7 @@ export default function AdminError({
 
             <Link
               href="/admin/dashboard"
-              className="w-full sm:flex-1 py-3 px-4 rounded-xl bg-[#F4F4F5] hover:bg-[#F4F4F5]/60 text-charcoal font-bold uppercase tracking-widest text-[10px] border border-border transition-all flex items-center justify-center gap-2"
+              className="w-full sm:flex-1 py-3 px-4 rounded-xl bg-[#F4F4F5] dark:bg-[#27272A] hover:bg-[#F4F4F5]/60 text-charcoal font-bold uppercase tracking-widest text-[10px] border border-border transition-all flex items-center justify-center gap-2"
             >
               <LayoutDashboard size={13} />
               <span>Dashboard</span>

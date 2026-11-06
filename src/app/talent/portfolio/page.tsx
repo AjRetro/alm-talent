@@ -273,7 +273,7 @@ export default function TalentPortfolio() {
                   )}
                   
                   {/* Hover/Tap Overlay */}
-                  <div className={`absolute inset-0 bg-black/40 transition-opacity flex items-center justify-center backdrop-blur-[2px] ${isUploadingAvatar ? 'opacity-100' : 'opacity-0 sm:group-hover:opacity-100'}`}>
+                  <div className={`absolute inset-0 bg-black/40 transition-opacity flex items-center justify-center backdrop-blur-[2px]${isUploadingAvatar ? 'opacity-100' : 'opacity-0 sm:group-hover:opacity-100'}`}>
                     {isUploadingAvatar ? (
                       <Loader2 className="w-6 h-6 text-white animate-spin" />
                     ) : (
@@ -473,7 +473,7 @@ export default function TalentPortfolio() {
                 <div>
                   <div className="flex items-center gap-1 mb-2">
                     {Array.from({ length: 5 }).map((_, i) => (
-                      <Star key={i} className={`w-4 h-4 ${i < review.rating ? 'text-brand fill-brand' : 'text-carbon/20 dark:text-white/20 fill-carbon/20 dark:fill-white/20'}`} />
+                      <Star key={i} className={`w-4 h-4${i < review.rating ? 'text-brand fill-brand' : 'text-carbon/20 dark:text-white/20 fill-carbon/20 dark:fill-white/20'}`} />
                     ))}
                   </div>
                   <p className="text-xs font-medium text-midnight dark:text-white/80 italic mb-4">"{review.comment}"</p>

@@ -544,7 +544,7 @@ export default function FinancialOperationsPage() {
         title="Financial Operations"
         breadcrumb="Ledger & Treasury"
         badge={
-          <span className="px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-[#F4F4F5] text-[#18181B] border border-[#E4E4E7]/60">
+          <span className="px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7]/60 dark:border-[#27272A]">
             Escrow Guarded
           </span>
         }
@@ -580,7 +580,7 @@ export default function FinancialOperationsPage() {
             <button 
               key={tab}
               onClick={() => setActiveTab(tab)}
-              className={`px-6 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all whitespace-nowrap flex items-center gap-2 ${
+              className={`px-6 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all whitespace-nowrap flex items-center gap-2${
                 activeTab === tab 
                   ? "bg-black/5 dark:bg-white/10 text-midnight dark:text-white shadow-sm dark:shadow-none border border-black/5 dark:border-white/5" 
                   : "text-carbon dark:text-white/60 hover:text-midnight dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5"
@@ -620,7 +620,7 @@ export default function FinancialOperationsPage() {
                       <div className="flex items-center justify-between">
                         <label className="text-[10px] font-black uppercase tracking-widest text-carbon dark:text-white/60">Select Un-Billed Event</label>
                         {selectedEvent?.deliverables?.some((d: any) => d.status === "VERIFIED") && (
-                          <span className="text-[9px] font-black uppercase tracking-wider text-[#18181B] bg-[#F4F4F5] px-2 py-0.5 rounded-full border border-[#E4E4E7]/60 flex items-center gap-1">
+                          <span className="text-[9px] font-black uppercase tracking-wider text-[#18181B] dark:text-[#FAFAFA] bg-[#F4F4F5] dark:bg-[#27272A] px-2 py-0.5 rounded-full border border-[#E4E4E7]/60 dark:border-[#27272A] flex items-center gap-1">
                             <Sparkles className="w-2.5 h-2.5" /> Deliverable Approved
                           </span>
                         )}
@@ -705,7 +705,7 @@ export default function FinancialOperationsPage() {
                         <div className="w-2 h-2 rounded-full bg-midnight dark:bg-white"></div>
                         <h3 className="text-sm font-black uppercase tracking-widest text-midnight dark:text-white">Distribution Engine</h3>
                       </div>
-                      <span className={`px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest shadow-sm dark:shadow-none border ${
+                      <span className={`px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest shadow-sm dark:shadow-none border${
                         totalAllocation === 100 ? "bg-[#F4F4F5] text-[#18181B] border border-[#E4E4E7]/60" : "bg-danger-tint text-danger border border-danger-border animate-pulse"
                       }`}>
                         Allocation: {totalAllocation}%
@@ -860,7 +860,7 @@ export default function FinancialOperationsPage() {
                       <button
                         key={pill.id}
                         onClick={() => setLedgerStatusTab(pill.id as LedgerFilterTab)}
-                        className={`min-h-[40px] px-3.5 py-2 rounded-xl text-[9.5px] font-black uppercase tracking-wider transition-all whitespace-nowrap flex items-center gap-1.5 ${
+                        className={`min-h-[40px] px-3.5 py-2 rounded-xl text-[9.5px] font-black uppercase tracking-wider transition-all whitespace-nowrap flex items-center gap-1.5${
                           ledgerStatusTab === pill.id
                             ? "bg-midnight text-white dark:bg-white dark:text-midnight shadow-md shadow-midnight/10"
                             : "bg-white/80 dark:bg-white/5 text-carbon dark:text-white/60 hover:bg-white dark:hover:bg-white/10 hover:text-midnight dark:hover:text-white border border-black/5 dark:border-white/5"
@@ -931,7 +931,7 @@ export default function FinancialOperationsPage() {
                             value={log.status}
                             onChange={(e) => handleStatusChange(log.id, e.target.value as any)}
                             disabled={isStatusUpdating}
-                            className={`min-h-[38px] text-[9px] font-black uppercase tracking-widest px-3 py-1.5 rounded-lg border outline-none cursor-pointer appearance-none text-center shadow-sm transition-colors ${
+                            className={`min-h-[38px] text-[9px] font-black uppercase tracking-widest px-3 py-1.5 rounded-lg border outline-none cursor-pointer appearance-none text-center shadow-sm transition-colors${
                               log.status === "CLAIMED" ? "bg-[#F4F4F5] text-[#18181B] border border-[#E4E4E7]" :
                               log.status === "READY_TO_CLAIM" ? "bg-[#F4F4F5] text-[#18181B] border border-[#E4E4E7]/60" :
                               "bg-[#F4F4F5] text-[#52525B] border border-[#E4E4E7]/70"
@@ -994,7 +994,7 @@ export default function FinancialOperationsPage() {
                               value={log.status}
                               onChange={(e) => handleStatusChange(log.id, e.target.value as any)}
                               disabled={isStatusUpdating}
-                              className={`text-[9px] font-black uppercase tracking-widest px-3 py-2 rounded-lg border outline-none cursor-pointer appearance-none text-center shadow-sm dark:shadow-none transition-colors ${
+                              className={`text-[9px] font-black uppercase tracking-widest px-3 py-2 rounded-lg border outline-none cursor-pointer appearance-none text-center shadow-sm dark:shadow-none transition-colors${
                                 log.status === "CLAIMED" ? "bg-[#F4F4F5] text-[#18181B] border border-[#E4E4E7] hover:bg-[#F4F4F5]" :
                                 log.status === "READY_TO_CLAIM" ? "bg-[#F4F4F5] text-[#18181B] border border-[#E4E4E7]/60 hover:bg-[#F4F4F5]" :
                                 "bg-[#F4F4F5] text-[#52525B] border border-[#E4E4E7]/70 hover:bg-[#FAFAFA]"
@@ -1055,7 +1055,7 @@ export default function FinancialOperationsPage() {
                     <button
                       key={hz}
                       onClick={() => setTimeHorizon(hz)}
-                      className={`min-h-[38px] px-3.5 py-1.5 rounded-xl text-[9px] font-black uppercase tracking-widest transition-all ${
+                      className={`min-h-[38px] px-3.5 py-1.5 rounded-xl text-[9px] font-black uppercase tracking-widest transition-all${
                         timeHorizon === hz
                           ? "bg-midnight text-white dark:bg-white dark:text-midnight shadow-md shadow-midnight/10 font-black"
                           : "bg-black/5 dark:bg-white/5 text-carbon dark:text-white/60 hover:text-midnight dark:hover:text-white"
@@ -1074,7 +1074,7 @@ export default function FinancialOperationsPage() {
                 <div className="bg-white/90 dark:bg-midnight/60 backdrop-blur-xl p-6 rounded-[2rem] border border-black/10 dark:border-white/5 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
                   <div className="flex items-center justify-between mb-3">
                     <span className="text-[10px] font-black uppercase tracking-widest text-carbon dark:text-white/60">Gross Flow</span>
-                    <span className="px-2 py-0.5 rounded-full text-[8.5px] font-black uppercase tracking-wider bg-[#F4F4F5] text-[#18181B] border border-[#E4E4E7]/60 flex items-center gap-1">
+                    <span className="px-2 py-0.5 rounded-full text-[8.5px] font-black uppercase tracking-wider bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7]/60 dark:border-[#27272A] flex items-center gap-1">
                       <TrendingUp className="w-2.5 h-2.5" /> +14.2%
                     </span>
                   </div>
@@ -1090,7 +1090,7 @@ export default function FinancialOperationsPage() {
                 <div className="bg-white/90 dark:bg-midnight/60 backdrop-blur-xl p-6 rounded-[2rem] border border-black/10 dark:border-white/5 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
                   <div className="flex items-center justify-between mb-3">
                     <span className="text-[10px] font-black uppercase tracking-widest text-carbon dark:text-white/60">Safe in Escrow</span>
-                    <span className="px-2 py-0.5 rounded-full text-[8.5px] font-black uppercase tracking-wider bg-[#F4F4F5] text-[#18181B] border border-[#E4E4E7]/60 flex items-center gap-1">
+                    <span className="px-2 py-0.5 rounded-full text-[8.5px] font-black uppercase tracking-wider bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7]/60 dark:border-[#27272A] flex items-center gap-1">
                       <Lock className="w-2.5 h-2.5" /> {escrowPct.toFixed(0)}% Locked
                     </span>
                   </div>
@@ -1106,7 +1106,7 @@ export default function FinancialOperationsPage() {
                 <div className="bg-white/90 dark:bg-midnight/60 backdrop-blur-xl p-6 rounded-[2rem] border border-black/10 dark:border-white/5 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
                   <div className="flex items-center justify-between mb-3">
                     <span className="text-[10px] font-black uppercase tracking-widest text-carbon dark:text-white/60">Avg Turnaround</span>
-                    <span className="px-2 py-0.5 rounded-full text-[8.5px] font-black uppercase tracking-wider bg-[#F4F4F5] text-[#18181B] border border-[#E4E4E7]/60 flex items-center gap-1">
+                    <span className="px-2 py-0.5 rounded-full text-[8.5px] font-black uppercase tracking-wider bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7]/60 dark:border-[#27272A] flex items-center gap-1">
                       <Zap className="w-2.5 h-2.5" /> 12% Faster
                     </span>
                   </div>
@@ -1324,7 +1324,7 @@ export default function FinancialOperationsPage() {
                       </div>
                       
                       <div className="pt-2 text-center">
-                        <p className={`text-[10px] font-black uppercase tracking-widest transition-colors ${hoveredData?.month === data.month ? 'text-charcoal' : 'text-carbon dark:text-white/60'}`}>
+                        <p className={`text-[10px] font-black uppercase tracking-widest transition-colors${hoveredData?.month === data.month ? 'text-charcoal' : 'text-carbon dark:text-white/60'}`}>
                           {data.month.substring(0,3)}
                         </p>
                       </div>

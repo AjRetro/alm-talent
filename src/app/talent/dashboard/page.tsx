@@ -177,13 +177,13 @@ export default function TalentDashboard() {
             <motion.div variants={item} className="h-full bg-white/90 dark:bg-midnight/90 backdrop-blur-xl p-6 rounded-[2rem] border border-black/10 dark:border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none flex flex-col justify-between group hover:-translate-y-1 hover:border-brand-border transition-all cursor-pointer relative overflow-hidden">
               
               {/* Soft Glowing Hover Orb */}
-              <div className={`absolute -right-10 -top-10 w-32 h-32 rounded-full blur-3xl opacity-0 group-hover:opacity-15 transition-opacity duration-500 ${style.orb}`} />
+              <div className={`absolute -right-10 -top-10 w-32 h-32 rounded-full blur-3xl opacity-0 group-hover:opacity-15 transition-opacity duration-500${style.orb}`} />
 
               <div className="flex justify-between items-start mb-6 relative z-10">
-                <div className={`w-12 h-12 rounded-[1.2rem] flex items-center justify-center border group-hover:scale-110 transition-transform shadow-sm ${style.iconBg}`}>
+                <div className={`w-12 h-12 rounded-[1.2rem] flex items-center justify-center border group-hover:scale-110 transition-transform shadow-sm${style.iconBg}`}>
                   <stat.icon className="w-5 h-5" />
                 </div>
-                <span className={`flex items-center gap-1.5 text-[9px] font-black uppercase tracking-widest px-3 py-1.5 rounded-full border shadow-sm ${style.pill}`}>
+                <span className={`flex items-center gap-1.5 text-[9px] font-black uppercase tracking-widest px-3 py-1.5 rounded-full border shadow-sm${style.pill}`}>
                   {stat.label}
                 </span>
               </div>
@@ -245,7 +245,7 @@ export default function TalentDashboard() {
           {tasks.length > 0 && (
             <Link 
               href={tasks[0].href}
-              className="relative z-10 mt-6 shrink-0 w-full bg-white text-midnight py-4 rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-brand hover:text-white transition-all flex items-center justify-center gap-2 shadow-xl border border-transparent"
+              className="relative z-10 mt-6 shrink-0 w-full bg-white dark:bg-[#18181B] text-midnight py-4 rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-brand hover:text-white transition-all flex items-center justify-center gap-2 shadow-xl border border-transparent"
             >
               Resolve Next Task <ArrowRight className="w-4 h-4" />
             </Link>
@@ -280,7 +280,7 @@ export default function TalentDashboard() {
                 )}
                 
                 {/* Timeline Icon */}
-                <div className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 shadow-sm border relative z-10 ${
+                <div className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 shadow-sm border relative z-10${
                   activity.status === "pending" ? "bg-[#F4F4F5] text-[#52525B] border border-[#E4E4E7]/70" :
                   activity.status === "success" ? "bg-[#F4F4F5] text-[#18181B] border border-[#E4E4E7]/60" :
                   "bg-[#F4F4F5] text-charcoal border-border"
@@ -354,7 +354,7 @@ function ActionRow({
       className="flex items-center justify-between p-4 bg-white/5 rounded-2xl border border-white/5 hover:bg-white/10 hover:border-white/20 transition-all cursor-pointer group"
     >
       <div className="flex items-center gap-4 min-w-0">
-        <div className={`w-2 h-2 rounded-full shrink-0 ${urgent ? "bg-danger animate-pulse" : "bg-white/40"}`}></div>
+        <div className={`w-2 h-2 rounded-full shrink-0${urgent ? "bg-danger animate-pulse" : "bg-white/40"}`}></div>
         
         <div className="min-w-0">
           <h4 className="text-sm font-black text-white group-hover:text-white transition-colors truncate">{title}</h4>
@@ -362,7 +362,7 @@ function ActionRow({
         </div>
       </div>
       
-      <span className={`text-[8px] font-black uppercase tracking-widest px-2.5 py-1.5 rounded-md border shrink-0 ml-3 flex items-center gap-1.5 ${badgeColors}`}>
+      <span className={`text-[8px] font-black uppercase tracking-widest px-2.5 py-1.5 rounded-md border shrink-0 ml-3 flex items-center gap-1.5${badgeColors}`}>
         {getIcon()} {category}
       </span>
     </Link>

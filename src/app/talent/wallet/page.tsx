@@ -241,9 +241,9 @@ export default function TalentWallet() {
 
         {/* Pending Clearance */}
         <div className="bg-white/90 dark:bg-midnight/90 backdrop-blur-xl p-6 rounded-[2rem] border border-black/10 dark:border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none relative overflow-hidden group hover:-translate-y-1 transition-transform cursor-default">
-          <div className="absolute -right-10 -top-10 w-32 h-32 rounded-full blur-3xl opacity-0 group-hover:opacity-10 transition-opacity duration-500 bg-[#F4F4F5]" />
+          <div className="absolute -right-10 -top-10 w-32 h-32 rounded-full blur-3xl opacity-0 group-hover:opacity-10 transition-opacity duration-500 bg-[#F4F4F5] dark:bg-[#27272A]" />
           <div className="flex justify-between items-start mb-4 relative z-10">
-            <div className="w-10 h-10 bg-[#F4F4F5] rounded-2xl flex items-center justify-center text-charcoal border border-border shadow-sm">
+            <div className="w-10 h-10 bg-[#F4F4F5] dark:bg-[#27272A] rounded-2xl flex items-center justify-center text-charcoal border border-border shadow-sm">
               <Clock className="w-4 h-4" />
             </div>
           </div>
@@ -257,9 +257,9 @@ export default function TalentWallet() {
 
         {/* Total Claimed */}
         <div className="bg-white/90 dark:bg-midnight/90 backdrop-blur-xl p-6 rounded-[2rem] border border-black/10 dark:border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none relative overflow-hidden group hover:-translate-y-1 transition-transform cursor-default">
-          <div className="absolute -right-10 -top-10 w-32 h-32 rounded-full blur-3xl opacity-0 group-hover:opacity-10 transition-opacity duration-500 bg-[#F4F4F5]" />
+          <div className="absolute -right-10 -top-10 w-32 h-32 rounded-full blur-3xl opacity-0 group-hover:opacity-10 transition-opacity duration-500 bg-[#F4F4F5] dark:bg-[#27272A]" />
           <div className="flex justify-between items-start mb-4 relative z-10">
-            <div className="w-10 h-10 bg-[#F4F4F5] rounded-2xl flex items-center justify-center text-charcoal border border-border shadow-sm">
+            <div className="w-10 h-10 bg-[#F4F4F5] dark:bg-[#27272A] rounded-2xl flex items-center justify-center text-charcoal border border-border shadow-sm">
               <ShieldCheck className="w-4 h-4" />
             </div>
           </div>
@@ -374,7 +374,7 @@ export default function TalentWallet() {
               </div>
 
               <div className="p-8 space-y-4">
-                <div className="flex items-start gap-3 bg-[#F4F4F5] border border-border p-4 rounded-xl">
+                <div className="flex items-start gap-3 bg-[#F4F4F5] dark:bg-[#27272A] border border-border p-4 rounded-xl">
                   <AlertTriangle className="w-5 h-5 text-brand shrink-0" />
                   <p className="text-xs font-bold text-charcoal leading-relaxed">
                     Please proceed to the ALM Agency Office (or the designated event venue) to physically collect your payout. 
@@ -414,14 +414,14 @@ export default function TalentWallet() {
 function StatusBadge({ status }: { status: string }) {
   if (status === "CLAIMED") {
     return (
-      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#F4F4F5] text-[#18181B] border border-[#E4E4E7] text-[8px] font-black uppercase tracking-widest whitespace-nowrap">
+      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7] dark:border-[#27272A] text-[8px] font-black uppercase tracking-widest whitespace-nowrap">
         <CheckCircle2 className="w-3 h-3" /> Received
       </span>
     );
   }
   if (status === "READY_TO_CLAIM") {
     return (
-      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#F4F4F5] text-[#18181B] border border-[#E4E4E7]/60 text-[8px] font-black uppercase tracking-widest shadow-sm relative whitespace-nowrap">
+      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7]/60 dark:border-[#27272A] text-[8px] font-black uppercase tracking-widest shadow-sm relative whitespace-nowrap">
         <span className="absolute -top-1 -right-1 w-2 h-2 bg-brand rounded-full animate-pulse border border-white dark:border-midnight"></span>
         <MapPin className="w-3 h-3" /> Ready for Pickup
       </span>
@@ -429,7 +429,7 @@ function StatusBadge({ status }: { status: string }) {
   }
   if (status === "PROCESSING") {
     return (
-      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#F4F4F5] text-[#52525B] border border-[#E4E4E7]/70 text-[8px] font-black uppercase tracking-widest shadow-sm whitespace-nowrap">
+      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#F4F4F5] dark:bg-[#27272A] text-[#52525B] dark:text-[#A1A1AA] border border-[#E4E4E7]/70 dark:border-[#27272A] text-[8px] font-black uppercase tracking-widest shadow-sm whitespace-nowrap">
         <Clock className="w-3 h-3" /> Processing
       </span>
     );
