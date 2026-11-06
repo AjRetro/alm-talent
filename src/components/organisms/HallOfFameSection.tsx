@@ -174,7 +174,7 @@ export default function HallOfFameSection() {
                       
                       <div className="flex-1 min-w-0">
                         <h4 className="text-sm sm:text-lg font-black text-[#FFFFFF] group-hover:text-[#FFFFFF] transition-colors truncate max-w-[140px] sm:max-w-full">{talent.name}</h4>
-                        <p className={`text-[8px] sm:text-[10px] uppercase tracking-widest mt-0.5 ${talent.text}`}>{talent.category}</p>
+                        <p className="text-[8px] sm:text-[10px] uppercase tracking-widest mt-0.5 text-[#E4E4E7]">{talent.category}</p>
                       </div>
                       
                       <div className="hidden sm:block text-right pr-4 sm:pr-8">
@@ -218,17 +218,17 @@ function PodiumCard({ talent, rank, themeColor, borderColor, isCenter = false, d
       <Link href={`/roster/${talent.id}`} className="block w-full h-full">
         <div className={`relative w-full h-full ${minHeight} pb-6 md:pb-8 rounded-[2rem] bg-white/5 backdrop-blur-xl border border-white/10 transition-all duration-500 transform group-hover:-translate-y-4 flex flex-col items-center px-4 md:px-6 shadow-2xl hover:shadow-[0_20px_50px_rgba(0,0,0,0.5)] hover:border-white/20`}>
           
-          <div className={`absolute ${badgeSize} bg-midnight border-2 ${borderColor} rounded-full flex items-center justify-center shadow-[0_0_30px_rgba(0,0,0,0.5)] z-50 transition-transform duration-500 group-hover:scale-110 group-hover:rotate-3`}>
+          <div className={`absolute ${badgeSize} ${rank === 1 ? "bg-white text-[#18181B] border-2 border-white shadow-[0_0_25px_rgba(255,255,255,0.4)]" : "bg-midnight border-2 border-white/50 text-white shadow-[0_0_20px_rgba(0,0,0,0.6)]"} rounded-full flex items-center justify-center z-50 transition-transform duration-500 group-hover:scale-110 group-hover:rotate-3`}>
             {rank === 1 ? (
-              <Crown className={`${iconSize} text-[#FFFFFF] fill-[#FFFFFF] drop-shadow-[0_0_12px_rgba(255,255,255,0.40)]`} />
+              <Crown className={`${iconSize} text-[#18181B] fill-[#18181B] drop-shadow-[0_0_8px_rgba(0,0,0,0.2)]`} />
             ) : (
-              <span className={`font-black ${iconSize} drop-shadow-md ${themeColor}`}>#{rank}</span>
+              <span className={`font-black ${iconSize} drop-shadow-md text-[#FFFFFF]`}>#{rank}</span>
             )}
           </div>
 
           {rank === 1 && <div className="absolute -top-10 w-32 h-32 bg-white/10 rounded-full blur-[40px] pointer-events-none animate-pulse"></div>}
           
-          <div className={`relative ${avatarSize} rounded-full ${marginTop} mb-4 md:mb-6 overflow-hidden border-4 ${borderColor} z-20 transition-transform duration-500 group-hover:scale-110 shrink-0 shadow-xl`}>
+          <div className={`relative ${avatarSize} rounded-full ${marginTop} mb-4 md:mb-6 overflow-hidden border-4 ${rank === 1 ? "border-white ring-4 ring-white/20" : rank === 2 ? "border-white/60 ring-2 ring-white/10" : "border-white/30"} z-20 transition-transform duration-500 group-hover:scale-110 shrink-0 shadow-xl`}>
             {talent.image ? (
               <Image src={talent.image} alt={talent.name} fill sizes="150px" className="object-cover" />
             ) : (
@@ -242,7 +242,7 @@ function PodiumCard({ talent, rank, themeColor, borderColor, isCenter = false, d
           <div className="w-full pt-4 md:pt-5 border-t border-white/10 z-20 flex justify-between items-end mt-auto group-hover:border-white/20 transition-colors">
             <div>
               <p className="text-[8px] md:text-[9px] uppercase tracking-widest text-[#E4E4E7]/60 mb-1">Power Score</p>
-              <p className={`font-mono text-lg md:text-2xl font-black drop-shadow-sm ${themeColor}`}>{talent.score.toLocaleString()}</p>
+              <p className="font-mono text-lg md:text-2xl font-black drop-shadow-sm text-[#FFFFFF]">{talent.score.toLocaleString()}</p>
             </div>
             <div className="flex items-center gap-1.5 bg-white/10 px-2 md:px-3 py-1 md:py-1.5 rounded-full shrink-0">
               <Star className="w-3 h-3 md:w-3.5 md:h-3.5 text-[#FFFFFF] fill-[#FFFFFF]" />

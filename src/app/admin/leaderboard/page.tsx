@@ -251,16 +251,16 @@ export default function LeaderboardEnginePage() {
 
             {/* Header & Publish Button */}
             <div className="flex flex-wrap items-center justify-between gap-3 mb-10 relative z-10">
-              <span className="bg-white/10 text-white border border-black/10 dark:border-white/5/10 px-3.5 py-1.5 rounded-full text-[9px] font-black uppercase tracking-widest flex items-center gap-2 backdrop-blur-md">
-                <span className="w-2 h-2 rounded-full bg-brand animate-pulse"></span> Preview Output
+              <span className="bg-white/10 text-white border border-white/20 px-3.5 py-1.5 rounded-full text-[9px] font-black uppercase tracking-widest flex items-center gap-2 backdrop-blur-md">
+                <span className="w-2 h-2 rounded-full bg-white animate-pulse"></span> Preview Output
               </span>
               
               <button 
                 onClick={handlePublish}
                 disabled={isPublishing || baseTalents.length === 0}
-                className="bg-brand hover:bg-[#18181B] text-white px-5 py-3 rounded-xl text-[10px] font-black uppercase tracking-widest hover:scale-[1.02] active:scale-[0.98] transition-all shadow-lg shadow-black/10 disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
+                className="bg-white hover:bg-[#F4F4F5] text-[#18181B] px-5 py-3 rounded-xl text-[10px] font-black uppercase tracking-widest hover:scale-[1.02] active:scale-[0.98] transition-all shadow-lg disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2 cursor-pointer"
               >
-                {isPublishing ? <Loader2 className="w-4 h-4 animate-spin" /> : publishSuccess ? <CheckCircle2 className="w-4 h-4 text-brand" /> : <ArrowUpRight className="w-4 h-4" />}
+                {isPublishing ? <Loader2 className="w-4 h-4 animate-spin text-[#18181B]" /> : publishSuccess ? <CheckCircle2 className="w-4 h-4 text-[#18181B]" /> : <ArrowUpRight className="w-4 h-4 text-[#18181B]" />}
                 {isPublishing ? "Syncing DB..." : publishSuccess ? "Published!" : "Publish to Live"}
               </button>
             </div>
@@ -270,37 +270,37 @@ export default function LeaderboardEnginePage() {
               <div className="flex items-end justify-center gap-2 sm:gap-6 h-[260px] mb-12 relative z-10 shrink-0">
                 {/* Rank 2 */}
                 <motion.div layout transition={{ type: "spring", stiffness: 300, damping: 25 }} className="w-[30%] max-w-[140px] flex flex-col items-center">
-                  <div className="w-20 h-20 rounded-full border-4 border-midnight overflow-hidden relative z-10 -mb-4 shadow-xl">
+                  <div className="w-20 h-20 rounded-full border-4 border-white/40 overflow-hidden relative z-10 -mb-4 shadow-xl">
                     <Image src={rankedTalents[1].image} alt="2nd" fill className="object-cover" />
                   </div>
-                  <div className="w-full bg-white/5 border border-black/10 dark:border-white/5/10 rounded-t-[1.5rem] pt-8 pb-5 flex flex-col items-center h-[130px] justify-end backdrop-blur-md">
-                    <p className="text-[10px] font-black text-white/50 bg-black/40 w-7 h-7 rounded-full flex items-center justify-center absolute top-2 right-2 border border-black/10 dark:border-white/5/5">#2</p>
+                  <div className="w-full bg-white/5 border border-white/10 rounded-t-[1.5rem] pt-8 pb-5 flex flex-col items-center h-[130px] justify-end backdrop-blur-md">
+                    <p className="text-[10px] font-black text-white bg-black/60 w-7 h-7 rounded-full flex items-center justify-center absolute top-2 right-2 border border-white/20">#2</p>
                     <p className="text-xs font-black text-white truncate w-full text-center px-2">{rankedTalents[1].name}</p>
-                    <p className="text-lg font-black text-charcoal tracking-tighter mt-1">{rankedTalents[1].score}</p>
+                    <p className="text-lg font-black text-white tracking-tighter mt-1">{rankedTalents[1].score}</p>
                   </div>
                 </motion.div>
 
                 {/* Rank 1 */}
                 <motion.div layout transition={{ type: "spring", stiffness: 300, damping: 25 }} className="w-[35%] max-w-[160px] flex flex-col items-center relative z-20">
-                  <div className="absolute -top-14 text-brand z-20 drop-shadow-[0_0_15px_rgba(24,24,27,0.25)]"><Trophy className="w-12 h-12" /></div>
-                  <div className="w-24 h-24 rounded-full border-4 border-brand overflow-hidden relative z-10 -mb-5 shadow-2xl shadow-black/5">
+                  <div className="absolute -top-14 text-white z-20 drop-shadow-[0_0_15px_rgba(255,255,255,0.3)]"><Trophy className="w-12 h-12" /></div>
+                  <div className="w-24 h-24 rounded-full border-4 border-white ring-4 ring-white/20 overflow-hidden relative z-10 -mb-5 shadow-2xl">
                     <Image src={rankedTalents[0].image} alt="1st" fill className="object-cover" />
                   </div>
-                  <div className="w-full bg-gradient-to-t from-white/10 to-white/5 border border-black/10 dark:border-white/5/20 border-b-0 rounded-t-[2rem] pt-8 pb-6 flex flex-col items-center h-[170px] justify-end backdrop-blur-md shadow-2xl">
+                  <div className="w-full bg-gradient-to-t from-white/10 to-white/5 border border-white/20 border-b-0 rounded-t-[2rem] pt-8 pb-6 flex flex-col items-center h-[170px] justify-end backdrop-blur-md shadow-2xl">
                     <p className="text-sm font-black text-white truncate w-full text-center px-2 drop-shadow-md">{rankedTalents[0].name}</p>
-                    <p className="text-2xl font-black text-brand tracking-tighter mt-1 drop-shadow-[0_0_10px_rgba(24,24,27,0.25)]">{rankedTalents[0].score}</p>
+                    <p className="text-2xl font-black text-white tracking-tighter mt-1 drop-shadow-[0_0_10px_rgba(255,255,255,0.3)]">{rankedTalents[0].score}</p>
                   </div>
                 </motion.div>
 
                 {/* Rank 3 */}
                 <motion.div layout transition={{ type: "spring", stiffness: 300, damping: 25 }} className="w-[30%] max-w-[140px] flex flex-col items-center">
-                  <div className="w-20 h-20 rounded-full border-4 border-midnight overflow-hidden relative z-10 -mb-4 shadow-xl">
+                  <div className="w-20 h-20 rounded-full border-4 border-white/30 overflow-hidden relative z-10 -mb-4 shadow-xl">
                     <Image src={rankedTalents[2].image} alt="3rd" fill className="object-cover" />
                   </div>
-                  <div className="w-full bg-white/5 border border-black/10 dark:border-white/5/10 rounded-t-[1.5rem] pt-8 pb-5 flex flex-col items-center h-[110px] justify-end backdrop-blur-md">
-                    <p className="text-[10px] font-black text-white/50 bg-black/40 w-7 h-7 rounded-full flex items-center justify-center absolute top-2 right-2 border border-black/10 dark:border-white/5/5">#3</p>
+                  <div className="w-full bg-white/5 border border-white/10 rounded-t-[1.5rem] pt-8 pb-5 flex flex-col items-center h-[110px] justify-end backdrop-blur-md">
+                    <p className="text-[10px] font-black text-white bg-black/60 w-7 h-7 rounded-full flex items-center justify-center absolute top-2 right-2 border border-white/20">#3</p>
                     <p className="text-xs font-black text-white truncate w-full text-center px-2">{rankedTalents[2].name}</p>
-                    <p className="text-lg font-black text-lg font-black text-charcoal tracking-tighter mt-1">{rankedTalents[2].score}</p>
+                    <p className="text-lg font-black text-white tracking-tighter mt-1">{rankedTalents[2].score}</p>
                   </div>
                 </motion.div>
               </div>
@@ -316,13 +316,13 @@ export default function LeaderboardEnginePage() {
                 {rankedTalents.slice(3).map((talent, index) => (
                   <motion.div 
                     key={talent.id} layout transition={{ type: "spring", stiffness: 300, damping: 25 }}
-                    className="bg-white/5 border border-black/10 dark:border-white/5/10 rounded-2xl p-5 flex items-center justify-between hover:bg-white/10 transition-colors backdrop-blur-sm shadow-sm dark:shadow-none"
+                    className="bg-white/5 border border-white/10 rounded-2xl p-5 flex items-center justify-between hover:bg-white/10 transition-colors backdrop-blur-sm shadow-sm"
                   >
                     <div className="flex items-center gap-5">
                       <span className="text-[10px] font-black text-white/40 w-4">#{index + 4}</span>
                       <h4 className="text-sm font-bold text-white">{talent.name}</h4>
                     </div>
-                    <span className="text-sm font-black text-brand tracking-tight">{talent.score}</span>
+                    <span className="text-sm font-black text-white tracking-tight">{talent.score}</span>
                   </motion.div>
                 ))}
               </AnimatePresence>

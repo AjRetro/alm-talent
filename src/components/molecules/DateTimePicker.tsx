@@ -113,17 +113,17 @@ export default function DateTimePicker({
           <Button
             variant="outline"
             className={cn(
-              "w-full justify-start text-left font-medium rounded-xl h-12 bg-surface border-border hover:border-brand/40 focus:outline-none focus:ring-1 focus:ring-brand transition-all px-4 text-sm shadow-sm",
+              "w-full justify-start text-left font-medium rounded-xl h-12 bg-surface border-border hover:border-brand/40 focus:outline-none focus:ring-1 focus:ring-brand transition-all px-4 text-sm shadow-sm group",
               (variant === "standard" && !range) || (variant === "birthdate" && !date) ? "text-charcoal-muted" : "text-charcoal"
             )}
           >
-            <CalendarIcon className="mr-3 h-4 w-4 shrink-0 opacity-70 group-hover:opacity-100 transition-opacity text-brand" />
+            <CalendarIcon className="mr-3 h-4 w-4 shrink-0 opacity-80 group-hover:opacity-100 transition-opacity text-current" />
             <span className="truncate">{getDisplayText()}</span>
           </Button>
         </PopoverTrigger>
         
         <PopoverContent 
-          className="w-auto p-0 rounded-[2rem] bg-surface backdrop-blur-xl border border-border shadow-[0_40px_80px_-20px_rgba(20,20,19,0.15)] z-50 overflow-hidden" 
+          className="w-auto p-0 rounded-[2rem] bg-[#FFFFFF] text-[#18181B] border border-[#E4E4E7] shadow-2xl z-50 overflow-hidden" 
           align="start"
         >
           {variant === "birthdate" ? (
@@ -191,12 +191,12 @@ export default function DateTimePicker({
             <div className="flex flex-col min-w-[280px]">
               
               {/* Range Status Header */}
-              <div className="px-5 pt-3.5 pb-2.5 border-b border-border/60 flex items-center justify-between bg-[#F4F4F5]">
+              <div className="px-5 pt-3.5 pb-2.5 border-b border-[#E4E4E7] flex items-center justify-between bg-[#F4F4F5]">
                 <div>
-                  <span className="text-[9px] font-bold uppercase tracking-wider text-charcoal-muted block">
+                  <span className="text-[9px] font-bold uppercase tracking-wider text-[#71717A] block">
                     Availability Range
                   </span>
-                  <span className="text-xs font-bold text-charcoal">
+                  <span className="text-xs font-bold text-[#18181B]">
                     {tempRange?.from ? (
                       <>
                         {format(tempRange.from, "MMM d")}
@@ -208,34 +208,34 @@ export default function DateTimePicker({
                   </span>
                 </div>
                 {tempRange?.from && tempRange?.to && (
-                  <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#F4F4F5] text-[#18181B] border border-[#E4E4E7]/60">
+                  <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#FFFFFF] text-[#18181B] border border-[#E4E4E7]/60 shadow-xs">
                     {differenceInDays(tempRange.to, tempRange.from) + 1} {differenceInDays(tempRange.to, tempRange.from) === 0 ? "Day" : "Days"}
                   </span>
                 )}
               </div>
 
-              <div className="flex justify-center p-3">
+              <div className="flex justify-center p-3 bg-[#FFFFFF]">
                 <Calendar
                   mode="range"
                   selected={tempRange}
                   onSelect={setTempRange}
                   numberOfMonths={1}
                   disabled={variant === "standard" && disablePastDates ? { before: startOfToday() } : undefined}
-                  className="p-0"
+                  className="p-0 bg-[#FFFFFF] text-[#18181B]"
                 />
               </div>
 
               {/* ACTION FOOTER */}
-              <div className="flex items-center justify-between px-4 py-3 border-t border-border/60 bg-[#FAFAFA] mt-1">
+              <div className="flex items-center justify-between px-4 py-3 border-t border-[#E4E4E7] bg-[#FAFAFA] mt-1">
                 <button 
                   onClick={handleClear}
-                  className="text-[10px] font-bold uppercase tracking-widest text-charcoal-muted hover:text-charcoal transition-colors px-2 py-1"
+                  className="text-[10px] font-bold uppercase tracking-widest text-[#71717A] hover:text-[#18181B] transition-colors px-2.5 py-1.5 rounded-lg hover:bg-[#F4F4F5] cursor-pointer"
                 >
                   Clear
                 </button>
                 <button 
                   onClick={handleApply}
-                  className="px-5 py-2.5 bg-brand text-white text-[10px] font-bold uppercase tracking-widest rounded-full hover:shadow-lg transition-all hover:bg-[#18181B] hover:-translate-y-0.5 shadow-sm shadow-black/10"
+                  className="px-5 py-2.5 bg-[#18181B] text-[#FFFFFF] text-[10px] font-bold uppercase tracking-widest rounded-full hover:bg-[#27272A] hover:shadow-lg transition-all hover:-translate-y-0.5 shadow-sm cursor-pointer"
                 >
                   {getApplyButtonText()}
                 </button>

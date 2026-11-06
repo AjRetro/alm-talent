@@ -56,12 +56,12 @@ function Calendar({
         ),
         button_previous: cn(
           buttonVariants({ variant: buttonVariant }),
-          "size-(--cell-size) p-0 select-none aria-disabled:opacity-50",
+          "size-(--cell-size) p-0 select-none aria-disabled:opacity-50 text-[#18181B] hover:bg-[#F4F4F5] hover:text-[#18181B] cursor-pointer",
           defaultClassNames.button_previous
         ),
         button_next: cn(
           buttonVariants({ variant: buttonVariant }),
-          "size-(--cell-size) p-0 select-none aria-disabled:opacity-50",
+          "size-(--cell-size) p-0 select-none aria-disabled:opacity-50 text-[#18181B] hover:bg-[#F4F4F5] hover:text-[#18181B] cursor-pointer",
           defaultClassNames.button_next
         ),
         month_caption: cn(
@@ -198,9 +198,9 @@ function CalendarDayButton({
       {isRangeStart && !isSameDayRange && (
         <span
           aria-hidden="true"
-          className="absolute inset-y-1.5 left-1/2 right-0 bg-neutral-200 dark:bg-white/20 z-0 pointer-events-none flex items-center"
+          className="absolute inset-y-1.5 left-1/2 right-0 bg-[#F4F4F5] z-0 pointer-events-none flex items-center"
         >
-          <span className="w-full h-[2px] bg-neutral-400 dark:bg-white/45 block" />
+          <span className="w-full h-[2px] bg-[#E4E4E7] block" />
         </span>
       )}
 
@@ -208,9 +208,9 @@ function CalendarDayButton({
       {isRangeMiddle && (
         <span
           aria-hidden="true"
-          className="absolute inset-y-1.5 left-0 right-0 bg-neutral-200 dark:bg-white/20 z-0 pointer-events-none flex items-center"
+          className="absolute inset-y-1.5 left-0 right-0 bg-[#F4F4F5] z-0 pointer-events-none flex items-center"
         >
-          <span className="w-full h-[2px] bg-neutral-400 dark:bg-white/45 block" />
+          <span className="w-full h-[2px] bg-[#E4E4E7] block" />
         </span>
       )}
 
@@ -218,9 +218,9 @@ function CalendarDayButton({
       {isRangeEnd && !isSameDayRange && (
         <span
           aria-hidden="true"
-          className="absolute inset-y-1.5 left-0 right-1/2 bg-neutral-200 dark:bg-white/20 z-0 pointer-events-none flex items-center"
+          className="absolute inset-y-1.5 left-0 right-1/2 bg-[#F4F4F5] z-0 pointer-events-none flex items-center"
         >
-          <span className="w-full h-[2px] bg-neutral-400 dark:bg-white/45 block" />
+          <span className="w-full h-[2px] bg-[#E4E4E7] block" />
         </span>
       )}
 
@@ -235,25 +235,25 @@ function CalendarDayButton({
         data-range-end={isRangeEnd}
         data-range-middle={isRangeMiddle}
         className={cn(
-          "relative z-10 flex aspect-square size-8 items-center justify-center text-xs font-semibold transition-all select-none p-0",
+          "relative z-10 flex aspect-square size-8 items-center justify-center text-xs font-semibold transition-all select-none p-0 cursor-pointer",
           // Selected single day or range endpoints (e.g. Oct 1 and Oct 3)
           (isSelectedSingle || isRangeStart || isRangeEnd) &&
-            "rounded-full bg-midnight text-white dark:bg-white dark:text-midnight font-black shadow-md hover:bg-black dark:hover:bg-neutral-100",
+            "rounded-full bg-[#18181B] text-[#FFFFFF] font-black shadow-md hover:bg-[#27272A] hover:text-[#FFFFFF]",
           // Middle range days (e.g. Oct 2): Transparent button with bold text so the connecting track and center line show through
           isRangeMiddle &&
-            "rounded-none bg-transparent text-midnight dark:text-white font-black hover:bg-neutral-300/40 dark:hover:bg-white/10",
+            "rounded-none bg-transparent text-[#18181B] font-black hover:bg-[#E4E4E7]/60 hover:text-[#18181B]",
           // Default unselected days
           !modifiers.selected && !isRangeStart && !isRangeEnd && !isRangeMiddle &&
-            "rounded-full text-midnight dark:text-frost hover:bg-black/5 dark:hover:bg-white/5",
+            "rounded-full text-[#18181B] hover:bg-[#F4F4F5] hover:text-[#18181B]",
           // Outside days
           modifiers.outside &&
-            "text-neutral-300 dark:text-neutral-600 opacity-30 hover:opacity-100",
+            "text-[#A1A1AA] opacity-40 hover:opacity-100 hover:bg-[#F4F4F5] hover:text-[#18181B]",
           // Today
           modifiers.today && !modifiers.selected &&
-            "border border-midnight/30 dark:border-white/30 font-bold",
+            "border border-[#18181B]/40 font-bold text-[#18181B]",
           // Disabled
           modifiers.disabled &&
-            "text-neutral-300 dark:text-neutral-700 opacity-25 cursor-not-allowed hover:bg-transparent",
+            "text-[#A1A1AA] opacity-25 cursor-not-allowed hover:bg-transparent",
           className
         )}
         {...props}
