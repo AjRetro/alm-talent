@@ -54,9 +54,9 @@ const agencyStats = [
 ];
 
 const whatHappensNext = [
-  { icon: Clock, title: "Proposal Review", desc: "Our partnerships team reviews your inquiry within 1-2 business days.", color: "text-[#18181B]", bg: "bg-white/5 border-white/10" },
-  { icon: MessageSquare, title: "We Open Your Channel", desc: "An admin personally opens a private conversation thread for your account.", color: "text-[#18181B]", bg: "bg-white/5 border-white/10" },
-  { icon: BadgeCheck, title: "Negotiate & Close", desc: "Discuss details, scope, and terms directly with our team right here.", color: "text-[#18181B]", bg: "bg-white/5 border-white/10" }
+  { icon: Clock, title: "Proposal Review", desc: "Our partnerships team reviews your inquiry within 1-2 business days.", color: "text-[#FFFFFF]", bg: "bg-white/5 border-white/10" },
+  { icon: MessageSquare, title: "We Open Your Channel", desc: "An admin personally opens a private conversation thread for your account.", color: "text-[#FFFFFF]", bg: "bg-white/5 border-white/10" },
+  { icon: BadgeCheck, title: "Negotiate & Close", desc: "Discuss details, scope, and terms directly with our team right here.", color: "text-[#FFFFFF]", bg: "bg-white/5 border-white/10" }
 ];
 
 const partnerTypeOptions = [
@@ -284,12 +284,12 @@ export default function PartnershipPage() {
               <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
                 {/* Clean, authentic label badge without clutter */}
                 <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-white/20 bg-white/10 backdrop-blur-md mb-6 sm:mb-8">
-                  <Handshake className="w-3.5 h-3.5 text-[#18181B]" />
+                  <Handshake className="w-3.5 h-3.5 text-[#FFFFFF]" />
                   <span className="text-[9px] sm:text-[10px] font-black uppercase tracking-widest text-[#F4F4F5]">ALM Partnerships</span>
                 </div>
 
                 <h1 className="text-4xl sm:text-5xl lg:text-7xl font-black tracking-tighter text-[#FFFFFF] leading-[0.9] mb-4 sm:mb-6">
-                  Elevating <br /><span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFFFFF] via-[#F4F4F5] to-[#18181B]">Brands.</span>
+                  Elevating <br /><span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFFFFF] via-[#F4F4F5] to-[#A1A1AA]">Brands.</span>
                 </h1>
                 <p className="text-xs sm:text-sm lg:text-base font-medium text-[#E4E4E7] max-w-sm leading-relaxed mb-8 lg:mb-0">
                   Join an exclusive network of industry-leading brands, media powerhouses, and event organizers.
@@ -663,8 +663,8 @@ export default function PartnershipPage() {
 
                     {formStatus === "success" ? (
                       <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="flex-1 flex flex-col justify-center py-8">
-                        <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-brand-tint border border-brand-border flex items-center justify-center mb-6">
-                          <CheckCircle2 className="w-7 h-7 sm:w-8 sm:h-8 text-brand" />
+                        <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-white/10 border border-white/20 flex items-center justify-center mb-6">
+                          <CheckCircle2 className="w-7 h-7 sm:w-8 sm:h-8 text-[#FFFFFF]" />
                         </div>
                         <h3 className="text-2xl sm:text-3xl font-black text-white mb-2 tracking-tight">Inquiry Received</h3>
                         <p className="text-sm text-white/50 mb-8 max-w-xs">Your proposal has been submitted directly to the ALM partnerships team.</p>
@@ -674,7 +674,7 @@ export default function PartnershipPage() {
                           onClick={() => { setActiveView("chat"); setFormStatus("idle"); }} 
                           className="w-full bg-white text-midnight px-8 py-4 rounded-full font-black uppercase tracking-widest text-[10px] shadow-lg hover:scale-105 transition-all flex items-center justify-center gap-3 group"
                         >
-                          <MessageSquare className="w-4 h-4 text-brand" />
+                          <MessageSquare className="w-4 h-4 text-[#18181B]" />
                           View My Inquiry & Chat <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                         </button>
                       </motion.div>

@@ -552,7 +552,7 @@ export default function RosterPage() {
              <div className="w-full md:w-[280px] shrink-0">
                 <DateTimePicker 
                   placeholder="Check availability..." onChange={(val) => setDateRange(val as DateRange)} 
-                  className="[&>button]:bg-white/5 [&>button]:border-white/10 [&>button]:text-[#FFFFFF] [&>button]:h-12 sm:[&>button]:h-14 [&>button]:rounded-xl sm:[&>button]:rounded-2xl [&_svg]:text-[#E4E4E7] hover:[&_svg]:text-[#FFFFFF] [&_svg]:transition-colors"
+                  className="[&>button]:bg-white/10 hover:[&>button]:bg-white/20 [&>button]:border-white/15 hover:[&>button]:border-white/30 [&>button]:text-[#FFFFFF] hover:[&>button]:text-[#FFFFFF] focus:[&>button]:text-[#FFFFFF] [&>button]:h-12 sm:[&>button]:h-14 [&>button]:rounded-xl sm:[&>button]:rounded-2xl [&_svg]:text-[#FFFFFF] hover:[&_svg]:text-[#FFFFFF] [&_svg]:opacity-100 hover:[&_svg]:opacity-100 [&_svg]:transition-colors"
                 />
              </div>
           </div>

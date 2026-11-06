@@ -175,10 +175,10 @@ export default function PartnerPortalPage() {
                 <ArrowLeft className="w-3.5 h-3.5" /> Back
               </a>
               <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-white/20 bg-white/10 backdrop-blur-md mb-5">
-                <Handshake className="w-3.5 h-3.5 text-[#18181B]" />
+                <Handshake className="w-3.5 h-3.5 text-[#FFFFFF]" />
                 <span className="text-[9px] font-black uppercase tracking-widest text-[#F4F4F5]">Partner Portal</span>
               </div>
-              <h1 className="text-3xl sm:text-4xl font-black tracking-tighter text-[#FFFFFF] leading-tight mb-2">Your <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFFFFF] via-[#F4F4F5] to-[#18181B]">Partnership</span></h1>
+              <h1 className="text-3xl sm:text-4xl font-black tracking-tighter text-[#FFFFFF] leading-tight mb-2">Your <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFFFFF] via-[#F4F4F5] to-[#A1A1AA]">Partnership</span></h1>
               <p className="text-xs text-white/50">Track your proposal and communicate directly with our team.</p>
             </div>
 
@@ -250,8 +250,8 @@ export default function PartnerPortalPage() {
                 <p className="text-sm text-white/40 max-w-xs leading-relaxed">
                   Once our team reviews your proposal, we will open a private communication channel here so you can talk directly with the ALM team.
                 </p>
-                <div className="flex items-center gap-2 px-4 py-2 bg-[#18181B]/20 border border-[#18181B]/40 rounded-full mt-2">
-                  <Clock className="w-3.5 h-3.5 text-[#18181B]" />
+                <div className="flex items-center gap-2 px-4 py-2 bg-white/10 border border-white/20 rounded-full mt-2">
+                  <Clock className="w-3.5 h-3.5 text-[#FFFFFF]" />
                   <span className="text-[10px] font-black uppercase tracking-widest text-[#FFFFFF]">Awaiting Review</span>
                 </div>
               </div>
@@ -285,7 +285,7 @@ export default function PartnerPortalPage() {
                           </div>
                         )}
                         <div className={`max-w-[70%] px-4 py-3 rounded-2xl text-sm font-medium leading-relaxed ${isMe ? "bg-white text-midnight rounded-br-sm" : "bg-white/10 text-white rounded-bl-sm"}`}>
-                          {!isMe && <p className="text-[9px] font-black text-brand mb-1 uppercase tracking-widest">{msg.sender?.name || "ALM Team"}</p>}
+                          {!isMe && <p className="text-[9px] font-black text-[#FFFFFF] mb-1 uppercase tracking-widest">{msg.sender?.name || "ALM Team"}</p>}
                           {msg.text && <p>{msg.text}</p>}
                           {msg.fileUrl && <FileAttachment fileUrl={msg.fileUrl} fileName={msg.fileName} isMe={isMe} />}
                           <p className={`text-[9px] mt-1.5 ${isMe ? "text-midnight/40" : "text-white/30"}`}>

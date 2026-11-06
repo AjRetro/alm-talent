@@ -3,13 +3,13 @@
 import prisma from "@/lib/prisma";
 
 const COLORS = [
-  { color: "from-slate-200/20 via-surface to-slate-100/30", text: "text-brand", border: "border-brand-border" },
-  { color: "from-slate-200/20 via-surface to-slate-100/30", text: "text-brand", border: "border-brand-border" },
-  { color: "from-slate-200/20 via-surface to-slate-100/30", text: "text-brand", border: "border-brand-border" },
-  { color: "from-slate-200/20 via-surface to-slate-100/30", text: "text-brand", border: "border-brand-border" },
-  { color: "from-slate-200/20 via-surface to-slate-100/30", text: "text-brand", border: "border-brand-border" },
-  { color: "from-slate-200/20 via-surface to-slate-100/30", text: "text-brand", border: "border-brand-border" },
-  { color: "from-slate-200/20 via-surface to-slate-100/30", text: "text-brand", border: "border-brand-border" }
+  { color: "from-white/20 via-white/10 to-white/5", text: "text-[#FFFFFF]", border: "border-white/40" },
+  { color: "from-white/20 via-white/10 to-white/5", text: "text-[#FFFFFF]", border: "border-white/30" },
+  { color: "from-white/20 via-white/10 to-white/5", text: "text-[#FFFFFF]", border: "border-white/20" },
+  { color: "from-white/20 via-white/10 to-white/5", text: "text-[#FFFFFF]", border: "border-white/20" },
+  { color: "from-white/20 via-white/10 to-white/5", text: "text-[#FFFFFF]", border: "border-white/20" },
+  { color: "from-white/20 via-white/10 to-white/5", text: "text-[#FFFFFF]", border: "border-white/20" },
+  { color: "from-white/20 via-white/10 to-white/5", text: "text-[#FFFFFF]", border: "border-white/20" }
 ];
 
 export async function getLandingStats() {
