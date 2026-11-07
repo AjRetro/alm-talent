@@ -208,8 +208,8 @@ export default function TalentPortfolio() {
     <motion.div variants={container} initial="hidden" animate="show" className="flex flex-col gap-6 pb-10 relative">
       
       {isLoading && (
-        <div className="absolute inset-0 z-50 flex items-center justify-center bg-white/50 dark:bg-midnight/50 backdrop-blur-sm rounded-[2.5rem]">
-          <Loader2 className="w-8 h-8 text-brand animate-spin" />
+        <div className="absolute inset-0 z-50 flex items-center justify-center bg-white/50 dark:bg-[#09090B]/50 backdrop-blur-sm rounded-[2.5rem]">
+          <Loader2 className="w-8 h-8 text-[#18181B] dark:text-[#FAFAFA] animate-spin" />
         </div>
       )}
 
@@ -218,22 +218,22 @@ export default function TalentPortfolio() {
       {/* =========================================
           HEADER 
           ========================================= */}
-      <motion.div variants={item} className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white/90 dark:bg-midnight/90 backdrop-blur-xl p-6 rounded-[2rem] border border-black/10 dark:border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none shrink-0">
+      <motion.div variants={item} className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white/90 dark:bg-[#18181B]/95 backdrop-blur-xl p-6 rounded-[2rem] border border-[#E4E4E7] dark:border-[#27272A] shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-none shrink-0">
         <div className="flex items-center gap-4">
-          <div className="w-12 h-12 bg-charcoal text-brand border border-brand-border rounded-[1.2rem] flex items-center justify-center text-white shadow-lg shadow-black/10 shrink-0">
-            <UserCircle className="w-5 h-5" />
+          <div className="w-12 h-12 bg-[#18181B] dark:bg-[#FAFAFA] text-[#FFFFFF] dark:text-[#18181B] border border-[#18181B] dark:border-[#FAFAFA] rounded-[1.2rem] flex items-center justify-center shadow-sm shrink-0">
+            <UserCircle className="w-5 h-5 text-current" />
           </div>
           <div>
-            <h2 className="text-2xl font-black text-midnight dark:text-white tracking-tight">My Portfolio</h2>
+            <h2 className="text-2xl font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tight">My Portfolio</h2>
           </div>
         </div>
         <div className="flex items-center gap-3 shrink-0">
           <button 
             onClick={handleSaveProfile}
             disabled={isSaving || isLoading}
-            className="bg-midnight dark:bg-white text-white dark:text-midnight px-6 py-3.5 rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-carbon bg-brand dark:hover:text-midnight hover:scale-[1.02] active:scale-[0.98] transition-all shadow-xl shadow-midnight/20 flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed shrink-0"
+            className="bg-[#18181B] text-[#FFFFFF] dark:bg-[#FAFAFA] dark:text-[#18181B] hover:bg-[#27272A] dark:hover:bg-[#E4E4E7] px-6 py-3.5 rounded-xl text-[10px] font-black uppercase tracking-widest hover:scale-[1.02] active:scale-[0.98] transition-all shadow-[0_4px_14px_rgba(24,24,27,0.18)] flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed shrink-0 cursor-pointer"
           >
-            {isSaving ? <Loader2 className="w-4 h-4 animate-spin" /> : saveSuccess ? <CheckCircle2 className="w-4 h-4 text-brand" /> : <Save className="w-4 h-4" />}
+            {isSaving ? <Loader2 className="w-4 h-4 animate-spin" /> : saveSuccess ? <CheckCircle2 className="w-4 h-4 text-current" /> : <Save className="w-4 h-4 text-current" />}
             {isSaving ? "Saving..." : saveSuccess ? "Saved!" : "Save Profile"}
           </button>
         </div>
@@ -247,7 +247,7 @@ export default function TalentPortfolio() {
         <motion.div variants={item} className="lg:col-span-2 flex flex-col gap-6">
           
           {/* PROFILE CARD & BIO */}
-          <div className="bg-white/90 dark:bg-midnight/90 backdrop-blur-xl rounded-[2.5rem] border border-black/10 dark:border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none p-5 sm:p-8">
+          <div className="bg-white/90 dark:bg-[#18181B]/95 backdrop-blur-xl rounded-[2.5rem] border border-[#E4E4E7] dark:border-[#27272A] shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-none p-5 sm:p-8">
             <div className="flex flex-col sm:flex-row gap-8 items-start">
               
               {/* Profile Picture Uploader */}
@@ -264,16 +264,16 @@ export default function TalentPortfolio() {
                   onClick={() => !isUploadingAvatar && avatarInputRef.current?.click()}
                   disabled={isUploadingAvatar}
                   aria-label="Upload avatar"
-                  className="w-32 h-32 rounded-full border-4 border-brand-border overflow-hidden relative group shadow-lg bg-black/5 dark:bg-white/5 flex items-center justify-center cursor-pointer active:scale-95 transition-transform"
+                  className="w-32 h-32 rounded-full border-4 border-[#E4E4E7] dark:border-[#3F3F46] overflow-hidden relative group shadow-lg bg-[#F4F4F5] dark:bg-[#27272A] flex items-center justify-center cursor-pointer active:scale-95 transition-transform"
                 >
                   {profileImage ? (
                     <img src={profileImage} alt="Profile" className="w-full h-full object-cover" />
                   ) : (
-                    <UserCircle className="w-12 h-12 text-carbon/40 dark:text-white/40" />
+                    <UserCircle className="w-12 h-12 text-[#71717A] dark:text-[#A1A1AA]" />
                   )}
                   
                   {/* Hover/Tap Overlay */}
-                  <div className={`absolute inset-0 bg-black/40 transition-opacity flex items-center justify-center backdrop-blur-[2px]${isUploadingAvatar ? 'opacity-100' : 'opacity-0 sm:group-hover:opacity-100'}`}>
+                  <div className={`absolute inset-0 bg-black/40 transition-opacity flex items-center justify-center backdrop-blur-[2px] ${isUploadingAvatar ? 'opacity-100' : 'opacity-0 sm:group-hover:opacity-100'}`}>
                     {isUploadingAvatar ? (
                       <Loader2 className="w-6 h-6 text-white animate-spin" />
                     ) : (
@@ -284,43 +284,43 @@ export default function TalentPortfolio() {
                     )}
                   </div>
                 </button>
-                <p className="text-[9px] font-black uppercase tracking-widest text-carbon dark:text-white/60 text-center">Main Avatar</p>
+                <p className="text-[9px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] text-center">Main Avatar</p>
               </div>
 
               {/* Bio & Rate */}
               <div className="flex-1 w-full space-y-5">
                 <div>
-                  <label className="text-[9px] font-black uppercase tracking-widest text-carbon dark:text-white/60 block mb-1.5 ml-1">Professional Bio</label>
+                  <label className="text-[9px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] block mb-1.5 ml-1">Professional Bio</label>
                   <textarea 
                     name="bio"
                     value={formData.bio}
                     onChange={handleInputChange}
                     rows={4} 
                     placeholder="Tell clients about your experience, your style, and why they should book you..." 
-                    className="w-full bg-black/[0.03] dark:bg-white/5 border border-black/10 dark:border-white/10 rounded-xl py-3.5 px-4 text-sm font-bold text-midnight dark:text-white focus:bg-white dark:focus:bg-white/10 focus:border-brand dark:focus:border-brand focus:ring-4 focus:ring-brand/10 transition-all outline-none shadow-sm resize-none" 
+                    className="w-full bg-[#FAFAFA] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] rounded-xl py-3.5 px-4 text-sm font-bold text-[#18181B] dark:text-[#FAFAFA] placeholder:text-[#71717A] focus:bg-white dark:focus:bg-[#18181B] focus:border-[#18181B] dark:focus:border-[#FAFAFA] transition-all outline-none shadow-sm resize-none" 
                   />
                 </div>
                 <div>
-                  <label className="text-[9px] font-black uppercase tracking-widest text-carbon dark:text-white/60 block mb-1.5 ml-1">Daily Base Rate (PHP)</label>
+                  <label className="text-[9px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] block mb-1.5 ml-1">Daily Base Rate (PHP)</label>
                   <div className="relative">
-                    <span className="absolute left-4 top-1/2 -translate-y-1/2 text-sm font-black text-carbon/50 dark:text-white/50">₱</span>
+                    <span className="absolute left-4 top-1/2 -translate-y-1/2 text-sm font-black text-[#71717A] dark:text-[#A1A1AA]">₱</span>
                     <input 
                       type="number" 
                       name="baseRate"
                       value={formData.baseRate}
                       onChange={handleInputChange}
                       placeholder="e.g. 45000" 
-                      className="w-full bg-black/[0.03] dark:bg-white/5 border border-black/10 dark:border-white/10 rounded-xl py-3.5 pl-8 pr-4 text-sm font-bold text-midnight dark:text-white focus:bg-white dark:focus:bg-white/10 focus:border-brand dark:focus:border-brand focus:ring-4 focus:ring-brand/10 transition-all outline-none shadow-sm" 
+                      className="w-full bg-[#FAFAFA] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] rounded-xl py-3.5 pl-8 pr-4 text-sm font-bold text-[#18181B] dark:text-[#FAFAFA] placeholder:text-[#71717A] focus:bg-white dark:focus:bg-[#18181B] focus:border-[#18181B] dark:focus:border-[#FAFAFA] transition-all outline-none shadow-sm" 
                     />
                   </div>
                 </div>
                 <div>
-                  <label className="text-[9px] font-black uppercase tracking-widest text-carbon dark:text-white/60 block mb-1.5 ml-1">Primary Role / Category</label>
+                  <label className="text-[9px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] block mb-1.5 ml-1">Primary Role / Category</label>
                   <select 
                     name="category"
                     value={formData.category}
                     onChange={handleInputChange as any}
-                    className="w-full bg-black/[0.03] dark:bg-white/5 border border-black/10 dark:border-white/10 rounded-xl py-3.5 px-4 text-sm font-bold text-midnight dark:text-white focus:bg-white dark:focus:bg-white/10 focus:border-brand dark:focus:border-brand focus:ring-4 focus:ring-brand/10 transition-all outline-none shadow-sm cursor-pointer"
+                    className="w-full bg-[#FAFAFA] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] rounded-xl py-3.5 px-4 text-sm font-bold text-[#18181B] dark:text-[#FAFAFA] focus:bg-white dark:focus:bg-[#18181B] focus:border-[#18181B] dark:focus:border-[#FAFAFA] transition-all outline-none shadow-sm cursor-pointer"
                   >
                     <option value="Singer">Singer</option>
                     <option value="Dancer">Dancer</option>
@@ -339,12 +339,12 @@ export default function TalentPortfolio() {
           </div>
 
           {/* PORTFOLIO GALLERY */}
-          <div className="bg-white/90 dark:bg-midnight/90 backdrop-blur-xl rounded-[2.5rem] border border-black/10 dark:border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none p-5 sm:p-8">
+          <div className="bg-white/90 dark:bg-[#18181B]/95 backdrop-blur-xl rounded-[2.5rem] border border-[#E4E4E7] dark:border-[#27272A] shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-none p-5 sm:p-8">
             <div className="flex items-center justify-between mb-6">
               <div>
-                <h3 className="text-lg font-black text-midnight dark:text-white tracking-tight">Portfolio Gallery</h3>
+                <h3 className="text-lg font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tight">Portfolio Gallery</h3>
               </div>
-              <span className="text-xs font-black bg-brand-tint dark:bg-brand/10 text-brand text-brand px-3 py-1 rounded-lg">{gallery.length}/6</span>
+              <span className="text-xs font-black bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7] dark:border-[#3F3F46] px-3 py-1 rounded-lg">{gallery.length}/6</span>
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
@@ -353,7 +353,7 @@ export default function TalentPortfolio() {
                   <motion.div 
                     key={index}
                     initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.8 }}
-                    className="aspect-[4/5] rounded-2xl overflow-hidden relative group shadow-sm bg-black/5 border border-black/5 dark:border-white/5"
+                    className="aspect-[4/5] rounded-2xl overflow-hidden relative group shadow-sm bg-[#F4F4F5] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#27272A]"
                   >
                     <img src={imgUrl} alt={`Gallery ${index}`} className="w-full h-full object-cover" />
                     
@@ -361,9 +361,9 @@ export default function TalentPortfolio() {
                     <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-sm">
                       <button 
                         onClick={() => handleConfirmRemoveGalleryImage(index)}
-                        className="bg-danger text-white p-3 rounded-full hover:scale-110 active:scale-95 transition-transform shadow-lg z-10"
+                        className="bg-[#18181B] text-[#FFFFFF] dark:bg-[#FAFAFA] dark:text-[#18181B] p-3 rounded-full hover:scale-110 active:scale-95 transition-transform shadow-lg z-10 cursor-pointer"
                       >
-                        <Trash2 className="w-5 h-5" />
+                        <Trash2 className="w-5 h-5 text-current" />
                       </button>
                     </div>
                   </motion.div>
@@ -375,7 +375,7 @@ export default function TalentPortfolio() {
                 <motion.div 
                   layout
                   onClick={() => !isUploadingGallery && galleryInputRef.current?.click()}
-                  className="aspect-[4/5] relative rounded-2xl border-2 border-dashed border-border hover:border-brand-border bg-brand-tint/50 dark:bg-brand/10 hover:bg-brand-tint/50 bg-brand/20 flex flex-col items-center justify-center gap-2 transition-all group overflow-hidden cursor-pointer active:scale-98"
+                  className="aspect-[4/5] relative rounded-2xl border-2 border-dashed border-[#E4E4E7] dark:border-[#3F3F46] hover:border-[#18181B] dark:hover:border-[#FAFAFA] bg-[#FAFAFA] dark:bg-[#27272A]/50 hover:bg-[#F4F4F5] dark:hover:bg-[#27272A] flex flex-col items-center justify-center gap-2 transition-all group overflow-hidden cursor-pointer active:scale-98"
                 >
                   <input
                     type="file"
@@ -386,13 +386,13 @@ export default function TalentPortfolio() {
                     className="hidden"
                   />
                   
-                  <div className="w-10 h-10 rounded-full bg-brand-tint text-brand border border-brand-border flex items-center justify-center group-hover:scale-110 transition-transform pointer-events-none relative z-0">
-                    {isUploadingGallery ? <Loader2 className="w-5 h-5 animate-spin" /> : <Plus className="w-5 h-5" />}
+                  <div className="w-10 h-10 rounded-full bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7] dark:border-[#3F3F46] flex items-center justify-center group-hover:scale-110 transition-transform pointer-events-none relative z-0">
+                    {isUploadingGallery ? <Loader2 className="w-5 h-5 animate-spin text-current" /> : <Plus className="w-5 h-5 text-current" />}
                   </div>
-                  <span className="text-[10px] font-black uppercase tracking-widest text-brand pointer-events-none">
+                  <span className="text-[10px] font-black uppercase tracking-widest text-[#18181B] dark:text-[#FAFAFA] pointer-events-none">
                     {isUploadingGallery ? "Optimizing & Uploading..." : "Add Photo"}
                   </span>
-                  <span className="text-[8px] font-bold text-carbon/60 dark:text-white/40 uppercase tracking-widest pointer-events-none">
+                  <span className="text-[8px] font-bold text-[#71717A] dark:text-[#A1A1AA] uppercase tracking-widest pointer-events-none">
                     {6 - gallery.length} slot(s) open
                   </span>
                 </motion.div>
@@ -405,47 +405,47 @@ export default function TalentPortfolio() {
         {/* =========================================
             RIGHT COLUMN: SOCIAL LINKS
             ========================================= */}
-        <motion.div variants={item} className="bg-white/90 dark:bg-midnight/90 backdrop-blur-xl rounded-[2.5rem] border border-black/10 dark:border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none p-5 sm:p-8 h-fit">
-           <h3 className="text-lg font-black text-midnight dark:text-white tracking-tight mb-6">Integrations</h3>
+        <motion.div variants={item} className="bg-white/90 dark:bg-[#18181B]/95 backdrop-blur-xl rounded-[2.5rem] border border-[#E4E4E7] dark:border-[#27272A] shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-none p-5 sm:p-8 h-fit">
+           <h3 className="text-lg font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tight mb-6">Integrations</h3>
            <div className="space-y-4">
              
              <div>
-                <label className="text-[9px] font-black uppercase tracking-widest text-carbon dark:text-white/60 block mb-1.5 ml-1">Instagram Link</label>
+                <label className="text-[9px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] block mb-1.5 ml-1">Instagram Link</label>
                 <div className="relative">
-                  <InstagramIcon className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-carbon/50 dark:text-white/40" />
-                  <input type="url" name="instagram" value={formData.instagram} onChange={handleInputChange} placeholder="https://instagram.com/..." className="w-full bg-black/[0.03] dark:bg-white/5 border border-black/10 dark:border-white/10 rounded-xl py-3 pl-11 pr-4 text-xs font-bold text-midnight dark:text-white focus:bg-white dark:focus:bg-white/10 focus:border-brand dark:focus:border-brand focus:ring-4 focus:ring-brand/10 transition-all outline-none shadow-sm" />
+                  <InstagramIcon className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#71717A] dark:text-[#A1A1AA]" />
+                  <input type="url" name="instagram" value={formData.instagram} onChange={handleInputChange} placeholder="https://instagram.com/..." className="w-full bg-[#FAFAFA] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] rounded-xl py-3 pl-11 pr-4 text-xs font-bold text-[#18181B] dark:text-[#FAFAFA] placeholder:text-[#71717A] focus:bg-white dark:focus:bg-[#18181B] focus:border-[#18181B] dark:focus:border-[#FAFAFA] transition-all outline-none shadow-sm" />
                 </div>
              </div>
 
              <div>
-                <label className="text-[9px] font-black uppercase tracking-widest text-carbon dark:text-white/60 block mb-1.5 ml-1">Facebook Link</label>
+                <label className="text-[9px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] block mb-1.5 ml-1">Facebook Link</label>
                 <div className="relative">
-                  <FacebookIcon className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-carbon/50 dark:text-white/40" />
-                  <input type="url" name="facebook" value={formData.facebook} onChange={handleInputChange} placeholder="https://facebook.com/..." className="w-full bg-black/[0.03] dark:bg-white/5 border border-black/10 dark:border-white/10 rounded-xl py-3 pl-11 pr-4 text-xs font-bold text-midnight dark:text-white focus:bg-white dark:focus:bg-white/10 focus:border-brand dark:focus:border-brand focus:ring-4 focus:ring-brand/10 transition-all outline-none shadow-sm" />
+                  <FacebookIcon className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#71717A] dark:text-[#A1A1AA]" />
+                  <input type="url" name="facebook" value={formData.facebook} onChange={handleInputChange} placeholder="https://facebook.com/..." className="w-full bg-[#FAFAFA] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] rounded-xl py-3 pl-11 pr-4 text-xs font-bold text-[#18181B] dark:text-[#FAFAFA] placeholder:text-[#71717A] focus:bg-white dark:focus:bg-[#18181B] focus:border-[#18181B] dark:focus:border-[#FAFAFA] transition-all outline-none shadow-sm" />
                 </div>
              </div>
 
              <div>
-                <label className="text-[9px] font-black uppercase tracking-widest text-carbon dark:text-white/60 block mb-1.5 ml-1">TikTok Link</label>
+                <label className="text-[9px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] block mb-1.5 ml-1">TikTok Link</label>
                 <div className="relative">
-                  <Music className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-carbon/50 dark:text-white/40" />
-                  <input type="url" name="tiktok" value={formData.tiktok} onChange={handleInputChange} placeholder="https://tiktok.com/@..." className="w-full bg-black/[0.03] dark:bg-white/5 border border-black/10 dark:border-white/10 rounded-xl py-3 pl-11 pr-4 text-xs font-bold text-midnight dark:text-white focus:bg-white dark:focus:bg-white/10 focus:border-brand dark:focus:border-brand focus:ring-4 focus:ring-brand/10 transition-all outline-none shadow-sm" />
+                  <Music className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#71717A] dark:text-[#A1A1AA]" />
+                  <input type="url" name="tiktok" value={formData.tiktok} onChange={handleInputChange} placeholder="https://tiktok.com/@..." className="w-full bg-[#FAFAFA] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] rounded-xl py-3 pl-11 pr-4 text-xs font-bold text-[#18181B] dark:text-[#FAFAFA] placeholder:text-[#71717A] focus:bg-white dark:focus:bg-[#18181B] focus:border-[#18181B] dark:focus:border-[#FAFAFA] transition-all outline-none shadow-sm" />
                 </div>
              </div>
 
              <div>
-                <label className="text-[9px] font-black uppercase tracking-widest text-carbon dark:text-white/60 block mb-1.5 ml-1">X (Twitter) Link</label>
+                <label className="text-[9px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] block mb-1.5 ml-1">X (Twitter) Link</label>
                 <div className="relative">
-                  <TwitterIcon className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-carbon/50 dark:text-white/40" />
-                  <input type="url" name="twitter" value={formData.twitter} onChange={handleInputChange} placeholder="https://x.com/..." className="w-full bg-black/[0.03] dark:bg-white/5 border border-black/10 dark:border-white/10 rounded-xl py-3 pl-11 pr-4 text-xs font-bold text-midnight dark:text-white focus:bg-white dark:focus:bg-white/10 focus:border-brand dark:focus:border-brand focus:ring-4 focus:ring-brand/10 transition-all outline-none shadow-sm" />
+                  <TwitterIcon className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#71717A] dark:text-[#A1A1AA]" />
+                  <input type="url" name="twitter" value={formData.twitter} onChange={handleInputChange} placeholder="https://x.com/..." className="w-full bg-[#FAFAFA] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] rounded-xl py-3 pl-11 pr-4 text-xs font-bold text-[#18181B] dark:text-[#FAFAFA] placeholder:text-[#71717A] focus:bg-white dark:focus:bg-[#18181B] focus:border-[#18181B] dark:focus:border-[#FAFAFA] transition-all outline-none shadow-sm" />
                 </div>
              </div>
 
              <div className="pt-2">
-                <label className="text-[9px] font-black uppercase tracking-widest text-carbon dark:text-white/60 block mb-1.5 ml-1">Personal Portfolio / Linktree Link</label>
+                <label className="text-[9px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] block mb-1.5 ml-1">Personal Portfolio / Linktree Link</label>
                 <div className="relative">
-                  <Globe className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-carbon/50 dark:text-white/40" />
-                  <input type="url" name="portfolio" value={formData.portfolio} onChange={handleInputChange} placeholder="https://..." className="w-full bg-black/[0.03] dark:bg-white/5 border border-black/10 dark:border-white/10 rounded-xl py-3 pl-11 pr-4 text-xs font-bold text-midnight dark:text-white focus:bg-white dark:focus:bg-white/10 focus:border-brand dark:focus:border-brand focus:ring-4 focus:ring-brand/10 transition-all outline-none shadow-sm" />
+                  <Globe className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#71717A] dark:text-[#A1A1AA]" />
+                  <input type="url" name="portfolio" value={formData.portfolio} onChange={handleInputChange} placeholder="https://..." className="w-full bg-[#FAFAFA] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] rounded-xl py-3 pl-11 pr-4 text-xs font-bold text-[#18181B] dark:text-[#FAFAFA] placeholder:text-[#71717A] focus:bg-white dark:focus:bg-[#18181B] focus:border-[#18181B] dark:focus:border-[#FAFAFA] transition-all outline-none shadow-sm" />
                 </div>
              </div>
 
@@ -456,33 +456,33 @@ export default function TalentPortfolio() {
       {/* =========================================
           REVIEWS SECTION
           ========================================= */}
-      <motion.div variants={item} className="bg-white/90 dark:bg-midnight/90 backdrop-blur-xl rounded-[2.5rem] border border-black/10 dark:border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none p-5 sm:p-8 flex flex-col mt-4">
-        <h3 className="text-xl font-black text-midnight dark:text-white tracking-tight flex items-center gap-2 mb-6">
-          <Star className="w-5 h-5 text-brand fill-brand" /> My Reviews
+      <motion.div variants={item} className="bg-white/90 dark:bg-[#18181B]/95 backdrop-blur-xl rounded-[2.5rem] border border-[#E4E4E7] dark:border-[#27272A] shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-none p-5 sm:p-8 flex flex-col mt-4">
+        <h3 className="text-xl font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tight flex items-center gap-2 mb-6">
+          <Star className="w-5 h-5 text-[#18181B] dark:text-[#FAFAFA] fill-[#18181B] dark:fill-[#FAFAFA]" /> My Reviews
         </h3>
         
         {reviews.length === 0 ? (
-          <div className="text-center py-10 bg-black/5 dark:bg-white/5 rounded-2xl border border-black/5 dark:border-white/5">
-            <p className="text-sm font-black text-carbon dark:text-white/60">No reviews yet.</p>
-            <p className="text-[10px] uppercase font-bold text-carbon/50 dark:text-white/40 mt-1">Complete more gigs to get rated by your clients.</p>
+          <div className="text-center py-10 bg-[#FAFAFA] dark:bg-[#27272A]/40 rounded-2xl border border-[#E4E4E7] dark:border-[#27272A]">
+            <p className="text-sm font-black text-[#71717A] dark:text-[#A1A1AA]">No reviews yet.</p>
+            <p className="text-[10px] uppercase font-bold text-[#71717A]/70 dark:text-[#A1A1AA]/70 mt-1">Complete more gigs to get rated by your clients.</p>
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {reviews.map((review) => (
-              <div key={review.id} className="bg-black/5 dark:bg-white/5 p-5 rounded-2xl border border-black/5 dark:border-white/5 flex flex-col justify-between group hover:bg-black/10 dark:hover:bg-white/10 transition-colors">
+              <div key={review.id} className="bg-[#FAFAFA] dark:bg-[#27272A]/40 p-5 rounded-2xl border border-[#E4E4E7] dark:border-[#27272A] flex flex-col justify-between group hover:border-[#18181B] dark:hover:border-[#FAFAFA] transition-all">
                 <div>
                   <div className="flex items-center gap-1 mb-2">
                     {Array.from({ length: 5 }).map((_, i) => (
-                      <Star key={i} className={`w-4 h-4${i < review.rating ? 'text-brand fill-brand' : 'text-carbon/20 dark:text-white/20 fill-carbon/20 dark:fill-white/20'}`} />
+                      <Star key={i} className={`w-4 h-4 ${i < review.rating ? 'text-[#18181B] dark:text-[#FAFAFA] fill-[#18181B] dark:fill-[#FAFAFA]' : 'text-[#E4E4E7] dark:text-[#3F3F46] fill-[#E4E4E7] dark:fill-[#3F3F46]'}`} />
                     ))}
                   </div>
-                  <p className="text-xs font-medium text-midnight dark:text-white/80 italic mb-4">"{review.comment}"</p>
+                  <p className="text-xs font-medium text-[#18181B] dark:text-[#FAFAFA]/90 italic mb-4">&quot;{review.comment}&quot;</p>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-black uppercase tracking-widest text-carbon dark:text-white/60 flex items-center gap-2">
-                    <UserCircle className="w-3.5 h-3.5" /> {review.client?.name || "Anonymous Client"}
+                  <span className="text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] flex items-center gap-2">
+                    <UserCircle className="w-3.5 h-3.5 text-current" /> {review.client?.name || "Anonymous Client"}
                   </span>
-                  <span className="text-[9px] font-bold text-carbon/50 dark:text-white/40">{new Date(review.createdAt).toLocaleDateString()}</span>
+                  <span className="text-[9px] font-bold text-[#71717A]/70 dark:text-[#A1A1AA]/70">{new Date(review.createdAt).toLocaleDateString()}</span>
                 </div>
               </div>
             ))}
