@@ -70,11 +70,13 @@ export default function TestimonialSection({ initialItems }: { initialItems?: Te
           viewport={{ once: true }}
           className="text-center"
         >
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-black/10 bg-white/60 backdrop-blur-md mb-4 shadow-sm">
-            <Quote className="w-4 h-4 text-midnight" />
-            <span className="text-[10px] font-black uppercase tracking-widest text-midnight">Client Stories</span>
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#E4E4E7]/70 bg-[#F4F4F5] backdrop-blur-md mb-4 shadow-sm">
+            <Quote className="w-4 h-4 text-[#18181B]" />
+            <span className="text-[10px] font-black uppercase tracking-widest text-[#18181B]">Client Stories</span>
           </div>
-          <h2 className="text-3xl md:text-5xl font-black tracking-tighter text-midnight">Trusted by Visionaries.</h2>
+          <h2 className="text-3xl md:text-5xl font-black tracking-tighter text-[#18181B]">
+            Trusted by <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#18181B] via-[#52525B] to-[#9CA3AF]">Visionaries.</span>
+          </h2>
         </motion.div>
       </div>
 
@@ -90,25 +92,25 @@ export default function TestimonialSection({ initialItems }: { initialItems?: Te
           {[...items, ...items].map((testimonial, idx) => (
             <div 
               key={`${testimonial.id}-${idx}`}
-              className="w-[300px] md:w-[400px] flex-shrink-0 bg-white rounded-3xl p-8 border border-black/5 shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col cursor-grab active:cursor-grabbing"
+              className="w-[300px] md:w-[400px] flex-shrink-0 bg-white rounded-3xl p-8 border border-[#E4E4E7]/60 shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col cursor-grab active:cursor-grabbing"
             >
               <div className="flex items-center gap-1 mb-6">
                 {[1, 2, 3, 4, 5].map((star) => (
-                  <Star key={star} className="w-4 h-4 text-brand fill-brand fill-current" />
+                  <Star key={star} className="w-4 h-4 text-[#18181B] fill-[#18181B]" />
                 ))}
               </div>
               
-              <p className="text-sm md:text-base text-carbon font-medium leading-relaxed mb-8 flex-1">
+              <p className="text-sm md:text-base text-[#71717A] font-medium leading-relaxed mb-8 flex-1">
                 "{testimonial.quote}"
               </p>
               
-              <div className="flex items-center gap-3 pt-6 border-t border-black/5">
-                <div className="w-10 h-10 rounded-full bg-frost flex items-center justify-center font-black text-midnight shrink-0">
+              <div className="flex items-center gap-3 pt-6 border-t border-[#E4E4E7]/60">
+                <div className="w-10 h-10 rounded-full bg-[#F4F4F5] border border-[#E4E4E7]/70 flex items-center justify-center font-black text-[#18181B] shrink-0">
                   {testimonial.name.charAt(0)}
                 </div>
                 <div>
-                  <h4 className="text-sm font-black text-midnight">{testimonial.name}</h4>
-                  <p className="text-[10px] uppercase tracking-widest text-nickel">{testimonial.role}, <span className="text-midnight font-bold">{testimonial.brand}</span></p>
+                  <h4 className="text-sm font-black text-[#18181B]">{testimonial.name}</h4>
+                  <p className="text-[10px] uppercase tracking-widest text-[#71717A]">{testimonial.role}, <span className="text-[#18181B] font-bold">{testimonial.brand}</span></p>
                 </div>
               </div>
             </div>

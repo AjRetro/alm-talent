@@ -2,7 +2,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
 import { DateRange } from "react-day-picker";
@@ -63,6 +63,11 @@ export default function RosterPage() {
   const scrollRef = useRef<HTMLDivElement>(null);
   const sortDropdownRef = useRef<HTMLDivElement>(null);
   const rosterGridRef = useRef<HTMLDivElement>(null);
+
+  const { scrollY } = useScroll();
+  const headerY = useTransform(scrollY, [0, 400], [0, 45]);
+  const headerOpacity = useTransform(scrollY, [0, 350], [1, 0.6]);
+  const bentoTilt = useTransform(scrollY, [0, 250], [1.5, 0]);
 
   const handlePrevEvent = () => {
     setEventIndex((prev) => (prev - 1 + recentEvents.length) % recentEvents.length);
@@ -209,7 +214,7 @@ export default function RosterPage() {
 
   return (
     // THE FIX: Plain white background applied here (`bg-white`)
-    <div className="min-h-screen font-sans text-midnight bg-[#FAFAFA] overflow-x-hidden flex flex-col relative z-0 selection:bg-midnight selection:text-white">
+    <div className="min-h-screen font-sans text-[#18181B] bg-[#FAFAFA] overflow-x-hidden flex flex-col relative z-0 selection:bg-[#18181B] selection:text-white">
       
       <Navbar />
 
@@ -221,50 +226,50 @@ export default function RosterPage() {
         <div className="mb-16 sm:mb-20 relative z-10">
           
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 sm:mb-12">
-            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
+            <motion.div style={{ y: headerY, opacity: headerOpacity }} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
               <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#E4E4E7]/70 bg-[#F4F4F5] mb-4 shadow-sm">
                 <Sparkles className="w-3.5 h-3.5 text-[#18181B]" />
-                <span className="text-[10px] font-black uppercase tracking-widest text-[#18181B]">Elite Roster '26</span>
+                <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#18181B]">ARCHIVE INDEX // VOL. 2026</span>
               </div>
-              <h1 className="text-4xl sm:text-6xl md:text-8xl font-black tracking-tighter text-[#18181B] leading-[0.9] drop-shadow-sm">
-                The Agency <br /><span className="text-transparent bg-clip-text bg-gradient-to-r from-[#18181B] via-[#52525B] to-[#9CA3AF]">Spotlight.</span>
+              <h1 className="font-editorial font-extrabold uppercase text-4xl sm:text-6xl md:text-8xl tracking-[-0.04em] text-[#18181B] leading-[0.9] drop-shadow-sm">
+                The Roster <br /><span className="text-transparent bg-clip-text bg-gradient-to-r from-[#18181B] via-[#52525B] to-[#71717A]">Archive.</span>
               </h1>
             </motion.div>
 
-            <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.2 }} className="flex items-center gap-4 text-carbon">
+            <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.2 }} className="flex items-center gap-4 text-[#71717A]">
               <div className="text-left md:text-right flex-1 md:flex-none">
-                <p className="text-sm font-bold text-midnight">
+                <p className="text-sm font-bold text-[#18181B]">
                   {isLoading ? (
                     <span className="inline-block w-24 h-4 bg-black/10 rounded animate-pulse align-middle" />
                   ) : (
                     `${talents.length} Elite Talents`
                   )}
                 </p>
-                <p className="text-[10px] sm:text-xs font-medium uppercase tracking-widest text-midnight/50">Currently Available</p>
+                <p className="text-[10px] sm:text-xs font-medium uppercase tracking-widest text-[#71717A]">Currently Available</p>
               </div>
               <button 
                 onClick={scrollToRoster}
                 className="w-10 h-10 shrink-0 rounded-full border border-[#E4E4E7]/60 flex items-center justify-center bg-[#FFFFFF] shadow-sm hover:border-[#18181B]/60 hover:text-[#18181B] hover:scale-110 transition-all cursor-pointer group"
               >
-                <ArrowDown className="w-4 h-4 text-midnight group-hover:translate-y-0.5 transition-transform animate-bounce" />
+                <ArrowDown className="w-4 h-4 text-[#18181B] group-hover:translate-y-0.5 transition-transform animate-bounce" />
               </button>
             </motion.div>
           </div>
 
           {/* THE FIX: Rebuilt grid to be fully fluid on mobile. Removed fixed global heights. */}
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-4 sm:gap-6 md:h-[600px]">
+          <motion.div style={{ rotateX: bentoTilt }} className="grid grid-cols-1 md:grid-cols-4 gap-4 sm:gap-6 md:h-[600px] [perspective:1000px]">
             
             {/* 1. ANIMATED CAROUSEL (Mobile: 350px tall, Desktop: Full height) */}
-            <div className="md:col-span-2 md:row-span-2 bg-midnight rounded-[2rem] sm:rounded-[2.5rem] overflow-hidden relative shadow-xl group ring-1 ring-black/5 h-[350px] md:h-full">
+            <div className="md:col-span-2 md:row-span-2 bg-[#18181B] rounded-[2rem] sm:rounded-[2.5rem] overflow-hidden relative shadow-xl group ring-1 ring-black/5 h-[350px] md:h-full">
               {isLoading ? (
-                <div className="absolute inset-0 p-6 sm:p-10 flex flex-col justify-end bg-gradient-to-t from-midnight via-midnight/80 to-midnight/40 animate-pulse">
+                <div className="absolute inset-0 p-6 sm:p-10 flex flex-col justify-end bg-gradient-to-t from-[#18181B] via-[#18181B]/80 to-[#18181B]/40 animate-pulse">
                   <div className="h-3 w-32 bg-white/20 rounded-full mb-3" />
                   <div className="h-8 sm:h-12 w-3/4 bg-white/20 rounded-2xl mb-4" />
                   <div className="h-3.5 w-44 bg-white/15 rounded-full" />
                 </div>
               ) : (
                 <>
-                  <div className="absolute inset-0 z-20 pointer-events-none bg-gradient-to-t from-midnight via-transparent to-transparent opacity-90" />
+                  <div className="absolute inset-0 z-20 pointer-events-none bg-gradient-to-t from-[#18181B] via-transparent to-transparent opacity-90" />
               
               <div className="absolute inset-0 flex transition-transform duration-1000 ease-[cubic-bezier(0.23,1,0.32,1)]" style={{ transform: `translateX(-${(cycleIndex % spotlightTalents.length) * 100}%)` }}>
                 {spotlightTalents.map((talent, i) => (
@@ -389,13 +394,13 @@ export default function RosterPage() {
                 )}
               </div>
             </div>
-          </div>
+          </motion.div>
         </div>
 
         {/* =========================================
             SECTION 2: RECENT EVENTS EXHIBITION (DYNAMIC BANNER CAROUSEL)
             ========================================= */}
-        <div className="w-screen relative left-[50%] right-[50%] -ml-[50vw] -mr-[50vw] h-[440px] sm:h-[500px] md:h-[540px] bg-midnight overflow-hidden mb-16 sm:mb-24 select-none group">
+        <div className="w-screen relative left-[50%] right-[50%] -ml-[50vw] -mr-[50vw] h-[440px] sm:h-[500px] md:h-[540px] bg-[#18181B] overflow-hidden mb-16 sm:mb-24 select-none group">
           <AnimatePresence mode="wait">
             <motion.div 
               key={eventIndex} 
@@ -413,8 +418,8 @@ export default function RosterPage() {
                 className="object-cover opacity-65 transition-transform duration-[12000ms] scale-105" 
                 sizes="100vw"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-midnight via-midnight/60 to-midnight/20" />
-              <div className="absolute inset-0 bg-gradient-to-r from-midnight/80 via-transparent to-midnight/40" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#18181B] via-[#18181B]/60 to-[#18181B]/20" />
+              <div className="absolute inset-0 bg-gradient-to-r from-[#18181B]/80 via-transparent to-[#18181B]/40" />
               
               <div className="absolute inset-0 flex items-center">
                 <div className="max-w-[1440px] mx-auto w-full px-4 sm:px-6 lg:px-12 flex flex-col items-start gap-3 sm:gap-4">
@@ -573,16 +578,16 @@ export default function RosterPage() {
 
         <div ref={rosterGridRef} className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 sm:mb-8 mt-4 px-1 sm:px-2 relative z-20 scroll-mt-32">
           <div className="flex items-center gap-2 sm:gap-3 flex-wrap">
-            <Users className="w-5 h-5 sm:w-6 sm:h-6 text-midnight/40 hidden sm:block" />
+            <Users className="w-5 h-5 sm:w-6 sm:h-6 text-[#71717A] hidden sm:block" />
             <h2 className="text-2xl sm:text-4xl font-black text-[#18181B] tracking-tight uppercase">
               <span className="bg-gradient-to-r from-[#18181B] via-[#52525B] to-[#9CA3AF] bg-clip-text text-transparent">{activeCategory === "OVERALL" ? "All Talents" : activeCategory}</span>
             </h2>
-            <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-midnight/5 text-midnight/70">
+            <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-[#F4F4F5] text-[#52525B]">
               {sortedTalents.length} available
             </span>
             {dateRange?.from && (
-              <span className="inline-flex items-center gap-2 text-[10px] font-black uppercase tracking-widest px-3.5 py-1.5 rounded-full bg-midnight dark:bg-white text-white dark:text-midnight shadow-sm border border-black/10 dark:border-white/10">
-                <CalendarDays className="w-3.5 h-3.5 text-white dark:text-midnight shrink-0" />
+              <span className="inline-flex items-center gap-2 text-[10px] font-black uppercase tracking-widest px-3.5 py-1.5 rounded-full bg-[#18181B] text-white shadow-sm border border-black/10">
+                <CalendarDays className="w-3.5 h-3.5 text-white shrink-0" />
                 <span>
                   {format(dateRange.from, "MMM d")}
                   {dateRange.to ? ` - ${format(dateRange.to, "MMM d")}` : ""}
@@ -638,9 +643,9 @@ export default function RosterPage() {
           </div>
         ) : sortedTalents.length === 0 ? (
           <div className="py-20 text-center bg-white rounded-[2rem] border border-[#E4E4E7]/60 shadow-[0_10px_30px_rgba(24,24,27,0.04)] p-8 flex flex-col items-center justify-center my-6 relative z-10">
-            <CalendarDays className="w-12 h-12 text-midnight/30 mb-3" />
-            <h3 className="text-lg font-black text-midnight">No Talents Available</h3>
-            <p className="text-sm text-carbon max-w-md mt-1 mb-4">
+            <CalendarDays className="w-12 h-12 text-[#71717A] mb-3" />
+            <h3 className="text-lg font-black text-[#18181B]">No Talents Available</h3>
+            <p className="text-sm text-[#71717A] max-w-md mt-1 mb-4">
               {dateRange?.from 
                 ? "All talents in this category have scheduled events during this date window. Try selecting another date range or clearing the filter."
                 : "No talents matched your search or category filter. Try refining your search query."}
@@ -652,7 +657,7 @@ export default function RosterPage() {
                   setSearchQuery("");
                   setActiveCategory("OVERALL");
                 }}
-                className="px-6 py-2.5 rounded-full bg-midnight text-white text-xs font-black uppercase tracking-widest hover:bg-black transition-all"
+                className="px-6 py-2.5 rounded-full bg-[#18181B] text-white text-xs font-black uppercase tracking-widest hover:bg-[#27272A] transition-all"
               >
                 Reset All Filters
               </button>
@@ -661,8 +666,15 @@ export default function RosterPage() {
         ) : (
           <motion.div layout className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6 relative z-10">
             <AnimatePresence mode="popLayout">
-              {sortedTalents.map((talent) => (
-                <motion.div layout key={talent.id} initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.9 }} transition={{ duration: 0.4, ease: "circOut" }}>
+              {sortedTalents.map((talent, idx) => (
+                <motion.div 
+                  layout 
+                  key={talent.id} 
+                  initial={{ opacity: 0, y: 35 }} 
+                  whileInView={{ opacity: 1, y: 0 }} 
+                  viewport={{ once: true, margin: "-50px" }}
+                  transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1], delay: (idx % 4) * 0.08 }}
+                >
                   <TalentCard talent={talent} />
                 </motion.div>
               ))}

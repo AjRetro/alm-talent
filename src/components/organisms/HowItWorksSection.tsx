@@ -1,178 +1,288 @@
 // src/components/organisms/HowItWorksSection.tsx
 "use client";
 
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Search, Lock, Star, ChevronRight, CheckCircle2, ShieldCheck, Calendar } from "lucide-react";
+import { useState, useRef } from "react";
+import Image from "next/image";
+import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
+import { Search, Lock, Star, CheckCircle2, ShieldCheck, Sparkles, Compass } from "lucide-react";
 
 export default function HowItWorksSection() {
   const [activeStep, setActiveStep] = useState(0);
+  const sectionRef = useRef<HTMLElement>(null);
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "end start"],
+  });
+
+  const visualY = useTransform(scrollYProgress, [0, 1], [40, -40]);
 
   const steps = [
     {
+      index: "01",
+      phase: "PHASE 01 // DISCOVER & MATCH",
       title: "Discover & Match",
-      desc: "Filter through our elite, vetted roster to find the perfect professional for your brand's unique needs.",
+      desc: "Search and filter our verified international roster. Review high-resolution editorial portfolios, direct performance metrics, and real-time availability.",
+      fig: "FIG. 01 // CURATED SELECTION",
       icon: <Search className="w-5 h-5" />,
-      visual: (
-        <div className="flex flex-col gap-4 w-full h-full justify-center">
-          <div className="w-full bg-white/10 rounded-full p-3 flex items-center gap-3 border border-white/10">
-            <Search className="w-4 h-4 text-white/50 ml-2" />
-            <div className="h-2 w-24 bg-white/20 rounded-full"></div>
-          </div>
-          <div className="flex gap-4">
-            <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#18181B] to-[#27272A] shrink-0 border-2 border-white/10"></div>
-            <div className="flex flex-col justify-center gap-2 flex-1">
-              <div className="h-3 w-32 bg-white/80 rounded-full"></div>
-              <div className="h-2 w-16 bg-white/40 rounded-full"></div>
-            </div>
-            <div className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center shrink-0">
-              <ChevronRight className="w-4 h-4 text-white/50" />
-            </div>
-          </div>
-        </div>
-      )
+      talent: {
+        name: "Aria Montgomery",
+        role: "Editorial Model & Host",
+        badge: "VERIFIED ELITE",
+        stats: "HEIGHT: 5'11\" // METRICS: 99.8%",
+        image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1200&q=85",
+      },
     },
     {
+      index: "02",
+      phase: "PHASE 02 // SECURE ESCROW",
       title: "Secure Escrow",
-      desc: "Submit your booking. Funds are held in a secure, ALM-managed vault until your event is flawlessly executed.",
+      desc: "Lock in talent with guaranteed milestone protection. Client funds are vaulted in escrow and released only upon verified event execution.",
+      fig: "FIG. 02 // VAULT SECURITY",
       icon: <Lock className="w-5 h-5" />,
-      visual: (
-        <div className="flex flex-col items-center justify-center h-full gap-4 text-center">
-          <div className="relative">
-            <div className="absolute inset-0 bg-white/10 blur-xl rounded-full animate-pulse"></div>
-            <div className="w-16 h-16 bg-white/10 border border-white/20 rounded-full flex items-center justify-center relative z-10">
-              <ShieldCheck className="w-8 h-8 text-[#FFFFFF]" />
-            </div>
-          </div>
-          <div>
-            <div className="text-[#FFFFFF] font-mono font-black text-xl mb-1">Escrow Secured</div>
-            <div className="text-[10px] uppercase tracking-widest text-[#E4E4E7]">Funds Protected</div>
-          </div>
-        </div>
-      )
+      talent: {
+        name: "Julian Vance",
+        role: "Master of Ceremonies",
+        badge: "ESCROW PROTECTED",
+        stats: "EXPERIENCE: 8+ YRS // METRICS: 100%",
+        image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=1200&q=85",
+      },
     },
     {
+      index: "03",
+      phase: "PHASE 03 // FLAWLESS EXECUTION",
       title: "Flawless Execution",
-      desc: "The talent delivers an unforgettable experience. You approve the milestone, funds are released, and you leave a rating.",
+      desc: "Your event is executed to international runway and keynote standards. Rate the talent, unlock post-event collateral, and release escrow funds.",
+      fig: "FIG. 03 // APEX DELIVERY",
       icon: <Star className="w-5 h-5" />,
-      visual: (
-        <div className="flex flex-col items-center justify-center h-full gap-5 text-center">
-          <div className="flex items-center justify-center gap-1">
-            {[1, 2, 3, 4, 5].map((star) => (
-              <motion.div key={star} initial={{ opacity: 0, scale: 0 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: star * 0.1 }}>
-                <Star className="w-8 h-8 text-[#FFFFFF] fill-[#FFFFFF] drop-shadow-[0_0_12px_rgba(255,255,255,0.35)]" />
-              </motion.div>
-            ))}
-          </div>
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/20 backdrop-blur-md">
-            <CheckCircle2 className="w-4 h-4 text-[#FFFFFF]" />
-            <span className="text-xs font-black uppercase tracking-widest text-[#FFFFFF]">Event Completed</span>
-          </div>
-        </div>
-      )
-    }
+      talent: {
+        name: "Elena Rostova",
+        role: "Live Performance Artist",
+        badge: "5.0 RATED APEX",
+        stats: "GLOBAL TOURS: 14 // METRICS: 5.0 ★",
+        image: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=1200&q=85",
+      },
+    },
   ];
 
+  const currentStep = steps[activeStep];
+
   return (
-    <section className="relative z-20 py-24 lg:py-32 w-full overflow-hidden bg-[#18181B] text-white">
-      
-      {/* Background glow effects - Desktop full blur, Mobile lightweight radial shader */}
-      <div className="hidden md:block pointer-events-none">
-        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-white/5 rounded-full blur-[120px] -translate-y-1/2 translate-x-1/3"></div>
-        <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-[#F4F4F5]/5 rounded-full blur-[120px] translate-y-1/3 -translate-x-1/3"></div>
+    <section
+      ref={sectionRef}
+      className="relative z-20 py-24 lg:py-36 w-full overflow-hidden bg-[#18181B] text-white"
+    >
+      {/* Background Subtle Watermark */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none select-none z-0">
+        <span className="font-editorial text-[18vw] font-black uppercase text-white/[0.02] tracking-tighter block whitespace-nowrap">
+          EXECUTION
+        </span>
       </div>
-      <div className="md:hidden absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_80%_0%,rgba(255,255,255,0.05)_0%,transparent_50%)]"></div>
+
+      {/* Radial Glows */}
+      <div className="hidden md:block pointer-events-none">
+        <div className="absolute top-0 right-0 w-[550px] h-[550px] bg-white/[0.04] rounded-full blur-[140px] -translate-y-1/2 translate-x-1/3" />
+        <div className="absolute bottom-0 left-0 w-[550px] h-[550px] bg-white/[0.03] rounded-full blur-[140px] translate-y-1/3 -translate-x-1/3" />
+      </div>
 
       <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
-        
-        <div className="mb-16 md:text-center">
+        {/* Header Eyebrow & Title */}
+        <div className="mb-16 md:mb-24">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-white/10 bg-white/5 backdrop-blur-md mb-6 shadow-sm">
-            <Calendar className="w-4 h-4 text-[#FFFFFF]" />
-            <span className="text-[10px] font-black uppercase tracking-widest text-[#F4F4F5]">The Process</span>
+            <Compass className="w-4 h-4 text-[#FFFFFF]" />
+            <span className="text-[10px] font-mono font-bold uppercase tracking-[0.25em] text-[#E4E4E7]">
+              OPERATIONAL BLUEPRINT
+            </span>
           </div>
-          <h2 className="text-3xl md:text-5xl font-black tracking-tighter text-[#FFFFFF]">How It <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFFFFF] via-[#F4F4F5] to-[#A1A1AA]">Works.</span></h2>
+          <h2 className="font-editorial font-extrabold uppercase text-4xl sm:text-6xl md:text-7xl lg:text-8xl tracking-[-0.04em] text-[#FFFFFF] leading-[0.95]">
+            How It <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFFFFF] via-[#F4F4F5] to-[#71717A]">Works.</span>
+          </h2>
+          <p className="text-[#A1A1AA] font-mono text-xs sm:text-sm tracking-wider uppercase mt-4 max-w-xl">
+            A three-step friction-free pipeline from talent discovery to escrow-guaranteed release.
+          </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24 items-start lg:items-center">
-          
-          {/* LEFT SIDE: Interactive Steps */}
-          <div className="flex flex-col gap-3">
-            {steps.map((step, idx) => (
-              <div 
-                key={idx} 
-                onClick={() => setActiveStep(idx)}
-                className={`relative p-6 sm:p-8 rounded-3xl text-left cursor-pointer transition-all duration-300 border border-transparent ${
-                  activeStep === idx 
-                    ? "bg-white/10 border-white/20 shadow-lg backdrop-blur-md" 
-                    : "hover:bg-white/5 opacity-60 hover:opacity-100"
-                }`}
-              >
-                {/* Active Indicator Line */}
-                {activeStep === idx && (
-                  <motion.div layoutId="activeStep" className="absolute left-0 top-6 bottom-6 w-1.5 bg-[#FFFFFF] rounded-r-full hidden lg:block" />
-                )}
-                
-                <div className="flex items-center gap-4 mb-3">
-                  <div className={`w-10 h-10 rounded-full flex shrink-0 items-center justify-center transition-colors ${activeStep === idx ? "bg-[#FFFFFF] text-[#18181B] [&_svg]:text-[#18181B] shadow-lg" : "bg-white/10 text-[#E4E4E7] [&_svg]:text-[#E4E4E7] hover:text-[#FFFFFF]"}`}>
-                    {step.icon}
-                  </div>
-                  <h3 className="text-xl md:text-2xl font-black tracking-tight text-[#FFFFFF]">{step.title}</h3>
-                </div>
-                
-                <p className="text-sm md:text-base leading-relaxed text-[#E4E4E7] lg:pl-14">
-                  {step.desc}
-                </p>
-
-                {/* =========================================
-                    MOBILE FIX: ACCORDION VISUAL
-                    ========================================= */}
-                <AnimatePresence>
-                  {activeStep === idx && (
+        {/* Sticky Split-Screen Magazine Layout */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          {/* LEFT COLUMN: Sticky Step Navigator (5 columns) */}
+          <div className="lg:col-span-5 lg:sticky lg:top-32 flex flex-col gap-4">
+            {steps.map((step, idx) => {
+              const isActive = activeStep === idx;
+              return (
+                <div
+                  key={idx}
+                  onClick={() => setActiveStep(idx)}
+                  className={`relative p-6 sm:p-8 rounded-3xl text-left cursor-pointer transition-all duration-500 border ${
+                    isActive
+                      ? "bg-white/[0.08] border-white/20 shadow-[0_20px_50px_rgba(0,0,0,0.5)] backdrop-blur-md"
+                      : "border-white/5 bg-white/[0.02] hover:bg-white/[0.04] opacity-50 hover:opacity-90"
+                  }`}
+                >
+                  {/* Left Active Pillar */}
+                  {isActive && (
                     <motion.div
-                      initial={{ height: 0, opacity: 0, marginTop: 0 }}
-                      animate={{ height: "auto", opacity: 1, marginTop: 24 }}
-                      exit={{ height: 0, opacity: 0, marginTop: 0 }}
-                      className="lg:hidden overflow-hidden"
-                    >
-                      <div className="w-full h-56 bg-midnight/50 border border-white/10 rounded-2xl p-6 shadow-inner relative overflow-hidden">
-                        {/* Subtle grid inside the mockup */}
-                        <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:12px_12px] pointer-events-none"></div>
-                        
-                        <div className="relative z-10 w-full h-full">
-                          {step.visual}
-                        </div>
-                      </div>
-                    </motion.div>
+                      layoutId="activeHowItWorksIndicator"
+                      className="absolute left-0 top-5 bottom-5 w-1.5 bg-[#FFFFFF] rounded-r-full hidden lg:block"
+                    />
                   )}
-                </AnimatePresence>
 
-              </div>
-            ))}
+                  <div className="flex items-center justify-between mb-3">
+                    <span className="font-editorial font-extrabold text-2xl sm:text-3xl text-[#FFFFFF]">
+                      {step.index}
+                    </span>
+                    <span className="text-[9px] font-mono font-bold tracking-[0.2em] text-[#A1A1AA] uppercase">
+                      {step.phase}
+                    </span>
+                  </div>
+
+                  <h3 className="text-xl sm:text-2xl font-black tracking-tight text-[#FFFFFF] mb-2">
+                    {step.title}
+                  </h3>
+
+                  <p className="text-sm leading-relaxed text-[#E4E4E7]">
+                    {step.desc}
+                  </p>
+
+                  {/* Mobile Accordion Image */}
+                  <AnimatePresence>
+                    {isActive && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0, marginTop: 0 }}
+                        animate={{ height: "auto", opacity: 1, marginTop: 20 }}
+                        exit={{ height: 0, opacity: 0, marginTop: 0 }}
+                        className="lg:hidden overflow-hidden"
+                      >
+                        <div className="w-full aspect-[4/3] rounded-2xl overflow-hidden relative border border-white/15 shadow-2xl bg-[#09090B]">
+                          <Image
+                            src={step.talent.image}
+                            alt={step.talent.name}
+                            fill
+                            sizes="(max-width: 768px) 100vw, 400px"
+                            className="object-cover"
+                          />
+                          <div className="absolute inset-0 bg-gradient-to-t from-[#18181B] via-transparent to-black/30" />
+                          <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/10 text-[8px] font-mono font-bold text-[#E4E4E7] uppercase tracking-widest">
+                            {step.fig}
+                          </div>
+                          <div className="absolute bottom-3 left-3 right-3 flex items-end justify-between">
+                            <div>
+                              <p className="text-xs font-black text-white">{step.talent.name}</p>
+                              <p className="text-[9px] text-[#A1A1AA] uppercase font-bold tracking-wider">{step.talent.role}</p>
+                            </div>
+                            <span className="px-2 py-1 rounded-full bg-white text-[#18181B] text-[8px] font-black uppercase tracking-wider">
+                              {step.talent.badge}
+                            </span>
+                          </div>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              );
+            })}
           </div>
 
-          {/* =========================================
-              RIGHT SIDE: DESKTOP STICKY VISUAL
-              Hidden on mobile (lg:flex)
-              ========================================= */}
-          <div className="hidden lg:flex relative w-full aspect-square bg-white/5 backdrop-blur-2xl rounded-[3rem] border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.3)] overflow-hidden items-center justify-center p-8">
+          {/* RIGHT COLUMN: Desktop Large Framed Editorial Lookbook (7 columns) */}
+          <motion.div
+            style={{ y: visualY }}
+            className="hidden lg:flex lg:col-span-7 relative w-full aspect-[4/5] max-h-[620px] bg-white/[0.02] rounded-[3rem] border border-white/15 shadow-[0_30px_90px_rgba(0,0,0,0.7)] overflow-hidden items-center justify-center p-6 group"
+          >
+            {/* Corner Precision Crop Marks */}
+            <span className="absolute top-4 left-4 font-mono text-[10px] text-white/40 pointer-events-none select-none">+</span>
+            <span className="absolute top-4 right-4 font-mono text-[10px] text-white/40 pointer-events-none select-none">+</span>
+            <span className="absolute bottom-4 left-4 font-mono text-[10px] text-white/40 pointer-events-none select-none">+</span>
+            <span className="absolute bottom-4 right-4 font-mono text-[10px] text-white/40 pointer-events-none select-none">+</span>
+
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeStep}
-                initial={{ opacity: 0, y: 20, scale: 0.95 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: -20, scale: 0.95 }}
-                transition={{ duration: 0.4, ease: "easeOut" }}
-                className="w-full max-w-sm h-full max-h-64 bg-midnight/50 border border-white/10 rounded-3xl p-6 shadow-inner relative overflow-hidden"
+                initial={{ opacity: 0, scale: 0.94 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.94 }}
+                transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                className="w-full h-full rounded-[2.2rem] overflow-hidden relative border border-white/20 shadow-2xl bg-[#09090B]"
               >
-                <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:12px_12px] pointer-events-none"></div>
-                
-                <div className="relative z-10 w-full h-full">
-                  {steps[activeStep].visual}
+                <Image
+                  src={currentStep.talent.image}
+                  alt={currentStep.talent.name}
+                  fill
+                  priority
+                  sizes="700px"
+                  className="object-cover transition-transform duration-1000 group-hover:scale-105"
+                />
+
+                {/* Editorial Vignette */}
+                <div className="absolute inset-0 bg-gradient-to-t from-[#09090B] via-transparent to-black/30" />
+
+                {/* Top Fig Pill */}
+                <div className="absolute top-6 left-6 z-20 flex items-center gap-2">
+                  <div className="px-4 py-1.5 rounded-full bg-black/70 backdrop-blur-md border border-white/20 text-[9px] font-mono font-bold text-[#FAFAFA] uppercase tracking-[0.25em] shadow-lg">
+                    {currentStep.fig}
+                  </div>
+                </div>
+
+                {/* Milestone Badge Overlay */}
+                {activeStep === 0 && (
+                  <motion.div
+                    initial={{ y: 20, opacity: 0 }}
+                    animate={{ y: 0, opacity: 1 }}
+                    transition={{ delay: 0.15 }}
+                    className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 px-6 py-4 rounded-2xl bg-black/80 backdrop-blur-xl border border-white/20 text-center shadow-2xl min-w-[200px]"
+                  >
+                    <Sparkles className="w-5 h-5 text-white mx-auto mb-1.5" />
+                    <p className="text-[11px] font-black uppercase tracking-widest text-white">Vetted & Matched</p>
+                    <p className="text-[9px] font-mono text-[#A1A1AA] uppercase mt-0.5">Verified Standards</p>
+                  </motion.div>
+                )}
+
+                {activeStep === 1 && (
+                  <motion.div
+                    initial={{ y: 20, opacity: 0 }}
+                    animate={{ y: 0, opacity: 1 }}
+                    transition={{ delay: 0.15 }}
+                    className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 px-6 py-4 rounded-2xl bg-black/80 backdrop-blur-xl border border-white/20 text-center shadow-2xl min-w-[200px]"
+                  >
+                    <ShieldCheck className="w-5 h-5 text-white mx-auto mb-1.5" />
+                    <p className="text-[11px] font-black uppercase tracking-widest text-white">Escrow Secured</p>
+                    <p className="text-[9px] font-mono text-[#A1A1AA] uppercase mt-0.5">Vault Protection</p>
+                  </motion.div>
+                )}
+
+                {activeStep === 2 && (
+                  <motion.div
+                    initial={{ y: 20, opacity: 0 }}
+                    animate={{ y: 0, opacity: 1 }}
+                    transition={{ delay: 0.15 }}
+                    className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 px-6 py-4 rounded-2xl bg-black/80 backdrop-blur-xl border border-white/20 text-center shadow-2xl min-w-[200px]"
+                  >
+                    <div className="flex items-center justify-center gap-1 mb-1.5">
+                      {[1, 2, 3, 4, 5].map((s) => (
+                        <Star key={s} className="w-3.5 h-3.5 text-white fill-white" />
+                      ))}
+                    </div>
+                    <p className="text-[11px] font-black uppercase tracking-widest text-white">Event Executed</p>
+                    <p className="text-[9px] font-mono text-[#A1A1AA] uppercase mt-0.5">Funds Released</p>
+                  </motion.div>
+                )}
+
+                {/* Bottom Editorial Specs Bar */}
+                <div className="absolute bottom-6 left-6 right-6 z-20 p-5 rounded-2xl bg-black/75 backdrop-blur-xl border border-white/20 flex items-center justify-between shadow-2xl">
+                  <div>
+                    <p className="font-editorial text-base font-extrabold uppercase tracking-tight text-white">
+                      {currentStep.talent.name}
+                    </p>
+                    <p className="text-[10px] font-mono text-[#A1A1AA] uppercase tracking-wider mt-0.5">
+                      {currentStep.talent.stats}
+                    </p>
+                  </div>
+                  <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white text-[#18181B] text-[9px] font-black uppercase tracking-wider shadow-md">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#18181B]" />
+                    <span>{currentStep.talent.badge}</span>
+                  </div>
                 </div>
               </motion.div>
             </AnimatePresence>
-          </div>
-
+          </motion.div>
         </div>
       </div>
     </section>

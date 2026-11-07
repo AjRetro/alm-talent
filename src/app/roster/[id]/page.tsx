@@ -175,8 +175,8 @@ ${description}`;
 
   if (isLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#FAFAFA] dark:bg-midnight">
-        <Loader2 className="w-8 h-8 animate-spin text-midnight dark:text-white" />
+      <div className="min-h-screen flex items-center justify-center bg-[#FAFAFA]">
+        <Loader2 className="w-8 h-8 animate-spin text-[#18181B]" />
       </div>
     );
   }
@@ -259,7 +259,7 @@ ${description}`;
 
   return (
     <>
-      <div className="min-h-screen bg-[#FAFAFA] text-midnight selection:bg-brand selection:text-white pb-24 lg:pb-0">
+      <div className="min-h-screen bg-[#FAFAFA] text-[#18181B] selection:bg-[#18181B] selection:text-white pb-24 lg:pb-0">
         
         <div className="fixed inset-0 z-[-1]">
           <AnimatedBackground />
@@ -279,8 +279,8 @@ ${description}`;
           {/* Changed mobile height to 60vh to let it act as an immersive background */}
           <div className="lg:w-[45%] lg:h-screen lg:sticky lg:top-0 relative h-[60vh] w-full z-0">
             <Image src={talent.image} alt={talent.name} fill priority className="object-cover" />
-            <div className="absolute inset-0 bg-gradient-to-t from-midnight/90 via-midnight/20 to-transparent"></div>
-            <div className="absolute inset-0 bg-gradient-to-r from-midnight/40 to-transparent lg:hidden"></div>
+            <div className="absolute inset-0 bg-gradient-to-t from-[#18181B]/90 via-[#18181B]/20 to-transparent"></div>
+            <div className="absolute inset-0 bg-gradient-to-r from-[#18181B]/40 to-transparent lg:hidden"></div>
 
             {/* Padded the bottom on mobile so text doesn't hide behind the overlapping sheet */}
             <div className="absolute inset-0 p-6 pb-12 lg:p-12 flex flex-col justify-between z-10">
@@ -351,8 +351,8 @@ ${description}`;
 
               {/* About Section */}
               <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }} className="mb-12 lg:mb-16">
-                <h3 className="text-xl lg:text-2xl font-black tracking-tighter text-midnight mb-4 lg:mb-6">About {talent.name.split(' ')[0]}</h3>
-                <p className="text-carbon font-medium leading-relaxed text-base lg:text-lg mb-6 lg:mb-8 whitespace-pre-wrap">
+                <h3 className="text-xl lg:text-2xl font-black tracking-tighter text-[#18181B] mb-4 lg:mb-6">About {talent.name.split(' ')[0]}</h3>
+                <p className="text-[#71717A] font-medium leading-relaxed text-base lg:text-lg mb-6 lg:mb-8 whitespace-pre-wrap">
                   {info.bio}
                 </p>
 
@@ -377,8 +377,8 @@ ${description}`;
               {/* Gallery Section */}
               <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 }} className="mb-12 lg:mb-16">
                 <div className="flex items-center justify-between mb-6 lg:mb-8">
-                  <h3 className="text-xl lg:text-2xl font-black tracking-tighter text-midnight">Gallery</h3>
-                  <span className="text-[10px] font-bold uppercase tracking-widest text-carbon">{info.gallery?.length || 0} Images</span>
+                  <h3 className="text-xl lg:text-2xl font-black tracking-tighter text-[#18181B]">Gallery</h3>
+                  <span className="text-[10px] font-bold uppercase tracking-widest text-[#71717A]">{info.gallery?.length || 0} Images</span>
                 </div>
                 
                 <div className="columns-1 sm:columns-2 gap-3 lg:gap-4 space-y-3 lg:space-y-4">
@@ -404,9 +404,9 @@ ${description}`;
               <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.55 }} className="mb-12 lg:mb-16 pt-12 lg:pt-16 border-t border-black/5">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
                   <div className="flex items-center gap-3">
-                    <h3 className="text-xl lg:text-2xl font-black tracking-tighter text-midnight">Client Reviews</h3>
+                    <h3 className="text-xl lg:text-2xl font-black tracking-tighter text-[#18181B]">Client Reviews</h3>
                     <div className="flex items-center gap-1 bg-[#F4F4F5] border border-[#E4E4E7] px-2 py-1 rounded-lg">
-                      <Star className="w-3.5 h-3.5 text-brand fill-brand" />
+                      <Star className="w-3.5 h-3.5 text-[#18181B] fill-[#18181B]" />
                       <span className="text-xs font-black text-[#18181B]">{talent.rating}</span>
                     </div>
                   </div>
@@ -418,8 +418,8 @@ ${description}`;
                         onClick={() => setActiveReviewFilter(filter)}
                         className={`px-3 lg:px-4 py-1.5 lg:py-2 rounded-full text-[9px] lg:text-[10px] font-black uppercase tracking-widest transition-all shrink-0 border ${
                           activeReviewFilter === filter 
-                            ? "bg-midnight text-white border-midnight" 
-                            : "bg-white text-carbon border-black/10 hover:border-black/30"
+                            ? "bg-[#18181B] text-white border-[#18181B]" 
+                            : "bg-white text-[#71717A] border-black/10 hover:border-black/30"
                         }`}
                       >
                         {filter}
@@ -429,12 +429,12 @@ ${description}`;
                 </div>
                 {userId && (
                   <div className="bg-white border border-black/5 p-5 lg:p-8 rounded-3xl lg:rounded-[2rem] shadow-sm mb-8">
-                    <h4 className="text-sm font-black uppercase tracking-widest text-midnight mb-1">Leave a Review</h4>
-                    <p className="text-[11px] text-carbon font-medium mb-4">Verified reviews are available to clients who have completed an event booking with this artist.</p>
+                    <h4 className="text-sm font-black uppercase tracking-widest text-[#18181B] mb-1">Leave a Review</h4>
+                    <p className="text-[11px] text-[#71717A] font-medium mb-4">Verified reviews are available to clients who have completed an event booking with this artist.</p>
                     <div className="flex items-center gap-2 mb-4">
                       {[1, 2, 3, 4, 5].map((star) => (
                         <button key={star} onClick={() => setReviewRating(star)}>
-                          <Star className={`w-5 h-5 ${reviewRating >= star ? "text-brand fill-brand" : "text-[#E4E4E7]"}`} />
+                          <Star className={`w-5 h-5 ${reviewRating >= star ? "text-[#18181B] fill-[#18181B]" : "text-[#E4E4E7]"}`} />
                         </button>
                       ))}
                     </div>
@@ -442,13 +442,13 @@ ${description}`;
                       value={reviewText}
                       onChange={(e) => setReviewText(e.target.value)}
                       placeholder="Share your experience working with this talent..." 
-                      className="w-full bg-[#FAFAFA] border border-black/10 rounded-xl px-4 py-3 text-sm font-medium text-midnight focus:outline-none focus:border-midnight transition-colors resize-none mb-4"
+                      className="w-full bg-[#FAFAFA] border border-black/10 rounded-xl px-4 py-3 text-sm font-medium text-[#18181B] focus:outline-none focus:border-[#18181B] transition-colors resize-none mb-4"
                       rows={3}
                     />
                     <button 
                       onClick={handleReviewSubmit}
                       disabled={isSubmittingReview || !reviewText.trim()}
-                      className="bg-midnight text-white px-6 py-2.5 rounded-full font-black uppercase tracking-widest text-[10px] hover:bg-carbon disabled:opacity-50 transition-colors flex items-center gap-2"
+                      className="bg-[#18181B] text-white px-6 py-2.5 rounded-full font-black uppercase tracking-widest text-[10px] hover:bg-[#27272A] disabled:opacity-50 transition-colors flex items-center gap-2"
                     >
                       {isSubmittingReview ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
                       Submit Review
@@ -474,25 +474,25 @@ ${description}`;
                           <div className="flex items-center justify-between mb-3 relative z-10">
                             <div className="flex gap-1">
                               {[...Array(review.rating)].map((_, i) => (
-                                <Star key={i} className="w-3.5 h-3.5 text-brand fill-brand" />
+                                <Star key={i} className="w-3.5 h-3.5 text-[#18181B] fill-[#18181B]" />
                               ))}
                             </div>
                           </div>
                           
-                          <p className="text-midnight text-sm lg:text-base font-medium leading-relaxed mb-5 lg:mb-6 relative z-10">"{review.text}"</p>
+                          <p className="text-[#18181B] text-sm lg:text-base font-medium leading-relaxed mb-5 lg:mb-6 relative z-10">"{review.text}"</p>
                           
                           <div className="flex items-center justify-between pt-4 lg:pt-5 border-t border-black/5">
                             <div className="flex items-center gap-2 lg:gap-3">
-                              <div className="w-8 h-8 lg:w-10 lg:h-10 rounded-full bg-black/5 flex items-center justify-center font-black text-xs lg:text-sm text-midnight">
+                              <div className="w-8 h-8 lg:w-10 lg:h-10 rounded-full bg-black/5 flex items-center justify-center font-black text-xs lg:text-sm text-[#18181B]">
                                 {review.author.charAt(0)}
                               </div>
                               <div>
-                                <p className="text-xs lg:text-sm font-black text-midnight leading-tight">{review.author}</p>
-                                <p className="text-[9px] lg:text-[10px] font-bold uppercase tracking-widest text-carbon mt-0.5">{review.role} • {review.date}</p>
+                                <p className="text-xs lg:text-sm font-black text-[#18181B] leading-tight">{review.author}</p>
+                                <p className="text-[9px] lg:text-[10px] font-bold uppercase tracking-widest text-[#71717A] mt-0.5">{review.role} • {review.date}</p>
                               </div>
                             </div>
                             
-                            <button className="flex items-center gap-1.5 text-carbon hover:text-midnight transition-colors group">
+                            <button className="flex items-center gap-1.5 text-[#71717A] hover:text-[#18181B] transition-colors group">
                               <ThumbsUp className="w-3.5 h-3.5 group-hover:-translate-y-0.5 transition-transform" />
                               <span className="text-xs font-bold">{review.helpful}</span>
                             </button>
@@ -501,7 +501,7 @@ ${description}`;
                       ))
                     ) : (
                       <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="py-10 lg:py-12 text-center border border-dashed border-black/10 rounded-3xl lg:rounded-[2rem]">
-                        <p className="text-xs lg:text-sm font-bold text-carbon">No reviews match the current filter.</p>
+                        <p className="text-xs lg:text-sm font-bold text-[#71717A]">No reviews match the current filter.</p>
                       </motion.div>
                     )}
                   </AnimatePresence>
@@ -513,10 +513,10 @@ ${description}`;
                 <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6 }} className="mt-12 lg:mt-16 pt-12 lg:pt-16 border-t border-black/5">
                   <div className="flex items-center justify-between mb-6 lg:mb-8">
                     <div>
-                      <h3 className="text-xl lg:text-2xl font-black tracking-tighter text-midnight">Similar {talent.category}</h3>
-                      <p className="text-xs lg:text-sm font-medium text-carbon mt-1">Explore other highly-rated talents.</p>
+                      <h3 className="text-xl lg:text-2xl font-black tracking-tighter text-[#18181B]">Similar {talent.category}</h3>
+                      <p className="text-xs lg:text-sm font-medium text-[#71717A] mt-1">Explore other highly-rated talents.</p>
                     </div>
-                    <Link href="/roster" className="hidden sm:flex items-center gap-1 text-xs font-black uppercase tracking-widest text-midnight hover:text-carbon transition-colors">
+                    <Link href="/roster" className="hidden sm:flex items-center gap-1 text-xs font-black uppercase tracking-widest text-[#18181B] hover:text-[#71717A] transition-colors">
                       See All <ArrowRight className="w-4 h-4" />
                     </Link>
                   </div>
@@ -527,7 +527,7 @@ ${description}`;
                     ))}
                   </div>
                   
-                  <Link href="/roster" className="sm:hidden mt-5 flex items-center justify-center gap-2 text-[10px] font-black uppercase tracking-widest text-midnight hover:text-carbon transition-colors border border-black/10 rounded-full py-3">
+                  <Link href="/roster" className="sm:hidden mt-5 flex items-center justify-center gap-2 text-[10px] font-black uppercase tracking-widest text-[#18181B] hover:text-[#71717A] transition-colors border border-black/10 rounded-full py-3">
                     See All Talents <ArrowRight className="w-3 h-3" />
                   </Link>
                 </motion.div>
@@ -617,7 +617,7 @@ ${description}`;
               animate={{ opacity: 1 }} 
               exit={{ opacity: 0 }} 
               onClick={() => setIsModalOpen(false)} 
-              className="absolute inset-0 bg-midnight/60 backdrop-blur-sm cursor-pointer" 
+              className="absolute inset-0 bg-[#18181B]/60 backdrop-blur-sm cursor-pointer" 
             />
             
             <motion.div 
@@ -669,7 +669,7 @@ ${description}`;
                     <label className="text-[9px] lg:text-[10px] font-black uppercase tracking-widest text-[#18181B] pl-1 flex items-center justify-between">
                       <span>Start Time</span>
                       {isStartDateToday && (
-                        <span className="text-[9px] text-brand font-bold normal-case">
+                        <span className="text-[9px] text-[#18181B] font-bold normal-case">
                           Min: {currentHHmm}
                         </span>
                       )}
@@ -767,14 +767,14 @@ ${description}`;
               exit={{ opacity: 0, scale: 0.95 }} 
               className="relative z-10 bg-white max-w-sm w-full p-8 rounded-3xl shadow-2xl text-center"
             >
-              <h3 className="text-xl font-black text-midnight mb-2">Sign In Required</h3>
-              <p className="text-sm text-carbon mb-6">You need to be logged in to book {talent.name.split(' ')[0]}.</p>
+              <h3 className="text-xl font-black text-[#18181B] mb-2">Sign In Required</h3>
+              <p className="text-sm text-[#71717A] mb-6">You need to be logged in to book {talent.name.split(' ')[0]}.</p>
               
               <div className="flex flex-col gap-3">
-                <Link href="/client/auth" className="bg-brand hover:bg-[#18181B] text-white px-6 py-3 rounded-full font-black uppercase tracking-widest text-[10px] shadow-md shadow-black/10 transition-all active:scale-95">
+                <Link href="/client/auth" className="bg-[#18181B] hover:bg-[#27272A] text-white px-6 py-3 rounded-full font-black uppercase tracking-widest text-[10px] shadow-md shadow-black/10 transition-all active:scale-95">
                   Go to Login
                 </Link>
-                <button onClick={() => setIsAuthModalOpen(false)} className="px-6 py-3 rounded-full font-black uppercase tracking-widest text-[10px] text-carbon hover:text-midnight transition-colors">
+                <button onClick={() => setIsAuthModalOpen(false)} className="px-6 py-3 rounded-full font-black uppercase tracking-widest text-[10px] text-[#71717A] hover:text-[#18181B] transition-colors">
                   Cancel
                 </button>
               </div>
@@ -792,8 +792,8 @@ ${description}`;
 function SocialPill({ icon, text, href, onClick, primary = false }: { icon: React.ReactNode, text: string, href?: string, onClick?: () => void, primary?: boolean }) {
   const className = `flex items-center gap-1.5 lg:gap-2 px-4 lg:px-5 py-2 lg:py-2.5 rounded-full border transition-shadow shadow-sm hover:shadow-md ${
     primary 
-      ? "bg-midnight text-white border-midnight" 
-      : "bg-white text-midnight border-black/10 hover:border-black/20"
+      ? "bg-[#18181B] text-white border-[#18181B]" 
+      : "bg-white text-[#18181B] border-black/10 hover:border-black/20"
   }`;
 
   if (onClick) {

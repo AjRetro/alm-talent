@@ -139,7 +139,8 @@
   --color-zinc-900: #18181B;
   --color-zinc-950: #09090B;
 
-  /* 2-FONT SANS-SERIF TYPOGRAPHY SYSTEM */
+  /* 3-FONT SANS-SERIF TYPOGRAPHY SYSTEM (Syne for Client Editorial Headlines) */
+  --font-editorial: var(--font-editorial), system-ui, -apple-system, sans-serif;
   --font-heading: var(--font-heading), system-ui, -apple-system, sans-serif;
   --font-sans: var(--font-body), system-ui, -apple-system, sans-serif;
   --font-body: var(--font-body), system-ui, -apple-system, sans-serif;

@@ -104,11 +104,11 @@ export async function getLandingTalents() {
 
 export async function getLandingGallery() {
   const GRADIENTS = [
-    "from-charcoal to-charcoal",
-    "from-brand to-brand-hover",
-    "from-slate-200 to-slate-100/80",
-    "from-charcoal to-slate-100",
-    "from-brand/80 to-brand"
+    "from-white/20 to-white/5",
+    "from-white/15 to-white/5",
+    "from-white/25 to-white/10",
+    "from-white/10 to-transparent",
+    "from-white/20 to-white/5"
   ];
 
   try {

@@ -43,7 +43,7 @@ export default function Footer() {
         <motion.div
           animate={{ x: [0, 30, 0], y: [0, 20, 0] }}
           transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute -top-[20%] -right-[10%] w-[500px] h-[500px] bg-brand/10 rounded-full blur-[120px]"
+          className="absolute -top-[20%] -right-[10%] w-[500px] h-[500px] bg-white/5 rounded-full blur-[120px]"
         />
         <motion.div
           animate={{ x: [0, -30, 0], y: [0, -20, 0] }}
@@ -122,7 +122,7 @@ export default function Footer() {
               <DialogTrigger className="hover:text-white transition-colors outline-none">
                 Privacy Policy
               </DialogTrigger>
-              <DialogContent className="bg-surface text-charcoal border-border sm:max-w-[600px]">
+              <DialogContent className="bg-[#FFFFFF] text-[#18181B] border-[#E4E4E7] sm:max-w-[600px]">
                 <DialogHeader>
                   <DialogTitle className="text-2xl font-black text-[#18181B]">Privacy Policy</DialogTitle>
                   <DialogDescription className="text-[#71717A] font-medium">
@@ -155,7 +155,7 @@ export default function Footer() {
               <DialogTrigger className="hover:text-white transition-colors outline-none">
                 Terms of Service
               </DialogTrigger>
-              <DialogContent className="bg-surface text-charcoal border-border sm:max-w-[600px]">
+              <DialogContent className="bg-[#FFFFFF] text-[#18181B] border-[#E4E4E7] sm:max-w-[600px]">
                 <DialogHeader>
                   <DialogTitle className="text-2xl font-black text-[#18181B]">Terms of Service</DialogTitle>
                   <DialogDescription className="text-[#71717A] font-medium">
