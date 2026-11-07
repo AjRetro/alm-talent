@@ -521,27 +521,27 @@ export default function TalentCalendarPage() {
       {/* =========================================
           HEADER 
           ========================================= */}
-      <motion.div variants={item} className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white/90 dark:bg-midnight/90 backdrop-blur-xl p-6 rounded-[2rem] border border-black/10 dark:border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none shrink-0">
+      <motion.div variants={item} className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-[#18181B] p-6 rounded-[2rem] border border-[#E4E4E7] dark:border-[#27272A] shadow-[0_8px_30px_rgb(0,0,0,0.04)] shrink-0">
         <div className="flex items-center gap-4">
-          <div className="w-12 h-12 bg-[#18181B] border border-[#27272A] rounded-[1.2rem] flex items-center justify-center text-[#FFFFFF] shadow-lg shadow-black/20 shrink-0">
-            <CalendarIcon className="w-5 h-5" />
+          <div className="w-12 h-12 bg-[#18181B] dark:bg-[#27272A] border border-[#27272A] dark:border-[#3F3F46] rounded-[1.2rem] flex items-center justify-center text-[#FFFFFF] shadow-sm shrink-0">
+            <CalendarIcon className="w-5 h-5 text-white" />
           </div>
           <div>
-            <h2 className="text-2xl font-black text-midnight dark:text-white tracking-tight">Master Calendar</h2>
+            <h2 className="text-2xl font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tight">Master Calendar</h2>
           </div>
         </div>
         <div className="flex flex-wrap sm:flex-nowrap items-center gap-3 w-full sm:w-auto">
           <button
             onClick={handleExportEvents}
-            className="w-full sm:w-auto px-4 py-3.5 rounded-xl bg-white dark:bg-white/5 border border-black/10 dark:border-white/10 text-midnight dark:text-white text-[10px] font-black uppercase tracking-widest hover:bg-black/5 dark:hover:bg-white/10 transition-all flex items-center justify-center gap-2 shadow-sm"
+            className="w-full sm:w-auto px-4 py-3.5 rounded-xl bg-white dark:bg-[#18181B] border border-[#E4E4E7] dark:border-[#27272A] text-[#18181B] dark:text-[#FAFAFA] text-[10px] font-black uppercase tracking-widest hover:bg-[#F4F4F5] dark:hover:bg-[#27272A] transition-all flex items-center justify-center gap-2 shadow-sm"
             title="Export Month Events to CSV"
           >
-            <Download className="w-4 h-4 text-midnight dark:text-white" />
+            <Download className="w-4 h-4 text-[#18181B] dark:text-[#FAFAFA]" />
             <span>Export CSV</span>
           </button>
           <button
             onClick={handleCreateNew}
-            className="w-full sm:w-auto bg-midnight dark:bg-white text-white dark:text-midnight px-6 py-3.5 rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-carbon bg-brand dark:hover:text-midnight hover:scale-[1.02] active:scale-[0.98] transition-all shadow-xl shadow-midnight/20 flex items-center justify-center gap-2"
+            className="w-full sm:w-auto bg-[#18181B] dark:bg-[#FAFAFA] text-white dark:text-[#18181B] px-6 py-3.5 rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-[#27272A] dark:hover:bg-white hover:scale-[1.02] active:scale-[0.98] transition-all shadow-[0_4px_14px_rgba(24,24,27,0.18)] flex items-center justify-center gap-2"
           >
             <Plus className="w-4 h-4" /> Draft Event
           </button>
@@ -554,11 +554,11 @@ export default function TalentCalendarPage() {
       <div className="flex flex-col xl:flex-row gap-6 min-h-0 xl:h-[calc(100vh-220px)]">
         
         {/* LEFT: CALENDAR GRID */}
-        <motion.div variants={item} className="flex-1 bg-white/90 dark:bg-midnight/90 backdrop-blur-xl rounded-2xl sm:rounded-[2.5rem] border border-black/10 dark:border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none p-3.5 sm:p-6 md:p-8 flex flex-col overflow-hidden relative">
+        <motion.div variants={item} className="flex-1 bg-white dark:bg-[#18181B] rounded-2xl sm:rounded-[2.5rem] border border-[#E4E4E7] dark:border-[#27272A] shadow-[0_8px_30px_rgb(0,0,0,0.04)] p-3.5 sm:p-6 md:p-8 flex flex-col overflow-hidden relative">
           
           {isLoading && (
-            <div className="absolute inset-0 bg-white/60 dark:bg-midnight/60 backdrop-blur-sm z-20 flex items-center justify-center">
-              <Loader2 className="w-8 h-8 text-brand animate-spin" />
+            <div className="absolute inset-0 bg-white/80 dark:bg-[#09090B]/80 backdrop-blur-sm z-20 flex items-center justify-center">
+              <Loader2 className="w-8 h-8 text-[#18181B] dark:text-[#FAFAFA] animate-spin" />
             </div>
           )}
 
@@ -566,8 +566,8 @@ export default function TalentCalendarPage() {
           <div className="flex flex-col gap-2.5 mb-3 sm:mb-5 shrink-0">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2 sm:gap-3 min-w-0">
-                <h3 className="text-lg sm:text-2xl font-black text-midnight dark:text-white tracking-tight truncate">
-                  {monthName} <span className="font-extrabold text-carbon/60 dark:text-white/40">{year}</span>
+                <h3 className="text-lg sm:text-2xl font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tight truncate">
+                  {monthName} <span className="font-extrabold text-[#71717A] dark:text-[#A1A1AA]">{year}</span>
                 </h3>
                 <button 
                   onClick={() => {
@@ -575,7 +575,7 @@ export default function TalentCalendarPage() {
                     setCurrentDate(new Date(now.getFullYear(), now.getMonth(), 1));
                     setSelectedDay(now.getDate());
                   }}
-                  className="px-2.5 py-1 rounded-lg text-[9px] font-black uppercase tracking-widest bg-black/5 dark:bg-white/5 hover:bg-black/10 text-carbon dark:text-white/70 transition-colors shrink-0"
+                  className="px-2.5 py-1 rounded-lg text-[9px] font-black uppercase tracking-widest bg-[#F4F4F5] dark:bg-[#27272A] hover:bg-[#E4E4E7] dark:hover:bg-[#3F3F46] text-[#18181B] dark:text-[#FAFAFA] transition-colors shrink-0"
                 >
                   Today
                 </button>
@@ -585,30 +585,30 @@ export default function TalentCalendarPage() {
                 <button 
                   onClick={prevMonth} 
                   aria-label="Previous month" 
-                  className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-midnight dark:text-white flex items-center justify-center transition-all active:scale-95 border border-black/5 dark:border-white/10"
+                  className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-[#F4F4F5] dark:bg-[#27272A] hover:bg-[#E4E4E7] dark:hover:bg-[#3F3F46] text-[#18181B] dark:text-[#FAFAFA] flex items-center justify-center transition-all active:scale-95 border border-[#E4E4E7] dark:border-[#3F3F46]"
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
                 <button 
                   onClick={nextMonth} 
                   aria-label="Next month" 
-                  className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-midnight dark:text-white flex items-center justify-center transition-all active:scale-95 border border-black/5 dark:border-white/10"
+                  className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-[#F4F4F5] dark:bg-[#27272A] hover:bg-[#E4E4E7] dark:hover:bg-[#3F3F46] text-[#18181B] dark:text-[#FAFAFA] flex items-center justify-center transition-all active:scale-95 border border-[#E4E4E7] dark:border-[#3F3F46]"
                 >
                   <ChevronRight className="w-4 h-4" />
                 </button>
               </div>
             </div>
 
-            <div className="flex items-center justify-between gap-2 pt-2 border-t border-black/5 dark:border-white/10 text-[9px] font-bold text-carbon/70 dark:text-white/60">
+            <div className="flex items-center justify-between gap-2 pt-2 border-t border-[#E4E4E7] dark:border-[#27272A] text-[9px] font-bold text-[#71717A] dark:text-[#A1A1AA]">
               <div className="flex items-center gap-3 sm:gap-4">
                 <span className="flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-brand shadow-sm" /> Confirmed
+                  <span className="w-2 h-2 rounded-full bg-[#18181B] dark:bg-[#FAFAFA] shadow-sm" /> Confirmed
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-[#F4F4F5]/60 shadow-sm" /> Looking for Talent
+                  <span className="w-2 h-2 rounded-full bg-[#71717A] dark:bg-[#A1A1AA] shadow-sm" /> Looking for Talent
                 </span>
               </div>
-              <span className="text-[8.5px] uppercase font-black tracking-wider text-carbon/40 dark:text-white/40 sm:hidden">
+              <span className="text-[8.5px] uppercase font-black tracking-wider text-[#71717A] dark:text-[#A1A1AA] sm:hidden">
                 Tap date for details
               </span>
             </div>
@@ -617,7 +617,7 @@ export default function TalentCalendarPage() {
           {/* Days of Week Header */}
           <div className="grid grid-cols-7 gap-1 sm:gap-2 mb-1.5 text-center shrink-0">
             {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((day, idx) => (
-              <div key={day} className="text-[10px] sm:text-xs font-black uppercase tracking-wider text-carbon/60 dark:text-white/40 py-1">
+              <div key={day} className="text-[10px] sm:text-xs font-black uppercase tracking-wider text-[#71717A] dark:text-[#A1A1AA] py-1">
                 <span className="sm:hidden">{['S', 'M', 'T', 'W', 'T', 'F', 'S'][idx]}</span>
                 <span className="hidden sm:inline">{day}</span>
               </div>
@@ -627,7 +627,7 @@ export default function TalentCalendarPage() {
           {/* Date Tiles Grid */}
           <div className="grid grid-cols-7 gap-1 sm:gap-2 flex-1 overflow-visible xl:overflow-y-auto custom-scrollbar pb-2 sm:pb-4 content-start">
             {Array.from({ length: firstDayOfMonth }).map((_, i) => (
-              <div key={`blank-${i}`} className="aspect-square md:aspect-auto md:min-h-[105px] rounded-xl sm:rounded-2xl bg-black/[0.015] dark:bg-white/[0.015] border border-black/5 dark:border-white/5 opacity-40" />
+              <div key={`blank-${i}`} className="aspect-square md:aspect-auto md:min-h-[105px] rounded-xl sm:rounded-2xl bg-black/[0.015] dark:bg-white/[0.015] border border-[#E4E4E7] dark:border-[#27272A] opacity-40" />
             ))}
             
             {daysArray.map(dayNum => {
@@ -640,21 +640,21 @@ export default function TalentCalendarPage() {
                 <div 
                   key={dayNum}
                   onClick={() => setSelectedDay(dayNum)}
-                  className={`aspect-square md:aspect-auto md:min-h-[105px] rounded-xl sm:rounded-2xl p-1 sm:p-2 md:p-3 flex flex-col justify-between cursor-pointer transition-all duration-200 border overflow-hidden${
+                  className={`aspect-square md:aspect-auto md:min-h-[105px] rounded-xl sm:rounded-2xl p-1 sm:p-2 md:p-3 flex flex-col justify-between cursor-pointer transition-all duration-200 border overflow-hidden ${
                     isSelected 
-                      ? "bg-charcoal text-white border-charcoal shadow-sm scale-[0.98]" 
+                      ? "bg-[#18181B] dark:bg-[#FAFAFA] text-white dark:text-[#18181B] border-[#18181B] dark:border-[#FAFAFA] shadow-sm scale-[0.98]" 
                       : isToday
-                      ? "bg-brand-tint/40 border-brand-border shadow-sm"
-                      : "bg-white dark:bg-white/5 border-black/10 dark:border-white/10 hover:border-brand-border hover:shadow-sm"
+                      ? "bg-[#F4F4F5] dark:bg-[#27272A] border-[#18181B] dark:border-[#FAFAFA] shadow-sm"
+                      : "bg-white dark:bg-[#18181B] border-[#E4E4E7] dark:border-[#27272A] hover:border-[#A1A1AA] dark:hover:border-[#3F3F46] hover:shadow-sm"
                   }`}
                 >
                   <div className="flex items-center justify-center md:justify-start">
-                    <span className={`w-6 h-6 sm:w-7 sm:h-7 rounded-full flex items-center justify-center text-xs sm:text-sm font-black transition-all${
+                    <span className={`w-6 h-6 sm:w-7 sm:h-7 rounded-full flex items-center justify-center text-xs sm:text-sm font-black transition-all ${
                       isSelected 
-                        ? "bg-charcoal text-brand font-black shadow-sm" 
+                        ? "bg-[#27272A] dark:bg-white text-white dark:text-[#18181B] font-black shadow-sm" 
                         : isToday 
-                        ? "bg-brand text-white font-black shadow-sm" 
-                        : "text-midnight dark:text-white"
+                        ? "bg-[#18181B] dark:bg-[#FAFAFA] text-white dark:text-[#18181B] font-black shadow-sm" 
+                        : "text-[#18181B] dark:text-[#FAFAFA]"
                     }`}>
                       {dayNum}
                     </span>
@@ -666,17 +666,17 @@ export default function TalentCalendarPage() {
                       {hasEvents.slice(0, 3).map((evt, i) => (
                         <span 
                           key={i} 
-                          className={`w-1.5 h-1.5 rounded-full${
+                          className={`w-1.5 h-1.5 rounded-full ${
                             isSelected 
-                              ? "bg-midnight" 
+                              ? "bg-white dark:bg-[#18181B]" 
                               : evt.status === "confirmed" 
-                              ? "bg-brand" 
-                              : "bg-brand"
+                              ? "bg-[#18181B] dark:bg-[#FAFAFA]" 
+                              : "bg-[#71717A] dark:bg-[#A1A1AA]"
                           }`} 
                         />
                       ))}
                       {hasEvents.length > 3 && (
-                        <span className={`text-[7px] font-black leading-none${isSelected ? "text-midnight" : "text-carbon/60 dark:text-white/60"}`}>
+                        <span className={`text-[7px] font-black leading-none ${isSelected ? "text-white dark:text-[#18181B]" : "text-[#71717A] dark:text-[#A1A1AA]"}`}>
                           +
                         </span>
                       )}
@@ -687,19 +687,19 @@ export default function TalentCalendarPage() {
                   {hasEvents && hasEvents.length > 0 && (
                     <div className="hidden md:flex flex-col gap-1 w-full mt-2">
                       {hasEvents.slice(0, 3).map((evt, i) => (
-                        <div key={i} className={`flex items-center gap-1.5 text-[8.5px] font-bold truncate px-2 py-1 rounded-md border${
-                          isSelected ? "bg-white/20 text-midnight font-black border-transparent" :
-                          evt.status === "confirmed" ? "bg-brand-tint text-brand border-brand-border" :
-                          "bg-[#F4F4F5] text-charcoal border-border"
+                        <div key={i} className={`flex items-center gap-1.5 text-[8.5px] font-bold truncate px-2 py-1 rounded-md border ${
+                          isSelected ? "bg-white/20 dark:bg-black/20 text-white dark:text-[#18181B] font-black border-transparent" :
+                          evt.status === "confirmed" ? "bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border-[#E4E4E7] dark:border-[#3F3F46]" :
+                          "bg-[#F4F4F5] dark:bg-[#27272A] text-[#71717A] dark:text-[#A1A1AA] border-[#E4E4E7] dark:border-[#3F3F46]"
                         }`}>
-                          <div className={`w-1.5 h-1.5 rounded-full shrink-0${
-                            isSelected ? "bg-white" : evt.status === "confirmed" ? "bg-brand" : "bg-[#F4F4F5]/60"
+                          <div className={`w-1.5 h-1.5 rounded-full shrink-0 ${
+                            isSelected ? "bg-white dark:bg-[#18181B]" : evt.status === "confirmed" ? "bg-[#18181B] dark:bg-[#FAFAFA]" : "bg-[#71717A] dark:bg-[#A1A1AA]"
                           }`} />
                           <span className="truncate">{evt.time} - {evt.title}</span>
                         </div>
                       ))}
                       {hasEvents.length > 3 && (
-                        <div className={`text-[8.5px] font-bold px-1 mt-0.5${isSelected ? "text-midnight/70" : "text-carbon/60 dark:text-white/50"}`}>
+                        <div className={`text-[8.5px] font-bold px-1 mt-0.5 ${isSelected ? "text-white/80 dark:text-[#18181B]/80" : "text-[#71717A] dark:text-[#A1A1AA]"}`}>
                           +{hasEvents.length - 3} more
                         </div>
                       )}
@@ -718,52 +718,52 @@ export default function TalentCalendarPage() {
           <motion.div 
             key={`${month}-${selectedDay}`}
             initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }}
-            className="hidden xl:flex w-[380px] bg-white/90 dark:bg-midnight/90 backdrop-blur-xl rounded-[2.5rem] border border-black/10 dark:border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none flex-col overflow-hidden shrink-0"
+            className="hidden xl:flex w-[380px] bg-white dark:bg-[#18181B] rounded-[2.5rem] border border-[#E4E4E7] dark:border-[#27272A] shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex-col overflow-hidden shrink-0"
           >
-            <div className="p-6 border-b border-black/10 dark:border-white/10 bg-gradient-to-b from-white dark:from-white/5 to-transparent shrink-0">
+            <div className="p-6 border-b border-[#E4E4E7] dark:border-[#27272A] bg-[#FAFAFA] dark:bg-[#18181B] shrink-0">
               <div className="flex items-center gap-2 mb-1">
-                <LayoutList className="w-3.5 h-3.5 text-brand" />
-                <h3 className="text-[10px] font-black text-carbon dark:text-white/60 uppercase tracking-widest">Day Schedule</h3>
+                <LayoutList className="w-3.5 h-3.5 text-[#18181B] dark:text-[#FAFAFA]" />
+                <h3 className="text-[10px] font-black text-[#71717A] dark:text-[#A1A1AA] uppercase tracking-widest">Day Schedule</h3>
               </div>
-              <h2 className="text-xl sm:text-2xl font-black text-midnight dark:text-white tracking-tight">
+              <h2 className="text-xl sm:text-2xl font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tight">
                 {selectedDay ? `${monthName.substring(0,3)} ${selectedDay}, ${year}` : "Select a Date"}
               </h2>
             </div>
             
-            <div className="flex-1 p-4 overflow-y-auto custom-scrollbar space-y-3 bg-black/[0.02] dark:bg-white/[0.02]">
+            <div className="flex-1 p-4 overflow-y-auto custom-scrollbar space-y-3 bg-[#FAFAFA] dark:bg-[#18181B]">
               {selectedDay && eventsByDay[selectedDay.toString()] && eventsByDay[selectedDay.toString()].length > 0 ? (
                 eventsByDay[selectedDay.toString()].map(evt => {
                   const isOwnerOrAdmin = evt.createdBy === activeUserId || activeUserRole === "CEO";
 
                   return (
-                    <div key={evt.id} className="bg-white dark:bg-white/5 rounded-2xl p-4 border border-black/10 dark:border-white/10 shadow-sm flex flex-col gap-3">
+                    <div key={evt.id} className="bg-white dark:bg-[#27272A]/50 rounded-2xl p-4 border border-[#E4E4E7] dark:border-[#3F3F46] shadow-sm flex flex-col gap-3">
                       <div className="flex items-start justify-between gap-3">
                         <div className="min-w-0 flex-1">
                           <div className="flex items-center gap-2 mb-1 flex-wrap">
                             {evt.status === "action_needed" || evt.type === "bidding" || (evt.tags && evt.tags.some(t => t.type === "ROLE")) ? (
-                              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[8.5px] font-black uppercase tracking-wider bg-brand/10 text-brand text-brand border border-brand-border shadow-sm animate-pulse">
-                                <span className="w-1.5 h-1.5 rounded-full bg-brand" />
+                              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[8.5px] font-black uppercase tracking-wider bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7] dark:border-[#3F3F46] shadow-sm">
+                                <span className="w-1.5 h-1.5 rounded-full bg-[#18181B] dark:bg-[#FAFAFA] animate-pulse" />
                                 Finding {evt.tags?.filter(t => t.type === "ROLE").map(t => getRoleDisplayLabel(t.label)).join(", ") || "Talent"}
                               </span>
                             ) : (
-                              <span className="inline-flex px-2 py-0.5 rounded-md text-[8.5px] font-black uppercase tracking-wider bg-brand-tint text-brand dark:bg-brand/10 text-brand">
+                              <span className="inline-flex px-2 py-0.5 rounded-md text-[8.5px] font-black uppercase tracking-wider bg-[#18181B] dark:bg-[#FAFAFA] text-white dark:text-[#18181B]">
                                 Confirmed
                               </span>
                             )}
-                            <span className="text-[10px] font-bold text-brand">{evt.time}</span>
+                            <span className="text-[10px] font-bold text-[#71717A] dark:text-[#A1A1AA]">{evt.time}</span>
                           </div>
-                          <h4 className="text-sm font-black text-midnight dark:text-white leading-snug">{evt.title}</h4>
-                          <p className="flex items-center gap-1 text-[10px] font-bold text-carbon/70 dark:text-white/60 mt-1">
-                            <MapPin className="w-3 h-3 text-brand shrink-0" />
+                          <h4 className="text-sm font-black text-[#18181B] dark:text-[#FAFAFA] leading-snug">{evt.title}</h4>
+                          <p className="flex items-center gap-1 text-[10px] font-bold text-[#71717A] dark:text-[#A1A1AA] mt-1">
+                            <MapPin className="w-3 h-3 text-[#18181B] dark:text-[#FAFAFA] shrink-0" />
                             <span className="truncate">{evt.location}</span>
                           </p>
                         </div>
                         {isOwnerOrAdmin && (
                           <div className="flex items-center gap-1.5 shrink-0">
-                            <button onClick={() => handleEditEvent(evt)} aria-label="Edit event" className="p-2 rounded-xl bg-brand-tint dark:bg-brand/10 text-brand bg-brand hover:text-white transition-colors">
+                            <button onClick={() => handleEditEvent(evt)} aria-label="Edit event" className="p-2 rounded-xl bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] hover:bg-[#E4E4E7] dark:hover:bg-[#3F3F46] transition-colors">
                               <Pencil className="w-3.5 h-3.5" />
                             </button>
-                            <button onClick={() => handleDeleteEvent(evt.id, evt.title)} aria-label="Delete event" className="p-2 rounded-xl bg-danger-tint dark:bg-danger/10 text-danger text-danger bg-danger hover:text-white transition-colors">
+                            <button onClick={() => handleDeleteEvent(evt.id, evt.title)} aria-label="Delete event" className="p-2 rounded-xl bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] hover:bg-[#18181B] hover:text-white dark:hover:bg-[#FAFAFA] dark:hover:text-[#18181B] transition-colors">
                               <Trash2 className="w-3.5 h-3.5" />
                             </button>
                           </div>
@@ -771,9 +771,9 @@ export default function TalentCalendarPage() {
                       </div>
 
                       {evt.involved.length > 0 && (
-                        <div className="flex flex-wrap gap-1.5 pt-2 border-t border-black/5 dark:border-white/5">
+                        <div className="flex flex-wrap gap-1.5 pt-2 border-t border-[#E4E4E7] dark:border-[#27272A]">
                           {evt.involved.map((inv, idx) => (
-                            <span key={idx} className="inline-flex items-center gap-1 text-[9px] font-bold px-2 py-0.5 rounded-full bg-black/5 dark:bg-white/5 text-midnight dark:text-white">
+                            <span key={idx} className="inline-flex items-center gap-1 text-[9px] font-bold px-2 py-0.5 rounded-full bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7] dark:border-[#3F3F46]">
                               {inv.type === "role" ? <AtSign className="w-2.5 h-2.5 opacity-60" /> : null}
                               {inv.name}
                             </span>
@@ -785,13 +785,13 @@ export default function TalentCalendarPage() {
                       {isOwnerOrAdmin && evt.bids && evt.bids.length > 0 && (
                         <button
                           onClick={() => setReviewEvent(evt)}
-                          className="w-full mt-1 py-2 px-3 rounded-xl bg-midnight dark:bg-white text-white dark:text-midnight text-[10px] font-black uppercase tracking-widest bg-brand bg-brand hover:text-midnight transition-all flex items-center justify-between cursor-pointer"
+                          className="w-full mt-1 py-2 px-3 rounded-xl bg-[#18181B] dark:bg-[#FAFAFA] text-white dark:text-[#18181B] text-[10px] font-black uppercase tracking-widest hover:bg-[#27272A] dark:hover:bg-white transition-all flex items-center justify-between cursor-pointer"
                         >
                           <span className="flex items-center gap-1.5">
-                            <Users className="w-3.5 h-3.5 text-brand" />
+                            <Users className="w-3.5 h-3.5 text-white dark:text-[#18181B]" />
                             Interested Talents
                           </span>
-                          <span className="bg-brand text-white px-2 py-0.5 rounded-full text-[9px] font-black">
+                          <span className="bg-white/20 dark:bg-black/20 text-white dark:text-[#18181B] px-2 py-0.5 rounded-full text-[9px] font-black">
                             {evt.bids.filter((b: any) => b.status === "PENDING").length} Pending ({evt.bids.length})
                           </span>
                         </button>
@@ -804,7 +804,7 @@ export default function TalentCalendarPage() {
 
                         if (myBid?.status === "ACCEPTED") {
                           return (
-                            <div className="mt-1 p-2 rounded-xl bg-brand-tint border border-brand-border flex items-center gap-2 text-brand text-brand text-[10px] font-black">
+                            <div className="mt-1 p-2 rounded-xl bg-[#F4F4F5] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] flex items-center gap-2 text-[#18181B] dark:text-[#FAFAFA] text-[10px] font-black">
                               <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
                               <span>You are confirmed for this gig!</span>
                             </div>
@@ -813,7 +813,7 @@ export default function TalentCalendarPage() {
 
                         if (myBid?.status === "PENDING") {
                           return (
-                            <div className="mt-1 p-2 rounded-xl bg-[#F4F4F5] dark:bg-[#27272A] border border-border flex items-center gap-2 text-brand text-brand text-[10px] font-black">
+                            <div className="mt-1 p-2 rounded-xl bg-[#F4F4F5] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] flex items-center gap-2 text-[#71717A] dark:text-[#A1A1AA] text-[10px] font-black">
                               <Clock className="w-3.5 h-3.5 shrink-0" />
                               <span>Interest Registered (Pending Review)</span>
                             </div>
@@ -825,7 +825,7 @@ export default function TalentCalendarPage() {
                             <button
                               onClick={() => handleShowInterest(evt)}
                               disabled={isSubmittingInterest === evt.id}
-                              className="w-full mt-1 py-2.5 px-3 rounded-xl bg-gradient-to-r from-brand to-brand-hover text-midnight text-[10px] font-black uppercase tracking-widest hover:scale-[1.01] active:scale-[0.98] transition-all flex items-center justify-center gap-1.5 shadow-md shadow-black/10 cursor-pointer disabled:opacity-50"
+                              className="w-full mt-1 py-2.5 px-3 rounded-xl bg-[#18181B] dark:bg-[#FAFAFA] text-white dark:text-[#18181B] text-[10px] font-black uppercase tracking-widest hover:bg-[#27272A] dark:hover:bg-white hover:scale-[1.01] active:scale-[0.98] transition-all flex items-center justify-center gap-1.5 shadow-sm cursor-pointer disabled:opacity-50"
                             >
                               {isSubmittingInterest === evt.id ? (
                                 <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -843,11 +843,11 @@ export default function TalentCalendarPage() {
                 })
               ) : (
                 <div className="py-8 px-4 flex flex-col items-center justify-center text-center opacity-60">
-                  <div className="w-12 h-12 bg-black/5 dark:bg-white/5 rounded-2xl flex items-center justify-center mb-2.5 border border-black/10 dark:border-white/10">
-                    <CalendarIcon className="w-5 h-5 text-midnight dark:text-white" />
+                  <div className="w-12 h-12 bg-[#F4F4F5] dark:bg-[#27272A] rounded-2xl flex items-center justify-center mb-2.5 border border-[#E4E4E7] dark:border-[#3F3F46]">
+                    <CalendarIcon className="w-5 h-5 text-[#18181B] dark:text-[#FAFAFA]" />
                   </div>
-                  <p className="text-xs font-black text-midnight dark:text-white">No Events on this Date</p>
-                  <p className="text-[10px] font-medium text-carbon dark:text-white/60 mt-0.5">Select another date or tap 'Draft Event' above.</p>
+                  <p className="text-xs font-black text-[#18181B] dark:text-[#FAFAFA]">No Events on this Date</p>
+                  <p className="text-[10px] font-medium text-[#71717A] dark:text-[#A1A1AA] mt-0.5">Select another date or tap &apos;Draft Event&apos; above.</p>
                 </div>
               )}
             </div>
@@ -858,18 +858,18 @@ export default function TalentCalendarPage() {
       {/* =========================================
           DAY INSPECTOR PANEL (MOBILE / TABLET < xl)
           ========================================= */}
-      <div className="flex xl:hidden flex-col w-full bg-white/90 dark:bg-midnight/90 backdrop-blur-xl rounded-2xl sm:rounded-[2.5rem] border border-black/10 dark:border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none overflow-hidden">
-        <div className="p-4 sm:p-6 border-b border-black/10 dark:border-white/10 bg-gradient-to-b from-white dark:from-white/5 to-transparent flex items-center justify-between shrink-0">
+      <div className="flex xl:hidden flex-col w-full bg-white/90 dark:bg-[#18181B]/95 backdrop-blur-xl rounded-2xl sm:rounded-[2.5rem] border border-[#E4E4E7] dark:border-[#27272A] shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-none overflow-hidden">
+        <div className="p-4 sm:p-6 border-b border-[#E4E4E7] dark:border-[#27272A] bg-transparent flex items-center justify-between shrink-0">
           <div>
             <div className="flex items-center gap-1.5 mb-1">
-              <LayoutList className="w-3.5 h-3.5 text-brand" />
-              <h3 className="text-[10px] font-black text-carbon dark:text-white/60 uppercase tracking-widest">Day Schedule</h3>
+              <LayoutList className="w-3.5 h-3.5 text-[#18181B] dark:text-[#FAFAFA]" />
+              <h3 className="text-[10px] font-black text-[#71717A] dark:text-[#A1A1AA] uppercase tracking-widest">Day Schedule</h3>
             </div>
-            <h2 className="text-xl sm:text-2xl font-black text-midnight dark:text-white tracking-tight">
+            <h2 className="text-xl sm:text-2xl font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tight">
               {selectedDay ? `${monthName.substring(0,3)} ${selectedDay}, ${year}` : "Select a Date"}
             </h2>
           </div>
-          <span className="px-2.5 py-1 rounded-full text-[9px] font-black uppercase tracking-wider bg-brand-tint dark:bg-brand/10 text-brand text-brand border border-brand-border border-brand-border">
+          <span className="px-2.5 py-1 rounded-full text-[9px] font-black uppercase tracking-wider bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7] dark:border-[#3F3F46]">
             {selectedDay && eventsByDay[selectedDay.toString()] ? `${eventsByDay[selectedDay.toString()].length} ${eventsByDay[selectedDay.toString()].length === 1 ? 'Gig' : 'Gigs'}` : '0 Gigs'}
           </span>
         </div>
@@ -879,34 +879,34 @@ export default function TalentCalendarPage() {
             eventsByDay[selectedDay.toString()].map(evt => {
               const isOwnerOrAdmin = evt.createdBy === activeUserId || activeUserRole === "CEO";
               return (
-                <div key={evt.id} className="bg-black/[0.02] dark:bg-white/[0.03] border border-black/10 dark:border-white/10 rounded-2xl p-4 flex flex-col gap-3 shadow-sm">
+                <div key={evt.id} className="bg-[#FAFAFA] dark:bg-[#27272A]/40 border border-[#E4E4E7] dark:border-[#27272A] rounded-2xl p-4 flex flex-col gap-3 shadow-sm">
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2 mb-1 flex-wrap">
                         {evt.status === "action_needed" || evt.type === "bidding" || (evt.tags && evt.tags.some(t => t.type === "ROLE")) ? (
-                          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[8.5px] font-black uppercase tracking-wider bg-brand/10 text-brand text-brand border border-brand-border shadow-sm animate-pulse">
-                            <span className="w-1.5 h-1.5 rounded-full bg-brand" />
+                          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[8.5px] font-black uppercase tracking-wider bg-[#18181B] text-[#FFFFFF] dark:bg-[#FAFAFA] dark:text-[#18181B] border border-[#18181B] dark:border-[#FAFAFA] shadow-sm animate-pulse">
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#FFFFFF] dark:bg-[#18181B]" />
                             Finding {evt.tags?.filter(t => t.type === "ROLE").map(t => getRoleDisplayLabel(t.label)).join(", ") || "Talent"}
                           </span>
                         ) : (
-                          <span className="inline-flex px-2 py-0.5 rounded-md text-[8.5px] font-black uppercase tracking-wider bg-brand-tint text-brand dark:bg-brand/10 text-brand">
+                          <span className="inline-flex px-2 py-0.5 rounded-md text-[8.5px] font-black uppercase tracking-wider bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7] dark:border-[#3F3F46]">
                             Confirmed
                           </span>
                         )}
-                        <span className="text-[10px] font-bold text-brand">{evt.time}</span>
+                        <span className="text-[10px] font-bold text-[#71717A] dark:text-[#A1A1AA]">{evt.time}</span>
                       </div>
-                      <h4 className="text-sm font-black text-midnight dark:text-white leading-snug">{evt.title}</h4>
-                      <p className="flex items-center gap-1 text-[10px] font-bold text-carbon/70 dark:text-white/60 mt-1">
-                        <MapPin className="w-3 h-3 text-brand shrink-0" />
+                      <h4 className="text-sm font-black text-[#18181B] dark:text-[#FAFAFA] leading-snug">{evt.title}</h4>
+                      <p className="flex items-center gap-1 text-[10px] font-bold text-[#71717A] dark:text-[#A1A1AA] mt-1">
+                        <MapPin className="w-3 h-3 text-[#71717A] dark:text-[#A1A1AA] shrink-0" />
                         <span className="truncate">{evt.location}</span>
                       </p>
                     </div>
                     {isOwnerOrAdmin && (
                       <div className="flex items-center gap-1.5 shrink-0">
-                        <button onClick={() => handleEditEvent(evt)} aria-label="Edit event" className="p-2 rounded-xl bg-brand-tint dark:bg-brand/10 text-brand bg-brand hover:text-white transition-colors">
+                        <button onClick={() => handleEditEvent(evt)} aria-label="Edit event" className="p-2 rounded-xl bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] hover:bg-[#E4E4E7] dark:hover:bg-[#3F3F46] transition-colors border border-[#E4E4E7] dark:border-[#27272A]">
                           <Pencil className="w-3.5 h-3.5" />
                         </button>
-                        <button onClick={() => handleDeleteEvent(evt.id, evt.title)} aria-label="Delete event" className="p-2 rounded-xl bg-danger-tint dark:bg-danger/10 text-danger text-danger bg-danger hover:text-white transition-colors">
+                        <button onClick={() => handleDeleteEvent(evt.id, evt.title)} aria-label="Delete event" className="p-2 rounded-xl bg-[#F4F4F5] dark:bg-[#27272A] text-[#71717A] dark:text-[#A1A1AA] hover:text-[#18181B] dark:hover:text-[#FAFAFA] hover:bg-[#E4E4E7] dark:hover:bg-[#3F3F46] transition-colors border border-[#E4E4E7] dark:border-[#27272A]">
                           <Trash2 className="w-3.5 h-3.5" />
                         </button>
                       </div>
@@ -914,9 +914,9 @@ export default function TalentCalendarPage() {
                   </div>
 
                   {evt.involved.length > 0 && (
-                    <div className="flex flex-wrap gap-1.5 pt-2 border-t border-black/5 dark:border-white/5">
+                    <div className="flex flex-wrap gap-1.5 pt-2 border-t border-[#E4E4E7] dark:border-[#27272A]">
                       {evt.involved.map((inv, idx) => (
-                        <span key={idx} className="inline-flex items-center gap-1 text-[9px] font-bold px-2 py-0.5 rounded-full bg-black/5 dark:bg-white/5 text-midnight dark:text-white">
+                        <span key={idx} className="inline-flex items-center gap-1 text-[9px] font-bold px-2 py-0.5 rounded-full bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7] dark:border-[#3F3F46]">
                           {inv.type === "role" ? <AtSign className="w-2.5 h-2.5 opacity-60" /> : null}
                           {inv.name}
                         </span>
@@ -928,13 +928,13 @@ export default function TalentCalendarPage() {
                   {isOwnerOrAdmin && evt.bids && evt.bids.length > 0 && (
                     <button
                       onClick={() => setReviewEvent(evt)}
-                      className="w-full mt-1 py-2 px-3 rounded-xl bg-midnight dark:bg-white text-white dark:text-midnight text-[10px] font-black uppercase tracking-widest bg-brand bg-brand hover:text-midnight transition-all flex items-center justify-between cursor-pointer"
+                      className="w-full mt-1 py-2 px-3 rounded-xl bg-[#18181B] text-[#FFFFFF] dark:bg-[#FAFAFA] dark:text-[#18181B] hover:bg-[#27272A] dark:hover:bg-[#E4E4E7] text-[10px] font-black uppercase tracking-widest transition-all flex items-center justify-between cursor-pointer shadow-sm"
                     >
                       <span className="flex items-center gap-1.5">
-                        <Users className="w-3.5 h-3.5 text-brand" />
+                        <Users className="w-3.5 h-3.5 text-current" />
                         Interested Talents
                       </span>
-                      <span className="bg-brand text-white px-2 py-0.5 rounded-full text-[9px] font-black">
+                      <span className="bg-white/20 dark:bg-black/20 text-current px-2 py-0.5 rounded-full text-[9px] font-black">
                         {evt.bids.filter((b: any) => b.status === "PENDING").length} Pending ({evt.bids.length})
                       </span>
                     </button>
@@ -947,7 +947,7 @@ export default function TalentCalendarPage() {
 
                     if (myBid?.status === "ACCEPTED") {
                       return (
-                        <div className="mt-1 p-2 rounded-xl bg-brand-tint border border-brand-border flex items-center gap-2 text-brand text-brand text-[10px] font-black">
+                        <div className="mt-1 p-2 rounded-xl bg-[#18181B] text-[#FFFFFF] dark:bg-[#FAFAFA] dark:text-[#18181B] border border-[#18181B] dark:border-[#FAFAFA] flex items-center gap-2 text-[10px] font-black">
                           <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
                           <span>You are confirmed for this gig!</span>
                         </div>
@@ -956,7 +956,7 @@ export default function TalentCalendarPage() {
 
                     if (myBid?.status === "PENDING") {
                       return (
-                        <div className="mt-1 p-2 rounded-xl bg-[#F4F4F5] dark:bg-[#27272A] border border-border flex items-center gap-2 text-brand text-brand text-[10px] font-black">
+                        <div className="mt-1 p-2 rounded-xl bg-[#F4F4F5] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] flex items-center gap-2 text-[#18181B] dark:text-[#FAFAFA] text-[10px] font-black">
                           <Clock className="w-3.5 h-3.5 shrink-0" />
                           <span>Interest Registered (Pending Review)</span>
                         </div>
@@ -968,7 +968,7 @@ export default function TalentCalendarPage() {
                         <button
                           onClick={() => handleShowInterest(evt)}
                           disabled={isSubmittingInterest === evt.id}
-                          className="w-full mt-1 py-2.5 px-3 rounded-xl bg-gradient-to-r from-brand to-brand-hover text-midnight text-[10px] font-black uppercase tracking-widest hover:scale-[1.01] active:scale-[0.98] transition-all flex items-center justify-center gap-1.5 shadow-md shadow-black/10 cursor-pointer disabled:opacity-50"
+                          className="w-full mt-1 py-2.5 px-3 rounded-xl bg-[#18181B] hover:bg-[#27272A] text-[#FFFFFF] dark:bg-[#FAFAFA] dark:text-[#18181B] dark:hover:bg-[#E4E4E7] text-[10px] font-black uppercase tracking-widest hover:scale-[1.01] active:scale-[0.98] transition-all flex items-center justify-center gap-1.5 shadow-[0_4px_14px_rgba(24,24,27,0.18)] cursor-pointer disabled:opacity-50"
                         >
                           {isSubmittingInterest === evt.id ? (
                             <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -986,11 +986,11 @@ export default function TalentCalendarPage() {
             })
           ) : (
             <div className="py-8 px-4 flex flex-col items-center justify-center text-center opacity-60">
-              <div className="w-12 h-12 bg-black/5 dark:bg-white/5 rounded-2xl flex items-center justify-center mb-2.5 border border-black/10 dark:border-white/10">
-                <CalendarIcon className="w-5 h-5 text-midnight dark:text-white" />
+              <div className="w-12 h-12 bg-[#F4F4F5] dark:bg-[#27272A] rounded-2xl flex items-center justify-center mb-2.5 border border-[#E4E4E7] dark:border-[#3F3F46]">
+                <CalendarIcon className="w-5 h-5 text-[#18181B] dark:text-[#FAFAFA]" />
               </div>
-              <p className="text-xs font-black text-midnight dark:text-white">No Events on this Date</p>
-              <p className="text-[10px] font-medium text-carbon dark:text-white/60 mt-0.5">Tap 'Draft Event' above to schedule logistics.</p>
+              <p className="text-xs font-black text-[#18181B] dark:text-[#FAFAFA]">No Events on this Date</p>
+              <p className="text-[10px] font-medium text-[#71717A] dark:text-[#A1A1AA] mt-0.5">Tap &apos;Draft Event&apos; above to schedule logistics.</p>
             </div>
           )}
         </div>
@@ -1005,23 +1005,23 @@ export default function TalentCalendarPage() {
             <motion.div 
               initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
               onClick={() => setIsDrafting(false)}
-              className="fixed inset-0 bg-midnight/60 dark:bg-[#18181B]/80 backdrop-blur-md z-50 rounded-3xl"
+              className="fixed inset-0 bg-[#18181B]/60 dark:bg-black/70 backdrop-blur-md z-50 rounded-3xl"
             />
             <motion.div 
               initial={{ x: "100%", opacity: 0 }} animate={{ x: 0, opacity: 1 }} exit={{ x: "100%", opacity: 0 }}
               transition={{ type: "spring", damping: 25, stiffness: 200 }}
-              className="fixed top-4 bottom-4 right-4 w-full max-w-md bg-white dark:bg-midnight rounded-[2.5rem] shadow-[0_20px_60px_-15px_rgba(0,0,0,0.3)] z-50 flex flex-col overflow-hidden border border-black/10 dark:border-white/10"
+              className="fixed top-4 bottom-4 right-4 w-full max-w-md bg-white dark:bg-[#18181B] rounded-[2.5rem] shadow-[0_20px_60px_-15px_rgba(0,0,0,0.3)] z-50 flex flex-col overflow-hidden border border-[#E4E4E7] dark:border-[#27272A]"
             >
-              <div className="p-8 bg-gradient-to-br from-black/[0.02] dark:from-white/[0.02] to-white dark:to-midnight border-b border-black/10 dark:border-white/10 flex justify-between items-start shrink-0">
+              <div className="p-8 bg-[#FAFAFA] dark:bg-[#18181B] border-b border-[#E4E4E7] dark:border-[#27272A] flex justify-between items-start shrink-0">
                 <div>
-                  <span className={`${editingEventId ? 'bg-brand-tint dark:bg-brand/10 text-brand text-brand border-brand-border border-brand-border' : 'bg-brand-tint dark:bg-brand/10 text-brand text-brand border-brand-border border-brand-border'}px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest mb-3 inline-flex items-center gap-1.5 border shadow-sm`}>
+                  <span className="px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest mb-3 inline-flex items-center gap-1.5 border border-[#E4E4E7] dark:border-[#3F3F46] bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] shadow-sm">
                     {editingEventId ? <Pencil className="w-3 h-3" /> : <Sparkles className="w-3 h-3" />} 
                     {editingEventId ? "Event Editor" : "Event Creator"}
                   </span>
-                  <h2 className="text-2xl font-black text-midnight dark:text-white tracking-tight">{editingEventId ? "Edit Logistics" : "Draft Logistics"}</h2>
+                  <h2 className="text-2xl font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tight">{editingEventId ? "Edit Logistics" : "Draft Logistics"}</h2>
                 </div>
-                <button onClick={() => setIsDrafting(false)} className="w-8 h-8 rounded-full bg-black/5 dark:bg-white/5 flex items-center justify-center hover:bg-black/10 dark:hover:bg-white/10 transition-colors">
-                  <X className="w-4 h-4 text-midnight dark:text-white" />
+                <button onClick={() => setIsDrafting(false)} className="w-8 h-8 rounded-full bg-[#F4F4F5] dark:bg-[#27272A] flex items-center justify-center hover:bg-[#E4E4E7] dark:hover:bg-[#3F3F46] transition-colors">
+                  <X className="w-4 h-4 text-[#18181B] dark:text-[#FAFAFA]" />
                 </button>
               </div>
 
@@ -1030,56 +1030,56 @@ export default function TalentCalendarPage() {
                 {/* Form Inputs */}
                 <div className="space-y-4">
                   <div>
-                    <label className="text-[9px] font-black uppercase tracking-widest text-carbon dark:text-white/60 block mb-1.5 ml-1">Event Designation</label>
-                    <input name="name" value={formData.name} onChange={handleFormChange} type="text" placeholder="e.g. Vogue Spring Gala 2026" className="w-full bg-black/[0.03] dark:bg-white/5 border border-black/10 dark:border-white/10 rounded-xl py-3.5 px-4 text-sm font-bold text-midnight dark:text-white focus:bg-white dark:focus:bg-white/10 focus:border-brand dark:focus:border-brand focus:ring-4 focus:ring-brand/10 transition-all outline-none shadow-sm" />
+                    <label className="text-[9px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] block mb-1.5 ml-1">Event Designation</label>
+                    <input name="name" value={formData.name} onChange={handleFormChange} type="text" placeholder="e.g. Vogue Spring Gala 2026" className="w-full bg-[#FAFAFA] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] rounded-xl py-3.5 px-4 text-sm font-bold text-[#18181B] dark:text-[#FAFAFA] placeholder:text-[#71717A] focus:bg-white dark:focus:bg-[#18181B] focus:border-[#18181B] dark:focus:border-[#FAFAFA] focus:ring-4 focus:ring-[#18181B]/5 dark:focus:ring-white/5 transition-all outline-none shadow-sm" />
                   </div>
                   <div>
-                    <label className="text-[9px] font-black uppercase tracking-widest text-carbon dark:text-white/60 block mb-1.5 ml-1">Location Coordinates</label>
+                    <label className="text-[9px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] block mb-1.5 ml-1">Location Coordinates</label>
                     <div className="relative">
-                      <MapPin className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-carbon dark:text-white/60" />
-                      <input name="location" value={formData.location} onChange={handleFormChange} type="text" placeholder="Venue Name or Address" className="w-full bg-black/[0.03] dark:bg-white/5 border border-black/10 dark:border-white/10 rounded-xl py-3.5 pl-11 pr-4 text-sm font-bold text-midnight dark:text-white focus:bg-white dark:focus:bg-white/10 focus:border-brand dark:focus:border-brand focus:ring-4 focus:ring-brand/10 transition-all outline-none shadow-sm" />
+                      <MapPin className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#71717A] dark:text-[#A1A1AA]" />
+                      <input name="location" value={formData.location} onChange={handleFormChange} type="text" placeholder="Venue Name or Address" className="w-full bg-[#FAFAFA] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] rounded-xl py-3.5 pl-11 pr-4 text-sm font-bold text-[#18181B] dark:text-[#FAFAFA] placeholder:text-[#71717A] focus:bg-white dark:focus:bg-[#18181B] focus:border-[#18181B] dark:focus:border-[#FAFAFA] focus:ring-4 focus:ring-[#18181B]/5 dark:focus:ring-white/5 transition-all outline-none shadow-sm" />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                     <div>
-                      <label className="text-[9px] font-black uppercase tracking-widest text-carbon dark:text-white/60 block mb-1.5 ml-1">Start Date</label>
-                      <input name="startDate" value={formData.startDate} min={todayISO} onChange={handleFormChange} type="date" className="w-full bg-black/[0.03] dark:bg-white/5 border border-black/10 dark:border-white/10 rounded-xl py-3 px-4 text-xs font-bold text-midnight dark:text-white focus:bg-white dark:focus:bg-white/10 focus:border-brand dark:focus:border-brand transition-all outline-none shadow-sm [color-scheme:light] dark:[color-scheme:dark]" />
+                      <label className="text-[9px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] block mb-1.5 ml-1">Start Date</label>
+                      <input name="startDate" value={formData.startDate} min={todayISO} onChange={handleFormChange} type="date" className="w-full bg-[#FAFAFA] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] rounded-xl py-3 px-4 text-xs font-bold text-[#18181B] dark:text-[#FAFAFA] focus:bg-white dark:focus:bg-[#18181B] focus:border-[#18181B] dark:focus:border-[#FAFAFA] transition-all outline-none shadow-sm [color-scheme:light] dark:[color-scheme:dark]" />
                     </div>
                     <div>
-                      <label className="text-[9px] font-black uppercase tracking-widest text-carbon dark:text-white/60 block mb-1.5 ml-1">Start Time</label>
-                      <input name="startTime" value={formData.startTime} min={formData.startDate === todayISO ? currentHHmm : undefined} onChange={handleFormChange} type="time" className="w-full bg-black/[0.03] dark:bg-white/5 border border-black/10 dark:border-white/10 rounded-xl py-3 px-4 text-xs font-bold text-midnight dark:text-white focus:bg-white dark:focus:bg-white/10 focus:border-brand dark:focus:border-brand transition-all outline-none shadow-sm [color-scheme:light] dark:[color-scheme:dark]" />
+                      <label className="text-[9px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] block mb-1.5 ml-1">Start Time</label>
+                      <input name="startTime" value={formData.startTime} min={formData.startDate === todayISO ? currentHHmm : undefined} onChange={handleFormChange} type="time" className="w-full bg-[#FAFAFA] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] rounded-xl py-3 px-4 text-xs font-bold text-[#18181B] dark:text-[#FAFAFA] focus:bg-white dark:focus:bg-[#18181B] focus:border-[#18181B] dark:focus:border-[#FAFAFA] transition-all outline-none shadow-sm [color-scheme:light] dark:[color-scheme:dark]" />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                     <div>
-                      <label className="text-[9px] font-black uppercase tracking-widest text-carbon dark:text-white/60 block mb-1.5 ml-1">End Date</label>
-                      <input name="endDate" value={formData.endDate} min={formData.startDate || todayISO} onChange={handleFormChange} type="date" className="w-full bg-black/[0.03] dark:bg-white/5 border border-black/10 dark:border-white/10 rounded-xl py-3 px-4 text-xs font-bold text-midnight dark:text-white focus:bg-white dark:focus:bg-white/10 focus:border-brand dark:focus:border-brand transition-all outline-none shadow-sm [color-scheme:light] dark:[color-scheme:dark]" />
+                      <label className="text-[9px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] block mb-1.5 ml-1">End Date</label>
+                      <input name="endDate" value={formData.endDate} min={formData.startDate || todayISO} onChange={handleFormChange} type="date" className="w-full bg-[#FAFAFA] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] rounded-xl py-3 px-4 text-xs font-bold text-[#18181B] dark:text-[#FAFAFA] focus:bg-white dark:focus:bg-[#18181B] focus:border-[#18181B] dark:focus:border-[#FAFAFA] transition-all outline-none shadow-sm [color-scheme:light] dark:[color-scheme:dark]" />
                     </div>
                     <div>
-                      <label className="text-[9px] font-black uppercase tracking-widest text-carbon dark:text-white/60 block mb-1.5 ml-1">End Time</label>
-                      <input name="endTime" value={formData.endTime} min={formData.startDate === formData.endDate && formData.startTime ? formData.startTime : undefined} onChange={handleFormChange} type="time" className="w-full bg-black/[0.03] dark:bg-white/5 border border-black/10 dark:border-white/10 rounded-xl py-3 px-4 text-xs font-bold text-midnight dark:text-white focus:bg-white dark:focus:bg-white/10 focus:border-brand dark:focus:border-brand transition-all outline-none shadow-sm [color-scheme:light] dark:[color-scheme:dark]" />
+                      <label className="text-[9px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] block mb-1.5 ml-1">End Time</label>
+                      <input name="endTime" value={formData.endTime} min={formData.startDate === formData.endDate && formData.startTime ? formData.startTime : undefined} onChange={handleFormChange} type="time" className="w-full bg-[#FAFAFA] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] rounded-xl py-3 px-4 text-xs font-bold text-[#18181B] dark:text-[#FAFAFA] focus:bg-white dark:focus:bg-[#18181B] focus:border-[#18181B] dark:focus:border-[#FAFAFA] transition-all outline-none shadow-sm [color-scheme:light] dark:[color-scheme:dark]" />
                     </div>
                   </div>
                 </div>
 
-                <div className="h-px bg-black/10 dark:bg-white/10 w-full"></div>
+                <div className="h-px bg-[#E4E4E7] dark:bg-[#27272A] w-full"></div>
 
                 <div>
                   <div className="flex items-center gap-2 mb-1.5 ml-1">
-                    <label className="text-[9px] font-black uppercase tracking-widest text-carbon dark:text-white/60">Talent Allocation Engine</label>
-                    <ShieldAlert className="w-3.5 h-3.5 text-brand" />
+                    <label className="text-[9px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA]">Talent Allocation Engine</label>
+                    <ShieldAlert className="w-3.5 h-3.5 text-[#71717A] dark:text-[#A1A1AA]" />
                   </div>
-                  <p className="text-[10px] font-medium text-carbon/60 dark:text-white/50 mb-3 ml-1 leading-relaxed">
-                    Type <span className="text-brand font-bold">@</span> to summon existing talents or post a global role bid.
+                  <p className="text-[10px] font-medium text-[#71717A] dark:text-[#A1A1AA] mb-3 ml-1 leading-relaxed">
+                    Type <span className="text-[#18181B] dark:text-[#FAFAFA] font-bold">@</span> to summon existing talents or post a global role bid.
                   </p>
                   
-                  <div className="bg-black/[0.03] dark:bg-white/5 border border-black/10 dark:border-white/10 rounded-2xl p-3 min-h-[120px] shadow-sm focus-within:bg-white dark:focus-within:bg-white/10 focus-within:border-brand-border dark:focus-within:border-brand-border focus-within:ring-4 focus-within:ring-brand/10 transition-all cursor-text flex flex-wrap gap-2 items-start content-start relative">
+                  <div className="bg-[#FAFAFA] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] rounded-2xl p-3 min-h-[120px] shadow-sm focus-within:bg-white dark:focus-within:bg-[#18181B] focus-within:border-[#18181B] dark:focus-within:border-[#FAFAFA] focus-within:ring-4 focus-within:ring-[#18181B]/5 dark:focus-within:ring-white/5 transition-all cursor-text flex flex-wrap gap-2 items-start content-start relative">
                     {/* Auto-included Drafter Badge for Talents */}
                     {(activeUserRole === "TALENT" || myTalentProfile) && (
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[10px] font-black uppercase tracking-widest shadow-sm border bg-brand/10 text-brand text-brand border-brand-border">
-                        <span className="w-2 h-2 rounded-full bg-brand animate-pulse" />
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[10px] font-black uppercase tracking-widest shadow-sm border bg-[#18181B] text-[#FFFFFF] dark:bg-[#FAFAFA] dark:text-[#18181B] border-[#18181B] dark:border-[#FAFAFA]">
+                        <span className="w-2 h-2 rounded-full bg-[#FFFFFF] dark:bg-[#18181B] animate-pulse" />
                         You (Event Lead / Drafter)
                       </span>
                     )}
@@ -1089,14 +1089,12 @@ export default function TalentCalendarPage() {
                         <div key={tag.id} className="relative group inline-block">
                           <motion.span 
                             initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.8 }}
-                            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[10px] font-black uppercase tracking-widest shadow-sm border cursor-pointer${
-                              tag.type === "role" ? "bg-brand-tint dark:bg-brand/10 text-brand text-brand border-brand-border border-brand-border" : "bg-brand-tint dark:bg-brand/10 text-brand text-brand border-brand-border border-brand-border"
-                            }`}
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[10px] font-black uppercase tracking-widest shadow-sm border cursor-pointer bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border-[#E4E4E7] dark:border-[#3F3F46]"
                           >
                             {tag.type === "role" ? (
                               <AtSign className="w-3 h-3 opacity-70" />
                             ) : (
-                              <img src={tag.img || "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=50&q=80"} alt="" className="w-4 h-4 rounded-full object-cover border border-white dark:border-midnight" />
+                              <img src={tag.img || "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=50&q=80"} alt="" className="w-4 h-4 rounded-full object-cover border border-white dark:border-[#27272A]" />
                             )}
                             {tag.value}
                             <button
@@ -1105,7 +1103,7 @@ export default function TalentCalendarPage() {
                                 e.stopPropagation();
                                 removeTag(tag.id);
                               }}
-                              className="ml-1 hover:text-danger hover:bg-danger-tint rounded-full p-0.5 transition-colors"
+                              className="ml-1 hover:text-[#18181B] dark:hover:text-[#FAFAFA] hover:bg-[#E4E4E7] dark:hover:bg-[#3F3F46] rounded-full p-0.5 transition-colors"
                             >
                               <X className="w-3 h-3" />
                             </button>
@@ -1134,7 +1132,7 @@ export default function TalentCalendarPage() {
                       <input 
                         type="text" value={tagInput} onChange={handleTagInputChange} onKeyDown={handleAddTagKey}
                         placeholder={tags.length === 0 ? "Type @ to assign..." : ""}
-                        className="bg-transparent border-none outline-none text-sm font-bold text-midnight dark:text-white w-full py-1 px-1 placeholder:text-carbon/40 dark:placeholder:text-white/30"
+                        className="bg-transparent border-none outline-none text-sm font-bold text-[#18181B] dark:text-[#FAFAFA] w-full py-1 px-1 placeholder:text-[#71717A] dark:placeholder:text-[#A1A1AA]"
                       />
                       
                       <AnimatePresence>
@@ -1142,7 +1140,7 @@ export default function TalentCalendarPage() {
                           <>
                             <motion.div 
                               initial={{ opacity: 0, y: 5 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 5 }}
-                              className="absolute top-full left-0 mt-2 w-72 bg-white dark:bg-midnight rounded-2xl shadow-[0_10px_40px_rgba(0,0,0,0.15)] border border-black/10 dark:border-white/10 overflow-hidden z-50 max-h-[240px] overflow-y-auto custom-scrollbar"
+                              className="absolute top-full left-0 mt-2 w-72 bg-white dark:bg-[#18181B] rounded-2xl shadow-[0_10px_40px_rgba(0,0,0,0.15)] border border-[#E4E4E7] dark:border-[#27272A] overflow-hidden z-50 max-h-[240px] overflow-y-auto custom-scrollbar"
                             >
                               {filteredSuggestions.length > 0 ? (
                                 filteredSuggestions.map((sug, i) => (
@@ -1150,25 +1148,25 @@ export default function TalentCalendarPage() {
                                     key={i}
                                     onClick={() => selectSuggestion(sug)}
                                     onMouseEnter={() => sug.type === "talent" ? setHoveredSuggestion(sug) : setHoveredSuggestion(null)}
-                                    className="px-4 py-3 flex items-center gap-3 hover:bg-black/5 dark:hover:bg-white/5 cursor-pointer transition-colors border-b border-black/5 dark:border-white/5 last:border-0"
+                                    className="px-4 py-3 flex items-center gap-3 hover:bg-[#F4F4F5] dark:hover:bg-[#27272A] cursor-pointer transition-colors border-b border-[#E4E4E7] dark:border-[#27272A] last:border-0"
                                   >
                                     {sug.type === "talent" ? (
-                                      <img src={sug.img} className="w-7 h-7 rounded-full object-cover border border-black/10 dark:border-white/10 shrink-0" alt="" />
+                                      <img src={sug.img} className="w-7 h-7 rounded-full object-cover border border-[#E4E4E7] dark:border-[#27272A] shrink-0" alt="" />
                                     ) : (
-                                      <div className="w-7 h-7 rounded-full bg-brand/10 border border-brand-border flex items-center justify-center text-brand font-bold text-xs shrink-0">@</div>
+                                      <div className="w-7 h-7 rounded-full bg-[#F4F4F5] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] flex items-center justify-center text-[#18181B] dark:text-[#FAFAFA] font-bold text-xs shrink-0">@</div>
                                     )}
                                     <div className="min-w-0 flex-1">
-                                      <p className="text-xs font-black text-midnight dark:text-white truncate">
+                                      <p className="text-xs font-black text-[#18181B] dark:text-[#FAFAFA] truncate">
                                         {sug.type === "role" ? `@${sug.value}` : sug.value}
                                       </p>
-                                      <p className="text-[8px] font-black uppercase tracking-widest text-carbon/60 dark:text-white/50 truncate">
+                                      <p className="text-[8px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] truncate">
                                         {sug.type === "talent" ? "Direct Booking" : `Open Role: ${sug.label || sug.category}`}
                                       </p>
                                     </div>
                                   </div>
                                 ))
                               ) : (
-                                <div className="p-4 text-center text-xs font-bold text-carbon dark:text-white/60">No matches found.</div>
+                                <div className="p-4 text-center text-xs font-bold text-[#71717A] dark:text-[#A1A1AA]">No matches found.</div>
                               )}
                             </motion.div>
 
@@ -1197,11 +1195,11 @@ export default function TalentCalendarPage() {
 
               </div>
 
-              <div className="p-6 bg-white dark:bg-midnight border-t border-black/10 dark:border-white/10 shrink-0">
+              <div className="p-6 bg-white dark:bg-[#18181B] border-t border-[#E4E4E7] dark:border-[#27272A] shrink-0">
                 <button 
                   onClick={submitEvent}
                   disabled={isSubmitting}
-                  className="w-full bg-midnight dark:bg-white text-white dark:text-midnight py-4 rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-carbon bg-brand dark:hover:text-midnight hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-2 shadow-xl shadow-midnight/20 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+                  className="w-full bg-[#18181B] text-[#FFFFFF] dark:bg-[#FAFAFA] dark:text-[#18181B] hover:bg-[#27272A] dark:hover:bg-[#E4E4E7] py-4 rounded-xl text-[10px] font-black uppercase tracking-widest hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-2 shadow-[0_4px_14px_rgba(24,24,27,0.18)] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
                 >
                   {isSubmitting ? <Loader2 className="w-4 h-4 animate-spin" /> : editingEventId ? <>Save Changes <Send className="w-4 h-4" /></> : <>Deploy Event & Notify <Send className="w-4 h-4" /></>}
                 </button>
@@ -1220,61 +1218,61 @@ export default function TalentCalendarPage() {
             <motion.div
               initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
               onClick={() => setReviewEvent(null)}
-              className="fixed inset-0 bg-midnight/70 dark:bg-black/80 backdrop-blur-md z-50 cursor-pointer"
+              className="fixed inset-0 bg-[#18181B]/70 dark:bg-black/80 backdrop-blur-md z-50 cursor-pointer"
             />
             <motion.div
               initial={{ scale: 0.95, opacity: 0, y: 20 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={{ scale: 0.95, opacity: 0, y: 20 }}
-              className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[92vw] max-w-lg bg-white dark:bg-midnight rounded-[2.5rem] shadow-2xl z-50 flex flex-col overflow-hidden border border-black/10 dark:border-white/10 max-h-[85vh]"
+              className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[92vw] max-w-lg bg-white dark:bg-[#18181B] rounded-[2.5rem] shadow-2xl z-50 flex flex-col overflow-hidden border border-[#E4E4E7] dark:border-[#27272A] max-h-[85vh]"
             >
-              <div className="p-6 border-b border-black/10 dark:border-white/10 flex items-center justify-between shrink-0 bg-gradient-to-r from-charcoal/10 via-transparent to-transparent">
+              <div className="p-6 border-b border-[#E4E4E7] dark:border-[#27272A] flex items-center justify-between shrink-0 bg-[#FAFAFA] dark:bg-[#18181B]">
                 <div>
                   <div className="flex items-center gap-2 mb-1">
-                    <span className="px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-brand/10 text-brand text-brand border border-brand-border">
+                    <span className="px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7] dark:border-[#3F3F46]">
                       Casting Review
                     </span>
-                    <span className="text-[10px] font-bold text-carbon/60 dark:text-white/50">
+                    <span className="text-[10px] font-bold text-[#71717A] dark:text-[#A1A1AA]">
                       {reviewEvent.bids?.length || 0} applicants
                     </span>
                   </div>
-                  <h3 className="text-xl font-black text-midnight dark:text-white tracking-tight">
+                  <h3 className="text-xl font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tight">
                     {reviewEvent.title}
                   </h3>
                 </div>
-                <button onClick={() => setReviewEvent(null)} className="w-8 h-8 rounded-full bg-black/5 dark:bg-white/5 flex items-center justify-center hover:bg-black/10 dark:hover:bg-white/10 transition-colors cursor-pointer">
-                  <X className="w-4 h-4 text-midnight dark:text-white" />
+                <button onClick={() => setReviewEvent(null)} className="w-8 h-8 rounded-full bg-[#F4F4F5] dark:bg-[#27272A] flex items-center justify-center hover:bg-[#E4E4E7] dark:hover:bg-[#3F3F46] transition-colors cursor-pointer">
+                  <X className="w-4 h-4 text-[#18181B] dark:text-[#FAFAFA]" />
                 </button>
               </div>
 
               <div className="p-6 overflow-y-auto custom-scrollbar space-y-3 flex-1">
                 {reviewEvent.bids && reviewEvent.bids.length > 0 ? (
                   reviewEvent.bids.map((bid: any) => (
-                    <div key={bid.id} className="p-4 rounded-2xl bg-black/[0.02] dark:bg-white/[0.03] border border-black/10 dark:border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div key={bid.id} className="p-4 rounded-2xl bg-[#FAFAFA] dark:bg-[#27272A]/40 border border-[#E4E4E7] dark:border-[#27272A] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                       <div className="flex items-center gap-3">
                         <img
                           src={bid.talent?.user?.image || "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80"}
                           alt=""
-                          className="w-11 h-11 rounded-2xl object-cover border border-black/10 dark:border-white/10 shrink-0"
+                          className="w-11 h-11 rounded-2xl object-cover border border-[#E4E4E7] dark:border-[#3F3F46] shrink-0"
                         />
                         <div>
-                          <h4 className="text-sm font-black text-midnight dark:text-white leading-tight">
+                          <h4 className="text-sm font-black text-[#18181B] dark:text-[#FAFAFA] leading-tight">
                             {bid.talent?.user?.name || "Applicant"}
                           </h4>
-                          <p className="text-[10px] font-bold text-carbon/60 dark:text-white/50 mt-0.5">
-                            Applied for: <span className="text-brand font-black">@{bid.role}</span>
+                          <p className="text-[10px] font-bold text-[#71717A] dark:text-[#A1A1AA] mt-0.5">
+                            Applied for: <span className="text-[#18181B] dark:text-[#FAFAFA] font-black">@{bid.role}</span>
                             {bid.talent?.category ? ` • ${bid.talent.category}` : ""}
                           </p>
                           <div className="flex items-center gap-2 mt-1">
-                            <span className={`text-[8.5px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full${
-                              bid.status === "ACCEPTED" ? "bg-brand/10 text-brand text-brand border border-brand-border" :
-                              bid.status === "REJECTED" ? "bg-danger/10 text-danger text-danger border border-danger-border" :
-                              "bg-brand-tint text-brand border border-brand-border"
+                            <span className={`text-[8.5px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full ${
+                              bid.status === "ACCEPTED" ? "bg-[#18181B] text-[#FFFFFF] dark:bg-[#FAFAFA] dark:text-[#18181B] border border-[#18181B] dark:border-[#FAFAFA]" :
+                              bid.status === "REJECTED" ? "bg-[#F4F4F5] dark:bg-[#27272A] text-[#71717A] dark:text-[#A1A1AA] border border-[#E4E4E7] dark:border-[#3F3F46]" :
+                              "bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7] dark:border-[#3F3F46]"
                             }`}>
                               {bid.status}
                             </span>
                             {bid.talent?.baseRate && (
-                              <span className="text-[9px] font-black text-carbon/80 dark:text-white/70">
+                              <span className="text-[9px] font-black text-[#71717A] dark:text-[#A1A1AA]">
                                 ₱{bid.talent.baseRate.toLocaleString()}/day
                               </span>
                             )}
@@ -1287,7 +1285,7 @@ export default function TalentCalendarPage() {
                           <button
                             onClick={() => handleAcceptBid(bid.id, reviewEvent.id)}
                             disabled={isActioningBid === bid.id}
-                            className="px-3.5 py-2 rounded-xl bg-brand hover:bg-brand-hover text-white text-[10px] font-black uppercase tracking-wider transition-all flex items-center gap-1 shadow-sm disabled:opacity-50 cursor-pointer"
+                            className="px-3.5 py-2 rounded-xl bg-[#18181B] text-[#FFFFFF] dark:bg-[#FAFAFA] dark:text-[#18181B] hover:bg-[#27272A] dark:hover:bg-[#E4E4E7] text-[10px] font-black uppercase tracking-wider transition-all flex items-center gap-1 shadow-sm disabled:opacity-50 cursor-pointer"
                           >
                             {isActioningBid === bid.id ? <Loader2 className="w-3 h-3 animate-spin" /> : <CheckCircle2 className="w-3.5 h-3.5" />}
                             Accept
@@ -1295,7 +1293,7 @@ export default function TalentCalendarPage() {
                           <button
                             onClick={() => handleRejectBid(bid.id)}
                             disabled={isActioningBid === bid.id}
-                            className="px-3 py-2 rounded-xl bg-danger/10 bg-danger/20 text-danger text-danger text-[10px] font-black uppercase tracking-wider transition-all flex items-center gap-1 disabled:opacity-50 cursor-pointer"
+                            className="px-3 py-2 rounded-xl bg-[#F4F4F5] dark:bg-[#27272A] text-[#71717A] dark:text-[#A1A1AA] hover:text-[#18181B] dark:hover:text-[#FAFAFA] hover:bg-[#E4E4E7] dark:hover:bg-[#3F3F46] border border-[#E4E4E7] dark:border-[#3F3F46] text-[10px] font-black uppercase tracking-wider transition-all flex items-center gap-1 disabled:opacity-50 cursor-pointer"
                           >
                             Decline
                           </button>
@@ -1304,7 +1302,7 @@ export default function TalentCalendarPage() {
                     </div>
                   ))
                 ) : (
-                  <p className="text-center py-8 text-xs font-bold text-carbon/60 dark:text-white/50">
+                  <p className="text-center py-8 text-xs font-bold text-[#71717A] dark:text-[#A1A1AA]">
                     No applicants have shown interest yet.
                   </p>
                 )}

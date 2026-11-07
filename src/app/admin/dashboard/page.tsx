@@ -12,17 +12,6 @@ import { useRouter } from "next/navigation";
 import { getAdminDashboardData } from "@/actions/admin-dashboard";
 import { toast } from "sonner";
 
-// System Pulse dynamic activities will come from the backend.
-
-// --- COLOR MAP TO PREVENT TAILWIND PURGING ---
-const KPI_COLORS: Record<string, { bg: string, iconBg: string, badge: string, hoverBorder: string }> = {
-  emerald: { bg: "bg-[#18181B]", iconBg: "bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border-[#E4E4E7]/60 dark:border-[#27272A]", badge: "text-[#18181B] dark:text-[#FAFAFA] bg-[#F4F4F5] dark:bg-[#27272A] border-[#E4E4E7]/60 dark:border-[#27272A]", hoverBorder: "hover:border-[#18181B]" },
-  blue: { bg: "bg-[#18181B]", iconBg: "bg-[#FAFAFA] dark:bg-[#18181B] text-[#18181B] dark:text-[#FAFAFA] border-[#E4E4E7]/60 dark:border-[#27272A]", badge: "text-[#18181B] dark:text-[#FAFAFA] bg-[#FAFAFA] dark:bg-[#18181B] border-[#E4E4E7]/60 dark:border-[#27272A]", hoverBorder: "hover:border-[#18181B]" },
-  indigo: { bg: "bg-[#18181B]", iconBg: "bg-[#FFFFFF] dark:bg-[#18181B] text-[#18181B] dark:text-[#FAFAFA] border-[#E4E4E7]/60 dark:border-[#27272A]", badge: "text-[#18181B] dark:text-[#FAFAFA] bg-[#FFFFFF] dark:bg-[#18181B] border-[#E4E4E7]/60 dark:border-[#27272A]", hoverBorder: "hover:border-[#18181B]" },
-  amber: { bg: "bg-[#18181B]", iconBg: "bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border-[#E4E4E7]/60 dark:border-[#27272A]", badge: "text-[#18181B] dark:text-[#FAFAFA] bg-[#F4F4F5] dark:bg-[#27272A] border-[#E4E4E7]/60 dark:border-[#27272A]", hoverBorder: "hover:border-[#18181B]" },
-  rose: { bg: "bg-danger", iconBg: "bg-danger-tint text-danger border-danger-border", badge: "text-danger bg-danger-tint border-danger-border", hoverBorder: "hover:border-danger" },
-};
-
 // --- ANIMATION VARIANTS ---
 const container: Variants = {
   hidden: { opacity: 0 },
@@ -71,7 +60,6 @@ export default function AdminDashboardPage() {
   // Dynamic Data Selection Based on Role and Live Data
   let currentKPIs: any[] = [];
   let filteredTasks: any[] = [];
-  
   let filteredActivity: any[] = [];
 
   if (data) {
@@ -121,8 +109,8 @@ export default function AdminDashboardPage() {
     return (
       <div className="flex h-[600px] items-center justify-center">
         <div className="flex flex-col items-center gap-4">
-          <Loader2 className="w-10 h-10 animate-spin text-brand" />
-          <p className="text-[10px] font-black uppercase tracking-widest text-carbon animate-pulse">Syncing Database...</p>
+          <Loader2 className="w-10 h-10 animate-spin text-[#18181B] dark:text-[#FAFAFA]" />
+          <p className="text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] animate-pulse">Syncing Database...</p>
         </div>
       </div>
     );
@@ -149,28 +137,28 @@ export default function AdminDashboardPage() {
         </div>
       )}
       
-
-
       {/* =========================================
           ROW 1: ROLE-SPECIFIC KPI STRIP
           ========================================= */}
       {currentKPIs.map((kpi) => (
-        <motion.div key={kpi.id} variants={item} className={`bg-surface backdrop-blur-xl p-5 sm:p-6 rounded-[1.8rem] sm:rounded-[2rem] border border-black/10 dark:border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none flex flex-col justify-between group hover:-translate-y-1 transition-all cursor-default relative overflow-hidden${KPI_COLORS[kpi.color].hoverBorder}`}>
-          
-          <div className={`absolute -right-10 -top-10 w-32 h-32 rounded-full blur-3xl opacity-0 group-hover:opacity-20 transition-opacity duration-500${KPI_COLORS[kpi.color].bg}`} />
-
+        <motion.div 
+          key={kpi.id} 
+          variants={item} 
+          className="bg-white dark:bg-[#18181B] backdrop-blur-xl p-5 sm:p-6 rounded-[1.8rem] sm:rounded-[2rem] border border-[#E4E4E7] dark:border-[#27272A] shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-none flex flex-col justify-between group hover:-translate-y-1 hover:border-[#18181B] dark:hover:border-[#3F3F46] transition-all cursor-default relative overflow-hidden"
+        >
           <div className="flex justify-between items-start mb-6 relative z-10">
-            <div className={`w-12 h-12 rounded-[1.2rem] flex items-center justify-center group-hover:scale-110 transition-transform shadow-sm border${KPI_COLORS[kpi.color].iconBg}`}>
+            {/* Standard Option B Soft Sterling Badge */}
+            <div className="w-12 h-12 rounded-[1.2rem] bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7] dark:border-[#3F3F46] flex items-center justify-center group-hover:scale-110 transition-transform shadow-sm [&_svg]:text-[#18181B] dark:[&_svg]:text-[#FAFAFA]">
               <kpi.icon className="w-5 h-5" />
             </div>
-            <span className={`flex items-center gap-1.5 text-[10px] font-black uppercase tracking-widest px-3 py-1.5 rounded-full border${KPI_COLORS[kpi.color].badge}`}>
+            <span className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-widest px-3 py-1.5 rounded-full bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7] dark:border-[#3F3F46]">
               {kpi.trend}
             </span>
           </div>
           
           <div className="relative z-10">
-            <p className="text-[10px] font-black uppercase tracking-widest text-carbon dark:text-white/40">{kpi.label}</p>
-            <h3 className="text-4xl font-black text-midnight dark:text-white tracking-tighter mt-1">{kpi.value}</h3>
+            <p className="text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA]">{kpi.label}</p>
+            <h3 className="text-4xl font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tighter mt-1">{kpi.value}</h3>
           </div>
         </motion.div>
       ))}
@@ -178,26 +166,27 @@ export default function AdminDashboardPage() {
       {/* =========================================
           ROW 2: DYNAMIC TRIAGE CENTER
           ========================================= */}
-      <motion.div variants={item} className="md:col-span-2 xl:col-span-2 bg-midnight text-white p-6 sm:p-8 rounded-[1.5rem] sm:rounded-[2rem] shadow-2xl relative overflow-hidden flex flex-col border border-white/10 group min-h-[400px]">
-        
-        <div className="absolute inset-0 z-0 opacity-40 group-hover:opacity-60 transition-opacity duration-700 pointer-events-none">
-          <div className="absolute -top-[30%] -right-[10%] w-[80%] h-[80%] bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-brand/15 via-transparent to-transparent blur-3xl rounded-full" />
-          <div className="absolute -bottom-[30%] -left-[10%] w-[80%] h-[80%] bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-charcoal/10 via-transparent to-transparent blur-3xl rounded-full" />
+      <motion.div 
+        variants={item} 
+        className="md:col-span-2 xl:col-span-2 bg-[#18181B] dark:bg-[#18181B] text-white p-6 sm:p-8 rounded-[1.5rem] sm:rounded-[2rem] shadow-2xl relative overflow-hidden flex flex-col border border-[#27272A] dark:border-[#27272A] group min-h-[400px]"
+      >
+        <div className="absolute inset-0 z-0 opacity-20 group-hover:opacity-30 transition-opacity duration-700 pointer-events-none">
+          <div className="absolute -top-[30%] -right-[10%] w-[80%] h-[80%] bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-white/10 via-transparent to-transparent blur-3xl rounded-full" />
         </div>
         
         <div className="relative z-10 flex flex-col h-full">
           <div className="flex items-center justify-between mb-2 shrink-0">
             <div className="flex items-center gap-2">
-              <Zap className="w-5 h-5 text-[#FFFFFF] fill-white/20" />
-              <h2 className="text-xl sm:text-2xl font-black tracking-tight leading-none text-[#FFFFFF]">{triageTitle}</h2>
+              <Zap className="w-5 h-5 text-[#FAFAFA] fill-white/20" />
+              <h2 className="text-xl sm:text-2xl font-black tracking-tight leading-none text-[#FAFAFA]">{triageTitle}</h2>
             </div>
-            <span className="bg-danger-tint text-danger border border-danger-border px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest flex items-center gap-1.5">
+            <span className="bg-[#27272A] text-white border border-[#3F3F46] px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest flex items-center gap-1.5 [&_svg]:text-white">
               <ShieldAlert className="w-3 h-3" /> {filteredTasks.filter(t => t.urgent).length} Critical
             </span>
           </div>
-          <p className="text-xs font-medium text-[#E4E4E7] mb-6 max-w-sm shrink-0">High-priority bottlenecks requiring immediate attention.</p>
+          <p className="text-xs font-medium text-[#A1A1AA] mb-6 max-w-sm shrink-0">High-priority bottlenecks requiring immediate attention.</p>
           
-          <div className="space-y-3 flex-1 overflow-y-auto dark-scrollbar pr-2">
+          <div className="space-y-3 flex-1 overflow-y-auto custom-scrollbar dark:dark-scrollbar pr-2">
             {filteredTasks.length > 0 ? (
               filteredTasks.map(task => (
                 <ActionRow key={task.id} category={task.category} title={task.title} desc={task.desc} urgent={task.urgent} onClick={() => {
@@ -214,7 +203,7 @@ export default function AdminDashboardPage() {
           </div>
 
           {filteredTasks.length > 0 && (
-            <button className="relative z-10 mt-6 shrink-0 w-full bg-gradient-to-r from-[#18181B] to-[#27272A] text-white hover:brightness-110 py-4 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all flex items-center justify-center gap-2 shadow-xl border border-[#18181B]/50">
+            <button className="relative z-10 mt-6 shrink-0 w-full bg-white hover:bg-[#F4F4F5] text-[#18181B] dark:bg-[#FAFAFA] dark:hover:bg-[#E4E4E7] dark:text-[#18181B] py-4 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all flex items-center justify-center gap-2 shadow-xl border border-transparent [&_svg]:text-[#18181B]">
               Process All Items <ChevronRight className="w-4 h-4" />
             </button>
           )}
@@ -224,52 +213,57 @@ export default function AdminDashboardPage() {
       {/* =========================================
           ROW 2: DYNAMIC SYSTEM ACTIVITY
           ========================================= */}
-      <motion.div variants={item} className="md:col-span-2 xl:col-span-2 bg-surface backdrop-blur-xl p-6 sm:p-8 rounded-[1.5rem] sm:rounded-[2rem] border border-white dark:border-white/5 shadow-[0_10px_40px_rgba(0,0,0,0.03)] flex flex-col min-h-[400px]">
+      <motion.div 
+        variants={item} 
+        className="md:col-span-2 xl:col-span-2 bg-white dark:bg-[#18181B] backdrop-blur-xl p-6 sm:p-8 rounded-[1.5rem] sm:rounded-[2rem] border border-[#E4E4E7] dark:border-[#27272A] shadow-[0_10px_40px_rgba(0,0,0,0.03)] dark:shadow-none flex flex-col min-h-[400px]"
+      >
         <div className="flex items-center justify-between mb-8 shrink-0">
           <div className="flex items-center gap-2">
-            <Activity className="w-5 h-5 text-brand" />
-            <h2 className="text-xl font-black tracking-tight text-midnight dark:text-white">System Pulse</h2>
+            <Activity className="w-5 h-5 text-[#18181B] dark:text-[#FAFAFA]" />
+            <h2 className="text-xl font-black tracking-tight text-[#18181B] dark:text-[#FAFAFA]">System Pulse</h2>
           </div>
-          <button className="text-[9px] font-black text-carbon dark:text-white/50 bg-black/5 dark:bg-white/5 px-3 py-1.5 rounded-full uppercase tracking-widest hover:bg-black/10 dark:hover:bg-white/10 hover:text-midnight dark:hover:text-white transition-colors">View Master Log</button>
+          <button className="text-[9px] font-black text-[#71717A] dark:text-[#A1A1AA] bg-[#F4F4F5] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] px-3 py-1.5 rounded-full uppercase tracking-widest hover:text-[#18181B] dark:hover:text-[#FAFAFA] transition-colors">
+            View Master Log
+          </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto pr-3 space-y-6 custom-scrollbar">
+        <div className="flex-1 overflow-y-auto pr-3 space-y-6 custom-scrollbar dark:dark-scrollbar">
           {filteredActivity.length > 0 ? (
             filteredActivity.map((activity, i) => (
               <div key={activity.id} className="flex gap-4 relative group">
                 {/* Timeline Connector */}
                 {i !== filteredActivity.length - 1 && (
-                  <div className="absolute left-[19px] top-10 bottom-[-24px] w-0.5 bg-black/5 dark:bg-white/5 group-hover:bg-black/10 dark:group-hover:bg-white/10 transition-colors"></div>
+                  <div className="absolute left-[19px] top-10 bottom-[-24px] w-0.5 bg-[#E4E4E7] dark:bg-[#27272A] group-hover:bg-[#A1A1AA] dark:group-hover:bg-[#3F3F46] transition-colors"></div>
                 )}
                 
                 {/* Timeline Icon */}
-                <div className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 shadow-sm border relative z-10${
-                  activity.status === "pending" ? "bg-[#F4F4F5] text-[#52525B] border border-[#E4E4E7]/70" :
-                  activity.status === "success" ? "bg-[#F4F4F5] text-[#18181B] border border-[#E4E4E7]/60" :
-                  "bg-[#F4F4F5] text-charcoal border-border"
+                <div className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 shadow-sm border relative z-10 ${
+                  activity.status === "pending" 
+                    ? "bg-[#F4F4F5] dark:bg-[#27272A] text-[#71717A] dark:text-[#A1A1AA] border-[#E4E4E7] dark:border-[#3F3F46] [&_svg]:text-[#71717A] dark:[&_svg]:text-[#A1A1AA]" 
+                    : "bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border-[#E4E4E7] dark:border-[#3F3F46] [&_svg]:text-[#18181B] dark:[&_svg]:text-[#FAFAFA]"
                 }`}>
                   {activity.type === "finance" && <Wallet className="w-4 h-4" />}
                   {activity.type === "ops" && <Calendar className="w-4 h-4" />}
                   {activity.type === "comms" && <MessageSquare className="w-4 h-4" />}
                   {activity.type === "system" && <Sparkles className="w-4 h-4" />}
                    
-                  {i === 0 && <span className="absolute inset-0 rounded-full border border-brand animate-ping opacity-30"></span>}
+                  {i === 0 && <span className="absolute inset-0 rounded-full border border-[#18181B] dark:border-[#FAFAFA] animate-ping opacity-30"></span>}
                 </div>
                 
                 {/* Timeline Content */}
                 <div className="pt-1.5 flex-1">
-                  <p className="text-sm font-bold text-midnight dark:text-white leading-tight">{activity.text}</p>
+                  <p className="text-sm font-bold text-[#18181B] dark:text-[#FAFAFA] leading-tight">{activity.text}</p>
                   <div className="flex items-center justify-between mt-1">
-                    <p className="text-[9px] font-black uppercase tracking-widest text-carbon/60 dark:text-white/40">{activity.time}</p>
-                    <span className="text-[9px] font-black uppercase tracking-widest text-carbon dark:text-white/60 bg-black/5 dark:bg-white/5 px-2 py-0.5 rounded-md">{activity.type}</span>
+                    <p className="text-[9px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA]">{activity.time}</p>
+                    <span className="text-[9px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] bg-[#F4F4F5] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] px-2 py-0.5 rounded-md">{activity.type}</span>
                   </div>
                 </div>
               </div>
             ))
           ) : (
              <div className="h-full flex flex-col items-center justify-center text-center opacity-40 pb-10">
-                <Activity className="w-8 h-8 text-midnight dark:text-white mb-2 opacity-50" />
-                <p className="text-sm font-black text-midnight dark:text-white">No Recent Activity</p>
+                <Activity className="w-8 h-8 text-[#18181B] dark:text-[#FAFAFA] mb-2 opacity-50" />
+                <p className="text-sm font-black text-[#18181B] dark:text-[#FAFAFA]">No Recent Activity</p>
               </div>
           )}
         </div>
@@ -282,23 +276,20 @@ export default function AdminDashboardPage() {
 // --- SUB-COMPONENTS ---
 
 function ActionRow({ category, title, desc, urgent = false, onClick }: { category: string, title: string, desc: string, urgent?: boolean, onClick?: () => void }) {
-  const badgeColors = 
-    category === "FINANCE" ? "bg-white/10 text-[#FFFFFF] border-white/15" :
-    category === "COMMS" ? "bg-white/10 text-[#F4F4F5] border-white/15" :
-    category === "OPS" ? "bg-white/10 text-[#F4F4F5] border-white/15" :
-    "bg-white/10 text-[#FFFFFF] border-white/15";
-
   const getIcon = () => {
-    if (category === "FINANCE") return <Wallet className="w-3 h-3" />;
-    if (category === "COMMS") return <MessageSquare className="w-3 h-3" />;
-    if (category === "OPS") return <Calendar className="w-3 h-3" />;
-    return <ShieldAlert className="w-3 h-3" />;
+    if (category === "FINANCE") return <Wallet className="w-3 h-3 text-[#FAFAFA]" />;
+    if (category === "COMMS") return <MessageSquare className="w-3 h-3 text-[#FAFAFA]" />;
+    if (category === "OPS") return <Calendar className="w-3 h-3 text-[#FAFAFA]" />;
+    return <ShieldAlert className="w-3 h-3 text-[#FAFAFA]" />;
   };
 
   return (
-    <div onClick={onClick} className="flex items-center justify-between p-4 bg-white/5 rounded-2xl border border-white/5 hover:bg-white/10 hover:border-white/20 transition-all cursor-pointer group">
+    <div 
+      onClick={onClick} 
+      className="flex items-center justify-between p-4 bg-white/5 hover:bg-white/10 dark:bg-white/5 dark:hover:bg-white/10 rounded-2xl border border-white/10 dark:border-white/10 transition-all cursor-pointer group"
+    >
       <div className="flex items-center gap-4 min-w-0">
-        <div className={`w-2 h-2 rounded-full shrink-0${urgent ? "bg-danger animate-pulse" : "bg-white/20"}`}></div>
+        <div className={`w-2 h-2 rounded-full shrink-0 ${urgent ? "bg-white animate-pulse" : "bg-white/30"}`}></div>
         
         <div className="min-w-0">
           <h4 className="text-sm font-black text-[#FFFFFF] group-hover:text-[#FFFFFF] transition-colors truncate">{title}</h4>
@@ -306,7 +297,7 @@ function ActionRow({ category, title, desc, urgent = false, onClick }: { categor
         </div>
       </div>
       
-      <span className={`text-[8px] font-black uppercase tracking-widest px-2.5 py-1.5 rounded-md border shrink-0 ml-3 flex items-center gap-1.5${badgeColors}`}>
+      <span className="text-[8px] font-black uppercase tracking-widest px-2.5 py-1.5 rounded-md border shrink-0 ml-3 flex items-center gap-1.5 bg-white/10 text-[#FFFFFF] border-white/20">
         {getIcon()} {category}
       </span>
     </div>

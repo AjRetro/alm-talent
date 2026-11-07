@@ -282,26 +282,26 @@ export default function AdminTalentsPage() {
         title="Talent Roster"
         breadcrumb="Roster Management"
         badge={
-          <span className="px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7]/60 dark:border-[#27272A]">
+          <span className="px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7] dark:border-[#3F3F46]">
             {dbTalents.length} Profiles
           </span>
         }
-        gradientFrom="from-charcoal"
-        gradientTo="to-charcoal"
+        gradientFrom="from-[#18181B]"
+        gradientTo="to-[#27272A]"
         shadowColor="shadow-black/5"
         actionButtons={
           <div className="flex flex-wrap items-center gap-2.5 w-full sm:w-auto">
             <button
               onClick={handleExportTalents}
-              className="flex-1 sm:flex-none min-h-[44px] px-4 py-3 rounded-xl bg-white dark:bg-midnight/60 border border-black/10 dark:border-white/10 text-midnight dark:text-white text-[10px] font-black uppercase tracking-widest hover:bg-black/5 dark:hover:bg-white/5 transition-all flex items-center justify-center gap-2 shadow-sm"
+              className="flex-1 sm:flex-none min-h-[44px] px-4 py-3 rounded-xl bg-white dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] text-[#18181B] dark:text-[#FAFAFA] text-[10px] font-black uppercase tracking-widest hover:bg-[#F4F4F5] dark:hover:bg-[#3F3F46] transition-all flex items-center justify-center gap-2 shadow-sm"
               title="Export Talents to CSV"
             >
-              <Download className="w-4 h-4 text-brand" />
+              <Download className="w-4 h-4 text-[#18181B] dark:text-[#FAFAFA]" />
               <span>Export CSV</span>
             </button>
             <button 
               onClick={handleOpenProvisioning}
-              className="flex-1 sm:flex-none min-h-[44px] bg-brand hover:bg-[#18181B] text-white px-5 py-3 rounded-xl text-[10px] font-black uppercase tracking-widest hover:scale-[1.02] active:scale-[0.98] transition-all shadow-lg shadow-black/10 flex items-center justify-center gap-2"
+              className="flex-1 sm:flex-none min-h-[44px] bg-[#18181B] hover:bg-[#27272A] text-white dark:bg-[#FAFAFA] dark:text-[#18181B] dark:hover:bg-white/90 px-5 py-3 rounded-xl text-[10px] font-black uppercase tracking-widest hover:scale-[1.02] active:scale-[0.98] transition-all shadow-lg shadow-black/10 flex items-center justify-center gap-2"
             >
               <UserPlus className="w-4 h-4" /> Provision
             </button>
@@ -335,10 +335,10 @@ export default function AdminTalentsPage() {
       {/* =========================================
           TALENT LISTINGS (DESKTOP TABLE & MOBILE CARD STACK)
           ========================================= */}
-      <motion.div variants={item} className="bg-white/95 dark:bg-midnight/60 backdrop-blur-xl rounded-[1.5rem] sm:rounded-[2rem] border border-black/10 dark:border-white/5 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none overflow-hidden relative min-h-[400px]">
+      <motion.div variants={item} className="bg-white dark:bg-[#18181B] rounded-[1.5rem] sm:rounded-[2rem] border border-[#E4E4E7] dark:border-[#27272A] shadow-sm overflow-hidden relative min-h-[400px]">
         {isLoading && (
-          <div className="absolute inset-0 bg-white/60 dark:bg-midnight/80 backdrop-blur-sm z-20 flex items-center justify-center rounded-[1.5rem] sm:rounded-[2rem]">
-            <Loader2 className="w-8 h-8 text-brand animate-spin" />
+          <div className="absolute inset-0 bg-white/60 dark:bg-[#18181B]/80 backdrop-blur-sm z-20 flex items-center justify-center rounded-[1.5rem] sm:rounded-[2rem]">
+            <Loader2 className="w-8 h-8 text-[#18181B] dark:text-[#FAFAFA] animate-spin" />
           </div>
         )}
 
@@ -347,57 +347,57 @@ export default function AdminTalentsPage() {
           {paginatedTalents.map((talent) => (
             <div 
               key={talent.id} 
-              className="bg-black/[0.02] dark:bg-white/[0.03] border border-black/10 dark:border-white/5 rounded-2xl p-4 flex flex-col gap-3.5 shadow-sm"
+              className="bg-[#FAFAFA] dark:bg-[#27272A]/40 border border-[#E4E4E7] dark:border-[#27272A] rounded-2xl p-4 flex flex-col gap-3.5 shadow-sm"
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-center gap-3 min-w-0">
-                  <div className="w-12 h-12 rounded-full overflow-hidden border border-chrome relative shrink-0 shadow-sm">
+                  <div className="w-12 h-12 rounded-full overflow-hidden border border-[#E4E4E7] dark:border-[#3F3F46] relative shrink-0 shadow-sm">
                     <Image src={talent.image} alt={talent.name} fill className="object-cover" />
                   </div>
                   <div className="min-w-0">
-                    <p className="text-sm font-black text-midnight dark:text-white truncate">{talent.name}</p>
-                    <p className="text-[10px] font-bold text-brand uppercase tracking-widest mt-0.5 truncate">{talent.role}</p>
-                    <p className="text-[10px] text-carbon/60 dark:text-white/50 truncate">{talent.email}</p>
+                    <p className="text-sm font-black text-[#18181B] dark:text-[#FAFAFA] truncate">{talent.name}</p>
+                    <p className="text-[10px] font-bold text-[#71717A] dark:text-[#A1A1AA] uppercase tracking-widest mt-0.5 truncate">{talent.role}</p>
+                    <p className="text-[10px] text-[#71717A] dark:text-[#A1A1AA] truncate">{talent.email}</p>
                   </div>
                 </div>
                 <StatusBadge status={talent.status} />
               </div>
 
-              <div className="flex items-center justify-between pt-2 border-t border-black/5 dark:border-white/5">
+              <div className="flex items-center justify-between pt-2 border-t border-[#E4E4E7] dark:border-[#27272A]">
                 <div>
-                  <span className="text-[9px] font-black uppercase tracking-widest text-carbon/50 block">Rate</span>
-                  <p className="text-xs font-black text-midnight dark:text-white">₱{Number(talent.rate).toLocaleString()}<span className="text-[9px] text-carbon/60 font-bold uppercase">/day</span></p>
+                  <span className="text-[9px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] block">Rate</span>
+                  <p className="text-xs font-black text-[#18181B] dark:text-[#FAFAFA]">₱{Number(talent.rate).toLocaleString()}<span className="text-[9px] text-[#71717A] dark:text-[#A1A1AA] font-bold uppercase">/day</span></p>
                 </div>
                 <div>
-                  <span className="text-[9px] font-black uppercase tracking-widest text-carbon/50 block text-right">Rating</span>
+                  <span className="text-[9px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] block text-right">Rating</span>
                   {talent.rating > 0 ? (
-                    <div className="flex items-center gap-1 bg-brand-tint text-brand px-2 py-0.5 rounded-lg border border-brand-border mt-0.5">
+                    <div className="flex items-center gap-1 bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] px-2 py-0.5 rounded-lg border border-[#E4E4E7] dark:border-[#3F3F46] mt-0.5">
                       <Star className="w-3 h-3 fill-current" />
                       <span className="text-[11px] font-black">{talent.rating}</span>
                     </div>
                   ) : (
-                    <span className="text-[9px] font-bold text-carbon/50 uppercase tracking-widest">No Reviews</span>
+                    <span className="text-[9px] font-bold text-[#71717A] dark:text-[#A1A1AA] uppercase tracking-widest">No Reviews</span>
                   )}
                 </div>
               </div>
 
               {/* Action Buttons for Mobile */}
-              <div className="grid grid-cols-3 gap-2 pt-2 border-t border-black/5 dark:border-white/5">
+              <div className="grid grid-cols-3 gap-2 pt-2 border-t border-[#E4E4E7] dark:border-[#27272A]">
                 <button 
                   onClick={() => handleOpenEdit(talent)} 
-                  className="min-h-[44px] py-2.5 px-2.5 rounded-xl bg-surface text-charcoal border border-border text-[9px] font-black uppercase tracking-wider flex items-center justify-center gap-1.5 active:scale-95 transition-all shadow-sm"
+                  className="min-h-[44px] py-2.5 px-2.5 rounded-xl bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7] dark:border-[#3F3F46] hover:bg-[#E4E4E7] dark:hover:bg-[#3F3F46] text-[9px] font-black uppercase tracking-wider flex items-center justify-center gap-1.5 active:scale-95 transition-all shadow-sm"
                 >
                   <Pencil className="w-3.5 h-3.5" /> Edit
                 </button>
                 <button 
                   onClick={() => handleToggleSuspend(talent)} 
-                  className="min-h-[44px] py-2.5 px-2.5 rounded-xl bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7]/60 dark:border-[#27272A] text-[9px] font-black uppercase tracking-wider flex items-center justify-center gap-1.5 active:scale-95 transition-all shadow-sm"
+                  className="min-h-[44px] py-2.5 px-2.5 rounded-xl bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7] dark:border-[#3F3F46] hover:bg-[#E4E4E7] dark:hover:bg-[#3F3F46] text-[9px] font-black uppercase tracking-wider flex items-center justify-center gap-1.5 active:scale-95 transition-all shadow-sm"
                 >
                   <Ban className="w-3.5 h-3.5" /> {talent.status === 'Active' ? "Suspend" : "Activate"}
                 </button>
                 <button 
                   onClick={() => handleDelete(talent)} 
-                  className="min-h-[44px] py-2.5 px-2.5 rounded-xl bg-danger-tint text-danger border border-danger-border text-[9px] font-black uppercase tracking-wider flex items-center justify-center gap-1.5 active:scale-95 transition-all shadow-sm"
+                  className="min-h-[44px] py-2.5 px-2.5 rounded-xl bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7] dark:border-[#3F3F46] hover:bg-[#18181B] hover:text-white dark:hover:bg-white dark:hover:text-[#18181B] text-[9px] font-black uppercase tracking-wider flex items-center justify-center gap-1.5 active:scale-95 transition-all shadow-sm"
                 >
                   <Trash2 className="w-3.5 h-3.5" /> Delete
                 </button>
@@ -409,40 +409,40 @@ export default function AdminTalentsPage() {
         {/* --- DESKTOP TABLE (>= md) --- */}
         <div className="hidden md:block overflow-x-auto custom-scrollbar">
           <table className="w-full text-left border-collapse table-fixed min-w-[800px]">
-            <thead className="bg-black/[0.02] backdrop-blur-md">
-              <tr className="border-b border-black/10 dark:border-white/5">
-                <th className="px-8 py-5 text-[10px] font-black uppercase tracking-widest text-carbon dark:text-white/60 w-2/5">Talent Profile</th>
-                <th className="px-6 py-5 text-[10px] font-black uppercase tracking-widest text-carbon dark:text-white/60 w-1/5">Base Rate</th>
-                <th className="px-6 py-5 text-[10px] font-black uppercase tracking-widest text-carbon dark:text-white/60 w-1/5">Rating</th>
-                <th className="px-6 py-5 text-[10px] font-black uppercase tracking-widest text-carbon dark:text-white/60 w-1/5">Status</th>
-                <th className="px-8 py-5 text-[10px] font-black uppercase tracking-widest text-carbon dark:text-white/60 text-right w-[140px]">Manage</th>
+            <thead className="bg-[#F4F4F5] dark:bg-[#27272A] border-b border-[#E4E4E7] dark:border-[#3F3F46] sticky top-0 z-10">
+              <tr>
+                <th className="px-8 py-5 text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] w-2/5">Talent Profile</th>
+                <th className="px-6 py-5 text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] w-1/5">Base Rate</th>
+                <th className="px-6 py-5 text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] w-1/5">Rating</th>
+                <th className="px-6 py-5 text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] w-1/5">Status</th>
+                <th className="px-8 py-5 text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] text-right w-[140px]">Manage</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-black/5 dark:divide-white/5">
+            <tbody className="divide-y divide-[#E4E4E7] dark:divide-[#27272A]">
               {paginatedTalents.map((talent) => (
-                <tr key={talent.id} className="hover:bg-black/[0.02] dark:hover:bg-white/[0.02] transition-colors group">
+                <tr key={talent.id} className="hover:bg-[#F4F4F5] dark:hover:bg-[#27272A]/50 transition-colors group">
                   <td className="px-8 py-4 overflow-hidden">
                     <div className="flex items-center gap-4">
-                      <div className="w-10 h-10 rounded-full overflow-hidden border border-chrome relative shrink-0 shadow-sm dark:shadow-none">
+                      <div className="w-10 h-10 rounded-full overflow-hidden border border-[#E4E4E7] dark:border-[#3F3F46] relative shrink-0 shadow-sm dark:shadow-none">
                         <Image src={talent.image} alt={talent.name} fill className="object-cover" />
                       </div>
                       <div className="min-w-0 flex-1">
-                        <p className="text-sm font-black text-midnight dark:text-white group-hover:text-[#18181B] dark:group-hover:text-[#FFFFFF] transition-colors truncate">{talent.name}</p>
-                        <p className="text-[10px] font-bold text-carbon dark:text-white/60 uppercase tracking-widest mt-0.5 truncate">{talent.email} • {talent.role}</p>
+                        <p className="text-sm font-black text-[#18181B] dark:text-[#FAFAFA] group-hover:text-[#18181B] dark:group-hover:text-[#FFFFFF] transition-colors truncate">{talent.name}</p>
+                        <p className="text-[10px] font-bold text-[#71717A] dark:text-[#A1A1AA] uppercase tracking-widest mt-0.5 truncate">{talent.email} • {talent.role}</p>
                       </div>
                     </div>
                   </td>
                   <td className="px-6 py-4">
-                    <p className="text-sm font-black text-midnight dark:text-white truncate">₱{Number(talent.rate).toLocaleString()}<span className="text-[10px] text-carbon dark:text-white/60 font-bold uppercase tracking-widest">/day</span></p>
+                    <p className="text-sm font-black text-[#18181B] dark:text-[#FAFAFA] truncate">₱{Number(talent.rate).toLocaleString()}<span className="text-[10px] text-[#71717A] dark:text-[#A1A1AA] font-bold uppercase tracking-widest">/day</span></p>
                   </td>
                   <td className="px-6 py-4">
                     {talent.rating > 0 ? (
-                      <div className="flex items-center gap-1.5 bg-brand-tint text-brand px-2.5 py-1.5 rounded-lg w-max border border-brand-border shadow-sm dark:shadow-none">
+                      <div className="flex items-center gap-1.5 bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] px-2.5 py-1.5 rounded-lg w-max border border-[#E4E4E7] dark:border-[#3F3F46] shadow-sm dark:shadow-none">
                         <Star className="w-3.5 h-3.5 fill-current" />
                         <span className="text-xs font-black">{talent.rating}</span>
                       </div>
                     ) : (
-                      <span className="text-[10px] font-bold text-carbon dark:text-white/60 uppercase tracking-widest truncate">No Reviews</span>
+                      <span className="text-[10px] font-bold text-[#71717A] dark:text-[#A1A1AA] uppercase tracking-widest truncate">No Reviews</span>
                     )}
                   </td>
                   <td className="px-6 py-4">
@@ -452,13 +452,13 @@ export default function AdminTalentsPage() {
                   {/* HOVER ACTIONS */}
                   <td className="px-8 py-4">
                     <div className="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                      <button onClick={() => handleOpenEdit(talent)} className="w-8 h-8 rounded-lg bg-surface border border-border text-charcoal flex items-center justify-center hover:bg-[#F4F4F5] transition-all shadow-sm dark:shadow-none" title="Edit Profile">
+                      <button onClick={() => handleOpenEdit(talent)} className="w-8 h-8 rounded-lg bg-[#F4F4F5] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] text-[#18181B] dark:text-[#FAFAFA] flex items-center justify-center hover:bg-[#E4E4E7] dark:hover:bg-[#3F3F46] transition-all shadow-sm dark:shadow-none" title="Edit Profile">
                         <Pencil className="w-3.5 h-3.5" />
                       </button>
-                      <button onClick={() => handleToggleSuspend(talent)} className="w-8 h-8 rounded-lg bg-surface border border-border text-brand flex items-center justify-center hover:bg-[#F4F4F5] hover:border-[#E4E4E7] transition-all shadow-sm dark:shadow-none" title={talent.status === 'Active' ? "Suspend Account" : "Reactivate"}>
+                      <button onClick={() => handleToggleSuspend(talent)} className="w-8 h-8 rounded-lg bg-[#F4F4F5] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] text-[#18181B] dark:text-[#FAFAFA] flex items-center justify-center hover:bg-[#E4E4E7] dark:hover:bg-[#3F3F46] transition-all shadow-sm dark:shadow-none" title={talent.status === 'Active' ? "Suspend Account" : "Reactivate"}>
                         <Ban className="w-3.5 h-3.5" />
                       </button>
-                      <button onClick={() => handleDelete(talent)} className="w-8 h-8 rounded-lg bg-surface border border-border text-danger flex items-center justify-center hover:bg-danger-tint hover:border-danger-border transition-all shadow-sm dark:shadow-none" title="Delete Account">
+                      <button onClick={() => handleDelete(talent)} className="w-8 h-8 rounded-lg bg-[#F4F4F5] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] text-[#18181B] dark:text-[#FAFAFA] flex items-center justify-center hover:bg-[#18181B] hover:text-white dark:hover:bg-white dark:hover:text-[#18181B] transition-all shadow-sm dark:shadow-none" title="Delete Account">
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
                     </div>
@@ -481,11 +481,11 @@ export default function AdminTalentsPage() {
 
         {!isLoading && filteredTalents.length === 0 && (
           <div className="p-12 text-center">
-            <div className="w-16 h-16 bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/5 rounded-full flex items-center justify-center mx-auto mb-4">
-              <Users className="w-6 h-6 text-carbon dark:text-white/60" />
+            <div className="w-16 h-16 bg-[#F4F4F5] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] rounded-full flex items-center justify-center mx-auto mb-4">
+              <Users className="w-6 h-6 text-[#71717A] dark:text-[#A1A1AA]" />
             </div>
-            <p className="text-sm font-black text-midnight dark:text-white">No Talents Found</p>
-            <p className="text-[10px] font-bold text-carbon dark:text-white/60 mt-1 uppercase tracking-widest">Adjust filters or provision a new account</p>
+            <p className="text-sm font-black text-[#18181B] dark:text-[#FAFAFA]">No Talents Found</p>
+            <p className="text-[10px] font-bold text-[#71717A] dark:text-[#A1A1AA] mt-1 uppercase tracking-widest">Adjust filters or provision a new account</p>
           </div>
         )}
       </motion.div>
@@ -499,25 +499,25 @@ export default function AdminTalentsPage() {
             <motion.div 
               initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
               onClick={() => setIsProvisioning(false)}
-              className="fixed inset-0 bg-midnight/60 backdrop-blur-md z-50 rounded-3xl"
+              className="fixed inset-0 bg-[#18181B]/60 backdrop-blur-md z-50 rounded-3xl"
             />
             <motion.div 
               initial={{ x: "100%", opacity: 0 }} animate={{ x: 0, opacity: 1 }} exit={{ x: "100%", opacity: 0 }}
               transition={{ type: "spring", damping: 25, stiffness: 200 }}
-              className="fixed inset-y-0 right-0 sm:top-4 sm:bottom-4 sm:right-4 w-full sm:max-w-md bg-white dark:bg-midnight rounded-none sm:rounded-[1.5rem] sm:rounded-[2rem] shadow-[0_20px_60px_-15px_rgba(0,0,0,0.3)] z-50 flex flex-col border border-black/10 dark:border-white/5 overflow-hidden transform-gpu will-change-transform"
+              className="fixed inset-y-0 right-0 sm:top-4 sm:bottom-4 sm:right-4 w-full sm:max-w-md bg-white dark:bg-[#18181B] rounded-none sm:rounded-[1.5rem] sm:rounded-[2rem] shadow-[0_20px_60px_-15px_rgba(0,0,0,0.3)] z-50 flex flex-col border border-[#E4E4E7] dark:border-[#27272A] overflow-hidden transform-gpu will-change-transform"
             >
-              <div className="p-8 bg-gradient-to-br from-black/[0.02] to-white border-b border-black/10 dark:border-white/5 flex justify-between items-start shrink-0">
+              <div className="p-8 bg-[#FAFAFA] dark:bg-[#18181B] border-b border-[#E4E4E7] dark:border-[#27272A] flex justify-between items-start shrink-0">
                 <div>
-                  <span className={`${editingId ? 'bg-[#F4F4F5] text-charcoal border-border' : 'bg-danger-tint text-danger border-danger-border'}px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest mb-3 inline-flex items-center gap-1.5 shadow-sm dark:shadow-none border`}>
+                  <span className="px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest mb-3 inline-flex items-center gap-1.5 shadow-sm dark:shadow-none border bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border-[#E4E4E7] dark:border-[#3F3F46]">
                     {editingId ? <Pencil className="w-3 h-3" /> : <Sparkles className="w-3 h-3" />}
                     {editingId ? "Edit Roster" : "System Access"}
                   </span>
-                  <h2 className="text-2xl font-black text-midnight dark:text-white tracking-tight">
+                  <h2 className="text-2xl font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tight">
                     {editingId ? "Edit Talent" : "Provision Talent"}
                   </h2>
                 </div>
-                <button onClick={() => setIsProvisioning(false)} className="w-8 h-8 rounded-full bg-black/5 dark:bg-white/5 flex items-center justify-center hover:bg-black/10 dark:bg-white/10 transition-colors">
-                  <X className="w-4 h-4 text-midnight dark:text-white" />
+                <button onClick={() => setIsProvisioning(false)} className="w-8 h-8 rounded-full bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] flex items-center justify-center hover:bg-[#E4E4E7] dark:hover:bg-[#3F3F46] transition-colors">
+                  <X className="w-4 h-4" />
                 </button>
               </div>
 
@@ -526,42 +526,42 @@ export default function AdminTalentsPage() {
                 {/* Credentials */}
                 <div className="space-y-4">
                   <div>
-                    <label className="text-[9px] font-black uppercase tracking-widest text-carbon dark:text-white/60 block mb-1.5 ml-1">Full Legal Name</label>
+                    <label className="text-[9px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] block mb-1.5 ml-1">Full Legal Name</label>
                     <div className="relative">
-                      <User className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-carbon dark:text-white/60" />
-                      <input name="name" value={formData.name} onChange={handleFormChange} type="text" placeholder="e.g. John Doe" className="w-full bg-black/[0.03] dark:bg-white/[0.05] border border-black/10 dark:border-white/5 rounded-xl py-3.5 pl-11 pr-4 text-sm font-bold text-midnight dark:text-white focus:bg-white dark:focus:bg-midnight/60 focus:border-brand focus:ring-4 focus:ring-brand/10 transition-all outline-none shadow-sm dark:shadow-none" />
+                      <User className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#71717A] dark:text-[#A1A1AA]" />
+                      <input name="name" value={formData.name} onChange={handleFormChange} type="text" placeholder="e.g. John Doe" className="w-full bg-[#F4F4F5] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] rounded-xl py-3.5 pl-11 pr-4 text-sm font-bold text-[#18181B] dark:text-[#FAFAFA] focus:bg-white dark:focus:bg-[#18181B] focus:border-[#18181B] dark:focus:border-[#FAFAFA] transition-all outline-none shadow-sm dark:shadow-none" />
                     </div>
                   </div>
                   <div>
-                    <label className="text-[9px] font-black uppercase tracking-widest text-carbon dark:text-white/60 block mb-1.5 ml-1">Email Address</label>
+                    <label className="text-[9px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] block mb-1.5 ml-1">Email Address</label>
                     <div className="relative">
-                      <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-carbon dark:text-white/60" />
-                      <input name="email" value={formData.email} onChange={handleFormChange} type="email" placeholder="talent@example.com" className="w-full bg-black/[0.03] dark:bg-white/[0.05] border border-black/10 dark:border-white/5 rounded-xl py-3.5 pl-11 pr-4 text-sm font-bold text-midnight dark:text-white focus:bg-white dark:focus:bg-midnight/60 focus:border-brand focus:ring-4 focus:ring-brand/10 transition-all outline-none shadow-sm dark:shadow-none" />
+                      <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#71717A] dark:text-[#A1A1AA]" />
+                      <input name="email" value={formData.email} onChange={handleFormChange} type="email" placeholder="talent@example.com" className="w-full bg-[#F4F4F5] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] rounded-xl py-3.5 pl-11 pr-4 text-sm font-bold text-[#18181B] dark:text-[#FAFAFA] focus:bg-white dark:focus:bg-[#18181B] focus:border-[#18181B] dark:focus:border-[#FAFAFA] transition-all outline-none shadow-sm dark:shadow-none" />
                     </div>
                   </div>
                   <div>
-                    <label className="text-[9px] font-black uppercase tracking-widest text-carbon dark:text-white/60 block mb-1.5 ml-1">{editingId ? "Reset Password (Optional)" : "Temporary Password"}</label>
+                    <label className="text-[9px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] block mb-1.5 ml-1">{editingId ? "Reset Password (Optional)" : "Temporary Password"}</label>
                     <div className="relative">
-                      <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-carbon dark:text-white/60" />
-                      <input name="password" value={formData.password} onChange={handleFormChange} type="password" placeholder={editingId ? "Leave blank to keep current" : "••••••••"} className="w-full bg-black/[0.03] dark:bg-white/[0.05] border border-black/10 dark:border-white/5 rounded-xl py-3.5 pl-11 pr-4 text-sm font-bold text-midnight dark:text-white focus:bg-white dark:focus:bg-midnight/60 focus:border-brand focus:ring-4 focus:ring-brand/10 transition-all outline-none shadow-sm dark:shadow-none" />
+                      <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#71717A] dark:text-[#A1A1AA]" />
+                      <input name="password" value={formData.password} onChange={handleFormChange} type="password" placeholder={editingId ? "Leave blank to keep current" : "••••••••"} className="w-full bg-[#F4F4F5] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] rounded-xl py-3.5 pl-11 pr-4 text-sm font-bold text-[#18181B] dark:text-[#FAFAFA] focus:bg-white dark:focus:bg-[#18181B] focus:border-[#18181B] dark:focus:border-[#FAFAFA] transition-all outline-none shadow-sm dark:shadow-none" />
                     </div>
-                    {!editingId && <p className="text-[9px] font-bold text-carbon/60 mt-1.5 ml-1 leading-relaxed">They will be forced to change this upon first login.</p>}
+                    {!editingId && <p className="text-[9px] font-bold text-[#71717A] dark:text-[#A1A1AA] mt-1.5 ml-1 leading-relaxed">They will be forced to change this upon first login.</p>}
                   </div>
                 </div>
 
-                <div className="h-px bg-black/10 dark:bg-white/10 w-full"></div>
+                <div className="h-px bg-[#E4E4E7] dark:bg-[#27272A] w-full"></div>
 
                 {/* Talent Profile Data */}
                 <div className="space-y-4">
                   <div>
-                    <label className="text-[9px] font-black uppercase tracking-widest text-carbon dark:text-white/60 block mb-1.5 ml-1">Primary Role (Tag)</label>
+                    <label className="text-[9px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] block mb-1.5 ml-1">Primary Role (Tag)</label>
                     <div className="relative">
-                      <Tag className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-carbon dark:text-white/60" />
+                      <Tag className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#71717A] dark:text-[#A1A1AA]" />
                       <input 
                         name="role" value={formData.role} onChange={handleFormChange}
                         list="role-options" 
                         placeholder="Select or type custom role..." 
-                        className="w-full bg-black/[0.03] dark:bg-white/[0.05] border border-black/10 dark:border-white/5 rounded-xl py-3.5 pl-11 pr-4 text-sm font-bold text-midnight dark:text-white focus:bg-white dark:focus:bg-midnight/60 focus:border-brand focus:ring-4 focus:ring-brand/10 transition-all outline-none shadow-sm dark:shadow-none" 
+                        className="w-full bg-[#F4F4F5] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] rounded-xl py-3.5 pl-11 pr-4 text-sm font-bold text-[#18181B] dark:text-[#FAFAFA] focus:bg-white dark:focus:bg-[#18181B] focus:border-[#18181B] dark:focus:border-[#FAFAFA] transition-all outline-none shadow-sm dark:shadow-none" 
                       />
                       <datalist id="role-options">
                         <option value="Singer" />
@@ -575,11 +575,11 @@ export default function AdminTalentsPage() {
                   </div>
                   
                   <div>
-                    <label className="text-[9px] font-black uppercase tracking-widest text-carbon dark:text-white/60 block mb-1.5 ml-1">Base Rate (Daily)</label>
+                    <label className="text-[9px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] block mb-1.5 ml-1">Base Rate (Daily)</label>
                     <div className="relative">
-                      <DollarSign className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-carbon dark:text-white/60" />
-                      <input name="rate" value={formData.rate} onChange={handleFormChange} type="number" placeholder="45000" className="w-full bg-black/[0.03] dark:bg-white/[0.05] border border-black/10 dark:border-white/5 rounded-xl py-3.5 pl-11 pr-12 text-sm font-bold text-midnight dark:text-white focus:bg-white dark:focus:bg-midnight/60 focus:border-brand focus:ring-4 focus:ring-brand/10 transition-all outline-none shadow-sm dark:shadow-none" />
-                      <span className="absolute right-4 top-1/2 -translate-y-1/2 text-[10px] font-black text-carbon dark:text-white/60 uppercase tracking-widest">PHP</span>
+                      <DollarSign className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#71717A] dark:text-[#A1A1AA]" />
+                      <input name="rate" value={formData.rate} onChange={handleFormChange} type="number" placeholder="45000" className="w-full bg-[#F4F4F5] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] rounded-xl py-3.5 pl-11 pr-12 text-sm font-bold text-[#18181B] dark:text-[#FAFAFA] focus:bg-white dark:focus:bg-[#18181B] focus:border-[#18181B] dark:focus:border-[#FAFAFA] transition-all outline-none shadow-sm dark:shadow-none" />
+                      <span className="absolute right-4 top-1/2 -translate-y-1/2 text-[10px] font-black text-[#71717A] dark:text-[#A1A1AA] uppercase tracking-widest">PHP</span>
                     </div>
                   </div>
                 </div>
@@ -587,11 +587,11 @@ export default function AdminTalentsPage() {
               </div>
 
               {/* Action Footer */}
-              <div className="p-6 bg-white dark:bg-midnight/40 border-t border-black/10 dark:border-white/5 shrink-0">
+              <div className="p-6 bg-[#FAFAFA] dark:bg-[#18181B] border-t border-[#E4E4E7] dark:border-[#27272A] shrink-0">
                 <button 
                   onClick={submitProvisioning}
                   disabled={isSubmitting}
-                  className="w-full bg-midnight text-white py-4 rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-carbon hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-2 shadow-xl shadow-midnight/20 disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="w-full bg-[#18181B] text-white dark:bg-[#FAFAFA] dark:text-[#18181B] py-4 rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-[#27272A] dark:hover:bg-white/90 hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-2 shadow-xl shadow-black/10 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {isSubmitting ? <Loader2 className="w-4 h-4 animate-spin" /> : editingId ? <>Save Changes <Pencil className="w-4 h-4" /></> : <>Create & Dispatch Invite <UserPlus className="w-4 h-4" /></>}
                 </button>
@@ -619,13 +619,13 @@ export default function AdminTalentsPage() {
 function StatusBadge({ status }: { status: TalentData["status"] }) {
   if (status === "Active") {
     return (
-      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7]/60 dark:border-[#27272A] text-[9px] font-black uppercase tracking-widest shadow-sm dark:shadow-none whitespace-nowrap">
-        <CheckCircle2 className="w-3 h-3" /> Active
+      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7] dark:border-[#3F3F46] text-[9px] font-black uppercase tracking-widest shadow-sm dark:shadow-none whitespace-nowrap">
+        <CheckCircle2 className="w-3 h-3 text-[#18181B] dark:text-[#FAFAFA]" /> Active
       </span>
     );
   }
   return (
-    <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-danger-tint text-danger border border-danger-border text-[9px] font-black uppercase tracking-widest shadow-sm dark:shadow-none whitespace-nowrap">
+    <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#18181B] text-white dark:bg-white dark:text-[#18181B] border border-[#18181B] dark:border-[#FAFAFA] text-[9px] font-black uppercase tracking-widest shadow-sm dark:shadow-none whitespace-nowrap">
       <Ban className="w-3 h-3" /> Suspended
     </span>
   );

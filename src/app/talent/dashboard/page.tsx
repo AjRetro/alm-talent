@@ -29,24 +29,24 @@ const item: Variants = {
 // Explicit Tailwind color map so dynamic classes always render properly
 const COLOR_STYLES: Record<string, { orb: string; iconBg: string; pill: string }> = {
   blue: {
-    orb: "bg-charcoal",
-    iconBg: "bg-[#F4F4F5] text-charcoal border-border dark:bg-charcoal/10 text-charcoal border-border",
-    pill: "text-charcoal bg-[#F4F4F5] border-border text-charcoal dark:bg-charcoal/10 border-border"
+    orb: "bg-white/5",
+    iconBg: "bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border-[#E4E4E7] dark:border-[#3F3F46]",
+    pill: "text-[#18181B] dark:text-[#FAFAFA] bg-[#F4F4F5] dark:bg-[#27272A] border-[#E4E4E7] dark:border-[#3F3F46]"
   },
   emerald: {
-    orb: "bg-brand",
-    iconBg: "bg-brand-tint text-brand border-brand-border dark:bg-brand/10 text-brand border-brand-border",
-    pill: "text-brand bg-brand-tint border-brand-border text-brand dark:bg-brand/10 border-brand-border"
+    orb: "bg-white/5",
+    iconBg: "bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border-[#E4E4E7] dark:border-[#3F3F46]",
+    pill: "text-[#18181B] dark:text-[#FAFAFA] bg-[#F4F4F5] dark:bg-[#27272A] border-[#E4E4E7] dark:border-[#3F3F46]"
   },
   rose: {
-    orb: "bg-danger",
-    iconBg: "bg-danger-tint text-danger border-danger-border dark:bg-danger/10 text-danger border-danger-border",
-    pill: "text-danger bg-danger-tint border-danger-border text-danger dark:bg-danger/10 border-danger-border"
+    orb: "bg-white/5",
+    iconBg: "bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border-[#E4E4E7] dark:border-[#3F3F46]",
+    pill: "text-[#18181B] dark:text-[#FAFAFA] bg-[#F4F4F5] dark:bg-[#27272A] border-[#E4E4E7] dark:border-[#3F3F46]"
   },
   amber: {
-    orb: "bg-brand",
-    iconBg: "bg-brand-tint text-brand border-brand-border dark:bg-brand/10 text-brand border-brand-border",
-    pill: "text-brand bg-brand-tint border-brand-border text-brand dark:bg-brand/10 border-brand-border"
+    orb: "bg-white/5",
+    iconBg: "bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border-[#E4E4E7] dark:border-[#3F3F46]",
+    pill: "text-[#18181B] dark:text-[#FAFAFA] bg-[#F4F4F5] dark:bg-[#27272A] border-[#E4E4E7] dark:border-[#3F3F46]"
   }
 };
 
@@ -144,23 +144,23 @@ export default function TalentDashboard() {
     <motion.div variants={container} initial="hidden" animate="show" className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 relative pb-10">
       
       {isLoading && (
-        <div className="absolute inset-0 z-50 flex items-center justify-center bg-white/50 dark:bg-midnight/50 backdrop-blur-sm rounded-[2.5rem] min-h-[500px]">
-          <Loader2 className="w-8 h-8 text-brand animate-spin" />
+        <div className="absolute inset-0 z-50 flex items-center justify-center bg-white/80 dark:bg-[#09090B]/80 backdrop-blur-sm rounded-[2.5rem] min-h-[500px]">
+          <Loader2 className="w-8 h-8 text-[#18181B] dark:text-[#FAFAFA] animate-spin" />
         </div>
       )}
 
       {fetchError && (
-        <div className="col-span-full p-4 sm:p-5 rounded-2xl bg-danger-tint border border-danger-border flex flex-col sm:flex-row items-center justify-between gap-4 text-danger">
+        <div className="col-span-full p-4 sm:p-5 rounded-2xl bg-[#F4F4F5] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] flex flex-col sm:flex-row items-center justify-between gap-4 text-[#18181B] dark:text-[#FAFAFA]">
           <div className="flex items-center gap-3">
             <AlertCircle className="w-5 h-5 shrink-0" />
             <div>
               <p className="text-xs sm:text-sm font-bold">Failed to load talent metrics & activities.</p>
-              <p className="text-[10px] text-danger/80">Could not connect to talent records.</p>
+              <p className="text-[10px] text-[#71717A] dark:text-[#A1A1AA]">Could not connect to talent records.</p>
             </div>
           </div>
           <button
             onClick={() => loadDashboard()}
-            className="w-full sm:w-auto px-4 py-2 rounded-xl bg-danger text-white font-black uppercase text-[10px] tracking-wider hover:bg-danger/90 transition-all cursor-pointer"
+            className="w-full sm:w-auto px-4 py-2 rounded-xl bg-[#18181B] dark:bg-[#FAFAFA] text-white dark:text-[#18181B] font-black uppercase text-[10px] tracking-wider hover:bg-[#27272A] dark:hover:bg-white transition-all cursor-pointer"
           >
             Retry Connection
           </button>
@@ -174,23 +174,23 @@ export default function TalentDashboard() {
         const style = COLOR_STYLES[stat.color];
         return (
           <Link key={stat.id} href={stat.href} className="block">
-            <motion.div variants={item} className="h-full bg-white/90 dark:bg-midnight/90 backdrop-blur-xl p-6 rounded-[2rem] border border-black/10 dark:border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none flex flex-col justify-between group hover:-translate-y-1 hover:border-brand-border transition-all cursor-pointer relative overflow-hidden">
+            <motion.div variants={item} className="h-full bg-white dark:bg-[#18181B] p-6 rounded-[2rem] border border-[#E4E4E7] dark:border-[#27272A] shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex flex-col justify-between group hover:-translate-y-1 hover:border-[#A1A1AA] dark:hover:border-[#3F3F46] transition-all cursor-pointer relative overflow-hidden">
               
               {/* Soft Glowing Hover Orb */}
-              <div className={`absolute -right-10 -top-10 w-32 h-32 rounded-full blur-3xl opacity-0 group-hover:opacity-15 transition-opacity duration-500${style.orb}`} />
+              <div className={`absolute -right-10 -top-10 w-32 h-32 rounded-full blur-3xl opacity-0 group-hover:opacity-15 transition-opacity duration-500 ${style.orb}`} />
 
               <div className="flex justify-between items-start mb-6 relative z-10">
-                <div className={`w-12 h-12 rounded-[1.2rem] flex items-center justify-center border group-hover:scale-110 transition-transform shadow-sm${style.iconBg}`}>
+                <div className={`w-12 h-12 rounded-[1.2rem] flex items-center justify-center border group-hover:scale-110 transition-transform shadow-sm ${style.iconBg}`}>
                   <stat.icon className="w-5 h-5" />
                 </div>
-                <span className={`flex items-center gap-1.5 text-[9px] font-black uppercase tracking-widest px-3 py-1.5 rounded-full border shadow-sm${style.pill}`}>
+                <span className={`flex items-center gap-1.5 text-[9px] font-black uppercase tracking-widest px-3 py-1.5 rounded-full border shadow-sm ${style.pill}`}>
                   {stat.label}
                 </span>
               </div>
               
               <div className="relative z-10">
-                <h3 className="text-3xl font-black text-midnight dark:text-white tracking-tighter mt-1 truncate">{stat.value}</h3>
-                <p className="text-[10px] font-bold text-carbon/80 dark:text-white/50 uppercase tracking-widest mt-1.5 truncate">{stat.subtext}</p>
+                <h3 className="text-3xl font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tighter mt-1 truncate">{stat.value}</h3>
+                <p className="text-[10px] font-bold text-[#71717A] dark:text-[#A1A1AA] uppercase tracking-widest mt-1.5 truncate">{stat.subtext}</p>
               </div>
             </motion.div>
           </Link>
@@ -200,23 +200,23 @@ export default function TalentDashboard() {
       {/* =========================================
           ROW 2: NEEDS YOUR ATTENTION (VIP TO-DO LIST)
           ========================================= */}
-      <motion.div variants={item} className="md:col-span-2 xl:col-span-2 bg-midnight text-white p-5 sm:p-8 rounded-2xl sm:rounded-[2.5rem] shadow-[0_20px_40px_rgba(0,0,0,0.2)] relative overflow-hidden flex flex-col border border-white/10 group min-h-[420px]">
+      <motion.div variants={item} className="md:col-span-2 xl:col-span-2 bg-[#18181B] dark:bg-[#18181B] text-white p-5 sm:p-8 rounded-2xl sm:rounded-[2.5rem] shadow-[0_20px_40px_rgba(0,0,0,0.2)] relative overflow-hidden flex flex-col border border-[#27272A] group min-h-[420px]">
         
-        {/* VIP Glowing Gradients */}
-        <div className="absolute inset-0 z-0 opacity-40 group-hover:opacity-60 transition-opacity duration-700 pointer-events-none">
-          <div className="absolute -top-[30%] -right-[10%] w-[80%] h-[80%] bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-brand/20 via-transparent to-transparent blur-3xl rounded-full" />
-          <div className="absolute -bottom-[30%] -left-[10%] w-[80%] h-[80%] bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-brand/10 via-transparent to-transparent blur-3xl rounded-full" />
+        {/* VIP Soft Gradients */}
+        <div className="absolute inset-0 z-0 opacity-20 group-hover:opacity-30 transition-opacity duration-700 pointer-events-none">
+          <div className="absolute -top-[30%] -right-[10%] w-[80%] h-[80%] bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-white/10 via-transparent to-transparent blur-3xl rounded-full" />
+          <div className="absolute -bottom-[30%] -left-[10%] w-[80%] h-[80%] bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-white/5 via-transparent to-transparent blur-3xl rounded-full" />
         </div>
         
         <div className="relative z-10 flex flex-col h-full">
           <div className="flex items-center justify-between mb-2 shrink-0">
             <div className="flex items-center gap-2">
-              <Sparkles className="w-5 h-5 text-[#FFFFFF] fill-white/20" />
-              <h2 className="text-2xl font-black tracking-tight leading-none">Needs Your Attention</h2>
+              <Sparkles className="w-5 h-5 text-white fill-white/20" />
+              <h2 className="text-2xl font-black tracking-tight leading-none text-white">Needs Your Attention</h2>
             </div>
             {tasks.filter((t: any) => t.urgent).length > 0 && (
-              <span className="bg-danger-tint text-danger border border-danger-border px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest flex items-center gap-1.5 shadow-sm">
-                <BellRing className="w-3 h-3" /> {tasks.filter((t: any) => t.urgent).length} Urgent
+              <span className="bg-white/10 text-white border border-white/20 px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest flex items-center gap-1.5 shadow-sm">
+                <BellRing className="w-3 h-3 text-white" /> {tasks.filter((t: any) => t.urgent).length} Urgent
               </span>
             )}
           </div>
@@ -235,7 +235,7 @@ export default function TalentDashboard() {
               ))
             ) : (
               <div className="h-full flex flex-col items-center justify-center text-center opacity-50 py-10">
-                <CheckCircle2 className="w-10 h-10 text-brand mb-3" />
+                <CheckCircle2 className="w-10 h-10 text-white mb-3" />
                 <p className="text-sm font-black text-white">You&apos;re all caught up!</p>
                 <p className="text-[10px] font-medium text-white/70 mt-1 uppercase tracking-widest">No pending deliverables, payouts, or requests.</p>
               </div>
@@ -245,9 +245,9 @@ export default function TalentDashboard() {
           {tasks.length > 0 && (
             <Link 
               href={tasks[0].href}
-              className="relative z-10 mt-6 shrink-0 w-full bg-white dark:bg-[#18181B] text-midnight py-4 rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-brand hover:text-white transition-all flex items-center justify-center gap-2 shadow-xl border border-transparent"
+              className="relative z-10 mt-6 shrink-0 w-full bg-[#FAFAFA] text-[#18181B] py-4 rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-white hover:scale-[1.01] active:scale-[0.99] transition-all flex items-center justify-center gap-2 shadow-xl border border-transparent"
             >
-              Resolve Next Task <ArrowRight className="w-4 h-4" />
+              Resolve Next Task <ArrowRight className="w-4 h-4 text-[#18181B]" />
             </Link>
           )}
         </div>
@@ -256,15 +256,15 @@ export default function TalentDashboard() {
       {/* =========================================
           ROW 2: RECENT UPDATES
           ========================================= */}
-      <motion.div variants={item} className="md:col-span-2 xl:col-span-2 bg-white/90 dark:bg-midnight/90 backdrop-blur-xl p-5 sm:p-8 rounded-2xl sm:rounded-[2.5rem] border border-black/10 dark:border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none flex flex-col min-h-[420px]">
+      <motion.div variants={item} className="md:col-span-2 xl:col-span-2 bg-white dark:bg-[#18181B] p-5 sm:p-8 rounded-2xl sm:rounded-[2.5rem] border border-[#E4E4E7] dark:border-[#27272A] shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex flex-col min-h-[420px]">
         <div className="flex items-center justify-between mb-8 shrink-0">
           <div className="flex items-center gap-2">
-            <BellRing className="w-5 h-5 text-brand" />
-            <h2 className="text-xl font-black tracking-tight text-midnight dark:text-white">Recent Updates</h2>
+            <BellRing className="w-5 h-5 text-[#18181B] dark:text-[#FAFAFA]" />
+            <h2 className="text-xl font-black tracking-tight text-[#18181B] dark:text-[#FAFAFA]">Recent Updates</h2>
           </div>
           <Link 
             href="/talent/wallet" 
-            className="text-[9px] font-black text-carbon dark:text-white/60 bg-black/5 dark:bg-white/5 border border-black/5 dark:border-white/10 px-3 py-1.5 rounded-full uppercase tracking-widest hover:bg-black/10 dark:hover:bg-white/10 hover:text-midnight dark:hover:text-white transition-colors"
+            className="text-[9px] font-black text-[#18181B] dark:text-[#FAFAFA] bg-[#F4F4F5] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] px-3 py-1.5 rounded-full uppercase tracking-widest hover:bg-[#E4E4E7] dark:hover:bg-[#3F3F46] transition-colors"
           >
             View Ledger
           </Link>
@@ -276,27 +276,27 @@ export default function TalentDashboard() {
               <div key={activity.id} className="flex gap-4 relative group">
                 {/* Timeline Connector */}
                 {i !== activities.length - 1 && (
-                  <div className="absolute left-[19px] top-10 bottom-[-24px] w-0.5 bg-black/5 group-hover:bg-black/10 transition-colors"></div>
+                  <div className="absolute left-[19px] top-10 bottom-[-24px] w-0.5 bg-[#E4E4E7] dark:bg-[#27272A] group-hover:bg-[#A1A1AA] dark:group-hover:bg-[#3F3F46] transition-colors"></div>
                 )}
                 
                 {/* Timeline Icon */}
-                <div className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 shadow-sm border relative z-10${
-                  activity.status === "pending" ? "bg-[#F4F4F5] text-[#52525B] border border-[#E4E4E7]/70" :
-                  activity.status === "success" ? "bg-[#F4F4F5] text-[#18181B] border border-[#E4E4E7]/60" :
-                  "bg-[#F4F4F5] text-charcoal border-border"
+                <div className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 shadow-sm border relative z-10 ${
+                  activity.status === "pending" ? "bg-[#F4F4F5] dark:bg-[#27272A] text-[#71717A] dark:text-[#A1A1AA] border-[#E4E4E7] dark:border-[#3F3F46]" :
+                  activity.status === "success" ? "bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border-[#E4E4E7] dark:border-[#3F3F46]" :
+                  "bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border-[#E4E4E7] dark:border-[#3F3F46]"
                 }`}>
                   {activity.type === "money" && <Wallet className="w-4 h-4" />}
                   {activity.type === "gig" && <CalendarRange className="w-4 h-4" />}
                   {activity.type === "message" && <MessageSquare className="w-4 h-4" />}
                   {activity.type === "profile" && <Star className="w-4 h-4 fill-current" />}
                    
-                  {i === 0 && <span className="absolute inset-0 rounded-full border-2 border-brand animate-ping opacity-50"></span>}
+                  {i === 0 && <span className="absolute inset-0 rounded-full border-2 border-[#18181B] dark:border-[#FAFAFA] animate-ping opacity-30"></span>}
                 </div>
                 
                 {/* Timeline Content */}
                 <div className="pt-1.5 flex-1">
-                  <p className="text-sm font-bold text-midnight dark:text-white leading-tight">{activity.text}</p>
-                  <p className="text-[9px] font-black uppercase tracking-widest text-carbon/60 dark:text-white/50 mt-1.5">
+                  <p className="text-sm font-bold text-[#18181B] dark:text-[#FAFAFA] leading-tight">{activity.text}</p>
+                  <p className="text-[9px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] mt-1.5">
                     {formatRelativeTime(activity.timestamp)}
                   </p>
                 </div>
@@ -304,9 +304,9 @@ export default function TalentDashboard() {
             ))
           ) : (
              <div className="h-full flex flex-col items-center justify-center text-center opacity-40 pb-10">
-                <BellRing className="w-8 h-8 text-midnight dark:text-white mb-2 opacity-50" />
-                <p className="text-sm font-black text-midnight dark:text-white">No Recent Updates</p>
-                <p className="text-[10px] font-bold text-carbon dark:text-white/60 uppercase tracking-widest mt-1">
+                <BellRing className="w-8 h-8 text-[#18181B] dark:text-[#FAFAFA] mb-2 opacity-50" />
+                <p className="text-sm font-black text-[#18181B] dark:text-[#FAFAFA]">No Recent Updates</p>
+                <p className="text-[10px] font-bold text-[#71717A] dark:text-[#A1A1AA] uppercase tracking-widest mt-1">
                   Activity from your gigs, wallet, and chats will appear here.
                 </p>
               </div>
@@ -333,28 +333,24 @@ function ActionRow({
   urgent?: boolean;
   href: string;
 }) {
-  const badgeColors = 
-    category === "TO UPLOAD" || category === "REVISION" ? "bg-danger-tint text-danger border-danger-border" :
-    category === "VENUE PICKUP" ? "bg-brand-tint text-brand border-brand-border" :
-    category === "CHAT REQUEST" ? "bg-brand-tint text-brand border-brand-border" :
-    "bg-[#F4F4F5] text-charcoal border-border";
+  const badgeColors = "bg-white/10 text-white border border-white/20";
 
   const getIcon = () => {
-    if (category === "TO UPLOAD") return <UploadCloud className="w-3 h-3" />;
-    if (category === "REVISION") return <AlertCircle className="w-3 h-3" />;
-    if (category === "VENUE PICKUP") return <MapPin className="w-3 h-3" />;
-    if (category === "CHAT REQUEST") return <MessageSquare className="w-3 h-3" />;
-    if (category === "PORTFOLIO") return <UserCircle className="w-3 h-3" />;
+    if (category === "TO UPLOAD") return <UploadCloud className="w-3 h-3 text-white" />;
+    if (category === "REVISION") return <AlertCircle className="w-3 h-3 text-white" />;
+    if (category === "VENUE PICKUP") return <MapPin className="w-3 h-3 text-white" />;
+    if (category === "CHAT REQUEST") return <MessageSquare className="w-3 h-3 text-white" />;
+    if (category === "PORTFOLIO") return <UserCircle className="w-3 h-3 text-white" />;
     return null;
   };
 
   return (
     <Link 
       href={href} 
-      className="flex items-center justify-between p-4 bg-white/5 rounded-2xl border border-white/5 hover:bg-white/10 hover:border-white/20 transition-all cursor-pointer group"
+      className="flex items-center justify-between p-4 bg-white/5 rounded-2xl border border-white/10 hover:bg-white/10 hover:border-white/20 transition-all cursor-pointer group"
     >
       <div className="flex items-center gap-4 min-w-0">
-        <div className={`w-2 h-2 rounded-full shrink-0${urgent ? "bg-danger animate-pulse" : "bg-white/40"}`}></div>
+        <div className={`w-2 h-2 rounded-full shrink-0 ${urgent ? "bg-white animate-pulse" : "bg-white/40"}`}></div>
         
         <div className="min-w-0">
           <h4 className="text-sm font-black text-white group-hover:text-white transition-colors truncate">{title}</h4>
@@ -362,7 +358,7 @@ function ActionRow({
         </div>
       </div>
       
-      <span className={`text-[8px] font-black uppercase tracking-widest px-2.5 py-1.5 rounded-md border shrink-0 ml-3 flex items-center gap-1.5${badgeColors}`}>
+      <span className={`text-[8px] font-black uppercase tracking-widest px-2.5 py-1.5 rounded-md border shrink-0 ml-3 flex items-center gap-1.5 ${badgeColors}`}>
         {getIcon()} {category}
       </span>
     </Link>
