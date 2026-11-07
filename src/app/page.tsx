@@ -1,9 +1,10 @@
 // src/app/page.tsx
 "use client";
 
+import { useEffect } from "react";
+
 // --- ATOMS ---
 import { LandingAurora } from "@/components/atoms/LandingAurora"; 
-import { KineticScrollBridge } from "@/components/atoms/KineticScrollBridge";
 
 // --- ORGANISMS ---
 import Preloader from "@/components/organisms/Preloader";
@@ -20,12 +21,25 @@ import FAQSection from "@/components/organisms/FAQSection";
 import CTASection from "@/components/organisms/CTASection"; 
 
 export default function PublicLandingPage() {
+  // Ensure landing page reload always starts at the top of the Hero section
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      if ("scrollRestoration" in window.history) {
+        window.history.scrollRestoration = "manual";
+      }
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+      if ((window as any).lenis?.scrollTo) {
+        (window as any).lenis.scrollTo(0, { immediate: true });
+      }
+    }
+  }, []);
+
   return (
     <div className="min-h-screen font-sans text-[#18181B] overflow-x-hidden flex flex-col relative z-0">
       
       {/* =========================================
-          THEATRICAL EDITORIAL PRELOADER
-          Warms up carousel assets & smoothly reveals hero
+          MINIMALIST FORMAL PRELOADER
+          0.7s Clean veil entrance, unlocks at scrollY: 0
           ========================================= */}
       <Preloader />
 
@@ -37,35 +51,11 @@ export default function PublicLandingPage() {
 
       <Navbar />
       <HeroSection />
-      
-      {/* Editorial Scroll Bridge 1 */}
-      <KineticScrollBridge 
-        primaryText="CURATED TALENT ARCHIVE // GLOBAL ROSTER"
-        secondaryText="EDITORIAL RUNWAY • KEYNOTE SPEAKERS • VIP EVENT HOSTS • HIGH FASHION"
-        variant="dark"
-      />
-
       <FeaturesSection />
-
-      {/* Editorial Scroll Bridge 2 */}
-      <KineticScrollBridge 
-        primaryText="ESCROW VAULT GUARANTEE // 100% MILESTONE PROTECTION"
-        secondaryText="ZERO DISPUTE ARCHITECTURE • IMMEDIATE SETTLEMENT • VERIFIED CONTRACTS"
-        variant="dark"
-      />
-
       <HowItWorksSection />
       <GallerySection /> 
       <PartnershipSection />
       <HallOfFameSection />
-
-      {/* Editorial Scroll Bridge 3 */}
-      <KineticScrollBridge 
-        primaryText="THE ARCHIVE CONTINUES // DISCOVER YOUR APEX TALENT"
-        secondaryText="PARIS • MILAN • TOKYO • MANILA • NEW YORK • LONDON"
-        variant="dark"
-      />
-
       <TestimonialSection /> 
       <FAQSection />
       <CTASection /> 
