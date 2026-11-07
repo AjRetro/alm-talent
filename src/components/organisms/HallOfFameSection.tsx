@@ -57,15 +57,21 @@ export default function HallOfFameSection() {
   };
 
   return (
-    <section className="bg-[#18181B] text-white py-24 lg:py-32 relative overflow-hidden w-full z-10 shadow-[0_-20px_40px_rgba(0,0,0,0.2)]">
-      
-      {/* DESKTOP BLUR GLOW (100% Intact on Desktop) */}
+    <section className="bg-[#18181B] text-white py-24 lg:py-36 relative overflow-hidden w-full z-10 shadow-[0_-20px_40px_rgba(0,0,0,0.2)]">
+      {/* Background Editorial Watermark */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none select-none z-0">
+        <span className="font-editorial text-[16vw] font-black uppercase text-white/[0.02] tracking-tighter block whitespace-nowrap">
+          APEX ARCHIVE
+        </span>
+      </div>
+
+      {/* DESKTOP BLUR GLOW & STAGE SPOTLIGHT */}
       <div className="hidden md:block pointer-events-none">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[800px] bg-[#18181B]/10 rounded-full blur-[150px] mix-blend-screen"></div>
-        <div className="absolute bottom-0 right-0 w-[600px] h-[600px] bg-[#18181B]/10 rounded-full blur-[150px] mix-blend-screen"></div>
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[600px] bg-[radial-gradient(ellipse_at_50%_0%,rgba(255,255,255,0.08)_0%,transparent_65%)]" />
+        <div className="absolute bottom-0 right-0 w-[600px] h-[600px] bg-[#18181B]/10 rounded-full blur-[150px] mix-blend-screen" />
       </div>
       {/* MOBILE ZERO-LAG RADIAL SHADER */}
-      <div className="md:hidden absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_50%_10%,rgba(24,24,27,0.05)_0%,transparent_60%)]"></div>
+      <div className="md:hidden absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_50%_10%,rgba(24,24,27,0.05)_0%,transparent_60%)]" />
 
       <div className="max-w-7xl mx-auto px-0 sm:px-6 lg:px-12 relative z-10">
         
@@ -77,13 +83,13 @@ export default function HallOfFameSection() {
         >
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-white/10 bg-white/5 backdrop-blur-md mb-6 shadow-lg">
             <Trophy className="w-4 h-4 text-[#FFFFFF] drop-shadow-[0_0_10px_rgba(255,255,255,0.30)]" />
-            <span className="text-[10px] font-black uppercase tracking-widest text-[#F4F4F5]">The Apex Tier</span>
+            <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#F4F4F5]">THE DEFINITIVE RANKING</span>
           </div>
-          <h2 className="text-4xl sm:text-5xl lg:text-7xl font-black tracking-tighter leading-none mb-6 uppercase text-[#FFFFFF] drop-shadow-[0_0_40px_rgba(255,255,255,0.12)]">
-            Hall of <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFFFFF] via-[#F4F4F5] to-[#A1A1AA]">Fame.</span>
+          <h2 className="font-editorial font-extrabold uppercase text-4xl sm:text-6xl lg:text-8xl tracking-[-0.04em] leading-none mb-6 text-[#FFFFFF]">
+            Hall of <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFFFFF] via-[#F4F4F5] to-[#71717A]">Fame.</span>
           </h2>
-          <p className="text-[#E4E4E7] max-w-xl mx-auto font-medium text-sm sm:text-base">
-            The definitive ranking of our most requested, highest-rated, and flawlessly executed event professionals.
+          <p className="text-[#A1A1AA] font-mono text-xs sm:text-sm tracking-wider uppercase max-w-xl mx-auto">
+            The verified metric ranking of our most requested, highest-rated event professionals.
           </p>
         </motion.div>
 
@@ -108,7 +114,7 @@ export default function HallOfFameSection() {
 
         {loading ? (
           <div className="flex justify-center py-20">
-            <Loader2 className="w-10 h-10 animate-spin text-brand" />
+            <Loader2 className="w-10 h-10 animate-spin text-white" />
           </div>
         ) : filtered.length === 0 ? (
           <div className="text-center py-20 px-6">
@@ -122,17 +128,17 @@ export default function HallOfFameSection() {
               <div className="flex flex-row md:items-end gap-4 sm:gap-6 lg:gap-10 w-max md:w-full mx-auto perspective-1000 pt-10">
                 {topThree[1] && (
                   <div className="order-2 md:order-1 snap-center w-[260px] sm:w-[280px] md:w-1/3">
-                    <PodiumCard talent={topThree[1]} rank={2} themeColor={topThree[1].text} borderColor={topThree[1].border} delay={0.2} />
+                    <PodiumCard talent={topThree[1]} rank={2} delay={0.2} />
                   </div>
                 )}
                 {topThree[0] && (
                   <div className="order-1 md:order-2 snap-center w-[260px] sm:w-[280px] md:w-1/3">
-                    <PodiumCard talent={topThree[0]} rank={1} isCenter themeColor={topThree[0].text} borderColor={topThree[0].border} delay={0.1} />
+                    <PodiumCard talent={topThree[0]} rank={1} isCenter delay={0.1} />
                   </div>
                 )}
                 {topThree[2] && (
                   <div className="order-3 md:order-3 snap-center w-[260px] sm:w-[280px] md:w-1/3">
-                    <PodiumCard talent={topThree[2]} rank={3} themeColor={topThree[2].text} borderColor={topThree[2].border} delay={0.3} />
+                    <PodiumCard talent={topThree[2]} rank={3} delay={0.3} />
                   </div>
                 )}
               </div>
@@ -166,7 +172,7 @@ export default function HallOfFameSection() {
                         {talent.image ? (
                           <Image src={talent.image} alt={talent.name} fill sizes="60px" className="object-cover" />
                         ) : (
-                          <div className={`w-full h-full bg-gradient-to-br ${talent.color} opacity-80 flex items-center justify-center font-black text-xs sm:text-sm text-midnight`}>
+                          <div className={`w-full h-full bg-gradient-to-br from-white/20 via-white/10 to-white/5 opacity-80 flex items-center justify-center font-black text-xs sm:text-sm text-[#18181B]`}>
                             {talent.initials}
                           </div>
                         )}
@@ -201,8 +207,7 @@ export default function HallOfFameSection() {
   );
 }
 
-function PodiumCard({ talent, rank, themeColor, borderColor, isCenter = false, delay }: any) {
-  
+function PodiumCard({ talent, rank, isCenter = false, delay }: any) {
   const minHeight = isCenter ? "min-h-[400px] md:min-h-[460px]" : "min-h-[360px] md:min-h-[380px]";
   const avatarSize = isCenter ? "w-28 h-28 sm:w-32 sm:h-32 md:w-36 md:h-36" : "w-24 h-24 sm:w-28 sm:h-28";
   const nameSize = isCenter ? "text-xl md:text-2xl" : "text-lg md:text-xl";
@@ -212,13 +217,20 @@ function PodiumCard({ talent, rank, themeColor, borderColor, isCenter = false, d
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 100 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ type: "spring", stiffness: 100, damping: 20, delay: delay }}
+      initial={{ opacity: 0, y: 100 }} 
+      whileInView={{ opacity: 1, y: 0 }} 
+      viewport={{ once: true }} 
+      transition={{ type: "spring", stiffness: 100, damping: 20, delay: delay }}
       className={`relative w-full h-full group cursor-pointer ${isCenter ? "z-20 md:-translate-y-4" : "z-10"}`}
     >
       <Link href={`/roster/${talent.id}`} className="block w-full h-full">
-        <div className={`relative w-full h-full ${minHeight} pb-6 md:pb-8 rounded-[2rem] bg-white/5 backdrop-blur-xl border border-white/10 transition-all duration-500 transform group-hover:-translate-y-4 flex flex-col items-center px-4 md:px-6 shadow-2xl hover:shadow-[0_20px_50px_rgba(0,0,0,0.5)] hover:border-white/20`}>
+        <motion.div 
+          animate={isCenter ? { y: [0, -5, 0] } : undefined}
+          transition={isCenter ? { duration: 4.5, repeat: Infinity, ease: "easeInOut" } : undefined}
+          className={`relative w-full h-full ${minHeight} pb-6 md:pb-8 rounded-[2rem] bg-white/5 backdrop-blur-xl border border-white/10 transition-all duration-500 transform group-hover:-translate-y-4 flex flex-col items-center px-4 md:px-6 shadow-2xl hover:shadow-[0_20px_50px_rgba(0,0,0,0.5)] hover:border-white/20`}
+        >
           
-          <div className={`absolute ${badgeSize} ${rank === 1 ? "bg-white text-[#18181B] border-2 border-white shadow-[0_0_25px_rgba(255,255,255,0.4)]" : "bg-midnight border-2 border-white/50 text-white shadow-[0_0_20px_rgba(0,0,0,0.6)]"} rounded-full flex items-center justify-center z-50 transition-transform duration-500 group-hover:scale-110 group-hover:rotate-3`}>
+          <div className={`absolute ${badgeSize} ${rank === 1 ? "bg-white text-[#18181B] border-2 border-white shadow-[0_0_25px_rgba(255,255,255,0.4)]" : "bg-[#18181B] border-2 border-white/50 text-white shadow-[0_0_20px_rgba(0,0,0,0.6)]"} rounded-full flex items-center justify-center z-50 transition-transform duration-500 group-hover:scale-110 group-hover:rotate-3`}>
             {rank === 1 ? (
               <Crown className={`${iconSize} text-[#18181B] fill-[#18181B] drop-shadow-[0_0_8px_rgba(0,0,0,0.2)]`} />
             ) : (
@@ -226,13 +238,13 @@ function PodiumCard({ talent, rank, themeColor, borderColor, isCenter = false, d
             )}
           </div>
 
-          {rank === 1 && <div className="absolute -top-10 w-32 h-32 bg-white/10 rounded-full blur-[40px] pointer-events-none animate-pulse"></div>}
+          {rank === 1 && <div className="absolute -top-10 w-32 h-32 bg-white/10 rounded-full blur-[40px] pointer-events-none animate-pulse" />}
           
           <div className={`relative ${avatarSize} rounded-full ${marginTop} mb-4 md:mb-6 overflow-hidden border-4 ${rank === 1 ? "border-white ring-4 ring-white/20" : rank === 2 ? "border-white/60 ring-2 ring-white/10" : "border-white/30"} z-20 transition-transform duration-500 group-hover:scale-110 shrink-0 shadow-xl`}>
             {talent.image ? (
               <Image src={talent.image} alt={talent.name} fill sizes="150px" className="object-cover" />
             ) : (
-              <div className={`w-full h-full bg-gradient-to-br ${talent.color} opacity-90 flex items-center justify-center font-black text-2xl md:text-3xl text-midnight`}>{talent.initials}</div>
+              <div className={`w-full h-full bg-gradient-to-br from-white/20 via-white/10 to-white/5 opacity-90 flex items-center justify-center font-black text-2xl md:text-3xl text-[#18181B]`}>{talent.initials}</div>
             )}
           </div>
           
@@ -250,7 +262,7 @@ function PodiumCard({ talent, rank, themeColor, borderColor, isCenter = false, d
             </div>
           </div>
 
-        </div>
+        </motion.div>
       </Link>
     </motion.div>
   );

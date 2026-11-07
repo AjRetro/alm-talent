@@ -1,6 +1,6 @@
 // src/app/layout.tsx
 import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans, Inter } from "next/font/google";
+import { Plus_Jakarta_Sans, Inter, Syne } from "next/font/google";
 import "./globals.css";
 
 // 1. Import the Background and Chat Components
@@ -24,6 +24,13 @@ const fontHeading = Plus_Jakarta_Sans({
 const fontBody = Inter({
   subsets: ["latin"],
   variable: "--font-body",
+  display: "swap",
+});
+
+const fontEditorial = Syne({
+  subsets: ["latin"],
+  weight: ["700", "800"],
+  variable: "--font-editorial",
   display: "swap",
 });
 
@@ -125,7 +132,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${fontHeading.variable} ${fontBody.variable} h-full antialiased font-sans`}
+      className={`${fontHeading.variable} ${fontBody.variable} ${fontEditorial.variable} h-full antialiased font-sans`}
     >
       <body className="min-h-full flex flex-col bg-background text-foreground relative overflow-x-hidden">
         
