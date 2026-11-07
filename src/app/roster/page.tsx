@@ -227,12 +227,12 @@ export default function RosterPage() {
           
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 sm:mb-12">
             <motion.div style={{ y: headerY, opacity: headerOpacity }} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#E4E4E7]/70 bg-[#F4F4F5] mb-4 shadow-sm">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#E4E4E7]/70 bg-[#F4F4F5] mb-3 shadow-sm">
                 <Sparkles className="w-3.5 h-3.5 text-[#18181B]" />
-                <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#18181B]">ARCHIVE INDEX // VOL. 2026</span>
+                <span className="text-[10px] font-sans font-semibold uppercase tracking-wider text-[#18181B]">Curated Talent Directory</span>
               </div>
-              <h1 className="font-editorial font-extrabold uppercase text-4xl sm:text-6xl md:text-8xl tracking-[-0.04em] text-[#18181B] leading-[0.9] drop-shadow-sm">
-                The Roster <br /><span className="text-transparent bg-clip-text bg-gradient-to-r from-[#18181B] via-[#52525B] to-[#71717A]">Archive.</span>
+              <h1 className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl tracking-tight text-[#18181B] leading-tight drop-shadow-sm">
+                The Talent <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#18181B] via-[#52525B] to-[#71717A]">Roster.</span>
               </h1>
             </motion.div>
 
@@ -579,8 +579,8 @@ export default function RosterPage() {
         <div ref={rosterGridRef} className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 sm:mb-8 mt-4 px-1 sm:px-2 relative z-20 scroll-mt-32">
           <div className="flex items-center gap-2 sm:gap-3 flex-wrap">
             <Users className="w-5 h-5 sm:w-6 sm:h-6 text-[#71717A] hidden sm:block" />
-            <h2 className="text-2xl sm:text-4xl font-black text-[#18181B] tracking-tight uppercase">
-              <span className="bg-gradient-to-r from-[#18181B] via-[#52525B] to-[#9CA3AF] bg-clip-text text-transparent">{activeCategory === "OVERALL" ? "All Talents" : activeCategory}</span>
+            <h2 className="font-heading text-xl sm:text-2xl lg:text-3xl font-bold text-[#18181B] tracking-tight">
+              <span className="bg-gradient-to-r from-[#18181B] via-[#52525B] to-[#71717A] bg-clip-text text-transparent">{activeCategory === "OVERALL" ? "All Talents" : activeCategory}</span>
             </h2>
             <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-[#F4F4F5] text-[#52525B]">
               {sortedTalents.length} available

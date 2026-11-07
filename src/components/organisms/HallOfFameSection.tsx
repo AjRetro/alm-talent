@@ -57,14 +57,7 @@ export default function HallOfFameSection() {
   };
 
   return (
-    <section className="bg-[#18181B] text-white py-24 lg:py-36 relative overflow-hidden w-full z-10 shadow-[0_-20px_40px_rgba(0,0,0,0.2)]">
-      {/* Background Editorial Watermark */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none select-none z-0">
-        <span className="font-editorial text-[16vw] font-black uppercase text-white/[0.02] tracking-tighter block whitespace-nowrap">
-          APEX ARCHIVE
-        </span>
-      </div>
-
+    <section className="bg-[#18181B] text-white py-24 lg:py-32 relative overflow-hidden w-full z-10 shadow-[0_-20px_40px_rgba(0,0,0,0.2)]">
       {/* DESKTOP BLUR GLOW & STAGE SPOTLIGHT */}
       <div className="hidden md:block pointer-events-none">
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[600px] bg-[radial-gradient(ellipse_at_50%_0%,rgba(255,255,255,0.08)_0%,transparent_65%)]" />
@@ -81,15 +74,15 @@ export default function HallOfFameSection() {
           viewport={{ once: true }}
           className="text-center mb-12 sm:mb-16 px-6 sm:px-0"
         >
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-white/10 bg-white/5 backdrop-blur-md mb-6 shadow-lg">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-white/10 bg-white/5 backdrop-blur-md mb-4 shadow-lg">
             <Trophy className="w-4 h-4 text-[#FFFFFF] drop-shadow-[0_0_10px_rgba(255,255,255,0.30)]" />
-            <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#F4F4F5]">THE DEFINITIVE RANKING</span>
+            <span className="text-[10px] font-sans font-semibold uppercase tracking-widest text-[#F4F4F5]">Featured Rankings</span>
           </div>
-          <h2 className="font-editorial font-extrabold uppercase text-4xl sm:text-6xl lg:text-8xl tracking-[-0.04em] leading-none mb-6 text-[#FFFFFF]">
-            Hall of <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFFFFF] via-[#F4F4F5] to-[#71717A]">Fame.</span>
+          <h2 className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl tracking-tight leading-tight mb-4 text-[#FFFFFF]">
+            Hall of <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFFFFF] via-[#F4F4F5] to-[#A1A1AA]">Fame.</span>
           </h2>
-          <p className="text-[#A1A1AA] font-mono text-xs sm:text-sm tracking-wider uppercase max-w-xl mx-auto">
-            The verified metric ranking of our most requested, highest-rated event professionals.
+          <p className="text-[#A1A1AA] font-sans text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
+            The ranking of our most requested, highest-rated event professionals.
           </p>
         </motion.div>
 
