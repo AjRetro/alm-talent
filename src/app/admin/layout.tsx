@@ -294,7 +294,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             <div className="min-w-0">
               <div className="flex items-center gap-2">
                 <h1 className="text-base sm:text-xl font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tight leading-none truncate">Command Center</h1>
-                <span className="hidden xs:inline-flex bg-brand-tint text-brand border border-brand-border px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-md text-[8px] font-black uppercase tracking-widest items-center gap-1 shadow-sm shrink-0">
+                <span className="hidden xs:inline-flex bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7] dark:border-[#3F3F46] px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-md text-[8px] font-black uppercase tracking-widest items-center gap-1 shadow-sm shrink-0 [&_svg]:text-[#18181B] dark:[&_svg]:text-[#FAFAFA]">
                   <Sparkles className="w-2.5 h-2.5 sm:w-3 sm:h-3" /> Secure
                 </span>
               </div>
@@ -342,7 +342,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                             className="w-full flex items-center justify-between p-3 rounded-2xl hover:bg-black/5 dark:hover:bg-white/5 transition-colors text-left group/item"
                           >
                             <div className="flex items-center gap-3">
-                              <div className="w-10 h-10 rounded-xl bg-brand-tint flex items-center justify-center text-brand group-hover/item:scale-110 transition-transform">
+                              <div className="w-10 h-10 rounded-xl bg-[#F4F4F5] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] flex items-center justify-center text-[#18181B] dark:text-[#FAFAFA] [&_svg]:text-[#18181B] dark:[&_svg]:text-[#FAFAFA] group-hover/item:scale-110 transition-transform">
                                 {item.type === "MODULE" ? <LayoutDashboard size={14} /> :
                                  item.type === "TALENT" ? <Users size={14} /> :
                                  item.type === "CLIENT" ? <Briefcase size={14} /> :
@@ -669,8 +669,8 @@ function SidebarItem({ href, icon, label, active }: { href: string, icon: React.
       <span className="relative z-10 flex items-center gap-3">
         <div className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
           active 
-            ? "bg-white/15 dark:bg-black/10 text-[#FFFFFF] dark:text-[#18181B]" 
-            : "bg-[#F4F4F5] dark:bg-[#27272A] text-[#71717A] dark:text-[#A1A1AA] group-hover:bg-[#E4E4E7] dark:group-hover:bg-[#3F3F46] group-hover:text-[#18181B] dark:group-hover:text-[#FAFAFA]"
+            ? "bg-white/15 dark:bg-black/10 text-[#FFFFFF] dark:text-[#18181B] [&_svg]:text-[#FFFFFF] dark:[&_svg]:text-[#18181B]" 
+            : "bg-[#F4F4F5] dark:bg-[#27272A] text-[#71717A] dark:text-[#A1A1AA] group-hover:bg-[#E4E4E7] dark:group-hover:bg-[#3F3F46] group-hover:text-[#18181B] dark:group-hover:text-[#FAFAFA] [&_svg]:text-current"
         }`}>
           {icon}
         </div>

@@ -364,10 +364,10 @@ export default function ReportReviewerPage() {
         actionButtons={
           <button
             onClick={handleExportReports}
-            className="w-full sm:w-auto px-4 py-3 min-h-[44px] rounded-xl bg-white dark:bg-midnight/60 border border-black/10 dark:border-white/10 text-midnight dark:text-white text-[10px] font-black uppercase tracking-widest hover:bg-black/5 dark:hover:bg-white/5 transition-all flex items-center justify-center gap-2 shadow-sm"
+            className="w-full sm:w-auto px-4 py-3 min-h-[44px] rounded-xl bg-white dark:bg-[#18181B] border border-[#E4E4E7] dark:border-[#27272A] text-[#18181B] dark:text-[#FAFAFA] text-[10px] font-black uppercase tracking-widest hover:bg-[#F4F4F5] dark:hover:bg-[#27272A] transition-all flex items-center justify-center gap-2 shadow-sm [&_svg]:text-[#18181B] dark:[&_svg]:text-[#FAFAFA]"
             title="Export Reports to CSV"
           >
-            <Download className="w-4 h-4 text-brand" />
+            <Download className="w-4 h-4 text-[#18181B] dark:text-[#FAFAFA]" />
             <span>Export CSV</span>
           </button>
         }
@@ -375,76 +375,72 @@ export default function ReportReviewerPage() {
 
       {/* Metric Cards */}
       <motion.div variants={item} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-        <div className="bg-white/90 dark:bg-midnight/60 backdrop-blur-xl p-5 sm:p-6 rounded-[1.5rem] sm:rounded-[2rem] border border-black/10 dark:border-white/5 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none relative overflow-hidden group hover:-translate-y-1 transition-transform cursor-default">
-          <div className="absolute -right-10 -top-10 w-32 h-32 rounded-full blur-3xl opacity-0 group-hover:opacity-20 transition-opacity duration-500 bg-[#F4F4F5] dark:bg-[#27272A]" />
+        <div className="bg-white dark:bg-[#18181B] backdrop-blur-xl p-5 sm:p-6 rounded-[1.5rem] sm:rounded-[2rem] border border-[#E4E4E7] dark:border-[#27272A] shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-none relative overflow-hidden group hover:-translate-y-1 transition-transform cursor-default">
           <div className="flex justify-between items-start mb-4 relative z-10">
-            <div className="w-10 h-10 bg-[#F4F4F5] dark:bg-[#27272A] rounded-2xl flex items-center justify-center text-charcoal border border-border shadow-sm dark:shadow-none">
+            <div className="w-10 h-10 bg-[#F4F4F5] dark:bg-[#27272A] rounded-2xl flex items-center justify-center text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7] dark:border-[#3F3F46] shadow-sm [&_svg]:text-[#18181B] dark:[&_svg]:text-[#FAFAFA]">
               <Clock className="w-4 h-4" />
             </div>
           </div>
           <div className="relative z-10">
-            <p className="text-[10px] font-black uppercase tracking-widest text-carbon dark:text-white/60">Under Review</p>
-            <h3 className="text-3xl sm:text-4xl font-black text-midnight dark:text-white tracking-tighter mt-1">
+            <p className="text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA]">Under Review</p>
+            <h3 className="text-3xl sm:text-4xl font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tighter mt-1">
               {deliverables.filter(d => d.status === "UNDER_REVIEW").length}
             </h3>
           </div>
         </div>
 
-        <div className="bg-white/90 dark:bg-midnight/60 backdrop-blur-xl p-5 sm:p-6 rounded-[1.5rem] sm:rounded-[2rem] border border-black/10 dark:border-white/5 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none relative overflow-hidden group hover:-translate-y-1 transition-transform cursor-default">
-          <div className="absolute -right-10 -top-10 w-32 h-32 rounded-full blur-3xl opacity-0 group-hover:opacity-20 transition-opacity duration-500 bg-brand/20" />
+        <div className="bg-white dark:bg-[#18181B] backdrop-blur-xl p-5 sm:p-6 rounded-[1.5rem] sm:rounded-[2rem] border border-[#E4E4E7] dark:border-[#27272A] shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-none relative overflow-hidden group hover:-translate-y-1 transition-transform cursor-default">
           <div className="flex justify-between items-start mb-4 relative z-10">
-            <div className="w-10 h-10 bg-[#F4F4F5] dark:bg-[#27272A] rounded-2xl flex items-center justify-center text-brand border border-[#E4E4E7] dark:border-[#27272A] shadow-sm dark:shadow-none">
+            <div className="w-10 h-10 bg-[#F4F4F5] dark:bg-[#27272A] rounded-2xl flex items-center justify-center text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7] dark:border-[#3F3F46] shadow-sm [&_svg]:text-[#18181B] dark:[&_svg]:text-[#FAFAFA]">
               <CheckCircle2 className="w-4 h-4" />
             </div>
           </div>
           <div className="relative z-10">
-            <p className="text-[10px] font-black uppercase tracking-widest text-carbon dark:text-white/60">Verified (Cleared)</p>
-            <h3 className="text-3xl sm:text-4xl font-black text-brand tracking-tighter mt-1">
+            <p className="text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA]">Verified (Cleared)</p>
+            <h3 className="text-3xl sm:text-4xl font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tighter mt-1">
               {deliverables.filter(d => d.status === "VERIFIED").length}
             </h3>
           </div>
         </div>
 
-        <div className="bg-white/90 dark:bg-midnight/60 backdrop-blur-xl p-5 sm:p-6 rounded-[1.5rem] sm:rounded-[2rem] border border-black/10 dark:border-white/5 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none relative overflow-hidden group hover:-translate-y-1 transition-transform cursor-default">
-          <div className="absolute -right-10 -top-10 w-32 h-32 rounded-full blur-3xl opacity-0 group-hover:opacity-20 transition-opacity duration-500 bg-danger/20" />
+        <div className="bg-white dark:bg-[#18181B] backdrop-blur-xl p-5 sm:p-6 rounded-[1.5rem] sm:rounded-[2rem] border border-[#E4E4E7] dark:border-[#27272A] shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-none relative overflow-hidden group hover:-translate-y-1 transition-transform cursor-default">
           <div className="flex justify-between items-start mb-4 relative z-10">
-            <div className="w-10 h-10 bg-danger-tint rounded-2xl flex items-center justify-center text-danger border border-danger-border shadow-sm dark:shadow-none">
+            <div className="w-10 h-10 bg-[#27272A] text-white rounded-2xl flex items-center justify-center border border-[#3F3F46] shadow-sm [&_svg]:text-white">
               <ShieldAlert className="w-4 h-4" />
             </div>
           </div>
           <div className="relative z-10">
-            <p className="text-[10px] font-black uppercase tracking-widest text-carbon dark:text-white/60">Rejected / Revisions</p>
-            <h3 className="text-3xl sm:text-4xl font-black text-danger tracking-tighter mt-1">
+            <p className="text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA]">Rejected / Revisions</p>
+            <h3 className="text-3xl sm:text-4xl font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tighter mt-1">
               {deliverables.filter(d => d.status === "REJECTED").length}
             </h3>
           </div>
         </div>
 
-        <div className="bg-white/90 dark:bg-midnight/60 backdrop-blur-xl p-5 sm:p-6 rounded-[1.5rem] sm:rounded-[2rem] border border-black/10 dark:border-white/5 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none relative overflow-hidden group hover:-translate-y-1 transition-transform cursor-default">
-          <div className="absolute -right-10 -top-10 w-32 h-32 rounded-full blur-3xl opacity-0 group-hover:opacity-20 transition-opacity duration-500 bg-brand/20" />
+        <div className="bg-white dark:bg-[#18181B] backdrop-blur-xl p-5 sm:p-6 rounded-[1.5rem] sm:rounded-[2rem] border border-[#E4E4E7] dark:border-[#27272A] shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-none relative overflow-hidden group hover:-translate-y-1 transition-transform cursor-default">
           <div className="flex justify-between items-start mb-4 relative z-10">
-            <div className="w-10 h-10 bg-[#F4F4F5] dark:bg-[#27272A] rounded-2xl flex items-center justify-center text-charcoal border border-border shadow-sm dark:shadow-none">
+            <div className="w-10 h-10 bg-[#F4F4F5] dark:bg-[#27272A] rounded-2xl flex items-center justify-center text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7] dark:border-[#3F3F46] shadow-sm [&_svg]:text-[#18181B] dark:[&_svg]:text-[#FAFAFA]">
               <Sparkles className="w-4 h-4" />
             </div>
           </div>
           <div className="relative z-10">
-            <p className="text-[10px] font-black uppercase tracking-widest text-carbon dark:text-white/60">Visual Mastery</p>
-            <h3 className="text-3xl sm:text-4xl font-black text-brand tracking-tighter mt-1">
-              {deliverables.filter(d => d.isFeatured).length} <span className="text-xs font-bold text-carbon/60">Featured</span>
+            <p className="text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA]">Visual Mastery</p>
+            <h3 className="text-3xl sm:text-4xl font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tighter mt-1">
+              {deliverables.filter(d => d.isFeatured).length} <span className="text-xs font-bold text-[#71717A] dark:text-[#A1A1AA]">Featured</span>
             </h3>
           </div>
         </div>
       </motion.div>
 
       {/* Main Deliverables Board */}
-      <motion.div variants={item} className="bg-white/90 dark:bg-midnight/60 backdrop-blur-xl rounded-[1.5rem] sm:rounded-[2rem] border border-black/10 dark:border-white/5 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none overflow-hidden relative min-h-[400px]">
+      <motion.div variants={item} className="bg-white dark:bg-[#18181B] backdrop-blur-xl rounded-[1.5rem] sm:rounded-[2rem] border border-[#E4E4E7] dark:border-[#27272A] shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-none overflow-hidden relative min-h-[400px]">
         {isLoading && (
-          <div className="absolute inset-0 z-50 flex items-center justify-center bg-white/90 dark:bg-midnight/60 backdrop-blur-sm rounded-[1.5rem] sm:rounded-[2rem]">
-            <Loader2 className="w-8 h-8 text-brand animate-spin" />
+          <div className="absolute inset-0 z-50 flex items-center justify-center bg-white/90 dark:bg-[#18181B]/80 backdrop-blur-sm rounded-[1.5rem] sm:rounded-[2rem]">
+            <Loader2 className="w-8 h-8 text-[#18181B] dark:text-[#FAFAFA] animate-spin" />
           </div>
         )}
 
-        <div className="p-4 border-b border-black/5 dark:border-white/5 bg-black/[0.02]">
+        <div className="p-4 border-b border-[#E4E4E7] dark:border-[#27272A] bg-[#FAFAFA] dark:bg-[#18181B]">
           <FilterSortBar
             searchQuery={searchQuery}
             onSearchChange={setSearchQuery}
@@ -602,13 +598,13 @@ export default function ReportReviewerPage() {
                   <button 
                     onClick={() => handleToggleFeatured(deliv)}
                     disabled={isProcessingAction || !deliv.attachments || deliv.attachments.length === 0}
-                    className={`flex-1 min-h-[44px] py-2.5 px-3 rounded-xl border text-[9px] font-black uppercase tracking-widest transition-all flex items-center justify-center gap-1.5 disabled:opacity-40 active:scale-95${
+                    className={`flex-1 min-h-[44px] py-2.5 px-3 rounded-xl border text-[9px] font-black uppercase tracking-widest transition-all flex items-center justify-center gap-1.5 disabled:opacity-40 active:scale-95 ${
                       deliv.isFeatured 
-                        ? "bg-brand text-white border-brand shadow-md shadow-black/10" 
-                        : "bg-white dark:bg-midnight/40 text-midnight dark:text-white border-black/10 dark:border-white/10"
+                        ? "bg-[#18181B] text-white dark:bg-[#FAFAFA] dark:text-[#18181B] border-[#18181B] dark:border-[#FAFAFA] shadow-md shadow-black/10" 
+                        : "bg-white dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border-[#E4E4E7] dark:border-[#3F3F46]"
                     }`}
                   >
-                    <Sparkles className={`w-3.5 h-3.5${deliv.isFeatured ? "text-brand fill-brand" : "text-brand"}`} />
+                    <Sparkles className={`w-3.5 h-3.5 ${deliv.isFeatured ? "text-current fill-current" : "text-[#18181B] dark:text-[#FAFAFA]"}`} />
                     {deliv.isFeatured ? "Featured" : "Showcase"}
                   </button>
 
@@ -617,14 +613,14 @@ export default function ReportReviewerPage() {
                       <button 
                         onClick={() => handleApproveReport(deliv.id, deliv.talent?.user?.name, deliv.event?.name)}
                         disabled={isProcessingAction}
-                        className="flex-1 min-h-[44px] py-2.5 px-3 rounded-xl border border-charcoal bg-charcoal hover:bg-black text-white text-[9px] font-black uppercase tracking-widest flex items-center justify-center gap-1 active:scale-95 transition-all shadow-sm"
+                        className="flex-1 min-h-[44px] py-2.5 px-3 rounded-xl border border-[#18181B] bg-[#18181B] hover:bg-[#27272A] text-white dark:border-[#FAFAFA] dark:bg-[#FAFAFA] dark:hover:bg-[#E4E4E7] dark:text-[#18181B] text-[9px] font-black uppercase tracking-widest flex items-center justify-center gap-1 active:scale-95 transition-all shadow-sm"
                       >
                         Approve
                       </button>
                       <button 
                         onClick={() => openRejectModal(deliv.id, deliv.event?.name)}
                         disabled={isProcessingAction}
-                        className="flex-1 min-h-[44px] py-2.5 px-3 rounded-xl border border-danger-border bg-danger-tint text-danger text-[9px] font-black uppercase tracking-widest flex items-center justify-center gap-1 active:scale-95 transition-all shadow-sm"
+                        className="flex-1 min-h-[44px] py-2.5 px-3 rounded-xl border border-[#E4E4E7] dark:border-[#3F3F46] bg-[#F4F4F5] dark:bg-[#27272A] text-[#71717A] dark:text-[#A1A1AA] hover:text-[#18181B] dark:hover:text-[#FAFAFA] text-[9px] font-black uppercase tracking-widest flex items-center justify-center gap-1 active:scale-95 transition-all shadow-sm"
                       >
                         Reject
                       </button>
@@ -637,18 +633,18 @@ export default function ReportReviewerPage() {
         </div>
 
         {/* Desktop Deliverable Table (>= md) */}
-        <div className="hidden md:block overflow-x-auto custom-scrollbar">
+        <div className="hidden md:block overflow-x-auto custom-scrollbar dark:dark-scrollbar">
           <table className="w-full text-left border-collapse min-w-[1150px] table-fixed">
-            <thead className="bg-black/[0.02] backdrop-blur-md">
-              <tr className="border-b border-black/10 dark:border-white/5">
-                <th className="px-4 py-5 text-[10px] font-black uppercase tracking-widest text-carbon dark:text-white/60 w-[18%] min-w-[170px]">Talent</th>
-                <th className="px-4 py-5 text-[10px] font-black uppercase tracking-widest text-carbon dark:text-white/60 w-[18%] min-w-[170px]">Event Context</th>
-                <th className="px-4 py-5 text-[10px] font-black uppercase tracking-widest text-carbon dark:text-white/60 w-[24%] min-w-[220px]">Deliverable Proof</th>
-                <th className="px-4 py-5 text-[10px] font-black uppercase tracking-widest text-carbon dark:text-white/60 w-[18%] min-w-[170px]">Status</th>
-                <th className="px-4 py-5 text-[10px] font-black uppercase tracking-widest text-carbon dark:text-white/60 text-right w-[22%] min-w-[220px]">Actions</th>
+            <thead className="bg-[#F4F4F5] dark:bg-[#27272A] backdrop-blur-md">
+              <tr className="border-b border-[#E4E4E7] dark:border-[#3F3F46]">
+                <th className="px-4 py-5 text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] w-[18%] min-w-[170px]">Talent</th>
+                <th className="px-4 py-5 text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] w-[18%] min-w-[170px]">Event Context</th>
+                <th className="px-4 py-5 text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] w-[24%] min-w-[220px]">Deliverable Proof</th>
+                <th className="px-4 py-5 text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] w-[18%] min-w-[170px]">Status</th>
+                <th className="px-4 py-5 text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] text-right w-[22%] min-w-[220px]">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-black/5 dark:divide-white/5">
+            <tbody className="divide-y divide-[#E4E4E7] dark:divide-[#27272A]">
               {paginatedDeliverables.map(deliv => {
                 const safeLink = normalizeUrl(deliv.link);
                 const isGDrive = isGoogleDriveUrl(deliv.link);
@@ -886,34 +882,34 @@ export default function ReportReviewerPage() {
               animate={{ scale: 1, opacity: 1 }} 
               exit={{ scale: 0.95, opacity: 0 }}
               transition={{ type: "spring", damping: 25, stiffness: 300 }}
-              className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[calc(100vw-2rem)] sm:max-w-md bg-white dark:bg-midnight rounded-[1.5rem] sm:rounded-[2rem] shadow-[0_20px_60px_-15px_rgba(0,0,0,0.3)] z-50 flex flex-col overflow-hidden border border-black/10 dark:border-white/10"
+              className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[calc(100vw-2rem)] sm:max-w-md bg-white dark:bg-[#18181B] rounded-[1.5rem] sm:rounded-[2rem] shadow-[0_20px_60px_-15px_rgba(0,0,0,0.3)] z-50 flex flex-col overflow-hidden border border-[#E4E4E7] dark:border-[#27272A]"
             >
-              <div className="p-6 sm:p-7 bg-danger-tint border-b border-danger-border flex justify-between items-start shrink-0">
+              <div className="p-6 sm:p-7 bg-[#FAFAFA] dark:bg-[#18181B] border-b border-[#E4E4E7] dark:border-[#27272A] flex justify-between items-start shrink-0">
                 <div>
-                  <span className="bg-danger-tint text-danger border border-danger-border px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest mb-2.5 inline-flex items-center gap-1.5 shadow-xs">
+                  <span className="bg-[#27272A] text-white border border-[#3F3F46] px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest mb-2.5 inline-flex items-center gap-1.5 shadow-xs [&_svg]:text-white">
                     <ShieldAlert className="w-3 h-3" /> Report Rejection
                   </span>
-                  <h2 className="text-xl sm:text-2xl font-black text-midnight dark:text-white tracking-tight">Require Revisions</h2>
-                  <p className="text-[11px] font-bold text-danger mt-1">
+                  <h2 className="text-xl sm:text-2xl font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tight">Require Revisions</h2>
+                  <p className="text-[11px] font-bold text-[#71717A] dark:text-[#A1A1AA] mt-1">
                     For: {selectedReportEventName}
                   </p>
                 </div>
                 <button 
                   onClick={() => setRejectModalOpen(false)} 
-                  className="w-8 h-8 rounded-full bg-black/5 dark:bg-white/5 flex items-center justify-center hover:bg-black/10 dark:hover:bg-white/10 transition-colors"
+                  className="w-8 h-8 rounded-full bg-[#F4F4F5] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] flex items-center justify-center hover:bg-[#E4E4E7] dark:hover:bg-[#3F3F46] transition-colors"
                 >
-                  <X className="w-4 h-4 text-midnight dark:text-white" />
+                  <X className="w-4 h-4 text-[#18181B] dark:text-[#FAFAFA]" />
                 </button>
               </div>
 
               <div className="p-6 sm:p-7 space-y-4">
-                <p className="text-xs font-medium text-carbon dark:text-white/70 leading-relaxed">
+                <p className="text-xs font-medium text-[#71717A] dark:text-[#A1A1AA] leading-relaxed">
                   Provide clear instructions so the talent knows why their submission was returned and how to fix it before resubmitting.
                 </p>
 
                 {/* Quick Feedback Chips */}
                 <div>
-                  <label className="text-[9px] font-black uppercase tracking-widest text-carbon dark:text-white/60 block mb-1.5">
+                  <label className="text-[9px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] block mb-1.5">
                     Quick Reason Templates
                   </label>
                   <div className="flex flex-wrap gap-1.5">
@@ -927,7 +923,7 @@ export default function ReportReviewerPage() {
                         key={idx}
                         type="button"
                         onClick={() => setFeedbackText(reason)}
-                        className="text-[9px] font-bold px-2.5 py-1 rounded-lg bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-midnight dark:text-white border border-black/10 dark:border-white/10 transition-all text-left"
+                        className="text-[9px] font-bold px-2.5 py-1 rounded-lg bg-[#F4F4F5] dark:bg-[#27272A] hover:bg-[#E4E4E7] dark:hover:bg-[#3F3F46] text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7] dark:border-[#3F3F46] transition-all text-left"
                       >
                         + {reason}
                       </button>
@@ -936,7 +932,7 @@ export default function ReportReviewerPage() {
                 </div>
 
                 <div>
-                  <label className="text-[9px] font-black uppercase tracking-widest text-carbon dark:text-white/60 block mb-1.5">
+                  <label className="text-[9px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] block mb-1.5">
                     Rejection Feedback / Instructions <span className="text-danger">*</span>
                   </label>
                   <textarea 
@@ -944,22 +940,22 @@ export default function ReportReviewerPage() {
                     value={feedbackText}
                     onChange={(e) => setFeedbackText(e.target.value)}
                     placeholder="e.g. The Google Drive link is set to private. Please adjust sharing permissions to 'Anyone with the link can view' and resubmit." 
-                    className="w-full bg-black/[0.03] dark:bg-white/[0.05] border border-black/10 dark:border-white/10 rounded-xl py-3 px-3.5 text-xs font-medium text-midnight dark:text-white focus:bg-white dark:focus:bg-midnight/60 focus:border-danger focus:ring-4 focus:ring-danger/15 transition-all outline-none resize-none" 
+                    className="w-full bg-[#FAFAFA] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] rounded-xl py-3 px-3.5 text-xs font-medium text-[#18181B] dark:text-[#FAFAFA] focus:bg-white dark:focus:bg-[#18181B] focus:border-[#18181B] dark:focus:border-[#FAFAFA] transition-all outline-none resize-none" 
                   />
                 </div>
               </div>
 
-              <div className="p-5 sm:p-6 bg-black/[0.02] border-t border-black/5 dark:border-white/5 shrink-0 flex gap-3">
+              <div className="p-5 sm:p-6 bg-[#FAFAFA] dark:bg-[#18181B] border-t border-[#E4E4E7] dark:border-[#27272A] shrink-0 flex gap-3">
                 <button 
                   onClick={() => setRejectModalOpen(false)}
-                  className="flex-1 bg-white dark:bg-midnight/40 border border-black/10 dark:border-white/10 text-midnight dark:text-white py-3.5 rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-black/5 dark:hover:bg-white/5 transition-all shadow-xs"
+                  className="flex-1 bg-white dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] text-[#18181B] dark:text-[#FAFAFA] py-3.5 rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-[#F4F4F5] dark:hover:bg-[#3F3F46] transition-all shadow-xs"
                 >
                   Cancel
                 </button>
                 <button 
                   onClick={handleRejectReport}
                   disabled={isProcessingAction || !feedbackText.trim()}
-                  className="flex-1 bg-danger text-white py-3.5 rounded-xl text-[10px] font-bold uppercase tracking-widest hover:bg-danger/90 active:scale-[0.98] transition-all shadow-lg shadow-black/10 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                  className="flex-1 bg-[#18181B] hover:bg-[#27272A] text-white dark:bg-[#FAFAFA] dark:hover:bg-[#E4E4E7] dark:text-[#18181B] py-3.5 rounded-xl text-[10px] font-bold uppercase tracking-widest active:scale-[0.98] transition-all shadow-lg disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                 >
                   {isProcessingAction ? <Loader2 className="w-4 h-4 animate-spin" /> : "Reject & Request Revisions"}
                 </button>
@@ -987,12 +983,12 @@ export default function ReportReviewerPage() {
               animate={{ scale: 1, opacity: 1 }} 
               exit={{ scale: 0.95, opacity: 0 }}
               transition={{ type: "spring", damping: 25, stiffness: 300 }}
-              className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[calc(100vw-2rem)] sm:max-w-md bg-white dark:bg-midnight rounded-[1.5rem] sm:rounded-[2rem] shadow-[0_20px_60px_-15px_rgba(0,0,0,0.3)] z-50 flex flex-col overflow-hidden border border-[#E4E4E7]/60 dark:border-white/10"
+              className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[calc(100vw-2rem)] sm:max-w-md bg-white dark:bg-[#18181B] rounded-[1.5rem] sm:rounded-[2rem] shadow-[0_20px_60px_-15px_rgba(0,0,0,0.3)] z-50 flex flex-col overflow-hidden border border-[#E4E4E7] dark:border-[#27272A]"
             >
-              <div className="p-6 sm:p-7 bg-gradient-to-r from-[#18181B] to-[#27272A] border-b border-white/10 flex justify-between items-start shrink-0 text-white">
+              <div className="p-6 sm:p-7 bg-[#18181B] border-b border-[#27272A] flex justify-between items-start shrink-0 text-white">
                 <div>
-                  <span className="bg-white/10 text-[#FFFFFF] border border-white/20 px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest mb-2.5 inline-flex items-center gap-1.5 shadow-xs">
-                    <Sparkles className="w-3 h-3 text-[#FFFFFF]" /> Visual Mastery Showcase
+                  <span className="bg-[#27272A] text-[#FAFAFA] border border-[#3F3F46] px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest mb-2.5 inline-flex items-center gap-1.5 shadow-xs [&_svg]:text-[#FAFAFA]">
+                    <Sparkles className="w-3 h-3 text-[#FAFAFA]" /> Visual Mastery Showcase
                   </span>
                   <h2 className="text-xl sm:text-2xl font-black text-white tracking-tight">Feature on Landing Page</h2>
                 </div>
@@ -1005,12 +1001,12 @@ export default function ReportReviewerPage() {
               </div>
 
               <div className="p-6 sm:p-7 space-y-4">
-                <p className="text-xs font-medium text-[#71717A] dark:text-white/70 leading-relaxed">
+                <p className="text-xs font-medium text-[#71717A] dark:text-[#A1A1AA] leading-relaxed">
                   Highlight this verified deliverable on the public Visual Mastery Showcase. Enter a stat badge or headline label (e.g., &quot;12 Talents Deployed&quot;, &quot;VIP Gala Launch&quot;).
                 </p>
 
                 <div className="space-y-1.5">
-                  <label className="text-[9px] font-black uppercase tracking-widest text-[#18181B] dark:text-white/60 block">
+                  <label className="text-[9px] font-black uppercase tracking-widest text-[#18181B] dark:text-[#FAFAFA] block">
                     Showcase Badge / Subtitle
                   </label>
                   <input 
@@ -1018,22 +1014,22 @@ export default function ReportReviewerPage() {
                     value={featureHeadline} 
                     onChange={(e) => setFeatureHeadline(e.target.value)}
                     placeholder="e.g. 12 Talents Deployed"
-                    className="w-full bg-[#FAFAFA] dark:bg-white/5 border border-[#E4E4E7]/60 dark:border-white/10 rounded-xl px-4 py-3 text-xs font-medium text-[#18181B] dark:text-white focus:outline-none focus:border-[#18181B] transition-colors"
+                    className="w-full bg-[#FAFAFA] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] rounded-xl px-4 py-3 text-xs font-medium text-[#18181B] dark:text-[#FAFAFA] focus:outline-none focus:border-[#18181B] dark:focus:border-[#FAFAFA] transition-colors"
                   />
                 </div>
               </div>
 
-              <div className="p-5 sm:p-6 bg-black/[0.02] border-t border-[#E4E4E7]/60 dark:border-white/5 shrink-0 flex gap-3">
+              <div className="p-5 sm:p-6 bg-[#FAFAFA] dark:bg-[#18181B] border-t border-[#E4E4E7] dark:border-[#27272A] shrink-0 flex gap-3">
                 <button 
                   onClick={() => setFeatureModalOpen(false)}
-                  className="flex-1 bg-white dark:bg-midnight/40 border border-[#E4E4E7]/60 dark:border-white/10 text-[#18181B] dark:text-white py-3.5 rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-black/5 dark:hover:bg-white/5 transition-all shadow-xs cursor-pointer"
+                  className="flex-1 bg-white dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] text-[#18181B] dark:text-[#FAFAFA] py-3.5 rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-[#F4F4F5] dark:hover:bg-[#3F3F46] transition-all shadow-xs cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button 
                   onClick={handleConfirmFeature}
                   disabled={isProcessingAction}
-                  className="flex-1 bg-gradient-to-r from-[#18181B] to-[#27272A] text-white py-3.5 rounded-xl text-[10px] font-bold uppercase tracking-widest hover:brightness-110 active:scale-[0.98] transition-all shadow-lg shadow-black/15 disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer"
+                  className="flex-1 bg-[#18181B] hover:bg-[#27272A] text-white dark:bg-[#FAFAFA] dark:hover:bg-[#E4E4E7] dark:text-[#18181B] py-3.5 rounded-xl text-[10px] font-bold uppercase tracking-widest active:scale-[0.98] transition-all shadow-lg shadow-black/15 disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer"
                 >
                   {isProcessingAction ? <Loader2 className="w-4 h-4 animate-spin" /> : "Feature Deliverable"}
                 </button>

@@ -307,26 +307,26 @@ export default function AdminClientsPage() {
         title="Client Roster"
         breadcrumb="Client Partnerships"
         badge={
-          <span className="px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7]/60 dark:border-[#27272A]">
+          <span className="px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7] dark:border-[#3F3F46]">
             {dbClients.length} Accounts
           </span>
         }
-        gradientFrom="from-charcoal"
-        gradientTo="to-charcoal"
+        gradientFrom="from-[#18181B]"
+        gradientTo="to-[#27272A]"
         shadowColor="shadow-black/5"
         actionButtons={
           <div className="flex flex-wrap items-center gap-2.5 w-full sm:w-auto">
             <button
               onClick={handleExportClients}
-              className="flex-1 sm:flex-none min-h-[44px] px-4 py-3 rounded-xl bg-white dark:bg-midnight/60 border border-black/10 dark:border-white/10 text-midnight dark:text-white text-[10px] font-black uppercase tracking-widest hover:bg-black/5 dark:hover:bg-white/5 transition-all flex items-center justify-center gap-2 shadow-sm"
+              className="flex-1 sm:flex-none min-h-[44px] px-4 py-3 rounded-xl bg-white dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] text-[#18181B] dark:text-[#FAFAFA] text-[10px] font-black uppercase tracking-widest hover:bg-[#F4F4F5] dark:hover:bg-[#3F3F46] transition-all flex items-center justify-center gap-2 shadow-sm"
               title="Export Clients to CSV"
             >
-              <Download className="w-4 h-4 text-brand" />
+              <Download className="w-4 h-4 text-[#18181B] dark:text-[#FAFAFA]" />
               <span>Export CSV</span>
             </button>
             <button 
               onClick={handleOpenProvisioning}
-              className="flex-1 sm:flex-none min-h-[44px] bg-brand hover:bg-[#18181B] text-white px-5 py-3 rounded-xl text-[10px] font-black uppercase tracking-widest hover:scale-[1.02] active:scale-[0.98] transition-all shadow-lg shadow-black/10 flex items-center justify-center gap-2"
+              className="flex-1 sm:flex-none min-h-[44px] bg-[#18181B] hover:bg-[#27272A] text-white dark:bg-[#FAFAFA] dark:text-[#18181B] dark:hover:bg-white/90 px-5 py-3 rounded-xl text-[10px] font-black uppercase tracking-widest hover:scale-[1.02] active:scale-[0.98] transition-all shadow-lg shadow-black/10 flex items-center justify-center gap-2"
             >
               <UserPlus className="w-4 h-4" /> Provision Client
             </button>
@@ -361,10 +361,10 @@ export default function AdminClientsPage() {
       {/* =========================================
           CLIENT LISTINGS (DESKTOP TABLE & MOBILE CARDS)
           ========================================= */}
-      <motion.div variants={item} className="bg-white/90 dark:bg-midnight/60 backdrop-blur-xl rounded-[1.5rem] sm:rounded-[2rem] border border-black/10 dark:border-white/5 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none overflow-hidden relative min-h-[400px]">
+      <motion.div variants={item} className="bg-white dark:bg-[#18181B] rounded-[1.5rem] sm:rounded-[2rem] border border-[#E4E4E7] dark:border-[#27272A] shadow-sm overflow-hidden relative min-h-[400px]">
         {isLoading && (
-          <div className="absolute inset-0 bg-white/60 dark:bg-midnight/80 backdrop-blur-sm z-20 flex items-center justify-center rounded-[1.5rem] sm:rounded-[2rem]">
-            <Loader2 className="w-8 h-8 text-brand animate-spin" />
+          <div className="absolute inset-0 bg-white/60 dark:bg-[#18181B]/80 backdrop-blur-sm z-20 flex items-center justify-center rounded-[1.5rem] sm:rounded-[2rem]">
+            <Loader2 className="w-8 h-8 text-[#18181B] dark:text-[#FAFAFA] animate-spin" />
           </div>
         )}
 
@@ -373,50 +373,50 @@ export default function AdminClientsPage() {
           {paginatedClients.map((client) => (
             <div 
               key={client.id}
-              className="bg-black/[0.02] dark:bg-white/[0.03] border border-black/10 dark:border-white/5 rounded-2xl p-4 flex flex-col gap-3.5 shadow-sm"
+              className="bg-[#FAFAFA] dark:bg-[#27272A]/40 border border-[#E4E4E7] dark:border-[#27272A] rounded-2xl p-4 flex flex-col gap-3.5 shadow-sm"
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-center gap-3 min-w-0">
-                  <div className="w-12 h-12 rounded-full overflow-hidden border border-black/10 dark:border-white/5 relative shrink-0 bg-black/5 dark:bg-white/5 flex items-center justify-center shadow-sm">
+                  <div className="w-12 h-12 rounded-full overflow-hidden border border-[#E4E4E7] dark:border-[#3F3F46] relative shrink-0 bg-[#F4F4F5] dark:bg-[#27272A] flex items-center justify-center shadow-sm">
                     {client.image ? (
                       <Image src={client.image} alt={client.orgType} fill className="object-cover" />
                     ) : (
-                      <Building2 className="w-5 h-5 text-carbon dark:text-white/60" />
+                      <Building2 className="w-5 h-5 text-[#71717A] dark:text-[#A1A1AA]" />
                     )}
                   </div>
                   <div className="min-w-0">
-                    <p className="text-sm font-black text-midnight dark:text-white truncate">{client.orgType}</p>
-                    <p className="text-[10px] font-bold text-brand uppercase tracking-widest mt-0.5 truncate">{client.contact}</p>
-                    <p className="text-[10px] text-carbon/60 dark:text-white/50 truncate">{client.email}</p>
+                    <p className="text-sm font-black text-[#18181B] dark:text-[#FAFAFA] truncate">{client.orgType}</p>
+                    <p className="text-[10px] font-bold text-[#71717A] dark:text-[#A1A1AA] uppercase tracking-widest mt-0.5 truncate">{client.contact}</p>
+                    <p className="text-[10px] text-[#71717A] dark:text-[#A1A1AA] truncate">{client.email}</p>
                   </div>
                 </div>
                 <StatusBadge status={client.status} />
               </div>
 
-              <div className="flex items-center justify-between pt-2 border-t border-black/5 dark:border-white/5">
+              <div className="flex items-center justify-between pt-2 border-t border-[#E4E4E7] dark:border-[#27272A]">
                 <div>
-                  <span className="text-[9px] font-black uppercase tracking-widest text-carbon/50 block">Lifetime Spend</span>
-                  <p className="text-xs font-black text-midnight dark:text-white">{client.spent}</p>
+                  <span className="text-[9px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] block">Lifetime Spend</span>
+                  <p className="text-xs font-black text-[#18181B] dark:text-[#FAFAFA]">{client.spent}</p>
                 </div>
               </div>
 
               {/* Action Buttons for Mobile */}
-              <div className="grid grid-cols-3 gap-2 pt-2 border-t border-black/5 dark:border-white/5">
+              <div className="grid grid-cols-3 gap-2 pt-2 border-t border-[#E4E4E7] dark:border-[#27272A]">
                 <button 
                   onClick={() => handleOpenEdit(client)} 
-                  className="min-h-[44px] py-2.5 px-2.5 rounded-xl bg-surface text-charcoal border border-border text-[9px] font-black uppercase tracking-wider flex items-center justify-center gap-1.5 active:scale-95 transition-all shadow-sm"
+                  className="min-h-[44px] py-2.5 px-2.5 rounded-xl bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7] dark:border-[#3F3F46] hover:bg-[#E4E4E7] dark:hover:bg-[#3F3F46] text-[9px] font-black uppercase tracking-wider flex items-center justify-center gap-1.5 active:scale-95 transition-all shadow-sm"
                 >
                   <Pencil className="w-3.5 h-3.5" /> Edit
                 </button>
                 <button 
                   onClick={() => handleToggleSuspend(client)} 
-                  className="min-h-[44px] py-2.5 px-2.5 rounded-xl bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7]/60 dark:border-[#27272A] text-[9px] font-black uppercase tracking-wider flex items-center justify-center gap-1.5 active:scale-95 transition-all shadow-sm"
+                  className="min-h-[44px] py-2.5 px-2.5 rounded-xl bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7] dark:border-[#3F3F46] hover:bg-[#E4E4E7] dark:hover:bg-[#3F3F46] text-[9px] font-black uppercase tracking-wider flex items-center justify-center gap-1.5 active:scale-95 transition-all shadow-sm"
                 >
                   <Ban className="w-3.5 h-3.5" /> {client.status === 'Active' ? "Suspend" : "Activate"}
                 </button>
                 <button 
                   onClick={() => handleDelete(client)} 
-                  className="min-h-[44px] py-2.5 px-2.5 rounded-xl bg-danger-tint text-danger border border-danger-border text-[9px] font-black uppercase tracking-wider flex items-center justify-center gap-1.5 active:scale-95 transition-all shadow-sm"
+                  className="min-h-[44px] py-2.5 px-2.5 rounded-xl bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7] dark:border-[#3F3F46] hover:bg-[#18181B] hover:text-white dark:hover:bg-white dark:hover:text-[#18181B] text-[9px] font-black uppercase tracking-wider flex items-center justify-center gap-1.5 active:scale-95 transition-all shadow-sm"
                 >
                   <Trash2 className="w-3.5 h-3.5" /> Delete
                 </button>
@@ -428,46 +428,46 @@ export default function AdminClientsPage() {
         {/* --- DESKTOP TABLE (>= md) --- */}
         <div className="hidden md:block overflow-x-auto custom-scrollbar">
           <table className="w-full text-left border-collapse min-w-[800px]">
-            <thead className="bg-black/[0.02] dark:bg-white/[0.02] backdrop-blur-md">
-              <tr className="border-b border-black/10 dark:border-white/5">
-                <th className="px-8 py-5 text-[10px] font-black uppercase tracking-widest text-carbon dark:text-white/60 whitespace-nowrap w-2/5">Organization Type</th>
-                <th className="px-6 py-5 text-[10px] font-black uppercase tracking-widest text-carbon dark:text-white/60 whitespace-nowrap w-1/5">Primary Contact</th>
-                <th className="px-6 py-5 text-[10px] font-black uppercase tracking-widest text-carbon dark:text-white/60 whitespace-nowrap w-1/5">Total Lifetime Spend</th>
-                <th className="px-6 py-5 text-[10px] font-black uppercase tracking-widest text-carbon dark:text-white/60 whitespace-nowrap w-1/5">Account Status</th>
-                <th className="px-8 py-5 text-[10px] font-black uppercase tracking-widest text-carbon dark:text-white/60 text-right whitespace-nowrap w-[140px]">Manage</th>
+            <thead className="bg-[#F4F4F5] dark:bg-[#27272A] border-b border-[#E4E4E7] dark:border-[#3F3F46] sticky top-0 z-10">
+              <tr>
+                <th className="px-8 py-5 text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] whitespace-nowrap w-2/5">Organization Type</th>
+                <th className="px-6 py-5 text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] whitespace-nowrap w-1/5">Primary Contact</th>
+                <th className="px-6 py-5 text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] whitespace-nowrap w-1/5">Total Lifetime Spend</th>
+                <th className="px-6 py-5 text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] whitespace-nowrap w-1/5">Account Status</th>
+                <th className="px-8 py-5 text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] text-right whitespace-nowrap w-[140px]">Manage</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-black/5 dark:divide-white/5">
+            <tbody className="divide-y divide-[#E4E4E7] dark:divide-[#27272A]">
               {paginatedClients.map((client) => (
-                <tr key={client.id} className="hover:bg-black/[0.02] dark:hover:bg-white/[0.02] transition-colors group">
+                <tr key={client.id} className="hover:bg-[#F4F4F5] dark:hover:bg-[#27272A]/50 transition-colors group">
                   
                   {/* Brand Profile */}
                   <td className="px-8 py-4 overflow-hidden">
                     <div className="flex items-center gap-4">
-                      <div className="w-10 h-10 rounded-full overflow-hidden border border-black/10 dark:border-white/5 relative shrink-0 bg-black/5 dark:bg-white/5 flex items-center justify-center shadow-sm dark:shadow-none">
+                      <div className="w-10 h-10 rounded-full overflow-hidden border border-[#E4E4E7] dark:border-[#3F3F46] relative shrink-0 bg-[#F4F4F5] dark:bg-[#27272A] flex items-center justify-center shadow-sm dark:shadow-none">
                         {client.image ? (
                           <Image src={client.image} alt={client.orgType} fill className="object-cover" />
                         ) : (
-                          <Building2 className="w-4 h-4 text-carbon dark:text-white/60" />
+                          <Building2 className="w-4 h-4 text-[#71717A] dark:text-[#A1A1AA]" />
                         )}
                       </div>
                       <div className="min-w-0 flex-1">
-                        <p className="text-sm font-black text-midnight dark:text-white group-hover:text-[#18181B] dark:group-hover:text-[#FFFFFF] transition-colors truncate">{client.orgType}</p>
+                        <p className="text-sm font-black text-[#18181B] dark:text-[#FAFAFA] group-hover:text-[#18181B] dark:group-hover:text-[#FFFFFF] transition-colors truncate">{client.orgType}</p>
                       </div>
                     </div>
                   </td>
 
                   {/* Contact Info */}
                   <td className="px-6 py-4">
-                    <p className="text-sm font-bold text-midnight dark:text-white truncate">{client.contact}</p>
-                    <div className="flex items-center gap-1.5 text-[10px] font-bold text-carbon dark:text-white/60 mt-0.5 truncate">
+                    <p className="text-sm font-bold text-[#18181B] dark:text-[#FAFAFA] truncate">{client.contact}</p>
+                    <div className="flex items-center gap-1.5 text-[10px] font-bold text-[#71717A] dark:text-[#A1A1AA] mt-0.5 truncate">
                       <Mail className="w-3 h-3 shrink-0" /> {client.email}
                     </div>
                   </td>
 
                   {/* Spend Metric */}
                   <td className="px-6 py-4">
-                    <p className="text-sm font-black text-midnight dark:text-white truncate">{client.spent}</p>
+                    <p className="text-sm font-black text-[#18181B] dark:text-[#FAFAFA] truncate">{client.spent}</p>
                   </td>
 
                   {/* Status Badge */}
@@ -478,13 +478,13 @@ export default function AdminClientsPage() {
                   {/* HOVER ACTIONS */}
                   <td className="px-8 py-4">
                     <div className="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                      <button onClick={() => handleOpenEdit(client)} className="w-8 h-8 rounded-lg bg-surface border border-border text-charcoal flex items-center justify-center hover:bg-[#F4F4F5] transition-all shadow-sm dark:shadow-none" title="Edit Profile">
+                      <button onClick={() => handleOpenEdit(client)} className="w-8 h-8 rounded-lg bg-[#F4F4F5] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] text-[#18181B] dark:text-[#FAFAFA] flex items-center justify-center hover:bg-[#E4E4E7] dark:hover:bg-[#3F3F46] transition-all shadow-sm dark:shadow-none" title="Edit Profile">
                         <Pencil className="w-3.5 h-3.5" />
                       </button>
-                      <button onClick={() => handleToggleSuspend(client)} className="w-8 h-8 rounded-lg bg-surface border border-border text-brand flex items-center justify-center hover:bg-[#F4F4F5] hover:border-[#E4E4E7] transition-all shadow-sm dark:shadow-none" title={client.status === 'Active' ? "Suspend Account" : "Reactivate"}>
+                      <button onClick={() => handleToggleSuspend(client)} className="w-8 h-8 rounded-lg bg-[#F4F4F5] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] text-[#18181B] dark:text-[#FAFAFA] flex items-center justify-center hover:bg-[#E4E4E7] dark:hover:bg-[#3F3F46] transition-all shadow-sm dark:shadow-none" title={client.status === 'Active' ? "Suspend Account" : "Reactivate"}>
                         <Ban className="w-3.5 h-3.5" />
                       </button>
-                      <button onClick={() => handleDelete(client)} className="w-8 h-8 rounded-lg bg-surface border border-border text-danger flex items-center justify-center hover:bg-danger-tint hover:border-danger-border transition-all shadow-sm dark:shadow-none" title="Delete Account">
+                      <button onClick={() => handleDelete(client)} className="w-8 h-8 rounded-lg bg-[#F4F4F5] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] text-[#18181B] dark:text-[#FAFAFA] flex items-center justify-center hover:bg-[#18181B] hover:text-white dark:hover:bg-white dark:hover:text-[#18181B] transition-all shadow-sm dark:shadow-none" title="Delete Account">
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
                     </div>
@@ -508,17 +508,17 @@ export default function AdminClientsPage() {
         
         {!isLoading && filteredClients.length === 0 && (
           <div className="p-12 text-center">
-            <div className="w-16 h-16 bg-black/5 dark:bg-white/5 rounded-full flex items-center justify-center mx-auto mb-4">
+            <div className="w-16 h-16 bg-[#F4F4F5] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] rounded-full flex items-center justify-center mx-auto mb-4">
               {fetchError ? (
-                <AlertCircle className="w-6 h-6 text-danger" />
+                <AlertCircle className="w-6 h-6 text-[#18181B] dark:text-[#FAFAFA]" />
               ) : (
-                <Building2 className="w-6 h-6 text-carbon dark:text-white/60" />
+                <Building2 className="w-6 h-6 text-[#71717A] dark:text-[#A1A1AA]" />
               )}
             </div>
-            <p className="text-sm font-black text-midnight dark:text-white">
+            <p className="text-sm font-black text-[#18181B] dark:text-[#FAFAFA]">
               {fetchError ? "Failed to Load Clients" : "No Clients Found"}
             </p>
-            <p className="text-[10px] font-bold text-carbon dark:text-white/60 mt-1 uppercase tracking-widest">
+            <p className="text-[10px] font-bold text-[#71717A] dark:text-[#A1A1AA] mt-1 uppercase tracking-widest">
               {fetchError
                 ? "There was an error communicating with the database"
                 : "Adjust filters or provision a new account"}
@@ -526,7 +526,7 @@ export default function AdminClientsPage() {
             {fetchError && (
               <button
                 onClick={() => loadClientData()}
-                className="mt-4 px-5 py-2.5 rounded-xl bg-midnight dark:bg-white text-white dark:text-midnight text-xs font-black uppercase tracking-wider hover:scale-102 active:scale-98 transition-all cursor-pointer shadow-md"
+                className="mt-4 px-5 py-2.5 rounded-xl bg-[#18181B] dark:bg-[#FAFAFA] text-white dark:text-[#18181B] text-xs font-black uppercase tracking-wider hover:scale-102 active:scale-98 transition-all cursor-pointer shadow-md"
               >
                 Retry Connection
               </button>
@@ -544,24 +544,24 @@ export default function AdminClientsPage() {
             <motion.div 
               initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
               onClick={() => setIsProvisioning(false)}
-              className="fixed inset-0 bg-midnight/40 backdrop-blur-sm z-50 rounded-3xl"
+              className="fixed inset-0 bg-[#18181B]/60 backdrop-blur-sm z-50 rounded-3xl"
             />
             <motion.div 
               initial={{ x: "100%", opacity: 0 }} animate={{ x: 0, opacity: 1 }} exit={{ x: "100%", opacity: 0 }}
               transition={{ type: "spring", damping: 25, stiffness: 200 }}
-              className="fixed inset-y-0 right-0 sm:top-4 sm:bottom-4 sm:right-4 w-full sm:max-w-md bg-white dark:bg-midnight rounded-none sm:rounded-[1.5rem] sm:rounded-[2rem] shadow-2xl z-50 flex flex-col border border-black/10 dark:border-white/10 overflow-hidden transform-gpu will-change-transform"
+              className="fixed inset-y-0 right-0 sm:top-4 sm:bottom-4 sm:right-4 w-full sm:max-w-md bg-white dark:bg-[#18181B] rounded-none sm:rounded-[1.5rem] sm:rounded-[2rem] shadow-2xl z-50 flex flex-col border border-[#E4E4E7] dark:border-[#27272A] overflow-hidden transform-gpu will-change-transform"
             >
-              <div className="p-8 bg-gradient-to-br from-[#FAFAFA] to-white border-b border-black/5 dark:border-white/5 flex justify-between items-start shrink-0">
+              <div className="p-8 bg-[#FAFAFA] dark:bg-[#18181B] border-b border-[#E4E4E7] dark:border-[#27272A] flex justify-between items-start shrink-0">
                 <div>
-                  <span className={`${editingId ? 'bg-[#F4F4F5] text-charcoal border-border' : 'bg-brand-tint text-brand border-brand-border'}px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest mb-3 inline-flex items-center gap-1.5 shadow-sm dark:shadow-none border`}>
+                  <span className="px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest mb-3 inline-flex items-center gap-1.5 shadow-sm dark:shadow-none border bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border-[#E4E4E7] dark:border-[#3F3F46]">
                     {editingId ? <Pencil className="w-3 h-3" /> : <Sparkles className="w-3 h-3" />}
                     {editingId ? "Edit Client" : "Partner Access"}
                   </span>
-                  <h2 className="text-2xl font-black text-midnight dark:text-white tracking-tight">
+                  <h2 className="text-2xl font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tight">
                     {editingId ? "Edit Client" : "Provision Client"}
                   </h2>
                 </div>
-                <button onClick={() => setIsProvisioning(false)} className="w-8 h-8 rounded-full bg-black/5 dark:bg-white/5 flex items-center justify-center hover:bg-black/10 dark:bg-white/10 transition-colors">
+                <button onClick={() => setIsProvisioning(false)} className="w-8 h-8 rounded-full bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] flex items-center justify-center hover:bg-[#E4E4E7] dark:hover:bg-[#3F3F46] transition-colors">
                   <X className="w-4 h-4" />
                 </button>
               </div>
@@ -572,74 +572,74 @@ export default function AdminClientsPage() {
                 <div className="space-y-4">
                   <div className="grid grid-cols-12 gap-3">
                     <div className="col-span-5">
-                      <label className="block text-[10px] font-bold text-carbon dark:text-white/60 uppercase tracking-wider mb-2">First Name</label>
-                      <input name="firstName" value={formData.firstName} onChange={handleFormChange} required className="w-full bg-black/5 border border-transparent rounded-xl p-3 text-sm font-bold text-midnight dark:text-white focus:bg-white dark:focus:bg-midnight/60 focus:border-brand focus:ring-4 focus:ring-brand/10 transition-all outline-none" />
+                      <label className="block text-[10px] font-bold text-[#71717A] dark:text-[#A1A1AA] uppercase tracking-wider mb-2">First Name</label>
+                      <input name="firstName" value={formData.firstName} onChange={handleFormChange} required className="w-full bg-[#F4F4F5] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] rounded-xl p-3 text-sm font-bold text-[#18181B] dark:text-[#FAFAFA] focus:bg-white dark:focus:bg-[#18181B] focus:border-[#18181B] dark:focus:border-[#FAFAFA] transition-all outline-none" />
                     </div>
                     <div className="col-span-2">
-                      <label className="block text-[10px] font-bold text-carbon dark:text-white/60 uppercase tracking-wider mb-2">M.I.</label>
-                      <input name="middleName" value={formData.middleName} onChange={handleFormChange} maxLength={2} className="w-full bg-black/5 border border-transparent rounded-xl p-3 text-sm font-bold text-midnight dark:text-white text-center focus:bg-white dark:focus:bg-midnight/60 focus:border-brand focus:ring-4 focus:ring-brand/10 transition-all outline-none" />
+                      <label className="block text-[10px] font-bold text-[#71717A] dark:text-[#A1A1AA] uppercase tracking-wider mb-2">M.I.</label>
+                      <input name="middleName" value={formData.middleName} onChange={handleFormChange} maxLength={2} className="w-full bg-[#F4F4F5] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] rounded-xl p-3 text-sm font-bold text-[#18181B] dark:text-[#FAFAFA] text-center focus:bg-white dark:focus:bg-[#18181B] focus:border-[#18181B] dark:focus:border-[#FAFAFA] transition-all outline-none" />
                     </div>
                     <div className="col-span-5">
-                      <label className="block text-[10px] font-bold text-carbon dark:text-white/60 uppercase tracking-wider mb-2">Last Name</label>
-                      <input name="lastName" value={formData.lastName} onChange={handleFormChange} required className="w-full bg-black/5 border border-transparent rounded-xl p-3 text-sm font-bold text-midnight dark:text-white focus:bg-white dark:focus:bg-midnight/60 focus:border-brand focus:ring-4 focus:ring-brand/10 transition-all outline-none" />
+                      <label className="block text-[10px] font-bold text-[#71717A] dark:text-[#A1A1AA] uppercase tracking-wider mb-2">Last Name</label>
+                      <input name="lastName" value={formData.lastName} onChange={handleFormChange} required className="w-full bg-[#F4F4F5] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] rounded-xl p-3 text-sm font-bold text-[#18181B] dark:text-[#FAFAFA] focus:bg-white dark:focus:bg-[#18181B] focus:border-[#18181B] dark:focus:border-[#FAFAFA] transition-all outline-none" />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-2 gap-3">
                     <div>
-                      <label className="text-[9px] font-black uppercase tracking-widest text-carbon dark:text-white/60 block mb-1.5 ml-1">Birthdate</label>
-                      <input type="date" name="birthdate" value={formData.birthdate} onChange={handleFormChange} className="w-full bg-black/5 border border-transparent rounded-xl p-3 text-sm font-bold text-midnight dark:text-white focus:bg-white dark:focus:bg-midnight/60 focus:border-brand focus:ring-4 focus:ring-brand/10 transition-all outline-none appearance-none [color-scheme:light] dark:[color-scheme:dark]" />
+                      <label className="text-[9px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] block mb-1.5 ml-1">Birthdate</label>
+                      <input type="date" name="birthdate" value={formData.birthdate} onChange={handleFormChange} className="w-full bg-[#F4F4F5] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] rounded-xl p-3 text-sm font-bold text-[#18181B] dark:text-[#FAFAFA] focus:bg-white dark:focus:bg-[#18181B] focus:border-[#18181B] dark:focus:border-[#FAFAFA] transition-all outline-none appearance-none [color-scheme:light] dark:[color-scheme:dark]" />
                     </div>
                     <div>
-                      <label className="text-[9px] font-black uppercase tracking-widest text-carbon dark:text-white/60 block mb-1.5 ml-1">Org Type</label>
+                      <label className="text-[9px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] block mb-1.5 ml-1">Org Type</label>
                       <div className="relative">
-                        <select name="orgType" value={formData.orgType} onChange={handleFormChange as any} className="w-full bg-black/5 border border-transparent rounded-xl p-3 pl-4 text-sm font-bold text-midnight dark:text-white focus:bg-white dark:focus:bg-midnight/60 focus:border-brand focus:ring-4 focus:ring-brand/10 transition-all outline-none shadow-inner appearance-none">
-                          <option value="" disabled className="bg-white dark:bg-midnight text-midnight dark:text-white">Select Org Type</option>
-                          <option value="Corporate" className="bg-white dark:bg-midnight text-midnight dark:text-white">Corporate</option>
-                          <option value="Academic" className="bg-white dark:bg-midnight text-midnight dark:text-white">Academic</option>
-                          <option value="Government" className="bg-white dark:bg-midnight text-midnight dark:text-white">Government</option>
-                          <option value="Independent" className="bg-white dark:bg-midnight text-midnight dark:text-white">Independent</option>
-                          <option value="Not Applicable" className="bg-white dark:bg-midnight text-midnight dark:text-white">Not Applicable</option>
+                        <select name="orgType" value={formData.orgType} onChange={handleFormChange as any} className="w-full bg-[#F4F4F5] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] rounded-xl p-3 pl-4 text-sm font-bold text-[#18181B] dark:text-[#FAFAFA] focus:bg-white dark:focus:bg-[#18181B] focus:border-[#18181B] dark:focus:border-[#FAFAFA] transition-all outline-none appearance-none cursor-pointer">
+                          <option value="" disabled className="bg-white dark:bg-[#18181B] text-[#18181B] dark:text-[#FAFAFA]">Select Org Type</option>
+                          <option value="Corporate" className="bg-white dark:bg-[#18181B] text-[#18181B] dark:text-[#FAFAFA]">Corporate</option>
+                          <option value="Academic" className="bg-white dark:bg-[#18181B] text-[#18181B] dark:text-[#FAFAFA]">Academic</option>
+                          <option value="Government" className="bg-white dark:bg-[#18181B] text-[#18181B] dark:text-[#FAFAFA]">Government</option>
+                          <option value="Independent" className="bg-white dark:bg-[#18181B] text-[#18181B] dark:text-[#FAFAFA]">Independent</option>
+                          <option value="Not Applicable" className="bg-white dark:bg-[#18181B] text-[#18181B] dark:text-[#FAFAFA]">Not Applicable</option>
                         </select>
                       </div>
                     </div>
                   </div>
                   
                   <div>
-                    <label className="text-[9px] font-black uppercase tracking-widest text-carbon dark:text-white/60 block mb-1.5 ml-1">Full Address</label>
-                    <textarea name="address" value={formData.address} onChange={handleFormChange as any} rows={2} required className="w-full bg-black/5 border border-transparent rounded-xl p-3 text-sm font-bold text-midnight dark:text-white focus:bg-white dark:focus:bg-midnight/60 focus:border-brand focus:ring-4 focus:ring-brand/10 transition-all outline-none resize-none" />
+                    <label className="text-[9px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] block mb-1.5 ml-1">Full Address</label>
+                    <textarea name="address" value={formData.address} onChange={handleFormChange as any} rows={2} required className="w-full bg-[#F4F4F5] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] rounded-xl p-3 text-sm font-bold text-[#18181B] dark:text-[#FAFAFA] focus:bg-white dark:focus:bg-[#18181B] focus:border-[#18181B] dark:focus:border-[#FAFAFA] transition-all outline-none resize-none" />
                   </div>
                 </div>
 
-                <div className="h-px bg-black/5 dark:bg-white/5 w-full"></div>
+                <div className="h-px bg-[#E4E4E7] dark:bg-[#27272A] w-full"></div>
 
                 {/* Login Credentials */}
                 <div className="space-y-4">
                   <div>
-                    <label className="text-[9px] font-black uppercase tracking-widest text-carbon dark:text-white/60 block mb-1.5 ml-1">Email Address</label>
+                    <label className="text-[9px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] block mb-1.5 ml-1">Email Address</label>
                     <div className="relative">
-                      <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-carbon dark:text-white/60" />
-                      <input name="email" value={formData.email} onChange={handleFormChange} type="email" placeholder="contact@company.com" className="w-full bg-black/5 dark:bg-white/5 border border-transparent rounded-xl py-3.5 pl-11 pr-4 text-sm font-bold text-midnight dark:text-white focus:bg-white dark:focus:bg-midnight/60 focus:border-brand focus:ring-4 focus:ring-brand/10 transition-all outline-none shadow-inner" />
+                      <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#71717A] dark:text-[#A1A1AA]" />
+                      <input name="email" value={formData.email} onChange={handleFormChange} type="email" placeholder="contact@company.com" className="w-full bg-[#F4F4F5] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] rounded-xl py-3.5 pl-11 pr-4 text-sm font-bold text-[#18181B] dark:text-[#FAFAFA] focus:bg-white dark:focus:bg-[#18181B] focus:border-[#18181B] dark:focus:border-[#FAFAFA] transition-all outline-none" />
                     </div>
                   </div>
                   <div>
-                    <label className="text-[9px] font-black uppercase tracking-widest text-carbon dark:text-white/60 block mb-1.5 ml-1">{editingId ? "Reset Password (Optional)" : "Temporary Password"}</label>
+                    <label className="text-[9px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] block mb-1.5 ml-1">{editingId ? "Reset Password (Optional)" : "Temporary Password"}</label>
                     <div className="relative">
-                      <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-carbon dark:text-white/60" />
-                      <input name="password" value={formData.password} onChange={handleFormChange} type="password" placeholder={editingId ? "Leave blank to keep current" : "••••••••"} className="w-full bg-black/5 dark:bg-white/5 border border-transparent rounded-xl py-3.5 pl-11 pr-4 text-sm font-bold text-midnight dark:text-white focus:bg-white dark:focus:bg-midnight/60 focus:border-brand focus:ring-4 focus:ring-brand/10 transition-all outline-none shadow-inner" />
+                      <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#71717A] dark:text-[#A1A1AA]" />
+                      <input name="password" value={formData.password} onChange={handleFormChange} type="password" placeholder={editingId ? "Leave blank to keep current" : "••••••••"} className="w-full bg-[#F4F4F5] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] rounded-xl py-3.5 pl-11 pr-4 text-sm font-bold text-[#18181B] dark:text-[#FAFAFA] focus:bg-white dark:focus:bg-[#18181B] focus:border-[#18181B] dark:focus:border-[#FAFAFA] transition-all outline-none" />
                     </div>
-                    {!editingId && <p className="text-[9px] font-bold text-carbon/60 mt-1.5 ml-1 leading-relaxed">They will be forced to change this upon first login.</p>}
+                    {!editingId && <p className="text-[9px] font-bold text-[#71717A] dark:text-[#A1A1AA] mt-1.5 ml-1 leading-relaxed">They will be forced to change this upon first login.</p>}
                   </div>
                 </div>
 
               </div>
 
               {/* Action Footer */}
-              <div className="p-6 bg-white dark:bg-midnight/40 border-t border-black/5 dark:border-white/5 shrink-0">
+              <div className="p-6 bg-[#FAFAFA] dark:bg-[#18181B] border-t border-[#E4E4E7] dark:border-[#27272A] shrink-0">
                 <button 
                   onClick={submitProvisioning}
                   disabled={isSubmitting}
-                  className="w-full bg-midnight text-white py-4 rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-carbon hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-2 shadow-xl shadow-midnight/20 disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="w-full bg-[#18181B] text-white dark:bg-[#FAFAFA] dark:text-[#18181B] py-4 rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-[#27272A] dark:hover:bg-white/90 hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-2 shadow-xl shadow-black/10 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {isSubmitting ? <Loader2 className="w-4 h-4 animate-spin" /> : editingId ? <>Save Changes <Pencil className="w-4 h-4" /></> : <>Create & Dispatch Invite <UserPlus className="w-4 h-4" /></>}
                 </button>
@@ -668,22 +668,21 @@ export default function AdminClientsPage() {
 function StatusBadge({ status }: { status: ClientData["status"] }) {
   if (status === "Active") {
     return (
-      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7]/60 dark:border-[#27272A] text-[9px] font-black uppercase tracking-widest shadow-sm dark:shadow-none whitespace-nowrap">
-        <CheckCircle2 className="w-3 h-3" /> Verified
+      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7] dark:border-[#3F3F46] text-[9px] font-black uppercase tracking-widest shadow-sm dark:shadow-none whitespace-nowrap">
+        <CheckCircle2 className="w-3 h-3 text-[#18181B] dark:text-[#FAFAFA]" /> Verified
       </span>
     );
   }
   if (status === "Pending Verification") {
     return (
-      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F4F4F5] dark:bg-[#27272A] text-charcoal border border-border text-[9px] font-black uppercase tracking-widest shadow-sm dark:shadow-none relative whitespace-nowrap">
-        <span className="animate-ping absolute left-3 w-2 h-2 rounded-full bg-brand opacity-50"></span>
+      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F4F4F5] dark:bg-[#27272A] text-[#71717A] dark:text-[#A1A1AA] border border-[#E4E4E7] dark:border-[#3F3F46] text-[9px] font-black uppercase tracking-widest shadow-sm dark:shadow-none relative whitespace-nowrap">
         <ShieldAlert className="w-3 h-3 relative z-10" /> Pending KYC
       </span>
     );
   }
   if (status === "Suspended") {
     return (
-      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-danger-tint text-danger border border-danger-border text-[9px] font-black uppercase tracking-widest shadow-sm dark:shadow-none whitespace-nowrap">
+      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#18181B] text-white dark:bg-white dark:text-[#18181B] border border-[#18181B] dark:border-[#FAFAFA] text-[9px] font-black uppercase tracking-widest shadow-sm dark:shadow-none whitespace-nowrap">
         <Ban className="w-3 h-3" /> Suspended
       </span>
     );
