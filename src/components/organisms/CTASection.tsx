@@ -1,7 +1,7 @@
 // src/components/organisms/CTASection.tsx
 "use client";
 
-import { useState, useRef, MouseEvent } from "react";
+import { useState, useRef, useEffect, MouseEvent } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
@@ -13,8 +13,8 @@ const LOOKBOOK_TALENTS = [
     name: "Aria Montgomery",
     category: "Runway & Editorial",
     image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=85",
-    x: -300,
-    y: 32,
+    x: -320,
+    y: 28,
     rotate: -12,
     scale: 0.9,
     zIndex: 10,
@@ -24,8 +24,8 @@ const LOOKBOOK_TALENTS = [
     name: "Julian Vance",
     category: "Master of Ceremonies",
     image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=85",
-    x: -200,
-    y: 12,
+    x: -210,
+    y: 10,
     rotate: -8,
     scale: 0.94,
     zIndex: 12,
@@ -35,10 +35,10 @@ const LOOKBOOK_TALENTS = [
     name: "Elena Rostova",
     category: "Performance Artist",
     image: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=600&q=85",
-    x: -100,
+    x: -105,
     y: -4,
     rotate: -4,
-    scale: 0.97,
+    scale: 0.98,
     zIndex: 14,
   },
   {
@@ -57,10 +57,10 @@ const LOOKBOOK_TALENTS = [
     name: "David Thorne",
     category: "Keynote Speaker",
     image: "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=600&q=85",
-    x: 100,
+    x: 105,
     y: -4,
     rotate: 4,
-    scale: 0.97,
+    scale: 0.98,
     zIndex: 14,
   },
   {
@@ -68,8 +68,8 @@ const LOOKBOOK_TALENTS = [
     name: "Marcus Sterling",
     category: "VIP Luxury Host",
     image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=85",
-    x: 200,
-    y: 12,
+    x: 210,
+    y: 10,
     rotate: 8,
     scale: 0.94,
     zIndex: 12,
@@ -79,8 +79,8 @@ const LOOKBOOK_TALENTS = [
     name: "Camille Laurent",
     category: "Brand Ambassador",
     image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=600&q=85",
-    x: 300,
-    y: 32,
+    x: 320,
+    y: 28,
     rotate: 12,
     scale: 0.9,
     zIndex: 10,
@@ -90,8 +90,9 @@ const LOOKBOOK_TALENTS = [
 export default function CTASection() {
   const sectionRef = useRef<HTMLElement>(null);
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
+  const [paparazziFlashIdx, setPaparazziFlashIdx] = useState<number | null>(null);
 
-  // Mouse 3D tilt tracking
+  // 3D Parallax Mouse Tilt
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
 
@@ -99,8 +100,8 @@ export default function CTASection() {
   const smoothX = useSpring(mouseX, springConfig);
   const smoothY = useSpring(mouseY, springConfig);
 
-  const rotateX = useTransform(smoothY, [-0.5, 0.5], [4, -4]);
-  const rotateY = useTransform(smoothX, [-0.5, 0.5], [-6, 6]);
+  const rotateX = useTransform(smoothY, [-0.5, 0.5], [5, -5]);
+  const rotateY = useTransform(smoothX, [-0.5, 0.5], [-7, 7]);
 
   const handleMouseMove = (e: MouseEvent<HTMLElement>) => {
     if (!sectionRef.current) return;
@@ -117,6 +118,20 @@ export default function CTASection() {
     setHoveredIdx(null);
   };
 
+  // Autonomous Paparazzi Flash Strobe Rhythm
+  useEffect(() => {
+    const interval = setInterval(() => {
+      // Pick a random talent portrait to briefly catch the flash if user is not actively hovering
+      if (hoveredIdx === null) {
+        const randomIdx = Math.floor(Math.random() * LOOKBOOK_TALENTS.length);
+        setPaparazziFlashIdx(randomIdx);
+        setTimeout(() => setPaparazziFlashIdx(null), 400);
+      }
+    }, 2800);
+
+    return () => clearInterval(interval);
+  }, [hoveredIdx]);
+
   return (
     <section
       ref={sectionRef}
@@ -124,23 +139,24 @@ export default function CTASection() {
       onMouseLeave={handleMouseLeave}
       className="relative z-20 py-20 sm:py-24 lg:py-28 w-full overflow-hidden bg-[#09090B] text-white select-none"
     >
-      {/* Subtle Ambient Radial Glow */}
+      {/* Subtle Studio Radial Glow */}
       <div className="hidden md:block pointer-events-none">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[750px] h-[500px] bg-[radial-gradient(ellipse_at_50%_50%,rgba(255,255,255,0.05)_0%,transparent_70%)]" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[550px] bg-[radial-gradient(ellipse_at_50%_50%,rgba(255,255,255,0.06)_0%,transparent_70%)]" />
       </div>
 
       <div className="max-w-6xl mx-auto px-6 lg:px-12 relative z-10 flex flex-col items-center">
-        
-        {/* =========================================================
-            UNIFIED FANNED LOOKBOOK ARC (Frames the Headline Tightly)
-            ========================================================= */}
-        <div className="hidden md:flex relative h-[210px] sm:h-[230px] lg:h-[250px] w-full items-center justify-center -mb-4 lg:-mb-6 [perspective:1000px] z-10">
+        {/* ========================================================
+            DESKTOP: LIVING MAGAZINE COVER ARC WITH PAPARAZZI FLASH
+            7-Card Asymmetric Arc that overlaps the typography frame
+            ======================================================== */}
+        <div className="hidden md:flex relative h-[220px] sm:h-[240px] lg:h-[260px] w-full items-center justify-center -mb-4 lg:-mb-6 [perspective:1200px] z-10">
           <motion.div
             style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
             className="relative w-full max-w-4xl h-full flex items-center justify-center will-change-transform"
           >
             {LOOKBOOK_TALENTS.map((item, idx) => {
               const isHovered = hoveredIdx === idx;
+              const isPaparazziFlashed = paparazziFlashIdx === idx;
               const isDimmed = hoveredIdx !== null && !isHovered;
 
               return (
@@ -150,17 +166,22 @@ export default function CTASection() {
                   onMouseEnter={() => setHoveredIdx(idx)}
                   className="absolute cursor-pointer block"
                   style={{
-                    transform: `translate3d(${item.x}px, ${isHovered ? item.y - 18 : item.y}px, 0px) rotate(${isHovered ? 0 : item.rotate}deg) scale(${isHovered ? item.scale * 1.12 : item.scale})`,
+                    transform: `translate3d(${item.x}px, ${
+                      isHovered ? item.y - 18 : item.y
+                    }px, ${isHovered ? 30 : 0}px) rotate(${isHovered ? 0 : item.rotate}deg) scale(${
+                      isHovered ? item.scale * 1.12 : item.scale
+                    })`,
                     zIndex: isHovered ? 40 : item.zIndex,
-                    transition: "transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), z-index 0.2s ease",
+                    transition:
+                      "transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), z-index 0.2s ease",
                   }}
                 >
                   <div
                     className={`relative w-32 sm:w-36 lg:w-40 aspect-[3/4] rounded-2xl overflow-hidden border transition-all duration-400 bg-[#18181B] shadow-[0_16px_36px_rgba(0,0,0,0.7)] ${
-                      isHovered
-                        ? "border-[#FFFFFF] shadow-[0_20px_50px_rgba(255,255,255,0.25)] ring-1 ring-white/50"
+                      isHovered || isPaparazziFlashed
+                        ? "border-[#FFFFFF] shadow-[0_0_30px_rgba(255,255,255,0.35),0_20px_50px_rgba(0,0,0,0.8)] ring-1 ring-white/50"
                         : isDimmed
-                        ? "border-white/10 opacity-40 brightness-75 grayscale"
+                        ? "border-white/10 opacity-40 brightness-75 grayscale-[0.25]"
                         : "border-white/15 opacity-90 hover:opacity-100"
                     }`}
                   >
@@ -169,25 +190,29 @@ export default function CTASection() {
                       alt={item.name}
                       fill
                       sizes="200px"
-                      className="object-cover"
+                      className={`object-cover transition-all duration-400 ${
+                        isHovered || isPaparazziFlashed
+                          ? "brightness-[1.25] contrast-[1.1] scale-105"
+                          : "brightness-100 contrast-100"
+                      }`}
                     />
 
                     {/* Gradient Overlay */}
                     <div className="absolute inset-0 bg-gradient-to-t from-[#09090B] via-black/15 to-transparent" />
 
-                    {/* Card Formal Label */}
+                    {/* Formal Name & Category */}
                     <div className="absolute bottom-2.5 left-2.5 right-2.5">
                       <p className="font-heading text-xs font-bold text-white truncate">
                         {item.name}
                       </p>
-                      <p className="text-[8px] font-sans text-[#A1A1AA] uppercase tracking-wider truncate">
+                      <p className="text-[8px] font-sans text-[#A1A1AA] uppercase tracking-wider truncate mt-0.5">
                         {item.category}
                       </p>
                     </div>
 
-                    {/* Hover Explore Pill */}
+                    {/* Studio Flash Hover Pill */}
                     {isHovered && (
-                      <div className="absolute inset-x-2.5 top-2.5 py-1 px-2 rounded-full bg-white text-[#18181B] text-[8px] font-bold uppercase tracking-wider flex items-center justify-between shadow-md">
+                      <div className="absolute inset-x-2.5 top-2.5 py-1 px-2.5 rounded-full bg-white text-[#18181B] text-[8px] font-heading font-bold uppercase tracking-wider flex items-center justify-between shadow-md">
                         <span>Profile</span>
                         <ArrowRight className="w-2.5 h-2.5 text-[#18181B]" />
                       </div>
@@ -199,9 +224,9 @@ export default function CTASection() {
           </motion.div>
         </div>
 
-        {/* =========================================================
-            MOBILE HORIZONTAL TALENT RAIL (< 768px)
-            ========================================================= */}
+        {/* ========================================================
+            MOBILE TALENT SWIPE RAIL (< 768px)
+            ======================================================== */}
         <div className="md:hidden flex gap-3 overflow-x-auto no-scrollbar pb-4 pt-1 snap-x snap-mandatory px-2 -mx-4 mb-6 w-full">
           {LOOKBOOK_TALENTS.map((item) => (
             <Link
@@ -218,17 +243,19 @@ export default function CTASection() {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
               <div className="absolute bottom-2.5 left-2.5 right-2.5">
-                <p className="text-xs font-bold text-white truncate">{item.name}</p>
-                <p className="text-[8px] text-[#A1A1AA] uppercase">{item.category}</p>
+                <p className="font-heading text-xs font-bold text-white truncate">{item.name}</p>
+                <p className="text-[8px] font-sans text-[#A1A1AA] uppercase mt-0.5">{item.category}</p>
               </div>
             </Link>
           ))}
         </div>
 
-        {/* =========================================================
-            CENTRAL FORMAL HEADLINE & CALL TO ACTION
-            ========================================================= */}
-        <div className="relative z-20 max-w-3xl text-center flex flex-col items-center">
+        {/* ========================================================
+            CENTRAL FOLD-OUT MAGAZINE COVER MASTHEAD & CALL TO ACTION
+            Framed tightly by fine hairline borders
+            ======================================================== */}
+        <div className="relative z-20 max-w-3xl text-center flex flex-col items-center p-6 sm:p-8 rounded-3xl border border-white/10 bg-white/[0.02] backdrop-blur-md shadow-2xl">
+          {/* Eyebrow Pill */}
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-white/10 bg-white/5 backdrop-blur-md mb-4 shadow-sm">
             <Sparkles className="w-3.5 h-3.5 text-[#FFFFFF]" />
             <span className="text-[10px] font-sans font-semibold uppercase tracking-widest text-[#FAFAFA]">
@@ -236,14 +263,19 @@ export default function CTASection() {
             </span>
           </div>
 
+          {/* Master Headline (Exact Preserved Text Size) */}
           <h2 className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl tracking-tight text-[#FFFFFF] mb-4 leading-tight">
-            Ready to curate your <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFFFFF] via-[#F4F4F5] to-[#A1A1AA]">masterpiece?</span>
+            Ready to curate your{" "}
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFFFFF] via-[#F4F4F5] to-[#A1A1AA]">
+              masterpiece?
+            </span>
           </h2>
 
           <p className="text-[#E4E4E7] font-sans font-normal max-w-lg mx-auto mb-8 text-sm sm:text-base leading-relaxed">
             Gain direct access to vetted high-fashion models, keynote luminaries, and executive event specialists. All bookings held in our verified escrow vault.
           </p>
 
+          {/* Action Buttons */}
           <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
             <Link
               href="/roster"
@@ -262,7 +294,7 @@ export default function CTASection() {
             </Link>
           </div>
 
-          {/* Formal Service Guarantees */}
+          {/* Service Guarantees */}
           <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 mt-8 pt-6 border-t border-white/10 text-[#71717A] text-[10px] sm:text-xs font-sans uppercase tracking-wider">
             <span className="flex items-center gap-1.5 text-[#E4E4E7]">
               <ShieldCheck className="w-3.5 h-3.5 text-white" />
@@ -274,7 +306,6 @@ export default function CTASection() {
             <span className="text-[#E4E4E7]">24/7 Executive Concierge</span>
           </div>
         </div>
-
       </div>
     </section>
   );

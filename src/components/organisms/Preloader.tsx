@@ -14,6 +14,9 @@ const DEFAULT_PRELOAD_IMAGES = [
   "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=1200&q=85",
 ];
 
+const whipEase = [0.87, 0, 0.13, 1] as const;
+const commercialEase = [0.22, 1, 0.36, 1] as const;
+
 const scrollToTop = () => {
   if (typeof window !== "undefined") {
     if ("scrollRestoration" in window.history) {
@@ -28,7 +31,7 @@ const scrollToTop = () => {
 
 export default function Preloader({ imageUrls = DEFAULT_PRELOAD_IMAGES, onComplete }: PreloaderProps) {
   const [isVisible, setIsVisible] = useState(false);
-  const [isFadingOut, setIsFadingOut] = useState(false);
+  const [phase, setPhase] = useState<"holding" | "whip" | "done">("holding");
   const onCompleteRef = useRef(onComplete);
   onCompleteRef.current = onComplete;
 
@@ -36,7 +39,7 @@ export default function Preloader({ imageUrls = DEFAULT_PRELOAD_IMAGES, onComple
     // 1. Lock scroll to top immediately on mount
     scrollToTop();
 
-    // 2. Check session storage: run only once per session
+    // 2. Check session storage: run only once per browsing session
     try {
       if (sessionStorage.getItem("alm_preloader_seen")) {
         setIsVisible(false);
@@ -45,10 +48,10 @@ export default function Preloader({ imageUrls = DEFAULT_PRELOAD_IMAGES, onComple
         return;
       }
     } catch {
-      // In restricted contexts
+      // In restricted or sandboxed environments
     }
 
-    // 3. Respect reduced motion
+    // 3. Respect reduced motion preferences
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       try {
         sessionStorage.setItem("alm_preloader_seen", "true");
@@ -63,7 +66,7 @@ export default function Preloader({ imageUrls = DEFAULT_PRELOAD_IMAGES, onComple
     document.body.style.overflow = "hidden";
     scrollToTop();
 
-    // 4. Preload hero assets in background
+    // 4. Warm up and decode hero assets in background
     const urls = imageUrls.length > 0 ? imageUrls : DEFAULT_PRELOAD_IMAGES;
     urls.forEach((src) => {
       const img = new Image();
@@ -73,26 +76,28 @@ export default function Preloader({ imageUrls = DEFAULT_PRELOAD_IMAGES, onComple
       }
     });
 
-    // 5. Minimalist ~0.7s total sequence
-    const tFade = setTimeout(() => {
-      setIsFadingOut(true);
+    // 5. Video-Edit Whip-Sweep Sequence
+    // Phase 1 (Holding): Wordmark + Laser Line (0 - 450ms)
+    const tWhip = setTimeout(() => {
+      setPhase("whip");
+      scrollToTop();
+    }, 450);
+
+    // Phase 2 (Done): Unlock scroll & mark session complete (850ms)
+    const tDone = setTimeout(() => {
+      setPhase("done");
+      setIsVisible(false);
       document.body.style.overflow = "";
       scrollToTop();
       try {
         sessionStorage.setItem("alm_preloader_seen", "true");
       } catch {}
-    }, 650);
-
-    const tComplete = setTimeout(() => {
-      setIsVisible(false);
-      document.body.style.overflow = "";
-      scrollToTop();
       onCompleteRef.current?.();
-    }, 1100);
+    }, 850);
 
     return () => {
-      clearTimeout(tFade);
-      clearTimeout(tComplete);
+      clearTimeout(tWhip);
+      clearTimeout(tDone);
       document.body.style.overflow = "";
     };
   }, [imageUrls]);
@@ -101,36 +106,55 @@ export default function Preloader({ imageUrls = DEFAULT_PRELOAD_IMAGES, onComple
 
   return (
     <AnimatePresence>
-      {!isFadingOut && (
-        <motion.div
-          key="minimalist-preloader"
-          initial={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.45, ease: "easeOut" }}
-          className="fixed inset-0 z-[99999] bg-[#FAFAFA] flex flex-col items-center justify-center select-none pointer-events-auto"
-          role="status"
-          aria-label="Loading application"
-        >
-          {/* Formal Minimalist ALM Wordmark */}
-          <div className="flex flex-col items-center text-center px-6">
-            <h1 className="font-heading font-bold text-xl sm:text-2xl tracking-[0.35em] text-[#18181B] uppercase">
-              ALM T.A.L.E.N.T.
-            </h1>
-            <p className="font-sans text-[9px] sm:text-[10px] font-medium tracking-[0.3em] text-[#71717A] uppercase mt-2.5">
-              Curated Luxury Management
-            </p>
+      {phase !== "done" && (
+        <div className="fixed inset-0 z-[99999] pointer-events-none select-none overflow-hidden" role="status" aria-label="Loading ALM Talent">
+          {/* Razor Studio Flash Overlay: triggers with whip cut */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={phase === "whip" ? { opacity: [0, 0.95, 0] } : { opacity: 0 }}
+            transition={{ duration: 0.35, ease: "easeOut" }}
+            className="fixed inset-0 z-[99999] bg-[#FFFFFF] pointer-events-none"
+            aria-hidden="true"
+          />
 
-            {/* Subtle 1px progress line */}
-            <div className="w-36 sm:w-44 h-[1.5px] bg-[#E4E4E7] overflow-hidden mt-7 relative rounded-full">
-              <motion.div
-                initial={{ scaleX: 0 }}
-                animate={{ scaleX: 1 }}
-                transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-                className="w-full h-full bg-[#18181B] origin-left"
-              />
+          {/* Primary Whip Curtain: Sweeps upward with video speed-ramp easing */}
+          <motion.div
+            initial={{ y: "0%" }}
+            animate={phase === "whip" ? { y: "-100%" } : { y: "0%" }}
+            transition={{ duration: 0.45, ease: whipEase }}
+            className="fixed inset-0 z-[99998] bg-[#18181B] flex flex-col items-center justify-center pointer-events-auto"
+          >
+            {/* Minimalist Architectural ALM Wordmark */}
+            <div className="flex flex-col items-center text-center px-6">
+              <motion.h1
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.35, ease: commercialEase }}
+                className="font-heading font-bold text-xl sm:text-2xl tracking-[0.35em] text-[#FFFFFF] uppercase"
+              >
+                ALM T.A.L.E.N.T.
+              </motion.h1>
+              <motion.p
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.35, delay: 0.1, ease: commercialEase }}
+                className="font-sans text-[9px] sm:text-[10px] font-medium tracking-[0.3em] text-[#A1A1AA] uppercase mt-2.5"
+              >
+                Curated Luxury Management
+              </motion.p>
+
+              {/* 1px Razor Laser Line */}
+              <div className="w-36 sm:w-44 h-[1.5px] bg-white/15 overflow-hidden mt-7 relative rounded-full">
+                <motion.div
+                  initial={{ scaleX: 0 }}
+                  animate={{ scaleX: 1 }}
+                  transition={{ duration: 0.45, ease: whipEase }}
+                  className="w-full h-full bg-[#FFFFFF] origin-left"
+                />
+              </div>
             </div>
-          </div>
-        </motion.div>
+          </motion.div>
+        </div>
       )}
     </AnimatePresence>
   );
