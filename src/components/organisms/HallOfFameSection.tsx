@@ -5,7 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useState, useEffect, useRef, MouseEvent } from "react";
 import { motion, Variants, useMotionValue, useSpring, useTransform } from "framer-motion";
-import { Trophy, Award, Crown, Star, ArrowRight, Loader2 } from "lucide-react";
+import { Trophy, Award, Crown, Star, ArrowRight, Loader2, Sparkles } from "lucide-react";
 import { getLandingTalents } from "@/actions/landing";
 
 export default function HallOfFameSection() {
@@ -16,7 +16,7 @@ export default function HallOfFameSection() {
   const [talents, setTalents] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [hoveredPodiumId, setHoveredPodiumId] = useState<string | null>(null);
-  const [hoveredRunnerId, setHoveredRunnerId] = useState<string | null>(null);
+  const [hoveredHonorId, setHoveredHonorId] = useState<string | null>(null);
 
   const sectionRef = useRef<HTMLElement>(null);
 
@@ -51,6 +51,7 @@ export default function HallOfFameSection() {
       .replace(/\s+/g, "");
   };
 
+  // Filter and sort by score
   const filtered = talents
     .filter((t) => {
       if (activeCategory === "Overall") return true;
@@ -60,14 +61,18 @@ export default function HallOfFameSection() {
     })
     .sort((a, b) => b.score - a.score);
 
-  const topThree = filtered.slice(0, 3);
-  const runnersUp = filtered.slice(3);
+  // ========================================================
+  // STRICT TOP 10 ONLY CAP (Never display rank 11 or lower)
+  // ========================================================
+  const topTen = filtered.slice(0, 10);
+  const topThree = topTen.slice(0, 3);
+  const honorRoll = topTen.slice(3, 10); // Ranks 04 to 10 ONLY
 
   const containerVariants: Variants = {
     hidden: { opacity: 0 },
     show: {
       opacity: 1,
-      transition: { staggerChildren: 0.08 },
+      transition: { staggerChildren: 0.06 },
     },
   };
 
@@ -114,19 +119,22 @@ export default function HallOfFameSection() {
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-white/10 bg-white/5 backdrop-blur-md mb-4 shadow-lg">
             <Trophy className="w-4 h-4 text-[#FFFFFF]" />
             <span className="text-[10px] font-sans font-semibold uppercase tracking-widest text-[#F4F4F5]">
-              Featured Rankings
+              Executive Rankings
             </span>
           </div>
-          <h2 className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl tracking-tight leading-tight mb-4 text-[#FFFFFF]">
-            Hall of <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFFFFF] via-[#F4F4F5] to-[#A1A1AA]">Fame.</span>
+          <h2 className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl tracking-tight leading-tight mb-3 text-[#FFFFFF]">
+            Hall of{" "}
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFFFFF] via-[#F4F4F5] to-[#A1A1AA]">
+              Fame.
+            </span>
           </h2>
           <p className="text-[#A1A1AA] font-sans text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
-            The ranking of our most requested, highest-rated verified event professionals.
+            The verified Top 10 ranking of our most requested, highest-rated luxury event professionals.
           </p>
         </motion.div>
 
         {/* Category Filter Pills */}
-        <div className="relative mb-12 sm:mb-20">
+        <div className="relative mb-12 sm:mb-16">
           <div
             className="flex md:flex-wrap md:justify-center gap-2 overflow-x-auto no-scrollbar snap-x snap-mandatory py-2 px-2 -mx-2 overscroll-x-contain"
             style={{ WebkitOverflowScrolling: "touch" }}
@@ -135,7 +143,7 @@ export default function HallOfFameSection() {
               <button
                 key={cat}
                 onClick={() => setActiveCategory(cat)}
-                className={`px-4 sm:px-6 py-2.5 text-[10px] sm:text-xs font-heading font-bold uppercase tracking-widest rounded-full transition-all duration-300 shrink-0 snap-center min-h-[40px] ${
+                className={`px-4 sm:px-6 py-2.5 text-[10px] sm:text-xs font-heading font-bold uppercase tracking-widest rounded-full transition-all duration-300 shrink-0 snap-center min-h-[40px] cursor-pointer ${
                   activeCategory === cat
                     ? "bg-[#FFFFFF] text-[#18181B] shadow-lg scale-105"
                     : "bg-white/5 text-[#F4F4F5]/70 hover:bg-white/10 hover:text-[#FFFFFF] border border-white/5"
@@ -151,7 +159,7 @@ export default function HallOfFameSection() {
           <div className="flex justify-center py-20">
             <Loader2 className="w-10 h-10 animate-spin text-white" />
           </div>
-        ) : filtered.length === 0 ? (
+        ) : topTen.length === 0 ? (
           <div className="text-center py-20 px-6">
             <p className="text-[#E4E4E7]/60 text-xs sm:text-sm font-semibold uppercase tracking-widest">
               No verified talents registered in this category yet.
@@ -160,20 +168,20 @@ export default function HallOfFameSection() {
         ) : (
           <>
             {/* ====================================================
-                HOLLYWOOD RED-CARPET PODIUM WITH CAMERA DEPTH-OF-FIELD
-                Hovered talent pulls focus into razor clarity & glow;
-                siblings softly blur into background bokeh
+                PART A: THE TOP 3 ARCHITECTURAL PODIUM
+                Asymmetric 3-pillar showcase: Rank #01 elevated monolith,
+                framed by Rank #02 & Rank #03 gallery pillars
                 ==================================================== */}
             <div
               onMouseLeave={() => setHoveredPodiumId(null)}
-              className="flex overflow-x-auto md:overflow-visible no-scrollbar px-2 md:px-0 pb-10 md:pb-20 snap-x snap-mandatory w-full overscroll-x-contain"
+              className="flex overflow-x-auto md:overflow-visible no-scrollbar px-2 md:px-0 pb-12 md:pb-16 snap-x snap-mandatory w-full overscroll-x-contain"
               style={{ WebkitOverflowScrolling: "touch" }}
             >
-              <div className="flex flex-row md:items-end gap-4 sm:gap-6 lg:gap-8 w-max md:w-full mx-auto [perspective:1000px] pt-10">
-                {/* 2nd Place (Left) */}
+              <div className="flex flex-row md:items-end gap-4 sm:gap-6 lg:gap-8 w-max md:w-full mx-auto [perspective:1000px] pt-12">
+                {/* Rank #02 (Left Tiered Pillar) */}
                 {topThree[1] && (
                   <div className="order-2 md:order-1 snap-center w-[270px] sm:w-[290px] md:w-1/3">
-                    <PodiumCard
+                    <ArchitecturalPodiumCard
                       talent={topThree[1]}
                       rank={2}
                       delay={0.15}
@@ -182,10 +190,11 @@ export default function HallOfFameSection() {
                     />
                   </div>
                 )}
-                {/* 1st Place (Center - Elevated) */}
+
+                {/* Rank #01 (Center Elevated Monolith) */}
                 {topThree[0] && (
-                  <div className="order-1 md:order-2 snap-center w-[270px] sm:w-[290px] md:w-1/3">
-                    <PodiumCard
+                  <div className="order-1 md:order-2 snap-center w-[280px] sm:w-[310px] md:w-1/3">
+                    <ArchitecturalPodiumCard
                       talent={topThree[0]}
                       rank={1}
                       isCenter
@@ -195,10 +204,11 @@ export default function HallOfFameSection() {
                     />
                   </div>
                 )}
-                {/* 3rd Place (Right) */}
+
+                {/* Rank #03 (Right Tiered Pillar) */}
                 {topThree[2] && (
                   <div className="order-3 md:order-3 snap-center w-[270px] sm:w-[290px] md:w-1/3">
-                    <PodiumCard
+                    <ArchitecturalPodiumCard
                       talent={topThree[2]}
                       rank={3}
                       delay={0.25}
@@ -211,100 +221,149 @@ export default function HallOfFameSection() {
             </div>
 
             {/* ====================================================
-                ELITE PERFORMERS LIST WITH CAMERA FOCUS PULL
+                PART B: RANKS 04 TO 10 EXECUTIVE HONOR ROLL LEDGER
+                Strictly capped at Rank 10 maximum (2-Column Editorial Grid)
                 ==================================================== */}
-            {runnersUp.length > 0 && (
+            {honorRoll.length > 0 && (
               <motion.div
                 variants={containerVariants}
                 initial="hidden"
                 whileInView="show"
                 viewport={{ once: true, margin: "-100px" }}
-                onMouseLeave={() => setHoveredRunnerId(null)}
-                className="max-w-4xl mx-auto space-y-3 mt-4"
+                onMouseLeave={() => setHoveredHonorId(null)}
+                className="max-w-5xl mx-auto mt-4"
               >
-                <div className="flex items-center gap-2 mb-6 border-b border-white/10 pb-4">
-                  <Award className="w-4 h-4 text-[#FFFFFF]" />
-                  <h3 className="font-heading text-xs font-bold text-[#FFFFFF] uppercase tracking-[0.2em]">
-                    Elite Performers
-                  </h3>
+                <div className="flex items-center justify-between mb-6 border-b border-white/10 pb-4">
+                  <div className="flex items-center gap-2">
+                    <Award className="w-4 h-4 text-[#FFFFFF]" />
+                    <h3 className="font-heading text-xs font-bold text-[#FFFFFF] uppercase tracking-[0.2em]">
+                      Top 10 Executive Honor Roll
+                    </h3>
+                  </div>
+                  <span className="text-[10px] font-sans font-medium text-[#A1A1AA] uppercase tracking-wider">
+                    Ranks 04 – 10
+                  </span>
                 </div>
 
-                {runnersUp.map((talent, idx) => {
-                  const actualRank = idx + 4;
-                  const isHovered = hoveredRunnerId === talent.id;
-                  const isDimmed = hoveredRunnerId !== null && !isHovered;
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                  {honorRoll.map((talent, idx) => {
+                    const actualRank = idx + 4;
+                    const rankFormatted = String(actualRank).padStart(2, "0");
+                    const isHovered = hoveredHonorId === talent.id;
+                    const isDimmed = hoveredHonorId !== null && !isHovered;
 
-                  return (
-                    <motion.div
-                      variants={itemVariants}
-                      key={talent.id}
-                      onMouseEnter={() => setHoveredRunnerId(talent.id)}
-                      className={`transition-all duration-300 ${
-                        isHovered
-                          ? "scale-[1.01] z-20"
-                          : isDimmed
-                          ? "opacity-45 blur-[1px] scale-[0.99]"
-                          : "opacity-100"
-                      }`}
-                    >
-                      <Link href={`/roster/${talent.id}`} className="group block">
-                        <div
-                          className={`flex items-center gap-3 sm:gap-6 p-3.5 sm:p-4 rounded-2xl border transition-all duration-300 shadow-sm ${
-                            isHovered
-                              ? "bg-white/10 border-white/30 shadow-[0_10px_30px_rgba(0,0,0,0.5)]"
-                              : "bg-white/5 border-white/5 hover:border-white/15"
-                          }`}
-                        >
-                          {/* Formal Clean Rank */}
-                          <div className="w-8 sm:w-14 text-center font-heading font-bold text-base sm:text-xl text-[#A1A1AA] group-hover:text-white transition-colors">
-                            {actualRank}
-                          </div>
+                    return (
+                      <motion.div
+                        variants={itemVariants}
+                        key={talent.id}
+                        onMouseEnter={() => setHoveredHonorId(talent.id)}
+                        className={`transition-all duration-300 ${
+                          isHovered
+                            ? "scale-[1.01] z-20"
+                            : isDimmed
+                            ? "opacity-50 blur-[0.5px] scale-[0.99]"
+                            : "opacity-100"
+                        }`}
+                      >
+                        <Link href={`/roster/${talent.id}`} className="group block">
+                          <div
+                            className={`flex items-center gap-4 p-4 rounded-2xl border transition-all duration-300 shadow-sm ${
+                              isHovered
+                                ? "bg-white text-[#18181B] border-white shadow-[0_12px_30px_rgba(255,255,255,0.15)]"
+                                : "bg-white/[0.04] border-white/10 hover:border-white/20 text-white"
+                            }`}
+                          >
+                            {/* Sculpted Rank Numeral */}
+                            <div
+                              className={`w-9 text-center font-heading font-black text-base sm:text-lg transition-colors ${
+                                isHovered ? "text-[#18181B]" : "text-[#71717A] group-hover:text-white"
+                              }`}
+                            >
+                              {rankFormatted}
+                            </div>
 
-                          {/* Avatar Frame */}
-                          <div className="relative w-10 h-10 sm:w-14 sm:h-14 rounded-full overflow-hidden border-2 border-white/10 shrink-0 shadow-md group-hover:border-white/40 transition-colors">
-                            {talent.image ? (
-                              <Image
-                                src={talent.image}
-                                alt={talent.name}
-                                fill
-                                sizes="60px"
-                                className="object-cover"
-                              />
-                            ) : (
-                              <div className="w-full h-full bg-white/10 flex items-center justify-center font-heading font-bold text-xs sm:text-sm text-white">
-                                {talent.initials}
+                            {/* Avatar Frame */}
+                            <div
+                              className={`relative w-12 h-12 rounded-full overflow-hidden border-2 shrink-0 shadow-md transition-colors ${
+                                isHovered ? "border-[#18181B]" : "border-white/20 group-hover:border-white/40"
+                              }`}
+                            >
+                              {talent.image ? (
+                                <Image
+                                  src={talent.image}
+                                  alt={talent.name}
+                                  fill
+                                  sizes="50px"
+                                  className="object-cover"
+                                />
+                              ) : (
+                                <div
+                                  className={`w-full h-full flex items-center justify-center font-heading font-bold text-xs ${
+                                    isHovered ? "bg-[#18181B] text-white" : "bg-white/10 text-white"
+                                  }`}
+                                >
+                                  {talent.initials}
+                                </div>
+                              )}
+                            </div>
+
+                            {/* Talent Info */}
+                            <div className="flex-1 min-w-0">
+                              <h4
+                                className={`font-heading text-sm font-bold truncate transition-colors ${
+                                  isHovered ? "text-[#18181B]" : "text-white"
+                                }`}
+                              >
+                                {talent.name}
+                              </h4>
+                              <p
+                                className={`font-sans text-[10px] uppercase tracking-wider mt-0.5 truncate transition-colors ${
+                                  isHovered ? "text-[#52525B]" : "text-[#A1A1AA]"
+                                }`}
+                              >
+                                {talent.category}
+                              </p>
+                            </div>
+
+                            {/* Power Score & Star Rating */}
+                            <div className="text-right shrink-0 pr-1">
+                              <p
+                                className={`font-heading text-sm font-bold transition-colors ${
+                                  isHovered ? "text-[#18181B]" : "text-white"
+                                }`}
+                              >
+                                {talent.score.toLocaleString()}
+                              </p>
+                              <div
+                                className={`flex items-center justify-end gap-1 text-[10px] font-bold ${
+                                  isHovered ? "text-[#18181B]" : "text-[#A1A1AA]"
+                                }`}
+                              >
+                                <Star
+                                  className={`w-3 h-3 ${
+                                    isHovered ? "text-[#18181B] fill-[#18181B]" : "text-white fill-white"
+                                  }`}
+                                />
+                                <span>{talent.rating}</span>
                               </div>
-                            )}
-                          </div>
+                            </div>
 
-                          {/* Talent Name & Category */}
-                          <div className="flex-1 min-w-0">
-                            <h4 className="font-heading text-sm sm:text-base font-bold text-[#FFFFFF] truncate">
-                              {talent.name}
-                            </h4>
-                            <p className="font-sans text-[9px] sm:text-[10px] uppercase tracking-wider mt-0.5 text-[#A1A1AA]">
-                              {talent.category}
-                            </p>
+                            {/* Chevron Action Circle */}
+                            <div
+                              className={`w-7 h-7 rounded-full flex shrink-0 items-center justify-center transition-all ${
+                                isHovered
+                                  ? "bg-[#18181B] text-white"
+                                  : "bg-white/5 text-[#F4F4F5] group-hover:bg-white group-hover:text-[#18181B]"
+                              }`}
+                            >
+                              <ArrowRight className="w-3 h-3 transform group-hover:translate-x-0.5 transition-transform" />
+                            </div>
                           </div>
-
-                          {/* Clean Formal Power Score */}
-                          <div className="hidden sm:block text-right pr-4 sm:pr-8">
-                            <p className="font-heading text-base sm:text-lg font-bold text-[#FFFFFF]">
-                              {talent.score.toLocaleString()}
-                            </p>
-                            <p className="font-sans text-[9px] uppercase tracking-wider text-[#A1A1AA]">
-                              Power Score
-                            </p>
-                          </div>
-
-                          <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-white/5 flex shrink-0 items-center justify-center text-[#F4F4F5] group-hover:bg-[#FFFFFF] group-hover:text-[#18181B] transition-all shadow-sm">
-                            <ArrowRight className="w-3.5 h-3.5 transform group-hover:translate-x-0.5 transition-transform" />
-                          </div>
-                        </div>
-                      </Link>
-                    </motion.div>
-                  );
-                })}
+                        </Link>
+                      </motion.div>
+                    );
+                  })}
+                </div>
               </motion.div>
             )}
           </>
@@ -314,7 +373,7 @@ export default function HallOfFameSection() {
   );
 }
 
-function PodiumCard({
+function ArchitecturalPodiumCard({
   talent,
   rank,
   isCenter = false,
@@ -332,11 +391,10 @@ function PodiumCard({
   const isHovered = hoveredId === talent.id;
   const isDimmed = hoveredId !== null && !isHovered;
 
-  const minHeight = isCenter ? "min-h-[420px] md:min-h-[480px]" : "min-h-[380px] md:min-h-[400px]";
-  const avatarSize = isCenter ? "w-28 h-28 sm:w-32 sm:h-32 md:w-36 md:h-36" : "w-24 h-24 sm:w-28 sm:h-28";
-  const nameSize = isCenter ? "text-xl md:text-2xl" : "text-lg md:text-xl";
-  const badgeSize = isCenter ? "w-12 h-12 md:w-14 md:h-14 -top-6" : "w-10 h-10 md:w-12 md:h-12 -top-5";
-  const marginTop = isCenter ? "mt-12 md:mt-14" : "mt-10 md:mt-12";
+  const rankPadded = String(rank).padStart(2, "0");
+  const minHeight = isCenter ? "min-h-[460px] md:min-h-[500px]" : "min-h-[410px] md:min-h-[430px]";
+  const avatarSize = isCenter ? "w-28 h-28 sm:w-32 sm:h-32 md:w-36 md:h-36" : "w-24 h-24 sm:w-26 sm:h-26 md:w-28 md:h-28";
+  const nameSize = isCenter ? "text-xl md:text-2xl" : "text-base md:text-lg";
 
   return (
     <motion.div
@@ -349,55 +407,61 @@ function PodiumCard({
         isHovered
           ? "scale-[1.03] -translate-y-2 z-30"
           : isDimmed
-          ? "opacity-55 blur-[2.5px] scale-[0.98] z-10 grayscale-[0.25]"
+          ? "opacity-55 blur-[2px] scale-[0.98] z-10 grayscale-[0.25]"
           : isCenter
-          ? "z-20 md:-translate-y-4 opacity-100"
+          ? "z-20 md:-translate-y-6 opacity-100"
           : "z-10 opacity-100"
       }`}
     >
       <Link href={`/roster/${talent.id}`} className="block w-full h-full">
         <div
-          className={`relative w-full h-full ${minHeight} pb-6 md:pb-8 rounded-[2rem] bg-white/5 backdrop-blur-xl border transition-all duration-400 flex flex-col items-center px-4 md:px-6 shadow-2xl ${
+          className={`relative w-full h-full ${minHeight} pb-6 md:pb-8 rounded-[2.2rem] overflow-hidden backdrop-blur-xl border transition-all duration-400 flex flex-col items-center px-4 md:px-6 shadow-2xl ${
+            isCenter
+              ? "bg-[#18181B] border-white/25 shadow-[0_25px_60px_rgba(0,0,0,0.85)]"
+              : "bg-[#18181B]/80 border-white/10"
+          } ${
             isHovered
               ? "border-[#FFFFFF] shadow-[0_0_35px_rgba(255,255,255,0.3),0_25px_50px_rgba(0,0,0,0.8)] bg-white/[0.08]"
-              : isCenter
-              ? "border-white/20 shadow-[0_20px_50px_rgba(0,0,0,0.6)]"
-              : "border-white/10"
+              : ""
           }`}
         >
-          {/* Top Rank Badge */}
-          <div
-            className={`absolute ${badgeSize} ${
-              rank === 1
-                ? "bg-[#FFFFFF] text-[#18181B] border-2 border-white shadow-[0_0_25px_rgba(255,255,255,0.4)]"
-                : "bg-[#18181B] border-2 border-white/50 text-white shadow-[0_0_20px_rgba(0,0,0,0.6)]"
-            } rounded-full flex items-center justify-center z-40 transition-transform duration-300 ${
-              isHovered ? "scale-110" : ""
-            }`}
-          >
+          {/* Sculpted Oversized Watermark Numeral */}
+          <div className="absolute top-2 right-4 pointer-events-none select-none font-heading font-black text-7xl sm:text-8xl text-white/[0.06] leading-none z-0">
+            {rankPadded}
+          </div>
+
+          {/* Top Rank Badge & Emblem */}
+          <div className="pt-6 relative z-10 flex items-center justify-center">
             {rank === 1 ? (
-              <Crown className="w-6 h-6 md:w-7 md:h-7 text-[#18181B] fill-[#18181B]" />
+              <div className="px-3.5 py-1.5 rounded-full bg-white text-[#18181B] flex items-center gap-1.5 shadow-[0_0_20px_rgba(255,255,255,0.4)] border border-white">
+                <Crown className="w-4 h-4 text-[#18181B] fill-[#18181B]" />
+                <span className="font-heading font-bold text-[10px] uppercase tracking-widest text-[#18181B]">
+                  Top Performer #01
+                </span>
+              </div>
             ) : (
-              <span className="font-heading font-bold text-sm md:text-base text-[#FFFFFF]">
-                {rank}
-              </span>
+              <div className="px-3 py-1 rounded-full bg-white/10 text-white/90 border border-white/15 flex items-center gap-1.5 backdrop-blur-md">
+                <span className="font-heading font-bold text-[9px] uppercase tracking-wider text-white">
+                  Rank #{rankPadded}
+                </span>
+              </div>
             )}
           </div>
 
           {/* Halo Glow for Rank 1 */}
           {rank === 1 && (
-            <div className="absolute -top-10 w-36 h-36 bg-white/10 rounded-full blur-[45px] pointer-events-none" />
+            <div className="absolute top-4 w-40 h-40 bg-white/10 rounded-full blur-[50px] pointer-events-none" />
           )}
 
           {/* Avatar Frame with Studio Rim Glow */}
           <div
-            className={`relative ${avatarSize} rounded-full ${marginTop} mb-4 md:mb-6 overflow-hidden border-4 ${
+            className={`relative ${avatarSize} rounded-full mt-6 mb-4 overflow-hidden border-4 ${
               rank === 1
-                ? "border-white ring-4 ring-white/20 shadow-[0_0_25px_rgba(255,255,255,0.25)]"
+                ? "border-white ring-4 ring-white/20 shadow-[0_0_25px_rgba(255,255,255,0.3)]"
                 : rank === 2
                 ? "border-white/70 ring-2 ring-white/10"
                 : "border-white/40"
-            } z-20 transition-transform duration-500 shrink-0 shadow-xl ${
+            } z-10 transition-transform duration-500 shrink-0 shadow-xl ${
               isHovered ? "scale-105" : ""
             }`}
           >
@@ -420,18 +484,18 @@ function PodiumCard({
 
           {/* Talent Name & Category */}
           <h3
-            className={`${nameSize} font-heading font-bold tracking-tight text-[#FFFFFF] mb-1.5 z-20 text-center truncate max-w-full px-2`}
+            className={`${nameSize} font-heading font-bold tracking-tight text-[#FFFFFF] mb-1 z-10 text-center truncate max-w-full px-2`}
           >
             {talent.name}
           </h3>
-          <p className="font-sans text-[9px] md:text-[10px] uppercase tracking-[0.2em] text-[#A1A1AA] z-20 text-center mb-6 md:mb-8 truncate max-w-full">
+          <p className="font-sans text-[9px] md:text-[10px] uppercase tracking-[0.2em] text-[#A1A1AA] z-10 text-center mb-6 truncate max-w-full">
             {talent.category}
           </p>
 
-          {/* Bottom Bar: Power Score & Rating */}
-          <div className="w-full pt-4 md:pt-5 border-t border-white/10 z-20 flex justify-between items-end mt-auto">
+          {/* Bottom Metric Bar */}
+          <div className="w-full pt-4 border-t border-white/10 z-10 flex justify-between items-end mt-auto">
             <div>
-              <p className="font-sans text-[8px] md:text-[9px] uppercase tracking-widest text-[#A1A1AA] mb-1">
+              <p className="font-sans text-[8px] md:text-[9px] uppercase tracking-widest text-[#A1A1AA] mb-0.5">
                 Power Score
               </p>
               <p className="font-heading text-lg md:text-2xl font-bold text-[#FFFFFF]">

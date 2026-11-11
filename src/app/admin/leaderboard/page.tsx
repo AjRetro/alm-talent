@@ -310,10 +310,10 @@ export default function LeaderboardEnginePage() {
               </div>
             )}
 
-            {/* Rest of the Ranking List */}
+            {/* Rest of the Ranking List: Top 10 Cap (Ranks 04 - 10) */}
             <div className="flex-1 overflow-y-auto custom-scrollbar space-y-3 relative z-10 pr-3">
               <AnimatePresence>
-                {rankedTalents.slice(3).map((talent, index) => (
+                {rankedTalents.slice(3, 10).map((talent, index) => (
                   <motion.div 
                     key={talent.id} layout transition={{ type: "spring", stiffness: 300, damping: 25 }}
                     className="bg-white/5 border border-white/10 rounded-2xl p-5 flex items-center justify-between hover:bg-white/10 transition-colors backdrop-blur-sm shadow-sm"

@@ -1,337 +1,394 @@
 // src/components/organisms/HowItWorksSection.tsx
 "use client";
 
-import { useState } from "react";
-import Image from "next/image";
-import { motion, AnimatePresence } from "framer-motion";
-import { Calendar, CheckCircle2, ShieldCheck, Sparkles, Star, ChevronDown } from "lucide-react";
+import { useState, useRef } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
+import {
+  Calendar as CalendarIcon,
+  CheckCircle2,
+  ShieldCheck,
+  Star,
+  FileText,
+  Lock,
+  Sparkles,
+  ArrowRight,
+  Clock,
+  Layers,
+} from "lucide-react";
 
 export default function HowItWorksSection() {
-  const [activeStep, setActiveStep] = useState(0);
-  const [flashStep, setFlashStep] = useState<number | null>(null);
+  const [hoveredStage, setHoveredStage] = useState<number>(0);
+  const sectionRef = useRef<HTMLElement>(null);
 
-  const steps = [
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "end start"],
+  });
+
+  const threadWidth = useTransform(scrollYProgress, [0.15, 0.65], ["0%", "100%"]);
+  const threadHeight = useTransform(scrollYProgress, [0.15, 0.65], ["0%", "100%"]);
+
+  const stages = [
     {
-      index: "01",
-      stepBadge: "Step 01 • Discovery",
-      shortTitle: "Curate & Discover",
-      title: "Discover & Match",
-      desc: "Search our vetted international roster. Review verified portfolios, client satisfaction metrics, and live calendar availability.",
-      fig: "Curated Talent Match",
-      milestone: "Verified Standards",
-      milestoneIcon: <Sparkles className="w-4 h-4 text-white" />,
-      talent: {
-        name: "Aria Montgomery",
-        role: "Editorial Model & Host",
-        badge: "Verified Elite",
-        detail: "Runway & High Fashion • 99.8% Rating",
-        image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1200&q=85",
-      },
+      id: "stage-1",
+      stepNumber: "01",
+      phaseBadge: "Phase 01 • Discovery & Dates",
+      title: "Curate & Availability",
+      subtitle: "Filter verified disciplines and lock real-time calendar availability.",
+      description:
+        "Access our international roster by category and verified metrics. Filter live dates with instant calendar confirmation—zero agency back-and-forth.",
+      microScene: "calendar",
+      guarantee: "Live Calendar Sync",
     },
     {
-      index: "02",
-      stepBadge: "Step 02 • Vault Escrow",
-      shortTitle: "Direct & Escrow",
-      title: "Secure Escrow",
-      desc: "Confirm your booking with complete financial protection. Client funds are safely vaulted and released only upon flawless event delivery.",
-      fig: "Escrow Milestone Vault",
-      milestone: "Vault Protection",
-      milestoneIcon: <ShieldCheck className="w-4 h-4 text-white" />,
-      talent: {
-        name: "Julian Vance",
-        role: "Master of Ceremonies",
-        badge: "Escrow Protected",
-        detail: "Executive Host • 100% Reliability",
-        image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=1200&q=85",
-      },
+      id: "stage-2",
+      stepNumber: "02",
+      phaseBadge: "Phase 02 • Escrow & Contract",
+      title: "Instant Lock-In & Brief",
+      subtitle: "Vault booking funds in escrow and seal milestone contracts.",
+      description:
+        "Draft tailored event briefs or trigger AI Concierge dispatch. Client payments are held securely in escrow and released only upon milestone satisfaction.",
+      microScene: "brief",
+      guarantee: "100% Vault Escrow",
     },
     {
-      index: "03",
-      stepBadge: "Step 03 • Event Delivery",
-      shortTitle: "Execute & Review",
+      id: "stage-3",
+      stepNumber: "03",
+      phaseBadge: "Phase 03 • Production & Release",
       title: "Flawless Execution",
-      desc: "Your event is delivered to world-class standards. Approve the final milestone, release escrow funds, and leave a verified review.",
-      fig: "Verified Milestone Release",
-      milestone: "Funds Released",
-      milestoneIcon: <Star className="w-4 h-4 text-white fill-white" />,
-      talent: {
-        name: "Elena Rostova",
-        role: "Live Performance Artist",
-        badge: "Apex Rated",
-        detail: "Live Performance • 5.0 Rating",
-        image: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=1200&q=85",
-      },
+      subtitle: "Milestone-verified delivery with automated escrow settlement.",
+      description:
+        "Talent arrives on schedule with verified attendance protocols. Approve deliverables, release vaulted escrow funds, and log a permanent review.",
+      microScene: "milestone",
+      guarantee: "Apex Quality Verified",
     },
   ];
 
-  const handleSelectStep = (idx: number) => {
-    if (idx !== activeStep) {
-      setActiveStep(idx);
-      setFlashStep(idx);
-      setTimeout(() => setFlashStep(null), 500);
-    }
-  };
-
   return (
-    <section className="relative z-20 py-24 lg:py-32 w-full overflow-hidden bg-[#18181B] text-white">
-      {/* Subtle Ambient Radial Glow */}
+    <section
+      ref={sectionRef}
+      className="relative z-20 py-24 lg:py-32 w-full overflow-hidden bg-[#18181B] text-white"
+    >
+      {/* Ambient Lighting Depth */}
       <div className="hidden md:block pointer-events-none">
-        <div className="absolute top-0 right-0 w-[550px] h-[550px] bg-white/[0.03] rounded-full blur-[140px] -translate-y-1/2 translate-x-1/3" />
-        <div className="absolute bottom-0 left-0 w-[550px] h-[550px] bg-white/[0.02] rounded-full blur-[140px] translate-y-1/3 -translate-x-1/3" />
+        <div className="absolute top-0 right-1/4 w-[600px] h-[600px] bg-white/[0.03] rounded-full blur-[140px] -translate-y-1/2" />
+        <div className="absolute bottom-0 left-1/4 w-[600px] h-[600px] bg-white/[0.02] rounded-full blur-[140px] translate-y-1/2" />
       </div>
 
       <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
-        {/* Header Eyebrow & Title (Exact Preserved Text Sizes) */}
-        <div className="mb-14 sm:mb-18 md:text-center max-w-2xl mx-auto">
+        {/* ========================================================
+            HEADER: ARCHITECTURAL EYEBROW & SECTION HEADLINE
+            ======================================================== */}
+        <div className="mb-16 sm:mb-20 md:text-center max-w-2xl mx-auto">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-white/10 bg-white/5 backdrop-blur-md mb-4 shadow-sm">
-            <Calendar className="w-4 h-4 text-[#FFFFFF]" />
+            <Layers className="w-4 h-4 text-[#FFFFFF]" />
             <span className="text-[10px] font-sans font-semibold uppercase tracking-widest text-[#E4E4E7]">
               The Booking Process
             </span>
           </div>
           <h2 className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl tracking-tight text-[#FFFFFF] leading-tight">
-            How It <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFFFFF] via-[#F4F4F5] to-[#A1A1AA]">Works.</span>
+            How It{" "}
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFFFFF] via-[#F4F4F5] to-[#A1A1AA]">
+              Works.
+            </span>
           </h2>
           <p className="text-[#A1A1AA] font-sans text-sm sm:text-base mt-3 leading-relaxed">
-            A seamless three-stage editorial process from curated discovery to escrow-guaranteed execution.
+            An architectural three-stage operational storyboard—from real-time calendar discovery to escrow-guaranteed production.
           </p>
         </div>
 
         {/* ========================================================
-            DESKTOP: INTERACTIVE FOLDING MAGAZINE CENTERFOLD (>= 1024px)
-            Full-width 3-panel expanding spread with hairline seams
+            DESKTOP LIVE SCROLL-DRAWN PROGRESS THREAD (>= 1024px)
             ======================================================== */}
-        <div className="hidden lg:flex w-full h-[600px] rounded-3xl overflow-hidden border border-white/15 bg-[#09090B] shadow-[0_30px_70px_rgba(0,0,0,0.8)]">
-          {steps.map((step, idx) => {
-            const isActive = activeStep === idx;
-            const isFlashing = flashStep === idx;
+        <div className="hidden lg:block relative w-full mb-12">
+          {/* Background Hairline Rail */}
+          <div className="w-full h-[1px] bg-white/10 relative">
+            {/* Live Progress Fill Thread */}
+            <motion.div
+              style={{ width: threadWidth }}
+              className="absolute top-0 left-0 h-[1.5px] bg-gradient-to-r from-white via-white to-white/70 shadow-[0_0_8px_rgba(255,255,255,0.6)]"
+            />
+          </div>
 
-            return (
+          {/* 3 Step Anchor Points */}
+          <div className="flex justify-between items-center -mt-2.5 px-8">
+            {stages.map((st, i) => (
               <div
-                key={idx}
-                onClick={() => handleSelectStep(idx)}
-                onMouseEnter={() => handleSelectStep(idx)}
-                className={`relative h-full transition-[flex] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer overflow-hidden border-r last:border-r-0 border-white/10 group ${
-                  isActive ? "flex-[3.2]" : "flex-[1] hover:bg-white/[0.03]"
-                }`}
+                key={st.id}
+                className="flex items-center gap-2.5 px-3 py-1 rounded-full bg-[#18181B] border border-white/20 text-[9px] font-heading font-bold tracking-widest uppercase text-white/80"
               >
-                {/* Background Talent Portrait with Studio Flash Bloom */}
-                <div className="absolute inset-0 z-0">
-                  <Image
-                    src={step.talent.image}
-                    alt={step.talent.name}
-                    fill
-                    sizes="(max-width: 1280px) 700px, 900px"
-                    className={`object-cover transition-all duration-700 ${
-                      isActive
-                        ? isFlashing
-                          ? "brightness-[1.35] contrast-[1.1] scale-105"
-                          : "brightness-100 contrast-100 scale-100"
-                        : "brightness-[0.35] contrast-[0.95] scale-105 group-hover:brightness-[0.45]"
-                    }`}
-                  />
-                  {/* Subtle Monochrome Vignette */}
-                  <div
-                    className={`absolute inset-0 transition-opacity duration-500 ${
-                      isActive
-                        ? "bg-gradient-to-t from-[#09090B] via-[#09090B]/30 to-black/35"
-                        : "bg-black/60 group-hover:bg-black/50"
-                    }`}
-                  />
-                </div>
-
-                {/* Studio Flash Bloom Overlay: Brief white flare on activation */}
-                {isFlashing && (
-                  <motion.div
-                    initial={{ opacity: 0.85 }}
-                    animate={{ opacity: 0 }}
-                    transition={{ duration: 0.45, ease: "easeOut" }}
-                    className="absolute inset-0 z-10 bg-white pointer-events-none"
-                    aria-hidden="true"
-                  />
-                )}
-
-                {/* Hairline Crease Seam */}
-                <div className="absolute top-0 bottom-0 right-0 w-[1px] bg-gradient-to-b from-transparent via-white/20 to-transparent z-20 pointer-events-none" />
-
-                {/* ====================================================
-                    COMPRESSED STRIP STATE (Inactive Panel)
-                    ==================================================== */}
-                {!isActive && (
-                  <div className="relative z-20 h-full w-full p-6 flex flex-col justify-between items-center text-center select-none">
-                    <span className="font-heading font-bold text-2xl text-white/40 group-hover:text-white transition-colors">
-                      {step.index}
-                    </span>
-
-                    {/* Vertical Rotated Title */}
-                    <div className="[writing-mode:vertical-rl] rotate-180 flex items-center gap-3">
-                      <span className="font-heading text-xs uppercase tracking-[0.25em] font-bold text-[#A1A1AA] group-hover:text-white transition-colors">
-                        {step.shortTitle}
-                      </span>
-                    </div>
-
-                    <div className="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center text-white/50 group-hover:text-white group-hover:border-white/50 transition-all">
-                      <span className="text-[10px] font-bold">✦</span>
-                    </div>
-                  </div>
-                )}
-
-                {/* ====================================================
-                    EXPANDED EDITORIAL SPREAD STATE (Active Panel)
-                    ==================================================== */}
-                {isActive && (
-                  <motion.div
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ duration: 0.45 }}
-                    className="relative z-20 h-full w-full p-8 lg:p-10 flex flex-col justify-between select-none"
-                  >
-                    {/* Top Spread Bar: Step Index + Milestone Stamp */}
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-3">
-                        <span className="font-heading font-bold text-3xl text-white">
-                          {step.index}
-                        </span>
-                        <div className="h-4 w-[1px] bg-white/25" />
-                        <span className="text-[10px] font-sans font-semibold tracking-widest text-[#E4E4E7] uppercase">
-                          {step.stepBadge}
-                        </span>
-                      </div>
-
-                      {/* Milestone Stamp Pill */}
-                      <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/60 backdrop-blur-md border border-white/20 text-[10px] font-sans font-bold text-[#FAFAFA] uppercase tracking-wider shadow-lg">
-                        {step.milestoneIcon}
-                        <span>{step.milestone}</span>
-                      </div>
-                    </div>
-
-                    {/* Bottom Caption Box & Talent Pill */}
-                    <div className="max-w-xl">
-                      <motion.h3
-                        initial={{ opacity: 0, y: 12 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.4, delay: 0.1 }}
-                        className="font-heading font-bold text-2xl sm:text-3xl text-white mb-2 tracking-tight"
-                      >
-                        {step.title}
-                      </motion.h3>
-
-                      <motion.p
-                        initial={{ opacity: 0, y: 8 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.4, delay: 0.15 }}
-                        className="text-sm leading-relaxed text-[#E4E4E7] mb-6 max-w-lg"
-                      >
-                        {step.desc}
-                      </motion.p>
-
-                      {/* Talent Details Bar */}
-                      <motion.div
-                        initial={{ opacity: 0, y: 8 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.4, delay: 0.2 }}
-                        className="p-4 rounded-2xl bg-black/70 backdrop-blur-md border border-white/20 flex items-center justify-between shadow-2xl"
-                      >
-                        <div>
-                          <p className="font-heading text-sm font-bold uppercase tracking-tight text-white">
-                            {step.talent.name}
-                          </p>
-                          <p className="text-[10px] font-sans text-[#A1A1AA] uppercase tracking-wider mt-0.5">
-                            {step.talent.detail}
-                          </p>
-                        </div>
-                        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white text-[#18181B] text-[9px] font-bold uppercase tracking-wider shadow-sm">
-                          <CheckCircle2 className="w-3.5 h-3.5 text-[#18181B]" />
-                          <span>{step.talent.badge}</span>
-                        </div>
-                      </motion.div>
-                    </div>
-                  </motion.div>
-                )}
+                <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
+                <span>{st.stepNumber}. {st.title.split(" ")[0]}</span>
               </div>
-            );
-          })}
+            ))}
+          </div>
         </div>
 
         {/* ========================================================
-            MOBILE & TABLET: FOLDING FOLIO ACCORDION (< 1024px)
-            Tap-to-expand folio cards with studio flash bloom
+            THE 3-STAGE KINETIC PROCESS STORYBOARD (3 Columns)
             ======================================================== */}
-        <div className="lg:hidden flex flex-col gap-4">
-          {steps.map((step, idx) => {
-            const isActive = activeStep === idx;
-            const isFlashing = flashStep === idx;
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
+          {stages.map((stage, idx) => {
+            const isHovered = hoveredStage === idx;
 
             return (
               <div
-                key={idx}
-                onClick={() => handleSelectStep(idx)}
-                className={`rounded-2xl sm:rounded-3xl border transition-all duration-300 overflow-hidden ${
-                  isActive
-                    ? "bg-[#09090B] border-white/25 shadow-2xl"
-                    : "bg-white/[0.02] border-white/10 hover:border-white/20"
+                key={stage.id}
+                onMouseEnter={() => setHoveredStage(idx)}
+                className={`group relative rounded-3xl p-6 sm:p-8 border transition-all duration-500 flex flex-col justify-between overflow-hidden cursor-default select-none ${
+                  isHovered
+                    ? "bg-[#09090B] border-white/30 shadow-[0_20px_50px_rgba(0,0,0,0.8)] -translate-y-1.5"
+                    : "bg-[#09090B]/60 border-white/10 hover:border-white/20"
                 }`}
               >
-                {/* Header Strip */}
-                <div className="p-5 sm:p-6 flex items-center justify-between cursor-pointer">
-                  <div className="flex items-center gap-3">
-                    <span className="font-heading font-bold text-xl text-white">
-                      {step.index}
+                {/* Subtle Top Indicator Seam */}
+                <div
+                  className={`absolute top-0 left-8 right-8 h-[2px] transition-all duration-500 ${
+                    isHovered
+                      ? "bg-gradient-to-r from-transparent via-white to-transparent opacity-100"
+                      : "opacity-0"
+                  }`}
+                />
+
+                {/* Stage Header */}
+                <div>
+                  <div className="flex items-center justify-between mb-4">
+                    <span className="font-heading font-bold text-2xl text-white">
+                      {stage.stepNumber}
                     </span>
-                    <div className="h-3 w-[1px] bg-white/20" />
-                    <span className="font-heading font-semibold text-base sm:text-lg text-white">
-                      {step.title}
+                    <span className="text-[9px] font-sans font-semibold tracking-wider text-[#A1A1AA] uppercase px-2.5 py-1 rounded-full bg-white/5 border border-white/10">
+                      {stage.phaseBadge}
                     </span>
                   </div>
-                  <ChevronDown
-                    className={`w-4 h-4 text-white/70 transition-transform duration-300 ${
-                      isActive ? "rotate-180 text-white" : ""
-                    }`}
-                  />
+
+                  <h3 className="font-heading font-bold text-xl sm:text-2xl text-white mb-2 tracking-tight">
+                    {stage.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm font-sans font-normal text-[#A1A1AA] mb-6 leading-relaxed">
+                    {stage.subtitle}
+                  </p>
                 </div>
 
-                {/* Expanded Folio Content */}
-                <AnimatePresence>
-                  {isActive && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                      className="overflow-hidden px-5 sm:px-6 pb-6"
-                    >
-                      <p className="text-sm leading-relaxed text-[#E4E4E7] mb-4">
-                        {step.desc}
-                      </p>
+                {/* ====================================================
+                    ANIMATED ARCHITECTURAL UI MICRO-SCENE
+                    Pure JSX + Framer Motion (NO RANDOM TALENT PHOTOS)
+                    ==================================================== */}
+                <div className="w-full my-6 p-4 rounded-2xl bg-white/[0.03] border border-white/10 shadow-inner overflow-hidden min-h-[220px] flex flex-col justify-center">
+                  {/* STAGE 01 MICRO-SCENE: Interactive Calendar & Availability Snapping */}
+                  {stage.microScene === "calendar" && (
+                    <div className="space-y-3">
+                      {/* Discipline Filter Chips */}
+                      <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
+                        <span className="px-2 py-0.5 rounded-md bg-white text-[#18181B] text-[8px] font-bold uppercase tracking-wider shrink-0 shadow-sm">
+                          Runway
+                        </span>
+                        <span className="px-2 py-0.5 rounded-md bg-white/10 text-white/70 text-[8px] font-medium uppercase tracking-wider shrink-0">
+                          MC Host
+                        </span>
+                        <span className="px-2 py-0.5 rounded-md bg-white/10 text-white/70 text-[8px] font-medium uppercase tracking-wider shrink-0">
+                          Keynote
+                        </span>
+                      </div>
 
-                      {/* Editorial Talent Photo Frame */}
-                      <div className="relative w-full aspect-[16/10] sm:aspect-[16/9] rounded-xl overflow-hidden border border-white/20 bg-[#09090B] shadow-xl mb-4">
-                        <Image
-                          src={step.talent.image}
-                          alt={step.talent.name}
-                          fill
-                          sizes="(max-width: 768px) 100vw, 600px"
-                          className={`object-cover transition-all duration-500 ${
-                            isFlashing ? "brightness-[1.3] contrast-[1.1]" : "brightness-100"
-                          }`}
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-[#09090B] via-transparent to-black/30" />
-                        <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-md border border-white/15 text-[9px] font-sans font-semibold text-[#FAFAFA] uppercase tracking-wider">
-                          {step.stepBadge}
-                        </div>
-                        <div className="absolute bottom-3 left-3 right-3 flex items-end justify-between">
-                          <div>
-                            <p className="text-xs font-bold text-white">{step.talent.name}</p>
-                            <p className="text-[9px] text-[#A1A1AA] uppercase font-medium">{step.talent.detail}</p>
-                          </div>
-                          <span className="px-2 py-1 rounded-full bg-white text-[#18181B] text-[8px] font-bold uppercase tracking-wider">
-                            {step.talent.badge}
+                      {/* Mini Calendar Grid Viewport */}
+                      <div className="p-3 rounded-xl bg-black/60 border border-white/10">
+                        <div className="flex items-center justify-between text-[8px] font-bold uppercase tracking-wider text-[#A1A1AA] mb-2 pb-1.5 border-b border-white/10">
+                          <span className="flex items-center gap-1 text-white">
+                            <CalendarIcon className="w-2.5 h-2.5 text-white" />
+                            October 2026
                           </span>
+                          <span className="text-[7px] text-[#A1A1AA]">GMT+8 Live</span>
+                        </div>
+
+                        {/* Calendar Day Grid */}
+                        <div className="grid grid-cols-7 gap-1 text-center text-[8px]">
+                          {["M", "T", "W", "T", "F", "S", "S"].map((d, i) => (
+                            <span key={i} className="text-[#71717A] text-[7px] font-bold">
+                              {d}
+                            </span>
+                          ))}
+                          {[20, 21, 22, 23].map((day) => (
+                            <span
+                              key={day}
+                              className="py-1 rounded bg-white/5 text-white/40 text-[8px]"
+                            >
+                              {day}
+                            </span>
+                          ))}
+                          {/* Active Snapped Date */}
+                          <motion.span
+                            animate={
+                              isHovered
+                                ? { scale: [1, 1.15, 1], backgroundColor: ["#27272A", "#FFFFFF", "#FFFFFF"], color: ["#FFFFFF", "#18181B", "#18181B"] }
+                                : {}
+                            }
+                            transition={{ duration: 0.6 }}
+                            className="py-1 rounded bg-white text-[#18181B] font-bold text-[8px] shadow-sm ring-1 ring-white"
+                          >
+                            24
+                          </motion.span>
+                          {[25, 26].map((day) => (
+                            <span
+                              key={day}
+                              className="py-1 rounded bg-white/5 text-white/40 text-[8px]"
+                            >
+                              {day}
+                            </span>
+                          ))}
                         </div>
                       </div>
-                    </motion.div>
+
+                      {/* Verification Status Pill */}
+                      <motion.div
+                        animate={isHovered ? { opacity: [0.7, 1], y: [2, 0] } : {}}
+                        className="flex items-center justify-between px-3 py-1.5 rounded-lg bg-black/50 border border-white/15 text-[8px]"
+                      >
+                        <span className="font-bold text-white flex items-center gap-1.5">
+                          <Clock className="w-2.5 h-2.5 text-white" />
+                          Oct 24 • Evening Gala
+                        </span>
+                        <span className="font-bold uppercase tracking-wider text-[#FAFAFA] flex items-center gap-1 bg-white/10 px-1.5 py-0.5 rounded">
+                          <CheckCircle2 className="w-2.5 h-2.5 text-white" /> Available ✓
+                        </span>
+                      </motion.div>
+                    </div>
                   )}
-                </AnimatePresence>
+
+                  {/* STAGE 02 MICRO-SCENE: Kinetic Booking Brief & Escrow Vault Card */}
+                  {stage.microScene === "brief" && (
+                    <div className="space-y-3">
+                      {/* Booking Brief Metadata */}
+                      <div className="p-3 rounded-xl bg-black/60 border border-white/10">
+                        <div className="flex items-center justify-between text-[8px] font-bold uppercase tracking-wider text-[#A1A1AA] mb-2 pb-1.5 border-b border-white/10">
+                          <span className="flex items-center gap-1 text-white">
+                            <FileText className="w-2.5 h-2.5 text-white" />
+                            Booking Brief #042
+                          </span>
+                          <span className="text-[7px] text-[#A1A1AA]">Smart Escrow</span>
+                        </div>
+
+                        <div className="space-y-1.5 text-[8px]">
+                          <div className="flex justify-between text-[#E4E4E7]">
+                            <span>Talent Assignment:</span>
+                            <span className="font-bold text-white">2 Runway Talents</span>
+                          </div>
+                          <div className="flex justify-between text-[#E4E4E7]">
+                            <span>Milestone Vault:</span>
+                            <span className="font-bold text-white">₱150,000 Verified</span>
+                          </div>
+                          <div className="flex justify-between text-[#E4E4E7]">
+                            <span>Contract State:</span>
+                            <span className="font-bold text-[#FAFAFA] uppercase">Stipulated</span>
+                          </div>
+                        </div>
+
+                        {/* Signature Seal Sweep */}
+                        <div className="mt-2.5 pt-2 border-t border-white/10 flex items-center justify-between text-[7px] text-[#A1A1AA]">
+                          <span>Digital Multi-Sig</span>
+                          <motion.span
+                            animate={isHovered ? { opacity: [0.5, 1], scale: [0.95, 1] } : {}}
+                            className="font-mono text-white/80 font-bold"
+                          >
+                            HASH: 9A82•••41E
+                          </motion.span>
+                        </div>
+                      </div>
+
+                      {/* Escrow Lock Status Bar */}
+                      <motion.div
+                        animate={isHovered ? { scale: [1, 1.02, 1] } : {}}
+                        className="flex items-center justify-between px-3 py-2 rounded-lg bg-black/60 border border-white/20 text-[8px] shadow-sm"
+                      >
+                        <div className="flex items-center gap-1.5 text-white font-bold">
+                          <Lock className="w-3 h-3 text-white" />
+                          <span>VAULT LOCKED</span>
+                        </div>
+                        <span className="px-2 py-0.5 rounded-full bg-white text-[#18181B] text-[7px] font-bold uppercase tracking-wider">
+                          100% Protected
+                        </span>
+                      </motion.div>
+                    </div>
+                  )}
+
+                  {/* STAGE 03 MICRO-SCENE: Live Production Timeline & Deliverable Stamp */}
+                  {stage.microScene === "milestone" && (
+                    <div className="space-y-3">
+                      {/* Milestone Execution Nodes */}
+                      <div className="p-3 rounded-xl bg-black/60 border border-white/10">
+                        <div className="flex items-center justify-between text-[8px] font-bold uppercase tracking-wider text-[#A1A1AA] mb-2.5 pb-1.5 border-b border-white/10">
+                          <span className="flex items-center gap-1 text-white">
+                            <ShieldCheck className="w-2.5 h-2.5 text-white" />
+                            Production Tracker
+                          </span>
+                          <span className="text-[7px] text-[#A1A1AA]">Live Verification</span>
+                        </div>
+
+                        {/* 3-Step Milestone Progression */}
+                        <div className="space-y-2">
+                          <div className="flex items-center justify-between text-[8px]">
+                            <span className="text-white font-medium flex items-center gap-1">
+                              <span className="w-1.5 h-1.5 rounded-full bg-white" />
+                              Rehearsal Call
+                            </span>
+                            <span className="text-white/60 text-[7px]">Completed</span>
+                          </div>
+                          <div className="flex items-center justify-between text-[8px]">
+                            <span className="text-white font-medium flex items-center gap-1">
+                              <span className="w-1.5 h-1.5 rounded-full bg-white" />
+                              Live Gala Delivery
+                            </span>
+                            <span className="text-white/60 text-[7px]">Verified</span>
+                          </div>
+                          <div className="flex items-center justify-between text-[8px]">
+                            <span className="text-white font-bold flex items-center gap-1">
+                              <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
+                              Deliverable Sign-Off
+                            </span>
+                            <span className="text-white font-bold text-[7px]">100%</span>
+                          </div>
+                        </div>
+
+                        {/* Progress Bar Fill */}
+                        <div className="w-full h-1 bg-white/15 rounded-full overflow-hidden mt-3">
+                          <motion.div
+                            initial={{ width: "35%" }}
+                            animate={isHovered ? { width: "100%" } : { width: "100%" }}
+                            transition={{ duration: 0.8, ease: "easeOut" }}
+                            className="h-full bg-white rounded-full shadow-[0_0_6px_rgba(255,255,255,0.8)]"
+                          />
+                        </div>
+                      </div>
+
+                      {/* Verified Rating & Funds Released Stamp */}
+                      <div className="flex items-center justify-between px-3 py-1.5 rounded-lg bg-black/60 border border-white/15 text-[8px]">
+                        <div className="flex items-center gap-1 text-white font-bold">
+                          {[1, 2, 3, 4, 5].map((s) => (
+                            <Star key={s} className="w-2 h-2 text-white fill-white" />
+                          ))}
+                          <span className="ml-1 text-[7px]">5.0 Verified</span>
+                        </div>
+                        <span className="font-bold uppercase tracking-wider text-white text-[7px] flex items-center gap-1 bg-white/10 px-1.5 py-0.5 rounded">
+                          <Sparkles className="w-2 h-2 text-white" /> Funds Released
+                        </span>
+                      </div>
+                    </div>
+                  )}
+                </div>
+
+                {/* Narrative Details & Guarantee Footer */}
+                <div>
+                  <p className="text-xs font-sans font-normal text-[#E4E4E7] leading-relaxed mb-6">
+                    {stage.description}
+                  </p>
+
+                  <div className="pt-4 border-t border-white/10 flex items-center justify-between text-[9px] font-sans text-[#A1A1AA] uppercase tracking-wider">
+                    <span className="flex items-center gap-1.5 text-white font-semibold">
+                      <ShieldCheck className="w-3.5 h-3.5 text-white" />
+                      {stage.guarantee}
+                    </span>
+                    <span className="text-white/40">Step {stage.stepNumber}</span>
+                  </div>
+                </div>
               </div>
             );
           })}
