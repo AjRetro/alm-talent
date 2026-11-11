@@ -1,7 +1,7 @@
 // src/app/roster/page.tsx
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useMemo } from "react";
 import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
@@ -38,6 +38,8 @@ export default function RosterPage() {
   const [sortBy, setSortBy] = useState("score-desc");
   const [isSortOpen, setIsSortOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
+  const [currentPage, setCurrentPage] = useState(1);
+  const ITEMS_PER_PAGE = 12;
   
   const [cycleIndex, setCycleIndex] = useState(0);
   const [eventIndex, setEventIndex] = useState(0);
@@ -210,6 +212,25 @@ export default function RosterPage() {
       const y = rosterGridRef.current.getBoundingClientRect().top + window.scrollY - offset;
       window.scrollTo({ top: y, behavior: 'smooth' });
     }
+  };
+
+  // Auto-reset to page 1 on filter changes
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [searchQuery, activeCategory, sortBy, dateRange]);
+
+  const totalPages = Math.max(1, Math.ceil(sortedTalents.length / ITEMS_PER_PAGE));
+  const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
+  const endIndex = Math.min(startIndex + ITEMS_PER_PAGE, sortedTalents.length);
+
+  const paginatedTalents = useMemo(() => {
+    return sortedTalents.slice(startIndex, startIndex + ITEMS_PER_PAGE);
+  }, [sortedTalents, startIndex]);
+
+  const handlePageChange = (newPage: number) => {
+    if (newPage < 1 || newPage > totalPages) return;
+    setCurrentPage(newPage);
+    scrollToRoster();
   };
 
   return (
@@ -664,22 +685,84 @@ export default function RosterPage() {
             )}
           </div>
         ) : (
-          <motion.div layout className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6 relative z-10">
-            <AnimatePresence mode="popLayout">
-              {sortedTalents.map((talent, idx) => (
-                <motion.div 
-                  layout 
-                  key={talent.id} 
-                  initial={{ opacity: 0, y: 35 }} 
-                  whileInView={{ opacity: 1, y: 0 }} 
-                  viewport={{ once: true, margin: "-50px" }}
-                  transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1], delay: (idx % 4) * 0.08 }}
-                >
-                  <TalentCard talent={talent} />
-                </motion.div>
-              ))}
-            </AnimatePresence>
-          </motion.div>
+          <>
+            <motion.div layout className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6 relative z-10">
+              <AnimatePresence mode="popLayout">
+                {paginatedTalents.map((talent, idx) => (
+                  <motion.div 
+                    layout 
+                    key={talent.id} 
+                    initial={{ opacity: 0, y: 35 }} 
+                    whileInView={{ opacity: 1, y: 0 }} 
+                    viewport={{ once: true, margin: "-50px" }}
+                    transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1], delay: (idx % 4) * 0.08 }}
+                  >
+                    <TalentCard talent={talent} />
+                  </motion.div>
+                ))}
+              </AnimatePresence>
+            </motion.div>
+
+            {/* =========================================
+                MINIMALIST MONOCHROME LUXURY PAGINATION BAR
+                ========================================= */}
+            {totalPages > 1 && (
+              <div className="mt-12 sm:mt-16 pt-8 border-t border-[#E4E4E7]/60 flex flex-col sm:flex-row items-center justify-between gap-4 relative z-20">
+                {/* Range Counter */}
+                <p className="font-sans text-xs text-[#71717A] font-medium order-2 sm:order-1">
+                  Showing <strong className="text-[#18181B] font-bold">{sortedTalents.length === 0 ? 0 : startIndex + 1}–{endIndex}</strong> of <strong className="text-[#18181B] font-bold">{sortedTalents.length}</strong> Talents
+                </p>
+
+                {/* Pagination Controls */}
+                <div className="flex items-center gap-2 order-1 sm:order-2">
+                  {/* Previous Button */}
+                  <button
+                    onClick={() => handlePageChange(currentPage - 1)}
+                    disabled={currentPage === 1}
+                    className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border border-[#E4E4E7] bg-white text-[#18181B] text-xs font-heading font-bold uppercase tracking-wider transition-all hover:bg-[#F4F4F5] disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer shadow-sm active:scale-95"
+                    aria-label="Previous page"
+                  >
+                    <ChevronLeft className="w-3.5 h-3.5" />
+                    <span>Previous</span>
+                  </button>
+
+                  {/* Numbered Page Buttons */}
+                  <div className="flex items-center gap-1">
+                    {Array.from({ length: totalPages }).map((_, i) => {
+                      const pageNum = i + 1;
+                      const isActive = currentPage === pageNum;
+                      return (
+                        <button
+                          key={pageNum}
+                          onClick={() => handlePageChange(pageNum)}
+                          className={`w-9 h-9 rounded-full text-xs font-heading font-bold transition-all flex items-center justify-center cursor-pointer ${
+                            isActive
+                              ? "bg-[#18181B] text-white shadow-md scale-105"
+                              : "bg-white text-[#71717A] border border-[#E4E4E7] hover:bg-[#F4F4F5] hover:text-[#18181B]"
+                          }`}
+                          aria-label={`Page ${pageNum}`}
+                          aria-current={isActive ? "page" : undefined}
+                        >
+                          {pageNum}
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  {/* Next Button */}
+                  <button
+                    onClick={() => handlePageChange(currentPage + 1)}
+                    disabled={currentPage === totalPages}
+                    className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border border-[#E4E4E7] bg-white text-[#18181B] text-xs font-heading font-bold uppercase tracking-wider transition-all hover:bg-[#F4F4F5] disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer shadow-sm active:scale-95"
+                    aria-label="Next page"
+                  >
+                    <span>Next</span>
+                    <ChevronRight className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              </div>
+            )}
+          </>
         )}
 
       </main>
