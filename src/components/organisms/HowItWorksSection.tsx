@@ -11,7 +11,6 @@ import {
   FileText,
   Lock,
   Sparkles,
-  ArrowRight,
   Clock,
   Layers,
 } from "lucide-react";
@@ -25,13 +24,17 @@ export default function HowItWorksSection() {
     offset: ["start end", "end start"],
   });
 
-  const threadWidth = useTransform(scrollYProgress, [0.15, 0.65], ["0%", "100%"]);
-  const threadHeight = useTransform(scrollYProgress, [0.15, 0.65], ["0%", "100%"]);
+  // Independent sequential thread sweeps:
+  // Segment 1 sweeps from 01. Curate to 02. Instant
+  const threadWidth1 = useTransform(scrollYProgress, [0.2, 0.45], ["0%", "100%"]);
+  // Segment 2 sweeps from 02. Instant to 03. Flawless
+  const threadWidth2 = useTransform(scrollYProgress, [0.45, 0.7], ["0%", "100%"]);
 
   const stages = [
     {
       id: "stage-1",
       stepNumber: "01",
+      shortLabel: "01. Curate",
       phaseBadge: "Phase 01 • Discovery & Dates",
       title: "Curate & Availability",
       subtitle: "Filter verified disciplines and lock real-time calendar availability.",
@@ -43,6 +46,7 @@ export default function HowItWorksSection() {
     {
       id: "stage-2",
       stepNumber: "02",
+      shortLabel: "02. Instant",
       phaseBadge: "Phase 02 • Escrow & Contract",
       title: "Instant Lock-In & Brief",
       subtitle: "Vault booking funds in escrow and seal milestone contracts.",
@@ -54,6 +58,7 @@ export default function HowItWorksSection() {
     {
       id: "stage-3",
       stepNumber: "03",
+      shortLabel: "03. Flawless",
       phaseBadge: "Phase 03 • Production & Release",
       title: "Flawless Execution",
       subtitle: "Milestone-verified delivery with automated escrow settlement.",
@@ -79,7 +84,7 @@ export default function HowItWorksSection() {
         {/* ========================================================
             HEADER: ARCHITECTURAL EYEBROW & SECTION HEADLINE
             ======================================================== */}
-        <div className="mb-16 sm:mb-20 md:text-center max-w-2xl mx-auto">
+        <div className="mb-14 sm:mb-18 md:text-center max-w-2xl mx-auto">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-white/10 bg-white/5 backdrop-blur-md mb-4 shadow-sm">
             <Layers className="w-4 h-4 text-[#FFFFFF]" />
             <span className="text-[10px] font-sans font-semibold uppercase tracking-widest text-[#E4E4E7]">
@@ -98,29 +103,45 @@ export default function HowItWorksSection() {
         </div>
 
         {/* ========================================================
-            DESKTOP LIVE SCROLL-DRAWN PROGRESS THREAD (>= 1024px)
+            DESKTOP CONNECTING PROGRESS THREAD (>= 1024px)
+            FOOLPROOF SEGMENTED ARCHITECTURE:
+            Line segments sit strictly BETWEEN the badges in flex flow.
+            Physical spacing (mx-4 to mx-6) guarantees lines CANNOT EVER
+            overlap or cover the text of 01. Curate, 02. Instant, or 03. Flawless.
             ======================================================== */}
-        <div className="hidden lg:block relative w-full mb-12">
-          {/* Background Hairline Rail */}
-          <div className="w-full h-[1px] bg-white/10 relative">
-            {/* Live Progress Fill Thread */}
+        <div className="hidden lg:flex items-center justify-between max-w-5xl mx-auto mb-14 px-4 relative select-none">
+          {/* Step 1 Pill */}
+          <div className="shrink-0 flex items-center gap-2.5 px-6 py-2.5 rounded-full bg-[#27272A] border border-white/20 text-[11px] font-heading font-bold tracking-widest uppercase text-white shadow-xl">
+            <span className="w-2 h-2 rounded-full bg-white animate-pulse" />
+            <span>01. Curate</span>
+          </div>
+
+          {/* Connecting Segment 1 -> 2 */}
+          <div className="flex-1 mx-6 h-[2px] bg-white/10 relative overflow-hidden rounded-full">
             <motion.div
-              style={{ width: threadWidth }}
-              className="absolute top-0 left-0 h-[1.5px] bg-gradient-to-r from-white via-white to-white/70 shadow-[0_0_8px_rgba(255,255,255,0.6)]"
+              style={{ width: threadWidth1 }}
+              className="h-full bg-gradient-to-r from-white via-white to-white/90 shadow-[0_0_8px_rgba(255,255,255,0.8)] origin-left"
             />
           </div>
 
-          {/* 3 Step Anchor Points */}
-          <div className="flex justify-between items-center -mt-2.5 px-8">
-            {stages.map((st, i) => (
-              <div
-                key={st.id}
-                className="flex items-center gap-2.5 px-3 py-1 rounded-full bg-[#18181B] border border-white/20 text-[9px] font-heading font-bold tracking-widest uppercase text-white/80"
-              >
-                <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
-                <span>{st.stepNumber}. {st.title.split(" ")[0]}</span>
-              </div>
-            ))}
+          {/* Step 2 Pill */}
+          <div className="shrink-0 flex items-center gap-2.5 px-6 py-2.5 rounded-full bg-[#27272A] border border-white/20 text-[11px] font-heading font-bold tracking-widest uppercase text-white shadow-xl">
+            <span className="w-2 h-2 rounded-full bg-white animate-pulse" />
+            <span>02. Instant</span>
+          </div>
+
+          {/* Connecting Segment 2 -> 3 */}
+          <div className="flex-1 mx-6 h-[2px] bg-white/10 relative overflow-hidden rounded-full">
+            <motion.div
+              style={{ width: threadWidth2 }}
+              className="h-full bg-gradient-to-r from-white via-white to-white/90 shadow-[0_0_8px_rgba(255,255,255,0.8)] origin-left"
+            />
+          </div>
+
+          {/* Step 3 Pill */}
+          <div className="shrink-0 flex items-center gap-2.5 px-6 py-2.5 rounded-full bg-[#27272A] border border-white/20 text-[11px] font-heading font-bold tracking-widest uppercase text-white shadow-xl">
+            <span className="w-2 h-2 rounded-full bg-white animate-pulse" />
+            <span>03. Flawless</span>
           </div>
         </div>
 
@@ -143,7 +164,7 @@ export default function HowItWorksSection() {
               >
                 {/* Subtle Top Indicator Seam */}
                 <div
-                  className={`absolute top-0 left-8 right-8 h-[2px] transition-all duration-500 ${
+                  className={`absolute top-0 left-8 right-8 h-[2px] transition-all duration-500 z-0 ${
                     isHovered
                       ? "bg-gradient-to-r from-transparent via-white to-transparent opacity-100"
                       : "opacity-0"
@@ -151,7 +172,7 @@ export default function HowItWorksSection() {
                 />
 
                 {/* Stage Header */}
-                <div>
+                <div className="relative z-10">
                   <div className="flex items-center justify-between mb-4">
                     <span className="font-heading font-bold text-2xl text-white">
                       {stage.stepNumber}
@@ -173,7 +194,7 @@ export default function HowItWorksSection() {
                     ANIMATED ARCHITECTURAL UI MICRO-SCENE
                     Pure JSX + Framer Motion (NO RANDOM TALENT PHOTOS)
                     ==================================================== */}
-                <div className="w-full my-6 p-4 rounded-2xl bg-white/[0.03] border border-white/10 shadow-inner overflow-hidden min-h-[220px] flex flex-col justify-center">
+                <div className="relative z-10 w-full my-6 p-4 rounded-2xl bg-white/[0.03] border border-white/10 shadow-inner overflow-hidden min-h-[220px] flex flex-col justify-center">
                   {/* STAGE 01 MICRO-SCENE: Interactive Calendar & Availability Snapping */}
                   {stage.microScene === "calendar" && (
                     <div className="space-y-3">
@@ -219,7 +240,11 @@ export default function HowItWorksSection() {
                           <motion.span
                             animate={
                               isHovered
-                                ? { scale: [1, 1.15, 1], backgroundColor: ["#27272A", "#FFFFFF", "#FFFFFF"], color: ["#FFFFFF", "#18181B", "#18181B"] }
+                                ? {
+                                    scale: [1, 1.15, 1],
+                                    backgroundColor: ["#27272A", "#FFFFFF", "#FFFFFF"],
+                                    color: ["#FFFFFF", "#18181B", "#18181B"],
+                                  }
                                 : {}
                             }
                             transition={{ duration: 0.6 }}
@@ -287,7 +312,7 @@ export default function HowItWorksSection() {
                           <span>Digital Multi-Sig</span>
                           <motion.span
                             animate={isHovered ? { opacity: [0.5, 1], scale: [0.95, 1] } : {}}
-                            className="font-mono text-white/80 font-bold"
+                            className="font-sans text-white/80 font-semibold tracking-wider"
                           >
                             HASH: 9A82•••41E
                           </motion.span>
@@ -376,7 +401,7 @@ export default function HowItWorksSection() {
                 </div>
 
                 {/* Narrative Details & Guarantee Footer */}
-                <div>
+                <div className="relative z-10">
                   <p className="text-xs font-sans font-normal text-[#E4E4E7] leading-relaxed mb-6">
                     {stage.description}
                   </p>
