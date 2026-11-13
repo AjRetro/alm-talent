@@ -19,6 +19,7 @@ import {
   Lock,
   Loader2,
   ShieldCheck,
+  Sparkles,
 } from "lucide-react";
 import { executeChatBooking } from "@/actions/chat-booking";
 
@@ -27,6 +28,7 @@ export interface OneClickBookingData {
   talentProfileId?: string;
   talentName: string;
   category: string;
+  talentRole?: string;
   baseRate: number;
   imageUrl?: string;
   rating?: number;
@@ -36,8 +38,13 @@ export interface OneClickBookingData {
   endDate?: string;
   startTime?: string;
   endTime?: string;
+  callTime?: string;
   eventLocation: string;
   description?: string;
+  executiveMatchTitle?: string;
+  whyChoseReasoning?: string;
+  roleFitRationale?: string;
+  selectionReason?: string;
 }
 
 interface OneClickBookingCardProps {
@@ -185,13 +192,13 @@ export function OneClickBookingCard({
       {/* Ticket Header */}
       <div className="flex items-center justify-between border-b border-black/5 dark:border-white/10 pb-3">
         <div className="flex items-center gap-2">
-          <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+          <div className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
           <span className="text-[10px] font-heading font-black uppercase tracking-widest text-[#18181B] dark:text-[#FFFFFF]">
-            Available on {data.eventDate} ✓
+            {data.executiveMatchTitle || "AI EXECUTIVE SELECTION • BEST MATCH LOCKED"}
           </span>
         </div>
         <span className="text-[9px] font-sans font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-black/5 dark:bg-white/10 text-[#71717A] dark:text-[#A1A1AA]">
-          Instant Pass
+          Available {data.eventDate} ✓
         </span>
       </div>
 
@@ -232,6 +239,19 @@ export function OneClickBookingCard({
           View EPK ↗
         </button>
       </div>
+
+      {/* Executive Selection Callout Box */}
+      {(data.whyChoseReasoning || data.selectionReason) && (
+        <div className="p-3.5 rounded-2xl bg-[#F4F4F5] dark:bg-[#27272A] border border-black/5 dark:border-white/5 space-y-1">
+          <div className="flex items-center gap-1.5 text-[9px] font-heading font-black uppercase tracking-wider text-[#18181B] dark:text-white">
+            <Sparkles size={11} className="text-[#18181B] dark:text-white" />
+            <span>Why I Chose {data.talentName.split(" ")[0]} For You</span>
+          </div>
+          <p className="text-[11px] font-sans text-[#27272A] dark:text-[#E4E4E7] leading-relaxed">
+            {data.whyChoseReasoning || data.selectionReason}
+          </p>
+        </div>
+      )}
 
       {/* Locked Event Details Grid */}
       <div className="space-y-2 text-xs font-sans">
@@ -366,7 +386,7 @@ export function OneClickBookingCard({
         ) : (
           <>
             <Zap size={14} className="fill-current" />
-            <span>Confirm & Book Now →</span>
+            <span>Confirm & Book {data.talentName.split(" ")[0]} Now →</span>
           </>
         )}
       </button>
