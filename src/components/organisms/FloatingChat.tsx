@@ -38,6 +38,7 @@ import { BookingIntakeCard, BookingIntakeTalent, BookingIntakeInitialData } from
 import { TalentProfileModal } from "./TalentProfileModal";
 import { BookingStepProgress } from "@/components/molecules/BookingStepProgress";
 import { AiMessageSkeletonLoader, RoomsListSkeletonLoader } from "@/components/molecules/ChatSkeletonLoaders";
+import { parseBookingEntities } from "@/lib/ai/entity-parser";
 
 // --- Utility: Generate a unique ID for each message ---
 function generateMessageId(): string {
@@ -47,6 +48,11 @@ function generateMessageId(): string {
   return Date.now().toString(36) + Math.random().toString(36).slice(2, 9);
 }
 
+export type NavPill = {
+  label: string;
+  url: string;
+};
+
 // --- Message Discriminated Union Types (with stable `id`) ---
 export type TextMessage = {
   id: string;
@@ -55,11 +61,13 @@ export type TextMessage = {
   text: string;
   linkUrl?: string;
   linkText?: string;
+  navPills?: NavPill[];
   quickReplies?: string[];
 };
 
 export type TalentResultItem = {
   id: string;
+  profileId?: string;
   name: string;
   category: string;
   baseRate: number;
@@ -73,6 +81,7 @@ export type TalentResultsMessage = {
   type: "talent_results";
   text: string;
   talents: TalentResultItem[];
+  navPills?: NavPill[];
   quickReplies?: string[];
 };
 
@@ -100,6 +109,7 @@ export type BookingDraftMessage = {
   text: string;
   draft: BookingDraft;
   isConfirmed?: boolean;
+  navPills?: NavPill[];
   quickReplies?: string[];
 };
 
@@ -159,24 +169,28 @@ function ensureMessageIds(msgs: Message[]): Message[] {
 }
 
 const RECOMMENDED_QUESTIONS = [
-  "Recommend Singer & Host for a Wedding",
-  "Find Top-Rated DJs for a High-Energy Party",
-  "Corporate Gala Entertainment Package",
-  "Browse verified artists under ₱25,000",
-  "Check talent availability for this weekend",
+  "🎉 Recommend a talent for my birthday party",
+  "🎤 I need a singer for an event",
+  "🧭 Where is the Roster page?",
+  "🏆 Top talents in Hall of Fame",
+  "⚡ Corporate Gala Emcee",
 ];
 
 const DEFAULT_MESSAGE: TextMessage = {
   id: "default-greeting",
   role: "bot",
   type: "text",
-  text: "Hello! I'm your ALM Concierge — your personal talent booking assistant. I can recommend the perfect entertainment for your event, check availability and rates, and handle your booking from start to finish.\n\nHow may I assist you today?",
+  text: "Hello! I am your **ALM T.A.L.E.N.T. Concierge** — your personal luxury booking advisor. I can recommend verified artists for your event, check live rates and availability, and assist with booking from start to finish.\n\nHow may I elevate your celebration today?",
+  navPills: [
+    { label: "Explore Talent Roster ↗", url: "/roster" },
+    { label: "Top 10 Hall of Fame ↗", url: "/#hall-of-fame" },
+    { label: "3-Stage Booking Process ↗", url: "/#how-it-works" },
+  ],
   quickReplies: [
-    "Wedding Singer & Host",
-    "High-Energy DJs",
-    "Artists under ₱25,000",
-    "Check My Bookings",
-    "Browse Full Roster",
+    "🎉 Recommend a talent for my birthday party",
+    "🎤 I need a singer for an event",
+    "🧭 Where is the Roster page?",
+    "🏆 Top talents in Hall of Fame",
   ],
 };
 
@@ -354,12 +368,12 @@ export default function FloatingChat() {
     } catch { }
   }, []);
 
-  const handleOpenBookingIntake = useCallback((talent: BookingIntakeTalent) => {
+  const handleOpenBookingIntake = useCallback((talent: BookingIntakeTalent, prefill?: BookingIntakeInitialData) => {
     const intakeMsg: BookingIntakeMessage = {
       id: generateMessageId(),
       role: "bot",
       type: "booking_intake",
-      text: `Select your event details for **${talent.name}** to instantly prepare your reservation:`,
+      text: `I have prepared the reservation intake for **${talent.name}**${prefill?.eventName ? ` for your **${prefill.eventName}**` : ""}. Review or customize your event details below:`,
       talent: {
         id: talent.id,
         name: talent.name,
@@ -369,9 +383,14 @@ export default function FloatingChat() {
         rating: talent.rating,
       },
       initialData: {
-        eventName: "",
-        eventDate: "",
-        eventLocation: "BGC / Taguig",
+        eventName: prefill?.eventName || "",
+        eventDate: prefill?.eventDate || "",
+        startDate: prefill?.startDate || "",
+        endDate: prefill?.endDate || "",
+        startTime: prefill?.startTime || "18:00",
+        endTime: prefill?.endTime || "22:00",
+        eventLocation: prefill?.eventLocation || "BGC / Taguig",
+        description: prefill?.description || "",
       },
     };
     setMessages((prev) => {
@@ -438,6 +457,67 @@ export default function FloatingChat() {
   const handleSendMessage = async (textToSubmit: string = input) => {
     const text = textToSubmit.trim();
     if (!text || isLoading) return;
+
+    // Collect all known talents from current conversation context
+    const knownTalents: { id: string; name: string; talentObj?: any }[] = [];
+    messages.forEach((m) => {
+      if (m.type === "talent_results" && m.talents) {
+        m.talents.forEach((t) => {
+          if (!knownTalents.some((k) => k.id === t.id)) {
+            knownTalents.push({ id: t.id, name: t.name, talentObj: t });
+          }
+        });
+      }
+      if (m.type === "booking_intake" && m.talent) {
+        if (!knownTalents.some((k) => k.id === m.talent.id)) {
+          knownTalents.push({ id: m.talent.id, name: m.talent.name, talentObj: m.talent });
+        }
+      }
+      if (m.type === "booking_draft" && m.draft) {
+        if (!knownTalents.some((k) => k.id === m.draft.talentId)) {
+          knownTalents.push({
+            id: m.draft.talentId,
+            name: m.draft.talentName,
+            talentObj: {
+              id: m.draft.talentId,
+              name: m.draft.talentName,
+              category: m.draft.category,
+              baseRate: m.draft.baseRate,
+              imageUrl: m.draft.imageUrl,
+            },
+          });
+        }
+      }
+    });
+
+    // Conversational Talk-to-Book interceptor (e.g. "Book Marcus Vance for my birthday party next Saturday at 6 PM")
+    const parsed = parseBookingEntities(
+      text,
+      knownTalents.map((k) => ({ id: k.id, name: k.name }))
+    );
+
+    if (parsed.isDirectBookingIntent && parsed.talentName) {
+      const matched = knownTalents.find(
+        (k) =>
+          (parsed.talentId && k.id === parsed.talentId) ||
+          k.name.toLowerCase() === parsed.talentName?.toLowerCase() ||
+          k.name.toLowerCase().includes(parsed.talentName?.toLowerCase() || "")
+      );
+      if (matched?.talentObj) {
+        handleOpenBookingIntake(matched.talentObj, {
+          eventName: parsed.eventName || (parsed.eventType ? `${parsed.eventType} Celebration` : ""),
+          eventDate: parsed.eventDate,
+          startDate: parsed.startDate,
+          endDate: parsed.endDate,
+          startTime: parsed.startTime,
+          endTime: parsed.endTime,
+          eventLocation: parsed.eventLocation,
+          description: parsed.description,
+        });
+        setInput("");
+        return;
+      }
+    }
 
     // Fast-path: Check if client tapped "Book [Talent Name]" chip
     const bookMatch = text.match(/^book\s+(.+)$/i);
@@ -509,6 +589,7 @@ export default function FloatingChat() {
           type: "talent_results",
           text: data.reply || "Here are matching talents from our roster:",
           talents: data.data.talents,
+          navPills: data.navPills,
           quickReplies: data.quickReplies,
         };
       } else if (data.type === "booking_intake" && data.talent) {
@@ -527,6 +608,7 @@ export default function FloatingChat() {
           type: "booking_draft",
           text: data.reply || "I've prepared your booking summary card:",
           draft: data.data.draft,
+          navPills: data.navPills,
           quickReplies: data.quickReplies,
         };
       } else if (data.type === "booking_status" && data.data?.bookings) {
@@ -546,6 +628,7 @@ export default function FloatingChat() {
           text: data.reply || "How else can I assist you with ALM talents?",
           linkUrl: data.linkUrl,
           linkText: data.linkText,
+          navPills: data.navPills,
           quickReplies: data.quickReplies,
         };
       }
@@ -871,7 +954,7 @@ export default function FloatingChat() {
                   >
                     <Users size={13} /> My Talents
                     {clientRooms.length > 0 && (
-                      <span className="w-4 h-4 rounded-full bg-brand text-[9px] text-white flex items-center justify-center font-bold">
+                      <span className="w-4 h-4 rounded-full bg-[#18181B] dark:bg-white text-[9px] text-white dark:text-[#18181B] flex items-center justify-center font-bold">
                         {clientRooms.length}
                       </span>
                     )}
@@ -906,7 +989,7 @@ export default function FloatingChat() {
                       >
                         {/* USER BUBBLE */}
                         {msg.role === "user" ? (
-                          <div className="max-w-[85%] rounded-2xl px-4 py-3 text-sm bg-brand text-white rounded-br-sm shadow-md shadow-brand/10 font-medium leading-relaxed">
+                          <div className="max-w-[85%] rounded-2xl px-4 py-3 text-sm bg-[#18181B] dark:bg-[#27272A] text-[#FFFFFF] rounded-br-sm border border-white/10 shadow-md shadow-black/20 font-medium leading-relaxed">
                             {msg.text}
                           </div>
                         ) : (
@@ -914,16 +997,30 @@ export default function FloatingChat() {
                           <div className="max-w-[92%] space-y-2">
                             {/* 1. TEXT BUBBLE */}
                             {msg.type === "text" && (
-                              <div className="rounded-2xl px-4 py-3 text-sm bg-white dark:bg-white/5 text-midnight dark:text-frost border border-black/5 dark:border-white/10 shadow-sm rounded-bl-sm">
+                              <div className="rounded-2xl px-4 py-3 text-sm bg-white dark:bg-[#18181B] text-[#18181B] dark:text-[#F4F4F5] border border-black/10 dark:border-white/10 shadow-sm rounded-bl-sm">
                                 <FormattedMessage content={msg.text} />
                                 {msg.linkUrl && msg.linkText && (
                                   <div className="mt-3 pt-2 border-t border-black/5 dark:border-white/10">
                                     <Link
                                       href={msg.linkUrl}
-                                      className="inline-flex items-center gap-2 rounded-xl bg-black/5 dark:bg-white/10 px-3.5 py-2 text-[10px] font-black uppercase tracking-widest text-midnight dark:text-frost hover:bg-black/10 dark:hover:bg-white/15 transition"
+                                      className="inline-flex items-center gap-2 rounded-xl bg-black/5 dark:bg-white/10 px-3.5 py-2 text-[10px] font-bold uppercase tracking-wider text-[#18181B] dark:text-[#FFFFFF] hover:bg-black/10 dark:hover:bg-white/15 transition"
                                     >
                                       {msg.linkText} <ChevronRight size={12} />
                                     </Link>
+                                  </div>
+                                )}
+                                {/* Quick Route Navigation Pills */}
+                                {msg.navPills && msg.navPills.length > 0 && (
+                                  <div className="mt-3 pt-2.5 border-t border-black/5 dark:border-white/10 flex flex-wrap gap-1.5">
+                                    {msg.navPills.map((pill, pIdx) => (
+                                      <Link
+                                        key={pIdx}
+                                        href={pill.url}
+                                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#18181B] dark:bg-[#FFFFFF] text-[#FFFFFF] dark:text-[#18181B] text-[10px] font-bold tracking-tight hover:opacity-90 transition-all shadow-sm"
+                                      >
+                                        {pill.label}
+                                      </Link>
+                                    ))}
                                   </div>
                                 )}
                                 {/* Inline Quick Reply Chips for text messages */}
@@ -934,7 +1031,7 @@ export default function FloatingChat() {
                                         key={qrIdx}
                                         onClick={() => handleSendMessage(qr)}
                                         disabled={isLoading}
-                                        className="rounded-xl bg-gradient-to-r from-brand/10 to-brand/5 border border-brand-border px-3 py-1.5 text-[10px] font-bold text-brand-hover dark:text-brand hover:from-brand/25 hover:to-brand/15 hover:border-brand/40 transition-all disabled:opacity-50"
+                                        className="rounded-full bg-white dark:bg-white/5 border border-black/10 dark:border-white/15 px-3 py-1.5 text-[10px] font-bold text-[#18181B] dark:text-[#F4F4F5] hover:bg-black/5 dark:hover:bg-white/10 hover:border-black/25 dark:hover:border-white/30 transition-all disabled:opacity-50"
                                       >
                                         {qr}
                                       </button>
@@ -946,9 +1043,9 @@ export default function FloatingChat() {
 
                             {/* 2. TALENT RESULTS MINI-CARDS */}
                             {msg.type === "talent_results" && (
-                              <div className="rounded-2xl p-4 bg-white dark:bg-white/5 border border-black/5 dark:border-white/10 shadow-sm rounded-bl-sm space-y-3">
-                                <div className="flex items-start gap-2 text-xs text-carbon dark:text-chrome">
-                                  <Sparkles size={14} className="text-brand shrink-0 mt-0.5" />
+                              <div className="rounded-2xl p-4 bg-white dark:bg-[#18181B] border border-black/10 dark:border-white/15 shadow-sm rounded-bl-sm space-y-3">
+                                <div className="flex items-start gap-2 text-xs text-[#27272A] dark:text-[#E4E4E7]">
+                                  <Sparkles size={14} className="text-[#18181B] dark:text-[#FFFFFF] shrink-0 mt-0.5" />
                                   <div className="flex-1 font-medium leading-relaxed">
                                     <FormattedMessage content={msg.text} />
                                   </div>
@@ -957,52 +1054,77 @@ export default function FloatingChat() {
                                   {msg.talents.map((t) => (
                                     <div
                                       key={t.id}
-                                      className="p-3 rounded-xl bg-[#FAFAFA] dark:bg-[#18181B]/50 border border-black/5 dark:border-white/10 flex items-center justify-between gap-3 hover:border-black/10 dark:hover:border-white/20 transition-all"
+                                      className="p-3.5 rounded-2xl bg-[#FAFAFA] dark:bg-[#27272A]/70 border border-black/5 dark:border-white/10 flex flex-col gap-2.5 hover:border-black/15 dark:hover:border-white/20 transition-all"
                                     >
-                                      <div className="flex items-center gap-2.5 min-w-0">
-                                        {t.imageUrl ? (
-                                          <div className="w-9 h-9 rounded-full overflow-hidden relative border border-black/10 dark:border-white/10 shrink-0">
-                                            <Image src={t.imageUrl} alt={t.name} fill className="object-cover" />
-                                          </div>
-                                        ) : (
-                                          <div className="w-9 h-9 rounded-full bg-midnight dark:bg-frost text-white dark:text-midnight flex items-center justify-center text-xs font-black shrink-0">
-                                            {t.name.charAt(0)}
-                                          </div>
-                                        )}
-                                        <div className="min-w-0">
-                                          <p className="text-xs font-black text-midnight dark:text-frost truncate">
-                                            {t.name}
-                                          </p>
-                                          <p className="text-[10px] font-medium text-carbon dark:text-chrome">
-                                            {t.category} · ₱{t.baseRate?.toLocaleString() || "Quote"}
-                                            {t.rating > 0 && (
-                                              <span className="inline-flex items-center gap-0.5 ml-1">
-                                                <Star size={8} className="text-brand fill-brand" />
-                                                {t.rating.toFixed(1)}
+                                      <div className="flex items-center justify-between gap-3">
+                                        <div className="flex items-center gap-3 min-w-0">
+                                          {t.imageUrl ? (
+                                            <div className="w-10 h-10 rounded-full overflow-hidden relative border border-black/10 dark:border-white/20 shrink-0 shadow-sm">
+                                              <Image src={t.imageUrl} alt={t.name} fill className="object-cover" />
+                                            </div>
+                                          ) : (
+                                            <div className="w-10 h-10 rounded-full bg-[#18181B] dark:bg-[#FFFFFF] text-[#FFFFFF] dark:text-[#18181B] flex items-center justify-center text-xs font-black shrink-0">
+                                              {t.name.charAt(0)}
+                                            </div>
+                                          )}
+                                          <div className="min-w-0">
+                                            <p className="text-xs font-bold font-heading text-[#18181B] dark:text-[#FFFFFF] truncate">
+                                              {t.name}
+                                            </p>
+                                            <div className="flex items-center gap-1.5 flex-wrap mt-0.5">
+                                              <span className="text-[10px] font-sans font-semibold text-[#71717A] dark:text-[#A1A1AA] uppercase tracking-wider">
+                                                {t.category}
                                               </span>
-                                            )}
-                                          </p>
+                                              <span className="text-[10px] text-[#A1A1AA]">·</span>
+                                              <span className="text-[10px] font-bold text-[#18181B] dark:text-[#FFFFFF]">
+                                                {t.baseRate ? `₱${t.baseRate.toLocaleString()}` : "Custom Quote"}
+                                              </span>
+                                              {t.rating > 0 && (
+                                                <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-black/5 dark:bg-white/10 text-[9px] font-bold text-[#18181B] dark:text-[#FFFFFF]">
+                                                  <Star size={8} className="text-[#18181B] dark:text-[#FFFFFF] fill-current" />
+                                                  {t.rating.toFixed(1)}
+                                                </span>
+                                              )}
+                                            </div>
+                                          </div>
                                         </div>
                                       </div>
-                                      <div className="flex items-center gap-1.5 shrink-0">
+
+                                      {/* Action Buttons: View Profile + Book */}
+                                      <div className="flex items-center gap-2 pt-1 border-t border-black/5 dark:border-white/10">
+                                        <Link
+                                          href={`/roster/${t.profileId || t.id}`}
+                                          className="flex-1 py-1.5 px-2.5 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/15 text-[#18181B] dark:text-[#FFFFFF] text-[10px] font-bold tracking-tight transition flex items-center justify-center gap-1"
+                                        >
+                                          <User size={10} /> View Profile ↗
+                                        </Link>
                                         <button
                                           type="button"
-                                          onClick={() => setInspectingTalentId(t.name)}
-                                          className="px-2 py-1.5 rounded-lg bg-black/5 dark:bg-white/10 text-midnight dark:text-frost text-[9px] font-black uppercase tracking-wider hover:bg-black/10 dark:hover:bg-white/20 transition flex items-center gap-1"
-                                          title="View artist bio, photos and reviews"
-                                        >
-                                          <User size={10} /> Profile
-                                        </button>
-                                        <button
                                           onClick={() => handleOpenBookingIntake(t)}
-                                          className="px-2.5 py-1.5 rounded-lg bg-gradient-to-r from-brand to-brand-hover text-midnight text-[9px] font-black uppercase tracking-wider hover:scale-105 transition shrink-0 shadow-sm"
+                                          className="flex-1 py-1.5 px-2.5 rounded-xl bg-[#18181B] dark:bg-[#FFFFFF] text-[#FFFFFF] dark:text-[#18181B] hover:opacity-90 text-[10px] font-bold tracking-tight transition shadow-sm flex items-center justify-center gap-1"
                                         >
-                                          Book →
+                                          Book {t.name.split(" ")[0]} →
                                         </button>
                                       </div>
                                     </div>
                                   ))}
                                 </div>
+
+                                {/* Navigation pills if present */}
+                                {msg.navPills && msg.navPills.length > 0 && (
+                                  <div className="flex flex-wrap gap-1.5 pt-2 border-t border-black/5 dark:border-white/10">
+                                    {msg.navPills.map((pill, pIdx) => (
+                                      <Link
+                                        key={pIdx}
+                                        href={pill.url}
+                                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#18181B] dark:bg-[#FFFFFF] text-[#FFFFFF] dark:text-[#18181B] text-[10px] font-bold tracking-tight hover:opacity-90 transition-all shadow-sm"
+                                      >
+                                        {pill.label}
+                                      </Link>
+                                    ))}
+                                  </div>
+                                )}
+
                                 {/* Quick Reply Chips for talent results */}
                                 {msg.quickReplies && msg.quickReplies.length > 0 && (
                                   <div className="flex flex-wrap gap-1.5 pt-2 border-t border-black/5 dark:border-white/10">
@@ -1011,7 +1133,7 @@ export default function FloatingChat() {
                                         key={qrIdx}
                                         onClick={() => handleSendMessage(qr)}
                                         disabled={isLoading}
-                                        className="rounded-xl bg-gradient-to-r from-brand/10 to-brand/5 border border-brand-border px-3 py-1.5 text-[10px] font-bold text-brand-hover dark:text-brand hover:from-brand/25 hover:to-brand/15 hover:border-brand/40 transition-all disabled:opacity-50"
+                                        className="rounded-full bg-white dark:bg-white/5 border border-black/10 dark:border-white/15 px-3 py-1.5 text-[10px] font-bold text-[#18181B] dark:text-[#F4F4F5] hover:bg-black/5 dark:hover:bg-white/10 hover:border-black/25 dark:hover:border-white/30 transition-all disabled:opacity-50"
                                       >
                                         {qr}
                                       </button>
@@ -1025,7 +1147,7 @@ export default function FloatingChat() {
                             {msg.type === "booking_intake" && (
                               <div className="w-full space-y-2">
                                 {msg.text && (
-                                  <div className="rounded-2xl px-4 py-2.5 text-xs bg-white dark:bg-white/5 text-midnight dark:text-frost border border-black/5 dark:border-white/10 shadow-sm rounded-bl-sm">
+                                  <div className="rounded-2xl px-4 py-2.5 text-xs bg-white dark:bg-[#18181B] text-[#18181B] dark:text-[#F4F4F5] border border-black/10 dark:border-white/10 shadow-sm rounded-bl-sm">
                                     <FormattedMessage content={msg.text} />
                                   </div>
                                 )}
@@ -1040,22 +1162,22 @@ export default function FloatingChat() {
 
                             {/* 3. BOOKING DRAFT INTERACTIVE CARD */}
                             {msg.type === "booking_draft" && (
-                              <div className="rounded-2xl p-4 sm:p-5 bg-white dark:bg-white/5 border-2 border-brand/30 dark:border-brand/30 shadow-md rounded-bl-sm space-y-3.5">
+                              <div className="rounded-2xl p-4 sm:p-5 bg-white dark:bg-[#18181B] border border-black/10 dark:border-white/15 shadow-md rounded-bl-sm space-y-3.5">
                                 {/* Step Progress Indicator (Step 2: Review Draft) */}
                                 <BookingStepProgress currentStep={2} />
 
                                 <div className="flex items-center justify-between border-b border-black/5 dark:border-white/10 pb-2.5">
                                   <div className="flex items-center gap-2">
-                                    <div className="w-6 h-6 rounded-md bg-brand/10 text-brand dark:text-brand flex items-center justify-center">
+                                    <div className="w-6 h-6 rounded-md bg-black/5 dark:bg-white/10 text-[#18181B] dark:text-[#FFFFFF] flex items-center justify-center">
                                       <Calendar size={13} />
                                     </div>
-                                    <span className="text-[10px] font-black uppercase tracking-widest text-brand dark:text-brand">
+                                    <span className="text-[10px] font-black uppercase tracking-widest text-[#18181B] dark:text-[#FFFFFF]">
                                       Booking Summary Draft
                                     </span>
                                   </div>
                                   <span className={`text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full ${msg.isConfirmed
-                                      ? "bg-brand/10 text-brand dark:text-brand"
-                                      : "bg-brand/10 text-brand dark:text-brand"
+                                      ? "bg-black/10 dark:bg-white/20 text-[#18181B] dark:text-[#FFFFFF]"
+                                      : "bg-black/5 dark:bg-white/10 text-[#71717A] dark:text-[#A1A1AA]"
                                     }`}>
                                     {msg.isConfirmed ? "Confirmed" : "Pending Confirmation"}
                                   </span>
@@ -1064,22 +1186,22 @@ export default function FloatingChat() {
                                 {/* Talent header with image */}
                                 <div className="flex items-center gap-3 pb-2">
                                   {msg.draft.imageUrl ? (
-                                    <div className="w-11 h-11 rounded-full overflow-hidden relative border-2 border-brand/30 shrink-0">
+                                    <div className="w-11 h-11 rounded-full overflow-hidden relative border border-black/10 dark:border-white/20 shrink-0">
                                       <Image src={msg.draft.imageUrl} alt={msg.draft.talentName} fill className="object-cover" />
                                     </div>
                                   ) : (
-                                    <div className="w-11 h-11 rounded-full bg-charcoal text-white flex items-center justify-center text-sm font-black shrink-0">
+                                    <div className="w-11 h-11 rounded-full bg-[#18181B] dark:bg-[#FFFFFF] text-white dark:text-[#18181B] flex items-center justify-center text-sm font-black shrink-0">
                                       {msg.draft.talentName.charAt(0)}
                                     </div>
                                   )}
                                   <div>
-                                    <p className="text-sm font-black text-midnight dark:text-frost">{msg.draft.talentName}</p>
+                                    <p className="text-sm font-black font-heading text-[#18181B] dark:text-[#FFFFFF]">{msg.draft.talentName}</p>
                                     <div className="flex items-center gap-2 mt-0.5">
-                                      <span className="text-[10px] font-bold text-carbon dark:text-chrome uppercase tracking-wider">{msg.draft.category}</span>
+                                      <span className="text-[10px] font-bold text-[#71717A] dark:text-[#A1A1AA] uppercase tracking-wider">{msg.draft.category}</span>
                                       <button
                                         type="button"
                                         onClick={() => setInspectingTalentId(msg.draft.talentName)}
-                                        className="text-[9px] font-black uppercase tracking-wider text-brand dark:text-brand hover:underline flex items-center gap-0.5"
+                                        className="text-[9px] font-bold uppercase tracking-wider text-[#18181B] dark:text-[#FFFFFF] hover:underline flex items-center gap-0.5"
                                       >
                                         <User size={9} /> View Profile
                                       </button>
@@ -1089,44 +1211,44 @@ export default function FloatingChat() {
 
                                 <div className="space-y-2 text-xs">
                                   <div className="flex justify-between items-center">
-                                    <span className="text-carbon dark:text-chrome text-[10px] uppercase font-bold">Event</span>
-                                    <span className="font-bold text-midnight dark:text-frost">{msg.draft.eventName}</span>
+                                    <span className="text-[#71717A] dark:text-[#A1A1AA] text-[10px] uppercase font-bold">Event</span>
+                                    <span className="font-bold text-[#18181B] dark:text-[#FFFFFF]">{msg.draft.eventName}</span>
                                   </div>
                                   <div className="flex justify-between items-center">
-                                    <span className="text-carbon dark:text-chrome text-[10px] uppercase font-bold">Date</span>
-                                    <span className="font-bold text-midnight dark:text-frost flex items-center gap-1">
-                                      <Clock size={11} className="text-carbon" />
+                                    <span className="text-[#71717A] dark:text-[#A1A1AA] text-[10px] uppercase font-bold">Date</span>
+                                    <span className="font-bold text-[#18181B] dark:text-[#FFFFFF] flex items-center gap-1">
+                                      <Clock size={11} className="text-[#71717A]" />
                                       {msg.draft.eventDate}
                                     </span>
                                   </div>
                                   {msg.draft.startTime && msg.draft.endTime && (
                                     <div className="flex justify-between items-center">
-                                      <span className="text-carbon dark:text-chrome text-[10px] uppercase font-bold">Schedule</span>
-                                      <span className="font-bold text-midnight dark:text-frost">
+                                      <span className="text-[#71717A] dark:text-[#A1A1AA] text-[10px] uppercase font-bold">Schedule</span>
+                                      <span className="font-bold text-[#18181B] dark:text-[#FFFFFF]">
                                         {msg.draft.startTime} – {msg.draft.endTime}
                                       </span>
                                     </div>
                                   )}
                                   <div className="flex justify-between items-center">
-                                    <span className="text-carbon dark:text-chrome text-[10px] uppercase font-bold">Location</span>
-                                    <span className="font-bold text-midnight dark:text-frost flex items-center gap-1 max-w-[180px] truncate">
-                                      <MapPin size={11} className="text-carbon shrink-0" />
+                                    <span className="text-[#71717A] dark:text-[#A1A1AA] text-[10px] uppercase font-bold">Location</span>
+                                    <span className="font-bold text-[#18181B] dark:text-[#FFFFFF] flex items-center gap-1 max-w-[180px] truncate">
+                                      <MapPin size={11} className="text-[#71717A] shrink-0" />
                                       {msg.draft.eventLocation}
                                     </span>
                                   </div>
                                   <div className="flex justify-between items-center pt-2 border-t border-black/5 dark:border-white/10">
-                                    <span className="text-carbon dark:text-chrome text-[10px] uppercase font-black">Base Rate</span>
-                                    <span className="font-black text-sm text-brand dark:text-brand">
+                                    <span className="text-[#71717A] dark:text-[#A1A1AA] text-[10px] uppercase font-bold">Base Rate</span>
+                                    <span className="font-bold text-sm text-[#18181B] dark:text-[#FFFFFF]">
                                       ₱{msg.draft.baseRate?.toLocaleString() || "0"}
                                     </span>
                                   </div>
                                   {msg.draft.surchargeNote && (
-                                    <p className="text-[10px] text-brand dark:text-brand bg-brand/10 px-2 py-1 rounded-lg font-bold">
+                                    <p className="text-[10px] text-[#18181B] dark:text-[#FFFFFF] bg-black/5 dark:bg-white/10 px-2 py-1 rounded-lg font-bold">
                                       ⚠️ {msg.draft.surchargeNote}
                                     </p>
                                   )}
                                   {msg.draft.description && (
-                                    <div className="text-[11px] text-carbon dark:text-chrome bg-[#FAFAFA] dark:bg-[#18181B]/50 p-2.5 rounded-xl italic">
+                                    <div className="text-[11px] text-[#71717A] dark:text-[#A1A1AA] bg-[#FAFAFA] dark:bg-[#27272A]/50 p-2.5 rounded-xl italic">
                                       <FormattedMessage content={msg.draft.description} />
                                     </div>
                                   )}
@@ -1134,14 +1256,14 @@ export default function FloatingChat() {
 
                                 {/* Confirmation Button */}
                                 {msg.isConfirmed ? (
-                                  <div className="flex items-center justify-center gap-2 py-2.5 rounded-xl bg-brand/10 text-brand dark:text-brand text-xs font-black uppercase tracking-wider">
+                                  <div className="flex items-center justify-center gap-2 py-2.5 rounded-xl bg-black/5 dark:bg-white/10 text-[#18181B] dark:text-[#FFFFFF] text-xs font-bold uppercase tracking-wider">
                                     <CheckCircle2 size={14} /> Confirmed & Requested
                                   </div>
                                 ) : (
                                   <button
                                     onClick={() => handleConfirmBooking(msg.draft, msg.id)}
                                     disabled={bookingInProgress === msg.draft.talentId}
-                                    className="w-full py-3 rounded-xl bg-charcoal hover:bg-black text-white font-black uppercase tracking-widest text-[10px] shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2 disabled:opacity-50"
+                                    className="w-full py-3 rounded-xl bg-[#18181B] hover:bg-black text-white dark:bg-white dark:text-[#18181B] dark:hover:bg-white/90 font-bold uppercase tracking-widest text-[10px] shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2 disabled:opacity-50"
                                   >
                                     {bookingInProgress === msg.draft.talentId ? (
                                       <span>Submitting Request...</span>
@@ -1158,41 +1280,41 @@ export default function FloatingChat() {
 
                             {/* 4. BOOKING SUCCESS CONFIRMATION CARD */}
                             {msg.type === "booking_success" && (
-                              <div className="rounded-2xl p-4 sm:p-5 bg-gradient-to-br from-brand/10 via-transparent to-slate-100/20 border border-brand/30 rounded-bl-sm space-y-3.5">
+                              <div className="rounded-2xl p-4 sm:p-5 bg-white dark:bg-[#18181B] border border-black/10 dark:border-white/15 rounded-bl-sm space-y-3.5 shadow-sm">
                                 {/* Step Progress Indicator (Step 3: Confirmed & Escrow) */}
                                 <BookingStepProgress currentStep={3} />
 
                                 <div className="flex items-center gap-2.5">
-                                  <div className="w-8 h-8 rounded-full bg-brand text-white flex items-center justify-center shrink-0 shadow-md">
+                                  <div className="w-8 h-8 rounded-full bg-[#18181B] dark:bg-white text-white dark:text-[#18181B] flex items-center justify-center shrink-0 shadow-md">
                                     <CheckCircle2 size={18} />
                                   </div>
                                   <div>
-                                    <h4 className="text-xs font-black text-midnight dark:text-frost uppercase tracking-wider">
+                                    <h4 className="text-xs font-bold text-[#18181B] dark:text-[#FFFFFF] uppercase tracking-wider">
                                       Booking Request Placed!
                                     </h4>
-                                    <p className="text-[10px] text-carbon dark:text-chrome">
+                                    <p className="text-[10px] text-[#71717A] dark:text-[#A1A1AA]">
                                       Pending talent acknowledgment
                                     </p>
                                   </div>
                                 </div>
 
-                                <p className="text-xs text-carbon dark:text-chrome leading-relaxed font-medium">
-                                  We have notified <strong className="text-midnight dark:text-frost">{msg.booking.talentName}</strong> for your event on <strong className="text-midnight dark:text-frost">{msg.booking.eventDate}</strong>.
+                                <p className="text-xs text-[#27272A] dark:text-[#E4E4E7] leading-relaxed font-medium">
+                                  We have notified <strong className="text-[#18181B] dark:text-[#FFFFFF]">{msg.booking.talentName}</strong> for your event on <strong className="text-[#18181B] dark:text-[#FFFFFF]">{msg.booking.eventDate}</strong>.
                                 </p>
 
-                                <div className="bg-brand-tint/40 rounded-xl p-3 space-y-1.5">
-                                  <p className="text-[10px] font-black uppercase tracking-widest text-brand dark:text-brand">What happens next?</p>
-                                  <ul className="text-[10px] text-carbon dark:text-chrome space-y-1 font-medium">
+                                <div className="bg-[#FAFAFA] dark:bg-[#27272A]/50 rounded-xl p-3 space-y-1.5 border border-black/5 dark:border-white/5">
+                                  <p className="text-[10px] font-bold uppercase tracking-widest text-[#18181B] dark:text-[#FFFFFF]">What happens next?</p>
+                                  <ul className="text-[10px] text-[#71717A] dark:text-[#A1A1AA] space-y-1 font-medium">
                                     <li className="flex items-start gap-1.5">
-                                      <span className="text-brand mt-0.5">1.</span>
+                                      <span className="text-[#18181B] dark:text-[#FFFFFF] mt-0.5">1.</span>
                                       The talent reviews and confirms your booking
                                     </li>
                                     <li className="flex items-start gap-1.5">
-                                      <span className="text-brand mt-0.5">2.</span>
+                                      <span className="text-[#18181B] dark:text-[#FFFFFF] mt-0.5">2.</span>
                                       50% deposit secures the booking
                                     </li>
                                     <li className="flex items-start gap-1.5">
-                                      <span className="text-brand mt-0.5">3.</span>
+                                      <span className="text-[#18181B] dark:text-[#FFFFFF] mt-0.5">3.</span>
                                       Coordinate event details via direct chat
                                     </li>
                                   </ul>
@@ -1201,13 +1323,13 @@ export default function FloatingChat() {
                                 <div className="flex gap-2 pt-1">
                                   <button
                                     onClick={() => handleOpenTalentChat(msg.booking.chatRoomId)}
-                                    className="flex-1 py-2.5 px-3 rounded-xl bg-midnight dark:bg-frost text-white dark:text-midnight font-black uppercase tracking-wider text-[9px] hover:scale-102 transition shadow flex items-center justify-center gap-1.5"
+                                    className="flex-1 py-2.5 px-3 rounded-xl bg-[#18181B] dark:bg-white text-white dark:text-[#18181B] font-bold uppercase tracking-wider text-[9px] hover:opacity-90 transition shadow flex items-center justify-center gap-1.5"
                                   >
                                     <MessageCircle size={12} /> Chat w/ Talent
                                   </button>
                                   <Link
                                     href="/client/dashboard"
-                                    className="py-2.5 px-3 rounded-xl bg-white dark:bg-white/10 border border-black/10 dark:border-white/10 text-midnight dark:text-frost font-black uppercase tracking-wider text-[9px] hover:bg-black/5 dark:hover:bg-white/20 transition flex items-center justify-center gap-1"
+                                    className="py-2.5 px-3 rounded-xl bg-black/5 dark:bg-white/10 border border-black/10 dark:border-white/10 text-[#18181B] dark:text-[#FFFFFF] font-bold uppercase tracking-wider text-[9px] hover:bg-black/10 dark:hover:bg-white/20 transition flex items-center justify-center gap-1"
                                   >
                                     Dashboard <ExternalLink size={10} />
                                   </Link>
@@ -1217,29 +1339,29 @@ export default function FloatingChat() {
 
                             {/* 5. BOOKING STATUS LIST */}
                             {msg.type === "booking_status" && (
-                              <div className="rounded-2xl p-4 bg-white dark:bg-white/5 border border-black/5 dark:border-white/10 shadow-sm rounded-bl-sm space-y-3">
-                                <div className="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-carbon dark:text-chrome">
-                                  <Calendar size={13} className="text-brand" />
+                              <div className="rounded-2xl p-4 bg-white dark:bg-[#18181B] border border-black/10 dark:border-white/15 shadow-sm rounded-bl-sm space-y-3">
+                                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#18181B] dark:text-[#FFFFFF]">
+                                  <Calendar size={13} className="text-[#18181B] dark:text-[#FFFFFF]" />
                                   <span>{msg.text}</span>
                                 </div>
                                 <div className="space-y-2">
                                   {msg.bookings.map((b) => (
                                     <div
                                       key={b.id}
-                                      className="p-3 rounded-xl bg-[#FAFAFA] dark:bg-[#18181B]/50 border border-black/5 dark:border-white/10 flex items-center justify-between gap-2"
+                                      className="p-3 rounded-xl bg-[#FAFAFA] dark:bg-[#27272A]/60 border border-black/5 dark:border-white/10 flex items-center justify-between gap-2"
                                     >
                                       <div>
-                                        <p className="text-xs font-black text-midnight dark:text-frost">{b.eventName}</p>
-                                        <p className="text-[10px] text-carbon dark:text-chrome">
+                                        <p className="text-xs font-bold font-heading text-[#18181B] dark:text-[#FFFFFF]">{b.eventName}</p>
+                                        <p className="text-[10px] text-[#71717A] dark:text-[#A1A1AA]">
                                           Talent: {b.talentName} · {new Date(b.date).toLocaleDateString()}
                                         </p>
                                       </div>
                                       <span
-                                        className={`text-[8px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full ${b.status === "CONFIRMED"
-                                            ? "bg-brand/10 text-brand dark:text-brand"
+                                        className={`text-[8px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full ${b.status === "CONFIRMED"
+                                            ? "bg-black/10 dark:bg-white/20 text-[#18181B] dark:text-[#FFFFFF]"
                                             : b.status === "PENDING"
-                                              ? "bg-brand/10 text-brand dark:text-brand"
-                                              : "bg-black/5 text-carbon dark:text-chrome"
+                                              ? "bg-black/5 dark:bg-white/10 text-[#71717A] dark:text-[#A1A1AA]"
+                                              : "bg-black/5 text-[#71717A] dark:text-[#A1A1AA]"
                                           }`}
                                       >
                                         {b.status}
@@ -1255,7 +1377,7 @@ export default function FloatingChat() {
                                         key={qrIdx}
                                         onClick={() => handleSendMessage(qr)}
                                         disabled={isLoading}
-                                        className="rounded-xl bg-gradient-to-r from-brand/10 to-brand/5 border border-brand-border px-3 py-1.5 text-[10px] font-bold text-brand-hover dark:text-brand hover:from-brand/25 hover:to-brand/15 hover:border-brand/40 transition-all disabled:opacity-50"
+                                        className="rounded-full bg-white dark:bg-white/5 border border-black/10 dark:border-white/15 px-3 py-1.5 text-[10px] font-bold text-[#18181B] dark:text-[#F4F4F5] hover:bg-black/5 dark:hover:bg-white/10 hover:border-black/25 dark:hover:border-white/30 transition-all disabled:opacity-50"
                                       >
                                         {qr}
                                       </button>
@@ -1279,24 +1401,24 @@ export default function FloatingChat() {
 
                   {/* INLINE AUTH GATE (When unauthenticated client tries to confirm a booking) */}
                   {showAuthGateForDraft && (
-                    <div className="rounded-2xl p-4 bg-brand/10 border border-brand/30 space-y-3">
-                      <div className="flex items-center gap-2 text-brand-hover dark:text-brand">
+                    <div className="rounded-2xl p-4 bg-black/5 dark:bg-white/10 border border-black/10 dark:border-white/20 space-y-3">
+                      <div className="flex items-center gap-2 text-[#18181B] dark:text-[#FFFFFF]">
                         <Lock size={14} />
-                        <span className="text-[10px] font-black uppercase tracking-widest">Sign In Required</span>
+                        <span className="text-[10px] font-bold uppercase tracking-widest">Sign In Required</span>
                       </div>
-                      <p className="text-xs text-carbon dark:text-chrome leading-snug">
+                      <p className="text-xs text-[#27272A] dark:text-[#E4E4E7] leading-snug">
                         Please sign in or create an account to finalize your booking for <strong>{showAuthGateForDraft.talentName}</strong>.
                       </p>
                       <div className="flex gap-2">
                         <Link
                           href="/client/auth"
-                          className="flex-1 py-2 px-3 rounded-xl bg-midnight dark:bg-frost text-white dark:text-midnight text-[9px] font-black uppercase tracking-wider text-center"
+                          className="flex-1 py-2 px-3 rounded-xl bg-[#18181B] dark:bg-white text-white dark:text-[#18181B] text-[9px] font-bold uppercase tracking-wider text-center"
                         >
                           Log In / Register →
                         </Link>
                         <button
                           onClick={() => setShowAuthGateForDraft(null)}
-                          className="py-2 px-3 rounded-xl bg-white dark:bg-white/10 text-carbon dark:text-chrome text-[9px] font-bold"
+                          className="py-2 px-3 rounded-xl bg-white dark:bg-white/10 text-[#71717A] dark:text-[#A1A1AA] text-[9px] font-bold"
                         >
                           Cancel
                         </button>
@@ -1351,7 +1473,7 @@ export default function FloatingChat() {
                       value={input}
                       onChange={(e) => setInput(e.target.value)}
                       placeholder="Ask concierge or book talent..."
-                      className="flex-1 rounded-full border border-black/10 dark:border-white/10 bg-[#FAFAFA] dark:bg-[#18181B]/50 px-4 py-2.5 text-base sm:text-xs font-medium text-midnight dark:text-frost placeholder:text-carbon/60 dark:placeholder:text-chrome/50 focus:border-brand dark:focus:border-brand focus:outline-none transition-colors"
+                      className="flex-1 rounded-full border border-black/10 dark:border-white/10 bg-[#FAFAFA] dark:bg-[#18181B]/50 px-4 py-2.5 text-base sm:text-xs font-medium text-[#18181B] dark:text-[#F4F4F5] placeholder:text-[#71717A]/60 dark:placeholder:text-[#A1A1AA]/50 focus:border-[#18181B] dark:focus:border-white focus:outline-none transition-colors"
                       disabled={isLoading}
                     />
                     <button
@@ -1410,15 +1532,15 @@ export default function FloatingChat() {
                                 <div className="flex items-center gap-1.5 mt-0.5">
                                   {room.isAccepted ? (
                                     <>
-                                      <ShieldCheck size={11} className="text-brand" />
-                                      <span className="text-[9px] font-bold text-brand dark:text-brand uppercase tracking-widest">
+                                      <ShieldCheck size={11} className="text-[#18181B] dark:text-[#FFFFFF]" />
+                                      <span className="text-[9px] font-bold text-[#18181B] dark:text-[#FFFFFF] uppercase tracking-widest">
                                         Confirmed
                                       </span>
                                     </>
                                   ) : (
                                     <>
-                                      <div className="w-2 h-2 rounded-full bg-brand" />
-                                      <span className="text-[9px] font-bold text-brand dark:text-brand uppercase tracking-widest">
+                                      <div className="w-2 h-2 rounded-full bg-[#18181B] dark:bg-[#FFFFFF]" />
+                                      <span className="text-[9px] font-bold text-[#71717A] dark:text-[#A1A1AA] uppercase tracking-widest">
                                         Pending
                                       </span>
                                     </>

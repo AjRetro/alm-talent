@@ -228,55 +228,93 @@ async function checkDateAvailability(talentId: string, dateStr: string) {
   };
 }
 
-// ── Event Type to Category Mapping ─────────────────────────────────────────
-const EVENT_TALENT_MATRIX: Record<string, { categories: string[]; description: string }> = {
-  wedding: {
-    categories: ["Singer", "DJ", "Host", "Musician", "Band"],
-    description: "Romantic-to-party flow: acoustic singer for ceremony, host for program, DJ/band for reception.",
-  },
-  corporate: {
-    categories: ["Host", "Singer", "Band", "Musician"],
-    description: "Professional host for program flow, singer or band for entertainment segments.",
-  },
+// ── Event Type to Category Mapping with Situational Rationale ─────────────
+const EVENT_TALENT_MATRIX: Record<string, { categories: string[]; primaryRole: string; description: string }> = {
   birthday: {
-    categories: ["DJ", "Host", "Dancer", "Singer"],
-    description: "High-energy party atmosphere with DJ, host for games/activities, dancers for shows.",
+    categories: ["Host", "DJ", "Dancer", "Singer"],
+    primaryRole: "Host & Emcee",
+    description:
+      "For a birthday celebration, a charismatic Host/Emcee is the most essential element. A skilled host commands guest attention, conducts interactive games, coordinates the schedule, and enthusiastically leads the room for the grand entrance, cake-cutting, and birthday toast.",
   },
   debut: {
-    categories: ["DJ", "Host", "Dancer", "Singer", "Band"],
-    description: "Full entertainment package: host for 18 roses/candles, DJ for dancing, singer for dedications.",
+    categories: ["Host", "DJ", "Singer", "Dancer"],
+    primaryRole: "Host & Emcee",
+    description:
+      "A grand debut requires an articulate Emcee to gracefully conduct formal traditions (18 Roses, 18 Candles, 18 Treasures), coordinate music with the DJ, and maintain high guest energy throughout the night.",
   },
-  "product launch": {
-    categories: ["Host", "Singer", "Band", "Model", "Influencer"],
-    description: "Brand-aligned host, entertainment act, plus models/influencers for brand activation.",
+  acoustic: {
+    categories: ["Singer", "Musician", "Band"],
+    primaryRole: "Acoustic Singer / Vocalist",
+    description:
+      "For an acoustic night or intimate dinner, a solo acoustic vocalist or acoustic duo provides nuanced, soulful music that sets a luxurious, romantic tone while allowing effortless conversation among guests.",
+  },
+  dinner: {
+    categories: ["Singer", "Musician"],
+    primaryRole: "Acoustic Singer / Vocalist",
+    description:
+      "An intimate dinner or anniversary celebration is elevated by acoustic live vocals or classical instruments, creating a sophisticated and unforgettable romantic ambiance.",
+  },
+  wedding: {
+    categories: ["Singer", "Host", "DJ", "Musician", "Band"],
+    primaryRole: "Vocalist & Reception Host",
+    description:
+      "Weddings achieve the finest flow with an acoustic ceremony vocalist paired with a polished reception host to lead speeches, toasts, bouquet tosses, and celebratory dances seamlessly.",
+  },
+  corporate: {
+    categories: ["Host", "Singer", "Band", "Model"],
+    primaryRole: "Executive Emcee",
+    description:
+      "Corporate galas, seminars, and awards ceremonies require an articulate, bilingual Executive Emcee equipped for teleprompters, VIP acknowledgments, and punctual program flow.",
+  },
+  launch: {
+    categories: ["Host", "Model", "DJ", "Singer"],
+    primaryRole: "Brand Emcee & Models",
+    description:
+      "Product launches and brand activations benefit from a charismatic emcee to convey brand messaging alongside professional models to showcase products and engage media.",
+  },
+  fashion: {
+    categories: ["Model", "Host", "DJ"],
+    primaryRole: "Runway & Commercial Model",
+    description:
+      "Fashion lookbooks, editorial campaigns, and commercial shoots require verified Models with strong camera awareness, runway poise, and luxury brand aesthetic appeal.",
   },
   club: {
     categories: ["DJ", "Dancer"],
-    description: "High-energy continuous performance with DJ sets and choreographed dance performances.",
+    primaryRole: "Club DJ",
+    description:
+      "High-energy club nights and festivals demand a headline DJ for continuous peak-time mixing paired with choreographed dancers.",
   },
   festival: {
     categories: ["DJ", "Band", "Singer", "Dancer"],
-    description: "Multiple acts for extended programming, headliner + supporting artists.",
+    primaryRole: "Festival Act",
+    description:
+      "Festivals require versatile acts: headline DJs, live bands, and stage dancers for expansive crowd engagement.",
   },
   intimate: {
     categories: ["Singer", "Musician"],
-    description: "Solo acoustic singer or small ensemble for proposals, anniversaries, private dinners.",
+    primaryRole: "Acoustic Vocalist",
+    description:
+      "Solo acoustic singers or string ensembles provide sophisticated intimacy for proposals, private VIP dinners, and milestones.",
   },
   holiday: {
-    categories: ["Singer", "Band", "Host", "DJ"],
-    description: "Festive entertainment with seasonal repertoire, party hosting, and celebratory energy.",
+    categories: ["Singer", "Host", "Band", "DJ"],
+    primaryRole: "Host & Festive Vocalist",
+    description:
+      "Holiday gatherings thrive on an engaging party host paired with live vocalists performing festive and celebratory repertoires.",
   },
 };
 
-function matchEventToCategories(eventType: string): { categories: string[]; description: string } {
+function matchEventToCategories(eventType: string): { categories: string[]; primaryRole: string; description: string } {
   const normalized = eventType.toLowerCase();
   for (const [key, value] of Object.entries(EVENT_TALENT_MATRIX)) {
     if (normalized.includes(key)) return value;
   }
   // Default recommendation
   return {
-    categories: ["Singer", "Host", "DJ"],
-    description: "Versatile entertainment lineup suitable for most events.",
+    categories: ["Host", "Singer", "DJ"],
+    primaryRole: "Host & Live Entertainment",
+    description:
+      "A versatile entertainment lineup tailored to keep your guests thoroughly engaged from arrival to finale.",
   };
 }
 
@@ -336,6 +374,7 @@ export async function executeToolFunction(
             }
             return {
               id: t.id,
+              profileId: t.userId || t.id,
               name: t.user.name,
               category: t.category,
               baseRate: t.baseRate,
@@ -456,6 +495,7 @@ export async function executeToolFunction(
           found: talents.length,
           talents: talents.map((t) => ({
             id: t.id,
+            profileId: t.userId || t.id,
             name: t.user.name,
             category: t.category,
             baseRate: t.baseRate,

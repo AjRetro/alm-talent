@@ -14,6 +14,70 @@ export type KnowledgeDocument = {
 
 export const AGENCY_KNOWLEDGE_DOCUMENTS: KnowledgeDocument[] = [
   // ══════════════════════════════════════════════════════════
+  //  AGENCY IDENTITY & SITE NAVIGATION GRAPH
+  // ══════════════════════════════════════════════════════════
+  {
+    id: "identity-alm",
+    category: "Agency Overview",
+    title: "About ALM T.A.L.E.N.T. & AI Concierge",
+    content:
+      "ALM T.A.L.E.N.T. is the premier talent management and entertainment booking agency in the Philippines, headquartered in BGC, Taguig. " +
+      "The platform features verified professional talents across multiple disciplines: Singers, Live Bands, Hosts/Emcees, DJs, Dancers, and Runway/Commercial Models. " +
+      "The ALM AI Concierge is a 24/7 booking assistant that provides situational talent recommendations, checks live calendar availability, " +
+      "auto-fills booking drafts, and guides clients across all pages of the platform.",
+  },
+  {
+    id: "navigation-directory",
+    category: "Site Navigation",
+    title: "Website Route Directory & Page Navigation Map",
+    content:
+      "ALM T.A.L.E.N.T. Official Platform Directory: " +
+      "1. '/roster' — Official Talent Roster: browse, search, and filter verified talents by discipline, price, and rating. " +
+      "2. '/roster/[id]' — Individual Talent Profile: view bio, verified rates, portfolio images, customer reviews, and direct booking form. " +
+      "3. '/#hall-of-fame' — Top 10 Hall of Fame: live leaderboard displaying top-ranked performers by verified Star Power™ score. " +
+      "4. '/#how-it-works' — 3-Stage Booking Process: Curate & Availability, Instant Lock-In & Vault Escrow, Flawless Execution. " +
+      "5. '/partners' — Brand Partnerships & Sponsorships: submit proposals for brand activations, sponsorships, and venue collaborations. " +
+      "6. '/client/auth' — Client Sign In & Registration: access secure client dashboard. " +
+      "7. '/client/dashboard' — Client Dashboard: monitor active bookings, contracts, and talent communications. " +
+      "8. '/client/settings' — Account Settings: update profile, contact information, and security password.",
+  },
+  {
+    id: "curation-birthday-host",
+    category: "Event Curation",
+    title: "Why Birthday Parties & Debuts Need a Host/Emcee",
+    content:
+      "For birthday parties, grand debuts (18th birthdays), and celebratory gatherings, a professional Host/Emcee is the most vital talent. " +
+      "A skilled Host conducts interactive party games, commands guest attention, coordinates the program timeline, and leads the grand entrance. " +
+      "Crucially, the Host gathers guests and leads the room for the celebratory cake-cutting and birthday toast with high energy. " +
+      "Hosts can be paired with a DJ for continuous party music or dancers for a high-impact surprise performance.",
+  },
+  {
+    id: "curation-acoustic-dinner",
+    category: "Event Curation",
+    title: "Why Intimate Dinners & Anniversaries Need a Singer/Musician",
+    content:
+      "For intimate dinner dates, anniversary celebrations, romantic proposals, and private VIP galas, a solo acoustic vocalist or classical musician is the perfect choice. " +
+      "They provide warm, sophisticated ambiance that elevates the emotional tone without overpowering dinner conversation or table banter. " +
+      "Repertoire can be customized with personal romantic ballads and acoustic renditions upon request.",
+  },
+  {
+    id: "curation-fashion-commercial",
+    category: "Event Curation",
+    title: "Fashion Shoots, Brand Lookbooks & Commercial Campaigns",
+    content:
+      "For fashion lookbooks, commercial advertising, runway showcases, and social media brand activations, professional Models bring poise, camera awareness, and luxury aesthetic appeal. " +
+      "ALM Agency provides editorial runway models, commercial talents, and content creators for half-day or full-day studio and on-location shoots.",
+  },
+  {
+    id: "hall-of-fame-starpower",
+    category: "Platform Features",
+    title: "Top 10 Hall of Fame & Star Power™ Score",
+    content:
+      "The ALM Hall of Fame ranks the Top 10 talents across the entire agency roster based on their verified Star Power™ score. " +
+      "Star Power is algorithmically calculated from verified event completions, 5-star review ratings, client satisfaction, and repeat booking velocity. " +
+      "The top 3 talents occupy the Gold, Silver, and Bronze podiums on the landing page, and clients can book them directly from their profiles.",
+  },
+  // ══════════════════════════════════════════════════════════
   //  BOOKING POLICIES
   // ══════════════════════════════════════════════════════════
   {
