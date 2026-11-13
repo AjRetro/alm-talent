@@ -22,6 +22,8 @@ import {
   matchEventPlaybook,
   checkTalentAvailability,
   retrieveDeepRAGContext,
+  selectSingleBestTalent,
+  ExecutiveSelectionResult,
 } from "./ai-rag-engine";
 import { OneClickBookingData } from "@/components/molecules/OneClickBookingCard";
 
@@ -57,8 +59,8 @@ async function getVerifiedTalents() {
       },
       orderBy: { rating: "desc" },
     });
-  } catch (err) {
-    console.warn("[LocalConcierge] Database offline during talent search, using verified fallback roster:", err);
+  } catch (err: any) {
+    // Graceful offline fallback to verified roster
     return [
       {
         id: "fallback-marcus",
@@ -246,119 +248,184 @@ Would you like to review their profile or check their calendar availability?`,
   }
 
   // ══════════════════════════════════════════════════════════
-  // 3. READY TO BOOK -> 1-CLICK INSTANT BOOKING TICKET
+  // 3. DECISIVE SINGLE-PICK EXECUTIVE DIRECTOR ENGINE
   // ══════════════════════════════════════════════════════════
-  if (currentSlots.readyToBook && currentSlots.selectedTalent) {
-    const dateToCheck = currentSlots.startDate || currentSlots.date || new Date().toISOString().slice(0, 10);
-    const avail = await checkTalentAvailability(currentSlots.selectedTalent.id, dateToCheck);
+  const playbook = matchEventPlaybook(currentSlots.eventType || message);
+  const hasEvent = Boolean(currentSlots.eventType || playbook);
+  const hasDate = Boolean(currentSlots.date || currentSlots.startDate);
 
-    if (!avail.isAvailable) {
-      const altText = avail.alternativeTalents?.length
-        ? ` However, our verified alternative **${avail.alternativeTalents[0].name}** (${avail.alternativeTalents[0].category}) is available on this date!`
-        : "";
+  if (playbook && !currentSlots.eventType) {
+    currentSlots.eventType = playbook.name;
+  }
+
+  // If this inquiry relates to an event or booking:
+  if (hasEvent || hasDate || currentSlots.selectedTalent) {
+    // ──────────────────────────────────────────────────────────
+    // CASE A: User gave Event + Date/Time, or answered clarifying question
+    // -> DECISIVE EXECUTIVE SELECTION (ZERO multi-card dumps!)
+    // ──────────────────────────────────────────────────────────
+    if (hasEvent && hasDate) {
+      // 1. Select the single #1 best talent if not already explicitly selected
+      let selectionResult: ExecutiveSelectionResult | null = null;
+
+      if (!currentSlots.selectedTalent) {
+        selectionResult = await selectSingleBestTalent({
+          eventType: currentSlots.eventType,
+          eventVibe: currentSlots.eventVibe,
+          targetDateIso: currentSlots.startDate,
+          queryText: message,
+          talents,
+        });
+
+        const best = selectionResult.bestTalent;
+        currentSlots.selectedTalent = {
+          id: best.id,
+          profileId: getTalentProfileId(best),
+          name: best.user?.name || best.name,
+          category: best.category,
+          baseRate: best.baseRate,
+          rating: best.rating || 4.9,
+          imageUrl: best.images?.[0]?.url || best.user?.image || "",
+        };
+        currentSlots.readyToBook = true;
+      }
+
+      // 2. Perform Real-Time Conflict Check
+      const dateToCheck = currentSlots.startDate || currentSlots.date || new Date().toISOString().slice(0, 10);
+      const avail = await checkTalentAvailability(currentSlots.selectedTalent.id, dateToCheck);
+
+      if (!avail.isAvailable) {
+        const alt = avail.alternativeTalents?.[0];
+        const altText = alt
+          ? ` However, our verified alternative **${alt.name}** (${alt.category}) is 100% available on this date!`
+          : "";
+        return {
+          type: "text",
+          reply: `⚠️ **Calendar Conflict Alert**: **${currentSlots.selectedTalent.name}** is already locked for a private engagement on **${currentSlots.date || currentSlots.startDate}**.${altText}\n\nWould you like me to lock in ${alt ? alt.name : "an available alternative"}, or select another date?`,
+          slotMemory: currentSlots,
+          quickReplies: [
+            ...(alt ? [`Lock in ${alt.name}`] : []),
+            "Choose a different date",
+            "Browse Full Roster ↗",
+          ],
+        };
+      }
+
+      // 3. Synthesize Executive Match Reasoning if not already created
+      if (!selectionResult) {
+        selectionResult = await selectSingleBestTalent({
+          eventType: currentSlots.eventType,
+          eventVibe: currentSlots.eventVibe,
+          targetRole: currentSlots.selectedTalent.category,
+          targetDateIso: currentSlots.startDate,
+          queryText: message,
+          talents,
+        });
+      }
+
+      const firstName = currentSlots.selectedTalent.name.split(" ")[0];
+      const displayDate = currentSlots.date || currentSlots.startDate || "Dec 20, 2026";
+
       return {
-        type: "text",
-        reply: `⚠️ **Calendar Conflict Alert**: **${currentSlots.selectedTalent.name}** is already committed for an engagement on **${currentSlots.date || currentSlots.startDate}**.${altText}\n\nWould you like to reserve an available alternative or select a different date?`,
+        type: "one_click_booking",
+        reply: `I have completed the executive evaluation for your **${currentSlots.eventType}** on **${displayDate}**.\n\n### Executive Selection Rationale:\n* **Role Best Fit:** ${selectionResult.roleFitRationale}\n* **Undisputed #1 Match:** ${selectionResult.talentReasoning}\n\nI have pre-filled and locked your **1-Click Instant Reservation Pass** below. Review the locked details and click **Confirm & Book ${firstName} Now →** to reserve:`,
+        oneClickData: {
+          talentId: currentSlots.selectedTalent.id,
+          talentProfileId: currentSlots.selectedTalent.profileId || currentSlots.selectedTalent.id,
+          talentName: currentSlots.selectedTalent.name,
+          category: currentSlots.selectedTalent.category,
+          talentRole: currentSlots.selectedTalent.category,
+          baseRate: currentSlots.selectedTalent.baseRate,
+          imageUrl: currentSlots.selectedTalent.imageUrl,
+          rating: currentSlots.selectedTalent.rating,
+          eventName: currentSlots.eventName || `${currentSlots.eventType} Celebration`,
+          eventDate: displayDate,
+          startDate: currentSlots.startDate,
+          endDate: currentSlots.endDate,
+          startTime: currentSlots.startTime || "18:00",
+          endTime: currentSlots.endTime || "22:00",
+          callTime: `${currentSlots.startTime || "18:00"} - ${currentSlots.endTime || "22:00"}`,
+          eventLocation: currentSlots.eventLocation || "BGC / Taguig",
+          description: currentSlots.notes || `Reserved via 1-Click AI Concierge for ${currentSlots.eventName || currentSlots.eventType}.`,
+          executiveMatchTitle: "AI EXECUTIVE SELECTION • BEST MATCH LOCKED",
+          whyChoseReasoning: selectionResult.whyChoseReasoning,
+          roleFitRationale: selectionResult.roleFitRationale,
+          selectionReason: selectionResult.whyChoseReasoning,
+        },
         slotMemory: currentSlots,
         quickReplies: [
-          ...(avail.alternativeTalents || []).map((a) => `Book ${a.name}`),
-          "Choose a different date",
-          "Browse Full Roster",
+          `Confirm & Book ${firstName} Now →`,
+          "Change Time to 7:00 PM",
+          "Change Venue",
+          "Explore Other Talents ↗",
         ],
       };
     }
 
-    return {
-      type: "one_click_booking",
-      reply: `I have prepared your verified **1-Click Instant Reservation Pass** for **${currentSlots.selectedTalent.name}**! Review the locked event details below and click **Confirm & Book Now →** to reserve:`,
-      oneClickData: {
-        talentId: currentSlots.selectedTalent.id,
-        talentProfileId: currentSlots.selectedTalent.profileId || currentSlots.selectedTalent.id,
-        talentName: currentSlots.selectedTalent.name,
-        category: currentSlots.selectedTalent.category,
-        baseRate: currentSlots.selectedTalent.baseRate,
-        imageUrl: currentSlots.selectedTalent.imageUrl,
-        rating: currentSlots.selectedTalent.rating,
-        eventName: currentSlots.eventName || `${currentSlots.eventType} Celebration`,
-        eventDate: currentSlots.date || currentSlots.startDate || "Dec 20, 2026",
-        startDate: currentSlots.startDate,
-        endDate: currentSlots.endDate,
-        startTime: currentSlots.startTime || "18:00",
-        endTime: currentSlots.endTime || "22:00",
-        eventLocation: currentSlots.eventLocation || "BGC / Metro Manila",
-        description: currentSlots.notes || `Reserved via 1-Click AI Concierge for ${currentSlots.eventName || currentSlots.eventType}.`,
-      },
-      slotMemory: currentSlots,
-      quickReplies: ["Confirm & Book Now →", "Change Time to 7:00 PM", "Change Venue", "Explore Other Talents"],
-    };
-  }
-
-  // ══════════════════════════════════════════════════════════
-  // 4. MULTI-TURN DIAGNOSTIC CLARIFICATION & PLAYBOOK MATCH
-  // ══════════════════════════════════════════════════════════
-  const playbook = matchEventPlaybook(currentSlots.eventType || message);
-
-  if (playbook || currentSlots.eventType || currentSlots.date || currentSlots.selectedTalent) {
-    // If we have an event type or playbook, filter relevant talents
-    let relevantTalents: any[] = talents;
-    if (playbook) {
-      const roleSearch = playbook.primaryRole.toLowerCase();
-      const matches = talents.filter((t) =>
-        roleSearch.includes(t.category.toLowerCase()) || t.category.toLowerCase().includes(roleSearch.split(" ")[0])
-      );
-      if (matches.length > 0) relevantTalents = matches;
-    }
-
-    const formattedTalents = relevantTalents.slice(0, 3).map((t) => ({
-      id: t.id,
-      name: t.user.name,
-      category: t.category,
-      baseRate: t.baseRate,
-      rating: t.rating || 4.9,
-      imageUrl: t.images[0]?.url || t.user.image || "",
-      profileId: getTalentProfileId(t),
-    }));
-
-    const diagnostic = generateDiagnosticClarification(currentSlots, formattedTalents);
+    // ──────────────────────────────────────────────────────────
+    // CASE B: Event is known, but Date / Time is missing
+    // -> Previews deduced role + 1 focused diagnostic question (NO CARDS!)
+    // ──────────────────────────────────────────────────────────
+    const diagnostic = generateDiagnosticClarification(currentSlots, playbook);
 
     let explanationBlock = "";
     if (playbook) {
-      explanationBlock = `\n\n### Why a ${playbook.primaryRole} is essential:\n* **Programme Direction:** ${playbook.strategicRationale}\n* **Recommended Flow:** ${playbook.programmeFlow}`;
+      explanationBlock = `\n\n### Strategic Event Direction:\n* **Role Recommendation:** ${playbook.primaryRole}\n* **Why this Role:** ${playbook.strategicRationale}\n* **Recommended Flow:** ${playbook.programmeFlow}`;
     }
 
     return {
-      type: "talent_results",
+      type: "text",
       reply: `${diagnostic.acknowledgement}${explanationBlock}\n\n${diagnostic.clarifyingQuestion}`,
-      data: { talents: formattedTalents },
       slotMemory: currentSlots,
       quickReplies: diagnostic.quickReplies,
     };
   }
 
   // ══════════════════════════════════════════════════════════
-  // 5. GENERAL TALENT SEARCH & CATEGORY FILTERING
+  // 4. GENERAL TALENT SEARCH & DIRECTORY ASSISTANCE
   // ══════════════════════════════════════════════════════════
-  if (lowerMsg.includes("recommend") || lowerMsg.includes("talent") || lowerMsg.includes("entertain") || lowerMsg.includes("roster")) {
-    const formattedTalents = talents.slice(0, 4).map((t) => ({
-      id: t.id,
-      name: t.user.name,
-      category: t.category,
-      baseRate: t.baseRate,
-      rating: t.rating,
-      imageUrl: t.images[0]?.url || t.user.image || "",
-      profileId: getTalentProfileId(t),
-    }));
+  if (
+    lowerMsg.includes("recommend") ||
+    lowerMsg.includes("talent") ||
+    lowerMsg.includes("entertain") ||
+    lowerMsg.includes("roster") ||
+    lowerMsg.includes("singer") ||
+    lowerMsg.includes("host") ||
+    lowerMsg.includes("model") ||
+    lowerMsg.includes("who is")
+  ) {
+    const targetCat = lowerMsg.includes("singer") || lowerMsg.includes("vocal")
+      ? "Singer"
+      : lowerMsg.includes("host") || lowerMsg.includes("emcee")
+      ? "Host"
+      : lowerMsg.includes("model")
+      ? "Model"
+      : "";
+
+    const matchingTalents = targetCat
+      ? talents.filter((t) => t.category.toLowerCase().includes(targetCat.toLowerCase()))
+      : talents;
+
+    const topPick = matchingTalents[0] || talents[0];
+    const topName = (topPick as any).user?.name || (topPick as any).name || "Marcus Vance";
+    const topRole = topPick.category;
+    const topRate = topPick.baseRate ? `₱${topPick.baseRate.toLocaleString()}` : "Custom Quote";
 
     return {
-      type: "talent_results",
-      reply: `Here are verified premier talents across diverse disciplines from the ALM Agency roster:`,
-      data: { talents: formattedTalents },
-      quickReplies: [
-        ...formattedTalents.slice(0, 3).map((t) => `Book ${t.name.split(" ")[0]}`),
-        "Recommend for Birthday",
-        "Recommend for Acoustic Dinner",
-        "Browse Full Roster",
+      type: "text",
+      reply: `As your **Executive Talent Director**, our #1 ranked recommendation for ${topRole.toLowerCase()} entertainment is **${topName}** (★ ${(topPick.rating || 4.9).toFixed(1)} • Starting at ${topRate}).\n\nTo lock in an instant 1-click booking pass, simply tell me your **event date and celebration type** (*e.g. "Book ${topName.split(" ")[0]} for our birthday on Dec 20"*). Alternatively, explore our full verified directory below:`,
+      linkUrl: "/roster",
+      linkText: "Browse Full Talent Roster",
+      navPills: [
+        { label: "Official Talent Roster ↗", url: "/roster" },
+        { label: "Top 10 Hall of Fame ↗", url: "/#hall-of-fame" },
       ],
+      quickReplies: [
+        `Book ${topName.split(" ")[0]} for Birthday on Dec 20`,
+        `Book ${topName.split(" ")[0]} for Gala on Dec 25`,
+        "Explore Full Roster ↗",
+      ],
+      slotMemory: currentSlots,
     };
   }
 

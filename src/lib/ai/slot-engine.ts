@@ -164,13 +164,11 @@ export function mergeUserTurnIntoSlots(
 
   merged.missingSlots = missing;
 
-  // Ready to book requires: selectedTalent + eventType + (date or startDate)
-  if (merged.selectedTalent && (merged.date || merged.startDate) && merged.eventType) {
+  // Decisive Director: Ready to book if eventType and (date or startDate) are present
+  // The AI will auto-select the #1 best talent if not already chosen!
+  if ((merged.date || merged.startDate) && merged.eventType) {
     merged.readyToBook = true;
     merged.diagnosticStage = "ready_to_book";
-  } else if (!merged.selectedTalent && (merged.date || merged.startDate)) {
-    merged.readyToBook = false;
-    merged.diagnosticStage = "clarifying_role_or_talent";
   } else if (!merged.date && !merged.startDate) {
     merged.readyToBook = false;
     merged.diagnosticStage = "clarifying_schedule";
@@ -191,51 +189,59 @@ export interface DiagnosticOutput {
 
 export function generateDiagnosticClarification(
   slots: ConversationSlotMemory,
-  recommendedTalents: SelectedTalentSlot[] = []
+  deducedPlaybook?: any
 ): DiagnosticOutput {
   // Scenario 1: Ready to Book
   if (slots.readyToBook && slots.selectedTalent) {
+    const firstName = slots.selectedTalent.name.split(" ")[0];
     return {
-      acknowledgement: `Perfect! All event details are locked for **${slots.selectedTalent.name}**.`,
-      clarifyingQuestion: `Here is your instant reservation pass for **${slots.eventName || slots.eventType}** on **${slots.date}**. Review and confirm below with 1 click:`,
-      quickReplies: ["Confirm & Book Now →", "Change Time to 7:00 PM", "Change Venue", "Explore Other Talents"],
+      acknowledgement: `I have locked in **${slots.selectedTalent.name}** as the #1 executive match for your **${slots.eventName || slots.eventType}** on **${slots.date}**.`,
+      clarifyingQuestion: `Review your pre-filled instant reservation pass below and click **Confirm & Book ${firstName} Now →** to reserve:`,
+      quickReplies: [
+        `Confirm & Book ${firstName} Now →`,
+        "Change Time to 7:00 PM",
+        "Change Venue",
+        "Explore Other Talents ↗",
+      ],
     };
   }
 
-  // Scenario 2: Event and Date known, but Talent/Role is missing
-  if (slots.eventType && (slots.date || slots.startDate) && !slots.selectedTalent) {
-    const talent1 = recommendedTalents[0] || { name: "Marcus Vance", category: "Host / Emcee", baseRate: 35000 };
-    const talent2 = recommendedTalents[1] || { name: "Elena Rostova", category: "Singer", baseRate: 25000 };
-
-    const quickReplies = [
-      `🎤 Book ${talent1.name} (${talent1.category.split("/")[0].trim()})`,
-      `🎶 Book ${talent2.name} (${talent2.category.split("/")[0].trim()})`,
-      "✨ Both / Entertainment Package",
-      "⏰ Change Time to 7:00 PM",
-    ];
-
+  // Scenario 2: Event is known, but Date / Time is missing (Case B)
+  if (slots.eventType && !slots.date && !slots.startDate) {
+    const playbookRole = deducedPlaybook?.primaryRole || "Host / Emcee";
     return {
-      acknowledgement: `Got it — a **${slots.eventType}** on **${slots.date}**!`,
-      clarifyingQuestion: `For your ${slots.eventType.toLowerCase()}, would you prefer an **energetic Host / Emcee** to run the program and hype the crowd, or a **live Singer / Musician** for musical entertainment?`,
-      quickReplies,
+      acknowledgement: `Understood — planning a **${slots.eventType}**! In luxury event production, a verified **${playbookRole}** is in your genuine best interest to anchor the schedule and elevate guest energy.`,
+      clarifyingQuestion: `To lock in the single best talent and verify 100% calendar availability—what date do you have in mind, and what time will your celebration begin?`,
+      quickReplies: [
+        "🎉 Dec 20 at 6:00 PM",
+        "🎶 Dec 20 at 7:00 PM",
+        "📅 This Saturday at 6:00 PM",
+        "📅 Next Saturday at 6:00 PM",
+      ],
     };
   }
 
-  // Scenario 3: Talent known, but Date/Schedule is missing
+  // Scenario 3: Talent is known, but Date/Schedule is missing
   if (slots.selectedTalent && (!slots.date && !slots.startDate)) {
+    const firstName = slots.selectedTalent.name.split(" ")[0];
     return {
       acknowledgement: `Excellent choice! **${slots.selectedTalent.name}** (${slots.selectedTalent.category}) is available for luxury bookings.`,
-      clarifyingQuestion: `What date is your event scheduled for so we can lock in ${slots.selectedTalent.name.split(" ")[0]}'s calendar?`,
-      quickReplies: ["This Saturday", "Next Saturday", "Next Month", "Check Full Calendar"],
+      clarifyingQuestion: `What date is your event scheduled for so we can lock in ${firstName}'s calendar?`,
+      quickReplies: [
+        "🎉 Dec 20 at 6:00 PM",
+        "📅 This Saturday at 6:00 PM",
+        "📅 Next Saturday at 6:00 PM",
+        "Dec 25 at 7:00 PM",
+      ],
     };
   }
 
   // Default Initial Scenario
   return {
     acknowledgement: `Welcome to the ALM Luxury Entertainment Concierge.`,
-    clarifyingQuestion: `What type of celebration or event are you planning, and what date do you have in mind?`,
+    clarifyingQuestion: `What celebration are you planning, and what date do you have in mind?`,
     quickReplies: [
-      "🎉 Birthday Party on Dec 20",
+      "🎉 Birthday Party on Dec 20 at 6 PM",
       "💍 Wedding Reception",
       "⚡ Corporate Annual Gala",
       "🎤 Book a Live Singer",

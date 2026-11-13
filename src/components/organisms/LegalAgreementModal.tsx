@@ -88,11 +88,10 @@ export default function LegalAgreementModal({
             <button
               type="button"
               onClick={() => setActiveTab("terms")}
-              className={`flex-1 flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs font-black uppercase tracking-wider transition-all ${
-                activeTab === "terms"
+              className={`flex-1 flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs font-black uppercase tracking-wider transition-all ${activeTab === "terms"
                   ? "bg-white dark:bg-white/15 text-midnight dark:text-frost shadow-sm"
                   : "text-carbon dark:text-chrome hover:text-midnight dark:hover:text-frost"
-              }`}
+                }`}
             >
               <Scale size={14} /> Terms of Service
             </button>
@@ -100,11 +99,10 @@ export default function LegalAgreementModal({
             <button
               type="button"
               onClick={() => setActiveTab("privacy")}
-              className={`flex-1 flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs font-black uppercase tracking-wider transition-all ${
-                activeTab === "privacy"
+              className={`flex-1 flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs font-black uppercase tracking-wider transition-all ${activeTab === "privacy"
                   ? "bg-white dark:bg-white/15 text-midnight dark:text-frost shadow-sm"
                   : "text-carbon dark:text-chrome hover:text-midnight dark:hover:text-frost"
-              }`}
+                }`}
             >
               <Lock size={14} /> Privacy Policy
             </button>
@@ -112,11 +110,10 @@ export default function LegalAgreementModal({
             <button
               type="button"
               onClick={() => setActiveTab("disclosure")}
-              className={`flex-1 flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs font-black uppercase tracking-wider transition-all ${
-                activeTab === "disclosure"
+              className={`flex-1 flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs font-black uppercase tracking-wider transition-all ${activeTab === "disclosure"
                   ? "bg-white dark:bg-white/15 text-midnight dark:text-frost shadow-sm"
                   : "text-carbon dark:text-chrome hover:text-midnight dark:hover:text-frost"
-              }`}
+                }`}
             >
               <FileText size={14} /> Booking Disclosure
             </button>
