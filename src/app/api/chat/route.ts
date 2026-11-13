@@ -3,6 +3,8 @@ import { NextResponse } from "next/server";
 import { GoogleGenerativeAI } from "@google/generative-ai";
 import { CONCIERGE_TOOLS, executeToolFunction } from "@/lib/chat-tools";
 import { retrieveContext } from "@/lib/rag/retriever";
+import { retrieveDeepRAGContext } from "@/lib/ai-rag-engine";
+import { ConversationSlotMemory } from "@/lib/ai/slot-engine";
 import { handleLocalConcierge } from "@/lib/local-concierge";
 import { checkFastPathIntent } from "@/lib/ai/intent-gate";
 import { queryCache } from "@/lib/ai/query-cache";
@@ -250,6 +252,7 @@ export async function POST(req: Request) {
   let history: any[] = [];
   let userId: string | null = null;
   let userName: string | undefined = undefined;
+  let slotMemory: ConversationSlotMemory | undefined = undefined;
 
   try {
     const body = await req.json();
@@ -257,6 +260,7 @@ export async function POST(req: Request) {
     history = body.history || [];
     userId = body.userId || null;
     userName = body.userName;
+    slotMemory = body.slotMemory;
   } catch {
     return NextResponse.json({ error: "Invalid JSON body." }, { status: 400 });
   }
@@ -324,7 +328,7 @@ export async function POST(req: Request) {
 
   if (!activeKey) {
     // All cloud keys quarantined or unavailable: seamlessly use Local Concierge
-    const fallback = await handleLocalConcierge(trimmedMessage, history, userId);
+    const fallback = await handleLocalConcierge(trimmedMessage, history, userId, slotMemory);
     return NextResponse.json(fallback);
   }
 
@@ -336,10 +340,11 @@ export async function POST(req: Request) {
       // ── LAYER 4: OPTIMIZED RAG RETRIEVAL ───────────────────────────────────
       let ragContext = "";
       try {
-        ragContext = await retrieveContext(trimmedMessage, {
-          maxKnowledgeDocs: 2,
-          maxTalentDocs: 3,
-          includeTalentDetails: true,
+        const targetDate = slotMemory?.startDate || slotMemory?.date;
+        const talentName = slotMemory?.selectedTalent?.name;
+        ragContext = await retrieveDeepRAGContext(trimmedMessage, {
+          eventDate: targetDate,
+          talentIdOrName: talentName,
         });
       } catch (ragError) {
         console.warn("RAG retrieval skipped:", ragError);
@@ -555,7 +560,7 @@ export async function POST(req: Request) {
   // ── ZERO-DOWNTIME LOCAL FALLBACK ─────────────────────────────────────────
   // Guaranteed response: handles search, booking drafts, and roster advice locally
   try {
-    const fallback = await handleLocalConcierge(trimmedMessage, history, userId);
+    const fallback = await handleLocalConcierge(trimmedMessage, history, userId, slotMemory);
     await persistSessionState(fallback);
     return NextResponse.json(fallback);
   } catch (fallbackError) {
