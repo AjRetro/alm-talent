@@ -394,6 +394,13 @@ export function BookingIntakeCard({
       {/* ── 0. STEP PROGRESS INDICATOR ──────────────────────────── */}
       <BookingStepProgress currentStep={1} />
 
+      {(Boolean(initialData?.eventName) || Boolean(initialData?.eventDate)) && (
+        <div className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-black/[0.03] dark:bg-white/[0.06] border border-black/10 dark:border-white/15 text-[10px] font-sans font-medium text-midnight dark:text-white">
+          <Sparkles className="w-3.5 h-3.5 text-[#18181B] dark:text-white shrink-0" />
+          <span>Details auto-extracted from chat! Review or customize your reservation below:</span>
+        </div>
+      )}
+
       {/* ── 1. HEADER: TALENT HIGHLIGHT ─────────────────────────── */}
       <div className="flex items-center justify-between border-b border-black/5 dark:border-white/10 pb-3">
         <div className="flex items-center gap-3 min-w-0">
