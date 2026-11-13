@@ -35,6 +35,8 @@ import { executeChatBooking } from "@/actions/chat-booking";
 import { uploadSingleImage } from "@/lib/upload-engine";
 import FormattedMessage from "@/components/atoms/FormattedMessage";
 import { BookingIntakeCard, BookingIntakeTalent, BookingIntakeInitialData } from "./BookingIntakeCard";
+import { OneClickBookingCard, OneClickBookingData } from "@/components/molecules/OneClickBookingCard";
+import { ConversationSlotMemory, INITIAL_SLOT_MEMORY } from "@/lib/ai/slot-engine";
 import { TalentProfileModal } from "./TalentProfileModal";
 import { BookingStepProgress } from "@/components/molecules/BookingStepProgress";
 import { AiMessageSkeletonLoader, RoomsListSkeletonLoader } from "@/components/molecules/ChatSkeletonLoaders";
@@ -155,13 +157,25 @@ export type BookingStatusMessage = {
   quickReplies?: string[];
 };
 
+export type OneClickBookingMessage = {
+  id: string;
+  role: "bot";
+  type: "one_click_booking";
+  text: string;
+  oneClickData: OneClickBookingData;
+  slotMemory?: ConversationSlotMemory;
+  navPills?: NavPill[];
+  quickReplies?: string[];
+};
+
 export type Message =
   | TextMessage
   | TalentResultsMessage
   | BookingIntakeMessage
   | BookingDraftMessage
   | BookingSuccessMessage
-  | BookingStatusMessage;
+  | BookingStatusMessage
+  | OneClickBookingMessage;
 
 // --- Backward-compatible: ensure every message from localStorage has an id ---
 function ensureMessageIds(msgs: Message[]): Message[] {
@@ -217,6 +231,7 @@ export default function FloatingChat() {
   const [bookingInProgress, setBookingInProgress] = useState<string | null>(null);
   const [showAuthGateForDraft, setShowAuthGateForDraft] = useState<BookingDraft | null>(null);
   const [inspectingTalentId, setInspectingTalentId] = useState<string | null>(null);
+  const [slotMemory, setSlotMemory] = useState<ConversationSlotMemory>(INITIAL_SLOT_MEMORY);
 
   // Phase 1.3: Smart auto-scroll state
   const [isNearBottom, setIsNearBottom] = useState(true);
@@ -224,9 +239,6 @@ export default function FloatingChat() {
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
-  // Phase 1.5: Clear chat confirmation state
-  const [showClearConfirm, setShowClearConfirm] = useState(false);
-  const clearConfirmRef = useRef<HTMLDivElement>(null);
 
   // Track which message IDs have already been animated (skip on mount/load)
   const animatedIdsRef = useRef<Set<string>>(new Set());
@@ -348,7 +360,16 @@ export default function FloatingChat() {
     setMessages([freshDefault]);
     animatedIdsRef.current.clear();
     animatedIdsRef.current.add(freshDefault.id);
-    localStorage.removeItem("alm_chat_history");
+    setSlotMemory(INITIAL_SLOT_MEMORY);
+    try {
+      localStorage.removeItem("alm_chat_history");
+      localStorage.removeItem("alm_slot_memory");
+      localStorage.removeItem("alm_booking_draft");
+      sessionStorage.removeItem("alm_chat_temp");
+    } catch {}
+    if (scrollContainerRef.current) {
+      scrollContainerRef.current.scrollTo({ top: 0, behavior: "smooth" });
+    }
   }, []);
 
   // Phase 1.6: Booking draft persistence — do NOT wipe chat when unauthenticated
@@ -519,9 +540,9 @@ export default function FloatingChat() {
       }
     }
 
-    // Fast-path: Check if client tapped "Book [Talent Name]" chip
+    // Fast-path: Check if client tapped "Book [Talent Name]" chip WITHOUT active event context
     const bookMatch = text.match(/^book\s+(.+)$/i);
-    if (bookMatch) {
+    if (bookMatch && !slotMemory.eventType && !slotMemory.date) {
       const targetName = bookMatch[1].trim().toLowerCase();
       // Scan previous talent result cards in conversation
       for (let i = messages.length - 1; i >= 0; i--) {
@@ -570,6 +591,7 @@ export default function FloatingChat() {
           history,
           userId,
           userName,
+          slotMemory,
         }),
       });
 
@@ -579,10 +601,28 @@ export default function FloatingChat() {
         throw new Error(data.error || "Failed to receive AI response.");
       }
 
+      if (data.slotMemory) {
+        setSlotMemory(data.slotMemory);
+        try {
+          localStorage.setItem("alm_slot_memory", JSON.stringify(data.slotMemory));
+        } catch { }
+      }
+
       let botMessage: Message;
       const botId = generateMessageId();
 
-      if (data.type === "talent_results" && data.data?.talents) {
+      if (data.type === "one_click_booking" && data.oneClickData) {
+        botMessage = {
+          id: botId,
+          role: "bot",
+          type: "one_click_booking",
+          text: data.reply || `I have verified availability and prepared your 1-Click Reservation for **${data.oneClickData.talentName}**:`,
+          oneClickData: data.oneClickData,
+          slotMemory: data.slotMemory,
+          navPills: data.navPills,
+          quickReplies: data.quickReplies,
+        };
+      } else if (data.type === "talent_results" && data.data?.talents) {
         botMessage = {
           id: botId,
           role: "bot",
@@ -787,18 +827,6 @@ export default function FloatingChat() {
     return RECOMMENDED_QUESTIONS;
   };
 
-  // Phase 1.5: Click-outside handler to dismiss clear confirmation
-  useEffect(() => {
-    if (!showClearConfirm) return;
-    const handleClickOutside = (e: MouseEvent) => {
-      if (clearConfirmRef.current && !clearConfirmRef.current.contains(e.target as Node)) {
-        setShowClearConfirm(false);
-      }
-    };
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, [showClearConfirm]);
-
   // Phase 1.5 & Phase 2: "Clear Chat" action with full state reset (client + backend)
   const handleClearChat = useCallback(() => {
     resetChatMemory();
@@ -806,7 +834,6 @@ export default function FloatingChat() {
     setBookingInProgress(null);
     setShowAuthGateForDraft(null);
     setInspectingTalentId(null);
-    setShowClearConfirm(false);
 
     // Sync clear with backend Redis session cache
     const userId = (session?.user as any)?.id;
@@ -879,10 +906,10 @@ export default function FloatingChat() {
                     </p>
                   </div>
                 </div>
-                <div className="flex items-center gap-1.5" ref={clearConfirmRef}>
-                  {/* Phase 1.5: "Clear" pill button with label */}
+                <div className="flex items-center gap-1.5">
+                  {/* Single-Click Instant Reset Action */}
                   <button
-                    onClick={() => setShowClearConfirm((prev) => !prev)}
+                    onClick={handleClearChat}
                     className="rounded-full px-2.5 py-1 bg-white/10 hover:bg-white/20 transition-colors text-[#F4F4F5] hover:text-[#FFFFFF] flex items-center gap-1 border border-white/10"
                     aria-label="Clear chat history"
                     title="Start fresh conversation"
@@ -899,39 +926,6 @@ export default function FloatingChat() {
                   </button>
                 </div>
               </div>
-
-              {/* Phase 1.5: Clear Chat Confirmation Pill — inline, non-blocking */}
-              <AnimatePresence>
-                {showClearConfirm && (
-                  <motion.div
-                    initial={{ opacity: 0, height: 0, marginBottom: 0 }}
-                    animate={{ opacity: 1, height: "auto", marginBottom: 8 }}
-                    exit={{ opacity: 0, height: 0, marginBottom: 0 }}
-                    transition={{ type: "spring", stiffness: 500, damping: 35 }}
-                    className="overflow-hidden"
-                  >
-                    <div className="bg-white/10 backdrop-blur-sm rounded-xl px-3 py-2.5 border border-white/15">
-                      <p className="text-[11px] text-white/80 font-medium mb-2">
-                        Start fresh? Your active chat will be cleared.
-                      </p>
-                      <div className="flex gap-2">
-                        <button
-                          onClick={() => setShowClearConfirm(false)}
-                          className="flex-1 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-[10px] font-bold text-white/80 transition-colors"
-                        >
-                          Keep Chatting
-                        </button>
-                        <button
-                          onClick={handleClearChat}
-                          className="flex-1 py-1.5 rounded-lg bg-danger/80 hover:bg-danger text-[10px] font-bold text-white transition-colors"
-                        >
-                          Yes, Clear
-                        </button>
-                      </div>
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
 
               {/* Tab Navigation */}
               {status === "authenticated" && (
@@ -1126,6 +1120,53 @@ export default function FloatingChat() {
                                 )}
 
                                 {/* Quick Reply Chips for talent results */}
+                                {msg.quickReplies && msg.quickReplies.length > 0 && (
+                                  <div className="flex flex-wrap gap-1.5 pt-2 border-t border-black/5 dark:border-white/10">
+                                    {msg.quickReplies.map((qr, qrIdx) => (
+                                      <button
+                                        key={qrIdx}
+                                        onClick={() => handleSendMessage(qr)}
+                                        disabled={isLoading}
+                                        className="rounded-full bg-white dark:bg-white/5 border border-black/10 dark:border-white/15 px-3 py-1.5 text-[10px] font-bold text-[#18181B] dark:text-[#F4F4F5] hover:bg-black/5 dark:hover:bg-white/10 hover:border-black/25 dark:hover:border-white/30 transition-all disabled:opacity-50"
+                                      >
+                                        {qr}
+                                      </button>
+                                    ))}
+                                  </div>
+                                )}
+                              </div>
+                            )}
+
+                            {/* 2.4 ONE-CLICK INSTANT BOOKING TICKET */}
+                            {msg.type === "one_click_booking" && (
+                              <div className="w-full space-y-2">
+                                {msg.text && (
+                                  <div className="rounded-2xl px-4 py-2.5 text-xs bg-white dark:bg-[#18181B] text-[#18181B] dark:text-[#F4F4F5] border border-black/10 dark:border-white/10 shadow-sm rounded-bl-sm">
+                                    <FormattedMessage content={msg.text} />
+                                  </div>
+                                )}
+                                <OneClickBookingCard
+                                  data={msg.oneClickData}
+                                  onViewProfile={(talentId) => setInspectingTalentId(msg.oneClickData.talentName || talentId)}
+                                  onBookingConfirmed={async () => {
+                                    await loadRooms(true);
+                                  }}
+                                />
+                                {/* Navigation pills if present */}
+                                {msg.navPills && msg.navPills.length > 0 && (
+                                  <div className="flex flex-wrap gap-1.5 pt-2 border-t border-black/5 dark:border-white/10">
+                                    {msg.navPills.map((pill, pIdx) => (
+                                      <Link
+                                        key={pIdx}
+                                        href={pill.url}
+                                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#18181B] dark:bg-[#FFFFFF] text-[#FFFFFF] dark:text-[#18181B] text-[10px] font-bold tracking-tight hover:opacity-90 transition-all shadow-sm"
+                                      >
+                                        {pill.label}
+                                      </Link>
+                                    ))}
+                                  </div>
+                                )}
+                                {/* Quick Reply Chips for one-click card */}
                                 {msg.quickReplies && msg.quickReplies.length > 0 && (
                                   <div className="flex flex-wrap gap-1.5 pt-2 border-t border-black/5 dark:border-white/10">
                                     {msg.quickReplies.map((qr, qrIdx) => (

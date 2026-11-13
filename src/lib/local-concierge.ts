@@ -11,6 +11,19 @@ import { executeToolFunction } from "@/lib/chat-tools";
 import { AGENCY_KNOWLEDGE_DOCUMENTS } from "@/lib/rag/knowledge-store";
 import { parseBookingEntities } from "@/lib/ai/entity-parser";
 import prisma from "@/lib/prisma";
+import {
+  ConversationSlotMemory,
+  INITIAL_SLOT_MEMORY,
+  SelectedTalentSlot,
+  mergeUserTurnIntoSlots,
+  generateDiagnosticClarification,
+} from "./ai/slot-engine";
+import {
+  matchEventPlaybook,
+  checkTalentAvailability,
+  retrieveDeepRAGContext,
+} from "./ai-rag-engine";
+import { OneClickBookingData } from "@/components/molecules/OneClickBookingCard";
 
 export type NavPill = {
   label: string;
@@ -18,7 +31,7 @@ export type NavPill = {
 };
 
 export type ConciergeResponse = {
-  type: "text" | "talent_results" | "booking_intake" | "booking_draft" | "booking_status";
+  type: "text" | "talent_results" | "booking_intake" | "booking_draft" | "booking_status" | "one_click_booking";
   reply: string;
   linkUrl?: string;
   linkText?: string;
@@ -27,6 +40,8 @@ export type ConciergeResponse = {
   data?: any;
   talent?: any;
   initialData?: any;
+  oneClickData?: OneClickBookingData;
+  slotMemory?: ConversationSlotMemory;
 };
 
 // ── Fetch Roster Talents ───────────────────────────────────────────────────
@@ -92,14 +107,27 @@ function getTalentProfileId(t: any): string {
 export async function handleLocalConcierge(
   message: string,
   history: any[] = [],
-  userId?: string | null
+  userId?: string | null,
+  incomingSlots?: ConversationSlotMemory
 ): Promise<ConciergeResponse> {
   const lowerMsg = message.toLowerCase().trim();
   const talents = await getVerifiedTalents();
-  const knownTalentList = talents.map((t) => ({ id: t.id, name: t.user.name }));
+  const knownTalentList: SelectedTalentSlot[] = talents.map((t) => ({
+    id: t.id,
+    profileId: getTalentProfileId(t),
+    name: t.user.name,
+    category: t.category,
+    baseRate: t.baseRate,
+    rating: t.rating || 4.9,
+    imageUrl: t.images?.[0]?.url || t.user?.image || "",
+  }));
 
-  // Parse natural language entities (Dates, Times, Venues, Occasion, Talent picks)
-  const parsed = parseBookingEntities(message, knownTalentList);
+  // Update Slot Memory across turns
+  const currentSlots = mergeUserTurnIntoSlots(
+    incomingSlots || INITIAL_SLOT_MEMORY,
+    message,
+    knownTalentList
+  );
 
   // ══════════════════════════════════════════════════════════
   // 1. SITE NAVIGATION & DIRECTORY QUERIES
@@ -115,6 +143,7 @@ export async function handleLocalConcierge(
         { label: "Top 10 Hall of Fame ↗", url: "/#hall-of-fame" },
       ],
       quickReplies: ["Recommend a Host", "Book a Singer", "View Full Roster"],
+      slotMemory: currentSlots,
     };
   }
 
@@ -129,6 +158,7 @@ export async function handleLocalConcierge(
         { label: "Browse Full Roster ↗", url: "/roster" },
       ],
       quickReplies: ["Who is your top talent?", "Book a Singer", "Browse Full Roster"],
+      slotMemory: currentSlots,
     };
   }
 
@@ -155,6 +185,7 @@ Would you like to review their profile or check their calendar availability?`,
         { label: "View Hall of Fame ↗", url: "/#hall-of-fame" },
       ],
       quickReplies: [`Book ${topName}`, "Who else is in Top 10?", "Browse Full Roster"],
+      slotMemory: currentSlots,
     };
   }
 
@@ -173,6 +204,7 @@ Would you like to review their profile or check their calendar availability?`,
         { label: "Browse Roster ↗", url: "/roster" },
       ],
       quickReplies: ["Recommend Entertainment", "Check Availability", "Browse Full Roster"],
+      slotMemory: currentSlots,
     };
   }
 
@@ -197,6 +229,7 @@ Would you like to review their profile or check their calendar availability?`,
           { label: "Browse Roster ↗", url: "/roster" },
         ],
         quickReplies: ["Sign in", "Browse roster", "Book a talent"],
+        slotMemory: currentSlots,
       };
     }
 
@@ -208,258 +241,97 @@ Would you like to review their profile or check their calendar availability?`,
           : "You do not have any active bookings yet. Explore our talent roster or let me recommend entertainment for your upcoming event!",
       data: { bookings: result.bookings || [] },
       quickReplies: ["Book a Singer", "Recommend Entertainment", "View Full Roster"],
+      slotMemory: currentSlots,
     };
   }
 
   // ══════════════════════════════════════════════════════════
-  // 3. CONVERSATIONAL TALK-TO-BOOK WITH AUTO-PREFILL
+  // 3. READY TO BOOK -> 1-CLICK INSTANT BOOKING TICKET
   // ══════════════════════════════════════════════════════════
-  let matchedTalent = talents.find((t) => {
-    if (!parsed.talentName) return false;
-    const name = t.user.name.toLowerCase();
-    const parsedName = parsed.talentName.toLowerCase();
-    return name.includes(parsedName) || parsedName.includes(name);
-  });
+  if (currentSlots.readyToBook && currentSlots.selectedTalent) {
+    const dateToCheck = currentSlots.startDate || currentSlots.date || new Date().toISOString().slice(0, 10);
+    const avail = await checkTalentAvailability(currentSlots.selectedTalent.id, dateToCheck);
 
-  // If user says "book [name]" or has direct booking intent with a talent
-  if (matchedTalent && (parsed.isDirectBookingIntent || lowerMsg.includes("book") || lowerMsg.includes("reserve") || lowerMsg.includes("draft"))) {
-    // Check if we have complete details (Talent + Date + EventName/Type)
-    const hasDate = Boolean(parsed.eventDate || parsed.startDate);
-    const hasEventName = Boolean(parsed.eventName || parsed.eventType);
-
-    if (hasDate && hasEventName) {
-      // Draft Ready!
-      const draftResult = await executeToolFunction(
-        "createBookingDraft",
-        {
-          talentId: matchedTalent.id,
-          eventName: parsed.eventName || "Executive Event",
-          eventDate: parsed.startDate || parsed.eventDate || "2026-12-15",
-          eventLocation: parsed.eventLocation || "BGC / Taguig",
-          description: parsed.description || `Call time: ${parsed.startTime || "18:00"} to ${parsed.endTime || "22:00"}`,
-        },
-        userId
-      );
-
-      if (draftResult.draftReady) {
-        return {
-          type: "booking_draft",
-          reply: `I have prepared the official booking summary for **${draftResult.draft.talentName}**! Review the extracted event details below and click **Confirm Booking** to submit your reservation for immediate talent clearance:`,
-          data: {
-            draft: {
-              ...draftResult.draft,
-              startTime: parsed.startTime || "18:00",
-              endTime: parsed.endTime || "22:00",
-              startDate: parsed.startDate,
-              endDate: parsed.endDate,
-            },
-          },
-          quickReplies: ["Confirm Booking Request", "Change Event Date", "Add Another Talent"],
-        };
-      }
+    if (!avail.isAvailable) {
+      const altText = avail.alternativeTalents?.length
+        ? ` However, our verified alternative **${avail.alternativeTalents[0].name}** (${avail.alternativeTalents[0].category}) is available on this date!`
+        : "";
+      return {
+        type: "text",
+        reply: `⚠️ **Calendar Conflict Alert**: **${currentSlots.selectedTalent.name}** is already committed for an engagement on **${currentSlots.date || currentSlots.startDate}**.${altText}\n\nWould you like to reserve an available alternative or select a different date?`,
+        slotMemory: currentSlots,
+        quickReplies: [
+          ...(avail.alternativeTalents || []).map((a) => `Book ${a.name}`),
+          "Choose a different date",
+          "Browse Full Roster",
+        ],
+      };
     }
 
-    // Launch Pre-filled Booking Intake Card
     return {
-      type: "booking_intake",
-      reply: `I have prepared the interactive reservation intake for **${matchedTalent.user.name}** with your details pre-filled. Please review and confirm below:`,
-      talent: {
-        id: matchedTalent.id,
-        name: matchedTalent.user.name,
-        category: matchedTalent.category,
-        baseRate: matchedTalent.baseRate,
-        rating: matchedTalent.rating || 5.0,
-        imageUrl: matchedTalent.images?.[0]?.url || matchedTalent.user?.image || "",
+      type: "one_click_booking",
+      reply: `I have prepared your verified **1-Click Instant Reservation Pass** for **${currentSlots.selectedTalent.name}**! Review the locked event details below and click **Confirm & Book Now →** to reserve:`,
+      oneClickData: {
+        talentId: currentSlots.selectedTalent.id,
+        talentProfileId: currentSlots.selectedTalent.profileId || currentSlots.selectedTalent.id,
+        talentName: currentSlots.selectedTalent.name,
+        category: currentSlots.selectedTalent.category,
+        baseRate: currentSlots.selectedTalent.baseRate,
+        imageUrl: currentSlots.selectedTalent.imageUrl,
+        rating: currentSlots.selectedTalent.rating,
+        eventName: currentSlots.eventName || `${currentSlots.eventType} Celebration`,
+        eventDate: currentSlots.date || currentSlots.startDate || "Dec 20, 2026",
+        startDate: currentSlots.startDate,
+        endDate: currentSlots.endDate,
+        startTime: currentSlots.startTime || "18:00",
+        endTime: currentSlots.endTime || "22:00",
+        eventLocation: currentSlots.eventLocation || "BGC / Metro Manila",
+        description: currentSlots.notes || `Reserved via 1-Click AI Concierge for ${currentSlots.eventName || currentSlots.eventType}.`,
       },
-      initialData: {
-        eventName: parsed.eventName || parsed.eventType || "",
-        eventDate: parsed.eventDate || "",
-        startDate: parsed.startDate || "",
-        endDate: parsed.endDate || "",
-        startTime: parsed.startTime || "18:00",
-        endTime: parsed.endTime || "22:00",
-        eventLocation: parsed.eventLocation || "BGC / Taguig",
-        description: parsed.description || "",
-      },
-      quickReplies: ["Proceed to Review", "View Profile", "Cancel"],
+      slotMemory: currentSlots,
+      quickReplies: ["Confirm & Book Now →", "Change Time to 7:00 PM", "Change Venue", "Explore Other Talents"],
     };
   }
 
   // ══════════════════════════════════════════════════════════
-  // 4. SITUATIONAL EVENT-TO-TALENT RECOMMENDATION ENGINE
+  // 4. MULTI-TURN DIAGNOSTIC CLARIFICATION & PLAYBOOK MATCH
   // ══════════════════════════════════════════════════════════
-  const isBirthdayQuery = /\b(birthday|bday|debut|fiesta|sweet\s*16|turning\s*\d+|celebration|party)\b/i.test(lowerMsg);
-  const isAcousticQuery = /\b(acoustic|dinner|romantic|anniversary|candlelight|intimate)\b/i.test(lowerMsg);
-  const isWeddingQuery = /\b(wedding|nuptial|matrimon|reception|bridal)\b/i.test(lowerMsg);
-  const isCorporateQuery = /\b(corporate|annual\s*gala|summit|conference|seminar|awards\s*night|pageant)\b/i.test(lowerMsg);
-  const isFashionQuery = /\b(fashion|lookbook|editorial|commercial\s*shoot|photoshoot|model|campaign)\b/i.test(lowerMsg);
+  const playbook = matchEventPlaybook(currentSlots.eventType || message);
 
-  // SCENARIO 1: Birthday Party / Debut / Celebration -> Host & Emcee (Primary)
-  if (isBirthdayQuery) {
-    const hostTalents = talents
-      .filter((t) => t.category.toLowerCase().includes("host") || t.category.toLowerCase().includes("emcee"))
-      .slice(0, 4);
+  if (playbook || currentSlots.eventType || currentSlots.date || currentSlots.selectedTalent) {
+    // If we have an event type or playbook, filter relevant talents
+    let relevantTalents: any[] = talents;
+    if (playbook) {
+      const roleSearch = playbook.primaryRole.toLowerCase();
+      const matches = talents.filter((t) =>
+        roleSearch.includes(t.category.toLowerCase()) || t.category.toLowerCase().includes(roleSearch.split(" ")[0])
+      );
+      if (matches.length > 0) relevantTalents = matches;
+    }
 
-    const formattedTalents = (hostTalents.length > 0 ? hostTalents : talents.slice(0, 3)).map((t) => ({
+    const formattedTalents = relevantTalents.slice(0, 3).map((t) => ({
       id: t.id,
       name: t.user.name,
       category: t.category,
       baseRate: t.baseRate,
-      rating: t.rating,
+      rating: t.rating || 4.9,
       imageUrl: t.images[0]?.url || t.user.image || "",
       profileId: getTalentProfileId(t),
     }));
 
-    return {
-      type: "talent_results",
-      reply: `For a **Birthday Celebration**, a charismatic **Host / Emcee** is the single most vital talent!
+    const diagnostic = generateDiagnosticClarification(currentSlots, formattedTalents);
 
-### Why a Host is essential for your birthday party:
-* **Hypes the Room & Leads the Program:** A seasoned emcee conducts interactive party games, commands guest attention, and prevents awkward downtime.
-* **Leads the Cake Cutting & Birthday Toast:** They orchestrate the crowd for the grand entrance, candle lighting, cake cutting, and toast with high energy.
-* **Coordinates the Timeline:** Keeps speeches on schedule so you and your guests can relax and celebrate.
-
-Here are our top-rated verified party and event hosts available for your celebration:`,
-      data: { talents: formattedTalents },
-      quickReplies: [
-        ...formattedTalents.slice(0, 3).map((t) => `Book ${t.name.split(" ")[0]}`),
-        "Add a Party DJ",
-        "Browse Full Roster",
-      ],
-    };
-  }
-
-  // SCENARIO 2: Acoustic Dinner / Intimate Gala / Anniversary -> Singer / Vocalist (Primary)
-  if (isAcousticQuery) {
-    const singerTalents = talents
-      .filter((t) => t.category.toLowerCase().includes("sing") || t.category.toLowerCase().includes("vocal") || t.category.toLowerCase().includes("music"))
-      .slice(0, 4);
-
-    const formattedTalents = (singerTalents.length > 0 ? singerTalents : talents.slice(0, 3)).map((t) => ({
-      id: t.id,
-      name: t.user.name,
-      category: t.category,
-      baseRate: t.baseRate,
-      rating: t.rating,
-      imageUrl: t.images[0]?.url || t.user.image || "",
-      profileId: getTalentProfileId(t),
-    }));
+    let explanationBlock = "";
+    if (playbook) {
+      explanationBlock = `\n\n### Why a ${playbook.primaryRole} is essential:\n* **Programme Direction:** ${playbook.strategicRationale}\n* **Recommended Flow:** ${playbook.programmeFlow}`;
+    }
 
     return {
       type: "talent_results",
-      reply: `For an **Acoustic Dinner or Intimate Celebration**, a live **Acoustic Singer or Musician** creates an exquisite ambiance!
-
-### Why an Acoustic Singer is perfect for an intimate dinner:
-* **Nuanced, Soulful Atmosphere:** Live acoustic vocals set a warm, romantic, and sophisticated tone without overpowering table conversation.
-* **Tailored Romantic Repertoire:** Repertoire can be customized with personal favorites, acoustic ballads, and timeless jazz/R&B classics.
-* **Minimal Footprint:** Requires minimal sound setup, blending seamlessly into upscale private dining venues and boutique spaces.
-
-Here are our premier verified vocalists and acoustic musicians:`,
+      reply: `${diagnostic.acknowledgement}${explanationBlock}\n\n${diagnostic.clarifyingQuestion}`,
       data: { talents: formattedTalents },
-      quickReplies: [
-        ...formattedTalents.slice(0, 3).map((t) => `Book ${t.name.split(" ")[0]}`),
-        "Acoustic Duo Package",
-        "Browse Full Roster",
-      ],
-    };
-  }
-
-  // SCENARIO 3: Wedding Reception & Ceremony -> Singer + Host (Primary)
-  if (isWeddingQuery) {
-    const weddingTalents = talents
-      .filter((t) => t.category.toLowerCase().includes("sing") || t.category.toLowerCase().includes("host"))
-      .slice(0, 4);
-
-    const formattedTalents = (weddingTalents.length > 0 ? weddingTalents : talents.slice(0, 3)).map((t) => ({
-      id: t.id,
-      name: t.user.name,
-      category: t.category,
-      baseRate: t.baseRate,
-      rating: t.rating,
-      imageUrl: t.images[0]?.url || t.user.image || "",
-      profileId: getTalentProfileId(t),
-    }));
-
-    return {
-      type: "talent_results",
-      reply: `For a **Wedding Celebration**, we recommend pairing a **Ceremony Vocalist** with an engaging **Reception Host**!
-
-* **Acoustic Ceremony Singer:** Performs solemn walk-down-the-aisle vows and the first dance.
-* **Reception Emcee:** Conducts the grand bridal entrance, father-daughter dance, cake cutting, bouquet toss, and toast seamlessly.
-
-Here are verified wedding specialists from our roster:`,
-      data: { talents: formattedTalents },
-      quickReplies: [
-        ...formattedTalents.slice(0, 3).map((t) => `Book ${t.name.split(" ")[0]}`),
-        "Wedding Singer + Host Combo",
-        "Browse Full Roster",
-      ],
-    };
-  }
-
-  // SCENARIO 4: Corporate Gala / Seminar / Awards -> Executive Host (Primary)
-  if (isCorporateQuery) {
-    const corpTalents = talents
-      .filter((t) => t.category.toLowerCase().includes("host") || t.category.toLowerCase().includes("emcee"))
-      .slice(0, 4);
-
-    const formattedTalents = (corpTalents.length > 0 ? corpTalents : talents.slice(0, 3)).map((t) => ({
-      id: t.id,
-      name: t.user.name,
-      category: t.category,
-      baseRate: t.baseRate,
-      rating: t.rating,
-      imageUrl: t.images[0]?.url || t.user.image || "",
-      profileId: getTalentProfileId(t),
-    }));
-
-    return {
-      type: "talent_results",
-      reply: `For a **Corporate Gala, Seminar, or Awards Night**, a seasoned **Executive Emcee** is essential!
-
-* **Protocol & Punctuality:** Experienced with teleprompters, bilingual introductions, keynote transitions, and corporate protocols.
-* **Command of the Room:** Engages high-profile executives and VIP attendees with authority, intelligence, and charm.
-
-Here are premier executive emcees from our verified roster:`,
-      data: { talents: formattedTalents },
-      quickReplies: [
-        ...formattedTalents.slice(0, 3).map((t) => `Book ${t.name.split(" ")[0]}`),
-        "Corporate Emcee Rates",
-        "Browse Full Roster",
-      ],
-    };
-  }
-
-  // SCENARIO 5: Fashion Shoot / Lookbook / Campaign -> Fashion Model (Primary)
-  if (isFashionQuery) {
-    const modelTalents = talents
-      .filter((t) => t.category.toLowerCase().includes("model") || t.category.toLowerCase().includes("runway"))
-      .slice(0, 4);
-
-    const formattedTalents = (modelTalents.length > 0 ? modelTalents : talents.slice(0, 3)).map((t) => ({
-      id: t.id,
-      name: t.user.name,
-      category: t.category,
-      baseRate: t.baseRate,
-      rating: t.rating,
-      imageUrl: t.images[0]?.url || t.user.image || "",
-      profileId: getTalentProfileId(t),
-    }));
-
-    return {
-      type: "talent_results",
-      reply: `For a **Fashion Shoot, Brand Lookbook, or Commercial Campaign**, professional **Runway & Commercial Models** elevate your brand aesthetic!
-
-* **Camera Poise & High-Fashion Alignment:** Experienced in dynamic movement, editorial poses, and luxury brand storytelling.
-* **Campaign Ready:** Full-day or half-day call-times with verified attendance protocols.
-
-Here are verified editorial and commercial models from our roster:`,
-      data: { talents: formattedTalents },
-      quickReplies: [
-        ...formattedTalents.slice(0, 3).map((t) => `Book ${t.name.split(" ")[0]}`),
-        "Commercial Model Packages",
-        "Browse Full Roster",
-      ],
+      slotMemory: currentSlots,
+      quickReplies: diagnostic.quickReplies,
     };
   }
 
