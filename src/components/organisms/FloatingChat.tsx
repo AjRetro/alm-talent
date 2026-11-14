@@ -494,6 +494,22 @@ export default function FloatingChat() {
           knownTalents.push({ id: m.talent.id, name: m.talent.name, talentObj: m.talent });
         }
       }
+      if (m.type === "one_click_booking" && m.oneClickData) {
+        if (!knownTalents.some((k) => k.id === m.oneClickData!.talentId)) {
+          knownTalents.push({
+            id: m.oneClickData.talentId,
+            name: m.oneClickData.talentName,
+            talentObj: {
+              id: m.oneClickData.talentId,
+              name: m.oneClickData.talentName,
+              category: m.oneClickData.category || m.oneClickData.talentRole,
+              baseRate: m.oneClickData.baseRate,
+              imageUrl: m.oneClickData.imageUrl,
+              rating: m.oneClickData.rating,
+            },
+          });
+        }
+      }
       if (m.type === "booking_draft" && m.draft) {
         if (!knownTalents.some((k) => k.id === m.draft.talentId)) {
           knownTalents.push({
@@ -511,29 +527,42 @@ export default function FloatingChat() {
       }
     });
 
-    // Conversational Talk-to-Book interceptor (e.g. "Book Marcus Vance for my birthday party next Saturday at 6 PM")
+    if (slotMemory.selectedTalent && !knownTalents.some((k) => k.id === slotMemory.selectedTalent!.id)) {
+      knownTalents.push({
+        id: slotMemory.selectedTalent.id,
+        name: slotMemory.selectedTalent.name,
+        talentObj: slotMemory.selectedTalent,
+      });
+    }
+
+    // Conversational Talk-to-Book interceptor (e.g. "Book Marcus Reyes for my birthday party next Saturday at 6 PM", "book him guys")
     const parsed = parseBookingEntities(
       text,
       knownTalents.map((k) => ({ id: k.id, name: k.name }))
     );
 
-    if (parsed.isDirectBookingIntent && parsed.talentName) {
-      const matched = knownTalents.find(
-        (k) =>
-          (parsed.talentId && k.id === parsed.talentId) ||
-          k.name.toLowerCase() === parsed.talentName?.toLowerCase() ||
-          k.name.toLowerCase().includes(parsed.talentName?.toLowerCase() || "")
-      );
-      if (matched?.talentObj) {
-        handleOpenBookingIntake(matched.talentObj, {
-          eventName: parsed.eventName || (parsed.eventType ? `${parsed.eventType} Celebration` : ""),
-          eventDate: parsed.eventDate,
-          startDate: parsed.startDate,
-          endDate: parsed.endDate,
-          startTime: parsed.startTime,
-          endTime: parsed.endTime,
-          eventLocation: parsed.eventLocation,
-          description: parsed.description,
+    const isPronounMatch = Boolean(parsed.isPronounBooking && slotMemory.selectedTalent);
+    if ((parsed.isDirectBookingIntent && parsed.talentName) || isPronounMatch) {
+      let matchedObj = isPronounMatch ? slotMemory.selectedTalent : null;
+      if (!matchedObj) {
+        const matched = knownTalents.find(
+          (k) =>
+            (parsed.talentId && k.id === parsed.talentId) ||
+            k.name.toLowerCase() === parsed.talentName?.toLowerCase() ||
+            k.name.toLowerCase().includes(parsed.talentName?.toLowerCase() || "")
+        );
+        matchedObj = matched?.talentObj || null;
+      }
+      if (matchedObj) {
+        handleOpenBookingIntake(matchedObj, {
+          eventName: parsed.eventName || (parsed.eventType ? `${parsed.eventType} Celebration` : slotMemory.eventName || ""),
+          eventDate: parsed.eventDate || slotMemory.date,
+          startDate: parsed.startDate || slotMemory.startDate,
+          endDate: parsed.endDate || slotMemory.endDate,
+          startTime: parsed.startTime || slotMemory.startTime,
+          endTime: parsed.endTime || slotMemory.endTime,
+          eventLocation: parsed.eventLocation || slotMemory.eventLocation,
+          description: parsed.description || slotMemory.notes,
         });
         setInput("");
         return;
@@ -544,21 +573,15 @@ export default function FloatingChat() {
     const bookMatch = text.match(/^book\s+(.+)$/i);
     if (bookMatch && !slotMemory.eventType && !slotMemory.date) {
       const targetName = bookMatch[1].trim().toLowerCase();
-      // Scan previous talent result cards in conversation
-      for (let i = messages.length - 1; i >= 0; i--) {
-        const m = messages[i];
-        if (m.type === "talent_results" && m.talents) {
-          const found = m.talents.find(
-            (t) =>
-              t.name.toLowerCase() === targetName ||
-              t.name.toLowerCase().includes(targetName)
-          );
-          if (found) {
-            handleOpenBookingIntake(found);
-            setInput("");
-            return;
-          }
-        }
+      const found = knownTalents.find(
+        (k) =>
+          k.name.toLowerCase() === targetName ||
+          k.name.toLowerCase().includes(targetName)
+      );
+      if (found?.talentObj) {
+        handleOpenBookingIntake(found.talentObj);
+        setInput("");
+        return;
       }
     }
 
@@ -612,6 +635,30 @@ export default function FloatingChat() {
       const botId = generateMessageId();
 
       if (data.type === "one_click_booking" && data.oneClickData) {
+        if (!data.slotMemory || !data.slotMemory.selectedTalent) {
+          setSlotMemory((prev) => {
+            const next = {
+              ...prev,
+              ...(data.slotMemory || {}),
+              selectedTalent: {
+                id: data.oneClickData.talentId,
+                name: data.oneClickData.talentName,
+                category: data.oneClickData.category || data.oneClickData.talentRole,
+                baseRate: data.oneClickData.baseRate,
+                imageUrl: data.oneClickData.imageUrl,
+                rating: data.oneClickData.rating,
+              },
+              date: data.oneClickData.eventDate || data.slotMemory?.date || prev.date,
+              startDate: data.oneClickData.startDate || data.slotMemory?.startDate || prev.startDate,
+              startTime: data.oneClickData.startTime || data.slotMemory?.startTime || prev.startTime,
+              endTime: data.oneClickData.endTime || data.slotMemory?.endTime || prev.endTime,
+              eventName: data.oneClickData.eventName || data.slotMemory?.eventName || prev.eventName,
+              eventLocation: data.oneClickData.eventLocation || data.slotMemory?.eventLocation || prev.eventLocation,
+            };
+            try { localStorage.setItem("alm_slot_memory", JSON.stringify(next)); } catch { }
+            return next;
+          });
+        }
         botMessage = {
           id: botId,
           role: "bot",
@@ -1169,7 +1216,9 @@ export default function FloatingChat() {
                                 {/* Quick Reply Chips for one-click card */}
                                 {msg.quickReplies && msg.quickReplies.length > 0 && (
                                   <div className="flex flex-wrap gap-1.5 pt-2 border-t border-black/5 dark:border-white/10">
-                                    {msg.quickReplies.map((qr, qrIdx) => (
+                                    {msg.quickReplies
+                                      .filter((qr) => !/^confirm\s+&\s+book/i.test(qr.trim()))
+                                      .map((qr, qrIdx) => (
                                       <button
                                         key={qrIdx}
                                         onClick={() => handleSendMessage(qr)}

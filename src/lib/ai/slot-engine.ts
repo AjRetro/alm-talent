@@ -14,7 +14,7 @@ export interface SelectedTalentSlot {
   name: string;
   category: string;
   baseRate: number;
-  rating: number;
+  rating?: number;
   imageUrl?: string;
 }
 
@@ -65,9 +65,10 @@ export function mergeUserTurnIntoSlots(
     turnCount: (current.turnCount || 0) + 1,
   };
 
+  const safeKnown = Array.isArray(knownTalents) ? knownTalents : knownTalents ? [knownTalents] : [];
   const parsed = parseBookingEntities(
     userText,
-    knownTalents.map((t) => ({ id: t.id, name: t.name }))
+    safeKnown.map((t: any) => ({ id: t.id, name: t.name }))
   );
 
   // 1. Merge Event Type
@@ -116,24 +117,59 @@ export function mergeUserTurnIntoSlots(
   // 7. Merge Selected Talent (via exact match, entity parsing, or quick reply selection)
   const lower = userText.toLowerCase();
 
-  // A. Check if user typed or clicked "Book [Name]"
-  for (const talent of knownTalents) {
-    const nameLower = talent.name.toLowerCase();
-    const firstNameLower = talent.name.split(" ")[0].toLowerCase();
-    if (
-      lower.includes(`book ${nameLower}`) ||
-      lower.includes(`book ${firstNameLower}`) ||
-      lower === nameLower ||
-      lower === firstNameLower ||
-      (parsed.talentName && (nameLower.includes(parsed.talentName.toLowerCase()) || parsed.talentName.toLowerCase().includes(nameLower)))
-    ) {
-      merged.selectedTalent = talent;
-      break;
+  // ── Role/Discipline Switching Detection ─────────────────────────────────
+  const isSingingMentioned = /\b(sing|singer|singers|singing|song|songs|vocal|vocals|vocalist|vocalists|acoustic|serenade|melody|music|musician|band)\b/i.test(userText);
+  const isDancingMentioned = /\b(dance|dancer|dancers|dancing|choreograph|choreography|hiphop|choreo|breakdance)\b/i.test(userText);
+  const isHostingMentioned = /\b(host|hosts|hosting|emcee|emcees|mc|mcs|program\s*flow|master\s*of\s*ceremonies)\b/i.test(userText);
+  const isModelingMentioned = /\b(model|models|modeling|photoshoot|photo\s*shoot|shoot|runway|fashion|lookbook|editorial)\b/i.test(userText);
+
+  if (isSingingMentioned) {
+    merged.recommendedCategory = "Singer / Vocalist";
+    // Overwrite and clear previous non-singer talent selection
+    if (merged.selectedTalent && !/sing|vocal/i.test(merged.selectedTalent.category)) {
+      merged.selectedTalent = null;
+    }
+  } else if (isDancingMentioned) {
+    merged.recommendedCategory = "Dancer / Performer";
+    if (merged.selectedTalent && !/dance/i.test(merged.selectedTalent.category)) {
+      merged.selectedTalent = null;
+    }
+  } else if (isHostingMentioned) {
+    merged.recommendedCategory = "Host / Emcee";
+    if (merged.selectedTalent && !/host|emcee/i.test(merged.selectedTalent.category)) {
+      merged.selectedTalent = null;
+    }
+  } else if (isModelingMentioned) {
+    merged.recommendedCategory = "Model";
+    if (merged.selectedTalent && !/model/i.test(merged.selectedTalent.category)) {
+      merged.selectedTalent = null;
     }
   }
 
-  // If parsed has talentName but not matched in knownTalents
-  if (!merged.selectedTalent && parsed.talentName) {
+  // A. If user used pronoun booking (e.g. "book him", "book her", "book him guys"), retain previously chosen talent
+  if (parsed.isPronounBooking && current.selectedTalent) {
+    merged.selectedTalent = current.selectedTalent;
+  } else {
+    // B. Check if user typed or clicked "Book [Name]"
+    for (const talent of knownTalents) {
+      const nameLower = talent.name.toLowerCase();
+      const firstNameLower = talent.name.split(" ")[0].toLowerCase();
+      if (
+        lower.includes(`book ${nameLower}`) ||
+        lower.includes(`book ${firstNameLower}`) ||
+        lower === nameLower ||
+        lower === firstNameLower ||
+        (parsed.talentName && (nameLower.includes(parsed.talentName.toLowerCase()) || parsed.talentName.toLowerCase().includes(nameLower)))
+      ) {
+        merged.selectedTalent = talent;
+        break;
+      }
+    }
+  }
+
+  // If parsed has talentName but not matched in knownTalents (NEVER create talent for pronouns like "him guys")
+  const isGenericWord = /^(him|her|them|guy|guys|talent|artist|singer|host|dancer|model)$/i.test(parsed.talentName || "");
+  if (!merged.selectedTalent && parsed.talentName && !isGenericWord && !parsed.isPronounBooking) {
     merged.selectedTalent = {
       id: parsed.talentId || `talent-${parsed.talentName.toLowerCase().replace(/\s+/g, "-")}`,
       name: parsed.talentName,
@@ -198,7 +234,6 @@ export function generateDiagnosticClarification(
       acknowledgement: `I have locked in **${slots.selectedTalent.name}** as the #1 executive match for your **${slots.eventName || slots.eventType}** on **${slots.date}**.`,
       clarifyingQuestion: `Review your pre-filled instant reservation pass below and click **Confirm & Book ${firstName} Now →** to reserve:`,
       quickReplies: [
-        `Confirm & Book ${firstName} Now →`,
         "Change Time to 7:00 PM",
         "Change Venue",
         "Explore Other Talents ↗",
