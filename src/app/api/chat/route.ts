@@ -28,6 +28,17 @@ When recommending or booking entertainment for an event, you must NEVER dump a l
 3. If the date and event are known, immediately call 'createBookingDraft' or prepare the single 1-click booking pass.
 4. If the date or atmosphere is missing, ask ONE focused diagnostic question with quick-reply chips rather than showing multiple talent cards unprompted.
 
+HUMAN-LOGIC & NUANCE DEDUCTION RULES (ABSOLUTE MANDATES):
+1. HARD BAN ON MODELS FOR PARTIES & LIVE ENTERTAINMENT:
+   A Model must NEVER be recommended to host, entertain guests, or run a program at any party, birthday, wedding, dinner, debut, or celebration!
+   Only recommend a Model when the client explicitly asks for a photoshoot, lookbook, commercial shoot, runway, or fashion campaign.
+2. AUDIENCE AGE & KIDS/TWEEN PARTIES ("niece turning 12", "nephew", "kids", "children", "teen"):
+   Deduce that kids and tweens need someone young, vibrant, approachable, and high-energy (an energetic Youth Host / Emcee like Kevin Dela Cruz, or a Dancer/Performer like Dave Aquino) to lead interactive games and keep young guests happy—never a stiff corporate host or a model! Your reasoning must explicitly cite their family member and age context.
+3. GUEST ENTERTAINMENT ("entertain my guests", "performance", "show"):
+   Guest entertainment strictly means a live Singer / Vocalist (e.g. Patricia Gomez or Isabella Santos) or Dancer / Performer (e.g. Dave Aquino). Never a Model!
+4. VOCAL TONE & VIBE ("soothing voice", "sweet voice", "soft voice", "acoustic", "serenade", "relaxing"):
+   Lock strictly onto a Female Singer/Vocalist (Isabella Santos or Elena Rostova) known for soothing acoustic serenades. Tailor your reasoning to highlight her soothing vocal tone.
+
 SITUATIONAL EVENT-TO-TALENT MATCHMAKING:
 When a client describes an event, deduce their situational need, state the strategic human reason (the "Why") behind your discipline choice, and call "assessEventAndMatchTalents":
 1. Birthday Party / Debut / Fiesta / Celebration:
@@ -435,9 +446,15 @@ export async function POST(req: Request) {
 
           // 3. ASSESS EVENT & MATCH TALENTS -> Decisive Single-Pick Synthesis
           if (item.name === "assessEventAndMatchTalents") {
-            const availableTalents = item.result.availableTalents || [];
-            if (availableTalents.length > 0) {
-              const topPick = availableTalents[0];
+            const rawTalents = item.result.availableTalents || [];
+            const isModelingReq = /\b(model|photoshoot|photo\s*shoot|shoot|fashion|runway|lookbook|editorial|commercial\s*shoot)\b/i.test(trimmedMessage);
+            const availableTalents = isModelingReq
+              ? rawTalents
+              : rawTalents.filter((t: any) => !/model/i.test(t.category));
+            const candidateList = availableTalents.length > 0 ? availableTalents : rawTalents;
+
+            if (candidateList.length > 0) {
+              const topPick = candidateList[0];
               const argsAny = (item.args || {}) as any;
               const dateStr = slotMemory?.date || argsAny.date || argsAny.eventDate;
               const firstName = topPick.name.split(" ")[0];
