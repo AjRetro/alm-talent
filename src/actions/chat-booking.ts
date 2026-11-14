@@ -185,6 +185,20 @@ ${data.description?.trim() || "No additional special requests provided."}`;
       });
     }
 
+    if (!talent && data.talentId.startsWith("talent-")) {
+      const catSearch = data.talentId.includes("host") ? "HOST"
+        : data.talentId.includes("singer") ? "SINGER"
+        : data.talentId.includes("dancer") ? "DANCER"
+        : data.talentId.includes("model") ? "MODEL"
+        : "";
+      if (catSearch) {
+        talent = await prisma.talent.findFirst({
+          where: { category: { contains: catSearch, mode: "insensitive" } },
+          include: { user: { select: { name: true } } },
+        });
+      }
+    }
+
     const realTalentId = talent?.id || data.talentId;
 
     // 3. Find the ChatRoom for the success card

@@ -19,10 +19,12 @@ export interface ExtractedBookingEntities {
   eventLocation?: string; // Venue / City
   description?: string;   // Client notes / Scope
   isDirectBookingIntent: boolean; // True if prompt expresses intent to book
+  isPronounBooking?: boolean;     // True if user confirmed via pronoun e.g. "book him", "book her", "book him guys"
 }
 
 // ── 1. Event Type Extraction ─────────────────────────────────────────────────
 const EVENT_TYPE_MAP: { pattern: RegExp; canonical: string }[] = [
+  { pattern: /\b(mama|mom|mommy|mother|nanay|inang|papa|dad|daddy|father|tatay|parent|parents)\b.*\b(birthday|bday|celebration)\b|\b(birthday|bday|celebration)\b.*\b(mama|mom|mommy|mother|nanay|inang|papa|dad|daddy|father|tatay|parent|parents)\b/i, canonical: "Mother's Milestone Birthday" },
   { pattern: /\b(niece|nephew|turning\s*(1[0-3]|[4-9])|12th\s*birthday|kids?\s*party|children'?s?\s*party|tween)\b/i, canonical: "Kids & Tween Celebration" },
   { pattern: /\b(soothing\s*voice|soft\s*voice|sweet\s*voice|calm\s*voice|angelic\s*voice|serenade|acoustic\s*ballad)\b/i, canonical: "Intimate Acoustic Serenade" },
   { pattern: /\b(entertain(\s*my)?\s*guests?|guest\s*entertainment|live\s*performance|stage\s*show)\b/i, canonical: "Live Guest Entertainment" },
@@ -274,38 +276,66 @@ export function extractVenue(text: string): string | null {
 }
 
 // ── 5. Main Unified Entity Parser ───────────────────────────────────────────
+const KNOWN_ROSTER_CANDIDATES = [
+  { id: "fallback-marcus", name: "Marcus Reyes", aliases: ["Marcus", "Marcus Vance", "Reyes"] },
+  { id: "fallback-kevin", name: "Kevin Dela Cruz", aliases: ["Kevin", "Dela Cruz"] },
+  { id: "fallback-isabella", name: "Isabella Santos", aliases: ["Isabella", "Santos"] },
+  { id: "fallback-patricia", name: "Patricia Gomez", aliases: ["Patricia", "Gomez"] },
+  { id: "fallback-dave", name: "Dave Aquino", aliases: ["Dave", "Aquino"] },
+  { id: "fallback-chloe", name: "Chloe Valdez", aliases: ["Chloe", "Valdez"] },
+  { id: "fallback-aria", name: "Aria Sterling", aliases: ["Aria", "Sterling"] },
+];
+
 export function parseBookingEntities(
   text: string,
   knownTalents: { id: string; name: string }[] = []
 ): ExtractedBookingEntities {
+  // Detect pronoun booking confirmation e.g. "book him", "book her", "book him guys", "yes book"
+  const isPronounBooking =
+    /\b(book\s+(him|her|them|this\s*talent|this\s*artist|him\s*guys|her\s*guys)|lock\s+it\s+in|yes\s*book|confirm\s*booking|proceed\s*with\s*booking)\b/i.test(text);
+
   const isDirectBookingIntent =
-    /\b(book|reserve|hire|lock in|schedule|sign up)\b/i.test(text);
+    /\b(book|reserve|hire|lock in|schedule|sign up)\b/i.test(text) || isPronounBooking;
 
   const eventType = extractEventType(text);
   const timeWindow = extractTimeWindow(text);
   const dateInfo = extractEventDate(text);
   const venue = extractVenue(text);
 
-  // Look for talent name in prompt
+  // Look for talent name in prompt (STRICT: only match real talent names)
   let talentName: string | undefined = undefined;
   let talentId: string | undefined = undefined;
 
-  // 1. Check against provided roster
+  // 1. Check against provided conversation roster
   for (const t of knownTalents) {
     const fullName = t.name.toLowerCase();
     const firstName = fullName.split(" ")[0];
-    if (text.toLowerCase().includes(fullName) || (firstName.length > 2 && text.toLowerCase().includes(firstName))) {
+    if (
+      text.toLowerCase().includes(fullName) ||
+      (firstName.length > 2 && new RegExp(`\\b${firstName}\\b`, "i").test(text))
+    ) {
       talentName = t.name;
       talentId = t.id;
       break;
     }
   }
 
-  // 2. If no roster talent found, try extracting "book [Name] for..."
-  if (!talentName) {
-    const bookNameMatch = text.match(/\b(?:book|reserve|hire)\s+([A-Z][a-zA-Z]+(?:\s+[A-Z][a-zA-Z]+)?)\b/i);
-    if (bookNameMatch && !/^(a|an|the|this|me|someone|talent|artist|singer|host|dj|dancer)\b/i.test(bookNameMatch[1])) {
-      talentName = bookNameMatch[1].trim();
+  // 2. Check against agency verified roster catalog if not found yet (and not a pronoun)
+  if (!talentName && !isPronounBooking) {
+    for (const c of KNOWN_ROSTER_CANDIDATES) {
+      if (new RegExp(`\\b${c.name}\\b`, "i").test(text)) {
+        talentName = c.name;
+        talentId = c.id;
+        break;
+      }
+      for (const alias of c.aliases) {
+        if (new RegExp(`\\b${alias}\\b`, "i").test(text)) {
+          talentName = c.name;
+          talentId = c.id;
+          break;
+        }
+      }
+      if (talentName) break;
     }
   }
 
@@ -330,6 +360,7 @@ export function parseBookingEntities(
     eventLocation: venue || "BGC / Taguig",
     description: text.length > 40 ? text : undefined,
     isDirectBookingIntent,
+    isPronounBooking,
   };
 }
 

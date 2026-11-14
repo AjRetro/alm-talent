@@ -484,6 +484,24 @@ export async function requestBooking(data: {
       }
     }
 
+    // Secondary Fallback: If caller passed a synthetic category ID (e.g. "talent-host-1")
+    if (!talent && resolvedTalentId.startsWith("talent-")) {
+      const catSearch = resolvedTalentId.includes("host") ? "HOST"
+        : resolvedTalentId.includes("singer") ? "SINGER"
+        : resolvedTalentId.includes("dancer") ? "DANCER"
+        : resolvedTalentId.includes("model") ? "MODEL"
+        : "";
+      if (catSearch) {
+        const catMatch = await prisma.talent.findFirst({
+          where: { category: { contains: catSearch, mode: "insensitive" } },
+        });
+        if (catMatch) {
+          talent = catMatch;
+          resolvedTalentId = catMatch.id;
+        }
+      }
+    }
+
     if (!talent) {
       return {
         success: false,

@@ -487,7 +487,8 @@ export async function POST(req: Request) {
                     roleFitRationale: item.result.recommendation,
                     selectionReason: whyReason,
                   },
-                  quickReplies: [`Confirm & Book ${firstName} Now →`, "Change Time to 7:00 PM", "Browse Full Roster ↗"],
+                  quickReplies: ["Change Time to 7:00 PM", "Browse Full Roster ↗"],
+                  slotMemory,
                 });
               }
 

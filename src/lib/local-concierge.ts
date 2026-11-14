@@ -25,6 +25,7 @@ import {
   selectSingleBestTalent,
   ExecutiveSelectionResult,
   DEFAULT_FALLBACK_TALENTS,
+  getUnifiedRoster,
 } from "./ai-rag-engine";
 import { OneClickBookingData } from "@/components/molecules/OneClickBookingCard";
 
@@ -49,21 +50,7 @@ export type ConciergeResponse = {
 
 // ── Fetch Roster Talents ───────────────────────────────────────────────────
 async function getVerifiedTalents() {
-  try {
-    return await prisma.talent.findMany({
-      where: { user: { isVerified: true } },
-      include: {
-        user: { select: { name: true, image: true } },
-        images: { take: 1, select: { url: true } },
-        reviews: { take: 3, orderBy: { createdAt: "desc" }, include: { author: { select: { name: true } } } },
-        leaderboardEntry: true,
-      },
-      orderBy: { rating: "desc" },
-    });
-  } catch (err: any) {
-    // Graceful offline fallback to verified roster
-    return DEFAULT_FALLBACK_TALENTS;
-  }
+  return await getUnifiedRoster();
 }
 
 // Helper to safely get profile link ID from DB talent or mock
@@ -132,10 +119,10 @@ export async function handleLocalConcierge(
   }
 
   if (/who\s*(is|are)\s*(your\s*)?(top|best|number\s*one|#1)\s*(talent|artist|performer)/i.test(lowerMsg)) {
-    const topTalent = talents[0];
-    const topName = topTalent?.user?.name || "Elena Rostova";
-    const topCategory = topTalent?.category || "Singer";
-    const topRate = topTalent?.baseRate ? `₱${topTalent.baseRate.toLocaleString()}` : "₱25,000";
+    const topTalent = talents.find((t: any) => !/model/i.test(t.category)) || talents[0];
+    const topName = topTalent?.user?.name || topTalent?.name || "Isabella Santos";
+    const topCategory = topTalent?.category || "Singer / Vocalist";
+    const topRate = topTalent?.baseRate ? `₱${topTalent.baseRate.toLocaleString()}` : "₱18,500";
 
     return {
       type: "text",
@@ -232,13 +219,20 @@ Would you like to review their profile or check their calendar availability?`,
     // -> DECISIVE EXECUTIVE SELECTION (ZERO multi-card dumps!)
     // ──────────────────────────────────────────────────────────
     if (hasEvent && hasDate) {
-      // 1. Select the single #1 best talent if not already explicitly selected
+      // 1. Select the single #1 best talent if not already explicitly selected or if role was switched
       let selectionResult: ExecutiveSelectionResult | null = null;
 
-      if (!currentSlots.selectedTalent) {
+      const talentCategoryMatches = currentSlots.selectedTalent && currentSlots.recommendedCategory
+        ? currentSlots.selectedTalent.category
+            .toLowerCase()
+            .includes(currentSlots.recommendedCategory.toLowerCase().split(/[\s/]+/)[0])
+        : true;
+
+      if (!currentSlots.selectedTalent || !talentCategoryMatches) {
         selectionResult = await selectSingleBestTalent({
           eventType: currentSlots.eventType,
           eventVibe: currentSlots.eventVibe,
+          targetRole: currentSlots.recommendedCategory,
           targetDateIso: currentSlots.startDate,
           queryText: message,
           talents,
@@ -321,7 +315,6 @@ Would you like to review their profile or check their calendar availability?`,
         },
         slotMemory: currentSlots,
         quickReplies: [
-          `Confirm & Book ${firstName} Now →`,
           "Change Time to 7:00 PM",
           "Change Venue",
           "Explore Other Talents ↗",

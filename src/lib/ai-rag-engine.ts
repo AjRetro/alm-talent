@@ -150,10 +150,10 @@ export const DEFAULT_FALLBACK_TALENTS = [
     baseRate: 35000,
     rating: 4.9,
     reviewsCount: 19,
-    user: { name: "Marcus Vance", image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80" },
+    user: { name: "Marcus Reyes", image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80" },
     images: [{ url: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80" }],
-    bio: "Charismatic bilingual host (English/Tagalog) for milestone birthdays, corporate galas, product launches, tech conventions, grand weddings, and live broadcast events.",
-    specialties: ["Milestone Birthdays", "Adult Celebrations", "Corporate Galas", "Product Launches", "Bilingual Emcee", "Grand Debuts"],
+    bio: "Charismatic bilingual host (English/Tagalog) for milestone birthdays, parent celebrations, corporate galas, product launches, tech conventions, grand weddings, and live broadcast events.",
+    specialties: ["Milestone Birthdays", "Parent Milestone Birthdays", "Adult Celebrations", "Corporate Galas", "Product Launches", "Bilingual Emcee", "Grand Debuts"],
     reviews: [{ comment: "Exceptional corporate gala and party host, very charismatic.", author: { name: "David K." } }],
     leaderboardEntry: { score: 9400, rank: 2 },
   },
@@ -165,8 +165,8 @@ export const DEFAULT_FALLBACK_TALENTS = [
     reviewsCount: 26,
     user: { name: "Isabella Santos", image: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=400&q=80" },
     images: [{ url: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=400&q=80" }],
-    bio: "Acoustic indie and classical crossover singer. Renowned for her soothing, sweet, angelic vocal tone and intimate acoustic serenades; resident performer at exclusive private member clubs and luxury hotel dining lounges.",
-    specialties: ["Soothing Acoustic Vocals", "Intimate Dinner Serenade", "Sweet Tone Ballads", "Classical Crossover"],
+    bio: "Acoustic indie and classical crossover singer. Renowned for her soothing, sweet, angelic vocal tone and intimate acoustic serenades; resident performer at exclusive private member clubs, luxury hotel dining lounges, and family celebrations.",
+    specialties: ["Soothing Acoustic Vocals", "Intimate Dinner Serenade", "Sweet Tone Ballads", "Classical Crossover", "Heartfelt Family Serenades"],
     reviews: [{ comment: "Her soothing voice made our anniversary dinner absolutely magical and intimate.", author: { name: "Marcus L." } }],
     leaderboardEntry: { score: 9600, rank: 4 },
   },
@@ -178,8 +178,8 @@ export const DEFAULT_FALLBACK_TALENTS = [
     reviewsCount: 28,
     user: { name: "Patricia Gomez", image: "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=400&q=80" },
     images: [{ url: "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=400&q=80" }],
-    bio: "Powerhouse vocal artist performing neo-soul, contemporary jazz, and pop anthems. Mainstay at premier lifestyle concerts, upbeat parties, and VIP soirees.",
-    specialties: ["Powerhouse Vocals", "Neo-Soul & Jazz", "Pop Anthems", "Upbeat Party Entertainment"],
+    bio: "Powerhouse vocal artist performing neo-soul, contemporary jazz, and pop anthems. Mainstay at premier lifestyle concerts, upbeat parties, and VIP soirees. Also brings striking visual poise and commercial brand ambassador appeal.",
+    specialties: ["Powerhouse Vocals", "Neo-Soul & Jazz", "Pop Anthems", "Upbeat Party Entertainment", "Editorial Visual Poise"],
     reviews: [{ comment: "Incredible vocal range! Electrified our entire party crowd.", author: { name: "Bea S." } }],
     leaderboardEntry: { score: 9550, rank: 5 },
   },
@@ -224,6 +224,74 @@ export const DEFAULT_FALLBACK_TALENTS = [
   },
 ];
 
+export function normalizeCategory(rawCat: string = ""): string {
+  const c = rawCat.toLowerCase();
+  if (/host|emcee|mc\b/i.test(c)) return "Host / Emcee";
+  if (/sing|vocal/i.test(c)) return "Singer / Vocalist";
+  if (/dance|choreo/i.test(c)) return "Dancer / Performer";
+  if (/model/i.test(c)) return "Model";
+  if (/glam|makeup|stylist/i.test(c)) return "Glam Team";
+  if (/coordinat|planner/i.test(c)) return "Event Coordination";
+  if (/influencer/i.test(c)) return "Influencer / Creator";
+  return rawCat || "Performer";
+}
+
+/**
+ * Merges live DB talents with verified fallback roster so every essential
+ * category (Host, Singer, Dancer, Model) always has real, selectable talent objects.
+ */
+export async function getUnifiedRoster(): Promise<any[]> {
+  try {
+    const dbTalents = await prisma.talent.findMany({
+      where: { user: { isVerified: true } },
+      include: {
+        user: { select: { name: true, image: true, email: true } },
+        images: { take: 1, select: { url: true } },
+        reviews: { take: 3, orderBy: { createdAt: "desc" }, include: { author: { select: { name: true } } } },
+        leaderboardEntry: true,
+      },
+      orderBy: { rating: "desc" },
+    });
+
+    if (dbTalents && dbTalents.length > 0) {
+      const normalizedDb = dbTalents.map((t: any) => ({
+        ...t,
+        name: t.user?.name || t.name,
+        category: normalizeCategory(t.category),
+        rawCategory: t.category,
+      }));
+
+      // Ensure every fallback category has coverage
+      const merged = [...normalizedDb];
+      for (const fallback of DEFAULT_FALLBACK_TALENTS) {
+        const fallbackName = fallback.user.name.toLowerCase();
+        const exists = merged.some(
+          (m: any) =>
+            (m.user?.name && m.user.name.toLowerCase() === fallbackName) ||
+            (m.name && m.name.toLowerCase() === fallbackName) ||
+            (fallbackName.includes("marcus") && (m.user?.name?.toLowerCase().includes("marcus") || m.name?.toLowerCase().includes("marcus")))
+        );
+        if (!exists) {
+          merged.push({
+            ...fallback,
+            name: fallback.user.name,
+            category: normalizeCategory(fallback.category),
+          });
+        }
+      }
+      return merged;
+    }
+  } catch {
+    // Database offline or query error
+  }
+
+  return DEFAULT_FALLBACK_TALENTS.map((t) => ({
+    ...t,
+    name: t.user.name,
+    category: normalizeCategory(t.category),
+  }));
+}
+
 export interface BestFitScoringContext {
   eventType?: string;
   eventVibe?: string;
@@ -231,7 +299,9 @@ export interface BestFitScoringContext {
   targetDateIso?: string;
   queryText?: string;
   query?: string;
+  userQuery?: string;
   date?: string;
+  eventDate?: string;
   vibe?: string;
   talents?: any[];
 }
@@ -243,6 +313,7 @@ export interface ExecutiveSelectionResult {
   roleFitRationale: string;
   talentReasoning: string;
   whyChoseReasoning: string;
+  selectionReason?: string;
   isAvailable: boolean;
   alternativeTalents?: any[];
 }
@@ -258,35 +329,26 @@ export async function selectSingleBestTalent(
   const eventType = context.eventType;
   const eventVibe = context.eventVibe || context.vibe;
   const targetRole = context.targetRole;
-  const targetDateIso = context.targetDateIso || context.date;
-  const queryText = context.queryText || context.query || "";
+  const targetDateIso = context.targetDateIso || context.date || context.eventDate;
+  const queryText = context.queryText || context.query || (context as any).userQuery || "";
   let candidateTalents = context.talents;
 
   if (!candidateTalents || candidateTalents.length === 0) {
-    try {
-      candidateTalents = await prisma.talent.findMany({
-        where: { user: { isVerified: true } },
-        include: {
-          user: { select: { name: true, image: true } },
-          images: { take: 1, select: { url: true } },
-          reviews: { take: 3, orderBy: { createdAt: "desc" }, include: { author: { select: { name: true } } } },
-          leaderboardEntry: true,
-        },
-        orderBy: { rating: "desc" },
-      });
-    } catch {
-      // offline fallback
-    }
-    if (!candidateTalents || candidateTalents.length === 0) {
-      candidateTalents = DEFAULT_FALLBACK_TALENTS;
-    }
+    candidateTalents = await getUnifiedRoster();
   }
 
   const playbook = matchEventPlaybook(eventType || queryText);
   const normalizedQuery = (queryText + " " + (eventType || "") + " " + (eventVibe || "")).toLowerCase();
 
   // ── Nuance & Intent Detection Flags ───────────────────────────────────────
-  const isModelingQuery = /\b(model|models|modeling|photoshoot|photo\s*shoot|shoot|fashion|runway|lookbook|editorial|commercial\s*shoot|campaign\s*shoot|brand\s*ambassador|print\s*ad|billboard|apparel|couture)\b/i.test(normalizedQuery);
+  const isSingingRequested = /\b(sing|singer|singers|singing|song|songs|vocal|vocals|vocalist|vocalists|acoustic|serenade|melody)\b/i.test(normalizedQuery) || /sing|vocal/i.test(targetRole || "");
+  const isDancingRequested = /\b(dance|dancer|dancers|dancing|choreograph|choreography|hiphop|choreo|breakdance)\b/i.test(normalizedQuery) || /dance/i.test(targetRole || "");
+  const isHostingRequested = /\b(host|hosts|hosting|emcee|emcees|mc|mcs|program\s*flow|master\s*of\s*ceremonies)\b/i.test(normalizedQuery) || /host|emcee/i.test(targetRole || "");
+  const isModelingRequested = /\b(model|models|modeling|photoshoot|photo\s*shoot|shoot|runway|fashion|lookbook|editorial|commercial\s*shoot)\b/i.test(normalizedQuery) || /model/i.test(targetRole || "");
+
+  const isSingerModelHybrid = isSingingRequested && isModelingRequested;
+
+  const isParentBirthdayQuery = /\b(mama|mom|mommy|mother|nanay|inang|papa|dad|daddy|father|tatay|parent|parents|60th|50th|70th)\b/i.test(normalizedQuery);
   const isYouthQuery = /\b(niece|nephew|turning\s*(1[0-3]|[4-9])|12th|7th|8th|9th|10th|11th|13th|kid|kids|child|children|teen|tween|daughter|son|school|fun\s*games|party\s*games|esports|gaming)\b/i.test(normalizedQuery);
   const isGuestEntertainmentQuery = /\b(entertain(\s*my)?\s*guests?|entertainment|entertainer|live\s*performance|stage\s*performance|showcase|live\s*show|entertain\s*the\s*crowd|show\s*for\s*guests)\b/i.test(normalizedQuery);
   const isSoothingVoiceQuery = /\b(soothing\s*voice|soft\s*voice|sweet\s*voice|calm\s*voice|angelic\s*voice|relaxing|chill\s*music|serenade|acoustic\s*ballad|gentle\s*voice|acoustic\s*vocals|soothing)\b/i.test(normalizedQuery);
@@ -296,18 +358,22 @@ export async function selectSingleBestTalent(
   // Deduce target primary role
   let deducedRole = targetRole || playbook?.primaryRole;
   if (!deducedRole) {
-    if (isModelingQuery) {
+    if (isSingerModelHybrid) {
+      deducedRole = "Singer / Vocalist";
+    } else if (isSingingRequested || isSoothingVoiceQuery) {
+      deducedRole = "Singer / Vocalist";
+    } else if (isDancingRequested) {
+      deducedRole = "Dancer / Performer";
+    } else if (isHostingRequested) {
+      deducedRole = "Host / Emcee";
+    } else if (isModelingRequested) {
       deducedRole = "Model";
     } else if (isYouthQuery) {
       deducedRole = "Youth Party Host / Emcee";
-    } else if (isSoothingVoiceQuery) {
-      deducedRole = "Singer / Vocalist";
     } else if (isGuestEntertainmentQuery) {
       deducedRole = /dance|movement|choreograph/i.test(normalizedQuery) ? "Dancer / Performer" : "Singer / Vocalist";
     } else if (/wedding|dinner|acoustic|romantic|singer|music|band|vocalist/i.test(normalizedQuery)) {
       deducedRole = "Singer / Vocalist";
-    } else if (/dance|dancer|choreograph/i.test(normalizedQuery)) {
-      deducedRole = "Dancer / Performer";
     } else {
       deducedRole = "Host / Emcee";
     }
@@ -335,16 +401,60 @@ export async function selectSingleBestTalent(
       const isFemaleTalent = /female|she|her/i.test(combinedText) || /isabella|elena|aria|patricia|chloe|sophia|alyssa|stephanie/i.test(name);
       const isMaleTalent = /male|he|his|him/i.test(combinedText) || /marcus|kevin|dave|dante|gabriel|miguel|david/i.test(name);
 
-      // ── HARD RULE #1: Disqualify Models from Parties & Live Entertainment ─
-      if (isModel && !isModelingQuery) {
-        score -= 1000; // Hard disqualification! Models can NEVER be picked for parties/live entertainment
-      }
-      if (isModel && isModelingQuery) {
-        score += 300; // Strong priority for actual modeling/photoshoot requests
+      // ── HARD RULE #0: EXPLICIT ROLE REQUEST OVERRIDE (100% Non-Match Disqualification)
+      if (isSingingRequested) {
+        if (!isSinger) {
+          score -= 2000; // Strict filter: Hosts, Dancers, Models can NEVER be picked when user asks for a singer!
+        } else {
+          score += 250;
+          if (isSingerModelHybrid && (/editorial|poise|commercial|model|visual/i.test(combinedText))) {
+            score += 150; // Versatile singer-model hybrid boost
+          }
+        }
+      } else if (isDancingRequested) {
+        if (!isDancer) {
+          score -= 2000;
+        } else {
+          score += 250;
+        }
+      } else if (isHostingRequested) {
+        if (!isHost) {
+          score -= 2000;
+        } else {
+          score += 250;
+        }
+      } else if (isModelingRequested && !isSingerModelHybrid) {
+        if (!isModel) {
+          score -= 2000;
+        } else {
+          score += 250;
+        }
       }
 
-      // ── HARD RULE #2: Kids & Tween Logic ──────────────────────────────────
-      if (isYouthQuery) {
+      // ── HARD RULE #1: Disqualify Models from Parties & Live Entertainment ─
+      if (isModel && !isModelingRequested) {
+        score -= 1000; // Hard disqualification! Models can NEVER be picked for parties/live entertainment
+      }
+
+      // ── HARD RULE #2: Parent Milestone Birthday vs. Kids/Youth Logic ──────
+      if (isParentBirthdayQuery) {
+        if (isHost && !isSingingRequested) {
+          if (/milestone|parent|adult|bilingual|formal|charismatic|gala/i.test(combinedText)) {
+            score += 250; // Marcus Reyes adult milestone & parent celebration priority
+          } else if (/youth|kids|tween|esports/i.test(combinedText)) {
+            score -= 100; // Youth/gaming emcees not suited for parent celebrations
+          } else {
+            score += 100;
+          }
+        }
+        if (isSinger) {
+          if (isSingingRequested || isSoothingVoiceQuery) {
+            score += 190; // Sweet/acoustic serenades when singing requested
+          } else {
+            score += 60;
+          }
+        }
+      } else if (isYouthQuery) {
         if (isModel) score -= 1000;
         if (isHost) {
           // Youth & esports emcee (e.g. Kevin Dela Cruz) gets massive priority
@@ -360,13 +470,13 @@ export async function selectSingleBestTalent(
         }
       } else {
         // Adult / formal celebrations, milestone birthdays, or corporate galas:
-        if (isHost && /milestone|corporate|bilingual|gala|formal/i.test(combinedText)) {
-          score += 50; // Marcus Vance / Marcus Reyes priority for adult milestone birthdays & corporate events
+        if (isHost && /milestone|corporate|bilingual|gala|formal|adult/i.test(combinedText)) {
+          score += 50; // Marcus Reyes priority for adult milestone birthdays & corporate events
         }
       }
 
       // ── HARD RULE #3: "Entertain My Guests" -> Live Performers (Singer/Dancer)
-      if (isGuestEntertainmentQuery) {
+      if (isGuestEntertainmentQuery && !isSingingRequested && !isDancingRequested) {
         if (isModel) score -= 1000;
         if (isSinger) score += 160;
         if (isDancer) score += 150;
@@ -464,12 +574,14 @@ export async function selectSingleBestTalent(
   // Sort descending by score
   scored.sort((a, b) => b.score - a.score);
 
-  const rawWinner = scored[0]?.talent || candidateTalents[0];
-  const winnerScore = Math.round(scored[0]?.score || 88);
-  const winnerAvailable = scored[0]?.isAvailable ?? true;
+  // Pick top non-penalized talent
+  const validScored = scored.filter((s) => s.score > 0);
+  const rawWinner = validScored[0]?.talent || scored[0]?.talent || candidateTalents.find((t) => !/model/i.test(t.category)) || candidateTalents[0];
+  const winnerScore = Math.round(validScored[0]?.score || scored[0]?.score || 88);
+  const winnerAvailable = validScored[0]?.isAvailable ?? scored[0]?.isAvailable ?? true;
 
   // Build Executive Reasoning
-  const winnerName = rawWinner.user?.name || rawWinner.name || "Marcus Vance";
+  const winnerName = rawWinner.user?.name || rawWinner.name || "Marcus Reyes";
   const winnerRole = rawWinner.category || primaryRole;
   const winnerRating = (rawWinner.rating || 4.9).toFixed(1);
   const winnerEvents = rawWinner.reviewsCount || 42;
@@ -485,7 +597,25 @@ export async function selectSingleBestTalent(
   let talentReasoning = "";
   let whyChoseReasoning = "";
 
-  if (isYouthQuery) {
+  if (isParentBirthdayQuery) {
+    if (isSingingRequested || /sing|vocal/i.test(winnerRole)) {
+      roleFitRationale = `For your mother's milestone birthday celebration, a heartfelt live acoustic serenade provides the ultimate touching highlight, honoring her with memorable, soothing melodies.`;
+      talentReasoning = `I have selected **${winnerName}** (★ ${winnerRating}) as your undisputed #1 match. Renowned for her gentle, angelic acoustic vocals, she will create an emotionally resonant, intimate musical tribute for your mother's special day.`;
+      whyChoseReasoning = `${winnerName} has a ${winnerRating}★ rating with a signature specialty in soothing acoustic serenades. Her warm and serene vocal delivery will make your mother's birthday deeply cherished and unforgettable.`;
+    } else {
+      roleFitRationale = `A mother's milestone birthday is a cherished family celebration requiring a warm, dignified, and charismatic host to orchestrate heartfelt family tributes and honor her with utmost distinction.`;
+      talentReasoning = `I have selected **${winnerName}** (★ ${winnerRating} • ${winnerEvents} verified celebrations) as your undisputed #1 match. Their respectful, polished presence and bilingual charm ensure your mother and family feel celebrated with genuine elegance.`;
+      whyChoseReasoning = `${winnerName} has a ${winnerRating}★ rating across ${winnerEvents} verified celebrations. Their warm, charismatic presence and bilingual delivery make them the perfect host to lead family tributes and honor your mother's special day.`;
+    }
+  } else if (isSingerModelHybrid) {
+    roleFitRationale = `For events demanding both live vocal power and striking runway presence, a versatile artist combining vocal mastery with commercial editorial poise delivers the complete package.`;
+    talentReasoning = `I have selected **${winnerName}** (★ ${winnerRating}) as your #1 versatile artist. She combines a 5.0★ live singing pedigree with stunning editorial poise and commercial brand ambassador appeal.`;
+    whyChoseReasoning = `${winnerName} is our definitive multi-talent—possessing world-class live vocal performance alongside striking commercial and editorial model appeal.`;
+  } else if (isSingingRequested) {
+    roleFitRationale = `Live vocal performance elevates your event with authentic emotional connection, dynamic musical entertainment, and unforgettable acoustic ambiance.`;
+    talentReasoning = `I have selected **${winnerName}** (★ ${winnerRating} • ${winnerEvents} verified performances) as your #1 vocalist. Their proven vocal excellence and versatility guarantee a captivating musical showcase.`;
+    whyChoseReasoning = `${winnerName} is a top-ranked vocalist with a ${winnerRating}★ rating across ${winnerEvents} live events. Their signature vocal power and crowd connection make them the undisputed #1 singer for your celebration.`;
+  } else if (isYouthQuery) {
     roleFitRationale = `Since your niece is turning 12 on ${dateStr}, you need someone youthful, relatable, and bursting with vibrant energy to lead interactive games, conduct the program, and keep the young guests thoroughly entertained.`;
     talentReasoning = `I have selected **${winnerName}** as your undisputed #1 match. Their specialty in youth culture and high-energy interactive crowd engagement will ensure your niece and her friends have an unforgettable, laughter-filled celebration.`;
     whyChoseReasoning = `${winnerName} specializes in high-energy youth and family entertainment. Their relatable, upbeat style makes them the perfect host to lead games and keep 12-year-olds excited throughout the party.`;
@@ -497,7 +627,7 @@ export async function selectSingleBestTalent(
     roleFitRationale = `To captivate and entertain your guests, a premier live performance act is essential to create peak celebratory moments and elevate the room's energy.`;
     talentReasoning = `I have selected **${winnerName}** (★ ${winnerRating}) as your #1 live entertainment pick. Their signature stage presence and crowd-captivating performance will keep your guests delighted and engaged.`;
     whyChoseReasoning = `${winnerName} is a verified stage specialist with a ${winnerRating}★ rating across ${winnerEvents} events, making them the ideal talent to deliver unforgettable live entertainment for your celebration.`;
-  } else if (isModelingQuery) {
+  } else if (isModelingRequested) {
     roleFitRationale = `High-fashion lookbooks and commercial shoots demand verified models with exceptional camera poise, haute couture presence, and luxury brand aesthetic appeal.`;
     talentReasoning = `I have selected **${winnerName}** (★ ${winnerRating} • ${winnerEvents} verified campaigns) as your #1 model. Their proven editorial versatility makes them the perfect visual centerpiece for your shoot.`;
     whyChoseReasoning = `${winnerName} brings world-class runway presence and commercial editorial experience to your luxury lookbook shoot, verified 100% available on ${dateStr}.`;
@@ -516,6 +646,7 @@ export async function selectSingleBestTalent(
     roleFitRationale,
     talentReasoning,
     whyChoseReasoning,
+    selectionReason: whyChoseReasoning,
     isAvailable: winnerAvailable,
   };
 }

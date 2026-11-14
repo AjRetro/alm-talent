@@ -1,6 +1,7 @@
 // src/lib/chat-tools.ts
 import { FunctionDeclaration, SchemaType } from "@google/generative-ai";
 import prisma from "@/lib/prisma";
+import { getUnifiedRoster } from "./ai-rag-engine";
 
 // ── Tool Declarations for Gemini Function Calling ──────────────────────────
 export const CONCIERGE_TOOLS: FunctionDeclaration[] = [
@@ -141,6 +142,12 @@ export const CONCIERGE_TOOLS: FunctionDeclaration[] = [
 async function findTalentByIdOrName(query: string) {
   const q = query.trim();
   if (!q) return null;
+  const lowerQ = q.toLowerCase();
+
+  // Disqualify bare pronouns and noise words
+  if (/^(him|her|them|guy|guys|talent|artist|singer|host|dancer|model)$/i.test(lowerQ)) {
+    return null;
+  }
 
   let talent: any = null;
 
@@ -167,8 +174,9 @@ async function findTalentByIdOrName(query: string) {
     });
     if (talent) return talent;
 
-    // 3. Word-level partial match
-    const words = q.split(/\s+/).filter((w) => w.length > 2);
+    // 3. Word-level partial match (ignore pronouns/generic words)
+    const STOP_WORDS = new Set(["him", "her", "them", "guys", "guy", "talent", "artist", "book", "this", "the"]);
+    const words = q.split(/\s+/).filter((w) => w.length > 2 && !STOP_WORDS.has(w.toLowerCase()));
     if (words.length > 0) {
       talent = await prisma.talent.findFirst({
         where: {
@@ -185,22 +193,32 @@ async function findTalentByIdOrName(query: string) {
       if (talent) return talent;
     }
 
-    // 4. Try category match
-    talent = await prisma.talent.findFirst({
-      where: { category: { contains: q, mode: "insensitive" } },
-      include: {
-        user: { select: { name: true, image: true } },
-        images: { take: 1, select: { url: true } },
-        reviews: { take: 3, orderBy: { createdAt: "desc" }, include: { author: { select: { name: true } } } },
-      },
-      orderBy: { rating: "desc" },
-    });
-    if (talent) return talent;
+    // 4. Try category match (only if explicit known category word)
+    if (/^(host|singer|dancer|model|musician|dj)$/i.test(lowerQ)) {
+      talent = await prisma.talent.findFirst({
+        where: { category: { contains: q, mode: "insensitive" } },
+        include: {
+          user: { select: { name: true, image: true } },
+          images: { take: 1, select: { url: true } },
+          reviews: { take: 3, orderBy: { createdAt: "desc" }, include: { author: { select: { name: true } } } },
+        },
+        orderBy: { rating: "desc" },
+      });
+      if (talent) return talent;
+    }
   } catch (err) {
     console.warn("[ChatTools] Database lookup error for query:", q, err);
   }
 
-  return null;
+  // 5. Fallback search against unified roster
+  const unified = await getUnifiedRoster();
+  const matched = unified.find((t) => {
+    const tName = (t.user?.name || t.name || "").toLowerCase();
+    const tFirst = tName.split(" ")[0];
+    return tName === lowerQ || tFirst === lowerQ || (lowerQ.length > 3 && tName.includes(lowerQ));
+  });
+
+  return matched || null;
 }
 
 // ── Date Availability Checker ──────────────────────────────────────────────
@@ -449,15 +467,11 @@ export async function executeToolFunction(
         const talentQuery = (args.talentId || args.talentName || args.name || "").trim();
         let talent = await findTalentByIdOrName(talentQuery);
 
-        // Fallback for generic queries
-        if (!talent && (!talentQuery || talentQuery.toLowerCase() === "talent")) {
-          talent = await prisma.talent.findFirst({
-            include: {
-              user: { select: { name: true, image: true } },
-              images: { take: 1, select: { url: true } },
-              reviews: { take: 3, orderBy: { createdAt: "desc" }, include: { author: { select: { name: true } } } },
-            },
-          });
+        if (!talent) {
+          return {
+            error: `I could not find "${talentQuery || "the requested talent"}" in our verified roster. Please provide a talent name or role so I can select the best match for you.`,
+            suggestBrowse: true,
+          };
         }
 
         if (!talent) {
