@@ -23,6 +23,9 @@ export interface ExtractedBookingEntities {
 
 // ── 1. Event Type Extraction ─────────────────────────────────────────────────
 const EVENT_TYPE_MAP: { pattern: RegExp; canonical: string }[] = [
+  { pattern: /\b(niece|nephew|turning\s*(1[0-3]|[4-9])|12th\s*birthday|kids?\s*party|children'?s?\s*party|tween)\b/i, canonical: "Kids & Tween Celebration" },
+  { pattern: /\b(soothing\s*voice|soft\s*voice|sweet\s*voice|calm\s*voice|angelic\s*voice|serenade|acoustic\s*ballad)\b/i, canonical: "Intimate Acoustic Serenade" },
+  { pattern: /\b(entertain(\s*my)?\s*guests?|guest\s*entertainment|live\s*performance|stage\s*show)\b/i, canonical: "Live Guest Entertainment" },
   { pattern: /\b(birthday|bday|debut|fiesta|sweet\s*16|turning\s*\d+)\b/i, canonical: "Birthday Party" },
   { pattern: /\b(wedding|nuptial|matrimon|reception|bridal)\b/i, canonical: "Wedding Reception" },
   { pattern: /\b(acoustic\s*night|acoustic\s*dinner|dinner\s*date|romantic\s*dinner|anniversary|candlelight)\b/i, canonical: "Acoustic Dinner & Gala" },
@@ -130,6 +133,32 @@ export function extractEventDate(text: string): {
 
     // If no year specified and date is in past this year, roll over to next year
     if (!namedMatch[3] && targetDate < now) {
+      targetDate = new Date(year + 1, monthIndex, day);
+    }
+
+    if (targetDate >= now) {
+      return {
+        eventDate: toHuman(targetDate),
+        startDate: toISO(targetDate),
+        endDate: toISO(targetDate),
+      };
+    }
+  }
+
+  // Pattern A2: Day First + Month e.g. "17 Nov", "17th of November 2026"
+  const dayFirstMatch = text.match(
+    /\b(\d{1,2})(?:st|nd|rd|th)?\s+(?:of\s+)?(january|february|march|april|may|june|july|august|september|october|november|december|jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\.?(?:,?\s+(202\d))?\b/i
+  );
+  if (dayFirstMatch) {
+    const day = parseInt(dayFirstMatch[1], 10);
+    const monthStr = dayFirstMatch[2];
+    let year = dayFirstMatch[3] ? parseInt(dayFirstMatch[3], 10) : now.getFullYear();
+
+    const monthIndex = new Date(`${monthStr} 1, 2000`).getMonth();
+    let targetDate = new Date(year, monthIndex, day);
+    targetDate.setHours(0, 0, 0, 0);
+
+    if (!dayFirstMatch[3] && targetDate < now) {
       targetDate = new Date(year + 1, monthIndex, day);
     }
 

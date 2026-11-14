@@ -24,6 +24,7 @@ import {
   retrieveDeepRAGContext,
   selectSingleBestTalent,
   ExecutiveSelectionResult,
+  DEFAULT_FALLBACK_TALENTS,
 } from "./ai-rag-engine";
 import { OneClickBookingData } from "@/components/molecules/OneClickBookingCard";
 
@@ -61,41 +62,7 @@ async function getVerifiedTalents() {
     });
   } catch (err: any) {
     // Graceful offline fallback to verified roster
-    return [
-      {
-        id: "fallback-marcus",
-        category: "Host",
-        baseRate: 35000,
-        rating: 4.8,
-        reviewsCount: 19,
-        user: { name: "Marcus Vance", image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80" },
-        images: [{ url: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80" }],
-        reviews: [{ comment: "Exceptional corporate gala and party host, very charismatic.", author: { name: "David K." } }],
-        leaderboardEntry: { score: 9400, rank: 2 },
-      },
-      {
-        id: "fallback-elena",
-        category: "Singer",
-        baseRate: 25000,
-        rating: 4.9,
-        reviewsCount: 24,
-        user: { name: "Elena Rostova", image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80" },
-        images: [{ url: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80" }],
-        reviews: [{ comment: "Sensational acoustic vocals for our wedding ceremony!", author: { name: "Sophia M." } }],
-        leaderboardEntry: { score: 9850, rank: 1 },
-      },
-      {
-        id: "fallback-aria",
-        category: "Model",
-        baseRate: 40000,
-        rating: 4.9,
-        reviewsCount: 16,
-        user: { name: "Aria Sterling", image: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=400&q=80" },
-        images: [{ url: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=400&q=80" }],
-        reviews: [{ comment: "World-class runway presence and commercial poise.", author: { name: "Lucas R." } }],
-        leaderboardEntry: { score: 9100, rank: 3 },
-      },
-    ];
+    return DEFAULT_FALLBACK_TALENTS;
   }
 }
 
@@ -385,44 +352,33 @@ Would you like to review their profile or check their calendar availability?`,
   // 4. GENERAL TALENT SEARCH & DIRECTORY ASSISTANCE
   // ══════════════════════════════════════════════════════════
   if (
-    lowerMsg.includes("recommend") ||
-    lowerMsg.includes("talent") ||
-    lowerMsg.includes("entertain") ||
-    lowerMsg.includes("roster") ||
-    lowerMsg.includes("singer") ||
-    lowerMsg.includes("host") ||
-    lowerMsg.includes("model") ||
-    lowerMsg.includes("who is")
+    /\b(recommend|talent|entertain|entertainment|roster|singer|vocal|voice|host|emcee|model|dancer|performer|shoot|lookbook|who\s*is|looking\s*for|want|need)\b/i.test(lowerMsg)
   ) {
-    const targetCat = lowerMsg.includes("singer") || lowerMsg.includes("vocal")
-      ? "Singer"
-      : lowerMsg.includes("host") || lowerMsg.includes("emcee")
-      ? "Host"
-      : lowerMsg.includes("model")
-      ? "Model"
-      : "";
+    const singlePick = await selectSingleBestTalent({
+      queryText: message,
+      eventType: currentSlots.eventType,
+      eventVibe: currentSlots.eventVibe,
+      talents,
+    });
 
-    const matchingTalents = targetCat
-      ? talents.filter((t) => t.category.toLowerCase().includes(targetCat.toLowerCase()))
-      : talents;
-
-    const topPick = matchingTalents[0] || talents[0];
+    const topPick = singlePick.bestTalent;
     const topName = (topPick as any).user?.name || (topPick as any).name || "Marcus Vance";
     const topRole = topPick.category;
     const topRate = topPick.baseRate ? `₱${topPick.baseRate.toLocaleString()}` : "Custom Quote";
+    const firstName = topName.split(" ")[0];
 
     return {
       type: "text",
-      reply: `As your **Executive Talent Director**, our #1 ranked recommendation for ${topRole.toLowerCase()} entertainment is **${topName}** (★ ${(topPick.rating || 4.9).toFixed(1)} • Starting at ${topRate}).\n\nTo lock in an instant 1-click booking pass, simply tell me your **event date and celebration type** (*e.g. "Book ${topName.split(" ")[0]} for our birthday on Dec 20"*). Alternatively, explore our full verified directory below:`,
-      linkUrl: "/roster",
-      linkText: "Browse Full Talent Roster",
+      reply: `As your **Executive Talent Director**, our #1 ranked recommendation is **${topName}** (${topRole} • ★ ${(topPick.rating || 5.0).toFixed(1)} • Starting at ${topRate}).\n\n### Executive Selection Rationale:\n${singlePick.talentReasoning}\n\nTo lock in an instant 1-click booking pass, simply tell me your **event date and celebration details** (*e.g. "Book ${firstName} for Dec 20"*). Alternatively, review their electronic press kit below:`,
+      linkUrl: `/roster/${getTalentProfileId(topPick)}`,
+      linkText: `View ${topName}'s Full EPK`,
       navPills: [
+        { label: `View ${topName}'s Profile ↗`, url: `/roster/${getTalentProfileId(topPick)}` },
         { label: "Official Talent Roster ↗", url: "/roster" },
-        { label: "Top 10 Hall of Fame ↗", url: "/#hall-of-fame" },
       ],
       quickReplies: [
-        `Book ${topName.split(" ")[0]} for Birthday on Dec 20`,
-        `Book ${topName.split(" ")[0]} for Gala on Dec 25`,
+        `Book ${firstName} for this Saturday`,
+        `Book ${firstName} for next weekend`,
         "Explore Full Roster ↗",
       ],
       slotMemory: currentSlots,

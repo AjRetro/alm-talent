@@ -209,15 +209,25 @@ export function generateDiagnosticClarification(
   // Scenario 2: Event is known, but Date / Time is missing (Case B)
   if (slots.eventType && !slots.date && !slots.startDate) {
     const playbookRole = deducedPlaybook?.primaryRole || "Host / Emcee";
+    const isEntertainment = /entertainment|performance|singer|soothing/i.test(slots.eventType || "");
+    const quickReplies = isEntertainment
+      ? [
+          "🎤 Book a Live Singer",
+          "💃 Book a Dynamic Dancer",
+          "🎉 This Saturday at 7:00 PM",
+          "📅 Dec 20 at 6:00 PM",
+        ]
+      : [
+          "🎉 Dec 20 at 6:00 PM",
+          "🎶 Dec 20 at 7:00 PM",
+          "📅 This Saturday at 6:00 PM",
+          "📅 Next Saturday at 6:00 PM",
+        ];
+
     return {
       acknowledgement: `Understood — planning a **${slots.eventType}**! In luxury event production, a verified **${playbookRole}** is in your genuine best interest to anchor the schedule and elevate guest energy.`,
       clarifyingQuestion: `To lock in the single best talent and verify 100% calendar availability—what date do you have in mind, and what time will your celebration begin?`,
-      quickReplies: [
-        "🎉 Dec 20 at 6:00 PM",
-        "🎶 Dec 20 at 7:00 PM",
-        "📅 This Saturday at 6:00 PM",
-        "📅 Next Saturday at 6:00 PM",
-      ],
+      quickReplies,
     };
   }
 

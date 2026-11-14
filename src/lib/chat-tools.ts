@@ -261,16 +261,46 @@ const EVENT_TALENT_MATRIX: Record<string, { categories: string[]; primaryRole: s
       "Weddings achieve the finest flow with an acoustic ceremony vocalist paired with a polished reception host to lead speeches, toasts, bouquet tosses, and celebratory dances seamlessly.",
   },
   corporate: {
-    categories: ["Host", "Singer", "Band", "Model"],
+    categories: ["Host", "Singer", "Band"],
     primaryRole: "Executive Emcee",
     description:
       "Corporate galas, seminars, and awards ceremonies require an articulate, bilingual Executive Emcee equipped for teleprompters, VIP acknowledgments, and punctual program flow.",
   },
   launch: {
-    categories: ["Host", "Model", "DJ", "Singer"],
-    primaryRole: "Brand Emcee & Models",
+    categories: ["Host", "Singer", "DJ"],
+    primaryRole: "Brand Emcee",
     description:
-      "Product launches and brand activations benefit from a charismatic emcee to convey brand messaging alongside professional models to showcase products and engage media.",
+      "Product launches and brand activations benefit from a charismatic emcee to convey brand messaging and engage media.",
+  },
+  niece: {
+    categories: ["Host", "Dancer"],
+    primaryRole: "Youth Party Host / Emcee",
+    description:
+      "Kids and tweens need someone young, vibrant, approachable, and high-energy who can lead fun interactive games, keep the programme lively, and make the celebrant and their guests genuinely smile.",
+  },
+  tween: {
+    categories: ["Host", "Dancer"],
+    primaryRole: "Youth Party Host / Emcee",
+    description:
+      "Youthful and high-energy party emcee specializing in youth culture, interactive games, and dynamic crowd engagement.",
+  },
+  kids: {
+    categories: ["Host", "Dancer"],
+    primaryRole: "Children's Party Host",
+    description:
+      "Animated, high-energy party host to lead fun interactive games, dance showdowns, and keep kids happy.",
+  },
+  soothing: {
+    categories: ["Singer", "Musician"],
+    primaryRole: "Acoustic Singer / Vocalist",
+    description:
+      "A soothing acoustic vocalist creates a warm, sophisticated ambiance that serenades guests effortlessly without overpowering conversation.",
+  },
+  entertain: {
+    categories: ["Singer", "Dancer"],
+    primaryRole: "Live Singer / Vocalist or Dancer",
+    description:
+      "Guest entertainment relies on captivating live performance—either dynamic vocal showcases or stage choreography that commands guest attention.",
   },
   fashion: {
     categories: ["Model", "Host", "DJ"],

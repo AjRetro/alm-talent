@@ -16,6 +16,42 @@ export interface EventPlaybook {
 
 export const EVENT_PRODUCTION_PLAYBOOKS: EventPlaybook[] = [
   {
+    id: "tween-kids-party",
+    name: "Kids & Tween Birthday Celebration",
+    keywords: /\b(niece|nephew|turning\s*(1[0-3]|[4-9])|12th\s*(bday|birthday)?|7th\s*(bday|birthday)?|kids?\s*party|children'?s?\s*party|tween|kid|kids|school\s*party)\b/i,
+    primaryRole: "Youth Party Host / Emcee",
+    secondaryRole: "Hype Dancers / Performer",
+    programmeFlow: "High-Energy Icebreakers & Crowd Hype → Interactive Party Games & Tween Dance Challenges → Cake Ceremony & Group Cheers → Fun Photo Moments.",
+    strategicRationale: "Kids and tweens need someone young, vibrant, approachable, and high-energy who can lead fun interactive games, keep the programme lively, and make the celebrant and their guests genuinely smile.",
+  },
+  {
+    id: "soothing-acoustic",
+    name: "Intimate Acoustic Serenade",
+    keywords: /\b(soothing\s*voice|soft\s*voice|sweet\s*voice|calm\s*voice|angelic\s*voice|relaxing|chill\s*music|serenade|acoustic\s*ballad|gentle\s*voice|acoustic\s*vocals)\b/i,
+    primaryRole: "Acoustic Singer / Vocalist",
+    secondaryRole: "Solo Guitarist / Pianist",
+    programmeFlow: "Warm Acoustic Welcome → Romantic & Soulful Ballad Sets → Requested Favorites & Serenade.",
+    strategicRationale: "A soothing acoustic vocalist creates a warm, sophisticated ambiance that serenades guests effortlessly without overpowering conversation.",
+  },
+  {
+    id: "guest-entertainment",
+    name: "Live Guest Entertainment Showcase",
+    keywords: /\b(entertain(\s*my)?\s*guests?|entertainment|entertainer|live\s*performance|stage\s*performance|showcase|live\s*show|entertain\s*the\s*crowd)\b/i,
+    primaryRole: "Live Singer / Vocalist or Dancer",
+    secondaryRole: "Interactive Performer / Showband",
+    programmeFlow: "Opening Showcase Set → Interactive Guest Engagement → Climax Performance → Celebratory Outro.",
+    strategicRationale: "Guest entertainment relies on captivating live performance—either dynamic vocal showcases or stage choreography that commands guest attention and elevates celebration energy.",
+  },
+  {
+    id: "luxury-fashion-shoot",
+    name: "High-Fashion & Commercial Shoot",
+    keywords: /\b(lookbook|fashion\s*shoot|photoshoot|photo\s*shoot|fashion\s*week|haute\s*couture|runway\s*model|commercial\s*shoot|editorial\s*shoot|brand\s*campaign\s*shoot|model\s*shoot)\b/i,
+    primaryRole: "Runway & Commercial Model",
+    secondaryRole: "Glam Team (Hair & Makeup)",
+    programmeFlow: "Call Time & Styling Briefing → Hair & Makeup Prep → Set Lighting & Wardrobe Test → Key Look Execution.",
+    strategicRationale: "Editorial and commercial shoots require verified models with exceptional camera poise, haute couture presence, and high-fashion editorial versatility.",
+  },
+  {
     id: "debut-18th",
     name: "18th Grand Debut Celebration",
     keywords: /\b(debut|18th\s*birthday|turning\s*18|cotillion)\b/i,
