@@ -232,6 +232,7 @@ export default function FloatingChat() {
   const [showAuthGateForDraft, setShowAuthGateForDraft] = useState<BookingDraft | null>(null);
   const [inspectingTalentId, setInspectingTalentId] = useState<string | null>(null);
   const [slotMemory, setSlotMemory] = useState<ConversationSlotMemory>(INITIAL_SLOT_MEMORY);
+  const [showClearConfirm, setShowClearConfirm] = useState(false);
 
   // Phase 1.3: Smart auto-scroll state
   const [isNearBottom, setIsNearBottom] = useState(true);
@@ -478,6 +479,13 @@ export default function FloatingChat() {
   const handleSendMessage = async (textToSubmit: string = input) => {
     const text = textToSubmit.trim();
     if (!text || isLoading) return;
+
+    // Conversational / slash command to clear chat with confirmation
+    if (/^\/?(clear(\s*chat|\s*history)?|reset(\s*chat|\s*history)?)$/i.test(text)) {
+      setShowClearConfirm(true);
+      setInput("");
+      return;
+    }
 
     // Collect all known talents from current conversation context
     const knownTalents: { id: string; name: string; talentObj?: any }[] = [];
@@ -874,8 +882,21 @@ export default function FloatingChat() {
     return RECOMMENDED_QUESTIONS;
   };
 
+  // Close clear confirmation modal on Escape key
+  useEffect(() => {
+    if (!showClearConfirm) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setShowClearConfirm(false);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [showClearConfirm]);
+
   // Phase 1.5 & Phase 2: "Clear Chat" action with full state reset (client + backend)
   const handleClearChat = useCallback(() => {
+    setShowClearConfirm(false);
     resetChatMemory();
     setInput("");
     setBookingInProgress(null);
@@ -954,12 +975,12 @@ export default function FloatingChat() {
                   </div>
                 </div>
                 <div className="flex items-center gap-1.5">
-                  {/* Single-Click Instant Reset Action */}
+                  {/* Reset Action with Confirmation */}
                   <button
-                    onClick={handleClearChat}
+                    onClick={() => setShowClearConfirm(true)}
                     className="rounded-full px-2.5 py-1 bg-white/10 hover:bg-white/20 transition-colors text-[#F4F4F5] hover:text-[#FFFFFF] flex items-center gap-1 border border-white/10"
                     aria-label="Clear chat history"
-                    title="Start fresh conversation"
+                    title="Clear chat history"
                   >
                     <RotateCcw size={11} />
                     <span className="text-[10px] font-bold">Clear</span>
@@ -1756,6 +1777,68 @@ export default function FloatingChat() {
                 handleOpenBookingIntake(t);
               }}
             />
+
+            {/* Clear Chat Confirmation Modal (Yes / No) */}
+            <AnimatePresence>
+              {showClearConfirm && (
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.15 }}
+                  className="absolute inset-0 z-50 bg-black/60 dark:bg-black/75 backdrop-blur-sm flex items-center justify-center p-4"
+                  onClick={() => setShowClearConfirm(false)}
+                >
+                  <motion.div
+                    initial={{ opacity: 0, scale: 0.92, y: 8 }}
+                    animate={{ opacity: 1, scale: 1, y: 0 }}
+                    exit={{ opacity: 0, scale: 0.92, y: 8 }}
+                    transition={{ type: "spring", stiffness: 420, damping: 28 }}
+                    onClick={(e) => e.stopPropagation()}
+                    className="w-full max-w-[310px] rounded-3xl bg-white dark:bg-[#18181B] p-5 shadow-2xl border border-black/10 dark:border-white/15 text-center space-y-4"
+                    role="dialog"
+                    aria-modal="true"
+                    aria-labelledby="clear-chat-title"
+                  >
+                    <div className="w-11 h-11 rounded-2xl bg-black/5 dark:bg-white/10 text-[#18181B] dark:text-[#FFFFFF] mx-auto flex items-center justify-center border border-black/5 dark:border-white/10">
+                      <RotateCcw size={18} />
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <h4
+                        id="clear-chat-title"
+                        className="text-sm font-heading font-black text-[#18181B] dark:text-[#FFFFFF] tracking-tight"
+                      >
+                        Clear Chat History?
+                      </h4>
+                      <p className="text-xs font-sans text-[#71717A] dark:text-[#A1A1AA] leading-relaxed">
+                        Are you sure you want to clear your conversation? This will reset all messages and active booking drafts.
+                      </p>
+                    </div>
+
+                    <div className="flex items-center gap-2 pt-1">
+                      <button
+                        type="button"
+                        onClick={() => setShowClearConfirm(false)}
+                        className="flex-1 py-2.5 px-3 rounded-xl bg-black/5 hover:bg-black/10 dark:bg-white/10 dark:hover:bg-white/15 text-xs font-sans font-bold text-[#18181B] dark:text-[#FFFFFF] transition"
+                      >
+                        No
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setShowClearConfirm(false);
+                          handleClearChat();
+                        }}
+                        className="flex-1 py-2.5 px-3 rounded-xl bg-[#18181B] hover:bg-black dark:bg-white dark:hover:bg-white/95 text-xs font-sans font-bold text-white dark:text-[#18181B] shadow-md transition"
+                      >
+                        Yes
+                      </button>
+                    </div>
+                  </motion.div>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </motion.div>
         )}
       </AnimatePresence>
