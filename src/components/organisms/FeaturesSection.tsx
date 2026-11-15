@@ -5,16 +5,12 @@ import { motion } from "framer-motion";
 import {
   ShieldCheck,
   Calendar,
-  Calculator,
   Bot,
   Zap,
   Star,
   Clock,
-  AtSign,
   CheckCircle2,
-  ExternalLink,
-  Link as LinkIcon,
-  Sparkles,
+  Filter,
 } from "lucide-react";
 
 export default function FeaturesSection() {
@@ -42,15 +38,15 @@ export default function FeaturesSection() {
             </span>
           </h2>
           <p className="mt-3 text-sm sm:text-base font-sans font-medium text-[#52525B] max-w-xl mx-auto leading-relaxed">
-            Architectural talent coordination backed by real-time calendar engines, automated financial splits, and verified deliverables.
+            Curated high-caliber talent backed by live date availability, upfront rates, and instant 1-click reservations.
           </p>
         </motion.div>
 
         {/* 4-Card Bento Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
           {/* ========================================================
-              BENTO CARD 1: DECISIVE AI CONCIERGE & 1-CLICK AUTO-BOOKING
-              Miniature clone of FloatingChat.tsx + OneClickBookingCard.tsx
+              BENTO CARD 1: SMART AI BOOKING CONCIERGE
+              Miniature clone of FloatingChat.tsx + 1-Click Pass
               ======================================================== */}
           <motion.div
             initial={{ opacity: 0, y: 25 }}
@@ -67,10 +63,10 @@ export default function FeaturesSection() {
                 AI Concierge Engine
               </span>
               <h3 className="text-xl font-heading font-bold text-[#18181B] mb-2 tracking-tight">
-                Decisive AI Concierge & 1-Click Auto-Booking
+                Smart AI Booking Concierge
               </h3>
               <p className="text-xs sm:text-sm font-sans text-[#52525B] leading-relaxed mb-6">
-                Tell our concierge your event and date in natural language. It locks in the ideal talent and presents a ready-to-book pass.
+                Natural-language event matching that immediately pairs you with the best available talent and generates a verified 1-Click Reservation Pass.
               </p>
             </div>
 
@@ -88,18 +84,18 @@ export default function FeaturesSection() {
               {/* User Message Bubble */}
               <div className="flex justify-end">
                 <div className="rounded-2xl rounded-tr-sm bg-[#18181B] text-white px-3.5 py-2 text-xs font-medium max-w-[85%] shadow-sm">
-                  My mama has a birthday on May 8, recommend a talent
+                  My mom has a birthday on May 8, what talent should we get?
                 </div>
               </div>
 
               {/* AI Message Bubble */}
               <div className="flex justify-start">
                 <div className="rounded-2xl rounded-tl-sm bg-[#FFFFFF] border border-[#E4E4E7] text-[#18181B] px-3.5 py-2 text-xs font-medium max-w-[95%] shadow-sm leading-relaxed">
-                  For your mom&apos;s birthday on May 8, I picked <strong className="font-bold">Marcus Reyes</strong> — he&apos;s a warm, lively Host who makes family celebrations fun and memorable.
+                  For your mom&apos;s birthday on May 8, I picked <strong className="font-bold">Marcus Reyes</strong> — he&apos;s a warm, lively Host who makes family celebrations fun and memorable. Lock him in with one click below:
                 </div>
               </div>
 
-              {/* Exact AI EXECUTIVE SELECTION • BEST MATCH LOCKED card clone */}
+              {/* Exact AI EXECUTIVE SELECTION card clone */}
               <div className="rounded-2xl p-3.5 bg-[#FFFFFF] border border-[#E4E4E7] shadow-md space-y-2.5">
                 <div className="flex items-center justify-between pb-2 border-b border-[#E4E4E7]">
                   <div className="flex items-center gap-1.5">
@@ -108,7 +104,7 @@ export default function FeaturesSection() {
                       AI EXECUTIVE SELECTION • BEST MATCH LOCKED
                     </span>
                   </div>
-                  <span className="text-[8px] font-sans font-bold uppercase text-[#52525B] bg-[#F4F4F5] px-2 py-0.5 rounded-full border border-[#E4E4E7]">
+                  <span className="text-[8px] font-sans font-bold uppercase text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
                     Available May 8 ✓
                   </span>
                 </div>
@@ -124,7 +120,7 @@ export default function FeaturesSection() {
                         <span className="font-semibold text-[#52525B]">HOSTS</span>
                         <span>·</span>
                         <span className="flex items-center text-[#18181B] font-bold">
-                          <Star className="w-2.5 h-2.5 fill-[#18181B] text-[#18181B] mr-0.5" strokeWidth={1.75} /> 4.9
+                          <Star className="w-2.5 h-2.5 fill-[#18181B] text-[#18181B] mr-0.5" strokeWidth={1.75} /> 4.9 (19 events)
                         </span>
                       </div>
                     </div>
@@ -152,8 +148,8 @@ export default function FeaturesSection() {
           </motion.div>
 
           {/* ========================================================
-              BENTO CARD 2: MASTER CALENDAR & SMART @ROLE TAGGING
-              Miniature clone of admin/events/page.tsx
+              BENTO CARD 2: LIVE DATE AVAILABILITY FILTERING
+              Miniature clone of Roster FilterSortBar + Date Availability
               ======================================================== */}
           <motion.div
             initial={{ opacity: 0, y: 25 }}
@@ -167,101 +163,108 @@ export default function FeaturesSection() {
                 <Calendar className="w-5 h-5" strokeWidth={1.75} />
               </div>
               <span className="text-[10px] font-heading font-black uppercase tracking-widest text-[#71717A] block mb-1">
-                Calendar Coordination Engine
+                Live Calendar Engine
               </span>
               <h3 className="text-xl font-heading font-bold text-[#18181B] mb-2 tracking-tight">
-                Master Calendar & Smart @Role Tagging
+                Live Date Availability Filtering
               </h3>
               <p className="text-xs sm:text-sm font-sans text-[#52525B] leading-relaxed mb-6">
-                Inspect real-time day cells, lock scheduled event call times, and tag roles like <strong className="font-semibold text-[#18181B]">@singer</strong> or <strong className="font-semibold text-[#18181B]">@host</strong> for instant bidding.
+                Check real-time talent availability for any future date directly on the roster. Never waste time inquiring about booked dates.
               </p>
             </div>
 
-            {/* Miniature UI Clone of Master Calendar + @ Tagging Drafter */}
+            {/* Miniature UI Clone of Roster Filter & Date Picker */}
             <div className="pointer-events-none select-none rounded-2xl bg-[#FAFAFA] border border-[#E4E4E7] p-4 space-y-3 shadow-inner">
               <div className="flex items-center justify-between pb-2 border-b border-[#E4E4E7]">
                 <div className="flex items-center gap-1.5">
-                  <Calendar className="w-3.5 h-3.5 text-[#18181B]" strokeWidth={1.75} />
-                  <span className="text-[10px] font-heading font-black text-[#18181B]">May 2027 • Master Schedule</span>
+                  <Filter className="w-3.5 h-3.5 text-[#18181B]" strokeWidth={1.75} />
+                  <span className="text-[10px] font-heading font-black text-[#18181B]">Roster Filter & Date Sync</span>
                 </div>
                 <span className="text-[9px] font-bold text-[#52525B] bg-[#F4F4F5] px-2 py-0.5 rounded-full border border-[#E4E4E7]">
-                  3 Active Events
+                  Instant Query
                 </span>
               </div>
 
-              {/* Calendar Week Cells */}
-              <div className="grid grid-cols-5 gap-1.5 text-center text-[9px] font-sans">
-                <div className="p-2 rounded-xl bg-[#FFFFFF] border border-[#E4E4E7] text-[#71717A]">
-                  <span className="block text-[8px] font-bold uppercase">Wed 05</span>
-                  <span className="font-black text-xs text-[#18181B]">5</span>
-                  <span className="block text-[7px] text-[#A1A1AA] mt-1">Open</span>
-                </div>
-                <div className="p-2 rounded-xl bg-[#FFFFFF] border border-[#E4E4E7] text-[#71717A]">
-                  <span className="block text-[8px] font-bold uppercase">Thu 06</span>
-                  <span className="font-black text-xs text-[#18181B]">6</span>
-                  <span className="block text-[7px] text-[#A1A1AA] mt-1">Open</span>
-                </div>
-                <div className="p-2 rounded-xl bg-[#FFFFFF] border border-[#E4E4E7] text-[#71717A]">
-                  <span className="block text-[8px] font-bold uppercase">Fri 07</span>
-                  <span className="font-black text-xs text-[#18181B]">7</span>
-                  <span className="block text-[7px] text-[#A1A1AA] mt-1">Open</span>
-                </div>
-                <div className="p-2 rounded-xl bg-[#18181B] text-white border border-[#18181B] shadow-md">
-                  <span className="block text-[8px] font-bold uppercase text-white/70">Sat 08</span>
-                  <span className="font-black text-xs text-white">8</span>
-                  <span className="inline-block px-1.5 py-0.2 rounded bg-white text-[#18181B] text-[7px] font-bold mt-1">
-                    Gala 6 PM
-                  </span>
-                </div>
-                <div className="p-2 rounded-xl bg-[#FFFFFF] border border-[#E4E4E7] text-[#71717A]">
-                  <span className="block text-[8px] font-bold uppercase">Sun 09</span>
-                  <span className="font-black text-xs text-[#18181B]">9</span>
-                  <span className="block text-[7px] text-[#A1A1AA] mt-1">Open</span>
-                </div>
+              {/* Category Filter Pills */}
+              <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar text-[8.5px] font-bold">
+                <span className="px-2.5 py-1 rounded-full bg-[#18181B] text-white shrink-0 shadow-sm">
+                  All Talents
+                </span>
+                <span className="px-2 py-1 rounded-full bg-[#FFFFFF] border border-[#E4E4E7] text-[#52525B] shrink-0">
+                  Hosts
+                </span>
+                <span className="px-2 py-1 rounded-full bg-[#FFFFFF] border border-[#E4E4E7] text-[#52525B] shrink-0">
+                  Singers
+                </span>
+                <span className="px-2 py-1 rounded-full bg-[#FFFFFF] border border-[#E4E4E7] text-[#52525B] shrink-0">
+                  Dancers
+                </span>
+                <span className="px-2 py-1 rounded-full bg-[#FFFFFF] border border-[#E4E4E7] text-[#52525B] shrink-0">
+                  Models
+                </span>
               </div>
 
-              {/* Event Pill */}
-              <div className="p-2.5 rounded-xl bg-[#FFFFFF] border border-[#E4E4E7] flex items-center justify-between shadow-sm text-xs">
+              {/* Date Availability Picker Bar */}
+              <div className="p-2.5 rounded-xl bg-[#FFFFFF] border border-[#18181B] flex items-center justify-between text-xs shadow-sm font-sans">
                 <div className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-emerald-500" />
-                  <span className="font-bold text-[#18181B]">Birthday Gala</span>
-                  <span className="text-[#71717A] text-[10px]">· 6:00 PM Call Time</span>
+                  <Calendar className="w-4 h-4 text-[#18181B]" strokeWidth={1.75} />
+                  <div>
+                    <span className="text-[8px] text-[#71717A] uppercase font-bold block">Check Target Date</span>
+                    <span className="font-heading font-black text-[#18181B] text-[11px]">May 8, 2027</span>
+                  </div>
                 </div>
-                <span className="text-[9px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
-                  Confirmed
+                <span className="text-[8.5px] font-bold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200 flex items-center gap-1">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                  Available ✓
                 </span>
               </div>
 
-              {/* Live @ Tagging Input Box */}
-              <div className="space-y-1.5 pt-1 border-t border-[#E4E4E7]">
-                <div className="rounded-xl bg-[#FFFFFF] border border-[#18181B] p-2 flex items-center gap-2 shadow-sm text-xs">
-                  <AtSign className="w-3.5 h-3.5 text-[#18181B]" strokeWidth={1.75} />
-                  <span className="font-bold text-[#18181B]">@singer</span>
-                  <span className="w-1.5 h-3.5 bg-[#18181B] animate-pulse inline-block" />
-                </div>
-
-                {/* Floating Autocomplete Suggestion */}
-                <div className="rounded-xl bg-[#FFFFFF] border border-[#E4E4E7] p-2 flex items-center justify-between shadow-md text-xs">
+              {/* Real-Time Filtered Roster Mini Results */}
+              <div className="space-y-1.5">
+                <div className="p-2.5 rounded-xl bg-[#FFFFFF] border border-[#E4E4E7] flex items-center justify-between shadow-sm">
                   <div className="flex items-center gap-2">
-                    <div className="w-6 h-6 rounded-full bg-[#18181B] text-white text-[9px] font-bold flex items-center justify-center">
-                      CS
+                    <div className="w-7 h-7 rounded-full bg-[#18181B] text-white text-[9px] font-bold flex items-center justify-center">
+                      MR
                     </div>
                     <div>
-                      <p className="font-bold text-[#18181B] text-[11px] leading-tight">Clara Santos</p>
-                      <p className="text-[8px] text-[#71717A]">Female Vocalist • ★ 5.0</p>
+                      <p className="font-bold text-[#18181B] text-[11px] leading-tight">Marcus Reyes</p>
+                      <p className="text-[8px] text-[#71717A]">Host / Emcee • ★ 4.9</p>
                     </div>
                   </div>
-                  <span className="text-[8px] font-bold text-[#18181B] bg-[#F4F4F5] px-2 py-0.5 rounded-full border border-[#E4E4E7]">
-                    Open for Bidding
+                  <span className="text-[8px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
+                    Open on May 8
                   </span>
                 </div>
+
+                <div className="p-2.5 rounded-xl bg-[#FFFFFF] border border-[#E4E4E7] flex items-center justify-between shadow-sm">
+                  <div className="flex items-center gap-2">
+                    <div className="w-7 h-7 rounded-full bg-[#18181B] text-white text-[9px] font-bold flex items-center justify-center">
+                      IS
+                    </div>
+                    <div>
+                      <p className="font-bold text-[#18181B] text-[11px] leading-tight">Isabella Santos</p>
+                      <p className="text-[8px] text-[#71717A]">Singer / Vocalist • ★ 5.0</p>
+                    </div>
+                  </div>
+                  <span className="text-[8px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
+                    Open on May 8
+                  </span>
+                </div>
+              </div>
+
+              {/* Status footer */}
+              <div className="p-2 rounded-xl bg-[#FFFFFF] border border-[#E4E4E7] text-[8.5px] text-[#52525B] flex items-center justify-between font-sans">
+                <span className="flex items-center gap-1 font-medium">
+                  <CheckCircle2 className="w-3 h-3 text-emerald-500" strokeWidth={1.75} /> 12 Verified Talents Ready
+                </span>
+                <span className="font-bold text-[#18181B]">Zero Schedule Conflicts</span>
               </div>
             </div>
           </motion.div>
 
           {/* ========================================================
-              BENTO CARD 3: AUTOMATED TF SPLIT & ESCROW LEDGER
-              Miniature clone of admin/finance/page.tsx
+              BENTO CARD 3: TRANSPARENT RATES & VERIFIED PORTFOLIOS
+              Miniature clone of TalentCard / TalentProfileModal
               ======================================================== */}
           <motion.div
             initial={{ opacity: 0, y: 25 }}
@@ -272,68 +275,87 @@ export default function FeaturesSection() {
           >
             <div>
               <div className="w-11 h-11 rounded-2xl bg-[#F4F4F5] border border-[#E4E4E7] flex items-center justify-center mb-5 text-[#18181B] group-hover:bg-[#18181B] group-hover:text-white transition-colors duration-200">
-                <Calculator className="w-5 h-5" strokeWidth={1.75} />
+                <Star className="w-5 h-5" strokeWidth={1.75} />
               </div>
               <span className="text-[10px] font-heading font-black uppercase tracking-widest text-[#71717A] block mb-1">
-                Automated TF Calculator
+                Transparent Pricing
               </span>
               <h3 className="text-xl font-heading font-bold text-[#18181B] mb-2 tracking-tight">
-                Automated TF Split & Escrow Ledger
+                Transparent Rates & Verified Portfolios
               </h3>
               <p className="text-xs sm:text-sm font-sans text-[#52525B] leading-relaxed mb-6">
-                Our financial engine calculates the exact 20% agency fee and 80% talent payout automatically, holding funds in escrow until execution.
+                Upfront starting rates, verified performance ratings, and curated artist profiles with zero hidden fees or price guessing.
               </p>
             </div>
 
-            {/* Miniature UI Clone of TF Calculator & Escrow Breakdown */}
+            {/* Miniature UI Clone of TalentProfileModal & Card */}
             <div className="pointer-events-none select-none rounded-2xl bg-[#FAFAFA] border border-[#E4E4E7] p-4 space-y-3 shadow-inner">
               <div className="flex items-center justify-between pb-2 border-b border-[#E4E4E7]">
                 <div>
-                  <p className="text-[11px] font-heading font-bold text-[#18181B]">Corporate Launch Gala</p>
-                  <p className="text-[8px] font-sans text-[#71717A]">Ledger Ref #FIN-2027-092</p>
+                  <p className="text-[11px] font-heading font-bold text-[#18181B]">Verified Artist Profile</p>
+                  <p className="text-[8px] font-sans text-[#71717A]">Roster Ref #ALM-TAL-019</p>
                 </div>
-                <span className="text-[8px] font-sans font-bold uppercase text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
-                  CLEARED FOR PAYOUT ✓
+                <span className="text-[8px] font-sans font-bold uppercase text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200 flex items-center gap-1">
+                  <ShieldCheck className="w-2.5 h-2.5" strokeWidth={1.75} />
+                  ALM VERIFIED
                 </span>
               </div>
 
-              {/* Total Package Banner */}
+              {/* Artist Card Header */}
               <div className="p-3 rounded-xl bg-[#FFFFFF] border border-[#E4E4E7] shadow-sm flex items-center justify-between">
-                <div>
-                  <span className="text-[8.5px] uppercase font-bold text-[#71717A] block">Total Package Contract</span>
-                  <span className="text-sm font-heading font-black text-[#18181B]">₱25,000.00</span>
+                <div className="flex items-center gap-2.5">
+                  <div className="w-10 h-10 rounded-full bg-[#18181B] text-white flex items-center justify-center font-heading font-black text-xs shrink-0 shadow-sm">
+                    IS
+                  </div>
+                  <div>
+                    <p className="text-xs font-heading font-bold text-[#18181B]">Isabella Santos</p>
+                    <p className="text-[9px] text-[#71717A]">Singer / Vocalist</p>
+                    <span className="text-[8px] text-[#18181B] font-bold flex items-center gap-0.5 mt-0.5">
+                      <Star className="w-2.5 h-2.5 fill-[#18181B] text-[#18181B]" strokeWidth={1.75} />
+                      5.0 (26 completed events)
+                    </span>
+                  </div>
                 </div>
-                <span className="text-[9px] font-bold text-[#52525B] bg-[#F4F4F5] px-2 py-1 rounded-lg border border-[#E4E4E7]">
-                  100% Vaulted
+                <div className="text-right">
+                  <span className="text-[8px] uppercase font-bold text-[#71717A] block">Starting Rate</span>
+                  <span className="text-sm font-heading font-black text-[#18181B]">₱15,000</span>
+                </div>
+              </div>
+
+              {/* Specialties / Discipline Tags */}
+              <div className="p-2.5 rounded-xl bg-[#FFFFFF] border border-[#E4E4E7] space-y-1.5">
+                <span className="text-[8px] font-bold uppercase tracking-wider text-[#71717A] block">
+                  Curated Specialties
                 </span>
+                <div className="flex flex-wrap gap-1">
+                  <span className="text-[8px] font-semibold text-[#18181B] bg-[#F4F4F5] px-2 py-0.5 rounded-md border border-[#E4E4E7]">
+                    Jazz Standards
+                  </span>
+                  <span className="text-[8px] font-semibold text-[#18181B] bg-[#F4F4F5] px-2 py-0.5 rounded-md border border-[#E4E4E7]">
+                    Acoustic Pop
+                  </span>
+                  <span className="text-[8px] font-semibold text-[#18181B] bg-[#F4F4F5] px-2 py-0.5 rounded-md border border-[#E4E4E7]">
+                    Wedding Ceremonies
+                  </span>
+                  <span className="text-[8px] font-semibold text-[#18181B] bg-[#F4F4F5] px-2 py-0.5 rounded-md border border-[#E4E4E7]">
+                    Gala Receptions
+                  </span>
+                </div>
               </div>
 
-              {/* Math Split Grid */}
-              <div className="grid grid-cols-2 gap-2 text-[9px] font-sans">
-                <div className="p-2.5 rounded-xl bg-[#FFFFFF] border border-[#E4E4E7]">
-                  <span className="text-[#71717A] block">Agency Retainer (20%)</span>
-                  <span className="text-xs font-heading font-bold text-[#18181B] mt-0.5 block">₱5,000.00</span>
-                  <span className="text-[7.5px] text-[#A1A1AA]">Admin & Coordination</span>
-                </div>
-                <div className="p-2.5 rounded-xl bg-[#FFFFFF] border border-[#18181B] shadow-sm">
-                  <span className="text-[#18181B] font-bold block">Net Talent Payout (80%)</span>
-                  <span className="text-xs font-heading font-black text-[#18181B] mt-0.5 block">₱20,000.00</span>
-                  <span className="text-[7.5px] text-emerald-600 font-semibold">Ready for Disbursement</span>
-                </div>
-              </div>
-
+              {/* Profile Transparency Strip */}
               <div className="p-2 rounded-xl bg-[#FFFFFF] border border-[#E4E4E7] text-[8.5px] text-[#52525B] flex items-center justify-between font-sans">
                 <span className="flex items-center gap-1 font-medium">
-                  <CheckCircle2 className="w-3 h-3 text-emerald-500" strokeWidth={1.75} /> Bank Transfer Scheduled
+                  <CheckCircle2 className="w-3 h-3 text-emerald-500" strokeWidth={1.75} /> Full Performance Media Available
                 </span>
-                <span className="font-bold text-[#18181B]">BDO Escrow Rail</span>
+                <span className="font-bold text-[#18181B]">View Profile ↗</span>
               </div>
             </div>
           </motion.div>
 
           {/* ========================================================
-              BENTO CARD 4: VERIFIED DELIVERABLE & ACCOMPLISHMENT PROOF
-              Miniature clone of talent/deliverables & admin/reports
+              BENTO CARD 4: INSTANT RESERVATION & STATUS TRACKING
+              Miniature clone of Client Dashboard Booking Card
               ======================================================== */}
           <motion.div
             initial={{ opacity: 0, y: 25 }}
@@ -344,67 +366,77 @@ export default function FeaturesSection() {
           >
             <div>
               <div className="w-11 h-11 rounded-2xl bg-[#F4F4F5] border border-[#E4E4E7] flex items-center justify-center mb-5 text-[#18181B] group-hover:bg-[#18181B] group-hover:text-white transition-colors duration-200">
-                <ShieldCheck className="w-5 h-5" strokeWidth={1.75} />
+                <Clock className="w-5 h-5" strokeWidth={1.75} />
               </div>
               <span className="text-[10px] font-heading font-black uppercase tracking-widest text-[#71717A] block mb-1">
-                Quality Verification
+                Client Portal System
               </span>
               <h3 className="text-xl font-heading font-bold text-[#18181B] mb-2 tracking-tight">
-                Verified Deliverable & Accomplishment Proof
+                Instant Reservation & Status Tracking
               </h3>
               <p className="text-xs sm:text-sm font-sans text-[#52525B] leading-relaxed mb-6">
-                Zero disputes or ambiguity. Performers upload high-res event proofs and Google Drive archives before funds are approved and released.
+                Lock in your date with one click, receive an official booking confirmation, and track your event schedule directly in your Client Portal.
               </p>
             </div>
 
-            {/* Miniature UI Clone of Report Reviewer & Deliverable Proof */}
+            {/* Miniature UI Clone of Client Dashboard Active Booking Card */}
             <div className="pointer-events-none select-none rounded-2xl bg-[#FAFAFA] border border-[#E4E4E7] p-4 space-y-3 shadow-inner">
               <div className="flex items-center justify-between pb-2 border-b border-[#E4E4E7]">
                 <div>
-                  <p className="text-[11px] font-heading font-bold text-[#18181B]">Manila Fashion Week 2026</p>
-                  <p className="text-[8px] font-sans text-[#71717A]">Delivered by Marcus Reyes</p>
+                  <p className="text-[11px] font-heading font-bold text-[#18181B]">Client Portal • Active Booking</p>
+                  <p className="text-[8px] font-sans text-[#71717A]">Booking Ref #ALM-2027-084</p>
                 </div>
                 <span className="text-[8px] font-sans font-bold uppercase text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
-                  ACCOMPLISHMENT VERIFIED ✓
+                  BOOKING CONFIRMED ✓
                 </span>
               </div>
 
-              {/* Photo Proof Thumbnail Row */}
-              <div className="grid grid-cols-3 gap-2">
-                <div className="aspect-video rounded-xl bg-[#27272A] border border-[#E4E4E7] p-2 flex flex-col justify-between text-white relative overflow-hidden">
-                  <div className="w-full h-full bg-gradient-to-tr from-black/80 to-transparent absolute inset-0 z-0" />
-                  <span className="relative z-10 text-[7px] uppercase font-bold text-white/80">Call-Time</span>
-                  <span className="relative z-10 text-[8px] font-bold text-emerald-400">18:00 On-Site</span>
+              {/* Event & Talent Detail Box */}
+              <div className="p-3 rounded-xl bg-[#FFFFFF] border border-[#E4E4E7] shadow-sm space-y-2">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <span className="text-[8px] uppercase font-bold text-[#71717A] block">Event Name</span>
+                    <span className="text-xs font-heading font-bold text-[#18181B]">Birthday Celebration Gala</span>
+                  </div>
+                  <span className="text-[8px] font-bold text-[#52525B] bg-[#F4F4F5] px-2 py-0.5 rounded border border-[#E4E4E7]">
+                    Host Assigned
+                  </span>
                 </div>
-                <div className="aspect-video rounded-xl bg-[#27272A] border border-[#E4E4E7] p-2 flex flex-col justify-between text-white relative overflow-hidden">
-                  <div className="w-full h-full bg-gradient-to-tr from-black/80 to-transparent absolute inset-0 z-0" />
-                  <span className="relative z-10 text-[7px] uppercase font-bold text-white/80">Stage Show</span>
-                  <span className="relative z-10 text-[8px] font-bold text-white">Full Event</span>
-                </div>
-                <div className="aspect-video rounded-xl bg-[#27272A] border border-[#E4E4E7] p-2 flex flex-col justify-between text-white relative overflow-hidden">
-                  <div className="w-full h-full bg-gradient-to-tr from-black/80 to-transparent absolute inset-0 z-0" />
-                  <span className="relative z-10 text-[7px] uppercase font-bold text-white/80">Client Sign-Off</span>
-                  <span className="relative z-10 text-[8px] font-bold text-emerald-400">Signed ✓</span>
+
+                <div className="grid grid-cols-2 gap-2 pt-1 border-t border-[#E4E4E7] text-[8.5px] font-sans">
+                  <div>
+                    <span className="text-[#71717A] block">Confirmed Talent</span>
+                    <span className="font-bold text-[#18181B]">Marcus Reyes</span>
+                  </div>
+                  <div className="text-right">
+                    <span className="text-[#71717A] block">Date & Call Time</span>
+                    <span className="font-bold text-[#18181B]">May 8, 2027 • 18:00</span>
+                  </div>
                 </div>
               </div>
 
-              {/* Google Drive Link Box */}
-              <div className="p-2.5 rounded-xl bg-[#FFFFFF] border border-[#E4E4E7] flex items-center justify-between shadow-sm text-xs font-sans">
-                <div className="flex items-center gap-2">
-                  <LinkIcon className="w-3.5 h-3.5 text-[#18181B]" strokeWidth={1.75} />
-                  <span className="font-bold text-[#18181B] text-[11px]">Google Drive Proof Link ↗</span>
+              {/* Live Status Milestones */}
+              <div className="grid grid-cols-3 gap-1.5 text-center text-[8px] font-sans">
+                <div className="p-2 rounded-xl bg-[#FFFFFF] border border-[#18181B] shadow-sm">
+                  <span className="text-emerald-600 font-bold block">✓ Done</span>
+                  <span className="font-bold text-[#18181B] mt-0.5 block">Reservation Locked</span>
                 </div>
-                <span className="text-[8px] text-[#71717A] bg-[#F4F4F5] px-2 py-0.5 rounded-full border border-[#E4E4E7]">
-                  drive.google.com/alm-mfw2026
-                </span>
+                <div className="p-2 rounded-xl bg-[#FFFFFF] border border-[#18181B] shadow-sm">
+                  <span className="text-emerald-600 font-bold block">✓ Done</span>
+                  <span className="font-bold text-[#18181B] mt-0.5 block">Call-Time Confirmed</span>
+                </div>
+                <div className="p-2 rounded-xl bg-[#FFFFFF] border border-[#E4E4E7]">
+                  <span className="text-[#52525B] font-bold block">● Scheduled</span>
+                  <span className="font-bold text-[#52525B] mt-0.5 block">Live Event Execution</span>
+                </div>
               </div>
 
-              {/* Audit Sign-Off */}
+              {/* Direct Link to Portal */}
               <div className="p-2 rounded-xl bg-[#FFFFFF] border border-[#E4E4E7] text-[8.5px] text-[#52525B] flex items-center justify-between font-sans">
                 <span className="flex items-center gap-1 font-medium">
-                  <CheckCircle2 className="w-3 h-3 text-emerald-500" strokeWidth={1.75} /> Approved by Comms Admin
+                  <CheckCircle2 className="w-3 h-3 text-emerald-500" strokeWidth={1.75} /> 24/7 Concierge Support Ready
                 </span>
-                <span className="font-bold text-[#18181B]">★ 5.0 Rating Logged</span>
+                <span className="font-bold text-[#18181B]">Open Client Portal ↗</span>
               </div>
             </div>
           </motion.div>

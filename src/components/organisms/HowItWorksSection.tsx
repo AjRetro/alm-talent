@@ -7,16 +7,8 @@ import {
   Calendar as CalendarIcon,
   CheckCircle2,
   ShieldCheck,
-  Star,
-  FileText,
-  Lock,
-  Sparkles,
-  Clock,
   Layers,
   Zap,
-  ArrowRight,
-  MapPin,
-  Check,
 } from "lucide-react";
 
 export default function HowItWorksSection() {
@@ -49,12 +41,12 @@ export default function HowItWorksSection() {
           </div>
           <h2 className="font-heading font-black text-3xl sm:text-4xl lg:text-5xl tracking-tight text-[#18181B] leading-tight">
             How It{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#18181B] via-[#52525B] to-[#9CA3AF]">
+            <span className="italic font-semibold text-transparent bg-clip-text bg-gradient-to-r from-[#18181B] via-[#52525B] to-[#9CA3AF] pr-1">
               Works.
             </span>
           </h2>
           <p className="text-[#52525B] font-sans text-sm sm:text-base mt-3 leading-relaxed">
-            Three streamlined steps to book world-class talent with real-time availability and escrow protection.
+            Three streamlined steps to book world-class talent with real-time availability and dedicated concierge support.
           </p>
         </div>
 
@@ -93,7 +85,7 @@ export default function HowItWorksSection() {
           {/* Step 3 Pill */}
           <div className="shrink-0 flex items-center gap-2.5 px-6 py-2.5 rounded-full bg-[#18181B] text-white border border-[#27272A] text-[11px] font-heading font-bold tracking-widest uppercase shadow-md">
             <span className="w-2 h-2 rounded-full bg-white animate-pulse" />
-            <span>03. Performance & Escrow</span>
+            <span>03. Portal Status Tracking</span>
           </div>
         </div>
 
@@ -116,10 +108,10 @@ export default function HowItWorksSection() {
                 </span>
               </div>
               <h3 className="font-heading font-bold text-xl text-[#18181B] mb-2 tracking-tight">
-                Filter by Date or Ask the AI Concierge
+                Browse the Roster or Ask the AI Concierge
               </h3>
               <p className="text-xs sm:text-sm font-sans text-[#52525B] leading-relaxed mb-6">
-                Browse curated disciplines or ask the concierge. Filter verified talents by non-past date availability to eliminate calendar conflicts.
+                Filter our curated roster by category and event date to see who is available, or tell our AI Concierge about your celebration to get an instant #1 talent match.
               </p>
             </div>
 
@@ -173,7 +165,7 @@ export default function HowItWorksSection() {
             </div>
           </div>
 
-          {/* STEP 2 CARD: INSTANT 1-CLICK RESERVATION LOCK */}
+          {/* STEP 2 CARD: REVIEW DETAILS & LOCK IN YOUR DATE */}
           <div
             onMouseEnter={() => setHoveredStage(1)}
             className="group rounded-2xl bg-[#FFFFFF] border border-[#E4E4E7] p-6 sm:p-8 shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-[0_16px_40px_rgba(24,24,27,0.08)] hover:border-[#18181B]/40 transition-all duration-300 flex flex-col justify-between"
@@ -184,14 +176,14 @@ export default function HowItWorksSection() {
                   02
                 </span>
                 <span className="text-[10px] font-sans font-bold uppercase tracking-wider text-[#52525B] bg-[#F4F4F5] border border-[#E4E4E7] px-3 py-1 rounded-full shadow-sm">
-                  100% Vault Escrow
+                  Instant Confirmation
                 </span>
               </div>
               <h3 className="font-heading font-bold text-xl text-[#18181B] mb-2 tracking-tight">
-                Instant 1-Click Reservation Lock
+                Review Details & Lock In Your Date
               </h3>
               <p className="text-xs sm:text-sm font-sans text-[#52525B] leading-relaxed mb-6">
-                Lock in your selected talent with one click. Event date, call time, and location are drafted into our verified reservation pass.
+                Select your talent and review your pre-filled event details—including your event type, date, call time, venue, and transparent starting rate.
               </p>
             </div>
 
@@ -232,7 +224,7 @@ export default function HowItWorksSection() {
                 </div>
                 <div className="p-1.5 rounded-lg bg-[#FFFFFF] border border-[#E4E4E7]">
                   <span className="text-[#71717A] block">Starting Rate</span>
-                  <span className="font-heading font-black text-[#18181B]">₱15,000</span>
+                  <span className="font-heading font-black text-[#18181B]">₱12,500</span>
                 </div>
               </div>
 
@@ -244,7 +236,7 @@ export default function HowItWorksSection() {
             </div>
           </div>
 
-          {/* STEP 3 CARD: VERIFIED PERFORMANCE & COMPLETION */}
+          {/* STEP 3 CARD: INSTANT CONFIRMATION & CLIENT PORTAL TRACKING */}
           <div
             onMouseEnter={() => setHoveredStage(2)}
             className="group rounded-2xl bg-[#FFFFFF] border border-[#E4E4E7] p-6 sm:p-8 shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-[0_16px_40px_rgba(24,24,27,0.08)] hover:border-[#18181B]/40 transition-all duration-300 flex flex-col justify-between"
@@ -255,14 +247,14 @@ export default function HowItWorksSection() {
                   03
                 </span>
                 <span className="text-[10px] font-sans font-bold uppercase tracking-wider text-[#52525B] bg-[#F4F4F5] border border-[#E4E4E7] px-3 py-1 rounded-full shadow-sm">
-                  Milestone Verified
+                  Client Portal Access
                 </span>
               </div>
               <h3 className="font-heading font-bold text-xl text-[#18181B] mb-2 tracking-tight">
-                Verified Performance & Completion
+                Instant Confirmation & Client Portal Tracking
               </h3>
               <p className="text-xs sm:text-sm font-sans text-[#52525B] leading-relaxed mb-6">
-                Talent arrives on call-time with verified GPS attendance. Escrow releases upon deliverable sign-off and mutual feedback.
+                Receive your official booking reference immediately upon confirmation and track your reservation details and schedule directly from your Client Portal.
               </p>
             </div>
 
@@ -275,40 +267,47 @@ export default function HowItWorksSection() {
                 </span>
               </div>
 
+              {/* Event & Talent Detail Box */}
+              <div className="p-2 rounded-lg bg-[#FFFFFF] border border-[#E4E4E7] text-[8.5px] font-sans space-y-1">
+                <div className="flex items-center justify-between">
+                  <span className="font-bold text-[#18181B]">Birthday Celebration</span>
+                  <span className="text-[#52525B] font-semibold">Marcus Reyes (Host)</span>
+                </div>
+                <div className="flex items-center justify-between text-[#71717A] text-[8px]">
+                  <span>May 8, 2027 • 18:00 Call-Time</span>
+                  <span className="text-emerald-600 font-bold">All Details Locked</span>
+                </div>
+              </div>
+
               {/* Connected Milestone Timeline */}
               <div className="space-y-1.5 text-[8px] font-sans">
                 <div className="flex items-center justify-between p-1.5 rounded-lg bg-[#FFFFFF] border border-[#E4E4E7]">
                   <span className="flex items-center gap-1.5 font-medium text-[#18181B]">
                     <CheckCircle2 className="w-3 h-3 text-emerald-500" strokeWidth={1.75} />
-                    Booking Confirmed
+                    Reservation Confirmed
                   </span>
-                  <span className="text-[#71717A]">50% Earnest Held</span>
+                  <span className="text-[#71717A]">Ref #ALM-2027-084</span>
                 </div>
                 <div className="flex items-center justify-between p-1.5 rounded-lg bg-[#FFFFFF] border border-[#E4E4E7]">
                   <span className="flex items-center gap-1.5 font-medium text-[#18181B]">
                     <CheckCircle2 className="w-3 h-3 text-emerald-500" strokeWidth={1.75} />
-                    On-Site Execution
+                    Call-Time Scheduled
                   </span>
-                  <span className="text-emerald-600 font-bold">18:00 Call-Time Met</span>
+                  <span className="text-emerald-600 font-bold">18:00 Confirmed</span>
                 </div>
                 <div className="flex items-center justify-between p-1.5 rounded-lg bg-[#FFFFFF] border border-[#E4E4E7]">
                   <span className="flex items-center gap-1.5 font-medium text-[#18181B]">
                     <CheckCircle2 className="w-3 h-3 text-emerald-500" strokeWidth={1.75} />
-                    Deliverable Verified
+                    Concierge Support Active
                   </span>
-                  <span className="text-emerald-600 font-bold">Sign-Off Approved</span>
+                  <span className="text-emerald-600 font-bold">24/7 Live Desk</span>
                 </div>
               </div>
 
-              {/* Review & Escrow Release */}
-              <div className="p-2 rounded-lg bg-[#FFFFFF] border border-[#E4E4E7] text-[8.5px] font-sans space-y-1">
-                <div className="flex items-center justify-between">
-                  <span className="font-bold text-[#18181B]">5.0 ★ Client Rating</span>
-                  <span className="text-emerald-600 font-bold">Escrow Disbursed ✓</span>
-                </div>
-                <p className="text-[#71717A] italic text-[8px]">
-                  &ldquo;Flawless hosting, punctuality, and guest engagement.&rdquo;
-                </p>
+              {/* Review & Client Portal Direct Strip */}
+              <div className="p-2 rounded-lg bg-[#FFFFFF] border border-[#E4E4E7] text-[8.5px] font-sans flex items-center justify-between">
+                <span className="font-bold text-[#18181B]">Live Status in Dashboard</span>
+                <span className="text-emerald-600 font-bold">Open Client Portal ↗</span>
               </div>
             </div>
           </div>
