@@ -4,7 +4,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useState, useEffect, useRef, MouseEvent } from "react";
-import { motion, Variants, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { motion, Variants, useMotionValue, useSpring, useTransform, useInView } from "framer-motion";
 import { Trophy, Award, Crown, Star, ArrowRight, Loader2, Sparkles } from "lucide-react";
 import { getLandingTalents } from "@/actions/landing";
 
@@ -19,6 +19,7 @@ export default function HallOfFameSection() {
   const [hoveredHonorId, setHoveredHonorId] = useState<string | null>(null);
 
   const sectionRef = useRef<HTMLElement>(null);
+  const isInView = useInView(sectionRef, { once: false, margin: "-50px" });
 
   // Hollywood Studio Spotlight Cursor Tracking
   const mouseX = useMotionValue(0);
@@ -28,7 +29,7 @@ export default function HallOfFameSection() {
   const smoothY = useSpring(mouseY, springConfig);
 
   const handleMouseMove = (e: MouseEvent<HTMLElement>) => {
-    if (!sectionRef.current) return;
+    if (!sectionRef.current || !isInView) return;
     const rect = sectionRef.current.getBoundingClientRect();
     mouseX.set(e.clientX - rect.left);
     mouseY.set(e.clientY - rect.top);
@@ -293,6 +294,8 @@ export default function HallOfFameSection() {
                                   src={talent.image}
                                   alt={talent.name}
                                   fill
+                                  loading="lazy"
+                                  decoding="async"
                                   sizes="50px"
                                   className="object-cover"
                                 />
@@ -470,6 +473,8 @@ function ArchitecturalPodiumCard({
                 src={talent.image}
                 alt={talent.name}
                 fill
+                loading="lazy"
+                decoding="async"
                 sizes="160px"
                 className={`object-cover transition-all duration-500 ${
                   isHovered ? "brightness-105 contrast-105" : "brightness-100"

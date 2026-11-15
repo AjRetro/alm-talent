@@ -35,7 +35,7 @@ export const Spotlight = ({
             ],
           }}
           transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute top-0 left-0 w-[150vw] h-[150vh] origin-center opacity-60 mix-blend-multiply"
+          className="absolute top-0 left-0 w-[150vw] h-[150vh] origin-center opacity-60 mix-blend-multiply will-change-transform transform-gpu"
           style={{
             background: "conic-gradient(from 90deg at 20% 20%, transparent 0deg, rgba(24,24,27,0.05) 45deg, rgba(24,24,27,0.08) 90deg, transparent 135deg)",
             filter: "blur(80px)",
@@ -52,7 +52,7 @@ export const Spotlight = ({
             ],
           }}
           transition={{ duration: 18, repeat: Infinity, ease: "easeInOut", delay: 2 }}
-          className="absolute top-0 right-0 w-[150vw] h-[150vh] origin-center opacity-50 mix-blend-multiply"
+          className="absolute top-0 right-0 w-[150vw] h-[150vh] origin-center opacity-50 mix-blend-multiply will-change-transform transform-gpu"
           style={{
             background: "conic-gradient(from 270deg at 80% 20%, transparent 0deg, rgba(24,24,27,0.05) 45deg, rgba(24,24,27,0.08) 90deg, transparent 135deg)",
             filter: "blur(100px)",

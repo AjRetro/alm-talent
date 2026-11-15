@@ -73,6 +73,8 @@ export function TalentCard({ talent, className = "" }: { talent: any; className?
                 src={talent.image} 
                 alt={talent.name} 
                 fill 
+                loading="lazy"
+                decoding="async"
                 sizes="(max-width: 640px) 50vw, 25vw"
                 className="object-cover transition-all duration-700 ease-out group-hover:scale-105"
                 onError={() => setImgError(true)}

@@ -7,10 +7,22 @@ import { Plus } from "lucide-react";
 
 export default function FAQSection() {
   const faqs = [
-    { question: "How does the Escrow Payment System work?", answer: "When you book a talent, your funds are placed securely into an ALM-managed escrow account. The funds are only released to the talent after the event is successfully completed and verified, ensuring 100% financial protection." },
-    { question: "Are all talents on the roster verified?", answer: "Yes. Every talent in the ALM Agency roster undergoes a rigorous vetting process involving past performance reviews, professional background checks, and quality assurance evaluations." },
-    { question: "What is your cancellation and refund policy?", answer: "If a talent cancels, you receive a full refund instantly from escrow. If you cancel, refunds are processed based on the timeframe outlined in the specific booking contract." },
-    { question: "Can I request custom talent not listed on the public roster?", answer: "Absolutely. Our B2B and Partnership teams can source and negotiate with private, unlisted, or celebrity talents specifically for your high-tier events. Reach out via the Partnerships page." }
+    {
+      question: "How does the Verified Booking System work?",
+      answer: "When you book a talent, your reservation details and call times are immediately verified with the artist and locked into our central calendar. Our dedicated concierge team oversees scheduling and logistics to ensure seamless on-site execution."
+    },
+    {
+      question: "Are all talents on the roster verified?",
+      answer: "Yes. Every talent in the ALM Agency roster undergoes a rigorous vetting process involving past performance reviews, professional background checks, and quality assurance evaluations."
+    },
+    {
+      question: "What is your cancellation and refund policy?",
+      answer: "If a talent is unavailable or cancels, you receive an immediate full refund or a guaranteed premier replacement from our verified roster. Client cancellations are handled transparently according to your booking agreement terms."
+    },
+    {
+      question: "Can I request custom talent not listed on the public roster?",
+      answer: "Absolutely. Our B2B and Partnership teams can source and negotiate with private, unlisted, or celebrity talents specifically for your high-tier events. Reach out via the Partnerships page."
+    }
   ];
 
   const [openIndex, setOpenIndex] = useState<number | null>(null);
@@ -20,7 +32,7 @@ export default function FAQSection() {
   };
 
   return (
-    <section className="relative z-20 py-24 w-full overflow-hidden bg-[#FAFAFA] border-t border-[#E4E4E7]/50">
+    <section className="relative z-20 py-24 lg:py-32 w-full overflow-hidden bg-[#FAFAFA] border-t border-[#E4E4E7]/60">
       <div className="max-w-3xl mx-auto px-6 lg:px-12">
         <div className="text-center mb-16">
           <h2 className="text-3xl md:text-5xl font-black tracking-tighter text-[#18181B] mb-4">Frequently <span className="bg-gradient-to-r from-[#18181B] via-[#52525B] to-[#9CA3AF] bg-clip-text text-transparent">Asked.</span></h2>

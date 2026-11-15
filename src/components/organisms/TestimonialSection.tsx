@@ -26,7 +26,7 @@ export const DEFAULT_TESTIMONIALS: TestimonialItem[] = [
   },
   {
     id: 2,
-    quote: "The models we booked for our runway launch were stunning and incredibly easy to work with. The escrow system gave us total peace of mind.",
+    quote: "The models we booked for our runway launch were stunning and incredibly easy to work with. The verified booking system gave us total peace of mind.",
     name: "David Chen",
     role: "Creative Lead",
     brand: "Luxe Fashion Week",
@@ -62,7 +62,7 @@ export default function TestimonialSection({ initialItems }: { initialItems?: Te
   // Prepared for database wiring: uses initialItems if passed, otherwise default testimonials
   const [items] = useState<TestimonialItem[]>(initialItems || DEFAULT_TESTIMONIALS);
   return (
-    <section className="relative z-20 py-24 w-full overflow-hidden bg-[#FAFAFA] border-t border-black/5">
+    <section className="relative z-20 py-24 lg:py-32 w-full overflow-hidden bg-[#FAFAFA] border-t border-[#E4E4E7]/60">
       <div className="max-w-7xl mx-auto px-6 lg:px-12 mb-12">
         <motion.div 
           initial={{ opacity: 0, y: 20 }}

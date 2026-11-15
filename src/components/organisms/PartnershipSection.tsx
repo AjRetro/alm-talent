@@ -164,12 +164,14 @@ export default function PartnershipSection() {
               {/* Layer B (Background Layer, Offset Depth) */}
               <motion.div
                 style={{ y: backgroundY }}
-                className="absolute right-0 top-6 w-[280px] lg:w-[320px] aspect-[3/4] rounded-2xl overflow-hidden border border-white/10 bg-[#09090B] shadow-2xl z-10"
+                className="absolute right-0 top-6 w-[280px] lg:w-[320px] aspect-[3/4] rounded-2xl overflow-hidden border border-white/10 bg-[#09090B] shadow-2xl z-10 will-change-transform [transform:translateZ(0)]"
               >
                 <Image
                   src={tearSheetTalents[1].image}
                   alt={tearSheetTalents[1].name}
                   fill
+                  loading="lazy"
+                  decoding="async"
                   sizes="350px"
                   className="object-cover brightness-90 contrast-105"
                 />
@@ -190,12 +192,14 @@ export default function PartnershipSection() {
               {/* Layer B Secondary (Offset Left Bottom) */}
               <motion.div
                 style={{ y: backgroundY }}
-                className="absolute left-6 bottom-0 w-[240px] lg:w-[270px] aspect-[3/4] rounded-2xl overflow-hidden border border-white/10 bg-[#09090B] shadow-2xl z-10"
+                className="absolute left-6 bottom-0 w-[240px] lg:w-[270px] aspect-[3/4] rounded-2xl overflow-hidden border border-white/10 bg-[#09090B] shadow-2xl z-10 will-change-transform [transform:translateZ(0)]"
               >
                 <Image
                   src={tearSheetTalents[3].image}
                   alt={tearSheetTalents[3].name}
                   fill
+                  loading="lazy"
+                  decoding="async"
                   sizes="300px"
                   className="object-cover brightness-90 contrast-105"
                 />
@@ -219,13 +223,14 @@ export default function PartnershipSection() {
                   y: foregroundY,
                   rotate: straightenRotate,
                 }}
-                className="absolute left-16 lg:left-24 top-0 w-[300px] lg:w-[350px] aspect-[3/4] rounded-2xl overflow-hidden border border-white/20 bg-[#09090B] shadow-[0_30px_70px_rgba(0,0,0,0.85)] z-20 group transition-all duration-500 hover:border-white/40"
+                className="absolute left-16 lg:left-24 top-0 w-[300px] lg:w-[350px] aspect-[3/4] rounded-2xl overflow-hidden border border-white/20 bg-[#09090B] shadow-[0_30px_70px_rgba(0,0,0,0.85)] z-20 group transition-all duration-500 hover:border-white/40 will-change-transform [transform:translateZ(0)]"
               >
                 <Image
                   src={tearSheetTalents[0].image}
                   alt={tearSheetTalents[0].name}
                   fill
-                  priority
+                  loading="lazy"
+                  decoding="async"
                   sizes="400px"
                   className="object-cover transition-transform duration-700 group-hover:scale-105"
                 />
@@ -258,7 +263,7 @@ export default function PartnershipSection() {
                   key={item.id}
                   className="snap-center shrink-0 w-[72vw] max-w-[270px] aspect-[3/4] rounded-2xl overflow-hidden border border-white/15 bg-white/5 relative shadow-xl"
                 >
-                  <Image src={item.image} alt={item.name} fill sizes="270px" className="object-cover" />
+                  <Image src={item.image} alt={item.name} fill loading="lazy" decoding="async" sizes="270px" className="object-cover" />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent" />
                   <div className="absolute bottom-3 left-3 right-3">
                     <p className="font-heading text-sm font-bold text-white">{item.name}</p>

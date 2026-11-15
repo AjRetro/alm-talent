@@ -1,7 +1,7 @@
 // src/components/organisms/HowItWorksSection.tsx
 "use client";
 
-import { useState, useRef } from "react";
+import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import {
   Calendar as CalendarIcon,
@@ -12,7 +12,6 @@ import {
 } from "lucide-react";
 
 export default function HowItWorksSection() {
-  const [hoveredStage, setHoveredStage] = useState<number>(0);
   const sectionRef = useRef<HTMLElement>(null);
 
   const { scrollYProgress } = useScroll({
@@ -63,8 +62,8 @@ export default function HowItWorksSection() {
           {/* Connecting Segment 1 -> 2 */}
           <div className="flex-1 mx-6 h-[2px] bg-[#E4E4E7] relative overflow-hidden rounded-full">
             <motion.div
-              style={{ width: threadWidth1 }}
-              className="h-full bg-[#18181B] origin-left"
+              style={{ width: threadWidth1, transform: "translateZ(0)" }}
+              className="h-full bg-[#18181B] origin-left will-change-transform"
             />
           </div>
 
@@ -77,8 +76,8 @@ export default function HowItWorksSection() {
           {/* Connecting Segment 2 -> 3 */}
           <div className="flex-1 mx-6 h-[2px] bg-[#E4E4E7] relative overflow-hidden rounded-full">
             <motion.div
-              style={{ width: threadWidth2 }}
-              className="h-full bg-[#18181B] origin-left"
+              style={{ width: threadWidth2, transform: "translateZ(0)" }}
+              className="h-full bg-[#18181B] origin-left will-change-transform"
             />
           </div>
 
@@ -94,12 +93,9 @@ export default function HowItWorksSection() {
             ======================================================== */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
           {/* STEP 1 CARD: FILTER BY DATE OR ASK AI CONCIERGE */}
-          <div
-            onMouseEnter={() => setHoveredStage(0)}
-            className="group rounded-2xl bg-[#FFFFFF] border border-[#E4E4E7] p-6 sm:p-8 shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-[0_16px_40px_rgba(24,24,27,0.08)] hover:border-[#18181B]/40 transition-all duration-300 flex flex-col justify-between"
-          >
+          <div className="group rounded-3xl bg-[#FFFFFF] border border-[#E4E4E7] p-8 lg:p-10 shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-[0_16px_40px_rgba(24,24,27,0.08)] hover:border-[#18181B]/40 transition-all duration-300 flex flex-col justify-between">
             <div>
-              <div className="flex items-center justify-between mb-4">
+              <div className="flex items-center justify-between mb-6">
                 <span className="font-heading font-black text-3xl text-[#18181B] tracking-tighter">
                   01
                 </span>
@@ -116,7 +112,7 @@ export default function HowItWorksSection() {
             </div>
 
             {/* Step 01 Miniature UI: Roster Filter Bar + Mini TalentCard */}
-            <div className="pointer-events-none select-none rounded-xl bg-[#FAFAFA] border border-[#E4E4E7] p-3.5 space-y-3 shadow-inner">
+            <div className="pointer-events-none select-none rounded-2xl bg-[#FAFAFA] border border-[#E4E4E7] p-4 space-y-3 shadow-inner">
               {/* Category Filter Pills */}
               <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 text-[8.5px] font-bold">
                 <span className="px-2.5 py-1 rounded-full bg-[#18181B] text-white shrink-0 shadow-sm">
@@ -134,7 +130,7 @@ export default function HowItWorksSection() {
               </div>
 
               {/* Date Availability Picker Pill */}
-              <div className="p-2 rounded-xl bg-[#FFFFFF] border border-[#E4E4E7] flex items-center justify-between text-[9px] shadow-sm font-sans">
+              <div className="p-2.5 rounded-xl bg-[#FFFFFF] border border-[#E4E4E7] flex items-center justify-between text-[9px] shadow-sm font-sans">
                 <div className="flex items-center gap-1.5 text-[#18181B] font-bold">
                   <CalendarIcon className="w-3.5 h-3.5 text-[#18181B]" strokeWidth={1.75} />
                   <span>Check Availability: May 8, 2027</span>
@@ -166,12 +162,9 @@ export default function HowItWorksSection() {
           </div>
 
           {/* STEP 2 CARD: REVIEW DETAILS & LOCK IN YOUR DATE */}
-          <div
-            onMouseEnter={() => setHoveredStage(1)}
-            className="group rounded-2xl bg-[#FFFFFF] border border-[#E4E4E7] p-6 sm:p-8 shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-[0_16px_40px_rgba(24,24,27,0.08)] hover:border-[#18181B]/40 transition-all duration-300 flex flex-col justify-between"
-          >
+          <div className="group rounded-3xl bg-[#FFFFFF] border border-[#E4E4E7] p-8 lg:p-10 shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-[0_16px_40px_rgba(24,24,27,0.08)] hover:border-[#18181B]/40 transition-all duration-300 flex flex-col justify-between">
             <div>
-              <div className="flex items-center justify-between mb-4">
+              <div className="flex items-center justify-between mb-6">
                 <span className="font-heading font-black text-3xl text-[#18181B] tracking-tighter">
                   02
                 </span>
@@ -188,7 +181,7 @@ export default function HowItWorksSection() {
             </div>
 
             {/* Step 02 Miniature UI: BookingIntakeCard / Reservation Pass */}
-            <div className="pointer-events-none select-none rounded-xl bg-[#FAFAFA] border border-[#E4E4E7] p-3.5 space-y-2.5 shadow-inner">
+            <div className="pointer-events-none select-none rounded-2xl bg-[#FAFAFA] border border-[#E4E4E7] p-4 space-y-2.5 shadow-inner">
               <div className="flex items-center justify-between pb-1.5 border-b border-[#E4E4E7] text-[8.5px] font-heading font-black uppercase tracking-wider text-[#18181B]">
                 <span className="flex items-center gap-1">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
@@ -237,12 +230,9 @@ export default function HowItWorksSection() {
           </div>
 
           {/* STEP 3 CARD: INSTANT CONFIRMATION & CLIENT PORTAL TRACKING */}
-          <div
-            onMouseEnter={() => setHoveredStage(2)}
-            className="group rounded-2xl bg-[#FFFFFF] border border-[#E4E4E7] p-6 sm:p-8 shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-[0_16px_40px_rgba(24,24,27,0.08)] hover:border-[#18181B]/40 transition-all duration-300 flex flex-col justify-between"
-          >
+          <div className="group rounded-3xl bg-[#FFFFFF] border border-[#E4E4E7] p-8 lg:p-10 shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-[0_16px_40px_rgba(24,24,27,0.08)] hover:border-[#18181B]/40 transition-all duration-300 flex flex-col justify-between">
             <div>
-              <div className="flex items-center justify-between mb-4">
+              <div className="flex items-center justify-between mb-6">
                 <span className="font-heading font-black text-3xl text-[#18181B] tracking-tighter">
                   03
                 </span>
@@ -259,7 +249,7 @@ export default function HowItWorksSection() {
             </div>
 
             {/* Step 03 Miniature UI: Booking Confirmation Receipt & Live Status */}
-            <div className="pointer-events-none select-none rounded-xl bg-[#FAFAFA] border border-[#E4E4E7] p-3.5 space-y-3 shadow-inner">
+            <div className="pointer-events-none select-none rounded-2xl bg-[#FAFAFA] border border-[#E4E4E7] p-4 space-y-3 shadow-inner">
               <div className="flex items-center justify-between pb-1.5 border-b border-[#E4E4E7] text-[9px] font-sans font-bold text-[#18181B]">
                 <span>Booking Ref #ALM-2027-084</span>
                 <span className="text-[8px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
@@ -268,7 +258,7 @@ export default function HowItWorksSection() {
               </div>
 
               {/* Event & Talent Detail Box */}
-              <div className="p-2 rounded-lg bg-[#FFFFFF] border border-[#E4E4E7] text-[8.5px] font-sans space-y-1">
+              <div className="p-2.5 rounded-xl bg-[#FFFFFF] border border-[#E4E4E7] text-[8.5px] font-sans space-y-1">
                 <div className="flex items-center justify-between">
                   <span className="font-bold text-[#18181B]">Birthday Celebration</span>
                   <span className="text-[#52525B] font-semibold">Marcus Reyes (Host)</span>
@@ -281,21 +271,21 @@ export default function HowItWorksSection() {
 
               {/* Connected Milestone Timeline */}
               <div className="space-y-1.5 text-[8px] font-sans">
-                <div className="flex items-center justify-between p-1.5 rounded-lg bg-[#FFFFFF] border border-[#E4E4E7]">
+                <div className="flex items-center justify-between p-2 rounded-xl bg-[#FFFFFF] border border-[#E4E4E7]">
                   <span className="flex items-center gap-1.5 font-medium text-[#18181B]">
                     <CheckCircle2 className="w-3 h-3 text-emerald-500" strokeWidth={1.75} />
                     Reservation Confirmed
                   </span>
                   <span className="text-[#71717A]">Ref #ALM-2027-084</span>
                 </div>
-                <div className="flex items-center justify-between p-1.5 rounded-lg bg-[#FFFFFF] border border-[#E4E4E7]">
+                <div className="flex items-center justify-between p-2 rounded-xl bg-[#FFFFFF] border border-[#E4E4E7]">
                   <span className="flex items-center gap-1.5 font-medium text-[#18181B]">
                     <CheckCircle2 className="w-3 h-3 text-emerald-500" strokeWidth={1.75} />
                     Call-Time Scheduled
                   </span>
                   <span className="text-emerald-600 font-bold">18:00 Confirmed</span>
                 </div>
-                <div className="flex items-center justify-between p-1.5 rounded-lg bg-[#FFFFFF] border border-[#E4E4E7]">
+                <div className="flex items-center justify-between p-2 rounded-xl bg-[#FFFFFF] border border-[#E4E4E7]">
                   <span className="flex items-center gap-1.5 font-medium text-[#18181B]">
                     <CheckCircle2 className="w-3 h-3 text-emerald-500" strokeWidth={1.75} />
                     Concierge Support Active
@@ -305,7 +295,7 @@ export default function HowItWorksSection() {
               </div>
 
               {/* Review & Client Portal Direct Strip */}
-              <div className="p-2 rounded-lg bg-[#FFFFFF] border border-[#E4E4E7] text-[8.5px] font-sans flex items-center justify-between">
+              <div className="p-2 rounded-xl bg-[#FFFFFF] border border-[#E4E4E7] text-[8.5px] font-sans flex items-center justify-between">
                 <span className="font-bold text-[#18181B]">Live Status in Dashboard</span>
                 <span className="text-emerald-600 font-bold">Open Client Portal ↗</span>
               </div>
