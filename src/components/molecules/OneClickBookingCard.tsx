@@ -231,7 +231,7 @@ export function OneClickBookingCard({
               </span>
               <span className="text-[10px] text-[#A1A1AA]">·</span>
               <span className="inline-flex items-center gap-0.5 text-[10px] font-bold text-[#18181B] dark:text-[#FFFFFF]">
-                <Star size={9} className="text-[#D4AF37] fill-[#D4AF37]" strokeWidth={1.75} />
+                <Star size={9} className="text-[#18181B] dark:text-[#FFFFFF] fill-current" strokeWidth={1.75} />
                 {(data.rating || 4.9).toFixed(1)}
               </span>
             </div>
@@ -378,16 +378,16 @@ export function OneClickBookingCard({
         type="button"
         onClick={handleOneClickConfirm}
         disabled={isSubmitting}
-        className="w-full py-3.5 px-4 rounded-2xl bg-[#18181B] text-white border border-[#D4AF37]/60 hover:border-[#D4AF37] font-heading font-black text-xs uppercase tracking-widest shadow-[0_10px_25px_-5px_rgba(24,24,27,0.4),0_0_15px_rgba(212,175,55,0.15)] hover:scale-[1.01] active:scale-[0.98] transition-all flex items-center justify-center gap-2 disabled:opacity-50 group"
+        className="w-full py-3.5 px-4 rounded-2xl bg-[#18181B] text-white border border-[#27272A] hover:bg-[#27272A] font-heading font-black text-xs uppercase tracking-widest shadow-[0_12px_28px_-6px_rgba(24,24,27,0.3)] hover:scale-[1.01] active:scale-[0.98] transition-all flex items-center justify-center gap-2 disabled:opacity-50 group"
       >
         {isSubmitting ? (
           <>
-            <Loader2 size={14} className="animate-spin text-[#D4AF37]" strokeWidth={1.75} />
+            <Loader2 size={14} className="animate-spin text-white" strokeWidth={1.75} />
             <span>Locking Reservation...</span>
           </>
         ) : (
           <>
-            <Zap size={14} className="fill-[#D4AF37] text-[#D4AF37] group-hover:scale-110 transition-transform" strokeWidth={1.75} />
+            <Zap size={14} className="fill-white text-white group-hover:scale-110 transition-transform" strokeWidth={1.75} />
             <span>Confirm & Book {data.talentName.split(" ")[0]} Now →</span>
           </>
         )}

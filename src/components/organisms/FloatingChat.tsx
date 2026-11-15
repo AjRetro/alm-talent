@@ -1571,7 +1571,7 @@ export default function FloatingChat() {
                       disabled={isLoading}
                       className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl border border-[#E4E4E7]/60 dark:border-[#27272A] bg-[#F4F4F5]/80 dark:bg-[#18181B] px-3 py-1.5 text-[9px] font-bold text-[#18181B] dark:text-[#A1A1AA] hover:bg-[#F4F4F5] dark:hover:bg-[#27272A] hover:border-[#18181B]/30 transition-all active:scale-[0.97] disabled:opacity-50"
                     >
-                      <Sparkles className="w-2.5 h-2.5 text-[#D4AF37] shrink-0" strokeWidth={1.75} />
+                      <Sparkles className="w-2.5 h-2.5 text-[#18181B] dark:text-[#FAFAFA] shrink-0" strokeWidth={1.75} />
                       <span>{q}</span>
                     </button>
                   ))}
@@ -1599,10 +1599,10 @@ export default function FloatingChat() {
                     <button
                       type="submit"
                       disabled={isLoading}
-                      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#18181B] text-white border border-[#D4AF37]/60 hover:border-[#D4AF37] hover:scale-105 active:scale-95 transition-all shadow-[0_4px_12px_rgba(24,24,27,0.2)] disabled:opacity-50"
+                      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#18181B] text-white border border-[#27272A] hover:bg-[#27272A] hover:scale-105 active:scale-95 transition-all shadow-[0_4px_12px_rgba(24,24,27,0.2)] disabled:opacity-50"
                       aria-label="Send message"
                     >
-                      <Send size={15} className="ml-0.5 text-[#D4AF37]" strokeWidth={1.75} />
+                      <Send size={15} className="ml-0.5 text-white" strokeWidth={1.75} />
                     </button>
                   </motion.form>
                 </div>

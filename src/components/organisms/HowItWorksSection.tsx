@@ -13,6 +13,10 @@ import {
   Sparkles,
   Clock,
   Layers,
+  Zap,
+  ArrowRight,
+  MapPin,
+  Check,
 } from "lucide-react";
 
 export default function HowItWorksSection() {
@@ -24,390 +28,290 @@ export default function HowItWorksSection() {
     offset: ["start end", "end start"],
   });
 
-  // Independent sequential thread sweeps:
-  // Segment 1 sweeps from 01. Curate to 02. Instant
   const threadWidth1 = useTransform(scrollYProgress, [0.2, 0.45], ["0%", "100%"]);
-  // Segment 2 sweeps from 02. Instant to 03. Flawless
   const threadWidth2 = useTransform(scrollYProgress, [0.45, 0.7], ["0%", "100%"]);
-
-  const stages = [
-    {
-      id: "stage-1",
-      stepNumber: "01",
-      shortLabel: "01. Curate",
-      title: "Curate & Availability",
-      description:
-        "Access our verified roster by category and verified metrics. Filter live dates with instant calendar confirmation—zero agency back-and-forth.",
-      microScene: "calendar",
-      guarantee: "Live Calendar Sync",
-    },
-    {
-      id: "stage-2",
-      stepNumber: "02",
-      shortLabel: "02. Instant",
-      title: "Instant Lock-In & Brief",
-      description:
-        "Draft tailored event briefs or trigger AI Concierge dispatch. Client payments are held securely in escrow and released only upon milestone satisfaction.",
-      microScene: "brief",
-      guarantee: "100% Vault Escrow",
-    },
-    {
-      id: "stage-3",
-      stepNumber: "03",
-      shortLabel: "03. Flawless",
-      title: "Flawless Execution",
-      description:
-        "Talent arrives on schedule with verified attendance protocols. Approve deliverables, release vaulted escrow funds, and log a permanent review.",
-      microScene: "milestone",
-      guarantee: "Apex Quality Verified",
-    },
-  ];
 
   return (
     <section
       ref={sectionRef}
-      className="relative z-20 py-24 lg:py-32 w-full overflow-hidden bg-[#18181B] text-white"
+      className="relative z-20 py-24 lg:py-32 w-full overflow-hidden bg-[#FAFAFA] border-y border-[#E4E4E7] text-[#18181B]"
     >
-      {/* Ambient Lighting Depth */}
-      <div className="hidden md:block pointer-events-none">
-        <div className="absolute top-0 right-1/4 w-[600px] h-[600px] bg-white/[0.03] rounded-full blur-[140px] -translate-y-1/2" />
-        <div className="absolute bottom-0 left-1/4 w-[600px] h-[600px] bg-white/[0.02] rounded-full blur-[140px] translate-y-1/2" />
-      </div>
-
       <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
         {/* ========================================================
             HEADER: ARCHITECTURAL EYEBROW & SECTION HEADLINE
             ======================================================== */}
-        <div className="mb-14 sm:mb-18 md:text-center max-w-2xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-white/10 bg-white/5 backdrop-blur-md mb-4 shadow-sm">
-            <Layers className="w-4 h-4 text-[#FFFFFF]" strokeWidth={1.75} />
-            <span className="text-[10px] font-sans font-semibold uppercase tracking-widest text-[#E4E4E7]">
+        <div className="mb-14 sm:mb-18 text-center max-w-2xl mx-auto">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#E4E4E7] bg-[#FFFFFF] shadow-sm mb-4">
+            <Layers className="w-3.5 h-3.5 text-[#18181B]" strokeWidth={1.75} />
+            <span className="text-[10px] font-sans font-semibold uppercase tracking-widest text-[#52525B]">
               The Booking Process
             </span>
           </div>
-          <h2 className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl tracking-tight text-[#FFFFFF] leading-tight">
+          <h2 className="font-heading font-black text-3xl sm:text-4xl lg:text-5xl tracking-tight text-[#18181B] leading-tight">
             How It{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFFFFF] via-[#F4F4F5] to-[#A1A1AA]">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#18181B] via-[#52525B] to-[#9CA3AF]">
               Works.
             </span>
           </h2>
-          <p className="text-[#E4E4E7] font-sans text-sm sm:text-base mt-3 leading-relaxed">
-            An architectural three-stage operational storyboard—from real-time calendar discovery to escrow-guaranteed production.
+          <p className="text-[#52525B] font-sans text-sm sm:text-base mt-3 leading-relaxed">
+            Three streamlined steps to book world-class talent with real-time availability and escrow protection.
           </p>
         </div>
 
         {/* ========================================================
             DESKTOP CONNECTING PROGRESS THREAD (>= 1024px)
-            FOOLPROOF SEGMENTED ARCHITECTURE:
-            Line segments sit strictly BETWEEN the badges in flex flow.
-            Physical spacing (mx-4 to mx-6) guarantees lines CANNOT EVER
-            overlap or cover the text of 01. Curate, 02. Instant, or 03. Flawless.
             ======================================================== */}
         <div className="hidden lg:flex items-center justify-between max-w-5xl mx-auto mb-14 px-4 relative select-none">
           {/* Step 1 Pill */}
-          <div className="shrink-0 flex items-center gap-2.5 px-6 py-2.5 rounded-full bg-[#27272A] border border-white/20 text-[11px] font-heading font-bold tracking-widest uppercase text-white shadow-xl">
+          <div className="shrink-0 flex items-center gap-2.5 px-6 py-2.5 rounded-full bg-[#18181B] text-white border border-[#27272A] text-[11px] font-heading font-bold tracking-widest uppercase shadow-md">
             <span className="w-2 h-2 rounded-full bg-white animate-pulse" />
-            <span>01. Curate</span>
+            <span>01. Curate & Filter</span>
           </div>
 
           {/* Connecting Segment 1 -> 2 */}
-          <div className="flex-1 mx-6 h-[2px] bg-white/10 relative overflow-hidden rounded-full">
+          <div className="flex-1 mx-6 h-[2px] bg-[#E4E4E7] relative overflow-hidden rounded-full">
             <motion.div
               style={{ width: threadWidth1 }}
-              className="h-full bg-gradient-to-r from-white via-white to-white/90 shadow-[0_0_8px_rgba(255,255,255,0.8)] origin-left"
+              className="h-full bg-[#18181B] origin-left"
             />
           </div>
 
           {/* Step 2 Pill */}
-          <div className="shrink-0 flex items-center gap-2.5 px-6 py-2.5 rounded-full bg-[#27272A] border border-white/20 text-[11px] font-heading font-bold tracking-widest uppercase text-white shadow-xl">
+          <div className="shrink-0 flex items-center gap-2.5 px-6 py-2.5 rounded-full bg-[#18181B] text-white border border-[#27272A] text-[11px] font-heading font-bold tracking-widest uppercase shadow-md">
             <span className="w-2 h-2 rounded-full bg-white animate-pulse" />
-            <span>02. Instant</span>
+            <span>02. 1-Click Lock-In</span>
           </div>
 
           {/* Connecting Segment 2 -> 3 */}
-          <div className="flex-1 mx-6 h-[2px] bg-white/10 relative overflow-hidden rounded-full">
+          <div className="flex-1 mx-6 h-[2px] bg-[#E4E4E7] relative overflow-hidden rounded-full">
             <motion.div
               style={{ width: threadWidth2 }}
-              className="h-full bg-gradient-to-r from-white via-white to-white/90 shadow-[0_0_8px_rgba(255,255,255,0.8)] origin-left"
+              className="h-full bg-[#18181B] origin-left"
             />
           </div>
 
           {/* Step 3 Pill */}
-          <div className="shrink-0 flex items-center gap-2.5 px-6 py-2.5 rounded-full bg-[#27272A] border border-white/20 text-[11px] font-heading font-bold tracking-widest uppercase text-white shadow-xl">
+          <div className="shrink-0 flex items-center gap-2.5 px-6 py-2.5 rounded-full bg-[#18181B] text-white border border-[#27272A] text-[11px] font-heading font-bold tracking-widest uppercase shadow-md">
             <span className="w-2 h-2 rounded-full bg-white animate-pulse" />
-            <span>03. Flawless</span>
+            <span>03. Performance & Escrow</span>
           </div>
         </div>
 
         {/* ========================================================
-            THE 3-STAGE KINETIC PROCESS STORYBOARD (3 Columns)
+            THE 3-STAGE CLIENT PORTAL PROCESS CARDS
             ======================================================== */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
-          {stages.map((stage, idx) => {
-            const isHovered = hoveredStage === idx;
+          {/* STEP 1 CARD: FILTER BY DATE OR ASK AI CONCIERGE */}
+          <div
+            onMouseEnter={() => setHoveredStage(0)}
+            className="group rounded-2xl bg-[#FFFFFF] border border-[#E4E4E7] p-6 sm:p-8 shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-[0_16px_40px_rgba(24,24,27,0.08)] hover:border-[#18181B]/40 transition-all duration-300 flex flex-col justify-between"
+          >
+            <div>
+              <div className="flex items-center justify-between mb-4">
+                <span className="font-heading font-black text-3xl text-[#18181B] tracking-tighter">
+                  01
+                </span>
+                <span className="text-[10px] font-sans font-bold uppercase tracking-wider text-[#52525B] bg-[#F4F4F5] border border-[#E4E4E7] px-3 py-1 rounded-full shadow-sm">
+                  Live Calendar Sync
+                </span>
+              </div>
+              <h3 className="font-heading font-bold text-xl text-[#18181B] mb-2 tracking-tight">
+                Filter by Date or Ask the AI Concierge
+              </h3>
+              <p className="text-xs sm:text-sm font-sans text-[#52525B] leading-relaxed mb-6">
+                Browse curated disciplines or ask the concierge. Filter verified talents by non-past date availability to eliminate calendar conflicts.
+              </p>
+            </div>
 
-            return (
-              <div
-                key={stage.id}
-                onMouseEnter={() => setHoveredStage(idx)}
-                className={`group relative rounded-3xl p-6 sm:p-8 border transition-all duration-500 flex flex-col justify-between overflow-hidden cursor-default select-none ${
-                  isHovered
-                    ? "bg-[#09090B] border-white/30 shadow-[0_20px_50px_rgba(0,0,0,0.8)] -translate-y-1.5"
-                    : "bg-[#09090B]/60 border-white/10 hover:border-white/20"
-                }`}
-              >
-                {/* Subtle Top Indicator Seam */}
-                <div
-                  className={`absolute top-0 left-8 right-8 h-[2px] transition-all duration-500 z-0 ${
-                    isHovered
-                      ? "bg-gradient-to-r from-transparent via-white to-transparent opacity-100"
-                      : "opacity-0"
-                  }`}
-                />
+            {/* Step 01 Miniature UI: Roster Filter Bar + Mini TalentCard */}
+            <div className="pointer-events-none select-none rounded-xl bg-[#FAFAFA] border border-[#E4E4E7] p-3.5 space-y-3 shadow-inner">
+              {/* Category Filter Pills */}
+              <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 text-[8.5px] font-bold">
+                <span className="px-2.5 py-1 rounded-full bg-[#18181B] text-white shrink-0 shadow-sm">
+                  All
+                </span>
+                <span className="px-2 py-1 rounded-full bg-[#FFFFFF] border border-[#E4E4E7] text-[#52525B] shrink-0">
+                  Hosts
+                </span>
+                <span className="px-2 py-1 rounded-full bg-[#FFFFFF] border border-[#E4E4E7] text-[#52525B] shrink-0">
+                  Singers
+                </span>
+                <span className="px-2 py-1 rounded-full bg-[#FFFFFF] border border-[#E4E4E7] text-[#52525B] shrink-0">
+                  Dancers
+                </span>
+              </div>
 
-                {/* Stage Header */}
-                <div className="relative z-10">
-                  <div className="flex items-center justify-between mb-3">
-                    <span className="font-heading font-black text-3xl text-white tracking-tighter">
-                      {stage.stepNumber}
-                    </span>
-                    <span className="text-[10px] font-sans font-bold uppercase tracking-wider text-[#D4AF37] bg-white/5 border border-white/10 px-3 py-1 rounded-full shadow-sm">
-                      {stage.guarantee}
+              {/* Date Availability Picker Pill */}
+              <div className="p-2 rounded-xl bg-[#FFFFFF] border border-[#E4E4E7] flex items-center justify-between text-[9px] shadow-sm font-sans">
+                <div className="flex items-center gap-1.5 text-[#18181B] font-bold">
+                  <CalendarIcon className="w-3.5 h-3.5 text-[#18181B]" strokeWidth={1.75} />
+                  <span>Check Availability: May 8, 2027</span>
+                </div>
+                <span className="w-2 h-2 rounded-full bg-emerald-500" />
+              </div>
+
+              {/* Mini TalentCard Preview */}
+              <div className="p-3 rounded-xl bg-[#FFFFFF] border border-[#E4E4E7] shadow-sm flex items-center justify-between gap-3">
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <div className="w-9 h-9 rounded-full bg-[#18181B] text-white flex items-center justify-center font-heading font-black text-xs shrink-0 shadow-sm">
+                    IS
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-xs font-heading font-bold text-[#18181B] truncate">Isabella Santos</p>
+                    <p className="text-[9px] text-[#71717A] truncate">Singer / Vocalist</p>
+                    <span className="inline-flex items-center gap-1 text-[8px] font-bold text-emerald-600 bg-emerald-50 px-1.5 py-0.2 rounded mt-0.5 border border-emerald-200">
+                      <ShieldCheck className="w-2.5 h-2.5" strokeWidth={1.75} /> Verified
                     </span>
                   </div>
-
-                  <h3 className="font-heading font-bold text-xl sm:text-2xl text-white mb-2 tracking-tight">
-                    {stage.title}
-                  </h3>
                 </div>
-
-                {/* ====================================================
-                    ANIMATED ARCHITECTURAL UI MICRO-SCENE
-                    Pure JSX + Framer Motion (NO RANDOM TALENT PHOTOS)
-                    ==================================================== */}
-                <div className="relative z-10 w-full my-6 p-4 rounded-2xl bg-white/[0.03] border border-white/10 shadow-inner overflow-hidden min-h-[220px] flex flex-col justify-center">
-                  {/* STAGE 01 MICRO-SCENE: Interactive Calendar & Availability Snapping */}
-                  {stage.microScene === "calendar" && (
-                    <div className="space-y-3">
-                      {/* Discipline Filter Chips */}
-                      <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
-                        <span className="px-2 py-0.5 rounded-md bg-white text-[#18181B] text-[8px] font-bold uppercase tracking-wider shrink-0 shadow-sm">
-                          Runway
-                        </span>
-                        <span className="px-2 py-0.5 rounded-md bg-white/10 text-white/70 text-[8px] font-medium uppercase tracking-wider shrink-0">
-                          MC Host
-                        </span>
-                        <span className="px-2 py-0.5 rounded-md bg-white/10 text-white/70 text-[8px] font-medium uppercase tracking-wider shrink-0">
-                          Keynote
-                        </span>
-                      </div>
-
-                      {/* Mini Calendar Grid Viewport */}
-                      <div className="p-3 rounded-xl bg-black/60 border border-white/10">
-                        <div className="flex items-center justify-between text-[8px] font-bold uppercase tracking-wider text-[#A1A1AA] mb-2 pb-1.5 border-b border-white/10">
-                          <span className="flex items-center gap-1 text-white">
-                            <CalendarIcon className="w-2.5 h-2.5 text-white" />
-                            October 2026
-                          </span>
-                          <span className="text-[7px] text-[#A1A1AA]">GMT+8 Live</span>
-                        </div>
-
-                        {/* Calendar Day Grid */}
-                        <div className="grid grid-cols-7 gap-1 text-center text-[8px]">
-                          {["M", "T", "W", "T", "F", "S", "S"].map((d, i) => (
-                            <span key={i} className="text-[#71717A] text-[7px] font-bold">
-                              {d}
-                            </span>
-                          ))}
-                          {[20, 21, 22, 23].map((day) => (
-                            <span
-                              key={day}
-                              className="py-1 rounded bg-white/5 text-white/40 text-[8px]"
-                            >
-                              {day}
-                            </span>
-                          ))}
-                          {/* Active Snapped Date */}
-                          <motion.span
-                            animate={
-                              isHovered
-                                ? {
-                                    scale: [1, 1.15, 1],
-                                    backgroundColor: ["#27272A", "#FFFFFF", "#FFFFFF"],
-                                    color: ["#FFFFFF", "#18181B", "#18181B"],
-                                  }
-                                : {}
-                            }
-                            transition={{ duration: 0.6 }}
-                            className="py-1 rounded bg-white text-[#18181B] font-bold text-[8px] shadow-sm ring-1 ring-white"
-                          >
-                            24
-                          </motion.span>
-                          {[25, 26].map((day) => (
-                            <span
-                              key={day}
-                              className="py-1 rounded bg-white/5 text-white/40 text-[8px]"
-                            >
-                              {day}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-
-                      {/* Verification Status Pill */}
-                      <motion.div
-                        animate={isHovered ? { opacity: [0.7, 1], y: [2, 0] } : {}}
-                        className="flex items-center justify-between px-3 py-1.5 rounded-lg bg-black/50 border border-white/15 text-[8px]"
-                      >
-                        <span className="font-bold text-white flex items-center gap-1.5">
-                          <Clock className="w-2.5 h-2.5 text-white" />
-                          Oct 24 • Evening Gala
-                        </span>
-                        <span className="font-bold uppercase tracking-wider text-[#FAFAFA] flex items-center gap-1 bg-white/10 px-1.5 py-0.5 rounded">
-                          <CheckCircle2 className="w-2.5 h-2.5 text-white" /> Available ✓
-                        </span>
-                      </motion.div>
-                    </div>
-                  )}
-
-                  {/* STAGE 02 MICRO-SCENE: Kinetic Booking Brief & Escrow Vault Card */}
-                  {stage.microScene === "brief" && (
-                    <div className="space-y-3">
-                      {/* Booking Brief Metadata */}
-                      <div className="p-3 rounded-xl bg-black/60 border border-white/10">
-                        <div className="flex items-center justify-between text-[8px] font-bold uppercase tracking-wider text-[#A1A1AA] mb-2 pb-1.5 border-b border-white/10">
-                          <span className="flex items-center gap-1 text-white">
-                            <FileText className="w-2.5 h-2.5 text-white" />
-                            Booking Brief #042
-                          </span>
-                          <span className="text-[7px] text-[#A1A1AA]">Smart Escrow</span>
-                        </div>
-
-                        <div className="space-y-1.5 text-[8px]">
-                          <div className="flex justify-between text-[#E4E4E7]">
-                            <span>Talent Assignment:</span>
-                            <span className="font-bold text-white">2 Runway Talents</span>
-                          </div>
-                          <div className="flex justify-between text-[#E4E4E7]">
-                            <span>Milestone Vault:</span>
-                            <span className="font-bold text-white">₱150,000 Verified</span>
-                          </div>
-                          <div className="flex justify-between text-[#E4E4E7]">
-                            <span>Contract State:</span>
-                            <span className="font-bold text-[#FAFAFA] uppercase">Stipulated</span>
-                          </div>
-                        </div>
-
-                        {/* Signature Seal Sweep */}
-                        <div className="mt-2.5 pt-2 border-t border-white/10 flex items-center justify-between text-[7px] text-[#A1A1AA]">
-                          <span>Digital Multi-Sig</span>
-                          <motion.span
-                            animate={isHovered ? { opacity: [0.5, 1], scale: [0.95, 1] } : {}}
-                            className="font-sans text-white/80 font-semibold tracking-wider"
-                          >
-                            HASH: 9A82•••41E
-                          </motion.span>
-                        </div>
-                      </div>
-
-                      {/* Escrow Lock Status Bar */}
-                      <motion.div
-                        animate={isHovered ? { scale: [1, 1.02, 1] } : {}}
-                        className="flex items-center justify-between px-3 py-2 rounded-lg bg-black/60 border border-white/20 text-[8px] shadow-sm"
-                      >
-                        <div className="flex items-center gap-1.5 text-white font-bold">
-                          <Lock className="w-3 h-3 text-white" />
-                          <span>VAULT LOCKED</span>
-                        </div>
-                        <span className="px-2 py-0.5 rounded-full bg-white text-[#18181B] text-[7px] font-bold uppercase tracking-wider">
-                          100% Protected
-                        </span>
-                      </motion.div>
-                    </div>
-                  )}
-
-                  {/* STAGE 03 MICRO-SCENE: Live Production Timeline & Deliverable Stamp */}
-                  {stage.microScene === "milestone" && (
-                    <div className="space-y-3">
-                      {/* Milestone Execution Nodes */}
-                      <div className="p-3 rounded-xl bg-black/60 border border-white/10">
-                        <div className="flex items-center justify-between text-[8px] font-bold uppercase tracking-wider text-[#A1A1AA] mb-2.5 pb-1.5 border-b border-white/10">
-                          <span className="flex items-center gap-1 text-white">
-                            <ShieldCheck className="w-2.5 h-2.5 text-white" />
-                            Production Tracker
-                          </span>
-                          <span className="text-[7px] text-[#A1A1AA]">Live Verification</span>
-                        </div>
-
-                        {/* 3-Step Milestone Progression */}
-                        <div className="space-y-2">
-                          <div className="flex items-center justify-between text-[8px]">
-                            <span className="text-white font-medium flex items-center gap-1">
-                              <span className="w-1.5 h-1.5 rounded-full bg-white" />
-                              Rehearsal Call
-                            </span>
-                            <span className="text-white/60 text-[7px]">Completed</span>
-                          </div>
-                          <div className="flex items-center justify-between text-[8px]">
-                            <span className="text-white font-medium flex items-center gap-1">
-                              <span className="w-1.5 h-1.5 rounded-full bg-white" />
-                              Live Gala Delivery
-                            </span>
-                            <span className="text-white/60 text-[7px]">Verified</span>
-                          </div>
-                          <div className="flex items-center justify-between text-[8px]">
-                            <span className="text-white font-bold flex items-center gap-1">
-                              <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
-                              Deliverable Sign-Off
-                            </span>
-                            <span className="text-white font-bold text-[7px]">100%</span>
-                          </div>
-                        </div>
-
-                        {/* Progress Bar Fill */}
-                        <div className="w-full h-1 bg-white/15 rounded-full overflow-hidden mt-3">
-                          <motion.div
-                            initial={{ width: "35%" }}
-                            animate={isHovered ? { width: "100%" } : { width: "100%" }}
-                            transition={{ duration: 0.8, ease: "easeOut" }}
-                            className="h-full bg-white rounded-full shadow-[0_0_6px_rgba(255,255,255,0.8)]"
-                          />
-                        </div>
-                      </div>
-
-                      {/* Verified Rating & Funds Released Stamp */}
-                      <div className="flex items-center justify-between px-3 py-1.5 rounded-lg bg-black/60 border border-white/15 text-[8px]">
-                        <div className="flex items-center gap-1 text-white font-bold">
-                          {[1, 2, 3, 4, 5].map((s) => (
-                            <Star key={s} className="w-2 h-2 text-white fill-white" />
-                          ))}
-                          <span className="ml-1 text-[7px]">5.0 Verified</span>
-                        </div>
-                        <span className="font-bold uppercase tracking-wider text-white text-[7px] flex items-center gap-1 bg-white/10 px-1.5 py-0.5 rounded">
-                          <Sparkles className="w-2 h-2 text-white" /> Funds Released
-                        </span>
-                      </div>
-                    </div>
-                  )}
-                </div>
-
-                {/* Narrative Details & Guarantee Footer */}
-                <div className="relative z-10">
-                  <p className="text-xs font-sans font-normal text-[#E4E4E7] leading-relaxed mb-6">
-                    {stage.description}
-                  </p>
-
-                  <div className="pt-4 border-t border-white/10 flex items-center justify-between text-[10px] font-sans text-[#E4E4E7] uppercase tracking-wider">
-                    <span className="flex items-center gap-1.5 text-white font-bold">
-                      <ShieldCheck className="w-3.5 h-3.5 text-[#D4AF37]" strokeWidth={1.75} />
-                      Verified Milestone
-                    </span>
-                    <span className="text-white/60 font-mono">Stage {stage.stepNumber} / 03</span>
-                  </div>
+                <div className="text-right shrink-0">
+                  <span className="text-[8px] text-[#71717A] block">Starting at</span>
+                  <span className="text-xs font-heading font-black text-[#18181B]">₱15,000</span>
+                  <span className="text-[8px] text-[#18181B] font-bold block">★ 5.0 (26 events)</span>
                 </div>
               </div>
-            );
-          })}
+            </div>
+          </div>
+
+          {/* STEP 2 CARD: INSTANT 1-CLICK RESERVATION LOCK */}
+          <div
+            onMouseEnter={() => setHoveredStage(1)}
+            className="group rounded-2xl bg-[#FFFFFF] border border-[#E4E4E7] p-6 sm:p-8 shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-[0_16px_40px_rgba(24,24,27,0.08)] hover:border-[#18181B]/40 transition-all duration-300 flex flex-col justify-between"
+          >
+            <div>
+              <div className="flex items-center justify-between mb-4">
+                <span className="font-heading font-black text-3xl text-[#18181B] tracking-tighter">
+                  02
+                </span>
+                <span className="text-[10px] font-sans font-bold uppercase tracking-wider text-[#52525B] bg-[#F4F4F5] border border-[#E4E4E7] px-3 py-1 rounded-full shadow-sm">
+                  100% Vault Escrow
+                </span>
+              </div>
+              <h3 className="font-heading font-bold text-xl text-[#18181B] mb-2 tracking-tight">
+                Instant 1-Click Reservation Lock
+              </h3>
+              <p className="text-xs sm:text-sm font-sans text-[#52525B] leading-relaxed mb-6">
+                Lock in your selected talent with one click. Event date, call time, and location are drafted into our verified reservation pass.
+              </p>
+            </div>
+
+            {/* Step 02 Miniature UI: BookingIntakeCard / Reservation Pass */}
+            <div className="pointer-events-none select-none rounded-xl bg-[#FAFAFA] border border-[#E4E4E7] p-3.5 space-y-2.5 shadow-inner">
+              <div className="flex items-center justify-between pb-1.5 border-b border-[#E4E4E7] text-[8.5px] font-heading font-black uppercase tracking-wider text-[#18181B]">
+                <span className="flex items-center gap-1">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                  RESERVATION PASS LOCKED
+                </span>
+                <span className="text-[8px] text-[#52525B] font-bold">1-Click Fast Pass</span>
+              </div>
+
+              {/* Talent Row */}
+              <div className="p-2 rounded-lg bg-[#FFFFFF] border border-[#E4E4E7] flex items-center justify-between text-xs">
+                <div>
+                  <p className="font-bold text-[#18181B] text-[11px]">Marcus Reyes</p>
+                  <p className="text-[8.5px] text-[#71717A]">Host / Emcee • ★ 4.9</p>
+                </div>
+                <span className="text-[8px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
+                  Locked
+                </span>
+              </div>
+
+              {/* Event Details Grid */}
+              <div className="grid grid-cols-2 gap-1.5 text-[8px] font-sans">
+                <div className="p-1.5 rounded-lg bg-[#FFFFFF] border border-[#E4E4E7]">
+                  <span className="text-[#71717A] block">Event Type</span>
+                  <span className="font-bold text-[#18181B]">Birthday Gala</span>
+                </div>
+                <div className="p-1.5 rounded-lg bg-[#FFFFFF] border border-[#E4E4E7]">
+                  <span className="text-[#71717A] block">Date & Time</span>
+                  <span className="font-bold text-[#18181B]">May 8 • 18:00</span>
+                </div>
+                <div className="p-1.5 rounded-lg bg-[#FFFFFF] border border-[#E4E4E7]">
+                  <span className="text-[#71717A] block">Venue</span>
+                  <span className="font-bold text-[#18181B] truncate">BGC / Metro Manila</span>
+                </div>
+                <div className="p-1.5 rounded-lg bg-[#FFFFFF] border border-[#E4E4E7]">
+                  <span className="text-[#71717A] block">Starting Rate</span>
+                  <span className="font-heading font-black text-[#18181B]">₱15,000</span>
+                </div>
+              </div>
+
+              {/* Solid #18181B Action Button */}
+              <div className="w-full py-2.5 px-3 rounded-xl bg-[#18181B] text-white font-heading font-bold text-[10px] uppercase tracking-wider text-center flex items-center justify-center gap-1.5 shadow-sm">
+                <Zap className="w-3 h-3 fill-white" strokeWidth={1.75} />
+                <span>Confirm & Book Now →</span>
+              </div>
+            </div>
+          </div>
+
+          {/* STEP 3 CARD: VERIFIED PERFORMANCE & COMPLETION */}
+          <div
+            onMouseEnter={() => setHoveredStage(2)}
+            className="group rounded-2xl bg-[#FFFFFF] border border-[#E4E4E7] p-6 sm:p-8 shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-[0_16px_40px_rgba(24,24,27,0.08)] hover:border-[#18181B]/40 transition-all duration-300 flex flex-col justify-between"
+          >
+            <div>
+              <div className="flex items-center justify-between mb-4">
+                <span className="font-heading font-black text-3xl text-[#18181B] tracking-tighter">
+                  03
+                </span>
+                <span className="text-[10px] font-sans font-bold uppercase tracking-wider text-[#52525B] bg-[#F4F4F5] border border-[#E4E4E7] px-3 py-1 rounded-full shadow-sm">
+                  Milestone Verified
+                </span>
+              </div>
+              <h3 className="font-heading font-bold text-xl text-[#18181B] mb-2 tracking-tight">
+                Verified Performance & Completion
+              </h3>
+              <p className="text-xs sm:text-sm font-sans text-[#52525B] leading-relaxed mb-6">
+                Talent arrives on call-time with verified GPS attendance. Escrow releases upon deliverable sign-off and mutual feedback.
+              </p>
+            </div>
+
+            {/* Step 03 Miniature UI: Booking Confirmation Receipt & Live Status */}
+            <div className="pointer-events-none select-none rounded-xl bg-[#FAFAFA] border border-[#E4E4E7] p-3.5 space-y-3 shadow-inner">
+              <div className="flex items-center justify-between pb-1.5 border-b border-[#E4E4E7] text-[9px] font-sans font-bold text-[#18181B]">
+                <span>Booking Ref #ALM-2027-084</span>
+                <span className="text-[8px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
+                  CONFIRMED ✓
+                </span>
+              </div>
+
+              {/* Connected Milestone Timeline */}
+              <div className="space-y-1.5 text-[8px] font-sans">
+                <div className="flex items-center justify-between p-1.5 rounded-lg bg-[#FFFFFF] border border-[#E4E4E7]">
+                  <span className="flex items-center gap-1.5 font-medium text-[#18181B]">
+                    <CheckCircle2 className="w-3 h-3 text-emerald-500" strokeWidth={1.75} />
+                    Booking Confirmed
+                  </span>
+                  <span className="text-[#71717A]">50% Earnest Held</span>
+                </div>
+                <div className="flex items-center justify-between p-1.5 rounded-lg bg-[#FFFFFF] border border-[#E4E4E7]">
+                  <span className="flex items-center gap-1.5 font-medium text-[#18181B]">
+                    <CheckCircle2 className="w-3 h-3 text-emerald-500" strokeWidth={1.75} />
+                    On-Site Execution
+                  </span>
+                  <span className="text-emerald-600 font-bold">18:00 Call-Time Met</span>
+                </div>
+                <div className="flex items-center justify-between p-1.5 rounded-lg bg-[#FFFFFF] border border-[#E4E4E7]">
+                  <span className="flex items-center gap-1.5 font-medium text-[#18181B]">
+                    <CheckCircle2 className="w-3 h-3 text-emerald-500" strokeWidth={1.75} />
+                    Deliverable Verified
+                  </span>
+                  <span className="text-emerald-600 font-bold">Sign-Off Approved</span>
+                </div>
+              </div>
+
+              {/* Review & Escrow Release */}
+              <div className="p-2 rounded-lg bg-[#FFFFFF] border border-[#E4E4E7] text-[8.5px] font-sans space-y-1">
+                <div className="flex items-center justify-between">
+                  <span className="font-bold text-[#18181B]">5.0 ★ Client Rating</span>
+                  <span className="text-emerald-600 font-bold">Escrow Disbursed ✓</span>
+                </div>
+                <p className="text-[#71717A] italic text-[8px]">
+                  &ldquo;Flawless hosting, punctuality, and guest engagement.&rdquo;
+                </p>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>

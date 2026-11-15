@@ -69,26 +69,26 @@ export default function PartnershipSection() {
       <div className="w-full bg-[#18181B] py-4 border-y border-white/10 overflow-hidden flex whitespace-nowrap relative z-20">
         <div className="flex animate-marquee text-[10px] sm:text-xs font-heading font-bold uppercase tracking-[0.2em] text-[#E4E4E7]">
           <span className="mx-6 sm:mx-10">Corporate Sponsors</span>
-          <span className="mx-2 text-[#D4AF37]">✦</span>
+          <span className="mx-2 text-[#71717A]">✦</span>
           <span className="mx-6 sm:mx-10">Media Broadcasters</span>
-          <span className="mx-2 text-[#D4AF37]">✦</span>
+          <span className="mx-2 text-[#71717A]">✦</span>
           <span className="mx-6 sm:mx-10">Luxury Venues</span>
-          <span className="mx-2 text-[#D4AF37]">✦</span>
+          <span className="mx-2 text-[#71717A]">✦</span>
           <span className="mx-6 sm:mx-10">Brand Activations</span>
-          <span className="mx-2 text-[#D4AF37]">✦</span>
+          <span className="mx-2 text-[#71717A]">✦</span>
         </div>
         <div
           className="flex animate-marquee text-[10px] sm:text-xs font-heading font-bold uppercase tracking-[0.2em] text-[#E4E4E7]"
           aria-hidden="true"
         >
           <span className="mx-6 sm:mx-10">Corporate Sponsors</span>
-          <span className="mx-2 text-[#D4AF37]">✦</span>
+          <span className="mx-2 text-[#71717A]">✦</span>
           <span className="mx-6 sm:mx-10">Media Broadcasters</span>
-          <span className="mx-2 text-[#D4AF37]">✦</span>
+          <span className="mx-2 text-[#71717A]">✦</span>
           <span className="mx-6 sm:mx-10">Luxury Venues</span>
-          <span className="mx-2 text-[#D4AF37]">✦</span>
+          <span className="mx-2 text-[#71717A]">✦</span>
           <span className="mx-6 sm:mx-10">Brand Activations</span>
-          <span className="mx-2 text-[#D4AF37]">✦</span>
+          <span className="mx-2 text-[#71717A]">✦</span>
         </div>
       </div>
 

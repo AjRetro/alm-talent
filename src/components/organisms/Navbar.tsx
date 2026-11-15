@@ -180,9 +180,9 @@ export default function Navbar() {
             {isClientLoggedIn && (
               <Link 
                 href="/roster" 
-                className="hidden sm:inline-flex items-center gap-2 px-5 py-2 text-[10px] font-black uppercase tracking-widest rounded-full bg-[#18181B] text-white border border-[#D4AF37]/60 hover:border-[#D4AF37] shadow-[0_4px_16px_rgba(24,24,27,0.2),0_0_12px_rgba(212,175,55,0.15)] transition-all hover:scale-[1.02] active:scale-[0.96]"
+                className="hidden sm:inline-flex items-center gap-2 px-5 py-2 text-[10px] font-black uppercase tracking-widest rounded-full bg-[#18181B] text-[#FFFFFF] hover:bg-[#27272A] border border-[#27272A] shadow-[0_4px_16px_rgba(24,24,27,0.2)] transition-all hover:scale-[1.02] active:scale-[0.96]"
               >
-                <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37] animate-pulse shadow-[0_0_6px_#D4AF37]" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#FFFFFF] animate-pulse shadow-[0_0_6px_rgba(255,255,255,0.6)]" />
                 Book Talent
               </Link>
             )}
