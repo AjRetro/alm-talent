@@ -1,7 +1,7 @@
 // src/lib/chat-tools.ts
 import { FunctionDeclaration, SchemaType } from "@google/generative-ai";
 import prisma from "@/lib/prisma";
-import { getUnifiedRoster } from "./ai-rag-engine";
+import { getUnifiedRoster, normalizeCategory } from "./ai-rag-engine";
 
 // ── Tool Declarations for Gemini Function Calling ──────────────────────────
 export const CONCIERGE_TOOLS: FunctionDeclaration[] = [
@@ -424,7 +424,7 @@ export async function executeToolFunction(
               id: t.id,
               profileId: t.userId || t.id,
               name: t.user.name,
-              category: t.category,
+              category: normalizeCategory(t.category),
               baseRate: t.baseRate,
               rating: t.rating,
               imageUrl: t.images[0]?.url || t.user.image || "",
@@ -494,8 +494,8 @@ export async function executeToolFunction(
           draftReady: true,
           draft: {
             talentId: talent.id,
-            talentName: talent.user.name,
-            category: talent.category,
+            talentName: (talent as any).user?.name || (talent as any).name || "Verified Talent",
+            category: normalizeCategory(talent.category),
             baseRate: talent.baseRate,
             imageUrl: talent.images?.[0]?.url || talent.user.image || "",
             eventName: args.eventName || "Event Booking",
@@ -541,7 +541,7 @@ export async function executeToolFunction(
             id: t.id,
             profileId: t.userId || t.id,
             name: t.user.name,
-            category: t.category,
+            category: normalizeCategory(t.category),
             baseRate: t.baseRate,
             rating: t.rating,
             imageUrl: t.images[0]?.url || t.user.image || "",
@@ -594,8 +594,8 @@ export async function executeToolFunction(
 
         return {
           talentId: talent.id,
-          name: talent.user.name,
-          category: talent.category,
+          name: (talent as any).user?.name || (talent as any).name || "Verified Talent",
+          category: normalizeCategory(talent.category),
           bio: talent.bio?.slice(0, 200) || null,
           baseRate: talent.baseRate,
           rating: talent.rating,

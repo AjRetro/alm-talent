@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 import { GoogleGenerativeAI } from "@google/generative-ai";
 import { CONCIERGE_TOOLS, executeToolFunction } from "@/lib/chat-tools";
 import { retrieveContext } from "@/lib/rag/retriever";
-import { retrieveDeepRAGContext } from "@/lib/ai-rag-engine";
+import { retrieveDeepRAGContext, selectSingleBestTalent, normalizeCategory, getUnifiedRoster } from "@/lib/ai-rag-engine";
 import { ConversationSlotMemory } from "@/lib/ai/slot-engine";
 import { handleLocalConcierge } from "@/lib/local-concierge";
 import { checkFastPathIntent } from "@/lib/ai/intent-gate";
@@ -446,33 +446,43 @@ export async function POST(req: Request) {
 
           // 3. ASSESS EVENT & MATCH TALENTS -> Decisive Single-Pick Synthesis
           if (item.name === "assessEventAndMatchTalents") {
-            const rawTalents = item.result.availableTalents || [];
             const isModelingReq = /\b(model|photoshoot|photo\s*shoot|shoot|fashion|runway|lookbook|editorial|commercial\s*shoot)\b/i.test(trimmedMessage);
-            const availableTalents = isModelingReq
-              ? rawTalents
-              : rawTalents.filter((t: any) => !/model/i.test(t.category));
-            const candidateList = availableTalents.length > 0 ? availableTalents : rawTalents;
+            const unified = await getUnifiedRoster();
+            const candidatePool = unified.filter((t: any) => isModelingReq || !/model/i.test(t.category));
 
-            if (candidateList.length > 0) {
-              const topPick = candidateList[0];
+            if (candidatePool.length > 0) {
+              // ── KEY FIX: Run the RAG scoring engine instead of blindly using index 0 ──
               const argsAny = (item.args || {}) as any;
-              const dateStr = slotMemory?.date || argsAny.date || argsAny.eventDate;
-              const firstName = topPick.name.split(" ")[0];
+              const dateStr = slotMemory?.date || argsAny.date || argsAny.eventDate || argsAny.eventDate;
+              const ragResult = await selectSingleBestTalent({
+                userQuery: trimmedMessage,
+                queryText: trimmedMessage,
+                eventType: slotMemory?.eventType || argsAny.eventType,
+                eventVibe: slotMemory?.eventVibe || argsAny.vibe,
+                targetRole: slotMemory?.recommendedCategory,
+                targetDateIso: slotMemory?.startDate || dateStr,
+                talents: candidatePool,
+              });
+              const topPick = ragResult.talent;
+              const firstName = (topPick.name || topPick.user?.name || "").split(" ")[0];
 
               if (dateStr) {
                 // If date is present -> 1-Click Booking Card immediately!
-                const whyReason = `${topPick.name} has a ${(topPick.rating || 4.9).toFixed(1)}★ rating across ${topPick.reviewsCount || 40} verified events. Their signature specialty in ${topPick.category} makes them the undisputed #1 match for your celebration.`;
+                const talentDisplayName = topPick.name || topPick.user?.name || "";
+                const talentDisplayCategory = topPick.category; // Already normalized by normalizeCategory()
+                const whyReason = ragResult.whyChoseReasoning || `${talentDisplayName} has a ${(topPick.rating || 4.9).toFixed(1)}★ rating across ${topPick.reviewsCount || 40} verified events. Their signature specialty in ${talentDisplayCategory} makes them the undisputed #1 match for your celebration.`;
+                const roleFit = ragResult.roleFitRationale || item.result.recommendation || `An experienced ${talentDisplayCategory} is the optimal choice to elevate guest energy.`;
                 return NextResponse.json({
                   type: "one_click_booking",
-                  reply: `I have completed the executive evaluation for your event.\n\n### Executive Selection Rationale:\n* **Undisputed #1 Match:** **${topPick.name}** (${topPick.category} • ★ ${(topPick.rating || 4.9).toFixed(1)})\n* **Production Fit:** ${item.result.recommendation || `An experienced ${topPick.category} is the optimal choice to elevate guest energy.`}\n\nI have pre-filled and locked your **1-Click Instant Reservation Pass** below. Review the locked details and click **Confirm & Book ${firstName} Now →** to reserve:`,
+                  reply: `I have completed the executive evaluation for your event.\n\n### Executive Selection Rationale:\n* **Undisputed #1 Match:** **${talentDisplayName}** (${talentDisplayCategory} • ★ ${(topPick.rating || 4.9).toFixed(1)})\n* **Production Fit:** ${roleFit}\n* **Why This Talent:** ${whyReason}\n\nI have pre-filled and locked your **1-Click Instant Reservation Pass** below. Review the locked details and click **Confirm & Book ${firstName} Now →** to reserve:`,
                   oneClickData: {
                     talentId: topPick.id,
                     talentProfileId: topPick.userId || topPick.id,
-                    talentName: topPick.name,
-                    category: topPick.category,
-                    talentRole: topPick.category,
+                    talentName: talentDisplayName,
+                    category: talentDisplayCategory,
+                    talentRole: talentDisplayCategory,
                     baseRate: topPick.baseRate,
-                    imageUrl: topPick.images?.[0]?.url || topPick.user?.image || "",
+                    imageUrl: topPick.images?.[0]?.url || topPick.user?.image || topPick.imageUrl || "",
                     rating: topPick.rating || 4.9,
                     eventName: slotMemory?.eventName || argsAny.eventType || "Private Celebration",
                     eventDate: dateStr,
@@ -481,10 +491,10 @@ export async function POST(req: Request) {
                     endTime: slotMemory?.endTime || "22:00",
                     callTime: `${slotMemory?.startTime || "18:00"} - ${slotMemory?.endTime || "22:00"}`,
                     eventLocation: slotMemory?.eventLocation || argsAny.location || "BGC / Taguig",
-                    description: slotMemory?.notes || `Executive booking for ${topPick.name}.`,
+                    description: slotMemory?.notes || `Executive booking for ${talentDisplayName}.`,
                     executiveMatchTitle: "AI EXECUTIVE SELECTION • BEST MATCH LOCKED",
                     whyChoseReasoning: whyReason,
-                    roleFitRationale: item.result.recommendation,
+                    roleFitRationale: roleFit,
                     selectionReason: whyReason,
                   },
                   quickReplies: ["Change Time to 7:00 PM", "Browse Full Roster ↗"],
@@ -493,9 +503,11 @@ export async function POST(req: Request) {
               }
 
               // Date missing -> Sharp diagnostic question text (NO CARDS!)
+              const talentDisplayNameNoDate = topPick.name || topPick.user?.name || "";
+              const talentDisplayCatNoDate = topPick.category;
               return NextResponse.json({
                 type: "text",
-                reply: `As your **Executive Talent Director**, our #1 ranked recommendation for your event is **${topPick.name}** (${topPick.category} • ★ ${(topPick.rating || 4.9).toFixed(1)}).\n\n${item.result.recommendation || ""}\n\nTo lock in an instant 1-click booking pass and verify calendar clearance, what date do you have in mind, and what time will your celebration begin?`,
+                reply: `As your **Executive Talent Director**, our #1 ranked recommendation for your event is **${talentDisplayNameNoDate}** (${talentDisplayCatNoDate} • ★ ${(topPick.rating || 4.9).toFixed(1)}).\n\n${ragResult.roleFitRationale || item.result.recommendation || ""}\n\n**Why ${talentDisplayNameNoDate}?** ${ragResult.whyChoseReasoning || ""}\n\nTo lock in an instant 1-click booking pass and verify calendar clearance, what date do you have in mind, and what time will your celebration begin?`,
                 quickReplies: [
                   "🎉 Dec 20 at 6:00 PM",
                   "🎶 Dec 20 at 7:00 PM",
