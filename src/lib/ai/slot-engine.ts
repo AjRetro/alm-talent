@@ -231,8 +231,8 @@ export function generateDiagnosticClarification(
   if (slots.readyToBook && slots.selectedTalent) {
     const firstName = slots.selectedTalent.name.split(" ")[0];
     return {
-      acknowledgement: `I have locked in **${slots.selectedTalent.name}** as the #1 executive match for your **${slots.eventName || slots.eventType}** on **${slots.date}**.`,
-      clarifyingQuestion: `Review your pre-filled instant reservation pass below and click **Confirm & Book ${firstName} Now →** to reserve:`,
+      acknowledgement: `I picked **${slots.selectedTalent.name}** for your ${slots.eventName || slots.eventType || "celebration"} on ${slots.date}.`,
+      clarifyingQuestion: `Click below to confirm ${firstName}'s slot:`,
       quickReplies: [
         "Change Time to 7:00 PM",
         "Change Venue",
@@ -260,8 +260,8 @@ export function generateDiagnosticClarification(
         ];
 
     return {
-      acknowledgement: `Understood — planning a **${slots.eventType}**! In luxury event production, a verified **${playbookRole}** is in your genuine best interest to anchor the schedule and elevate guest energy.`,
-      clarifyingQuestion: `To lock in the single best talent and verify 100% calendar availability—what date do you have in mind, and what time will your celebration begin?`,
+      acknowledgement: `I recommend a **${playbookRole}** for your ${slots.eventType}.`,
+      clarifyingQuestion: `What date is your event so I can prepare your 1-click booking?`,
       quickReplies,
     };
   }
@@ -270,8 +270,8 @@ export function generateDiagnosticClarification(
   if (slots.selectedTalent && (!slots.date && !slots.startDate)) {
     const firstName = slots.selectedTalent.name.split(" ")[0];
     return {
-      acknowledgement: `Excellent choice! **${slots.selectedTalent.name}** (${slots.selectedTalent.category}) is available for luxury bookings.`,
-      clarifyingQuestion: `What date is your event scheduled for so we can lock in ${firstName}'s calendar?`,
+      acknowledgement: `Great pick — **${slots.selectedTalent.name}** (${slots.selectedTalent.category}) is available for bookings.`,
+      clarifyingQuestion: `What date is your event so I can prepare ${firstName}'s 1-click booking?`,
       quickReplies: [
         "🎉 Dec 20 at 6:00 PM",
         "📅 This Saturday at 6:00 PM",
@@ -283,10 +283,10 @@ export function generateDiagnosticClarification(
 
   // Default Initial Scenario
   return {
-    acknowledgement: `Welcome to the ALM Luxury Entertainment Concierge.`,
-    clarifyingQuestion: `What celebration are you planning, and what date do you have in mind?`,
+    acknowledgement: `Hi! Welcome to ALM Agency.`,
+    clarifyingQuestion: `Tell me about your event and date, and I'll pick the best talent for you.`,
     quickReplies: [
-      "🎉 Birthday Party on Dec 20 at 6 PM",
+      "🎉 Birthday Party on Dec 20",
       "💍 Wedding Reception",
       "⚡ Corporate Annual Gala",
       "🎤 Book a Live Singer",

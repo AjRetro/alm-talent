@@ -91,7 +91,7 @@ export async function handleLocalConcierge(
   if (/where\s*(is|are)\s*(the\s*)?(roster|catalog|talents?|artists?)(\s*page)?/i.test(lowerMsg)) {
     return {
       type: "text",
-      reply: `You can explore our entire roster of verified singers, hosts, DJs, live bands, dancers, and models on the **Official Talent Roster** page:`,
+      reply: `You can explore our entire verified talent roster on the Roster page below:`,
       linkUrl: "/roster",
       linkText: "Explore Talent Roster",
       navPills: [
@@ -106,7 +106,7 @@ export async function handleLocalConcierge(
   if (/where\s*(is|are)\s*(the\s*)?(hall\s*of\s*fame|leaderboard|top\s*talents?)(\s*section|\s*page)?/i.test(lowerMsg)) {
     return {
       type: "text",
-      reply: `Our **Top 10 Hall of Fame** spotlights the agency's highest-ranking talents based on verified Star Power™ scores:`,
+      reply: `Check out our Top 10 Hall of Fame leaderboard below to see our highest-rated artists:`,
       linkUrl: "/#hall-of-fame",
       linkText: "View Top 10 Hall of Fame",
       navPills: [
@@ -126,14 +126,7 @@ export async function handleLocalConcierge(
 
     return {
       type: "text",
-      reply: `Our #1 ranked talent on the ALM Hall of Fame is **${topName}** (${topCategory}).
-
-* **Discipline:** ${topCategory}
-* **Rating:** 4.9 ★ (${topTalent?.reviewsCount || 24} verified reviews)
-* **Starting Rate:** ${topRate}
-* **Specialty:** High-impact gala showcases, acoustic wedding ceremonies, and luxury brand launches.
-
-Would you like to review their profile or check their calendar availability?`,
+      reply: `Our #1 ranked artist is **${topName}** (${topCategory} • ★ ${(topTalent?.rating || 4.9).toFixed(1)}) — starting at ${topRate}. Click below to view their profile or lock in a date:`,
       linkUrl: `/roster/${getTalentProfileId(topTalent)}`,
       linkText: `View ${topName}'s Profile`,
       navPills: [
@@ -148,11 +141,7 @@ Would you like to review their profile or check their calendar availability?`,
   if (/how\s*(do\s*i|does\s*it|to)\s*book|how\s*it\s*works|booking\s*process/i.test(lowerMsg)) {
     return {
       type: "text",
-      reply: `Booking on ALM T.A.L.E.N.T. follows an architectural **3-Stage Storyboard**:
-
-1. **01. Curate & Availability:** Filter verified disciplines and lock real-time dates with zero delays.
-2. **02. Instant Lock-In & Vault Escrow:** Your payment is vaulted in secure escrow until milestone satisfaction.
-3. **03. Flawless Execution & Settlement:** Talent delivers under verified arrival protocols; escrow is settled upon your sign-off.`,
+      reply: `Booking takes 3 simple steps: choose your talent, lock in with a secure 50% deposit, and confirm settlement after your event. Tell me your celebration to get started:`,
       linkUrl: "/#how-it-works",
       linkText: "View 3-Step Booking Storyboard",
       navPills: [
@@ -289,7 +278,7 @@ Would you like to review their profile or check their calendar availability?`,
 
       return {
         type: "one_click_booking",
-        reply: `I have completed the executive evaluation for your **${currentSlots.eventType}** on **${displayDate}**.\n\n### Executive Selection Rationale:\n* **Role Best Fit:** ${selectionResult.roleFitRationale}\n* **Undisputed #1 Match:** ${selectionResult.talentReasoning}\n\nI have pre-filled and locked your **1-Click Instant Reservation Pass** below. Review the locked details and click **Confirm & Book ${firstName} Now →** to reserve:`,
+        reply: selectionResult.bubbleReply || `For your ${currentSlots.eventType || "celebration"} on ${displayDate}, I picked **${currentSlots.selectedTalent.name}** — ${selectionResult.whyChoseReasoning}. You can lock them in with one click below:`,
         oneClickData: {
           talentId: currentSlots.selectedTalent.id,
           talentProfileId: currentSlots.selectedTalent.profileId || currentSlots.selectedTalent.id,
@@ -308,7 +297,8 @@ Would you like to review their profile or check their calendar availability?`,
           callTime: `${currentSlots.startTime || "18:00"} - ${currentSlots.endTime || "22:00"}`,
           eventLocation: currentSlots.eventLocation || "BGC / Taguig",
           description: currentSlots.notes || `Reserved via 1-Click AI Concierge for ${currentSlots.eventName || currentSlots.eventType}.`,
-          executiveMatchTitle: "AI EXECUTIVE SELECTION • BEST MATCH LOCKED",
+          executiveMatchTitle: "RECOMMENDED TALENT • READY TO BOOK",
+          highlightBadge: selectionResult.highlightBadge || `✓ Best fit for ${currentSlots.selectedTalent.category} • ★ ${(currentSlots.selectedTalent.rating || 4.9).toFixed(1)} • Free on ${displayDate}`,
           whyChoseReasoning: selectionResult.whyChoseReasoning,
           roleFitRationale: selectionResult.roleFitRationale,
           selectionReason: selectionResult.whyChoseReasoning,
@@ -328,14 +318,9 @@ Would you like to review their profile or check their calendar availability?`,
     // ──────────────────────────────────────────────────────────
     const diagnostic = generateDiagnosticClarification(currentSlots, playbook);
 
-    let explanationBlock = "";
-    if (playbook) {
-      explanationBlock = `\n\n### Strategic Event Direction:\n* **Role Recommendation:** ${playbook.primaryRole}\n* **Why this Role:** ${playbook.strategicRationale}\n* **Recommended Flow:** ${playbook.programmeFlow}`;
-    }
-
     return {
       type: "text",
-      reply: `${diagnostic.acknowledgement}${explanationBlock}\n\n${diagnostic.clarifyingQuestion}`,
+      reply: `${diagnostic.acknowledgement} ${diagnostic.clarifyingQuestion}`,
       slotMemory: currentSlots,
       quickReplies: diagnostic.quickReplies,
     };
@@ -357,14 +342,13 @@ Would you like to review their profile or check their calendar availability?`,
     const topPick = singlePick.bestTalent;
     const topName = (topPick as any).user?.name || (topPick as any).name || "Marcus Vance";
     const topRole = topPick.category;
-    const topRate = topPick.baseRate ? `₱${topPick.baseRate.toLocaleString()}` : "Custom Quote";
     const firstName = topName.split(" ")[0];
 
     return {
       type: "text",
-      reply: `As your **Executive Talent Director**, our #1 ranked recommendation is **${topName}** (${topRole} • ★ ${(topPick.rating || 5.0).toFixed(1)} • Starting at ${topRate}).\n\n### Executive Selection Rationale:\n${singlePick.talentReasoning}\n\nTo lock in an instant 1-click booking pass, simply tell me your **event date and celebration details** (*e.g. "Book ${firstName} for Dec 20"*). Alternatively, review their electronic press kit below:`,
+      reply: `I picked **${topName}** (${topRole}) because ${singlePick.whyChoseReasoning} What date is your event so I can prepare your 1-click booking?`,
       linkUrl: `/roster/${getTalentProfileId(topPick)}`,
-      linkText: `View ${topName}'s Full EPK`,
+      linkText: `View ${topName}'s Profile`,
       navPills: [
         { label: `View ${topName}'s Profile ↗`, url: `/roster/${getTalentProfileId(topPick)}` },
         { label: "Official Talent Roster ↗", url: "/roster" },
@@ -421,24 +405,16 @@ Is there anything else I can clarify regarding our booking guidelines or enterta
   // ══════════════════════════════════════════════════════════
   return {
     type: "text",
-    reply: `Hello! I am your **ALM T.A.L.E.N.T. Concierge** — your personal luxury booking advisor.
-
-### How I Can Assist You:
-* **Situational Recommendations:** Tell me your event concept (*"I need a host for my birthday party"* or *"Acoustic singer for an anniversary dinner"*).
-* **Conversational "Talk-to-Book":** Specify your target date, time, and talent for an instant pre-filled booking draft.
-* **Direct Navigation:** Jump to our live Roster, Top 10 Hall of Fame, or Partnership Portal.
-* **Rates & Schedule Clearance:** Transparent rates quoted in Philippine Pesos (₱) with live availability checks.
-
-How may I elevate your celebration today?`,
+    reply: "Hi! Tell me about your event and date, and I'll pick the best talent for you and prepare a 1-click booking.",
     navPills: [
       { label: "Explore Talent Roster ↗", url: "/roster" },
       { label: "Top 10 Hall of Fame ↗", url: "/#hall-of-fame" },
-      { label: "3-Stage Booking Process ↗", url: "/#how-it-works" },
+      { label: "3-Step Booking ↗", url: "/#how-it-works" },
     ],
     quickReplies: [
-      "🎉 Recommend a talent for my birthday party",
-      "🎤 I need a singer for an event",
-      "🧭 Where is the Roster page?",
+      "🎉 Birthday Party on Dec 20",
+      "🎤 Book a Live Singer",
+      "🧭 Where is the Roster?",
       "🏆 Top talents in Hall of Fame",
     ],
   };

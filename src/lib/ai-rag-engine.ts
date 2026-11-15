@@ -314,6 +314,8 @@ export interface ExecutiveSelectionResult {
   talentReasoning: string;
   whyChoseReasoning: string;
   selectionReason?: string;
+  highlightBadge?: string;
+  bubbleReply?: string;
   isAvailable: boolean;
   alternativeTalents?: any[];
 }
@@ -590,53 +592,71 @@ export async function selectSingleBestTalent(
     name: winnerName,
   };
   const dateStr = targetDateIso
-    ? new Date(targetDateIso).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })
+    ? new Date(targetDateIso).toLocaleDateString("en-US", { month: "short", day: "numeric" })
     : "your target date";
 
-  let roleFitRationale = playbook?.strategicRationale;
+  let roleFitRationale = "";
   let talentReasoning = "";
   let whyChoseReasoning = "";
+  let highlightBadge = "";
+  let bubbleReply = "";
 
   if (isParentBirthdayQuery) {
     if (isSingingRequested || /sing|vocal/i.test(winnerRole)) {
-      roleFitRationale = `For your mother's milestone birthday celebration, a heartfelt live acoustic serenade provides the ultimate touching highlight, honoring her with memorable, soothing melodies.`;
-      talentReasoning = `I have selected **${winnerName}** (★ ${winnerRating}) as your undisputed #1 match. Renowned for her gentle, angelic acoustic vocals, she will create an emotionally resonant, intimate musical tribute for your mother's special day.`;
-      whyChoseReasoning = `${winnerName} has a ${winnerRating}★ rating with a signature specialty in soothing acoustic serenades. Her warm and serene vocal delivery will make your mother's birthday deeply cherished and unforgettable.`;
+      whyChoseReasoning = "she's our top Vocalist known for warm, soothing acoustic sets that make family celebrations feel truly special.";
+      highlightBadge = `✓ Soothing Acoustic Serenade • ★ ${winnerRating} • Free on ${dateStr}`;
+      bubbleReply = `For your mom's birthday on ${dateStr}, I picked **${winnerName}** — she's known for warm, soothing acoustic sets that make celebrations special. You can lock her in below:`;
+      roleFitRationale = `Heartfelt acoustic serenade to honor your mother's special day.`;
+      talentReasoning = `Selected **${winnerName}** for gentle, soothing vocals.`;
     } else {
-      roleFitRationale = `A mother's milestone birthday is a cherished family celebration requiring a warm, dignified, and charismatic host to orchestrate heartfelt family tributes and honor her with utmost distinction.`;
-      talentReasoning = `I have selected **${winnerName}** (★ ${winnerRating} • ${winnerEvents} verified celebrations) as your undisputed #1 match. Their respectful, polished presence and bilingual charm ensure your mother and family feel celebrated with genuine elegance.`;
-      whyChoseReasoning = `${winnerName} has a ${winnerRating}★ rating across ${winnerEvents} verified celebrations. Their warm, charismatic presence and bilingual delivery make them the perfect host to lead family tributes and honor your mother's special day.`;
+      whyChoseReasoning = "he's a warm, lively Host who's great at making family celebrations fun and memorable.";
+      highlightBadge = `✓ Best fit for Birthday Hosting • ★ ${winnerRating} • Free on ${dateStr}`;
+      bubbleReply = `For your mom's birthday on ${dateStr}, I picked **${winnerName}** — a warm, lively Host who makes family celebrations fun and memorable. You can lock him in with one click below:`;
+      roleFitRationale = `Warm, charismatic hosting tailored for family milestone celebrations.`;
+      talentReasoning = `Selected **${winnerName}** for polished, bilingual charm.`;
     }
   } else if (isSingerModelHybrid) {
-    roleFitRationale = `For events demanding both live vocal power and striking runway presence, a versatile artist combining vocal mastery with commercial editorial poise delivers the complete package.`;
-    talentReasoning = `I have selected **${winnerName}** (★ ${winnerRating}) as your #1 versatile artist. She combines a 5.0★ live singing pedigree with stunning editorial poise and commercial brand ambassador appeal.`;
-    whyChoseReasoning = `${winnerName} is our definitive multi-talent—possessing world-class live vocal performance alongside striking commercial and editorial model appeal.`;
-  } else if (isSingingRequested) {
-    roleFitRationale = `Live vocal performance elevates your event with authentic emotional connection, dynamic musical entertainment, and unforgettable acoustic ambiance.`;
-    talentReasoning = `I have selected **${winnerName}** (★ ${winnerRating} • ${winnerEvents} verified performances) as your #1 vocalist. Their proven vocal excellence and versatility guarantee a captivating musical showcase.`;
-    whyChoseReasoning = `${winnerName} is a top-ranked vocalist with a ${winnerRating}★ rating across ${winnerEvents} live events. Their signature vocal power and crowd connection make them the undisputed #1 singer for your celebration.`;
-  } else if (isYouthQuery) {
-    roleFitRationale = `Since your niece is turning 12 on ${dateStr}, you need someone youthful, relatable, and bursting with vibrant energy to lead interactive games, conduct the program, and keep the young guests thoroughly entertained.`;
-    talentReasoning = `I have selected **${winnerName}** as your undisputed #1 match. Their specialty in youth culture and high-energy interactive crowd engagement will ensure your niece and her friends have an unforgettable, laughter-filled celebration.`;
-    whyChoseReasoning = `${winnerName} specializes in high-energy youth and family entertainment. Their relatable, upbeat style makes them the perfect host to lead games and keep 12-year-olds excited throughout the party.`;
+    whyChoseReasoning = "she combines world-class live vocals with striking editorial model poise.";
+    highlightBadge = `✓ Live Vocalist & Editorial Model • ★ ${winnerRating} • Free on ${dateStr}`;
+    bubbleReply = `For your event on ${dateStr}, I picked **${winnerName}** — she combines world-class vocals with striking editorial poise. Her 1-click booking pass is ready below:`;
+    roleFitRationale = `Vocal mastery combined with commercial brand ambassador appeal.`;
+    talentReasoning = `Selected **${winnerName}** for multi-discipline vocal and modeling talent.`;
   } else if (isSoothingVoiceQuery) {
-    roleFitRationale = `For an event calling for a soothing, relaxing musical atmosphere, an acoustic vocalist provides intimate, soulful nuance that elevates guest relaxation without overpowering personal conversations.`;
-    talentReasoning = `I have selected **${winnerName}** (★ ${winnerRating}) as your undisputed #1 match. Renowned for her sweet, soothing vocal tone and acoustic serenades, she delivers the exact tranquil, elegant musical experience you desire.`;
-    whyChoseReasoning = `${winnerName} has a ${winnerRating}★ rating with a signature specialty in soothing acoustic vocals. Her gentle, serene musical delivery will create an enchanting, intimate ambiance for your guests.`;
-  } else if (isGuestEntertainmentQuery) {
-    roleFitRationale = `To captivate and entertain your guests, a premier live performance act is essential to create peak celebratory moments and elevate the room's energy.`;
-    talentReasoning = `I have selected **${winnerName}** (★ ${winnerRating}) as your #1 live entertainment pick. Their signature stage presence and crowd-captivating performance will keep your guests delighted and engaged.`;
-    whyChoseReasoning = `${winnerName} is a verified stage specialist with a ${winnerRating}★ rating across ${winnerEvents} events, making them the ideal talent to deliver unforgettable live entertainment for your celebration.`;
+    whyChoseReasoning = "she's our top Vocalist known for her warm, soothing acoustic sets that guests love.";
+    highlightBadge = `✓ Soothing Acoustic Vocalist • ★ ${winnerRating} • Free on ${dateStr}`;
+    bubbleReply = `Got it — I switched your pick to **${winnerName}**, known for warm, soothing acoustic sets that guests love. Her ${dateStr} booking pass is ready below:`;
+    roleFitRationale = `Intimate acoustic serenades that guests love without overpowering conversation.`;
+    talentReasoning = `Selected **${winnerName}** for serene acoustic vocals.`;
+  } else if (isSingingRequested) {
+    whyChoseReasoning = "she's a top-rated Vocalist with a captivating live performance that guests love.";
+    highlightBadge = `✓ Top Live Vocalist • ★ ${winnerRating} • Free on ${dateStr}`;
+    bubbleReply = `Got it — I switched your pick to **${winnerName}**, a top-rated Vocalist known for captivating live sets. Her ${dateStr} booking pass is ready below:`;
+    roleFitRationale = `Dynamic live vocal performance that elevates room energy.`;
+    talentReasoning = `Selected **${winnerName}** for vocal excellence.`;
+  } else if (isYouthQuery) {
+    whyChoseReasoning = "he brings upbeat, kid-friendly energy that keeps young guests laughing and engaged.";
+    highlightBadge = `✓ High-Energy Youth Emcee • ★ ${winnerRating} • Free on ${dateStr}`;
+    bubbleReply = `For your niece's birthday on ${dateStr}, I chose **${winnerName}** because he brings upbeat energy that keeps young guests laughing. Click below to confirm his slot:`;
+    roleFitRationale = `High-energy, approachable hosting to lead interactive party games for young guests.`;
+    talentReasoning = `Selected **${winnerName}** for youth culture crowd engagement.`;
+  } else if (isGuestEntertainmentQuery || isDancingRequested) {
+    whyChoseReasoning = "they bring dynamic live stage performance that gets all your guests cheering.";
+    highlightBadge = `✓ Live Stage Performance • ★ ${winnerRating} • Free on ${dateStr}`;
+    bubbleReply = `To entertain your guests on ${dateStr}, I picked **${winnerName}** — dynamic live performance that gets everyone cheering. You can lock in their slot below:`;
+    roleFitRationale = `Captivating live showcase to entertain guests and elevate celebration energy.`;
+    talentReasoning = `Selected **${winnerName}** for premier stage presence.`;
   } else if (isModelingRequested) {
-    roleFitRationale = `High-fashion lookbooks and commercial shoots demand verified models with exceptional camera poise, haute couture presence, and luxury brand aesthetic appeal.`;
-    talentReasoning = `I have selected **${winnerName}** (★ ${winnerRating} • ${winnerEvents} verified campaigns) as your #1 model. Their proven editorial versatility makes them the perfect visual centerpiece for your shoot.`;
-    whyChoseReasoning = `${winnerName} brings world-class runway presence and commercial editorial experience to your luxury lookbook shoot, verified 100% available on ${dateStr}.`;
+    whyChoseReasoning = "she brings world-class camera poise and commercial editorial experience.";
+    highlightBadge = `✓ Commercial & Runway Model • ★ ${winnerRating} • Free on ${dateStr}`;
+    bubbleReply = `For your shoot on ${dateStr}, I chose **${winnerName}** — she brings world-class camera poise and commercial editorial experience. Click below to reserve her date:`;
+    roleFitRationale = `Editorial versatility and runway presence for luxury commercial shoots.`;
+    talentReasoning = `Selected **${winnerName}** for haute couture presence.`;
   } else {
-    roleFitRationale =
-      roleFitRationale ||
-      `A ${eventType || "special event"} thrives on professional pacing and dynamic atmosphere, making an experienced ${primaryRole} the optimal choice to elevate guest engagement.`;
-    talentReasoning = `I have selected **${winnerName}** (★ ${winnerRating} • ${winnerEvents} completed events) as your undisputed #1 match. Their verified track record in ${winnerRole} entertainment aligns with your event concept, and they are 100% available on ${dateStr}.`;
-    whyChoseReasoning = `${winnerName} has a ${winnerRating}★ rating across ${winnerEvents} verified events. Their signature specialty in ${winnerRole} performance makes them the single best match for your ${eventType || "celebration"}, verified 100% available on ${dateStr}.`;
+    whyChoseReasoning = `they are an experienced ${winnerRole} who keeps celebrations engaging and seamlessly run.`;
+    highlightBadge = `✓ Top-Rated ${winnerRole} • ★ ${winnerRating} • Free on ${dateStr}`;
+    bubbleReply = `For your ${eventType || "celebration"} on ${dateStr}, I picked **${winnerName}** — an experienced ${winnerRole} who keeps guests engaged. You can lock them in with one click below:`;
+    roleFitRationale = `Experienced ${winnerRole} to elevate your ${eventType || "celebration"}.`;
+    talentReasoning = `Selected **${winnerName}** as the top verified match.`;
   }
 
   return {
@@ -647,6 +667,8 @@ export async function selectSingleBestTalent(
     talentReasoning,
     whyChoseReasoning,
     selectionReason: whyChoseReasoning,
+    highlightBadge,
+    bubbleReply,
     isAvailable: winnerAvailable,
   };
 }

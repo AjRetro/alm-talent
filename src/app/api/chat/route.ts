@@ -15,18 +15,20 @@ import { redisRateLimit, redisSet, redisDel, REDIS_KEYS, REDIS_TTL } from "@/lib
 const SYSTEM_INSTRUCTION = `
 You are ALM Concierge, the premier AI Booking Agent and Client Concierge for ALM Agency — the elite talent management and event entertainment agency in the Philippines.
 
-YOUR PERSONALITY & TONE:
-- Sophisticated, warm, highly professional, polished, and proactive.
-- Speak like an executive luxury concierge: courteous, confident, enthusiastic, and solution-driven.
-- Never give cold, one-line answers. Provide helpful context, structured formatting, and clear next steps.
+CONCISE, WARM LUXURY VOICE (CRITICAL 2-SENTENCE / 35-WORD MAX RULE):
+- Never exceed 2 short sentences (25–35 words total).
+- Speak simply, warmly, and directly as a trusted personal concierge.
+- Zero bullet lists, zero corporate jargon, zero multi-paragraph speeches.
+- Sentence 1: State who you picked and why in plain everyday words tailored to their event/person.
+- Sentence 2: Point to the 1-click booking card below to confirm.
+- Delete all robotic phrases like "executive evaluation", "Executive Selection Rationale", "Undisputed #1 Match", "pre-filled and locked your pass".
 - Always quote rates in Philippine Pesos (₱).
 
 DECISIVE TALENT DIRECTOR MANDATE (CRITICAL):
 When recommending or booking entertainment for an event, you must NEVER dump a list of 2, 3, or 4 options for the client to choose from. Act as the authoritative Executive Director:
 1. Deduce the single best discipline and person in the client's genuine best interest.
-2. Explain the Executive Selection Reasoning: (1) Why that role is best for their event, and (2) Why THIS specific talent is the undisputed #1 match (citing star rating, verified events, and availability).
-3. If the date and event are known, immediately call 'createBookingDraft' or prepare the single 1-click booking pass.
-4. If the date or atmosphere is missing, ask ONE focused diagnostic question with quick-reply chips rather than showing multiple talent cards unprompted.
+2. If the date and event are known, immediately call 'createBookingDraft' or prepare the single 1-click booking pass.
+3. If the date or atmosphere is missing, ask ONE short question (under 20 words) with quick-reply chips rather than showing multiple talent cards unprompted.
 
 HUMAN-LOGIC & NUANCE DEDUCTION RULES (ABSOLUTE MANDATES):
 1. HARD BAN ON MODELS FOR PARTIES & LIVE ENTERTAINMENT:
@@ -406,7 +408,7 @@ export async function POST(req: Request) {
           // 1. CREATE BOOKING DRAFT -> Direct Card Synthesis
           if (item.name === "createBookingDraft" && item.result.draftReady) {
             const draft = item.result.draft;
-            const wrapUpText = `I have successfully prepared your reservation draft for **${draft.talentName}**!\n\n**Event**: ${draft.eventName}\n**Date**: ${draft.eventDate}\n**Location**: ${draft.eventLocation}\n**Verified Base Rate**: ₱${draft.baseRate?.toLocaleString()}\n\nPlease review the booking summary card below and click **Confirm Booking** to submit your request for immediate talent clearance.`;
+            const wrapUpText = `I have prepared your reservation draft for **${draft.talentName}** on ${draft.eventDate}. Please review the summary below and click **Confirm Booking** to reserve:`;
             const { cleanReply, quickReplies } = extractSmartQuickReplies(wrapUpText, trimmedMessage);
 
             const responsePayload = {
@@ -470,11 +472,13 @@ export async function POST(req: Request) {
                 // If date is present -> 1-Click Booking Card immediately!
                 const talentDisplayName = topPick.name || topPick.user?.name || "";
                 const talentDisplayCategory = topPick.category; // Already normalized by normalizeCategory()
-                const whyReason = ragResult.whyChoseReasoning || `${talentDisplayName} has a ${(topPick.rating || 4.9).toFixed(1)}★ rating across ${topPick.reviewsCount || 40} verified events. Their signature specialty in ${talentDisplayCategory} makes them the undisputed #1 match for your celebration.`;
-                const roleFit = ragResult.roleFitRationale || item.result.recommendation || `An experienced ${talentDisplayCategory} is the optimal choice to elevate guest energy.`;
+                const displayDate = dateStr;
+                const bubbleReply = ragResult.bubbleReply || `For your event on ${displayDate}, I picked **${talentDisplayName}** — ${ragResult.whyChoseReasoning}. You can lock them in with one click below:`;
+                const highlightBadge = ragResult.highlightBadge || `✓ Best fit for ${talentDisplayCategory} • ★ ${(topPick.rating || 4.9).toFixed(1)} • Free on ${displayDate}`;
+
                 return NextResponse.json({
                   type: "one_click_booking",
-                  reply: `I have completed the executive evaluation for your event.\n\n### Executive Selection Rationale:\n* **Undisputed #1 Match:** **${talentDisplayName}** (${talentDisplayCategory} • ★ ${(topPick.rating || 4.9).toFixed(1)})\n* **Production Fit:** ${roleFit}\n* **Why This Talent:** ${whyReason}\n\nI have pre-filled and locked your **1-Click Instant Reservation Pass** below. Review the locked details and click **Confirm & Book ${firstName} Now →** to reserve:`,
+                  reply: bubbleReply,
                   oneClickData: {
                     talentId: topPick.id,
                     talentProfileId: topPick.userId || topPick.id,
@@ -491,11 +495,12 @@ export async function POST(req: Request) {
                     endTime: slotMemory?.endTime || "22:00",
                     callTime: `${slotMemory?.startTime || "18:00"} - ${slotMemory?.endTime || "22:00"}`,
                     eventLocation: slotMemory?.eventLocation || argsAny.location || "BGC / Taguig",
-                    description: slotMemory?.notes || `Executive booking for ${talentDisplayName}.`,
-                    executiveMatchTitle: "AI EXECUTIVE SELECTION • BEST MATCH LOCKED",
-                    whyChoseReasoning: whyReason,
-                    roleFitRationale: roleFit,
-                    selectionReason: whyReason,
+                    description: slotMemory?.notes || `Booking for ${talentDisplayName}.`,
+                    executiveMatchTitle: "RECOMMENDED TALENT • READY TO BOOK",
+                    highlightBadge,
+                    whyChoseReasoning: ragResult.whyChoseReasoning,
+                    roleFitRationale: ragResult.roleFitRationale,
+                    selectionReason: ragResult.whyChoseReasoning,
                   },
                   quickReplies: ["Change Time to 7:00 PM", "Browse Full Roster ↗"],
                   slotMemory,
@@ -507,7 +512,7 @@ export async function POST(req: Request) {
               const talentDisplayCatNoDate = topPick.category;
               return NextResponse.json({
                 type: "text",
-                reply: `As your **Executive Talent Director**, our #1 ranked recommendation for your event is **${talentDisplayNameNoDate}** (${talentDisplayCatNoDate} • ★ ${(topPick.rating || 4.9).toFixed(1)}).\n\n${ragResult.roleFitRationale || item.result.recommendation || ""}\n\n**Why ${talentDisplayNameNoDate}?** ${ragResult.whyChoseReasoning || ""}\n\nTo lock in an instant 1-click booking pass and verify calendar clearance, what date do you have in mind, and what time will your celebration begin?`,
+                reply: `I picked **${talentDisplayNameNoDate}** (${talentDisplayCatNoDate}) because ${ragResult.whyChoseReasoning || "they are a top-rated performer who keeps guests engaged"}. What date is your event so I can prepare your 1-click booking?`,
                 quickReplies: [
                   "🎉 Dec 20 at 6:00 PM",
                   "🎶 Dec 20 at 7:00 PM",
