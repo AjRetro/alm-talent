@@ -83,7 +83,7 @@ function HeroHeaderContent({ stats }: { stats: { talentsCount: string; eventsCou
             className="absolute inset-0 text-[1.95rem] xs:text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-heading font-black leading-[1.08] sm:leading-[1.1] tracking-tighter text-[#18181B] drop-shadow-[0_0_40px_rgba(255,255,255,1)] pb-1 sm:pb-2 flex items-center flex-wrap"
           >
             <span>{phrases[index].prefix}</span>
-            <span className="italic font-semibold text-transparent bg-clip-text bg-gradient-to-r from-[#18181B] via-[#927218] to-[#D4AF37] pr-1.5 drop-shadow-[0_2px_12px_rgba(212,175,55,0.22)]">
+            <span className="italic font-semibold text-transparent bg-clip-text bg-gradient-to-r from-[#18181B] via-[#52525B] to-[#9CA3AF] pr-1.5 drop-shadow-[0_2px_12px_rgba(24,24,27,0.12)]">
               {phrases[index].italic}
             </span>
             <span>{phrases[index].suffix}</span>
@@ -103,11 +103,11 @@ function HeroHeaderContent({ stats }: { stats: { talentsCount: string; eventsCou
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35, duration: 0.35, ease: [0.22, 1, 0.36, 1] }} className="flex flex-col sm:flex-row gap-4 pt-3 relative">
         <Link 
           href="/roster" 
-          className="group inline-flex px-8 py-4 text-xs sm:text-sm font-heading font-black uppercase tracking-widest rounded-full transition-all duration-200 items-center justify-center gap-3 bg-[#18181B] text-white hover:bg-black border border-[#D4AF37]/60 hover:border-[#D4AF37] shadow-[0_14px_34px_-6px_rgba(24,24,27,0.35),0_0_20px_rgba(212,175,55,0.12)] hover:-translate-y-1 active:scale-[0.96]"
+          className="group inline-flex px-8 py-4 text-xs sm:text-sm font-heading font-black uppercase tracking-widest rounded-full transition-all duration-200 items-center justify-center gap-3 bg-[#18181B] text-[#FFFFFF] hover:bg-[#27272A] border border-[#27272A] shadow-[0_12px_28px_-6px_rgba(24,24,27,0.3)] hover:-translate-y-1 active:scale-[0.96]"
         >
-          <span className="w-2 h-2 rounded-full bg-[#D4AF37] animate-pulse shadow-[0_0_8px_#D4AF37]" />
+          <span className="w-2 h-2 rounded-full bg-[#FFFFFF] animate-pulse shadow-[0_0_8px_rgba(255,255,255,0.6)]" />
           <span>Explore Roster</span>
-          <ArrowRight className="w-4 h-4 text-[#D4AF37] group-hover:translate-x-1 transition-transform" strokeWidth={1.75} />
+          <ArrowRight className="w-4 h-4 text-[#FFFFFF] group-hover:translate-x-1 transition-transform" strokeWidth={1.75} />
         </Link>
         <Link 
           href="/partners" 

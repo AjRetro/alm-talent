@@ -249,7 +249,7 @@ export default function CTASection() {
         <div className="relative z-20 max-w-3xl text-center flex flex-col items-center p-6 sm:p-8 rounded-3xl border border-white/10 bg-white/[0.02] backdrop-blur-md shadow-2xl">
           {/* Eyebrow Pill */}
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-white/10 bg-white/5 backdrop-blur-md mb-4 shadow-sm">
-            <Sparkles className="w-3.5 h-3.5 text-[#D4AF37]" strokeWidth={1.75} />
+            <Sparkles className="w-3.5 h-3.5 text-[#FFFFFF]" strokeWidth={1.75} />
             <span className="text-[10px] font-sans font-semibold uppercase tracking-widest text-[#FAFAFA]">
               Curated Talent Network
             </span>
@@ -258,7 +258,7 @@ export default function CTASection() {
           {/* Master Headline with Italic Keyword */}
           <h2 className="font-heading font-black text-3xl sm:text-4xl lg:text-5xl tracking-tight text-[#FFFFFF] mb-4 leading-tight">
             Ready to curate your{" "}
-            <span className="italic font-semibold text-transparent bg-clip-text bg-gradient-to-r from-[#FFFFFF] via-[#E4E4E7] to-[#D4AF37] pr-1">
+            <span className="italic font-semibold text-transparent bg-clip-text bg-gradient-to-r from-[#FFFFFF] via-[#E4E4E7] to-[#A1A1AA] pr-1">
               masterpiece?
             </span>
           </h2>
@@ -267,13 +267,13 @@ export default function CTASection() {
             Gain direct access to vetted high-fashion models, keynote luminaries, and executive event specialists. All bookings held in our verified escrow vault.
           </p>
 
-          {/* Action Buttons with Surgical Gold Focus */}
+          {/* Action Buttons */}
           <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
             <Link
               href="/roster"
-              className="group inline-flex items-center justify-center gap-3 px-8 py-3.5 rounded-full bg-[#FFFFFF] text-[#18181B] font-heading text-xs sm:text-sm font-black uppercase tracking-wider border border-[#D4AF37]/60 hover:border-[#D4AF37] shadow-[0_8px_30px_rgba(255,255,255,0.2),0_0_20px_rgba(212,175,55,0.15)] hover:bg-[#F4F4F5] hover:scale-105 active:scale-95 transition-all duration-200"
+              className="group inline-flex items-center justify-center gap-3 px-8 py-3.5 rounded-full bg-[#FFFFFF] text-[#18181B] font-heading text-xs sm:text-sm font-black uppercase tracking-wider border border-white hover:bg-[#F4F4F5] shadow-[0_8px_30px_rgba(255,255,255,0.2)] hover:scale-105 active:scale-95 transition-all duration-200"
             >
-              <span className="w-2 h-2 rounded-full bg-[#D4AF37] animate-pulse shadow-[0_0_8px_#D4AF37]" />
+              <span className="w-2 h-2 rounded-full bg-[#18181B] animate-pulse shadow-[0_0_8px_rgba(0,0,0,0.4)]" />
               <span>Explore The Roster</span>
               <ArrowRight className="w-4 h-4 text-[#18181B] group-hover:translate-x-1 transition-transform" strokeWidth={1.75} />
             </Link>
@@ -290,7 +290,7 @@ export default function CTASection() {
           {/* Service Guarantees */}
           <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 mt-8 pt-6 border-t border-white/10 text-[10px] sm:text-xs font-sans uppercase tracking-wider">
             <span className="flex items-center gap-1.5 text-[#E4E4E7]">
-              <ShieldCheck className="w-3.5 h-3.5 text-[#D4AF37]" strokeWidth={1.75} />
+              <ShieldCheck className="w-3.5 h-3.5 text-[#FFFFFF]" strokeWidth={1.75} />
               100% Escrow Protection
             </span>
             <span className="hidden sm:inline text-white/30">•</span>
