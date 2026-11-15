@@ -183,11 +183,11 @@ function ensureMessageIds(msgs: Message[]): Message[] {
 }
 
 const RECOMMENDED_QUESTIONS = [
-  "🎉 Recommend a talent for my birthday party",
-  "🎤 I need a singer for an event",
-  "🧭 Where is the Roster page?",
-  "🏆 Top talents in Hall of Fame",
-  "⚡ Corporate Gala Emcee",
+  "Recommend a talent for my birthday party",
+  "I need a singer for an event",
+  "Where is the Roster page?",
+  "Top talents in Hall of Fame",
+  "Corporate Gala Emcee",
 ];
 
 const DEFAULT_MESSAGE: TextMessage = {
@@ -201,10 +201,10 @@ const DEFAULT_MESSAGE: TextMessage = {
     { label: "3-Stage Booking Process ↗", url: "/#how-it-works" },
   ],
   quickReplies: [
-    "🎉 Recommend a talent for my birthday party",
-    "🎤 I need a singer for an event",
-    "🧭 Where is the Roster page?",
-    "🏆 Top talents in Hall of Fame",
+    "Recommend a talent for my birthday party",
+    "I need a singer for an event",
+    "Where is the Roster page?",
+    "Top talents in Hall of Fame",
   ],
 };
 
@@ -233,6 +233,7 @@ export default function FloatingChat() {
   const [inspectingTalentId, setInspectingTalentId] = useState<string | null>(null);
   const [slotMemory, setSlotMemory] = useState<ConversationSlotMemory>(INITIAL_SLOT_MEMORY);
   const [showClearConfirm, setShowClearConfirm] = useState(false);
+  const [inputShake, setInputShake] = useState(false);
 
   // Phase 1.3: Smart auto-scroll state
   const [isNearBottom, setIsNearBottom] = useState(true);
@@ -478,7 +479,12 @@ export default function FloatingChat() {
 
   const handleSendMessage = async (textToSubmit: string = input) => {
     const text = textToSubmit.trim();
-    if (!text || isLoading) return;
+    if (!text) {
+      setInputShake(true);
+      setTimeout(() => setInputShake(false), 350);
+      return;
+    }
+    if (isLoading) return;
 
     // Conversational / slash command to clear chat with confirmation
     if (/^\/?(clear(\s*chat|\s*history)?|reset(\s*chat|\s*history)?)$/i.test(text)) {
@@ -1563,16 +1569,19 @@ export default function FloatingChat() {
                       key={idx}
                       onClick={() => handleSendMessage(q)}
                       disabled={isLoading}
-                      className="whitespace-nowrap rounded-xl border border-[#E4E4E7]/60 dark:border-[#27272A] bg-[#F4F4F5]/80 dark:bg-[#18181B] px-3 py-1.5 text-[9px] font-bold text-[#18181B] dark:text-[#A1A1AA] hover:bg-[#F4F4F5] dark:hover:bg-[#27272A] transition disabled:opacity-50"
+                      className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl border border-[#E4E4E7]/60 dark:border-[#27272A] bg-[#F4F4F5]/80 dark:bg-[#18181B] px-3 py-1.5 text-[9px] font-bold text-[#18181B] dark:text-[#A1A1AA] hover:bg-[#F4F4F5] dark:hover:bg-[#27272A] hover:border-[#18181B]/30 transition-all active:scale-[0.97] disabled:opacity-50"
                     >
-                      {q}
+                      <Sparkles className="w-2.5 h-2.5 text-[#D4AF37] shrink-0" strokeWidth={1.75} />
+                      <span>{q}</span>
                     </button>
                   ))}
                 </div>
 
                 {/* Input Area — Phase 1.4: text-base on mobile to prevent iOS Safari auto-zoom */}
                 <div className="shrink-0 border-t border-black/5 dark:border-white/10 bg-white dark:bg-[#09090B] p-3 sm:p-3.5">
-                  <form
+                  <motion.form
+                    animate={inputShake ? { x: [-8, 8, -6, 6, -3, 3, 0] } : { x: 0 }}
+                    transition={{ duration: 0.35, ease: "easeInOut" }}
                     onSubmit={(e) => {
                       e.preventDefault();
                       handleSendMessage();
@@ -1584,18 +1593,18 @@ export default function FloatingChat() {
                       value={input}
                       onChange={(e) => setInput(e.target.value)}
                       placeholder="Ask concierge or book talent..."
-                      className="flex-1 rounded-full border border-black/10 dark:border-white/10 bg-[#FAFAFA] dark:bg-[#18181B]/50 px-4 py-2.5 text-base sm:text-xs font-medium text-[#18181B] dark:text-[#F4F4F5] placeholder:text-[#71717A]/60 dark:placeholder:text-[#A1A1AA]/50 focus:border-[#18181B] dark:focus:border-white focus:outline-none transition-colors"
+                      className="flex-1 rounded-full border border-black/10 dark:border-white/10 bg-[#FAFAFA] dark:bg-[#18181B]/50 px-4 py-2.5 text-base sm:text-xs font-medium text-[#18181B] dark:text-[#F4F4F5] placeholder:text-[#52525B] dark:placeholder:text-[#A1A1AA]/50 focus:border-[#18181B] dark:focus:border-white focus:outline-none transition-colors"
                       disabled={isLoading}
                     />
                     <button
                       type="submit"
-                      disabled={!input.trim() || isLoading}
-                      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-r from-[#18181B] to-[#18181B] text-white border border-[#18181B]/50 disabled:opacity-50 hover:scale-105 transition shadow-md"
+                      disabled={isLoading}
+                      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#18181B] text-white border border-[#D4AF37]/60 hover:border-[#D4AF37] hover:scale-105 active:scale-95 transition-all shadow-[0_4px_12px_rgba(24,24,27,0.2)] disabled:opacity-50"
                       aria-label="Send message"
                     >
-                      <Send size={15} className="ml-0.5" />
+                      <Send size={15} className="ml-0.5 text-[#D4AF37]" strokeWidth={1.75} />
                     </button>
-                  </form>
+                  </motion.form>
                 </div>
               </>
             )}

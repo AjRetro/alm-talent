@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { motion } from "framer-motion";
 import { useSession } from "next-auth/react";
 import { toast } from "sonner";
 import {
@@ -132,15 +133,20 @@ export function OneClickBookingCard({
     return (
       <div className="rounded-3xl p-5 sm:p-6 bg-[#18181B] dark:bg-[#18181B] text-[#FFFFFF] border border-white/15 shadow-xl space-y-4">
         <div className="flex items-center justify-between border-b border-white/10 pb-3">
-          <div className="flex items-center gap-2">
-            <div className="w-7 h-7 rounded-full bg-white text-[#18181B] flex items-center justify-center font-black">
-              <CheckCircle2 size={16} />
-            </div>
+          <div className="flex items-center gap-2.5">
+            <motion.div 
+              initial={{ scale: 0.4, opacity: 0 }}
+              animate={{ scale: [0.4, 1.25, 1.0], opacity: 1 }}
+              transition={{ duration: 0.45, ease: [0.34, 1.56, 0.64, 1] }}
+              className="w-8 h-8 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-400 flex items-center justify-center font-black shadow-[0_0_12px_rgba(16,185,129,0.3)]"
+            >
+              <CheckCircle2 size={18} strokeWidth={2} />
+            </motion.div>
             <div>
               <span className="text-[10px] font-heading font-black uppercase tracking-widest text-white">
                 Booking Confirmed ✓
               </span>
-              <p className="text-[9px] font-sans text-[#A1A1AA]">
+              <p className="text-[9px] font-sans text-[#E4E4E7]/80">
                 Ref #{confirmedBookingId.slice(-8).toUpperCase()}
               </p>
             </div>
@@ -156,7 +162,7 @@ export function OneClickBookingCard({
           <strong className="text-white">{data.eventDate}</strong>.
         </p>
 
-        <div className="p-3.5 rounded-2xl bg-white/5 border border-white/10 space-y-1.5 text-[10px] text-[#A1A1AA]">
+        <div className="p-3.5 rounded-2xl bg-white/5 border border-white/10 space-y-1.5 text-[10px] text-[#E4E4E7]">
           <div className="flex justify-between items-center text-white font-bold">
             <span>Escrow Lock-In</span>
             <span>₱{data.baseRate.toLocaleString()}</span>
@@ -172,14 +178,14 @@ export function OneClickBookingCard({
               href={`/client/dashboard`}
               className="flex-1 py-2.5 px-3 rounded-xl bg-white text-[#18181B] font-heading font-bold uppercase tracking-wider text-[10px] hover:opacity-90 transition shadow flex items-center justify-center gap-1.5"
             >
-              <MessageCircle size={13} /> Chat w/ Talent
+              <MessageCircle size={13} strokeWidth={1.75} /> Chat w/ Talent
             </Link>
           ) : (
             <Link
               href="/client/dashboard"
               className="flex-1 py-2.5 px-3 rounded-xl bg-white text-[#18181B] font-heading font-bold uppercase tracking-wider text-[10px] hover:opacity-90 transition shadow flex items-center justify-center gap-1.5"
             >
-              <ExternalLink size={13} /> Client Dashboard
+              <ExternalLink size={13} strokeWidth={1.75} /> Client Dashboard
             </Link>
           )}
         </div>
@@ -220,12 +226,12 @@ export function OneClickBookingCard({
               {data.talentName}
             </h4>
             <div className="flex items-center gap-1.5 flex-wrap mt-0.5">
-              <span className="text-[10px] font-sans font-semibold text-[#71717A] dark:text-[#A1A1AA] uppercase tracking-wider">
+              <span className="text-[10px] font-sans font-semibold text-[#52525B] dark:text-[#E4E4E7] uppercase tracking-wider">
                 {data.category}
               </span>
               <span className="text-[10px] text-[#A1A1AA]">·</span>
               <span className="inline-flex items-center gap-0.5 text-[10px] font-bold text-[#18181B] dark:text-[#FFFFFF]">
-                <Star size={9} className="text-[#18181B] dark:text-[#FFFFFF] fill-current" />
+                <Star size={9} className="text-[#D4AF37] fill-[#D4AF37]" strokeWidth={1.75} />
                 {(data.rating || 4.9).toFixed(1)}
               </span>
             </div>
@@ -235,7 +241,7 @@ export function OneClickBookingCard({
         <button
           type="button"
           onClick={() => onViewProfile && onViewProfile(data.talentProfileId || data.talentId)}
-          className="text-[9px] font-sans font-bold text-[#71717A] dark:text-[#A1A1AA] hover:text-[#18181B] dark:hover:text-white uppercase tracking-wider hover:underline shrink-0"
+          className="text-[9px] font-sans font-bold text-[#52525B] dark:text-[#E4E4E7] hover:text-[#18181B] dark:hover:text-white uppercase tracking-wider hover:underline shrink-0"
         >
           View Profile ↗
         </button>
@@ -243,7 +249,7 @@ export function OneClickBookingCard({
 
       {/* Crisp 1-Line Highlight Badge (Complements chat bubble with zero paragraph repetition) */}
       <div className="px-3 py-2 rounded-xl bg-[#F4F4F5] dark:bg-[#27272A] border border-black/5 dark:border-white/5 flex items-center gap-2 text-[11px] font-sans font-medium text-[#18181B] dark:text-[#E4E4E7]">
-        <CheckCircle2 size={13} className="text-emerald-500 shrink-0" />
+        <CheckCircle2 size={13} className="text-emerald-500 shrink-0" strokeWidth={1.75} />
         <span className="truncate">
           {data.highlightBadge || `✓ Best fit for ${data.category} • ★ ${(data.rating || 4.9).toFixed(1)} • Free on ${data.eventDate}`}
         </span>
@@ -252,34 +258,34 @@ export function OneClickBookingCard({
       {/* Locked Event Details Grid */}
       <div className="space-y-2 text-xs font-sans">
         <div className="flex justify-between items-center">
-          <span className="text-[#71717A] dark:text-[#A1A1AA] text-[10px] uppercase font-bold">Event</span>
+          <span className="text-[#52525B] dark:text-[#E4E4E7] text-[10px] uppercase font-bold">Event</span>
           <span className="font-bold text-[#18181B] dark:text-[#FFFFFF] text-right truncate max-w-[200px]">
             {data.eventName}
           </span>
         </div>
         <div className="flex justify-between items-center">
-          <span className="text-[#71717A] dark:text-[#A1A1AA] text-[10px] uppercase font-bold">Date</span>
+          <span className="text-[#52525B] dark:text-[#E4E4E7] text-[10px] uppercase font-bold">Date</span>
           <span className="font-bold text-[#18181B] dark:text-[#FFFFFF] flex items-center gap-1">
-            <Calendar size={12} className="text-[#71717A] shrink-0" />
+            <Calendar size={12} className="text-[#52525B] dark:text-[#E4E4E7] shrink-0" strokeWidth={1.75} />
             {data.eventDate}
           </span>
         </div>
         <div className="flex justify-between items-center">
-          <span className="text-[#71717A] dark:text-[#A1A1AA] text-[10px] uppercase font-bold">Call Time</span>
+          <span className="text-[#52525B] dark:text-[#E4E4E7] text-[10px] uppercase font-bold">Call Time</span>
           <span className="font-bold text-[#18181B] dark:text-[#FFFFFF] flex items-center gap-1">
-            <Clock size={12} className="text-[#71717A] shrink-0" />
+            <Clock size={12} className="text-[#52525B] dark:text-[#E4E4E7] shrink-0" strokeWidth={1.75} />
             {modifiedTime} – {data.endTime || "22:00"}
           </span>
         </div>
         <div className="flex justify-between items-center">
-          <span className="text-[#71717A] dark:text-[#A1A1AA] text-[10px] uppercase font-bold">Venue</span>
+          <span className="text-[#52525B] dark:text-[#E4E4E7] text-[10px] uppercase font-bold">Venue</span>
           <span className="font-bold text-[#18181B] dark:text-[#FFFFFF] flex items-center gap-1 max-w-[190px] truncate">
-            <MapPin size={12} className="text-[#71717A] shrink-0" />
+            <MapPin size={12} className="text-[#52525B] dark:text-[#E4E4E7] shrink-0" strokeWidth={1.75} />
             {modifiedLocation}
           </span>
         </div>
         <div className="flex justify-between items-center pt-2 border-t border-black/5 dark:border-white/10">
-          <span className="text-[#71717A] dark:text-[#A1A1AA] text-[10px] uppercase font-black font-heading">
+          <span className="text-[#52525B] dark:text-[#E4E4E7] text-[10px] uppercase font-black font-heading">
             Starting Rate
           </span>
           <span className="font-heading font-black text-sm text-[#18181B] dark:text-[#FFFFFF]">
@@ -293,16 +299,16 @@ export function OneClickBookingCard({
         <button
           type="button"
           onClick={() => setShowModifyAccordion((prev) => !prev)}
-          className="w-full flex items-center justify-between py-1.5 px-2 text-[10px] font-bold text-[#71717A] dark:text-[#A1A1AA] hover:text-[#18181B] dark:hover:text-white transition"
+          className="w-full flex items-center justify-between py-1.5 px-2 text-[10px] font-bold text-[#52525B] dark:text-[#E4E4E7] hover:text-[#18181B] dark:hover:text-white transition"
         >
           <span>Modify Time or Venue</span>
-          {showModifyAccordion ? <ChevronUp size={12} /> : <ChevronDown size={12} />}
+          {showModifyAccordion ? <ChevronUp size={12} strokeWidth={1.75} /> : <ChevronDown size={12} strokeWidth={1.75} />}
         </button>
 
         {showModifyAccordion && (
           <div className="mt-2 p-3 rounded-2xl bg-[#FAFAFA] dark:bg-[#27272A]/50 border border-black/5 dark:border-white/5 space-y-2.5 text-xs">
             <div>
-              <label className="text-[9px] uppercase font-bold text-[#71717A] dark:text-[#A1A1AA] block mb-1">
+              <label className="text-[9px] uppercase font-bold text-[#52525B] dark:text-[#E4E4E7] block mb-1">
                 Select Call Time
               </label>
               <div className="flex gap-1.5 flex-wrap">
@@ -314,7 +320,7 @@ export function OneClickBookingCard({
                     className={`px-2.5 py-1 rounded-lg text-[10px] font-bold transition ${
                       modifiedTime === timeOption
                         ? "bg-[#18181B] text-white dark:bg-white dark:text-[#18181B]"
-                        : "bg-black/5 dark:bg-white/10 text-[#71717A] dark:text-[#A1A1AA]"
+                        : "bg-black/5 dark:bg-white/10 text-[#52525B] dark:text-[#E4E4E7]"
                     }`}
                   >
                     {timeOption}
@@ -324,7 +330,7 @@ export function OneClickBookingCard({
             </div>
 
             <div>
-              <label className="text-[9px] uppercase font-bold text-[#71717A] dark:text-[#A1A1AA] block mb-1">
+              <label className="text-[9px] uppercase font-bold text-[#52525B] dark:text-[#E4E4E7] block mb-1">
                 Venue / City
               </label>
               <input
@@ -343,10 +349,10 @@ export function OneClickBookingCard({
       {showAuthGate && (
         <div className="rounded-2xl p-3.5 bg-black/5 dark:bg-white/10 border border-black/10 dark:border-white/20 space-y-2">
           <div className="flex items-center gap-2 text-[#18181B] dark:text-white">
-            <Lock size={13} />
+            <Lock size={13} strokeWidth={1.75} />
             <span className="text-[10px] font-heading font-black uppercase tracking-wider">Sign In Required</span>
           </div>
-          <p className="text-[11px] text-[#71717A] dark:text-[#A1A1AA]">
+          <p className="text-[11px] text-[#52525B] dark:text-[#E4E4E7]">
             Please sign in with your email to lock in this reservation for <strong>{data.talentName}</strong>.
           </p>
           <div className="flex gap-2 pt-1">
@@ -359,7 +365,7 @@ export function OneClickBookingCard({
             <button
               type="button"
               onClick={() => setShowAuthGate(false)}
-              className="py-2 px-3 rounded-xl bg-black/5 dark:bg-white/10 text-[9px] font-bold text-[#71717A]"
+              className="py-2 px-3 rounded-xl bg-black/5 dark:bg-white/10 text-[9px] font-bold text-[#52525B]"
             >
               Cancel
             </button>
@@ -372,16 +378,16 @@ export function OneClickBookingCard({
         type="button"
         onClick={handleOneClickConfirm}
         disabled={isSubmitting}
-        className="w-full py-3.5 px-4 rounded-2xl bg-[#18181B] hover:bg-black text-white dark:bg-white dark:text-[#18181B] dark:hover:bg-white/95 font-heading font-black text-xs uppercase tracking-widest shadow-xl hover:scale-[1.01] active:scale-[0.99] transition-all flex items-center justify-center gap-2 disabled:opacity-50"
+        className="w-full py-3.5 px-4 rounded-2xl bg-[#18181B] text-white border border-[#D4AF37]/60 hover:border-[#D4AF37] font-heading font-black text-xs uppercase tracking-widest shadow-[0_10px_25px_-5px_rgba(24,24,27,0.4),0_0_15px_rgba(212,175,55,0.15)] hover:scale-[1.01] active:scale-[0.98] transition-all flex items-center justify-center gap-2 disabled:opacity-50 group"
       >
         {isSubmitting ? (
           <>
-            <Loader2 size={14} className="animate-spin" />
+            <Loader2 size={14} className="animate-spin text-[#D4AF37]" strokeWidth={1.75} />
             <span>Locking Reservation...</span>
           </>
         ) : (
           <>
-            <Zap size={14} className="fill-current" />
+            <Zap size={14} className="fill-[#D4AF37] text-[#D4AF37] group-hover:scale-110 transition-transform" strokeWidth={1.75} />
             <span>Confirm & Book {data.talentName.split(" ")[0]} Now →</span>
           </>
         )}

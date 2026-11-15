@@ -35,11 +35,9 @@ export default function HowItWorksSection() {
       id: "stage-1",
       stepNumber: "01",
       shortLabel: "01. Curate",
-      phaseBadge: "Phase 01 • Discovery & Dates",
       title: "Curate & Availability",
-      subtitle: "Filter verified disciplines and lock real-time calendar availability.",
       description:
-        "Access our international roster by category and verified metrics. Filter live dates with instant calendar confirmation—zero agency back-and-forth.",
+        "Access our verified roster by category and verified metrics. Filter live dates with instant calendar confirmation—zero agency back-and-forth.",
       microScene: "calendar",
       guarantee: "Live Calendar Sync",
     },
@@ -47,9 +45,7 @@ export default function HowItWorksSection() {
       id: "stage-2",
       stepNumber: "02",
       shortLabel: "02. Instant",
-      phaseBadge: "Phase 02 • Escrow & Contract",
       title: "Instant Lock-In & Brief",
-      subtitle: "Vault booking funds in escrow and seal milestone contracts.",
       description:
         "Draft tailored event briefs or trigger AI Concierge dispatch. Client payments are held securely in escrow and released only upon milestone satisfaction.",
       microScene: "brief",
@@ -59,9 +55,7 @@ export default function HowItWorksSection() {
       id: "stage-3",
       stepNumber: "03",
       shortLabel: "03. Flawless",
-      phaseBadge: "Phase 03 • Production & Release",
       title: "Flawless Execution",
-      subtitle: "Milestone-verified delivery with automated escrow settlement.",
       description:
         "Talent arrives on schedule with verified attendance protocols. Approve deliverables, release vaulted escrow funds, and log a permanent review.",
       microScene: "milestone",
@@ -86,7 +80,7 @@ export default function HowItWorksSection() {
             ======================================================== */}
         <div className="mb-14 sm:mb-18 md:text-center max-w-2xl mx-auto">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-white/10 bg-white/5 backdrop-blur-md mb-4 shadow-sm">
-            <Layers className="w-4 h-4 text-[#FFFFFF]" />
+            <Layers className="w-4 h-4 text-[#FFFFFF]" strokeWidth={1.75} />
             <span className="text-[10px] font-sans font-semibold uppercase tracking-widest text-[#E4E4E7]">
               The Booking Process
             </span>
@@ -97,7 +91,7 @@ export default function HowItWorksSection() {
               Works.
             </span>
           </h2>
-          <p className="text-[#A1A1AA] font-sans text-sm sm:text-base mt-3 leading-relaxed">
+          <p className="text-[#E4E4E7] font-sans text-sm sm:text-base mt-3 leading-relaxed">
             An architectural three-stage operational storyboard—from real-time calendar discovery to escrow-guaranteed production.
           </p>
         </div>
@@ -173,21 +167,18 @@ export default function HowItWorksSection() {
 
                 {/* Stage Header */}
                 <div className="relative z-10">
-                  <div className="flex items-center justify-between mb-4">
-                    <span className="font-heading font-bold text-2xl text-white">
+                  <div className="flex items-center justify-between mb-3">
+                    <span className="font-heading font-black text-3xl text-white tracking-tighter">
                       {stage.stepNumber}
                     </span>
-                    <span className="text-[9px] font-sans font-semibold tracking-wider text-[#A1A1AA] uppercase px-2.5 py-1 rounded-full bg-white/5 border border-white/10">
-                      {stage.phaseBadge}
+                    <span className="text-[10px] font-sans font-bold uppercase tracking-wider text-[#D4AF37] bg-white/5 border border-white/10 px-3 py-1 rounded-full shadow-sm">
+                      {stage.guarantee}
                     </span>
                   </div>
 
                   <h3 className="font-heading font-bold text-xl sm:text-2xl text-white mb-2 tracking-tight">
                     {stage.title}
                   </h3>
-                  <p className="text-xs sm:text-sm font-sans font-normal text-[#A1A1AA] mb-6 leading-relaxed">
-                    {stage.subtitle}
-                  </p>
                 </div>
 
                 {/* ====================================================
@@ -406,12 +397,12 @@ export default function HowItWorksSection() {
                     {stage.description}
                   </p>
 
-                  <div className="pt-4 border-t border-white/10 flex items-center justify-between text-[9px] font-sans text-[#A1A1AA] uppercase tracking-wider">
-                    <span className="flex items-center gap-1.5 text-white font-semibold">
-                      <ShieldCheck className="w-3.5 h-3.5 text-white" />
-                      {stage.guarantee}
+                  <div className="pt-4 border-t border-white/10 flex items-center justify-between text-[10px] font-sans text-[#E4E4E7] uppercase tracking-wider">
+                    <span className="flex items-center gap-1.5 text-white font-bold">
+                      <ShieldCheck className="w-3.5 h-3.5 text-[#D4AF37]" strokeWidth={1.75} />
+                      Verified Milestone
                     </span>
-                    <span className="text-white/40">Step {stage.stepNumber}</span>
+                    <span className="text-white/60 font-mono">Stage {stage.stepNumber} / 03</span>
                   </div>
                 </div>
               </div>

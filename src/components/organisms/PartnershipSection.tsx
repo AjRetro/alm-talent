@@ -69,26 +69,26 @@ export default function PartnershipSection() {
       <div className="w-full bg-[#18181B] py-4 border-y border-white/10 overflow-hidden flex whitespace-nowrap relative z-20">
         <div className="flex animate-marquee text-[10px] sm:text-xs font-heading font-bold uppercase tracking-[0.2em] text-[#E4E4E7]">
           <span className="mx-6 sm:mx-10">Corporate Sponsors</span>
-          <span className="mx-2 text-[#71717A]">✦</span>
+          <span className="mx-2 text-[#D4AF37]">✦</span>
           <span className="mx-6 sm:mx-10">Media Broadcasters</span>
-          <span className="mx-2 text-[#71717A]">✦</span>
+          <span className="mx-2 text-[#D4AF37]">✦</span>
           <span className="mx-6 sm:mx-10">Luxury Venues</span>
-          <span className="mx-2 text-[#71717A]">✦</span>
+          <span className="mx-2 text-[#D4AF37]">✦</span>
           <span className="mx-6 sm:mx-10">Brand Activations</span>
-          <span className="mx-2 text-[#71717A]">✦</span>
+          <span className="mx-2 text-[#D4AF37]">✦</span>
         </div>
         <div
           className="flex animate-marquee text-[10px] sm:text-xs font-heading font-bold uppercase tracking-[0.2em] text-[#E4E4E7]"
           aria-hidden="true"
         >
           <span className="mx-6 sm:mx-10">Corporate Sponsors</span>
-          <span className="mx-2 text-[#71717A]">✦</span>
+          <span className="mx-2 text-[#D4AF37]">✦</span>
           <span className="mx-6 sm:mx-10">Media Broadcasters</span>
-          <span className="mx-2 text-[#71717A]">✦</span>
+          <span className="mx-2 text-[#D4AF37]">✦</span>
           <span className="mx-6 sm:mx-10">Luxury Venues</span>
-          <span className="mx-2 text-[#71717A]">✦</span>
+          <span className="mx-2 text-[#D4AF37]">✦</span>
           <span className="mx-6 sm:mx-10">Brand Activations</span>
-          <span className="mx-2 text-[#71717A]">✦</span>
+          <span className="mx-2 text-[#D4AF37]">✦</span>
         </div>
       </div>
 
@@ -108,7 +108,7 @@ export default function PartnershipSection() {
               ==================================================== */}
           <div className="lg:col-span-5 flex flex-col items-start">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-white/10 bg-white/5 backdrop-blur-md mb-6 shadow-sm">
-              <Handshake className="w-4 h-4 text-[#FFFFFF]" />
+              <Handshake className="w-4 h-4 text-[#FFFFFF]" strokeWidth={1.75} />
               <span className="text-[10px] font-sans font-semibold uppercase tracking-widest text-[#F4F4F5]">
                 The Ecosystem
               </span>
@@ -123,12 +123,12 @@ export default function PartnershipSection() {
             {/* Minimalist Editorial Pull-Quote Card */}
             <div className="p-5 rounded-2xl bg-white/[0.03] border border-white/10 backdrop-blur-md mb-8 max-w-md">
               <div className="flex items-start gap-3">
-                <Quote className="w-5 h-5 text-white/50 shrink-0 mt-0.5" />
+                <Quote className="w-5 h-5 text-white/50 shrink-0 mt-0.5" strokeWidth={1.75} />
                 <div>
                   <p className="font-sans text-xs sm:text-sm text-[#F4F4F5] italic leading-relaxed">
                     &ldquo;ALM represents the standard for luxury booking—where talent verification and escrow security meet runway excellence.&rdquo;
                   </p>
-                  <p className="font-sans text-[10px] text-[#A1A1AA] uppercase tracking-wider mt-2 font-medium">
+                  <p className="font-sans text-[10px] text-[#E4E4E7] uppercase tracking-wider mt-2 font-medium">
                     Editorial Director • Metropolitan Fashion Week
                   </p>
                 </div>
