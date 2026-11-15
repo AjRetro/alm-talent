@@ -209,14 +209,6 @@ export default function CTASection() {
                         {item.category}
                       </p>
                     </div>
-
-                    {/* Studio Flash Hover Pill */}
-                    {isHovered && (
-                      <div className="absolute inset-x-2.5 top-2.5 py-1 px-2.5 rounded-full bg-white text-[#18181B] text-[8px] font-heading font-bold uppercase tracking-wider flex items-center justify-between shadow-md">
-                        <span>Profile</span>
-                        <ArrowRight className="w-2.5 h-2.5 text-[#18181B]" />
-                      </div>
-                    )}
                   </div>
                 </Link>
               );
@@ -244,7 +236,7 @@ export default function CTASection() {
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
               <div className="absolute bottom-2.5 left-2.5 right-2.5">
                 <p className="font-heading text-xs font-bold text-white truncate">{item.name}</p>
-                <p className="text-[8px] font-sans text-[#A1A1AA] uppercase mt-0.5">{item.category}</p>
+                <p className="text-[8px] font-sans text-[#E4E4E7] uppercase mt-0.5">{item.category}</p>
               </div>
             </Link>
           ))}
@@ -257,16 +249,16 @@ export default function CTASection() {
         <div className="relative z-20 max-w-3xl text-center flex flex-col items-center p-6 sm:p-8 rounded-3xl border border-white/10 bg-white/[0.02] backdrop-blur-md shadow-2xl">
           {/* Eyebrow Pill */}
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-white/10 bg-white/5 backdrop-blur-md mb-4 shadow-sm">
-            <Sparkles className="w-3.5 h-3.5 text-[#FFFFFF]" />
+            <Sparkles className="w-3.5 h-3.5 text-[#D4AF37]" strokeWidth={1.75} />
             <span className="text-[10px] font-sans font-semibold uppercase tracking-widest text-[#FAFAFA]">
               Curated Talent Network
             </span>
           </div>
 
-          {/* Master Headline (Exact Preserved Text Size) */}
-          <h2 className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl tracking-tight text-[#FFFFFF] mb-4 leading-tight">
+          {/* Master Headline with Italic Keyword */}
+          <h2 className="font-heading font-black text-3xl sm:text-4xl lg:text-5xl tracking-tight text-[#FFFFFF] mb-4 leading-tight">
             Ready to curate your{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFFFFF] via-[#F4F4F5] to-[#A1A1AA]">
+            <span className="italic font-semibold text-transparent bg-clip-text bg-gradient-to-r from-[#FFFFFF] via-[#E4E4E7] to-[#D4AF37] pr-1">
               masterpiece?
             </span>
           </h2>
@@ -275,34 +267,35 @@ export default function CTASection() {
             Gain direct access to vetted high-fashion models, keynote luminaries, and executive event specialists. All bookings held in our verified escrow vault.
           </p>
 
-          {/* Action Buttons */}
+          {/* Action Buttons with Surgical Gold Focus */}
           <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
             <Link
               href="/roster"
-              className="group inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full bg-[#FFFFFF] text-[#18181B] font-heading text-xs sm:text-sm font-bold uppercase tracking-wider shadow-[0_4px_20px_rgba(255,255,255,0.15)] hover:shadow-[0_8px_30px_rgba(255,255,255,0.25)] hover:bg-[#F4F4F5] hover:scale-105 active:scale-95 transition-all duration-300"
+              className="group inline-flex items-center justify-center gap-3 px-8 py-3.5 rounded-full bg-[#FFFFFF] text-[#18181B] font-heading text-xs sm:text-sm font-black uppercase tracking-wider border border-[#D4AF37]/60 hover:border-[#D4AF37] shadow-[0_8px_30px_rgba(255,255,255,0.2),0_0_20px_rgba(212,175,55,0.15)] hover:bg-[#F4F4F5] hover:scale-105 active:scale-95 transition-all duration-200"
             >
+              <span className="w-2 h-2 rounded-full bg-[#D4AF37] animate-pulse shadow-[0_0_8px_#D4AF37]" />
               <span>Explore The Roster</span>
-              <ArrowRight className="w-4 h-4 text-[#18181B] group-hover:translate-x-1 transition-transform" />
+              <ArrowRight className="w-4 h-4 text-[#18181B] group-hover:translate-x-1 transition-transform" strokeWidth={1.75} />
             </Link>
 
             <Link
               href="/partners"
-              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full border border-white/20 bg-white/5 text-[#FAFAFA] font-heading text-xs sm:text-sm font-semibold uppercase tracking-wider hover:bg-white/10 hover:border-white/40 active:scale-95 transition-all duration-300"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full border border-white/20 bg-white/5 text-[#FAFAFA] font-heading text-xs sm:text-sm font-semibold uppercase tracking-wider hover:bg-white/10 hover:border-white/40 active:scale-95 transition-all duration-200"
             >
-              <Handshake className="w-4 h-4 text-white" />
+              <Handshake className="w-4 h-4 text-white" strokeWidth={1.75} />
               <span>Partner With ALM</span>
             </Link>
           </div>
 
           {/* Service Guarantees */}
-          <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 mt-8 pt-6 border-t border-white/10 text-[#71717A] text-[10px] sm:text-xs font-sans uppercase tracking-wider">
+          <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 mt-8 pt-6 border-t border-white/10 text-[10px] sm:text-xs font-sans uppercase tracking-wider">
             <span className="flex items-center gap-1.5 text-[#E4E4E7]">
-              <ShieldCheck className="w-3.5 h-3.5 text-white" />
+              <ShieldCheck className="w-3.5 h-3.5 text-[#D4AF37]" strokeWidth={1.75} />
               100% Escrow Protection
             </span>
-            <span className="hidden sm:inline">•</span>
+            <span className="hidden sm:inline text-white/30">•</span>
             <span className="text-[#E4E4E7]">Direct Talent Access</span>
-            <span className="hidden sm:inline">•</span>
+            <span className="hidden sm:inline text-white/30">•</span>
             <span className="text-[#E4E4E7]">24/7 Executive Concierge</span>
           </div>
         </div>

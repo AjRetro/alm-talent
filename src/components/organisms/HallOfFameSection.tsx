@@ -117,7 +117,7 @@ export default function HallOfFameSection() {
           className="text-center mb-12 sm:mb-16"
         >
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-white/10 bg-white/5 backdrop-blur-md mb-4 shadow-lg">
-            <Trophy className="w-4 h-4 text-[#FFFFFF]" />
+            <Trophy className="w-4 h-4 text-[#FFFFFF]" strokeWidth={1.75} />
             <span className="text-[10px] font-sans font-semibold uppercase tracking-widest text-[#F4F4F5]">
               Executive Rankings
             </span>
@@ -128,7 +128,7 @@ export default function HallOfFameSection() {
               Fame.
             </span>
           </h2>
-          <p className="text-[#A1A1AA] font-sans text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
+          <p className="text-[#E4E4E7] font-sans text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
             The verified Top 10 ranking of our most requested, highest-rated luxury event professionals.
           </p>
         </motion.div>
@@ -143,10 +143,10 @@ export default function HallOfFameSection() {
               <button
                 key={cat}
                 onClick={() => setActiveCategory(cat)}
-                className={`px-4 sm:px-6 py-2.5 text-[10px] sm:text-xs font-heading font-bold uppercase tracking-widest rounded-full transition-all duration-300 shrink-0 snap-center min-h-[40px] cursor-pointer ${
+                className={`px-4 sm:px-6 py-2.5 text-[10px] sm:text-xs font-heading font-bold uppercase tracking-widest rounded-full transition-all duration-200 shrink-0 snap-center min-h-[40px] cursor-pointer active:scale-[0.96] ${
                   activeCategory === cat
                     ? "bg-[#FFFFFF] text-[#18181B] shadow-lg scale-105"
-                    : "bg-white/5 text-[#F4F4F5]/70 hover:bg-white/10 hover:text-[#FFFFFF] border border-white/5"
+                    : "bg-white/5 text-[#F4F4F5]/80 hover:bg-white/10 hover:text-[#FFFFFF] border border-white/5"
                 }`}
               >
                 {cat}

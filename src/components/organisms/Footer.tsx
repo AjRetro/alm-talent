@@ -3,8 +3,26 @@
 import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
+import { Mail, Phone } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { DotPattern } from "@/components/ui/dot-pattern";
+
+// Uniform Lucide-compliant Facebook icon (strokeWidth={1.75})
+const Facebook = ({ size = 16, strokeWidth = 1.75, className }: { size?: number; strokeWidth?: number; className?: string }) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth={strokeWidth}
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className={className}
+  >
+    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+  </svg>
+);
 
 // Import Shadcn Dialog Components
 import {
@@ -15,12 +33,6 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-
-const Icons = {
-  Facebook: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>,
-  Mail: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>,
-  Phone: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-};
 
 export default function Footer() {
   return (
@@ -89,19 +101,19 @@ export default function Footer() {
             <ul className="space-y-4 text-sm font-bold text-[#F4F4F5]">
               <li>
                 <a href="mailto:almevents.2022@gmail.com" className="group hover:text-white transition-colors flex items-center gap-3">
-                  <span className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-white/10 transition-colors text-[#E4E4E7] group-hover:text-[#FFFFFF]">{Icons.Mail}</span> 
+                  <span className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-white/10 transition-colors text-[#E4E4E7] group-hover:text-[#FFFFFF]"><Mail size={16} strokeWidth={1.75} /></span> 
                   almevents.2022@gmail.com
                 </a>
               </li>
               <li>
                 <a href="tel:09988880409" className="group hover:text-white transition-colors flex items-center gap-3">
-                  <span className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-white/10 transition-colors text-[#E4E4E7] group-hover:text-[#FFFFFF]">{Icons.Phone}</span> 
+                  <span className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-white/10 transition-colors text-[#E4E4E7] group-hover:text-[#FFFFFF]"><Phone size={16} strokeWidth={1.75} /></span> 
                   0998 888 0409
                 </a>
               </li>
               <li>
                 <a href="https://www.facebook.com/almeventsandtalents" target="_blank" rel="noreferrer" className="group hover:text-white transition-colors flex items-center gap-3">
-                  <span className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-white/10 transition-colors text-[#E4E4E7] group-hover:text-[#FFFFFF]">{Icons.Facebook}</span> 
+                  <span className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-white/10 transition-colors text-[#E4E4E7] group-hover:text-[#FFFFFF]"><Facebook size={16} strokeWidth={1.75} /></span> 
                   ALM Events & Talents
                 </a>
               </li>
@@ -125,11 +137,11 @@ export default function Footer() {
               <DialogContent className="bg-[#FFFFFF] text-[#18181B] border-[#E4E4E7] sm:max-w-[600px]">
                 <DialogHeader>
                   <DialogTitle className="text-2xl font-black text-[#18181B]">Privacy Policy</DialogTitle>
-                  <DialogDescription className="text-[#71717A] font-medium">
+                  <DialogDescription className="text-[#52525B] font-medium">
                     Effective Date: {new Date().toLocaleDateString()}
                   </DialogDescription>
                 </DialogHeader>
-                <div className="max-h-[50vh] overflow-y-auto pr-6 space-y-4 text-sm font-medium leading-relaxed text-[#71717A] custom-scrollbar">
+                <div className="max-h-[50vh] overflow-y-auto pr-6 space-y-4 text-sm font-medium leading-relaxed text-[#52525B] custom-scrollbar">
                   <p>
                     <strong>1. Introduction</strong> <br />
                     At ALM Event Management, we take your privacy seriously. This policy explains how we collect, use, and protect your personal data when you use our client portal.
@@ -158,11 +170,11 @@ export default function Footer() {
               <DialogContent className="bg-[#FFFFFF] text-[#18181B] border-[#E4E4E7] sm:max-w-[600px]">
                 <DialogHeader>
                   <DialogTitle className="text-2xl font-black text-[#18181B]">Terms of Service</DialogTitle>
-                  <DialogDescription className="text-[#71717A] font-medium">
+                  <DialogDescription className="text-[#52525B] font-medium">
                     Effective Date: {new Date().toLocaleDateString()}
                   </DialogDescription>
                 </DialogHeader>
-                <div className="max-h-[50vh] overflow-y-auto pr-6 space-y-4 text-sm font-medium leading-relaxed text-[#71717A] custom-scrollbar">
+                <div className="max-h-[50vh] overflow-y-auto pr-6 space-y-4 text-sm font-medium leading-relaxed text-[#52525B] custom-scrollbar">
                   <p>
                     <strong>1. Agreement to Terms</strong> <br />
                     By accessing or using our client portal, you agree to be bound by these Terms of Service. If you disagree with any part of the terms, you do not have permission to access the service.

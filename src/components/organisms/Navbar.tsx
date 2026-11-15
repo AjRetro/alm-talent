@@ -113,11 +113,11 @@ export default function Navbar() {
           <Link href="/" className="flex items-center gap-1.5 group">
             <div className="flex items-baseline gap-1.5 font-bold tracking-tighter text-midnight">
               <span className="font-heading font-black text-xl tracking-tight text-[#18181B] group-hover:text-[#18181B] transition-colors">ALM</span>
-              <span className="text-[10px] uppercase tracking-[0.2em] text-[#71717A] font-black group-hover:text-[#18181B] transition-colors hidden sm:block">Agency</span>
+              <span className="text-[10px] uppercase tracking-[0.2em] text-[#52525B] font-black group-hover:text-[#18181B] transition-colors hidden sm:block">Agency</span>
             </div>
           </Link>
           
-          <nav className="hidden md:flex items-center gap-8 text-[10px] font-black uppercase tracking-widest text-[#71717A]">
+          <nav className="hidden md:flex items-center gap-8 text-[10px] font-black uppercase tracking-widest text-[#52525B]">
             <Link href="/roster" className="hover:text-[#18181B] transition-colors">The Roster</Link>
             <Link href="/partners" className="hover:text-[#18181B] transition-colors">Partnerships</Link>
           </nav>
@@ -137,7 +137,7 @@ export default function Navbar() {
                     <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-[#18181B] to-[#27272A] flex items-center justify-center text-white text-[10px] font-black uppercase tracking-wider group-hover:scale-105 transition-transform">
                       {user.initials}
                     </div>
-                    <ChevronDown className={`w-3.5 h-3.5 text-[#18181B] transition-transform duration-300 ${isProfileOpen ? "rotate-180" : ""}`} />
+                    <ChevronDown className={`w-3.5 h-3.5 text-[#18181B] transition-transform duration-300 ${isProfileOpen ? "rotate-180" : ""}`} strokeWidth={1.75} />
                   </button>
                   
                   <AnimatePresence>
@@ -155,18 +155,18 @@ export default function Navbar() {
                         </div>
                         <div className="p-2 flex flex-col gap-0.5">
                           <Link href={profileHref} onClick={() => setIsProfileOpen(false)} className="w-full text-left px-3 py-2.5 text-xs font-bold text-midnight dark:text-frost hover:bg-black/5 dark:hover:bg-white/5 rounded-xl transition-colors flex items-center gap-3">
-                            <User className="w-4 h-4 text-neutral-500 dark:text-chrome" /> {profileLabel}
+                            <User className="w-4 h-4 text-neutral-500 dark:text-chrome" strokeWidth={1.75} /> {profileLabel}
                           </Link>
                           <Link href="/partners" onClick={() => setIsProfileOpen(false)} className="w-full text-left px-3 py-2.5 text-xs font-bold text-midnight dark:text-frost hover:bg-black/5 dark:hover:bg-white/5 rounded-xl transition-colors flex items-center gap-3">
-                            <Handshake className="w-4 h-4 text-brand" /> Partnerships & Chat
+                            <Handshake className="w-4 h-4 text-brand" strokeWidth={1.75} /> Partnerships & Chat
                           </Link>
                           <Link href={settingsHref} onClick={() => setIsProfileOpen(false)} className="w-full text-left px-3 py-2.5 text-xs font-bold text-midnight dark:text-frost hover:bg-black/5 dark:hover:bg-white/5 rounded-xl transition-colors flex items-center gap-3">
-                            <Settings className="w-4 h-4 text-neutral-500 dark:text-chrome" /> Settings
+                            <Settings className="w-4 h-4 text-neutral-500 dark:text-chrome" strokeWidth={1.75} /> Settings
                           </Link>
                         </div>
                         <div className="p-2 border-t border-black/5 dark:border-white/5">
                           <button onClick={handleLogout} className="w-full text-left px-3 py-2.5 text-xs font-bold text-danger hover:bg-danger-tint rounded-xl transition-colors flex items-center gap-3">
-                            <LogOut className="w-4 h-4 text-danger" /> Log Out
+                            <LogOut className="w-4 h-4 text-danger" strokeWidth={1.75} /> Log Out
                           </button>
                         </div>
                       </motion.div>
@@ -178,7 +178,11 @@ export default function Navbar() {
 
             {/* Book Talent Button */}
             {isClientLoggedIn && (
-              <Link href="/roster" className="hidden sm:block px-5 py-2 text-[10px] font-black uppercase tracking-widest rounded-full bg-gradient-to-r from-[#18181B] to-[#27272A] text-white border border-[#18181B]/50 shadow-[0_4px_16px_rgba(24,24,27,0.18)] font-black transition-all hover:scale-105">
+              <Link 
+                href="/roster" 
+                className="hidden sm:inline-flex items-center gap-2 px-5 py-2 text-[10px] font-black uppercase tracking-widest rounded-full bg-[#18181B] text-white border border-[#D4AF37]/60 hover:border-[#D4AF37] shadow-[0_4px_16px_rgba(24,24,27,0.2),0_0_12px_rgba(212,175,55,0.15)] transition-all hover:scale-[1.02] active:scale-[0.96]"
+              >
+                <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37] animate-pulse shadow-[0_0_6px_#D4AF37]" />
                 Book Talent
               </Link>
             )}
@@ -188,7 +192,7 @@ export default function Navbar() {
               className="md:hidden text-midnight dark:text-frost w-9 h-9 flex items-center justify-center bg-black/5 dark:bg-white/5 rounded-full hover:bg-black/10 dark:hover:bg-white/10 active:scale-95 transition-all"
               aria-label="Open mobile navigation"
             >
-              <Menu className="w-5 h-5" />
+              <Menu className="w-5 h-5" strokeWidth={1.75} />
             </button>
           </div>
         </div>
@@ -216,7 +220,7 @@ export default function Navbar() {
                   className="text-midnight dark:text-frost w-11 h-11 flex items-center justify-center bg-black/5 dark:bg-white/5 rounded-full hover:bg-black/10 dark:hover:bg-white/10 active:scale-95 transition-colors"
                   aria-label="Close navigation"
                 >
-                  <X className="w-5 h-5" />
+                  <X className="w-5 h-5" strokeWidth={1.75} />
                 </button>
               </div>
               
@@ -258,7 +262,7 @@ export default function Navbar() {
                         onClick={() => setMobileMenuOpen(false)} 
                         className="w-full flex items-center gap-3 px-4 py-3.5 min-h-[44px] rounded-xl text-xs font-black uppercase tracking-widest text-midnight dark:text-frost bg-white dark:bg-white/5 border border-black/10 dark:border-white/10 active:scale-98 transition-all shadow-sm hover:bg-black/5 dark:hover:bg-white/10"
                       >
-                        <User className="w-4 h-4 text-carbon dark:text-white/60 shrink-0" /> 
+                        <User className="w-4 h-4 text-carbon dark:text-white/60 shrink-0" strokeWidth={1.75} /> 
                         <span>{profileLabel}</span>
                       </Link>
                       <Link 
@@ -266,7 +270,7 @@ export default function Navbar() {
                         onClick={() => setMobileMenuOpen(false)} 
                         className="w-full flex items-center gap-3 px-4 py-3.5 min-h-[44px] rounded-xl text-xs font-black uppercase tracking-widest text-midnight dark:text-frost bg-white dark:bg-white/5 border border-black/10 dark:border-white/10 active:scale-98 transition-all shadow-sm hover:bg-black/5 dark:hover:bg-white/10"
                       >
-                        <Handshake className="w-4 h-4 text-brand shrink-0" /> 
+                        <Handshake className="w-4 h-4 text-brand shrink-0" strokeWidth={1.75} /> 
                         <span>Partnerships & Chat</span>
                       </Link>
                       <Link 
@@ -274,7 +278,7 @@ export default function Navbar() {
                         onClick={() => setMobileMenuOpen(false)} 
                         className="w-full flex items-center gap-3 px-4 py-3.5 min-h-[44px] rounded-xl text-xs font-black uppercase tracking-widest text-midnight dark:text-frost bg-white dark:bg-white/5 border border-black/10 dark:border-white/10 active:scale-98 transition-all shadow-sm hover:bg-black/5 dark:hover:bg-white/10"
                       >
-                        <Settings className="w-4 h-4 text-carbon dark:text-white/60 shrink-0" /> 
+                        <Settings className="w-4 h-4 text-carbon dark:text-white/60 shrink-0" strokeWidth={1.75} /> 
                         <span>Settings</span>
                       </Link>
                       
@@ -283,7 +287,7 @@ export default function Navbar() {
                         onClick={handleLogout} 
                         className="w-full flex items-center justify-center gap-2.5 px-4 py-3.5 min-h-[48px] rounded-xl text-xs font-black uppercase tracking-widest text-danger bg-danger-tint border border-danger-border hover:bg-danger-tint/80 active:scale-98 transition-all shadow-sm mt-1"
                       >
-                        <LogOut className="w-4 h-4 text-danger shrink-0" /> 
+                        <LogOut className="w-4 h-4 text-danger shrink-0" strokeWidth={1.75} /> 
                         <span>Log Out</span>
                       </button>
                     </div>
