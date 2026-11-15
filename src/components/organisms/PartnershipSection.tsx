@@ -126,7 +126,7 @@ export default function PartnershipSection() {
                 <Quote className="w-5 h-5 text-white/50 shrink-0 mt-0.5" strokeWidth={1.75} />
                 <div>
                   <p className="font-sans text-xs sm:text-sm text-[#F4F4F5] italic leading-relaxed">
-                    &ldquo;ALM represents the standard for luxury booking—where talent verification and escrow security meet runway excellence.&rdquo;
+                    &ldquo;ALM represents the standard for luxury booking—where talent curation and booking reliability meet runway excellence.&rdquo;
                   </p>
                   <p className="font-sans text-[10px] text-[#E4E4E7] uppercase tracking-wider mt-2 font-medium">
                     Editorial Director • Metropolitan Fashion Week

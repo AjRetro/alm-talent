@@ -264,7 +264,7 @@ export default function CTASection() {
           </h2>
 
           <p className="text-[#E4E4E7] font-sans font-normal max-w-lg mx-auto mb-8 text-sm sm:text-base leading-relaxed">
-            Gain direct access to vetted high-fashion models, keynote luminaries, and executive event specialists. All bookings held in our verified escrow vault.
+            Gain direct access to vetted high-fashion models, keynote luminaries, and executive event specialists. All bookings backed by our verified talent management and concierge support.
           </p>
 
           {/* Action Buttons */}
@@ -291,7 +291,7 @@ export default function CTASection() {
           <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 mt-8 pt-6 border-t border-white/10 text-[10px] sm:text-xs font-sans uppercase tracking-wider">
             <span className="flex items-center gap-1.5 text-[#E4E4E7]">
               <ShieldCheck className="w-3.5 h-3.5 text-[#FFFFFF]" strokeWidth={1.75} />
-              100% Escrow Protection
+              100% Verified Talents
             </span>
             <span className="hidden sm:inline text-white/30">•</span>
             <span className="text-[#E4E4E7]">Direct Talent Access</span>
