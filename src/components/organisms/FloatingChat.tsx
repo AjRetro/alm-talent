@@ -194,7 +194,7 @@ const DEFAULT_MESSAGE: TextMessage = {
   id: "default-greeting",
   role: "bot",
   type: "text",
-  text: "Hello! I am your **ALM T.A.L.E.N.T. Concierge** — your personal luxury booking advisor. I can recommend verified artists for your event, check live rates and availability, and assist with booking from start to finish.\n\nHow may I elevate your celebration today?",
+  text: "Hi! Tell me about your event and date, and I'll pick the best talent for you and prepare a 1-click booking.",
   navPills: [
     { label: "Explore Talent Roster ↗", url: "/roster" },
     { label: "Top 10 Hall of Fame ↗", url: "/#hall-of-fame" },
@@ -663,7 +663,7 @@ export default function FloatingChat() {
           id: botId,
           role: "bot",
           type: "one_click_booking",
-          text: data.reply || `I have verified availability and prepared your 1-Click Reservation for **${data.oneClickData.talentName}**:`,
+          text: data.reply || `I picked **${data.oneClickData.talentName}** for your event. You can lock in their slot with one click below:`,
           oneClickData: data.oneClickData,
           slotMemory: data.slotMemory,
           navPills: data.navPills,

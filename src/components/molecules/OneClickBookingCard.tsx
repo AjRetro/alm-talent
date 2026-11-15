@@ -45,6 +45,7 @@ export interface OneClickBookingData {
   whyChoseReasoning?: string;
   roleFitRationale?: string;
   selectionReason?: string;
+  highlightBadge?: string;
 }
 
 interface OneClickBookingCardProps {
@@ -194,7 +195,7 @@ export function OneClickBookingCard({
         <div className="flex items-center gap-2">
           <div className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
           <span className="text-[10px] font-heading font-black uppercase tracking-widest text-[#18181B] dark:text-[#FFFFFF]">
-            {data.executiveMatchTitle || "AI EXECUTIVE SELECTION • BEST MATCH LOCKED"}
+            {data.executiveMatchTitle || "RECOMMENDED TALENT • READY TO BOOK"}
           </span>
         </div>
         <span className="text-[9px] font-sans font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-black/5 dark:bg-white/10 text-[#71717A] dark:text-[#A1A1AA]">
@@ -236,22 +237,17 @@ export function OneClickBookingCard({
           onClick={() => onViewProfile && onViewProfile(data.talentProfileId || data.talentId)}
           className="text-[9px] font-sans font-bold text-[#71717A] dark:text-[#A1A1AA] hover:text-[#18181B] dark:hover:text-white uppercase tracking-wider hover:underline shrink-0"
         >
-          View EPK ↗
+          View Profile ↗
         </button>
       </div>
 
-      {/* Executive Selection Callout Box */}
-      {(data.whyChoseReasoning || data.selectionReason) && (
-        <div className="p-3.5 rounded-2xl bg-[#F4F4F5] dark:bg-[#27272A] border border-black/5 dark:border-white/5 space-y-1">
-          <div className="flex items-center gap-1.5 text-[9px] font-heading font-black uppercase tracking-wider text-[#18181B] dark:text-white">
-            <Sparkles size={11} className="text-[#18181B] dark:text-white" />
-            <span>Why I Chose {data.talentName.split(" ")[0]} For You</span>
-          </div>
-          <p className="text-[11px] font-sans text-[#27272A] dark:text-[#E4E4E7] leading-relaxed">
-            {data.whyChoseReasoning || data.selectionReason}
-          </p>
-        </div>
-      )}
+      {/* Crisp 1-Line Highlight Badge (Complements chat bubble with zero paragraph repetition) */}
+      <div className="px-3 py-2 rounded-xl bg-[#F4F4F5] dark:bg-[#27272A] border border-black/5 dark:border-white/5 flex items-center gap-2 text-[11px] font-sans font-medium text-[#18181B] dark:text-[#E4E4E7]">
+        <CheckCircle2 size={13} className="text-emerald-500 shrink-0" />
+        <span className="truncate">
+          {data.highlightBadge || `✓ Best fit for ${data.category} • ★ ${(data.rating || 4.9).toFixed(1)} • Free on ${data.eventDate}`}
+        </span>
+      </div>
 
       {/* Locked Event Details Grid */}
       <div className="space-y-2 text-xs font-sans">
