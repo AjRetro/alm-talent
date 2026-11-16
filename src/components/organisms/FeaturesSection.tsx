@@ -1,7 +1,6 @@
 // src/components/organisms/FeaturesSection.tsx
 "use client";
 
-import Image from "next/image";
 import { motion } from "framer-motion";
 import {
   Calendar,
@@ -9,8 +8,11 @@ import {
   Star,
   Clock,
   CheckCircle2,
-  Sparkles,
 } from "lucide-react";
+import { ArmillaryGyroscope3D } from "@/components/atoms/ArmillaryGyroscope3D";
+import { GeodesicSphere3D } from "@/components/atoms/GeodesicSphere3D";
+import { PrismaticMonolith3D } from "@/components/atoms/PrismaticMonolith3D";
+import { HolographicRadar3D } from "@/components/atoms/HolographicRadar3D";
 
 export default function FeaturesSection() {
   return (
@@ -45,6 +47,7 @@ export default function FeaturesSection() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch [perspective:1400px]">
           {/* ========================================================
               PLACARD 01: SMART AI BOOKING CONCIERGE (Marcus Reyes)
+              With 3D Kinetic Armillary Gyroscope & Floating Hologram
               ======================================================== */}
           <motion.div
             initial={{ opacity: 0, y: 25 }}
@@ -87,43 +90,15 @@ export default function FeaturesSection() {
                 </p>
               </div>
 
-              {/* Plane 4: Floating 3D Talent Visual Card (Marcus Reyes) */}
-              <div className="mb-6 p-3 sm:p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E4E4E7] flex items-center justify-between gap-3 group-hover:border-[#18181B]/30 group-hover:bg-[#FFFFFF] group-hover:shadow-md transition-all duration-300">
-                <div className="flex items-center gap-3 min-w-0">
-                  <div className="relative w-12 h-12 sm:w-14 sm:h-14 rounded-xl overflow-hidden shrink-0 border border-[#E4E4E7] shadow-sm group-hover:scale-105 transition-transform duration-300">
-                    <Image
-                      src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=85"
-                      alt="Marcus Reyes"
-                      fill
-                      loading="lazy"
-                      decoding="async"
-                      sizes="56px"
-                      className="object-cover"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
-                  </div>
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-1.5 mb-0.5">
-                      <span className="text-xs sm:text-sm font-heading font-black text-[#18181B] truncate">
-                        Marcus Reyes
-                      </span>
-                      <span className="inline-flex items-center gap-0.5 text-[8.5px] font-sans font-bold text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200 shrink-0">
-                        <CheckCircle2 className="w-2.5 h-2.5" strokeWidth={1.75} /> Verified
-                      </span>
-                    </div>
-                    <p className="text-[10px] font-sans text-[#71717A] truncate font-medium">
-                      Host / Emcee • ★ 4.9 (34 events)
-                    </p>
-                  </div>
-                </div>
-                <div className="text-right shrink-0">
-                  <span className="text-[8.5px] font-sans font-bold text-[#71717A] uppercase tracking-wider block">
-                    Fast Pass Status
-                  </span>
-                  <span className="text-xs font-heading font-black text-[#18181B] block">
-                    Instant Match
-                  </span>
-                </div>
+              {/* TRUE 3D ANIMATED VISUAL: 3D Orbital Armillary Gyroscope Centerpiece */}
+              <div className="mb-6">
+                <ArmillaryGyroscope3D
+                  talentImage="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=85"
+                  talentName="Marcus Reyes"
+                  talentRole="Host / Emcee • ★ 4.9 (34 events)"
+                  badgeText="★ 4.9 Host Verified"
+                  statusText="Instant Match"
+                />
               </div>
             </div>
 
@@ -150,6 +125,7 @@ export default function FeaturesSection() {
 
           {/* ========================================================
               PLACARD 02: LIVE DATE AVAILABILITY FILTERING (Isabella Santos)
+              With 3D Geodesic Coordinate Sphere & Floating Matrix
               ======================================================== */}
           <motion.div
             initial={{ opacity: 0, y: 25 }}
@@ -192,43 +168,15 @@ export default function FeaturesSection() {
                 </p>
               </div>
 
-              {/* Plane 4: Floating 3D Talent Visual Card (Isabella Santos) */}
-              <div className="mb-6 p-3 sm:p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E4E4E7] flex items-center justify-between gap-3 group-hover:border-[#18181B]/30 group-hover:bg-[#FFFFFF] group-hover:shadow-md transition-all duration-300">
-                <div className="flex items-center gap-3 min-w-0">
-                  <div className="relative w-12 h-12 sm:w-14 sm:h-14 rounded-xl overflow-hidden shrink-0 border border-[#E4E4E7] shadow-sm group-hover:scale-105 transition-transform duration-300">
-                    <Image
-                      src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=800&q=85"
-                      alt="Isabella Santos"
-                      fill
-                      loading="lazy"
-                      decoding="async"
-                      sizes="56px"
-                      className="object-cover"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
-                  </div>
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-1.5 mb-0.5">
-                      <span className="text-xs sm:text-sm font-heading font-black text-[#18181B] truncate">
-                        Isabella Santos
-                      </span>
-                      <span className="inline-flex items-center gap-0.5 text-[8.5px] font-sans font-bold text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200 shrink-0">
-                        <CheckCircle2 className="w-2.5 h-2.5" strokeWidth={1.75} /> Verified
-                      </span>
-                    </div>
-                    <p className="text-[10px] font-sans text-[#71717A] truncate font-medium">
-                      Singer / Vocalist • ★ 5.0 (26 events)
-                    </p>
-                  </div>
-                </div>
-                <div className="text-right shrink-0">
-                  <span className="text-[8.5px] font-sans font-bold text-[#71717A] uppercase tracking-wider block">
-                    Calendar Hold
-                  </span>
-                  <span className="text-xs font-heading font-black text-emerald-600 block">
-                    Available May 8 ✓
-                  </span>
-                </div>
+              {/* TRUE 3D ANIMATED VISUAL: 3D Geodesic Coordinate Sphere Centerpiece */}
+              <div className="mb-6">
+                <GeodesicSphere3D
+                  talentImage="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=800&q=85"
+                  talentName="Isabella Santos"
+                  talentRole="Singer / Vocalist • ★ 5.0 (26 events)"
+                  badgeText="★ 5.0 Vocalist"
+                  statusText="Available May 8 ✓"
+                />
               </div>
             </div>
 
@@ -255,6 +203,7 @@ export default function FeaturesSection() {
 
           {/* ========================================================
               PLACARD 03: TRANSPARENT RATES & VERIFIED PORTFOLIOS (Elena Rostova)
+              With 3D Volumetric Prismatic Monolith & Etched Crystal Rates
               ======================================================== */}
           <motion.div
             initial={{ opacity: 0, y: 25 }}
@@ -297,43 +246,15 @@ export default function FeaturesSection() {
                 </p>
               </div>
 
-              {/* Plane 4: Floating 3D Talent Visual Card (Elena Rostova) */}
-              <div className="mb-6 p-3 sm:p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E4E4E7] flex items-center justify-between gap-3 group-hover:border-[#18181B]/30 group-hover:bg-[#FFFFFF] group-hover:shadow-md transition-all duration-300">
-                <div className="flex items-center gap-3 min-w-0">
-                  <div className="relative w-12 h-12 sm:w-14 sm:h-14 rounded-xl overflow-hidden shrink-0 border border-[#E4E4E7] shadow-sm group-hover:scale-105 transition-transform duration-300">
-                    <Image
-                      src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=85"
-                      alt="Elena Rostova"
-                      fill
-                      loading="lazy"
-                      decoding="async"
-                      sizes="56px"
-                      className="object-cover"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
-                  </div>
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-1.5 mb-0.5">
-                      <span className="text-xs sm:text-sm font-heading font-black text-[#18181B] truncate">
-                        Elena Rostova
-                      </span>
-                      <span className="inline-flex items-center gap-0.5 text-[8.5px] font-sans font-bold text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200 shrink-0">
-                        <CheckCircle2 className="w-2.5 h-2.5" strokeWidth={1.75} /> Verified
-                      </span>
-                    </div>
-                    <p className="text-[10px] font-sans text-[#71717A] truncate font-medium">
-                      Runway Model • ★ 4.9 (42 events)
-                    </p>
-                  </div>
-                </div>
-                <div className="text-right shrink-0">
-                  <span className="text-[8.5px] font-sans font-bold text-[#71717A] uppercase tracking-wider block">
-                    Starting Rate
-                  </span>
-                  <span className="text-xs font-heading font-black text-[#18181B] block">
-                    ₱15,000 Upfront
-                  </span>
-                </div>
+              {/* TRUE 3D ANIMATED VISUAL: 3D Volumetric Prismatic Monolith Centerpiece */}
+              <div className="mb-6">
+                <PrismaticMonolith3D
+                  talentImage="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=85"
+                  talentName="Elena Rostova"
+                  talentRole="Runway Model • ★ 4.9 (42 events)"
+                  badgeText="★ 4.9 Model"
+                  rateText="₱15,000 Upfront"
+                />
               </div>
             </div>
 
@@ -360,6 +281,7 @@ export default function FeaturesSection() {
 
           {/* ========================================================
               PLACARD 04: INSTANT RESERVATION & STATUS TRACKING (Julian Vance)
+              With 3D Kinetic Holographic Radar Vault
               ======================================================== */}
           <motion.div
             initial={{ opacity: 0, y: 25 }}
@@ -402,43 +324,15 @@ export default function FeaturesSection() {
                 </p>
               </div>
 
-              {/* Plane 4: Floating 3D Talent Visual Card (Julian Vance) */}
-              <div className="mb-6 p-3 sm:p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E4E4E7] flex items-center justify-between gap-3 group-hover:border-[#18181B]/30 group-hover:bg-[#FFFFFF] group-hover:shadow-md transition-all duration-300">
-                <div className="flex items-center gap-3 min-w-0">
-                  <div className="relative w-12 h-12 sm:w-14 sm:h-14 rounded-xl overflow-hidden shrink-0 border border-[#E4E4E7] shadow-sm group-hover:scale-105 transition-transform duration-300">
-                    <Image
-                      src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=85"
-                      alt="Julian Vance"
-                      fill
-                      loading="lazy"
-                      decoding="async"
-                      sizes="56px"
-                      className="object-cover"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
-                  </div>
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-1.5 mb-0.5">
-                      <span className="text-xs sm:text-sm font-heading font-black text-[#18181B] truncate">
-                        Julian Vance
-                      </span>
-                      <span className="inline-flex items-center gap-0.5 text-[8.5px] font-sans font-bold text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200 shrink-0">
-                        <CheckCircle2 className="w-2.5 h-2.5" strokeWidth={1.75} /> Verified
-                      </span>
-                    </div>
-                    <p className="text-[10px] font-sans text-[#71717A] truncate font-medium">
-                      Performer / MC • ★ 4.8 (19 events)
-                    </p>
-                  </div>
-                </div>
-                <div className="text-right shrink-0">
-                  <span className="text-[8.5px] font-sans font-bold text-[#71717A] uppercase tracking-wider block">
-                    Reservation Sync
-                  </span>
-                  <span className="text-xs font-heading font-black text-[#18181B] block">
-                    Ref #ALM-2027
-                  </span>
-                </div>
+              {/* TRUE 3D ANIMATED VISUAL: 3D Kinetic Holographic Radar Vault Centerpiece */}
+              <div className="mb-6">
+                <HolographicRadar3D
+                  talentImage="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=85"
+                  talentName="Julian Vance"
+                  talentRole="Performer / MC • ★ 4.8 (19 events)"
+                  badgeText="★ 4.8 MC"
+                  statusText="Ref #ALM-2027"
+                />
               </div>
             </div>
 
