@@ -68,8 +68,11 @@ export default function Navbar() {
   }, [mobileMenuOpen]);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 50);
-    window.addEventListener("scroll", handleScroll);
+    const handleScroll = () => {
+      const nextScrolled = window.scrollY > 50;
+      setScrolled((prev) => (prev !== nextScrolled ? nextScrolled : prev));
+    };
+    window.addEventListener("scroll", handleScroll, { passive: true });
     
     const handleClickOutside = (event: MouseEvent) => {
       if (profileRef.current && !profileRef.current.contains(event.target as Node)) {

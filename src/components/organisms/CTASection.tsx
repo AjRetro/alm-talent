@@ -4,7 +4,7 @@
 import { useState, useRef, useEffect, MouseEvent } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { motion, useMotionValue, useSpring, useTransform, useInView } from "framer-motion";
 import { ArrowRight, Sparkles, ShieldCheck, Handshake } from "lucide-react";
 
 const LOOKBOOK_TALENTS = [
@@ -89,6 +89,7 @@ const LOOKBOOK_TALENTS = [
 
 export default function CTASection() {
   const sectionRef = useRef<HTMLElement>(null);
+  const isInView = useInView(sectionRef, { once: false, margin: "-50px" });
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
   const [paparazziFlashIdx, setPaparazziFlashIdx] = useState<number | null>(null);
 
@@ -104,7 +105,7 @@ export default function CTASection() {
   const rotateY = useTransform(smoothX, [-0.5, 0.5], [-7, 7]);
 
   const handleMouseMove = (e: MouseEvent<HTMLElement>) => {
-    if (!sectionRef.current) return;
+    if (!sectionRef.current || !isInView) return;
     const rect = sectionRef.current.getBoundingClientRect();
     const xPct = (e.clientX - rect.left) / rect.width - 0.5;
     const yPct = (e.clientY - rect.top) / rect.height - 0.5;
@@ -118,26 +119,25 @@ export default function CTASection() {
     setHoveredIdx(null);
   };
 
-  // Autonomous Paparazzi Flash Strobe Rhythm
+  // Autonomous Paparazzi Flash Strobe Rhythm (Gated to active viewport)
   useEffect(() => {
+    if (!isInView || hoveredIdx !== null) return;
     const interval = setInterval(() => {
       // Pick a random talent portrait to briefly catch the flash if user is not actively hovering
-      if (hoveredIdx === null) {
-        const randomIdx = Math.floor(Math.random() * LOOKBOOK_TALENTS.length);
-        setPaparazziFlashIdx(randomIdx);
-        setTimeout(() => setPaparazziFlashIdx(null), 400);
-      }
+      const randomIdx = Math.floor(Math.random() * LOOKBOOK_TALENTS.length);
+      setPaparazziFlashIdx(randomIdx);
+      setTimeout(() => setPaparazziFlashIdx(null), 400);
     }, 2800);
 
     return () => clearInterval(interval);
-  }, [hoveredIdx]);
+  }, [isInView, hoveredIdx]);
 
   return (
     <section
       ref={sectionRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="relative z-20 py-20 sm:py-24 lg:py-28 w-full overflow-hidden bg-[#09090B] text-white select-none"
+      className="relative z-20 py-24 lg:py-32 w-full overflow-hidden bg-[#09090B] text-white select-none"
     >
       {/* Subtle Studio Radial Glow */}
       <div className="hidden md:block pointer-events-none">
@@ -189,6 +189,8 @@ export default function CTASection() {
                       src={item.image}
                       alt={item.name}
                       fill
+                      loading="lazy"
+                      decoding="async"
                       sizes="200px"
                       className={`object-cover transition-all duration-400 ${
                         isHovered || isPaparazziFlashed
@@ -230,6 +232,8 @@ export default function CTASection() {
                 src={item.image}
                 alt={item.name}
                 fill
+                loading="lazy"
+                decoding="async"
                 sizes="150px"
                 className="object-cover"
               />

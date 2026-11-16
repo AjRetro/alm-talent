@@ -77,13 +77,13 @@ export default function Preloader({ imageUrls = DEFAULT_PRELOAD_IMAGES, onComple
     });
 
     // 5. Video-Edit Whip-Sweep Sequence
-    // Phase 1 (Holding): Wordmark + Laser Line (0 - 450ms)
+    // Phase 1 (Holding): Wordmark + Laser Line (0 - 350ms)
     const tWhip = setTimeout(() => {
       setPhase("whip");
       scrollToTop();
-    }, 450);
+    }, 350);
 
-    // Phase 2 (Done): Unlock scroll & mark session complete (850ms)
+    // Phase 2 (Done): Unlock scroll & mark session complete (700ms)
     const tDone = setTimeout(() => {
       setPhase("done");
       setIsVisible(false);
@@ -93,7 +93,7 @@ export default function Preloader({ imageUrls = DEFAULT_PRELOAD_IMAGES, onComple
         sessionStorage.setItem("alm_preloader_seen", "true");
       } catch {}
       onCompleteRef.current?.();
-    }, 850);
+    }, 700);
 
     return () => {
       clearTimeout(tWhip);
