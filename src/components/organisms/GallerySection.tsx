@@ -35,7 +35,7 @@ export default function GallerySection() {
   if (galleryItems.length === 0) return null;
 
   return (
-    <section className="relative z-20 py-24 lg:py-32 w-full overflow-hidden bg-[#FAFAFA] border-b border-[#E4E4E7]/60">
+    <section className="relative z-20 py-24 lg:py-32 w-full overflow-hidden bg-[#FAFAFA]">
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-16">
@@ -72,9 +72,14 @@ export default function GallerySection() {
         </div>
 
         {/* DESKTOP VIEW: High-Fashion Expanding Editorial Gallery (Strictly Non-Clickable cursor-default) */}
-        <div className="hidden md:flex h-[520px] lg:h-[620px] gap-3 lg:gap-4 w-full select-none">
+        <div className="hidden md:flex h-[520px] lg:h-[620px] gap-3 lg:gap-4 w-full select-none [perspective:1600px] [transform-style:preserve-3d]">
           {galleryItems.map((item, index) => {
             const isActive = hoveredIndex === index;
+            const rotationYClass = isActive
+              ? "[transform:rotateY(0deg)]"
+              : index < hoveredIndex
+              ? "[transform:rotateY(3.5deg)]"
+              : "[transform:rotateY(-3.5deg)]";
 
             return (
               <motion.div
@@ -82,7 +87,7 @@ export default function GallerySection() {
                 onMouseEnter={() => setHoveredIndex(index)}
                 layout
                 transition={{ type: "spring", stiffness: 220, damping: 28 }}
-                className={`relative overflow-hidden rounded-3xl cursor-default group flex-shrink-0 md:flex-shrink transition-all duration-300 border border-[#E4E4E7] ${
+                className={`relative overflow-hidden rounded-3xl cursor-default group flex-shrink-0 md:flex-shrink transition-all duration-500 will-change-transform border border-[#E4E4E7] ${rotationYClass} ${
                   isActive
                     ? "flex-[4] lg:flex-[5] shadow-[0_20px_50px_rgba(24,24,27,0.12)] border-[#18181B]/30"
                     : "flex-[1] opacity-85 hover:opacity-100 shadow-sm"

@@ -36,7 +36,7 @@ export default function PublicLandingPage() {
   }, []);
 
   return (
-    <div className="min-h-screen font-sans text-[#18181B] overflow-x-hidden flex flex-col relative z-0 [perspective:1600px]">
+    <div className="min-h-screen font-sans text-[#18181B] overflow-x-hidden flex flex-col relative z-0">
       
       {/* =========================================
           MINIMALIST FORMAL PRELOADER
@@ -56,7 +56,7 @@ export default function PublicLandingPage() {
       <HeroSection />
 
       {/* Continuous 3D Scroll-Morph Wrapper: Features (Why Choose ALM) */}
-      <ScrollMorphSection depth="medium">
+      <ScrollMorphSection depth="subtle">
         <FeaturesSection />
       </ScrollMorphSection>
 
@@ -70,28 +70,26 @@ export default function PublicLandingPage() {
         <GallerySection /> 
       </ScrollMorphSection>
 
-      {/* Continuous 3D Scroll-Morph Wrapper: The Ecosystem & Partnerships */}
-      <ScrollMorphSection depth="medium">
-        <PartnershipSection />
-      </ScrollMorphSection>
+      {/* Theatrical Twilight Portal: The Ecosystem & Partnerships */}
+      <PartnershipSection />
 
-      {/* Continuous 3D Scroll-Morph Wrapper: Hall of Fame */}
-      <ScrollMorphSection depth="medium">
+      {/* Top 10 Tiered Amphitheater */}
+      <ScrollMorphSection depth="subtle">
         <HallOfFameSection />
       </ScrollMorphSection>
 
-      {/* Continuous 3D Scroll-Morph Wrapper: Testimonials & Social Proof */}
+      {/* Testimonials */}
       <ScrollMorphSection depth="subtle">
         <TestimonialSection /> 
       </ScrollMorphSection>
 
-      {/* Continuous 3D Scroll-Morph Wrapper: Frequently Asked Questions */}
+      {/* FAQ Monolith */}
       <ScrollMorphSection depth="subtle">
         <FAQSection />
       </ScrollMorphSection>
 
-      {/* Continuous 3D Scroll-Morph Wrapper: CTA Lookbook Arc */}
-      <ScrollMorphSection depth="medium">
+      {/* CTA Lookbook Arc */}
+      <ScrollMorphSection depth="subtle">
         <CTASection /> 
       </ScrollMorphSection>
 

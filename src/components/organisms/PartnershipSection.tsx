@@ -61,7 +61,7 @@ export default function PartnershipSection() {
   ];
 
   return (
-    <>
+    <div className="relative -mt-12 sm:-mt-16 lg:-mt-24 rounded-t-[3.5rem] sm:rounded-t-[4.5rem] lg:rounded-t-[5.5rem] bg-[#18181B] shadow-[0_-35px_80px_rgba(0,0,0,0.5)] z-30 pt-8 sm:pt-12 overflow-hidden">
       {/* ========================================================
           MONOCHROME TICKER MARQUEE
           Architectural divider with pure silver stars
@@ -276,6 +276,6 @@ export default function PartnershipSection() {
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }
