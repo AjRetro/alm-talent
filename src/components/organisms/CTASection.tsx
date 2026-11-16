@@ -15,6 +15,7 @@ const LOOKBOOK_TALENTS = [
     image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=85",
     x: -320,
     y: 28,
+    z: -30,
     rotate: -12,
     scale: 0.9,
     zIndex: 10,
@@ -26,6 +27,7 @@ const LOOKBOOK_TALENTS = [
     image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=85",
     x: -210,
     y: 10,
+    z: -18,
     rotate: -8,
     scale: 0.94,
     zIndex: 12,
@@ -37,6 +39,7 @@ const LOOKBOOK_TALENTS = [
     image: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=600&q=85",
     x: -105,
     y: -4,
+    z: -6,
     rotate: -4,
     scale: 0.98,
     zIndex: 14,
@@ -48,8 +51,9 @@ const LOOKBOOK_TALENTS = [
     image: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=600&q=85",
     x: 0,
     y: -16,
+    z: 28,
     rotate: 0,
-    scale: 1.02,
+    scale: 1.04,
     zIndex: 20,
   },
   {
@@ -59,6 +63,7 @@ const LOOKBOOK_TALENTS = [
     image: "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=600&q=85",
     x: 105,
     y: -4,
+    z: -6,
     rotate: 4,
     scale: 0.98,
     zIndex: 14,
@@ -70,6 +75,7 @@ const LOOKBOOK_TALENTS = [
     image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=85",
     x: 210,
     y: 10,
+    z: -18,
     rotate: 8,
     scale: 0.94,
     zIndex: 12,
@@ -81,6 +87,7 @@ const LOOKBOOK_TALENTS = [
     image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=600&q=85",
     x: 320,
     y: 28,
+    z: -30,
     rotate: 12,
     scale: 0.9,
     zIndex: 10,
@@ -139,6 +146,9 @@ export default function CTASection() {
       onMouseLeave={handleMouseLeave}
       className="relative z-20 py-24 lg:py-32 w-full overflow-hidden bg-[#09090B] text-white select-none"
     >
+      {/* Soft Architectural Horizon Gradient to blend with previous stage */}
+      <div className="absolute top-0 left-0 w-full h-32 bg-gradient-to-b from-[#18181B] via-[#09090B]/60 to-transparent pointer-events-none" />
+
       {/* Subtle Studio Radial Glow */}
       <div className="hidden md:block pointer-events-none">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[550px] bg-[radial-gradient(ellipse_at_50%_50%,rgba(255,255,255,0.06)_0%,transparent_70%)]" />
@@ -149,7 +159,7 @@ export default function CTASection() {
             DESKTOP: LIVING MAGAZINE COVER ARC WITH PAPARAZZI FLASH
             7-Card Asymmetric Arc that overlaps the typography frame
             ======================================================== */}
-        <div className="hidden md:flex relative h-[220px] sm:h-[240px] lg:h-[260px] w-full items-center justify-center -mb-4 lg:-mb-6 [perspective:1200px] z-10">
+        <div className="hidden md:flex relative h-[220px] sm:h-[240px] lg:h-[260px] w-full items-center justify-center -mb-4 lg:-mb-6 [perspective:1400px] [transform-style:preserve-3d] z-10">
           <motion.div
             style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
             className="relative w-full max-w-4xl h-full flex items-center justify-center will-change-transform"
@@ -167,9 +177,9 @@ export default function CTASection() {
                   className="absolute cursor-pointer block"
                   style={{
                     transform: `translate3d(${item.x}px, ${
-                      isHovered ? item.y - 18 : item.y
-                    }px, ${isHovered ? 30 : 0}px) rotate(${isHovered ? 0 : item.rotate}deg) scale(${
-                      isHovered ? item.scale * 1.12 : item.scale
+                      isHovered ? item.y - 20 : item.y
+                    }px, ${isHovered ? 60 : item.z}px) rotate(${isHovered ? 0 : item.rotate}deg) scale(${
+                      isHovered ? item.scale * 1.14 : item.scale
                     })`,
                     zIndex: isHovered ? 40 : item.zIndex,
                     transition:
@@ -179,7 +189,7 @@ export default function CTASection() {
                   <div
                     className={`relative w-32 sm:w-36 lg:w-40 aspect-[3/4] rounded-2xl overflow-hidden border transition-all duration-400 bg-[#18181B] shadow-[0_16px_36px_rgba(0,0,0,0.7)] ${
                       isHovered || isPaparazziFlashed
-                        ? "border-[#FFFFFF] shadow-[0_0_30px_rgba(255,255,255,0.35),0_20px_50px_rgba(0,0,0,0.8)] ring-1 ring-white/50"
+                        ? "border-[#FFFFFF] shadow-[0_0_40px_rgba(255,255,255,0.4),0_25px_60px_rgba(0,0,0,0.9)] ring-2 ring-white/70"
                         : isDimmed
                         ? "border-white/10 opacity-40 brightness-75 grayscale-[0.25]"
                         : "border-white/15 opacity-90 hover:opacity-100"
