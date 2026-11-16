@@ -5,6 +5,7 @@ import { useEffect } from "react";
 
 // --- ATOMS ---
 import { LandingAurora } from "@/components/atoms/LandingAurora"; 
+import { ScrollMorphSection } from "@/components/atoms/ScrollMorphSection";
 
 // --- ORGANISMS ---
 import Preloader from "@/components/organisms/Preloader";
@@ -35,7 +36,7 @@ export default function PublicLandingPage() {
   }, []);
 
   return (
-    <div className="min-h-screen font-sans text-[#18181B] overflow-x-hidden flex flex-col relative z-0">
+    <div className="min-h-screen font-sans text-[#18181B] overflow-x-hidden flex flex-col relative z-0 [perspective:1600px]">
       
       {/* =========================================
           MINIMALIST FORMAL PRELOADER
@@ -50,15 +51,50 @@ export default function PublicLandingPage() {
       <LandingAurora />
 
       <Navbar />
+
+      {/* Hero Section: Parallax Scrolling Carousel 100% Intact */}
       <HeroSection />
-      <FeaturesSection />
-      <HowItWorksSection />
-      <GallerySection /> 
-      <PartnershipSection />
-      <HallOfFameSection />
-      <TestimonialSection /> 
-      <FAQSection />
-      <CTASection /> 
+
+      {/* Continuous 3D Scroll-Morph Wrapper: Features (Why Choose ALM) */}
+      <ScrollMorphSection depth="medium">
+        <FeaturesSection />
+      </ScrollMorphSection>
+
+      {/* Continuous 3D Scroll-Morph Wrapper: How It Works */}
+      <ScrollMorphSection depth="subtle">
+        <HowItWorksSection />
+      </ScrollMorphSection>
+
+      {/* Continuous 3D Scroll-Morph Wrapper: Visual Mastery Portfolio */}
+      <ScrollMorphSection depth="subtle">
+        <GallerySection /> 
+      </ScrollMorphSection>
+
+      {/* Continuous 3D Scroll-Morph Wrapper: The Ecosystem & Partnerships */}
+      <ScrollMorphSection depth="medium">
+        <PartnershipSection />
+      </ScrollMorphSection>
+
+      {/* Continuous 3D Scroll-Morph Wrapper: Hall of Fame */}
+      <ScrollMorphSection depth="medium">
+        <HallOfFameSection />
+      </ScrollMorphSection>
+
+      {/* Continuous 3D Scroll-Morph Wrapper: Testimonials & Social Proof */}
+      <ScrollMorphSection depth="subtle">
+        <TestimonialSection /> 
+      </ScrollMorphSection>
+
+      {/* Continuous 3D Scroll-Morph Wrapper: Frequently Asked Questions */}
+      <ScrollMorphSection depth="subtle">
+        <FAQSection />
+      </ScrollMorphSection>
+
+      {/* Continuous 3D Scroll-Morph Wrapper: CTA Lookbook Arc */}
+      <ScrollMorphSection depth="medium">
+        <CTASection /> 
+      </ScrollMorphSection>
+
       <Footer />
       
     </div>
