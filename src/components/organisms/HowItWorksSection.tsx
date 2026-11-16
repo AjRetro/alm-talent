@@ -19,13 +19,23 @@ export default function HowItWorksSection() {
     offset: ["start end", "end start"],
   });
 
-  const threadWidth1 = useTransform(scrollYProgress, [0.2, 0.45], ["0%", "100%"]);
-  const threadWidth2 = useTransform(scrollYProgress, [0.45, 0.7], ["0%", "100%"]);
+  const threadWidth1 = useTransform(scrollYProgress, [0.15, 0.42], ["0%", "100%"]);
+  const threadWidth2 = useTransform(scrollYProgress, [0.42, 0.70], ["0%", "100%"]);
+
+  // 3D Kinetic Stepping Cascade transforms (GPU accelerated)
+  const card1Y = useTransform(scrollYProgress, [0.1, 0.35], [30, 0]);
+  const card1Scale = useTransform(scrollYProgress, [0.1, 0.35, 0.7], [0.96, 1, 0.98]);
+
+  const card2Y = useTransform(scrollYProgress, [0.22, 0.5], [45, 0]);
+  const card2Scale = useTransform(scrollYProgress, [0.22, 0.5, 0.85], [0.95, 1, 0.99]);
+
+  const card3Y = useTransform(scrollYProgress, [0.35, 0.65], [60, 0]);
+  const card3Scale = useTransform(scrollYProgress, [0.35, 0.65, 1], [0.94, 1, 1]);
 
   return (
     <section
       ref={sectionRef}
-      className="relative z-20 py-24 lg:py-32 w-full overflow-hidden bg-[#FAFAFA] border-y border-[#E4E4E7] text-[#18181B]"
+      className="relative z-20 py-24 lg:py-32 w-full overflow-hidden bg-[#FAFAFA] text-[#18181B]"
     >
       <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
         {/* ========================================================
@@ -89,11 +99,19 @@ export default function HowItWorksSection() {
         </div>
 
         {/* ========================================================
-            THE 3-STAGE CLIENT PORTAL PROCESS CARDS
+            THE 3-STAGE CLIENT PORTAL PROCESS CARDS (3D Kinetic Cascade)
             ======================================================== */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch [perspective:1400px]">
           {/* STEP 1 CARD: FILTER BY DATE OR ASK AI CONCIERGE */}
-          <div className="group rounded-3xl bg-[#FFFFFF] border border-[#E4E4E7] p-8 lg:p-10 shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-[0_16px_40px_rgba(24,24,27,0.08)] hover:border-[#18181B]/40 transition-all duration-300 flex flex-col justify-between">
+          <motion.div
+            style={{ y: card1Y, scale: card1Scale }}
+            className="group relative rounded-3xl bg-[#FFFFFF] border border-[#E4E4E7] p-8 lg:p-10 shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-[0_24px_50px_rgba(24,24,27,0.09)] hover:border-[#18181B]/40 transition-all duration-300 flex flex-col justify-between overflow-hidden will-change-transform"
+          >
+            {/* Plane 2: Architectural Watermark Numeral */}
+            <span className="absolute -right-2 -bottom-5 font-heading font-black text-8xl text-[#18181B]/[0.03] select-none pointer-events-none tracking-tighter">
+              01
+            </span>
+
             <div>
               <div className="flex items-center justify-between mb-6">
                 <span className="font-heading font-black text-3xl text-[#18181B] tracking-tighter">
@@ -159,10 +177,18 @@ export default function HowItWorksSection() {
                 </div>
               </div>
             </div>
-          </div>
+          </motion.div>
 
           {/* STEP 2 CARD: REVIEW DETAILS & LOCK IN YOUR DATE */}
-          <div className="group rounded-3xl bg-[#FFFFFF] border border-[#E4E4E7] p-8 lg:p-10 shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-[0_16px_40px_rgba(24,24,27,0.08)] hover:border-[#18181B]/40 transition-all duration-300 flex flex-col justify-between">
+          <motion.div
+            style={{ y: card2Y, scale: card2Scale }}
+            className="group relative rounded-3xl bg-[#FFFFFF] border border-[#E4E4E7] p-8 lg:p-10 shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-[0_24px_50px_rgba(24,24,27,0.09)] hover:border-[#18181B]/40 transition-all duration-300 flex flex-col justify-between overflow-hidden will-change-transform"
+          >
+            {/* Plane 2: Architectural Watermark Numeral */}
+            <span className="absolute -right-2 -bottom-5 font-heading font-black text-8xl text-[#18181B]/[0.03] select-none pointer-events-none tracking-tighter">
+              02
+            </span>
+
             <div>
               <div className="flex items-center justify-between mb-6">
                 <span className="font-heading font-black text-3xl text-[#18181B] tracking-tighter">
@@ -227,10 +253,18 @@ export default function HowItWorksSection() {
                 <span>Confirm & Book Now →</span>
               </div>
             </div>
-          </div>
+          </motion.div>
 
           {/* STEP 3 CARD: INSTANT CONFIRMATION & CLIENT PORTAL TRACKING */}
-          <div className="group rounded-3xl bg-[#FFFFFF] border border-[#E4E4E7] p-8 lg:p-10 shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-[0_16px_40px_rgba(24,24,27,0.08)] hover:border-[#18181B]/40 transition-all duration-300 flex flex-col justify-between">
+          <motion.div
+            style={{ y: card3Y, scale: card3Scale }}
+            className="group relative rounded-3xl bg-[#FFFFFF] border border-[#E4E4E7] p-8 lg:p-10 shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-[0_24px_50px_rgba(24,24,27,0.09)] hover:border-[#18181B]/40 transition-all duration-300 flex flex-col justify-between overflow-hidden will-change-transform"
+          >
+            {/* Plane 2: Architectural Watermark Numeral */}
+            <span className="absolute -right-2 -bottom-5 font-heading font-black text-8xl text-[#18181B]/[0.03] select-none pointer-events-none tracking-tighter">
+              03
+            </span>
+
             <div>
               <div className="flex items-center justify-between mb-6">
                 <span className="font-heading font-black text-3xl text-[#18181B] tracking-tighter">
@@ -300,7 +334,7 @@ export default function HowItWorksSection() {
                 <span className="text-emerald-600 font-bold">Open Client Portal ↗</span>
               </div>
             </div>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>

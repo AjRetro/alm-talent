@@ -5,6 +5,7 @@ import { useEffect } from "react";
 
 // --- ATOMS ---
 import { LandingAurora } from "@/components/atoms/LandingAurora"; 
+import { ScrollMorphSection } from "@/components/atoms/ScrollMorphSection";
 
 // --- ORGANISMS ---
 import Preloader from "@/components/organisms/Preloader";
@@ -50,15 +51,48 @@ export default function PublicLandingPage() {
       <LandingAurora />
 
       <Navbar />
+
+      {/* Hero Section: Parallax Scrolling Carousel 100% Intact */}
       <HeroSection />
-      <FeaturesSection />
-      <HowItWorksSection />
-      <GallerySection /> 
+
+      {/* Continuous 3D Scroll-Morph Wrapper: Features (Why Choose ALM) */}
+      <ScrollMorphSection depth="subtle">
+        <FeaturesSection />
+      </ScrollMorphSection>
+
+      {/* Continuous 3D Scroll-Morph Wrapper: How It Works */}
+      <ScrollMorphSection depth="subtle">
+        <HowItWorksSection />
+      </ScrollMorphSection>
+
+      {/* Continuous 3D Scroll-Morph Wrapper: Visual Mastery Portfolio */}
+      <ScrollMorphSection depth="subtle">
+        <GallerySection /> 
+      </ScrollMorphSection>
+
+      {/* Theatrical Twilight Portal: The Ecosystem & Partnerships */}
       <PartnershipSection />
-      <HallOfFameSection />
-      <TestimonialSection /> 
-      <FAQSection />
-      <CTASection /> 
+
+      {/* Top 10 Tiered Amphitheater */}
+      <ScrollMorphSection depth="subtle">
+        <HallOfFameSection />
+      </ScrollMorphSection>
+
+      {/* Testimonials */}
+      <ScrollMorphSection depth="subtle">
+        <TestimonialSection /> 
+      </ScrollMorphSection>
+
+      {/* FAQ Monolith */}
+      <ScrollMorphSection depth="subtle">
+        <FAQSection />
+      </ScrollMorphSection>
+
+      {/* CTA Lookbook Arc */}
+      <ScrollMorphSection depth="subtle">
+        <CTASection /> 
+      </ScrollMorphSection>
+
       <Footer />
       
     </div>

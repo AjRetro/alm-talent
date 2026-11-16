@@ -89,7 +89,7 @@ export default function HallOfFameSection() {
       className="bg-[#18181B] text-white py-24 lg:py-32 relative overflow-hidden w-full z-10 shadow-[0_-20px_40px_rgba(0,0,0,0.3)]"
     >
       {/* ========================================================
-          HOLLYWOOD STUDIO SPOTLIGHT
+          HOLLYWOOD STUDIO SPOTLIGHT & 3D VOLUMETRIC CONE
           Dynamic radial glow that tracks cursor across stage
           ======================================================== */}
       <motion.div
@@ -98,15 +98,16 @@ export default function HallOfFameSection() {
           background: useTransform(
             [smoothX, smoothY],
             ([x, y]) =>
-              `radial-gradient(circle 550px at ${x}px ${y}px, rgba(255, 255, 255, 0.08), transparent 75%)`
+              `radial-gradient(circle 600px at ${x}px ${y}px, rgba(255, 255, 255, 0.09), transparent 75%)`
           ),
         }}
       />
 
-      {/* Static Atmospheric Depth Blurs */}
+      {/* Volumetric Stage Conic Illumination & Atmospheric Depth */}
       <div className="hidden md:block pointer-events-none">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[600px] bg-[radial-gradient(ellipse_at_50%_0%,rgba(255,255,255,0.06)_0%,transparent_65%)]" />
-        <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-white/[0.02] rounded-full blur-[140px]" />
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1200px] h-[700px] bg-[radial-gradient(ellipse_at_50%_0%,rgba(255,255,255,0.08)_0%,transparent_65%)]" />
+        <div className="absolute bottom-0 right-0 w-[550px] h-[550px] bg-white/[0.02] rounded-full blur-[140px]" />
+        <div className="absolute bottom-0 left-0 w-[550px] h-[550px] bg-white/[0.02] rounded-full blur-[140px]" />
       </div>
 
       <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
@@ -178,7 +179,7 @@ export default function HallOfFameSection() {
               className="flex overflow-x-auto md:overflow-visible no-scrollbar px-2 md:px-0 pb-12 md:pb-16 snap-x snap-mandatory w-full overscroll-x-contain"
               style={{ WebkitOverflowScrolling: "touch" }}
             >
-              <div className="flex flex-row md:items-end gap-4 sm:gap-6 lg:gap-8 w-max md:w-full mx-auto [perspective:1000px] pt-12">
+              <div className="flex flex-row md:items-end gap-4 sm:gap-6 lg:gap-8 w-max md:w-full mx-auto [perspective:1400px] [transform-style:preserve-3d] pt-12">
                 {/* Rank #02 (Left Tiered Pillar) */}
                 {topThree[1] && (
                   <div className="order-2 md:order-1 snap-center w-[270px] sm:w-[290px] md:w-1/3">
@@ -399,6 +400,13 @@ function ArchitecturalPodiumCard({
   const avatarSize = isCenter ? "w-28 h-28 sm:w-32 sm:h-32 md:w-36 md:h-36" : "w-24 h-24 sm:w-26 sm:h-26 md:w-28 md:h-28";
   const nameSize = isCenter ? "text-xl md:text-2xl" : "text-base md:text-lg";
 
+  // 3D Staging Angles for authentic Amphitheater depth
+  const transform3D = isCenter
+    ? "md:[transform:translateZ(50px)_scale(1.06)]"
+    : rank === 2
+    ? "md:[transform:rotateY(7deg)_translateZ(12px)]"
+    : "md:[transform:rotateY(-7deg)_translateZ(12px)]";
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 70 }}
@@ -406,9 +414,9 @@ function ArchitecturalPodiumCard({
       viewport={{ once: true }}
       transition={{ type: "spring", stiffness: 120, damping: 20, delay }}
       onMouseEnter={() => setHoveredId(talent.id)}
-      className={`relative w-full h-full cursor-pointer transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+      className={`relative w-full h-full cursor-pointer transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] [transform-style:preserve-3d] will-change-transform ${transform3D} ${
         isHovered
-          ? "scale-[1.03] -translate-y-2 z-30"
+          ? "scale-[1.04] md:[transform:translateZ(75px)_scale(1.08)] z-40"
           : isDimmed
           ? "opacity-55 blur-[2px] scale-[0.98] z-10 grayscale-[0.25]"
           : isCenter

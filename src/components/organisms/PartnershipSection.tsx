@@ -61,7 +61,7 @@ export default function PartnershipSection() {
   ];
 
   return (
-    <>
+    <div className="relative -mt-12 sm:-mt-16 lg:-mt-24 rounded-t-[3.5rem] sm:rounded-t-[4.5rem] lg:rounded-t-[5.5rem] bg-[#18181B] shadow-[0_-35px_80px_rgba(0,0,0,0.5)] z-30 pt-8 sm:pt-12 overflow-hidden">
       {/* ========================================================
           MONOCHROME TICKER MARQUEE
           Architectural divider with pure silver stars
@@ -160,11 +160,11 @@ export default function PartnershipSection() {
               ==================================================== */}
           <div className="lg:col-span-7 relative">
             {/* DESKTOP COLLAGE (>= 640px) */}
-            <div className="hidden sm:block relative h-[560px] w-full [perspective:1000px]">
+            <div className="hidden sm:block relative h-[560px] w-full [perspective:1400px] [transform-style:preserve-3d]">
               {/* Layer B (Background Layer, Offset Depth) */}
               <motion.div
                 style={{ y: backgroundY }}
-                className="absolute right-0 top-6 w-[280px] lg:w-[320px] aspect-[3/4] rounded-2xl overflow-hidden border border-white/10 bg-[#09090B] shadow-2xl z-10 will-change-transform [transform:translateZ(0)]"
+                className="absolute right-0 top-6 w-[280px] lg:w-[320px] aspect-[3/4] rounded-2xl overflow-hidden border border-white/10 bg-[#09090B] shadow-2xl z-10 will-change-transform [transform:translateZ(-40px)_scale(0.92)]"
               >
                 <Image
                   src={tearSheetTalents[1].image}
@@ -192,7 +192,7 @@ export default function PartnershipSection() {
               {/* Layer B Secondary (Offset Left Bottom) */}
               <motion.div
                 style={{ y: backgroundY }}
-                className="absolute left-6 bottom-0 w-[240px] lg:w-[270px] aspect-[3/4] rounded-2xl overflow-hidden border border-white/10 bg-[#09090B] shadow-2xl z-10 will-change-transform [transform:translateZ(0)]"
+                className="absolute left-6 bottom-0 w-[240px] lg:w-[270px] aspect-[3/4] rounded-2xl overflow-hidden border border-white/10 bg-[#09090B] shadow-2xl z-10 will-change-transform [transform:translateZ(-25px)_scale(0.95)]"
               >
                 <Image
                   src={tearSheetTalents[3].image}
@@ -223,7 +223,7 @@ export default function PartnershipSection() {
                   y: foregroundY,
                   rotate: straightenRotate,
                 }}
-                className="absolute left-16 lg:left-24 top-0 w-[300px] lg:w-[350px] aspect-[3/4] rounded-2xl overflow-hidden border border-white/20 bg-[#09090B] shadow-[0_30px_70px_rgba(0,0,0,0.85)] z-20 group transition-all duration-500 hover:border-white/40 will-change-transform [transform:translateZ(0)]"
+                className="absolute left-16 lg:left-24 top-0 w-[300px] lg:w-[350px] aspect-[3/4] rounded-2xl overflow-hidden border border-white/20 bg-[#09090B] shadow-[0_35px_80px_rgba(0,0,0,0.9),0_0_40px_rgba(255,255,255,0.06)] z-20 group transition-all duration-500 hover:border-white/40 will-change-transform [transform:translateZ(40px)]"
               >
                 <Image
                   src={tearSheetTalents[0].image}
@@ -276,6 +276,6 @@ export default function PartnershipSection() {
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }
