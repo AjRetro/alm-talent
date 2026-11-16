@@ -9,10 +9,10 @@ import {
   Clock,
   CheckCircle2,
 } from "lucide-react";
-import { ArmillaryGyroscope3D } from "@/components/atoms/ArmillaryGyroscope3D";
-import { GeodesicSphere3D } from "@/components/atoms/GeodesicSphere3D";
-import { PrismaticMonolith3D } from "@/components/atoms/PrismaticMonolith3D";
-import { HolographicRadar3D } from "@/components/atoms/HolographicRadar3D";
+import { SmartAiMatch3D } from "@/components/atoms/SmartAiMatch3D";
+import { DateCategoryFilter3D } from "@/components/atoms/DateCategoryFilter3D";
+import { VerifiedRatesTriptych3D } from "@/components/atoms/VerifiedRatesTriptych3D";
+import { ReservationPass3D } from "@/components/atoms/ReservationPass3D";
 
 export default function FeaturesSection() {
   return (
@@ -47,7 +47,7 @@ export default function FeaturesSection() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch [perspective:1400px]">
           {/* ========================================================
               PLACARD 01: SMART AI BOOKING CONCIERGE (Marcus Reyes)
-              With 3D Kinetic Armillary Gyroscope & Floating Hologram
+              With 3D Kinetic Chat & 1-Click Fast Pass Stack
               ======================================================== */}
           <motion.div
             initial={{ opacity: 0, y: 25 }}
@@ -86,18 +86,18 @@ export default function FeaturesSection() {
                   Smart AI Booking Concierge
                 </h3>
                 <p className="text-xs sm:text-sm font-sans text-[#52525B] leading-relaxed">
-                  Natural-language event matching that immediately pairs your celebration with verified, date-available artists—turning complex talent acquisition into a single-click reservation pass.
+                  Tell the AI Concierge your event vision and date. Our engine analyzes real-time roster availability, talent disciplines, and event requirements to present your single best match with a pre-filled 1-click booking pass.
                 </p>
               </div>
 
-              {/* TRUE 3D ANIMATED VISUAL: 3D Orbital Armillary Gyroscope Centerpiece */}
+              {/* TRUE 3D LAYERED VISUAL: 3D Chat & 1-Click Fast Pass Centerpiece */}
               <div className="mb-6">
-                <ArmillaryGyroscope3D
+                <SmartAiMatch3D
                   talentImage="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=85"
                   talentName="Marcus Reyes"
                   talentRole="Host / Emcee • ★ 4.9 (34 events)"
-                  badgeText="★ 4.9 Host Verified"
-                  statusText="Instant Match"
+                  matchScore="99.4% Match"
+                  queryText="Need a bilingual host for our BGC Tech Gala on May 15"
                 />
               </div>
             </div>
@@ -125,7 +125,7 @@ export default function FeaturesSection() {
 
           {/* ========================================================
               PLACARD 02: LIVE DATE AVAILABILITY FILTERING (Isabella Santos)
-              With 3D Geodesic Coordinate Sphere & Floating Matrix
+              With 3D Kinetic Calendar Matrix & Category Pills Stack
               ======================================================== */}
           <motion.div
             initial={{ opacity: 0, y: 25 }}
@@ -157,25 +157,24 @@ export default function FeaturesSection() {
                     100%
                   </span>
                   <span className="text-[10px] font-sans font-bold uppercase tracking-wider text-[#71717A]">
-                    Live Date Synchronization
+                    Conflict-Free Verification
                   </span>
                 </div>
                 <h3 className="text-xl sm:text-2xl font-heading font-bold text-[#18181B] mb-2 tracking-tight">
-                  Live Date Availability Filtering
+                  Real-Time Date & Category Filtering
                 </h3>
                 <p className="text-xs sm:text-sm font-sans text-[#52525B] leading-relaxed">
-                  Instant query engine across our curated roster. Filter artists by category and target event date without manual inquiry delays, double-booking risks, or scheduling ambiguity.
+                  Filter our exclusive talent roster across Hosts, Singers, Dancers, and Models. Real-time calendar synchronization ensures you only view talents who are confirmed free for your specific event date.
                 </p>
               </div>
 
-              {/* TRUE 3D ANIMATED VISUAL: 3D Geodesic Coordinate Sphere Centerpiece */}
+              {/* TRUE 3D LAYERED VISUAL: 3D Calendar Matrix & Floating Category Centerpiece */}
               <div className="mb-6">
-                <GeodesicSphere3D
+                <DateCategoryFilter3D
                   talentImage="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=800&q=85"
                   talentName="Isabella Santos"
-                  talentRole="Singer / Vocalist • ★ 5.0 (26 events)"
-                  badgeText="★ 5.0 Vocalist"
-                  statusText="Available May 8 ✓"
+                  category="SINGERS"
+                  selectedDate="May 15, 2026"
                 />
               </div>
             </div>
@@ -203,7 +202,7 @@ export default function FeaturesSection() {
 
           {/* ========================================================
               PLACARD 03: TRANSPARENT RATES & VERIFIED PORTFOLIOS (Elena Rostova)
-              With 3D Volumetric Prismatic Monolith & Etched Crystal Rates
+              With 3D Kinetic Model Plaque & Upfront Rate Slab
               ======================================================== */}
           <motion.div
             initial={{ opacity: 0, y: 25 }}
@@ -242,18 +241,19 @@ export default function FeaturesSection() {
                   Transparent Rates & Verified Portfolios
                 </h3>
                 <p className="text-xs sm:text-sm font-sans text-[#52525B] leading-relaxed">
-                  Upfront starting rates, verified performance ratings, and curated artist profiles with zero hidden fees, ambiguous markups, or price guessing.
+                  Every talent showcases verified client reviews, past event credentials, and transparent starting rates in Philippine Pesos (₱). Complete pricing clarity with zero surprise agency markups.
                 </p>
               </div>
 
-              {/* TRUE 3D ANIMATED VISUAL: 3D Volumetric Prismatic Monolith Centerpiece */}
+              {/* TRUE 3D LAYERED VISUAL: 3D Model Portrait & Upfront Rate Plaque */}
               <div className="mb-6">
-                <PrismaticMonolith3D
+                <VerifiedRatesTriptych3D
                   talentImage="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=85"
                   talentName="Elena Rostova"
-                  talentRole="Runway Model • ★ 4.9 (42 events)"
-                  badgeText="★ 4.9 Model"
-                  rateText="₱15,000 Upfront"
+                  talentRole="Runway & Editorial Model"
+                  startingRate="₱15,000"
+                  rating="★ 4.9"
+                  eventsCount="42 Events"
                 />
               </div>
             </div>
@@ -280,8 +280,8 @@ export default function FeaturesSection() {
           </motion.div>
 
           {/* ========================================================
-              PLACARD 04: INSTANT RESERVATION & STATUS TRACKING (Julian Vance)
-              With 3D Kinetic Holographic Radar Vault
+              PLACARD 04: DIRECT BOOKING INTAKE & PORTAL TRACKING (Julian Vance)
+              With 3D Kinetic VIP Pass & Client Portal Ledger
               ======================================================== */}
           <motion.div
             initial={{ opacity: 0, y: 25 }}
@@ -313,25 +313,26 @@ export default function FeaturesSection() {
                     24/7
                   </span>
                   <span className="text-[10px] font-sans font-bold uppercase tracking-wider text-[#71717A]">
-                    Executive Portal Access
+                    Portal Access & Tracking
                   </span>
                 </div>
                 <h3 className="text-xl sm:text-2xl font-heading font-bold text-[#18181B] mb-2 tracking-tight">
-                  Instant Reservation & Status Tracking
+                  Direct Intake & Client Portal Tracking
                 </h3>
                 <p className="text-xs sm:text-sm font-sans text-[#52525B] leading-relaxed">
-                  Lock in your date with one click, receive an official booking confirmation, and track your event schedule, call times, and deliverables directly from your Client Portal.
+                  Lock in your booking in seconds with direct intake presets for venues and call times. Track your confirmed bookings, artist call-sheets, and dispatch status in your centralized Client Portal.
                 </p>
               </div>
 
-              {/* TRUE 3D ANIMATED VISUAL: 3D Kinetic Holographic Radar Vault Centerpiece */}
+              {/* TRUE 3D LAYERED VISUAL: 3D VIP Reservation Pass Centerpiece */}
               <div className="mb-6">
-                <HolographicRadar3D
+                <ReservationPass3D
                   talentImage="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=85"
                   talentName="Julian Vance"
-                  talentRole="Performer / MC • ★ 4.8 (19 events)"
-                  badgeText="★ 4.8 MC"
-                  statusText="Ref #ALM-2027"
+                  talentRole="Performer / MC • 19 Events"
+                  bookingRef="REF #ALM-2027"
+                  venue="BGC Grand Ballroom, Taguig"
+                  callTime="6:00 PM Call Time"
                 />
               </div>
             </div>
