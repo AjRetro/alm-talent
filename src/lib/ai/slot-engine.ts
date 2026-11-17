@@ -14,6 +14,10 @@ export interface SelectedTalentSlot {
   name: string;
   category: string;
   baseRate: number;
+  minRate?: number;
+  maxRate?: number;
+  rateRange?: string;
+  isNegotiable?: boolean;
   rating?: number;
   imageUrl?: string;
 }

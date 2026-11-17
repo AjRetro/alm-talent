@@ -2,6 +2,7 @@
 import { FunctionDeclaration, SchemaType } from "@google/generative-ai";
 import prisma from "@/lib/prisma";
 import { getUnifiedRoster, normalizeCategory } from "./ai-rag-engine";
+import { formatRateRange } from "@/lib/rate-utils";
 
 // ── Tool Declarations for Gemini Function Calling ──────────────────────────
 export const CONCIERGE_TOOLS: FunctionDeclaration[] = [
@@ -420,12 +421,18 @@ export async function executeToolFunction(
             if (eventDate) {
               availability = await checkDateAvailability(t.id, eventDate);
             }
+            const minR = (t as any).minRate || t.baseRate || 0;
+            const maxR = (t as any).maxRate || (t.baseRate ? Math.round((t.baseRate * 1.5) / 1000) * 1000 : 0);
             return {
               id: t.id,
               profileId: t.userId || t.id,
               name: t.user.name,
               category: normalizeCategory(t.category),
               baseRate: t.baseRate,
+              minRate: minR,
+              maxRate: maxR,
+              rateRange: formatRateRange(minR, maxR, t.baseRate),
+              isNegotiable: true,
               rating: t.rating,
               imageUrl: t.images[0]?.url || t.user.image || "",
               available: availability ? availability.available : true,
@@ -490,13 +497,21 @@ export async function executeToolFunction(
         const isPremium = args.eventDate ? isPremiumDate(args.eventDate) : false;
         const surchargeNote = isPremium ? "25% holiday surcharge applies to this date." : null;
 
+        const minR = (talent as any).minRate || talent.baseRate || 0;
+        const maxR = (talent as any).maxRate || (talent.baseRate ? Math.round((talent.baseRate * 1.5) / 1000) * 1000 : 0);
+
         return {
           draftReady: true,
           draft: {
             talentId: talent.id,
+            profileId: (talent as any).userId || talent.id,
             talentName: (talent as any).user?.name || (talent as any).name || "Verified Talent",
             category: normalizeCategory(talent.category),
             baseRate: talent.baseRate,
+            minRate: minR,
+            maxRate: maxR,
+            rateRange: formatRateRange(minR, maxR, talent.baseRate),
+            isNegotiable: true,
             imageUrl: talent.images?.[0]?.url || talent.user.image || "",
             eventName: args.eventName || "Event Booking",
             eventDate: args.eventDate || "Date to be confirmed",
@@ -515,7 +530,10 @@ export async function executeToolFunction(
           where.category = { contains: args.category, mode: "insensitive" };
         }
         if (args.maxRate && Number(args.maxRate) > 0) {
-          where.baseRate = { lte: Number(args.maxRate) };
+          where.OR = [
+            { minRate: { lte: Number(args.maxRate), gt: 0 } },
+            { baseRate: { lte: Number(args.maxRate) } },
+          ];
         }
         if (args.name) {
           where.OR = [
@@ -537,15 +555,23 @@ export async function executeToolFunction(
 
         return {
           found: talents.length,
-          talents: talents.map((t) => ({
-            id: t.id,
-            profileId: t.userId || t.id,
-            name: t.user.name,
-            category: normalizeCategory(t.category),
-            baseRate: t.baseRate,
-            rating: t.rating,
-            imageUrl: t.images[0]?.url || t.user.image || "",
-          })),
+          talents: talents.map((t) => {
+            const minR = (t as any).minRate || t.baseRate || 0;
+            const maxR = (t as any).maxRate || (t.baseRate ? Math.round((t.baseRate * 1.5) / 1000) * 1000 : 0);
+            return {
+              id: t.id,
+              profileId: t.userId || t.id,
+              name: t.user.name,
+              category: normalizeCategory(t.category),
+              baseRate: t.baseRate,
+              minRate: minR,
+              maxRate: maxR,
+              rateRange: formatRateRange(minR, maxR, t.baseRate),
+              isNegotiable: true,
+              rating: t.rating,
+              imageUrl: t.images[0]?.url || t.user.image || "",
+            };
+          }),
         };
       }
 
@@ -592,12 +618,21 @@ export async function executeToolFunction(
 
         const isPremium = args.date ? isPremiumDate(args.date) : false;
 
+        const minR = (talent as any).minRate || talent.baseRate || 0;
+        const maxR = (talent as any).maxRate || (talent.baseRate ? Math.round((talent.baseRate * 1.5) / 1000) * 1000 : 0);
+
         return {
           talentId: talent.id,
+          profileId: (talent as any).userId || talent.id,
           name: (talent as any).user?.name || (talent as any).name || "Verified Talent",
           category: normalizeCategory(talent.category),
           bio: talent.bio?.slice(0, 200) || null,
           baseRate: talent.baseRate,
+          minRate: minR,
+          maxRate: maxR,
+          rateRange: formatRateRange(minR, maxR, talent.baseRate),
+          isNegotiable: true,
+          rateNote: "Rate range is negotiable depending on performance duration, venue location, and event scope.",
           rating: talent.rating,
           reviewsCount: talent.reviewsCount,
           completedEvents: completedCount,

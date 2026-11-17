@@ -100,6 +100,8 @@ model Talent {
   category       String
   bio            String?
   baseRate       Float     @default(0)
+  minRate        Float     @default(0)
+  maxRate        Float     @default(0)
   rating         Float     @default(0)
   reviewsCount   Int       @default(0)
   portfolio      String?
@@ -119,6 +121,9 @@ model Talent {
   chatRooms        ChatRoom[]
   reviews          Review[]
   leaderboardEntry LeaderboardEntry?
+
+  @@index([minRate])
+  @@index([maxRate])
 }
 
 model TalentImage {

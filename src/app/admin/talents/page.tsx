@@ -20,6 +20,7 @@ import { usePagination } from "@/hooks/usePagination";
 
 // --- SERVER ACTIONS ---
 import { getTalents, provisionTalent, updateTalent, deleteTalent, toggleTalentStatus } from "@/actions/talents";
+import { formatRateRange, validateRateRange, RATE_NEGOTIATION_SHORT } from "@/lib/rate-utils";
 
 // --- TYPESCRIPT DEFINITIONS ---
 type TalentData = {
@@ -28,6 +29,8 @@ type TalentData = {
   email: string;
   role: string;
   rate: string;
+  minRate?: number;
+  maxRate?: number;
   rating: number;
   status: "Active" | "Suspended";
   image: string;
@@ -79,8 +82,10 @@ export default function AdminTalentsPage() {
     email: "",
     password: "",
     role: "",
-    rate: ""
+    minRate: "",
+    maxRate: ""
   });
+  const [rateError, setRateError] = useState<string | null>(null);
 
   // --- DATA FETCHING ---
   const loadTalentData = async () => {
@@ -88,16 +93,23 @@ export default function AdminTalentsPage() {
     try {
       const res = await getTalents();
       if (res.success && res.data) {
-        const mapped: TalentData[] = res.data.map((user: any) => ({
-          id: user.id,
-          name: user.name,
-          email: user.email,
-          role: user.talentProfile?.category || "Unassigned",
-          rate: (user.talentProfile?.baseRate || 0).toString(),
-          rating: user.talentProfile?.rating || 0,
-          status: user.isVerified ? "Active" : "Suspended", // No pending state anymore
-          image: user.image || "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80"
-        }));
+        const mapped: TalentData[] = res.data.map((user: any) => {
+          const prof = user.talentProfile;
+          const minR = prof?.minRate || prof?.baseRate || 0;
+          const maxR = prof?.maxRate || (prof?.baseRate ? Math.round((prof.baseRate * 1.6) / 1000) * 1000 : 0);
+          return {
+            id: user.id,
+            name: user.name,
+            email: user.email,
+            role: prof?.category || "Unassigned",
+            rate: formatRateRange(minR, maxR, prof?.baseRate),
+            minRate: minR,
+            maxRate: maxR,
+            rating: prof?.rating || 0,
+            status: user.isVerified ? "Active" : "Suspended", // No pending state anymore
+            image: user.image || "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80"
+          };
+        });
         setDbTalents(mapped);
       }
     } catch (error) {
@@ -121,7 +133,7 @@ export default function AdminTalentsPage() {
     }
     result.sort((a: any, b: any) => {
       if (sortBy === "rating") return sortDir === "asc" ? a.rating - b.rating : b.rating - a.rating;
-      if (sortBy === "rate") return sortDir === "asc" ? Number(a.rate) - Number(b.rate) : Number(b.rate) - Number(a.rate);
+      if (sortBy === "rate") return sortDir === "asc" ? (a.minRate || 0) - (b.minRate || 0) : (b.minRate || 0) - (a.minRate || 0);
       return sortDir === "asc" ? a.name.localeCompare(b.name) : b.name.localeCompare(a.name);
     });
     return result;
@@ -161,18 +173,21 @@ export default function AdminTalentsPage() {
 
   const handleOpenProvisioning = () => {
     setEditingId(null);
-    setFormData({ name: "", email: "", password: "", role: "", rate: "" });
+    setRateError(null);
+    setFormData({ name: "", email: "", password: "", role: "", minRate: "", maxRate: "" });
     setIsProvisioning(true);
   };
 
   const handleOpenEdit = (talent: TalentData) => {
     setEditingId(talent.id);
+    setRateError(null);
     setFormData({
       name: talent.name,
       email: talent.email,
       password: "", // Intentionally blank for edits
       role: talent.role,
-      rate: talent.rate
+      minRate: talent.minRate?.toString() || "",
+      maxRate: talent.maxRate?.toString() || ""
     });
     setIsProvisioning(true);
   };
@@ -183,6 +198,14 @@ export default function AdminTalentsPage() {
       return;
     }
 
+    const rateValidation = validateRateRange(formData.minRate, formData.maxRate);
+    if (!rateValidation.isValid) {
+      setRateError(rateValidation.error || "Invalid rate range.");
+      toast.error(rateValidation.error || "Please enter a valid rate range.");
+      return;
+    }
+
+    setRateError(null);
     setIsSubmitting(true);
     try {
       let res;
@@ -193,6 +216,7 @@ export default function AdminTalentsPage() {
       }
 
       if (res.success) {
+        toast.success(editingId ? "Talent rate range and profile updated!" : "New talent provisioned!");
         await loadTalentData();
         setIsProvisioning(false);
         setEditingId(null);
@@ -365,8 +389,13 @@ export default function AdminTalentsPage() {
 
               <div className="flex items-center justify-between pt-2 border-t border-[#E4E4E7] dark:border-[#27272A]">
                 <div>
-                  <span className="text-[9px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] block">Rate</span>
-                  <p className="text-xs font-black text-[#18181B] dark:text-[#FAFAFA]">₱{Number(talent.rate).toLocaleString()}<span className="text-[9px] text-[#71717A] dark:text-[#A1A1AA] font-bold uppercase">/day</span></p>
+                  <span className="text-[9px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] block">Negotiable Rate</span>
+                  <div className="flex items-center gap-1.5 mt-0.5">
+                    <p className="text-xs font-black text-[#18181B] dark:text-[#FAFAFA]">{talent.rate}<span className="text-[9px] text-[#71717A] dark:text-[#A1A1AA] font-bold uppercase">/day</span></p>
+                    <span className="text-[8px] font-black uppercase tracking-widest px-1.5 py-0.5 rounded bg-[#F4F4F5] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] text-[#71717A] dark:text-[#A1A1AA]">
+                      Neg.
+                    </span>
+                  </div>
                 </div>
                 <div>
                   <span className="text-[9px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] block text-right">Rating</span>
@@ -412,7 +441,7 @@ export default function AdminTalentsPage() {
             <thead className="bg-[#F4F4F5] dark:bg-[#27272A] border-b border-[#E4E4E7] dark:border-[#3F3F46] sticky top-0 z-10">
               <tr>
                 <th className="px-8 py-5 text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] w-2/5">Talent Profile</th>
-                <th className="px-6 py-5 text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] w-1/5">Base Rate</th>
+                <th className="px-6 py-5 text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] w-1/5">Negotiable Rate Range</th>
                 <th className="px-6 py-5 text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] w-1/5">Rating</th>
                 <th className="px-6 py-5 text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] w-1/5">Status</th>
                 <th className="px-8 py-5 text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] text-right w-[140px]">Manage</th>
@@ -433,7 +462,15 @@ export default function AdminTalentsPage() {
                     </div>
                   </td>
                   <td className="px-6 py-4">
-                    <p className="text-sm font-black text-[#18181B] dark:text-[#FAFAFA] truncate">₱{Number(talent.rate).toLocaleString()}<span className="text-[10px] text-[#71717A] dark:text-[#A1A1AA] font-bold uppercase tracking-widest">/day</span></p>
+                    <div className="flex items-center gap-2">
+                      <p className="text-sm font-black text-[#18181B] dark:text-[#FAFAFA] truncate">
+                        {talent.rate}
+                        <span className="text-[10px] text-[#71717A] dark:text-[#A1A1AA] font-bold uppercase tracking-widest">/day</span>
+                      </p>
+                      <span className="text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#F4F4F5] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] text-[#71717A] dark:text-[#A1A1AA] shrink-0">
+                        Negotiable
+                      </span>
+                    </div>
                   </td>
                   <td className="px-6 py-4">
                     {talent.rating > 0 ? (
@@ -574,12 +611,81 @@ export default function AdminTalentsPage() {
                     </div>
                   </div>
                   
-                  <div>
-                    <label className="text-[9px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] block mb-1.5 ml-1">Base Rate (Daily)</label>
-                    <div className="relative">
-                      <DollarSign className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#71717A] dark:text-[#A1A1AA]" />
-                      <input name="rate" value={formData.rate} onChange={handleFormChange} type="number" placeholder="45000" className="w-full bg-[#F4F4F5] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] rounded-xl py-3.5 pl-11 pr-12 text-sm font-bold text-[#18181B] dark:text-[#FAFAFA] focus:bg-white dark:focus:bg-[#18181B] focus:border-[#18181B] dark:focus:border-[#FAFAFA] transition-all outline-none shadow-sm dark:shadow-none" />
-                      <span className="absolute right-4 top-1/2 -translate-y-1/2 text-[10px] font-black text-[#71717A] dark:text-[#A1A1AA] uppercase tracking-widest">PHP</span>
+                  {/* Negotiable Rate Range Required Fields */}
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between">
+                      <label className="text-[9px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] block ml-1">
+                        Negotiable Rate Range (Daily PHP) <span className="text-red-500">*</span>
+                      </label>
+                      <span className="text-[8px] font-bold text-[#71717A] dark:text-[#A1A1AA] uppercase tracking-wider">
+                        Required Range
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-3">
+                      {/* Minimum Rate */}
+                      <div>
+                        <label className="text-[8px] font-bold uppercase tracking-wider text-[#71717A] dark:text-[#A1A1AA] block mb-1 ml-1">
+                          Min Rate (₱) *
+                        </label>
+                        <div className="relative">
+                          <DollarSign className="absolute left-3.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#71717A] dark:text-[#A1A1AA]" />
+                          <input
+                            name="minRate"
+                            value={formData.minRate}
+                            onChange={handleFormChange}
+                            type="number"
+                            required
+                            min="1"
+                            placeholder="7000"
+                            className={`w-full bg-[#F4F4F5] dark:bg-[#27272A] border ${
+                              rateError ? "border-red-500 animate-shake" : "border-[#E4E4E7] dark:border-[#3F3F46]"
+                            } rounded-xl py-3 pl-9 pr-3 text-sm font-bold text-[#18181B] dark:text-[#FAFAFA] focus:bg-white dark:focus:bg-[#18181B] focus:border-[#18181B] dark:focus:border-[#FAFAFA] transition-all outline-none shadow-sm dark:shadow-none`}
+                          />
+                        </div>
+                      </div>
+
+                      {/* Maximum Rate */}
+                      <div>
+                        <label className="text-[8px] font-bold uppercase tracking-wider text-[#71717A] dark:text-[#A1A1AA] block mb-1 ml-1">
+                          Max Rate (₱) *
+                        </label>
+                        <div className="relative">
+                          <DollarSign className="absolute left-3.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#71717A] dark:text-[#A1A1AA]" />
+                          <input
+                            name="maxRate"
+                            value={formData.maxRate}
+                            onChange={handleFormChange}
+                            type="number"
+                            required
+                            min="1"
+                            placeholder="12000"
+                            className={`w-full bg-[#F4F4F5] dark:bg-[#27272A] border ${
+                              rateError ? "border-red-500 animate-shake" : "border-[#E4E4E7] dark:border-[#3F3F46]"
+                            } rounded-xl py-3 pl-9 pr-3 text-sm font-bold text-[#18181B] dark:text-[#FAFAFA] focus:bg-white dark:focus:bg-[#18181B] focus:border-[#18181B] dark:focus:border-[#FAFAFA] transition-all outline-none shadow-sm dark:shadow-none`}
+                          />
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Live Range Preview & Guidance */}
+                    <div className="p-3 rounded-xl bg-[#F4F4F5] dark:bg-[#27272A]/70 border border-[#E4E4E7] dark:border-[#3F3F46] space-y-1">
+                      <div className="flex items-center justify-between text-[9px]">
+                        <span className="font-heading font-black text-[#18181B] dark:text-white uppercase tracking-wider">
+                          Public Preview:
+                        </span>
+                        <span className="font-heading font-black text-[#18181B] dark:text-[#FAFAFA]">
+                          {formatRateRange(formData.minRate, formData.maxRate)}
+                        </span>
+                      </div>
+                      <p className="text-[8.5px] font-sans text-[#71717A] dark:text-[#A1A1AA] leading-relaxed">
+                        Rates are displayed as a negotiable range. Final rate is determined by event duration, venue, and client requirements.
+                      </p>
+                      {rateError && (
+                        <p className="text-[9px] font-bold text-red-500 mt-1">
+                          {rateError}
+                        </p>
+                      )}
                     </div>
                   </div>
                 </div>

@@ -3,6 +3,7 @@
 
 import prisma from "@/lib/prisma";
 import { auth } from "@/lib/auth";
+import { formatRateRange } from "@/lib/rate-utils";
 
 // Helper: get or auto-provision talent profile for a user
 export async function getOrCreateTalent(userId: string) {
@@ -19,6 +20,8 @@ export async function getOrCreateTalent(userId: string) {
           category: "Talent",
           bio: "Professional Talent on ALM Agency",
           baseRate: 5000,
+          minRate: 5000,
+          maxRate: 8000,
           rating: 5.0,
           reviewsCount: 0
         }
@@ -224,12 +227,14 @@ export async function getTalentDashboardData(userId?: string) {
     });
 
     // Task E: Incomplete Portfolio Check
-    if (!talent.bio || !talent.baseRate || talent.baseRate <= 0) {
+    const hasMinRate = (talent.minRate && talent.minRate > 0) || (talent.baseRate && talent.baseRate > 0);
+    const hasMaxRate = talent.maxRate && talent.maxRate > 0;
+    if (!talent.bio || !hasMinRate || !hasMaxRate) {
       tasks.push({
         id: "profile-incomplete",
         category: "PORTFOLIO",
         title: "Complete Your Public Portfolio",
-        desc: "Add your professional bio and daily base rate so clients can book you.",
+        desc: "Add your professional bio and negotiable rate range so clients can book you.",
         urgent: false,
         href: "/talent/portfolio"
       });
@@ -338,7 +343,10 @@ export async function getTalentDashboardData(userId?: string) {
         reputation: {
           rating: talent.rating || 0,
           reviewsCount: talent.reviewsCount || 0,
-          baseRate: talent.baseRate || 0,
+          baseRate: talent.baseRate || talent.minRate || 0,
+          minRate: talent.minRate || talent.baseRate || 0,
+          maxRate: talent.maxRate || (talent.baseRate ? Math.round((talent.baseRate * 1.5) / 1000) * 1000 : 0),
+          rateRange: formatRateRange(talent.minRate, talent.maxRate, talent.baseRate),
           category: talent.category || "Talent"
         },
         tasks,

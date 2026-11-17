@@ -4,6 +4,7 @@
 import prisma from "@/lib/prisma"; 
 import { revalidatePath } from "next/cache";
 import { redisDel, REDIS_KEYS } from "@/lib/redis";
+import { validateRateRange } from "@/lib/rate-utils";
 
 // 1. Fetch All Talents
 export async function getTalents() {
@@ -24,6 +25,11 @@ export async function getTalents() {
 // 2. Provision (Create) New Talent
 export async function provisionTalent(formData: any, adminId: string) {
   try {
+    const rateValidation = validateRateRange(formData.minRate, formData.maxRate);
+    if (!rateValidation.isValid) {
+      return { success: false, error: rateValidation.error };
+    }
+
     const newUser = await prisma.user.create({
       data: {
         name: formData.name,
@@ -35,7 +41,9 @@ export async function provisionTalent(formData: any, adminId: string) {
         talentProfile: {
           create: {
             category: formData.role,
-            baseRate: Number(formData.rate) || 0,
+            minRate: rateValidation.minRate,
+            maxRate: rateValidation.maxRate,
+            baseRate: rateValidation.minRate,
             rating: 0,
             reviewsCount: 0,
           }
@@ -57,6 +65,11 @@ export async function provisionTalent(formData: any, adminId: string) {
 // 3. Edit Existing Talent
 export async function updateTalent(talentId: string, formData: any) {
   try {
+    const rateValidation = validateRateRange(formData.minRate, formData.maxRate);
+    if (!rateValidation.isValid) {
+      return { success: false, error: rateValidation.error };
+    }
+
     await prisma.user.update({
       where: { id: talentId },
       data: {
@@ -67,7 +80,9 @@ export async function updateTalent(talentId: string, formData: any) {
         talentProfile: {
           update: {
             category: formData.role,
-            baseRate: Number(formData.rate) || 0,
+            minRate: rateValidation.minRate,
+            maxRate: rateValidation.maxRate,
+            baseRate: rateValidation.minRate,
           }
         }
       }

@@ -26,6 +26,7 @@ import {
   rejectTalentBid
 } from "@/actions/events";
 import { SYSTEM_ROLE_TAGS, getRoleDisplayLabel } from "@/lib/event-constants";
+import { formatRateRange } from "@/lib/rate-utils";
 
 // --- TYPESCRIPT DEFINITIONS ---
 type Participant = {
@@ -1083,9 +1084,12 @@ export default function MasterCalendarPage() {
                             }`}>
                               {bid.status}
                             </span>
-                            {bid.talent?.baseRate && (
-                              <span className="text-[9px] font-black text-[#71717A] dark:text-[#A1A1AA]">
-                                ₱{bid.talent.baseRate.toLocaleString()}/day
+                            {(bid.talent?.minRate || bid.talent?.baseRate) && (
+                              <span className="text-[9px] font-black text-[#71717A] dark:text-[#A1A1AA] flex items-center gap-1">
+                                <span>{formatRateRange(bid.talent.minRate, bid.talent.maxRate, bid.talent.baseRate)}/day</span>
+                                <span className="text-[8px] font-bold uppercase tracking-wider px-1 py-0.2 rounded bg-[#F4F4F5] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46]">
+                                  Neg.
+                                </span>
                               </span>
                             )}
                           </div>

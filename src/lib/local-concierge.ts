@@ -28,6 +28,7 @@ import {
   getUnifiedRoster,
 } from "./ai-rag-engine";
 import { OneClickBookingData } from "@/components/molecules/OneClickBookingCard";
+import { formatRateRange } from "@/lib/rate-utils";
 
 export type NavPill = {
   label: string;
@@ -68,15 +69,23 @@ export async function handleLocalConcierge(
 ): Promise<ConciergeResponse> {
   const lowerMsg = message.toLowerCase().trim();
   const talents = await getVerifiedTalents();
-  const knownTalentList: SelectedTalentSlot[] = talents.map((t) => ({
-    id: t.id,
-    profileId: getTalentProfileId(t),
-    name: t.user.name,
-    category: t.category,
-    baseRate: t.baseRate,
-    rating: t.rating || 4.9,
-    imageUrl: t.images?.[0]?.url || t.user?.image || "",
-  }));
+  const knownTalentList: SelectedTalentSlot[] = talents.map((t) => {
+    const minR = t.minRate || t.baseRate || 0;
+    const maxR = t.maxRate || (t.baseRate ? Math.round((t.baseRate * 1.5) / 1000) * 1000 : 0);
+    return {
+      id: t.id,
+      profileId: getTalentProfileId(t),
+      name: t.user.name,
+      category: t.category,
+      baseRate: t.baseRate,
+      minRate: minR,
+      maxRate: maxR,
+      rateRange: formatRateRange(minR, maxR, t.baseRate),
+      isNegotiable: true,
+      rating: t.rating || 4.9,
+      imageUrl: t.images?.[0]?.url || t.user?.image || "",
+    };
+  });
 
   // Update Slot Memory across turns
   const currentSlots = mergeUserTurnIntoSlots(
@@ -228,12 +237,18 @@ export async function handleLocalConcierge(
         });
 
         const best = selectionResult.bestTalent;
+        const bMin = best.minRate || best.baseRate || 0;
+        const bMax = best.maxRate || (best.baseRate ? Math.round((best.baseRate * 1.5) / 1000) * 1000 : 0);
         currentSlots.selectedTalent = {
           id: best.id,
           profileId: getTalentProfileId(best),
           name: best.user?.name || best.name,
           category: best.category,
           baseRate: best.baseRate,
+          minRate: bMin,
+          maxRate: bMax,
+          rateRange: formatRateRange(bMin, bMax, best.baseRate),
+          isNegotiable: true,
           rating: best.rating || 4.9,
           imageUrl: best.images?.[0]?.url || best.user?.image || "",
         };
@@ -286,6 +301,10 @@ export async function handleLocalConcierge(
           category: currentSlots.selectedTalent.category,
           talentRole: currentSlots.selectedTalent.category,
           baseRate: currentSlots.selectedTalent.baseRate,
+          minRate: currentSlots.selectedTalent.minRate,
+          maxRate: currentSlots.selectedTalent.maxRate,
+          rateRange: currentSlots.selectedTalent.rateRange,
+          isNegotiable: true,
           imageUrl: currentSlots.selectedTalent.imageUrl,
           rating: currentSlots.selectedTalent.rating,
           eventName: currentSlots.eventName || `${currentSlots.eventType} Celebration`,

@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 import { getTalentQuickProfile } from "@/actions/roster";
+import { formatRateRange } from "@/lib/rate-utils";
 import { toast } from "sonner";
 
 interface TalentProfileModalProps {
@@ -29,6 +30,9 @@ interface TalentProfileModalProps {
     name: string;
     category: string;
     baseRate: number;
+    minRate?: number;
+    maxRate?: number;
+    rateRange?: string;
     imageUrl?: string;
     rating?: number;
   }) => void;
@@ -345,11 +349,20 @@ export function TalentProfileModal({
                 {/* Verified Pricing Anchor */}
                 <div className="mx-4 p-3.5 rounded-2xl bg-[#F4F4F5] border border-[#E4E4E7]/70 flex items-center justify-between">
                   <div>
-                    <p className="text-[9px] font-black uppercase tracking-widest text-carbon/60 dark:text-white/60">
-                      Standard Booking Rate
-                    </p>
+                    <div className="flex items-center gap-1.5">
+                      <p className="text-[9px] font-black uppercase tracking-widest text-[#71717A]">
+                        Negotiable Rate Range
+                      </p>
+                      <span className="text-[8px] font-black uppercase tracking-wider px-1.5 py-0.2 rounded-full bg-white border border-[#E4E4E7] text-[#18181B]">
+                        Negotiable
+                      </span>
+                    </div>
                     <p className="text-base font-black text-[#18181B] mt-0.5">
-                      ₱{profile.baseRate?.toLocaleString() || "0"}
+                      {profile.rateRange || formatRateRange(profile.minRate, profile.maxRate, profile.baseRate)}
+                      <span className="text-[10px] text-[#71717A] ml-1 uppercase tracking-wider font-bold">/day</span>
+                    </p>
+                    <p className="text-[9px] font-medium text-[#71717A] mt-1 leading-snug">
+                      Rate is negotiable upon event scope communication.
                     </p>
                   </div>
                   <div className="text-right">
@@ -407,11 +420,11 @@ export function TalentProfileModal({
           {profile && (
             <div className="absolute bottom-0 left-0 right-0 p-3.5 bg-white/95 dark:bg-[#18181B]/95 backdrop-blur-xl border-t border-black/10 dark:border-white/10 flex items-center justify-between gap-3 shrink-0">
               <div>
-                <p className="text-[8.5px] font-black uppercase tracking-wider text-carbon/50 dark:text-white/50">
-                  Starting Rate
+                <p className="text-[8.5px] font-black uppercase tracking-wider text-[#71717A]">
+                  Rate Range
                 </p>
-                <p className="text-sm font-black text-[#18181B]">
-                  ₱{profile.baseRate?.toLocaleString() || "0"}
+                <p className="text-xs sm:text-sm font-black text-[#18181B]">
+                  {profile.rateRange || formatRateRange(profile.minRate, profile.maxRate, profile.baseRate)}
                 </p>
               </div>
 
@@ -425,6 +438,9 @@ export function TalentProfileModal({
                     name: profile.name,
                     category: profile.category,
                     baseRate: profile.baseRate,
+                    minRate: profile.minRate,
+                    maxRate: profile.maxRate,
+                    rateRange: profile.rateRange,
                     imageUrl: profile.image,
                     rating: profile.rating,
                   });

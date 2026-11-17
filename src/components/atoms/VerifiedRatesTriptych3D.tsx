@@ -19,7 +19,7 @@ export function VerifiedRatesTriptych3D({
   talentImage = "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=85",
   talentName = "Elena Rostova",
   talentRole = "Runway & Editorial Model",
-  startingRate = "₱15,000",
+  startingRate = "₱15,000 – ₱25,000",
   rating = "★ 4.9",
   eventsCount = "42 Events",
 }: VerifiedRatesTriptych3DProps) {
@@ -143,19 +143,24 @@ export function VerifiedRatesTriptych3D({
           className="absolute -bottom-3 left-4 right-4 p-2.5 rounded-xl bg-[#FFFFFF] border border-[#18181B]/25 shadow-[0_16px_36px_rgba(24,24,27,0.25)] flex items-center justify-between"
         >
           <div>
-            <span className="text-[8px] font-heading font-bold uppercase tracking-widest text-[#71717A] block">
-              Upfront Starting Rate
-            </span>
-            <span className="text-sm font-heading font-black text-[#18181B] tracking-tight">
+            <div className="flex items-center gap-1">
+              <span className="text-[8px] font-heading font-bold uppercase tracking-widest text-[#71717A] block">
+                Negotiable Rate Range
+              </span>
+              <span className="text-[7.5px] font-bold uppercase tracking-wider px-1 py-0.2 rounded bg-[#F4F4F5] border border-[#E4E4E7] text-[#18181B]">
+                Neg.
+              </span>
+            </div>
+            <span className="text-xs sm:text-sm font-heading font-black text-[#18181B] tracking-tight">
               {startingRate}{" "}
               <span className="text-[9px] font-sans font-medium text-[#71717A]">
-                / Engagement
+                / Day
               </span>
             </span>
           </div>
 
           <div className="flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#18181B] text-white text-[9px] font-heading font-black uppercase tracking-wider shadow-sm">
-            <ShieldCheck className="w-3 h-3 text-emerald-400" />
+            <ShieldCheck className="w-3 h-3 text-white" />
             <span>₱0 Hidden Fees</span>
           </div>
         </div>

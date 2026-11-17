@@ -15,6 +15,7 @@ import { ConfirmActionModal } from "@/components/molecules/ConfirmActionModal";
 
 // --- SERVER ACTIONS ---
 import { getMyProfile, updateMyProfile } from "@/actions/talent-portfolio";
+import { formatRateRange, validateRateRange, RATE_NEGOTIATION_DISCLAIMER } from "@/lib/rate-utils";
 
 // --- ANIMATION VARIANTS ---
 const container: Variants = { 
@@ -46,12 +47,15 @@ export default function TalentPortfolio() {
     bio: "",
     category: "Singer",
     baseRate: "", 
+    minRate: "",
+    maxRate: "",
     instagram: "",
     facebook: "",
     tiktok: "",
     twitter: "",
     portfolio: "" 
   });
+  const [rateError, setRateError] = useState<string | null>(null);
 
   // --- DATA FETCHING ---
   useEffect(() => {
@@ -60,12 +64,16 @@ export default function TalentPortfolio() {
       setIsLoading(true);
       const res = await getMyProfile(userId);
       if (res.success && res.data) {
+        const minR = res.data.minRate || res.data.baseRate || 0;
+        const maxR = res.data.maxRate || (res.data.baseRate ? Math.round((res.data.baseRate * 1.6) / 1000) * 1000 : 0);
         
         // Load text fields
         setFormData({
           bio: res.data.bio || "",
           category: res.data.category || "Singer",
-          baseRate: res.data.baseRate?.toString() || "", 
+          baseRate: (res.data.baseRate || minR)?.toString() || "", 
+          minRate: minR ? minR.toString() : "",
+          maxRate: maxR ? maxR.toString() : "",
           instagram: res.data.instagram || "",
           facebook: res.data.facebook || "",
           tiktok: res.data.tiktok || "",
@@ -183,12 +191,27 @@ export default function TalentPortfolio() {
 
   const handleSaveProfile = async () => {
     if (!userId) return;
+
+    // Validate rate range
+    const minVal = parseFloat(formData.minRate);
+    const maxVal = parseFloat(formData.maxRate);
+    const validation = validateRateRange(minVal, maxVal);
+    if (!validation.isValid) {
+      setRateError(validation.error || null);
+      if (validation.error) toast.error(validation.error);
+      return;
+    }
+    setRateError(null);
+
     setIsSaving(true);
     setSaveSuccess(false);
 
     // Package the payload!
     const payload = {
       ...formData,
+      minRate: minVal,
+      maxRate: maxVal,
+      baseRate: minVal,
       profileImage, // Send the Base64 string to update User model
       gallery       // Send array of Base64 strings to update TalentImage model
     };
@@ -198,9 +221,10 @@ export default function TalentPortfolio() {
     setIsSaving(false);
     if (res.success) {
       setSaveSuccess(true);
+      toast.success("Profile and negotiable rate range updated successfully!");
       setTimeout(() => setSaveSuccess(false), 3000);
     } else {
-      toast.error("Failed to save profile. Please try again.");
+      toast.error(res.error || "Failed to save profile. Please try again.");
     }
   };
 
@@ -300,19 +324,72 @@ export default function TalentPortfolio() {
                     className="w-full bg-[#FAFAFA] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] rounded-xl py-3.5 px-4 text-sm font-bold text-[#18181B] dark:text-[#FAFAFA] placeholder:text-[#71717A] focus:bg-white dark:focus:bg-[#18181B] focus:border-[#18181B] dark:focus:border-[#FAFAFA] transition-all outline-none shadow-sm resize-none" 
                   />
                 </div>
-                <div>
-                  <label className="text-[9px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] block mb-1.5 ml-1">Daily Base Rate (PHP)</label>
-                  <div className="relative">
-                    <span className="absolute left-4 top-1/2 -translate-y-1/2 text-sm font-black text-[#71717A] dark:text-[#A1A1AA]">₱</span>
-                    <input 
-                      type="number" 
-                      name="baseRate"
-                      value={formData.baseRate}
-                      onChange={handleInputChange}
-                      placeholder="e.g. 45000" 
-                      className="w-full bg-[#FAFAFA] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] rounded-xl py-3.5 pl-8 pr-4 text-sm font-bold text-[#18181B] dark:text-[#FAFAFA] placeholder:text-[#71717A] focus:bg-white dark:focus:bg-[#18181B] focus:border-[#18181B] dark:focus:border-[#FAFAFA] transition-all outline-none shadow-sm" 
-                    />
+                {/* Negotiable Rate Range */}
+                <div className="space-y-2.5">
+                  <div className="flex items-center justify-between">
+                    <label className="text-[9px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] block ml-1">
+                      Negotiable Daily Rate Range (PHP) *
+                    </label>
+                    <span className="text-[9px] font-black uppercase tracking-wider text-[#71717A] dark:text-[#A1A1AA] px-2 py-0.5 rounded-full bg-[#F4F4F5] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46]">
+                      Negotiable
+                    </span>
                   </div>
+
+                  <div className="grid grid-cols-2 gap-3">
+                    <div>
+                      <label className="text-[8.5px] font-bold uppercase tracking-wider text-[#71717A] dark:text-[#A1A1AA] block mb-1 ml-1">
+                        Minimum Rate (₱)
+                      </label>
+                      <div className="relative">
+                        <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs font-black text-[#71717A] dark:text-[#A1A1AA]">₱</span>
+                        <input 
+                          type="number" 
+                          name="minRate"
+                          value={formData.minRate}
+                          onChange={handleInputChange}
+                          placeholder="e.g. 7000" 
+                          className="w-full bg-[#FAFAFA] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] rounded-xl py-3 pl-8 pr-3 text-sm font-bold text-[#18181B] dark:text-[#FAFAFA] placeholder:text-[#71717A] focus:bg-white dark:focus:bg-[#18181B] focus:border-[#18181B] dark:focus:border-[#FAFAFA] transition-all outline-none shadow-sm" 
+                        />
+                      </div>
+                    </div>
+                    <div>
+                      <label className="text-[8.5px] font-bold uppercase tracking-wider text-[#71717A] dark:text-[#A1A1AA] block mb-1 ml-1">
+                        Maximum Rate (₱)
+                      </label>
+                      <div className="relative">
+                        <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs font-black text-[#71717A] dark:text-[#A1A1AA]">₱</span>
+                        <input 
+                          type="number" 
+                          name="maxRate"
+                          value={formData.maxRate}
+                          onChange={handleInputChange}
+                          placeholder="e.g. 12000" 
+                          className="w-full bg-[#FAFAFA] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] rounded-xl py-3 pl-8 pr-3 text-sm font-bold text-[#18181B] dark:text-[#FAFAFA] placeholder:text-[#71717A] focus:bg-white dark:focus:bg-[#18181B] focus:border-[#18181B] dark:focus:border-[#FAFAFA] transition-all outline-none shadow-sm" 
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  {rateError && (
+                    <p className="text-[10px] font-bold text-[#18181B] dark:text-[#FAFAFA] bg-[#F4F4F5] dark:bg-[#27272A] border border-[#18181B] dark:border-[#FAFAFA] rounded-lg px-2.5 py-1.5 mt-1">
+                      {rateError}
+                    </p>
+                  )}
+
+                  {/* Live Range Preview & Negotiability Notice */}
+                  {formData.minRate && (
+                    <div className="p-3 rounded-xl bg-[#F4F4F5] dark:bg-[#27272A]/60 border border-[#E4E4E7] dark:border-[#3F3F46] text-xs font-bold text-[#18181B] dark:text-[#FAFAFA] flex flex-col gap-1">
+                      <div className="flex items-center justify-between">
+                        <span className="text-[9px] uppercase tracking-wider text-[#71717A] dark:text-[#A1A1AA]">Public Preview:</span>
+                        <span className="font-black">
+                          {formatRateRange(formData.minRate, formData.maxRate)}/day
+                        </span>
+                      </div>
+                      <p className="text-[9px] text-[#71717A] dark:text-[#A1A1AA] leading-relaxed">
+                        {RATE_NEGOTIATION_DISCLAIMER}
+                      </p>
+                    </div>
+                  )}
                 </div>
                 <div>
                   <label className="text-[9px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] block mb-1.5 ml-1">Primary Role / Category</label>

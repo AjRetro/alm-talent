@@ -7,6 +7,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { Share2, Check } from "lucide-react";
 import { toast } from "sonner";
+import { formatRateRange } from "@/lib/rate-utils";
 
 const Icons = {
   Star: (
@@ -150,9 +151,10 @@ export function TalentCard({ talent, className = "" }: { talent: any; className?
                 {talent.category}
               </p>
               {/* Mobile quick-price badge */}
-              {talent.rate && (
-                <span className="sm:hidden px-1.5 py-0.5 rounded bg-black/60 backdrop-blur-sm text-[8px] font-sans font-medium text-white border border-white/10">
-                  {talent.rate}
+              {(talent.rate || talent.minRate) && (
+                <span className="sm:hidden px-1.5 py-0.5 rounded bg-black/60 backdrop-blur-sm text-[8px] font-sans font-medium text-white border border-white/10 flex items-center gap-1">
+                  <span>{formatRateRange(talent.minRate, talent.maxRate, talent.rate)}</span>
+                  <span className="text-[7px] uppercase font-bold text-[#A1A1AA]">Neg.</span>
                 </span>
               )}
             </div>
@@ -165,10 +167,17 @@ export function TalentCard({ talent, className = "" }: { talent: any; className?
           <div className="absolute bottom-3.5 left-4 right-4 opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-400 ease-out">
             <div className="flex items-center justify-between border-t border-white/15 pt-2.5">
               <div>
-                <p className="text-[8px] font-sans font-medium uppercase tracking-wider text-[#A1A1AA]">
-                  Rate
+                <div className="flex items-center gap-1">
+                  <p className="text-[8px] font-sans font-medium uppercase tracking-wider text-[#A1A1AA]">
+                    Negotiable Rate
+                  </p>
+                  <span className="text-[7.5px] uppercase font-bold tracking-wider px-1 py-0.2 rounded bg-white/10 text-white/90 border border-white/10">
+                    Neg.
+                  </span>
+                </div>
+                <p className="font-sans text-xs sm:text-sm font-bold text-[#FFFFFF]">
+                  {formatRateRange(talent.minRate, talent.maxRate, talent.rate)}
                 </p>
-                <p className="font-sans text-xs sm:text-sm font-bold text-[#FFFFFF]">{talent.rate}</p>
               </div>
               <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FFFFFF] text-[#18181B] shadow-md group-hover:scale-105 transition-transform">
                 <span className="text-[9px] font-heading font-bold uppercase tracking-wider">

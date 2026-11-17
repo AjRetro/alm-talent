@@ -37,7 +37,7 @@ const STEPS: StepData[] = [
     phase: "DISCOVER & FILTER",
     title: "Curate & Filter Roster",
     description:
-      "Filter our exclusive roster by Hosts, Singers, Models, or Dancers. Select your event date to instantly view only available artists with verified starting rates in Philippine Pesos.",
+      "Filter our exclusive roster by Hosts, Singers, Models, or Dancers. Select your event date to instantly view only available artists with verified negotiable rate ranges in Philippine Pesos.",
     chips: ["Real-Time Availability", "Verified Reviews", "Instant Search"],
   },
   {
@@ -376,7 +376,7 @@ export default function HowItWorksSection() {
                           className="absolute -bottom-2 left-6 right-6 p-2 rounded-xl bg-[#18181B] border border-[#27272A] shadow-[0_16px_36px_rgba(24,24,27,0.35)] flex items-center justify-between text-white"
                         >
                           <div className="flex items-center gap-1.5 text-[9px] font-heading font-black uppercase tracking-wider">
-                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                            <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
                             <span>Available May 15</span>
                           </div>
                           <span className="px-2 py-0.5 rounded bg-white text-[#18181B] text-[8px] font-heading font-black uppercase">
@@ -408,12 +408,12 @@ export default function HowItWorksSection() {
                             <span className="text-[10px] font-heading font-black tracking-wider uppercase">
                               1-Click Intake Fast Pass
                             </span>
-                            <span className="text-[8px] font-sans font-bold text-emerald-400 uppercase">
+                            <span className="text-[8px] font-sans font-bold text-white/90 bg-white/10 px-1.5 py-0.5 rounded uppercase">
                               Pre-Filled
                             </span>
                           </div>
                           <div className="text-[8px] font-sans text-white/40">
-                            Transparent Peso Rates • Instant Reservation Confirmation
+                            Negotiable Peso Rates • Instant Reservation Confirmation
                           </div>
                         </div>
 
@@ -427,7 +427,7 @@ export default function HowItWorksSection() {
                         >
                           <div className="flex items-center justify-between text-[10px] font-heading font-black text-[#18181B]">
                             <span>BGC Grand Gala Showcase</span>
-                            <span className="text-emerald-600">₱15,000 Upfront</span>
+                            <span className="text-[#18181B]">₱15,000 – ₱25,000 (Neg.)</span>
                           </div>
                           <div className="grid grid-cols-2 gap-2 text-[9px] font-sans text-[#71717A]">
                             <div className="flex items-center gap-1">
@@ -450,7 +450,7 @@ export default function HowItWorksSection() {
                           className="absolute top-32 left-4 right-4 p-2.5 rounded-xl bg-white/95 backdrop-blur-md border border-[#E4E4E7] shadow-[0_10px_24px_rgba(0,0,0,0.08)] flex items-center justify-between"
                         >
                           <div className="flex items-center gap-1.5 text-[9px] font-heading font-black text-[#18181B]">
-                            <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+                            <ShieldCheck className="w-3.5 h-3.5 text-[#18181B]" />
                             <span>Zero Hidden Agency Markup</span>
                           </div>
                           <span className="text-[8px] font-sans font-bold text-[#71717A]">
@@ -467,7 +467,7 @@ export default function HowItWorksSection() {
                           className="absolute -bottom-2 left-6 right-6 p-2 rounded-xl bg-[#18181B] border border-[#27272A] shadow-[0_16px_36px_rgba(24,24,27,0.35)] flex items-center justify-between text-white"
                         >
                           <div className="flex items-center gap-2 pl-1">
-                            <Lock className="w-3 h-3 text-emerald-400" />
+                            <Lock className="w-3 h-3 text-white" />
                             <span className="text-[10px] font-heading font-black uppercase tracking-wider text-white">
                               Lock In Talent
                             </span>

@@ -16,12 +16,16 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 import { BookingStepProgress } from "@/components/molecules/BookingStepProgress";
+import { formatRateRange } from "@/lib/rate-utils";
 
 export interface BookingIntakeTalent {
   id: string;
   name: string;
   category: string;
   baseRate: number;
+  minRate?: number;
+  maxRate?: number;
+  rateRange?: string;
   imageUrl?: string;
   rating?: number;
   reviewsCount?: number;
@@ -46,6 +50,9 @@ interface BookingIntakeCardProps {
     talentName: string;
     category: string;
     baseRate: number;
+    minRate?: number;
+    maxRate?: number;
+    rateRange?: string;
     imageUrl?: string;
     eventName: string;
     eventDate: string;
@@ -361,6 +368,9 @@ export function BookingIntakeCard({
       talentName: talent.name,
       category: talent.category,
       baseRate: talent.baseRate,
+      minRate: talent.minRate,
+      maxRate: talent.maxRate,
+      rateRange: talent.rateRange,
       imageUrl: talent.imageUrl,
       eventName: finalEventName,
       eventDate: displayDateString,
@@ -439,11 +449,16 @@ export function BookingIntakeCard({
         </div>
 
         <div className="text-right shrink-0">
-          <p className="text-[9px] font-black uppercase tracking-widest text-carbon/50 dark:text-white/50">
-            Base Rate
-          </p>
+          <div className="flex items-center gap-1 justify-end">
+            <p className="text-[9px] font-black uppercase tracking-widest text-carbon/50 dark:text-white/50">
+              Rate Range
+            </p>
+            <span className="text-[7.5px] font-bold uppercase tracking-wider px-1 py-0.2 rounded bg-black/5 dark:bg-white/10 text-midnight dark:text-white">
+              Neg.
+            </span>
+          </div>
           <p className="text-xs sm:text-sm font-black text-brand">
-            ₱{talent.baseRate?.toLocaleString() || "0"}
+            {talent.rateRange || formatRateRange(talent.minRate, talent.maxRate, talent.baseRate)}
           </p>
         </div>
       </div>

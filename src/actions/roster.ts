@@ -2,6 +2,7 @@
 
 import prisma from "@/lib/prisma";
 import { redisGet, redisSet, redisDel, REDIS_KEYS, REDIS_TTL } from "@/lib/redis";
+import { formatRateRange } from "@/lib/rate-utils";
 
 const COLOR_PALETTES = [
   { color: "from-slate-100 via-white to-slate-200", text: "text-brand", border: "border-[#E4E4E7]" },
@@ -57,13 +58,19 @@ export async function getRoster() {
           status: b.status
         }));
 
+      const minR = p?.minRate || p?.baseRate || 0;
+      const maxR = p?.maxRate || (p?.baseRate ? Math.round((p.baseRate * 1.6) / 1000) * 1000 : 0);
+
       return {
         id: t.id,
         name: t.name || "Unknown Talent",
         category: p?.category || "Other",
         score: starPower, 
         rating: p?.rating ?? 5.0,
-        rate: `₱${(p?.baseRate || 0).toLocaleString()}`,
+        rate: formatRateRange(minR, maxR, p?.baseRate),
+        minRate: minR,
+        maxRate: maxR,
+        isNegotiable: true,
         image: t.image || "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80",
         initials: (t.name || "U").substring(0, 2).toUpperCase(),
         color: palette.color,
@@ -590,6 +597,9 @@ export type TalentQuickProfileData = {
   name: string;
   category: string;
   baseRate: number;
+  minRate: number;
+  maxRate: number;
+  rateRange: string;
   rating: number;
   reviewsCount: number;
   bio: string;
@@ -690,6 +700,8 @@ export async function getTalentQuickProfile(talentIdOrName: string): Promise<Tal
     }
 
     if (talent) {
+      const qMin = talent.minRate || talent.baseRate || 0;
+      const qMax = talent.maxRate || (talent.baseRate ? Math.round((talent.baseRate * 1.6) / 1000) * 1000 : 0);
       const response: TalentQuickProfileResponse = {
         success: true,
         data: {
@@ -698,6 +710,9 @@ export async function getTalentQuickProfile(talentIdOrName: string): Promise<Tal
           name: talent.user.name || "Unknown Talent",
           category: talent.category,
           baseRate: talent.baseRate,
+          minRate: qMin,
+          maxRate: qMax,
+          rateRange: formatRateRange(qMin, qMax, talent.baseRate),
           rating: talent.rating || 5.0,
           reviewsCount: talent.reviewsCount || 0,
           bio: talent.bio || "Premier artist managed exclusively by ALM Agency. Renowned for unforgettable live performances across luxury galas, weddings, and corporate events.",

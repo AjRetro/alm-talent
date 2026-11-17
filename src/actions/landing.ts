@@ -1,6 +1,7 @@
 "use server";
 
 import prisma from "@/lib/prisma";
+import { formatRateRange } from "@/lib/rate-utils";
 
 const COLORS = [
   { color: "from-white/20 via-white/10 to-white/5", text: "text-[#FFFFFF]", border: "border-white/40" },
@@ -79,13 +80,19 @@ export async function getLandingTalents() {
         ? Math.round(t.leaderboardEntry.score)
         : Math.round((eventCount * 100) + (calculatedRating * 1800));
 
+      const minR = t.minRate || t.baseRate || 0;
+      const maxR = t.maxRate || (t.baseRate ? Math.round((t.baseRate * 1.6) / 1000) * 1000 : 0);
+
       return {
         id: t.userId, // Links to User.id so /roster/[id] profile view works correctly
         name: name,
         category: t.category || "Talent",
         score: starPowerScore,
         rating: Number(calculatedRating.toFixed(1)),
-        rate: `₱${(t.baseRate || 0).toLocaleString()}`,
+        rate: formatRateRange(minR, maxR, t.baseRate),
+        minRate: minR,
+        maxRate: maxR,
+        isNegotiable: true,
         image: t.user.image || "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80",
         initials: initials,
         color: colorScheme.color,
