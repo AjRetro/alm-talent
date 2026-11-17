@@ -6,6 +6,7 @@
 // ─────────────────────────────────────────────────────────────
 
 import prisma from "@/lib/prisma";
+import { formatRateRange } from "@/lib/rate-utils";
 
 // ── 1. Real-Time Talent Availability & Calendar Conflict Checker ────────────
 
@@ -21,6 +22,9 @@ export interface TalentAvailabilityResult {
     name: string;
     category: string;
     baseRate: number;
+    minRate?: number;
+    maxRate?: number;
+    rateRange?: string;
     rating: number;
   }>;
 }
@@ -96,14 +100,21 @@ export async function checkTalentAvailability(
         isAvailable: false,
         date: normalizedDate,
         conflictReason: `${talentName} is already locked for a private engagement on ${normalizedDate}.`,
-        alternativeTalents: alternatives.map((a) => ({
-          id: a.id,
-          profileId: a.userId || a.id,
-          name: a.user.name,
-          category: a.category,
-          baseRate: a.baseRate,
-          rating: a.rating,
-        })),
+        alternativeTalents: alternatives.map((a: any) => {
+          const minR = a.minRate || a.baseRate || 0;
+          const maxR = a.maxRate || (a.baseRate ? Math.round((a.baseRate * 1.5) / 1000) * 1000 : 0);
+          return {
+            id: a.id,
+            profileId: a.userId || a.id,
+            name: a.user.name,
+            category: a.category,
+            baseRate: a.baseRate,
+            minRate: minR,
+            maxRate: maxR,
+            rateRange: formatRateRange(minR, maxR, a.baseRate),
+            rating: a.rating,
+          };
+        }),
       };
     }
 
@@ -134,7 +145,11 @@ export const DEFAULT_FALLBACK_TALENTS = [
   {
     id: "fallback-kevin",
     category: "Host",
-    baseRate: 11000,
+    baseRate: 8000,
+    minRate: 8000,
+    maxRate: 14000,
+    rateRange: "₱8,000 – ₱14,000",
+    isNegotiable: true,
     rating: 4.7,
     reviewsCount: 14,
     user: { name: "Kevin Dela Cruz", image: "https://images.unsplash.com/photo-1501196354995-cbb51c65aaea?auto=format&fit=crop&w=400&q=80" },
@@ -147,7 +162,11 @@ export const DEFAULT_FALLBACK_TALENTS = [
   {
     id: "fallback-marcus",
     category: "Host",
-    baseRate: 35000,
+    baseRate: 25000,
+    minRate: 25000,
+    maxRate: 40000,
+    rateRange: "₱25,000 – ₱40,000",
+    isNegotiable: true,
     rating: 4.9,
     reviewsCount: 19,
     user: { name: "Marcus Reyes", image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80" },
@@ -160,7 +179,11 @@ export const DEFAULT_FALLBACK_TALENTS = [
   {
     id: "fallback-isabella",
     category: "Singer",
-    baseRate: 18500,
+    baseRate: 15000,
+    minRate: 15000,
+    maxRate: 22000,
+    rateRange: "₱15,000 – ₱22,000",
+    isNegotiable: true,
     rating: 5.0,
     reviewsCount: 26,
     user: { name: "Isabella Santos", image: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=400&q=80" },
@@ -173,7 +196,11 @@ export const DEFAULT_FALLBACK_TALENTS = [
   {
     id: "fallback-patricia",
     category: "Singer",
-    baseRate: 16500,
+    baseRate: 14000,
+    minRate: 14000,
+    maxRate: 20000,
+    rateRange: "₱14,000 – ₱20,000",
+    isNegotiable: true,
     rating: 5.0,
     reviewsCount: 28,
     user: { name: "Patricia Gomez", image: "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=400&q=80" },
@@ -186,7 +213,11 @@ export const DEFAULT_FALLBACK_TALENTS = [
   {
     id: "fallback-dave",
     category: "Dancer",
-    baseRate: 9000,
+    baseRate: 7000,
+    minRate: 7000,
+    maxRate: 12000,
+    rateRange: "₱7,000 – ₱12,000",
+    isNegotiable: true,
     rating: 4.7,
     reviewsCount: 15,
     user: { name: "Dave Aquino", image: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=400&q=80" },
@@ -199,7 +230,11 @@ export const DEFAULT_FALLBACK_TALENTS = [
   {
     id: "fallback-chloe",
     category: "Model",
-    baseRate: 18000,
+    baseRate: 15000,
+    minRate: 15000,
+    maxRate: 24000,
+    rateRange: "₱15,000 – ₱24,000",
+    isNegotiable: true,
     rating: 5.0,
     reviewsCount: 31,
     user: { name: "Chloe Valdez", image: "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=400&q=80" },
@@ -212,7 +247,11 @@ export const DEFAULT_FALLBACK_TALENTS = [
   {
     id: "fallback-aria",
     category: "Model",
-    baseRate: 40000,
+    baseRate: 30000,
+    minRate: 30000,
+    maxRate: 45000,
+    rateRange: "₱30,000 – ₱45,000",
+    isNegotiable: true,
     rating: 4.9,
     reviewsCount: 16,
     user: { name: "Aria Sterling", image: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=400&q=80" },

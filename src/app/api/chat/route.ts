@@ -4,6 +4,7 @@ import { GoogleGenerativeAI } from "@google/generative-ai";
 import { CONCIERGE_TOOLS, executeToolFunction } from "@/lib/chat-tools";
 import { retrieveContext } from "@/lib/rag/retriever";
 import { retrieveDeepRAGContext, selectSingleBestTalent, normalizeCategory, getUnifiedRoster } from "@/lib/ai-rag-engine";
+import { formatRateRange } from "@/lib/rate-utils";
 import { ConversationSlotMemory } from "@/lib/ai/slot-engine";
 import { handleLocalConcierge } from "@/lib/local-concierge";
 import { checkFastPathIntent } from "@/lib/ai/intent-gate";
@@ -486,6 +487,10 @@ export async function POST(req: Request) {
                     category: talentDisplayCategory,
                     talentRole: talentDisplayCategory,
                     baseRate: topPick.baseRate,
+                    minRate: topPick.minRate || topPick.baseRate,
+                    maxRate: topPick.maxRate || (topPick.baseRate ? Math.round((topPick.baseRate * 1.5) / 1000) * 1000 : 0),
+                    rateRange: topPick.rateRange || formatRateRange(topPick.minRate, topPick.maxRate, topPick.baseRate),
+                    isNegotiable: true,
                     imageUrl: topPick.images?.[0]?.url || topPick.user?.image || topPick.imageUrl || "",
                     rating: topPick.rating || 4.9,
                     eventName: slotMemory?.eventName || argsAny.eventType || "Private Celebration",
@@ -562,6 +567,9 @@ export async function POST(req: Request) {
                   name: t.name,
                   category: t.category,
                   baseRate: t.baseRate,
+                  minRate: t.minRate,
+                  maxRate: t.maxRate,
+                  rateRange: t.rateRange || formatRateRange(t.minRate, t.maxRate, t.baseRate),
                   rating: t.rating || 5.0,
                   imageUrl: t.images?.[0]?.url || t.user?.image || "",
                 },

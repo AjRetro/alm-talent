@@ -187,10 +187,15 @@ export default function RosterPage() {
     if (sortBy === "score-desc") return b.score - a.score;
     if (sortBy === "rating-desc") return parseFloat(b.rating.toString()) - parseFloat(a.rating.toString());
     
-    if (sortBy === "rate-asc" || sortBy === "rate-desc") {
-      const rateA = parseInt(a.rate.replace(/[^0-9]/g, "")) || 0;
-      const rateB = parseInt(b.rate.replace(/[^0-9]/g, "")) || 0;
-      return sortBy === "rate-asc" ? rateA - rateB : rateB - rateA;
+    if (sortBy === "rate-asc") {
+      const minA = Number(a.minRate) || 0;
+      const minB = Number(b.minRate) || 0;
+      return minA - minB;
+    }
+    if (sortBy === "rate-desc") {
+      const maxA = Number(a.maxRate) || Number(a.minRate) || 0;
+      const maxB = Number(b.maxRate) || Number(b.minRate) || 0;
+      return maxB - maxA;
     }
     return 0;
   });

@@ -41,6 +41,7 @@ import { TalentProfileModal } from "./TalentProfileModal";
 import { BookingStepProgress } from "@/components/molecules/BookingStepProgress";
 import { AiMessageSkeletonLoader, RoomsListSkeletonLoader } from "@/components/molecules/ChatSkeletonLoaders";
 import { parseBookingEntities } from "@/lib/ai/entity-parser";
+import { formatRateRange } from "@/lib/rate-utils";
 
 // --- Utility: Generate a unique ID for each message ---
 function generateMessageId(): string {
@@ -73,6 +74,10 @@ export type TalentResultItem = {
   name: string;
   category: string;
   baseRate: number;
+  minRate?: number;
+  maxRate?: number;
+  rateRange?: string;
+  isNegotiable?: boolean;
   rating: number;
   imageUrl?: string;
 };
@@ -92,6 +97,10 @@ export type BookingDraft = {
   talentName: string;
   category: string;
   baseRate: number;
+  minRate?: number;
+  maxRate?: number;
+  rateRange?: string;
+  isNegotiable?: boolean;
   imageUrl?: string;
   eventDate: string;
   startDate?: string;
@@ -402,6 +411,9 @@ export default function FloatingChat() {
         name: talent.name,
         category: talent.category,
         baseRate: talent.baseRate,
+        minRate: talent.minRate,
+        maxRate: talent.maxRate,
+        rateRange: talent.rateRange,
         imageUrl: talent.imageUrl,
         rating: talent.rating,
       },
@@ -429,6 +441,9 @@ export default function FloatingChat() {
       talentName: string;
       category: string;
       baseRate: number;
+      minRate?: number;
+      maxRate?: number;
+      rateRange?: string;
       imageUrl?: string;
       eventName: string;
       eventDate: string;
@@ -451,6 +466,9 @@ export default function FloatingChat() {
         talentName: draft.talentName,
         category: draft.category,
         baseRate: draft.baseRate,
+        minRate: draft.minRate,
+        maxRate: draft.maxRate,
+        rateRange: draft.rateRange,
         imageUrl: draft.imageUrl,
         eventName: draft.eventName,
         eventDate: draft.eventDate,
@@ -1145,7 +1163,7 @@ export default function FloatingChat() {
                                               </span>
                                               <span className="text-[10px] text-[#A1A1AA]">·</span>
                                               <span className="text-[10px] font-bold text-[#18181B] dark:text-[#FFFFFF]">
-                                                {t.baseRate ? `₱${t.baseRate.toLocaleString()}` : "Custom Quote"}
+                                                {t.rateRange || formatRateRange(t.minRate, t.maxRate, t.baseRate)}
                                               </span>
                                               {t.rating > 0 && (
                                                 <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-black/5 dark:bg-white/10 text-[9px] font-bold text-[#18181B] dark:text-[#FFFFFF]">
@@ -1354,9 +1372,15 @@ export default function FloatingChat() {
                                     </span>
                                   </div>
                                   <div className="flex justify-between items-center pt-2 border-t border-black/5 dark:border-white/10">
-                                    <span className="text-[#71717A] dark:text-[#A1A1AA] text-[10px] uppercase font-bold">Base Rate</span>
+                                    <div>
+                                      <div className="flex items-center gap-1">
+                                        <span className="text-[#71717A] dark:text-[#A1A1AA] text-[10px] uppercase font-bold">Negotiable Rate Range</span>
+                                        <span className="text-[7.5px] uppercase font-bold px-1 py-0.2 rounded bg-black/5 dark:bg-white/10 text-midnight dark:text-white">Neg.</span>
+                                      </div>
+                                      <p className="text-[8.5px] text-[#71717A] mt-0.5">Rate is negotiable depending on performance duration and event scope.</p>
+                                    </div>
                                     <span className="font-bold text-sm text-[#18181B] dark:text-[#FFFFFF]">
-                                      ₱{msg.draft.baseRate?.toLocaleString() || "0"}
+                                      {msg.draft.rateRange || formatRateRange(msg.draft.minRate, msg.draft.maxRate, msg.draft.baseRate)}
                                     </span>
                                   </div>
                                   {msg.draft.surchargeNote && (

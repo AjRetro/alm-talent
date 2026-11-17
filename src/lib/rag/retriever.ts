@@ -11,6 +11,7 @@ import {
 } from "./knowledge-store";
 import { getEmbedding, getEmbeddings, cosineSimilarity } from "./embeddings";
 import prisma from "@/lib/prisma";
+import { formatRateRange } from "@/lib/rate-utils";
 
 // ── Types ──────────────────────────────────────────────────
 
@@ -180,7 +181,9 @@ function formatTalent(talent: Awaited<ReturnType<typeof searchTalents>>[number])
 
   lines.push(`**${talent.user.name}** (${talent.category})`);
   lines.push(`  Rating: ${talent.rating}/5 (${talent.reviewsCount} reviews)`);
-  lines.push(`  Base Rate: ₱${talent.baseRate.toLocaleString()}`);
+  const minR = (talent as any).minRate || talent.baseRate || 0;
+  const maxR = (talent as any).maxRate || (talent.baseRate ? Math.round((talent.baseRate * 1.5) / 1000) * 1000 : 0);
+  lines.push(`  Negotiable Rate Range: ${formatRateRange(minR, maxR, talent.baseRate)} (Negotiable upon event scope)`);
 
   if (talent.bio) {
     const snippet =

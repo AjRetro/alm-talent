@@ -23,6 +23,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { executeChatBooking } from "@/actions/chat-booking";
+import { formatRateRange } from "@/lib/rate-utils";
 
 export interface OneClickBookingData {
   talentId: string;
@@ -31,6 +32,10 @@ export interface OneClickBookingData {
   category: string;
   talentRole?: string;
   baseRate: number;
+  minRate?: number;
+  maxRate?: number;
+  rateRange?: string;
+  isNegotiable?: boolean;
   imageUrl?: string;
   rating?: number;
   eventName: string;
@@ -284,12 +289,22 @@ export function OneClickBookingCard({
             {modifiedLocation}
           </span>
         </div>
-        <div className="flex justify-between items-center pt-2 border-t border-black/5 dark:border-white/10">
-          <span className="text-[#52525B] dark:text-[#E4E4E7] text-[10px] uppercase font-black font-heading">
-            Starting Rate
-          </span>
-          <span className="font-heading font-black text-sm text-[#18181B] dark:text-[#FFFFFF]">
-            ₱{data.baseRate.toLocaleString()}
+        <div className="flex justify-between items-start pt-2 border-t border-black/5 dark:border-white/10">
+          <div>
+            <div className="flex items-center gap-1">
+              <span className="text-[#52525B] dark:text-[#E4E4E7] text-[10px] uppercase font-black font-heading">
+                Negotiable Rate Range
+              </span>
+              <span className="text-[7.5px] font-bold uppercase tracking-wider px-1.5 py-0.2 rounded bg-black/5 dark:bg-white/10 text-midnight dark:text-white">
+                Neg.
+              </span>
+            </div>
+            <p className="text-[8.5px] text-[#71717A] mt-0.5">
+              Final rate is negotiable upon communication with ALM Management.
+            </p>
+          </div>
+          <span className="font-heading font-black text-sm text-[#18181B] dark:text-[#FFFFFF] shrink-0 ml-2">
+            {data.rateRange || formatRateRange(data.minRate, data.maxRate, data.baseRate)}
           </span>
         </div>
       </div>

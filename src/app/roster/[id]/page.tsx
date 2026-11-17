@@ -13,6 +13,7 @@ import {
 } from "lucide-react"; 
 import { useSession } from "next-auth/react";
 import { getRoster, getTalentDetail, submitReview, requestBooking } from "@/actions/roster";
+import { formatRateRange, RATE_NEGOTIATION_DISCLAIMER } from "@/lib/rate-utils";
 import { toast } from "sonner";
 
 // --- ATOMS & MOLECULES ---
@@ -192,11 +193,15 @@ ${description}`;
     return Math.max(1, diff);
   }, [bookingDateRange]);
 
-  const estimatedTotal = useMemo(() => {
-    if (!talent?.rate) return 0;
-    const num = Number(talent.rate.replace(/[^0-9.-]+/g, ""));
-    return isNaN(num) ? 0 : num * bookingDaysCount;
-  }, [talent?.rate, bookingDaysCount]);
+  const estimatedTotalRange = useMemo(() => {
+    const min = Number(talent?.minRate) || 0;
+    const max = Number(talent?.maxRate) || (min > 0 ? Math.round((min * 1.6) / 1000) * 1000 : 0);
+    return {
+      min: min * bookingDaysCount,
+      max: max * bookingDaysCount,
+      formatted: `₱${(min * bookingDaysCount).toLocaleString()} – ₱${(max * bookingDaysCount).toLocaleString()}`
+    };
+  }, [talent, bookingDaysCount]);
 
   if (!talent) {
     notFound();
@@ -335,12 +340,23 @@ ${description}`;
               {/* DESKTOP ONLY Booking Header - Hidden on mobile in favor of the sticky bottom bar */}
               <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="hidden lg:flex flex-col sm:flex-row sm:items-center justify-between gap-6 mb-16 pb-12 border-b border-black/5">
                 <div>
-                  <h2 className="text-sm font-black uppercase tracking-widest text-[#71717A] mb-1">Base Rate</h2>
-                  <p className="text-4xl font-black text-[#18181B] tracking-tighter">{talent.rate}<span className="text-sm text-[#71717A] uppercase tracking-widest">/day</span></p>
+                  <div className="flex items-center gap-2 mb-1.5">
+                    <h2 className="text-sm font-black uppercase tracking-widest text-[#71717A]">Negotiable Rate Range</h2>
+                    <span className="text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#F4F4F5] border border-[#E4E4E7] text-[#18181B]">
+                      Negotiable
+                    </span>
+                  </div>
+                  <p className="text-3xl font-black text-[#18181B] tracking-tighter">
+                    {formatRateRange(talent.minRate, talent.maxRate, talent.rate)}
+                    <span className="text-xs text-[#71717A] uppercase tracking-widest font-bold ml-1">/day</span>
+                  </p>
+                  <p className="text-[11px] font-medium text-[#71717A] mt-1.5 max-w-md leading-relaxed">
+                    Rate range is negotiable depending on event duration, venue location, and performance scope.
+                  </p>
                 </div>
                 <button 
                   onClick={openBookingModal}
-                  className="bg-gradient-to-r from-[#18181B] to-[#27272A] text-white border border-[#18181B]/50 shadow-[0_4px_16px_rgba(24,24,27,0.18)] hover:brightness-110 px-8 py-4 rounded-full font-black uppercase tracking-widest text-[10px] hover:scale-105 transition-all flex items-center justify-center gap-2"
+                  className="bg-gradient-to-r from-[#18181B] to-[#27272A] text-white border border-[#18181B]/50 shadow-[0_4px_16px_rgba(24,24,27,0.18)] hover:brightness-110 px-8 py-4 rounded-full font-black uppercase tracking-widest text-[10px] hover:scale-105 transition-all flex items-center justify-center gap-2 shrink-0 cursor-pointer"
                 >
                   <CalendarCheck className="w-4 h-4" /> Request Booking
                 </button>
@@ -545,10 +561,16 @@ ${description}`;
       <div className="lg:hidden fixed bottom-0 left-0 right-0 p-4 bg-white/95 backdrop-blur-xl border-t border-black/5 z-40 flex items-center pb-safe shadow-[0_-10px_20px_rgba(0,0,0,0.05)]">
         
         {/* LEFT: Price */}
-        <div className="flex-1">
-          <p className="text-[9px] font-black uppercase tracking-widest text-[#71717A]">Base Rate</p>
-          <p className="text-lg sm:text-xl font-black text-[#18181B] tracking-tighter">
-            {talent.rate}<span className="text-[10px] font-bold text-[#71717A]">/d</span>
+        <div className="flex-1 min-w-0 pr-2">
+          <div className="flex items-center gap-1.5">
+            <p className="text-[9px] font-black uppercase tracking-widest text-[#71717A]">Rate</p>
+            <span className="text-[7.5px] font-bold uppercase tracking-wider px-1.5 py-0.2 rounded bg-[#F4F4F5] border border-[#E4E4E7] text-[#18181B]">
+              Neg.
+            </span>
+          </div>
+          <p className="text-sm sm:text-base font-black text-[#18181B] tracking-tight truncate">
+            {formatRateRange(talent.minRate, talent.maxRate, talent.rate)}
+            <span className="text-[9px] font-bold text-[#71717A] ml-0.5">/d</span>
           </p>
         </div>
         
@@ -717,7 +739,10 @@ ${description}`;
               <div className="p-6 lg:p-8 py-4 sm:py-5 border-t border-black/5 bg-white shrink-0 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-[0_-4px_20px_rgba(0,0,0,0.03)] z-20">
                 <div className="hidden sm:block text-left">
                   <div className="flex items-center gap-2">
-                    <p className="text-[9px] lg:text-[10px] font-bold uppercase tracking-widest text-[#71717A]">Base Rate</p>
+                    <p className="text-[9px] lg:text-[10px] font-bold uppercase tracking-widest text-[#71717A]">Negotiable Rate Range</p>
+                    <span className="text-[8px] font-black uppercase tracking-wider px-1.5 py-0.2 rounded-full bg-[#F4F4F5] text-[#18181B] border border-[#E4E4E7]/60">
+                      Negotiable
+                    </span>
                     {bookingDaysCount > 1 && (
                       <span className="text-[8.5px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#F4F4F5] text-[#18181B] border border-[#E4E4E7]/60">
                         {bookingDaysCount} Days
@@ -725,12 +750,16 @@ ${description}`;
                     )}
                   </div>
                   <p className="text-base lg:text-lg font-black text-[#18181B]">
-                    {talent.rate}<span className="text-[9px] lg:text-[10px] text-[#71717A]">/day</span>
-                    {bookingDaysCount > 1 && estimatedTotal > 0 && (
+                    {formatRateRange(talent.minRate, talent.maxRate, talent.rate)}
+                    <span className="text-[9px] lg:text-[10px] text-[#71717A] ml-0.5">/day</span>
+                    {bookingDaysCount > 1 && estimatedTotalRange.max > 0 && (
                       <span className="ml-2 text-xs font-black text-[#52525B]">
-                        (Est. Total: ₱{estimatedTotal.toLocaleString()})
+                        (Est. Range: {estimatedTotalRange.formatted})
                       </span>
                     )}
+                  </p>
+                  <p className="text-[9px] font-medium text-[#71717A] mt-0.5">
+                    Final rate is negotiable upon communication with ALM Management.
                   </p>
                 </div>
                 <button 

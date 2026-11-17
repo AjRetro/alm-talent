@@ -57,6 +57,8 @@ export async function getSystemTalents() {
             id: true,
             category: true,
             baseRate: true,
+            minRate: true,
+            maxRate: true,
             rating: true
           }
         }

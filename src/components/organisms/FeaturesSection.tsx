@@ -241,7 +241,7 @@ export default function FeaturesSection() {
                   Transparent Rates & Verified Portfolios
                 </h3>
                 <p className="text-xs sm:text-sm font-sans text-[#52525B] leading-relaxed">
-                  Every talent showcases verified client reviews, past event credentials, and transparent starting rates in Philippine Pesos (₱). Complete pricing clarity with zero surprise agency markups.
+                  Every talent showcases verified client reviews, past event credentials, and transparent negotiable rate ranges in Philippine Pesos (₱). Complete pricing clarity with zero surprise agency markups.
                 </p>
               </div>
 
@@ -251,7 +251,7 @@ export default function FeaturesSection() {
                   talentImage="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=85"
                   talentName="Elena Rostova"
                   talentRole="Runway & Editorial Model"
-                  startingRate="₱15,000"
+                  startingRate="₱15,000 – ₱25,000"
                   rating="★ 4.9"
                   eventsCount="42 Events"
                 />

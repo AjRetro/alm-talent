@@ -5,6 +5,7 @@ import prisma from "@/lib/prisma";
 import { revalidatePath } from "next/cache";
 import { getOrCreateTalent } from "@/actions/talent-dashboard";
 import { redisDel, REDIS_KEYS } from "@/lib/redis";
+import { validateRateRange } from "@/lib/rate-utils";
 
 export async function getMyProfile(userId: string) {
   try {
@@ -44,11 +45,30 @@ export async function updateMyProfile(userId: string, data: any) {
       });
     }
 
-    // 2. Update Talent text fields
+    // 2. Validate and Update Talent text fields
     const updateData: any = {};
     if (data.bio !== undefined) updateData.bio = data.bio;
     if (data.category !== undefined) updateData.category = data.category;
-    if (data.baseRate !== undefined) updateData.baseRate = Number(data.baseRate) || 0;
+
+    if (data.minRate !== undefined || data.maxRate !== undefined) {
+      const targetMin = data.minRate !== undefined ? Number(data.minRate) : (talent.minRate || talent.baseRate);
+      const targetMax = data.maxRate !== undefined ? Number(data.maxRate) : (talent.maxRate || talent.baseRate * 1.5);
+      const validation = validateRateRange(targetMin, targetMax);
+      if (!validation.isValid) {
+        return { success: false, error: validation.error };
+      }
+      updateData.minRate = targetMin;
+      updateData.maxRate = targetMax;
+      updateData.baseRate = targetMin;
+    } else if (data.baseRate !== undefined) {
+      const bRate = Number(data.baseRate) || 0;
+      updateData.baseRate = bRate;
+      updateData.minRate = bRate;
+      if (!talent.maxRate || talent.maxRate <= bRate) {
+        updateData.maxRate = Math.round((bRate * 1.5) / 1000) * 1000;
+      }
+    }
+
     if (data.instagram !== undefined) updateData.instagram = data.instagram;
     if (data.facebook !== undefined) updateData.facebook = data.facebook;
     if (data.tiktok !== undefined) updateData.tiktok = data.tiktok;
