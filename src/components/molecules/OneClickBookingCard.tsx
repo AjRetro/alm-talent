@@ -139,7 +139,7 @@ export function OneClickBookingCard({
       <div className="rounded-3xl p-5 sm:p-6 bg-[#18181B] dark:bg-[#18181B] text-[#FFFFFF] border border-white/15 shadow-xl space-y-4">
         <div className="flex items-center justify-between border-b border-white/10 pb-3">
           <div className="flex items-center gap-2.5">
-            <motion.div 
+            <motion.div
               initial={{ scale: 0.4, opacity: 0 }}
               animate={{ scale: [0.4, 1.25, 1.0], opacity: 1 }}
               transition={{ duration: 0.45, ease: [0.34, 1.56, 0.64, 1] }}
@@ -342,11 +342,10 @@ export function OneClickBookingCard({
                     key={timeOption}
                     type="button"
                     onClick={() => setModifiedTime(timeOption)}
-                    className={`px-2.5 py-1 rounded-lg text-[10px] font-bold transition ${
-                      modifiedTime === timeOption
-                        ? "bg-[#18181B] text-white dark:bg-white dark:text-[#18181B]"
-                        : "bg-black/5 dark:bg-white/10 text-[#52525B] dark:text-[#E4E4E7]"
-                    }`}
+                    className={`px-2.5 py-1 rounded-lg text-[10px] font-bold transition ${modifiedTime === timeOption
+                      ? "bg-[#18181B] text-white dark:bg-white dark:text-[#18181B]"
+                      : "bg-black/5 dark:bg-white/10 text-[#52525B] dark:text-[#E4E4E7]"
+                      }`}
                   >
                     {timeOption}
                   </button>

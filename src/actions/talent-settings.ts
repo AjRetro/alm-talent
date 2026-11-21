@@ -1,7 +1,7 @@
 "use server";
 
 import prisma from "@/lib/prisma";
-import bcrypt from "bcryptjs";
+import { verifyPassword, hashPassword } from "@/lib/auth-utils";
 
 export async function updateTalentSettings(
   userId: string,
@@ -43,7 +43,7 @@ export async function updateTalentSettings(
         return { success: false, error: "No password set for this account." };
       }
 
-      const isMatch = await bcrypt.compare(payload.currentPassword, user.passwordHash);
+      const isMatch = await verifyPassword(payload.currentPassword, user.passwordHash);
       if (!isMatch) {
         return { success: false, error: "Current password is incorrect." };
       }
@@ -51,7 +51,7 @@ export async function updateTalentSettings(
         return { success: false, error: "New password must be at least 8 characters." };
       }
 
-      updates.passwordHash = await bcrypt.hash(payload.newPassword, 12);
+      updates.passwordHash = await hashPassword(payload.newPassword);
     }
 
     if (Object.keys(updates).length === 0) {

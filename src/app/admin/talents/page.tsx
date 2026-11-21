@@ -8,7 +8,8 @@ import { motion, AnimatePresence, Variants } from "framer-motion";
 import {
   Star, CheckCircle2,
   X, UserPlus, Mail, Lock, DollarSign, Tag,
-  Pencil, Ban, Trash2, MoreHorizontal, Sparkles, Users, User, Loader2, Download
+  Pencil, Ban, Trash2, MoreHorizontal, Sparkles, Users, User, Loader2, Download,
+  Eye, EyeOff
 } from "lucide-react";
 import Image from "next/image";
 import { FilterSortBar } from "@/components/molecules/FilterSortBar";
@@ -81,10 +82,14 @@ export default function AdminTalentsPage() {
     name: "",
     email: "",
     password: "",
+    confirmPassword: "",
     role: "",
     minRate: "",
     maxRate: ""
   });
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const [passwordError, setPasswordError] = useState<string | null>(null);
   const [rateError, setRateError] = useState<string | null>(null);
 
   // --- DATA FETCHING ---
@@ -169,22 +174,32 @@ export default function AdminTalentsPage() {
   // --- HANDLERS ---
   const handleFormChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
+    if (e.target.name === "password" || e.target.name === "confirmPassword") {
+      setPasswordError(null);
+    }
   };
 
   const handleOpenProvisioning = () => {
     setEditingId(null);
     setRateError(null);
-    setFormData({ name: "", email: "", password: "", role: "", minRate: "", maxRate: "" });
+    setPasswordError(null);
+    setShowPassword(false);
+    setShowConfirmPassword(false);
+    setFormData({ name: "", email: "", password: "", confirmPassword: "", role: "", minRate: "", maxRate: "" });
     setIsProvisioning(true);
   };
 
   const handleOpenEdit = (talent: TalentData) => {
     setEditingId(talent.id);
     setRateError(null);
+    setPasswordError(null);
+    setShowPassword(false);
+    setShowConfirmPassword(false);
     setFormData({
       name: talent.name,
       email: talent.email,
       password: "", // Intentionally blank for edits
+      confirmPassword: "",
       role: talent.role,
       minRate: talent.minRate?.toString() || "",
       maxRate: talent.maxRate?.toString() || ""
@@ -197,6 +212,25 @@ export default function AdminTalentsPage() {
       toast.error("Please fill in all required fields.");
       return;
     }
+
+    if (!editingId && (!formData.password || formData.password.trim().length === 0)) {
+      toast.error("Please enter a temporary password.");
+      return;
+    }
+
+    if (formData.password) {
+      if (formData.password.trim().length < 6) {
+        setPasswordError("Password must be at least 6 characters.");
+        toast.error("Password must be at least 6 characters.");
+        return;
+      }
+      if (formData.password !== formData.confirmPassword) {
+        setPasswordError("Passwords do not match.");
+        toast.error("Passwords do not match.");
+        return;
+      }
+    }
+    setPasswordError(null);
 
     const rateValidation = validateRateRange(formData.minRate, formData.maxRate);
     if (!rateValidation.isValid) {
@@ -580,10 +614,55 @@ export default function AdminTalentsPage() {
                     <label className="text-[9px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] block mb-1.5 ml-1">{editingId ? "Reset Password (Optional)" : "Temporary Password"}</label>
                     <div className="relative">
                       <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#71717A] dark:text-[#A1A1AA]" />
-                      <input name="password" value={formData.password} onChange={handleFormChange} type="password" placeholder={editingId ? "Leave blank to keep current" : "••••••••"} className="w-full bg-[#F4F4F5] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] rounded-xl py-3.5 pl-11 pr-4 text-sm font-bold text-[#18181B] dark:text-[#FAFAFA] focus:bg-white dark:focus:bg-[#18181B] focus:border-[#18181B] dark:focus:border-[#FAFAFA] transition-all outline-none shadow-sm dark:shadow-none" />
+                      <input
+                        name="password"
+                        value={formData.password}
+                        onChange={handleFormChange}
+                        type={showPassword ? "text" : "password"}
+                        placeholder={editingId ? "Leave blank to keep current" : "••••••••"}
+                        className="w-full bg-[#F4F4F5] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] rounded-xl py-3.5 pl-11 pr-11 text-sm font-bold text-[#18181B] dark:text-[#FAFAFA] focus:bg-white dark:focus:bg-[#18181B] focus:border-[#18181B] dark:focus:border-[#FAFAFA] transition-all outline-none shadow-sm dark:shadow-none"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setShowPassword(!showPassword)}
+                        aria-label={showPassword ? "Hide password" : "Show password"}
+                        className="absolute right-4 top-1/2 -translate-y-1/2 text-[#71717A] dark:text-[#A1A1AA] hover:text-[#18181B] dark:hover:text-[#FAFAFA] transition-colors p-0.5 focus:outline-none"
+                      >
+                        {showPassword ? <EyeOff className="w-4 h-4" strokeWidth={1.75} /> : <Eye className="w-4 h-4" strokeWidth={1.75} />}
+                      </button>
                     </div>
                     {!editingId && <p className="text-[9px] font-bold text-[#71717A] dark:text-[#A1A1AA] mt-1.5 ml-1 leading-relaxed">They will be forced to change this upon first login.</p>}
                   </div>
+
+                  {(!editingId || formData.password) && (
+                    <div>
+                      <label className="text-[9px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] block mb-1.5 ml-1">Confirm Password</label>
+                      <div className="relative">
+                        <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#71717A] dark:text-[#A1A1AA]" />
+                        <input
+                          name="confirmPassword"
+                          value={formData.confirmPassword}
+                          onChange={handleFormChange}
+                          type={showConfirmPassword ? "text" : "password"}
+                          placeholder="••••••••"
+                          className={`w-full bg-[#F4F4F5] dark:bg-[#27272A] border ${
+                            passwordError ? "border-red-500" : "border-[#E4E4E7] dark:border-[#3F3F46]"
+                          } rounded-xl py-3.5 pl-11 pr-11 text-sm font-bold text-[#18181B] dark:text-[#FAFAFA] focus:bg-white dark:focus:bg-[#18181B] focus:border-[#18181B] dark:focus:border-[#FAFAFA] transition-all outline-none shadow-sm dark:shadow-none`}
+                        />
+                        <button
+                          type="button"
+                          onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                          aria-label={showConfirmPassword ? "Hide confirm password" : "Show confirm password"}
+                          className="absolute right-4 top-1/2 -translate-y-1/2 text-[#71717A] dark:text-[#A1A1AA] hover:text-[#18181B] dark:hover:text-[#FAFAFA] transition-colors p-0.5 focus:outline-none"
+                        >
+                          {showConfirmPassword ? <EyeOff className="w-4 h-4" strokeWidth={1.75} /> : <Eye className="w-4 h-4" strokeWidth={1.75} />}
+                        </button>
+                      </div>
+                      {passwordError && (
+                        <p className="text-[10px] font-bold text-red-500 dark:text-red-400 mt-1.5 ml-1">{passwordError}</p>
+                      )}
+                    </div>
+                  )}
                 </div>
 
                 <div className="h-px bg-[#E4E4E7] dark:bg-[#27272A] w-full"></div>
@@ -615,7 +694,7 @@ export default function AdminTalentsPage() {
                   <div className="space-y-2">
                     <div className="flex items-center justify-between">
                       <label className="text-[9px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] block ml-1">
-                        Negotiable Rate Range (Daily PHP) <span className="text-red-500">*</span>
+                        Negotiable Rate Range (Daily PHP)
                       </label>
                       <span className="text-[8px] font-bold text-[#71717A] dark:text-[#A1A1AA] uppercase tracking-wider">
                         Required Range
@@ -626,7 +705,7 @@ export default function AdminTalentsPage() {
                       {/* Minimum Rate */}
                       <div>
                         <label className="text-[8px] font-bold uppercase tracking-wider text-[#71717A] dark:text-[#A1A1AA] block mb-1 ml-1">
-                          Min Rate (₱) *
+                          Min Rate (₱)
                         </label>
                         <div className="relative">
                           <DollarSign className="absolute left-3.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#71717A] dark:text-[#A1A1AA]" />

@@ -1,13 +1,15 @@
+// src/actions/clients.ts
 "use server";
 
 import prisma from "@/lib/prisma"; 
 import { revalidatePath } from "next/cache";
+import { normalizeEmail, hashPassword } from "@/lib/auth-utils";
 
 export async function getClients() {
   try {
     const clients = await prisma.user.findMany({
       where: { role: "CLIENT" },
-      orderBy: { createdAt: 'desc' }
+      orderBy: { createdAt: "desc" },
     });
 
     return { success: true, data: clients };
@@ -19,30 +21,69 @@ export async function getClients() {
 
 export async function provisionClient(formData: any, adminId: string) {
   try {
-    let formattedMiddle = formData.middleName ? formData.middleName.trim() : ""
-    if (formattedMiddle && !formattedMiddle.endsWith(".")) {
-      formattedMiddle += "."
+    const email = normalizeEmail(formData.email);
+    if (!email) {
+      return { success: false, error: "A valid email address is required." };
     }
-    const combinedName = `${formData.firstName} ${formattedMiddle ? formattedMiddle + ' ' : ''}${formData.lastName}`.trim()
+
+    if (!formData.firstName || !formData.firstName.trim()) {
+      return { success: false, error: "First name is required." };
+    }
+
+    if (!formData.lastName || !formData.lastName.trim()) {
+      return { success: false, error: "Last name is required." };
+    }
+
+    if (!formData.password || formData.password.trim().length < 6) {
+      return { success: false, error: "Password must be at least 6 characters long." };
+    }
+
+    if (formData.confirmPassword && formData.password !== formData.confirmPassword) {
+      return { success: false, error: "Passwords do not match." };
+    }
+
+    // Check for duplicate account across the entire system
+    const existing = await prisma.user.findFirst({
+      where: {
+        email: {
+          equals: email,
+          mode: "insensitive",
+        },
+      },
+    });
+
+    if (existing) {
+      return { success: false, error: "A user with this email address already exists." };
+    }
+
+    const passwordHash = await hashPassword(formData.password);
+
+    let formattedMiddle = formData.middleName ? formData.middleName.trim() : "";
+    if (formattedMiddle && !formattedMiddle.endsWith(".")) {
+      formattedMiddle += ".";
+    }
+    const combinedName = `${formData.firstName.trim()} ${formattedMiddle ? formattedMiddle + " " : ""}${formData.lastName.trim()}`.trim();
 
     const newUser = await prisma.user.create({
       data: {
-        organization: formData.orgType,
+        organization: formData.orgType?.trim() || "Independent",
         name: combinedName,
-        firstName: formData.firstName,
-        lastName: formData.lastName,
+        firstName: formData.firstName.trim(),
+        lastName: formData.lastName.trim(),
         middleName: formattedMiddle,
-        email: formData.email,
-        passwordHash: formData.password, 
+        email,
+        passwordHash, 
         role: "CLIENT",
         isVerified: true,
-        birthdate: formData.birthdate,
-        address: formData.address,
+        birthdate: formData.birthdate || null,
+        address: formData.address?.trim() || null,
         image: "https://images.unsplash.com/photo-1560179707-f14e90ef3623?auto=format&fit=crop&w=150&q=80",
-      }
+      },
     });
 
-    revalidatePath("/admin/clients");
+    try {
+      revalidatePath("/admin/clients");
+    } catch {}
     return { success: true, data: newUser };
   } catch (error) {
     console.error("Error provisioning client:", error);
@@ -52,28 +93,54 @@ export async function provisionClient(formData: any, adminId: string) {
 
 export async function updateClient(clientId: string, formData: any) {
   try {
-    let formattedMiddle = formData.middleName ? formData.middleName.trim() : ""
-    if (formattedMiddle && !formattedMiddle.endsWith(".")) {
-      formattedMiddle += "."
+    const email = normalizeEmail(formData.email);
+    if (email) {
+      const existing = await prisma.user.findFirst({
+        where: {
+          email: { equals: email, mode: "insensitive" },
+          id: { not: clientId },
+        },
+      });
+      if (existing) {
+        return { success: false, error: "Another user with this email address already exists." };
+      }
     }
-    const combinedName = `${formData.firstName} ${formattedMiddle ? formattedMiddle + ' ' : ''}${formData.lastName}`.trim()
+
+    let passwordHash: string | undefined = undefined;
+    if (formData.password && formData.password.trim().length > 0) {
+      if (formData.password.trim().length < 6) {
+        return { success: false, error: "Password must be at least 6 characters long." };
+      }
+      if (formData.confirmPassword && formData.password !== formData.confirmPassword) {
+        return { success: false, error: "Passwords do not match." };
+      }
+      passwordHash = await hashPassword(formData.password);
+    }
+
+    let formattedMiddle = formData.middleName ? formData.middleName.trim() : "";
+    if (formattedMiddle && !formattedMiddle.endsWith(".")) {
+      formattedMiddle += ".";
+    }
+    const combinedName = `${formData.firstName.trim()} ${formattedMiddle ? formattedMiddle + " " : ""}${formData.lastName.trim()}`.trim();
 
     await prisma.user.update({
       where: { id: clientId },
       data: {
-        organization: formData.orgType,
+        organization: formData.orgType?.trim(),
         name: combinedName,
-        firstName: formData.firstName,
-        lastName: formData.lastName,
+        firstName: formData.firstName?.trim(),
+        lastName: formData.lastName?.trim(),
         middleName: formattedMiddle,
-        email: formData.email,
-        birthdate: formData.birthdate,
-        address: formData.address,
-        ...(formData.password ? { passwordHash: formData.password } : {}),
-      }
+        ...(email ? { email } : {}),
+        birthdate: formData.birthdate || null,
+        address: formData.address?.trim() || null,
+        ...(passwordHash ? { passwordHash } : {}),
+      },
     });
 
-    revalidatePath("/admin/clients");
+    try {
+      revalidatePath("/admin/clients");
+    } catch {}
     return { success: true };
   } catch (error) {
     console.error("Error updating client:", error);
@@ -85,10 +152,12 @@ export async function toggleClientStatus(clientId: string, currentStatus: boolea
   try {
     await prisma.user.update({
       where: { id: clientId },
-      data: { isVerified: !currentStatus }
+      data: { isVerified: !currentStatus },
     });
 
-    revalidatePath("/admin/clients");
+    try {
+      revalidatePath("/admin/clients");
+    } catch {}
     return { success: true };
   } catch (error) {
     console.error("Error toggling status:", error);
@@ -99,7 +168,9 @@ export async function toggleClientStatus(clientId: string, currentStatus: boolea
 export async function deleteClient(clientId: string) {
   try {
     await prisma.user.delete({ where: { id: clientId } });
-    revalidatePath("/admin/clients");
+    try {
+      revalidatePath("/admin/clients");
+    } catch {}
     return { success: true };
   } catch (error) {
     console.error("Error deleting client:", error);

@@ -8,7 +8,8 @@ import { motion, AnimatePresence, Variants } from "framer-motion";
 import { 
   Shield, Users, Key, Activity, UserPlus, Search, 
   Lock, Unlock, ShieldAlert, Loader2, AlertTriangle, 
-  CheckCircle2, X, ChevronDown, Send, Download
+  CheckCircle2, X, ChevronDown, Send, Download,
+  Eye, EyeOff
 } from "lucide-react";
 import { ModuleHeader } from "@/components/organisms/ModuleHeader";
 import { FilterSortBar } from "@/components/molecules/FilterSortBar";
@@ -69,7 +70,9 @@ export default function StaffAccessPage() {
   // Provision Modal States
   const [isProvisionModalOpen, setIsProvisionModalOpen] = useState(false);
   const [selectedNewRole, setSelectedNewRole] = useState("FINANCE_ADMIN");
-  const [newAdminForm, setNewAdminForm] = useState({ name: "", email: "", password: "" });
+  const [newAdminForm, setNewAdminForm] = useState({ name: "", email: "", password: "", confirmPassword: "" });
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [provisionError, setProvisionError] = useState("");
 
   // --- DATA FETCHING ---
@@ -170,16 +173,32 @@ export default function StaffAccessPage() {
     setProvisionError("");
     setIsProcessing("provisioning");
 
-    if (!newAdminForm.name || !newAdminForm.email || !newAdminForm.password || !selectedNewRole) {
+    if (!newAdminForm.name || !newAdminForm.email || !newAdminForm.password || !newAdminForm.confirmPassword || !selectedNewRole) {
       setProvisionError("Please fill out all fields.");
       setIsProcessing(null);
       return;
     }
+
+    if (newAdminForm.password.length < 6) {
+      setProvisionError("Password must be at least 6 characters long.");
+      setIsProcessing(null);
+      return;
+    }
+
+    if (newAdminForm.password !== newAdminForm.confirmPassword) {
+      setProvisionError("Passwords do not match.");
+      setIsProcessing(null);
+      return;
+    }
+
     const res = await createAdminAccount({ ...newAdminForm, role: selectedNewRole });
     if (res.success) {
       setIsProvisionModalOpen(false);
-      setNewAdminForm({ name: "", email: "", password: "" });
+      setNewAdminForm({ name: "", email: "", password: "", confirmPassword: "" });
+      setShowPassword(false);
+      setShowConfirmPassword(false);
       await loadData();
+      toast.success("New administrator account provisioned successfully!");
     } else {
       setProvisionError(res.error || "Failed to create admin account.");
     }
@@ -617,13 +636,50 @@ export default function StaffAccessPage() {
                   </div>
                   <div>
                     <label className="text-[9px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] block mb-2 ml-1">Temporary Password</label>
-                    <input 
-                      type="password"
-                      placeholder="••••••••"
-                      value={newAdminForm.password}
-                      onChange={(e) => setNewAdminForm({...newAdminForm, password: e.target.value})}
-                      className="w-full bg-[#F4F4F5] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] rounded-2xl py-3.5 px-5 text-sm font-bold text-[#18181B] dark:text-[#FAFAFA] placeholder:text-[#71717A] dark:placeholder:text-[#A1A1AA] focus:outline-none focus:ring-2 focus:ring-[#18181B]/20 dark:focus:ring-white/20 focus:border-[#18181B] dark:focus:border-[#FAFAFA] transition-all"
-                    />
+                    <div className="relative">
+                      <input 
+                        type={showPassword ? "text" : "password"}
+                        placeholder="••••••••"
+                        value={newAdminForm.password}
+                        onChange={(e) => {
+                          setNewAdminForm({...newAdminForm, password: e.target.value});
+                          setProvisionError("");
+                        }}
+                        className="w-full bg-[#F4F4F5] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] rounded-2xl py-3.5 pl-5 pr-12 text-sm font-bold text-[#18181B] dark:text-[#FAFAFA] placeholder:text-[#71717A] dark:placeholder:text-[#A1A1AA] focus:outline-none focus:ring-2 focus:ring-[#18181B]/20 dark:focus:ring-white/20 focus:border-[#18181B] dark:focus:border-[#FAFAFA] transition-all"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setShowPassword(!showPassword)}
+                        aria-label={showPassword ? "Hide password" : "Show password"}
+                        className="absolute right-4 top-1/2 -translate-y-1/2 text-[#71717A] dark:text-[#A1A1AA] hover:text-[#18181B] dark:hover:text-[#FAFAFA] transition-colors p-0.5 focus:outline-none"
+                      >
+                        {showPassword ? <EyeOff className="w-4 h-4" strokeWidth={1.75} /> : <Eye className="w-4 h-4" strokeWidth={1.75} />}
+                      </button>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="text-[9px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] block mb-2 ml-1">Confirm Password</label>
+                    <div className="relative">
+                      <input 
+                        type={showConfirmPassword ? "text" : "password"}
+                        placeholder="••••••••"
+                        value={newAdminForm.confirmPassword}
+                        onChange={(e) => {
+                          setNewAdminForm({...newAdminForm, confirmPassword: e.target.value});
+                          setProvisionError("");
+                        }}
+                        className="w-full bg-[#F4F4F5] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] rounded-2xl py-3.5 pl-5 pr-12 text-sm font-bold text-[#18181B] dark:text-[#FAFAFA] placeholder:text-[#71717A] dark:placeholder:text-[#A1A1AA] focus:outline-none focus:ring-2 focus:ring-[#18181B]/20 dark:focus:ring-white/20 focus:border-[#18181B] dark:focus:border-[#FAFAFA] transition-all"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                        aria-label={showConfirmPassword ? "Hide confirm password" : "Show confirm password"}
+                        className="absolute right-4 top-1/2 -translate-y-1/2 text-[#71717A] dark:text-[#A1A1AA] hover:text-[#18181B] dark:hover:text-[#FAFAFA] transition-colors p-0.5 focus:outline-none"
+                      >
+                        {showConfirmPassword ? <EyeOff className="w-4 h-4" strokeWidth={1.75} /> : <Eye className="w-4 h-4" strokeWidth={1.75} />}
+                      </button>
+                    </div>
                   </div>
                 </div>
 

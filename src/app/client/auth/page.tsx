@@ -98,8 +98,8 @@ export default function ClientAuthPage() {
         return
       }
 
-      // Admin Routing (Finance, Comms, CEO all go to Admin Dashboard)
-      if (["FINANCE_ADMIN", "COMMS_ADMIN", "CEO"].includes(role)) {
+      // Admin Routing (Finance, Comms, CEO, Admin all go to Admin Dashboard)
+      if (["FINANCE_ADMIN", "COMMS_ADMIN", "CEO", "ADMIN"].includes(role)) {
         router.replace("/admin/dashboard")
       } 
       // Talent Routing

@@ -5,6 +5,7 @@ import prisma from "@/lib/prisma";
 import { revalidatePath } from "next/cache";
 import { redisDel, REDIS_KEYS } from "@/lib/redis";
 import { validateRateRange } from "@/lib/rate-utils";
+import { normalizeEmail, hashPassword } from "@/lib/auth-utils";
 
 // 1. Fetch All Talents
 export async function getTalents() {
@@ -12,7 +13,7 @@ export async function getTalents() {
     const talents = await prisma.user.findMany({
       where: { role: "TALENT" },
       include: { talentProfile: true },
-      orderBy: { createdAt: 'desc' }
+      orderBy: { createdAt: "desc" },
     });
 
     return { success: true, data: talents };
@@ -30,31 +31,70 @@ export async function provisionTalent(formData: any, adminId: string) {
       return { success: false, error: rateValidation.error };
     }
 
+    const email = normalizeEmail(formData.email);
+    if (!email) {
+      return { success: false, error: "A valid email address is required." };
+    }
+
+    if (!formData.name || !formData.name.trim()) {
+      return { success: false, error: "Talent name is required." };
+    }
+
+    if (!formData.role || !formData.role.trim()) {
+      return { success: false, error: "Primary role/category is required." };
+    }
+
+    if (!formData.password || formData.password.trim().length < 6) {
+      return { success: false, error: "Password must be at least 6 characters long." };
+    }
+
+    if (formData.confirmPassword && formData.password !== formData.confirmPassword) {
+      return { success: false, error: "Passwords do not match." };
+    }
+
+    // Check for duplicate account across the entire system
+    const existing = await prisma.user.findFirst({
+      where: {
+        email: {
+          equals: email,
+          mode: "insensitive",
+        },
+      },
+    });
+
+    if (existing) {
+      return { success: false, error: "A user with this email address already exists." };
+    }
+
+    const passwordHash = await hashPassword(formData.password);
+
     const newUser = await prisma.user.create({
       data: {
-        name: formData.name,
-        email: formData.email,
-        passwordHash: formData.password, 
+        name: formData.name.trim(),
+        email,
+        passwordHash, 
         role: "TALENT",
         isVerified: true, // AUTO-ACCEPT (No more Pending)
         image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80",
         talentProfile: {
           create: {
-            category: formData.role,
+            category: formData.role.trim(),
             minRate: rateValidation.minRate,
             maxRate: rateValidation.maxRate,
             baseRate: rateValidation.minRate,
             rating: 0,
             reviewsCount: 0,
-          }
-        }
-      }
+          },
+        },
+      },
     });
 
     // Invalidate Redis caches
     await redisDel(REDIS_KEYS.ROSTER_ALL, REDIS_KEYS.ROSTER_VITALS);
 
-    revalidatePath("/admin/talents");
+    try {
+      revalidatePath("/admin/talents");
+    } catch {}
     return { success: true, data: newUser };
   } catch (error) {
     console.error("Error provisioning talent:", error);
@@ -70,22 +110,45 @@ export async function updateTalent(talentId: string, formData: any) {
       return { success: false, error: rateValidation.error };
     }
 
+    const email = normalizeEmail(formData.email);
+    if (email) {
+      const existing = await prisma.user.findFirst({
+        where: {
+          email: { equals: email, mode: "insensitive" },
+          id: { not: talentId },
+        },
+      });
+      if (existing) {
+        return { success: false, error: "Another user with this email address already exists." };
+      }
+    }
+
+    let passwordHash: string | undefined = undefined;
+    if (formData.password && formData.password.trim().length > 0) {
+      if (formData.password.trim().length < 6) {
+        return { success: false, error: "Password must be at least 6 characters long." };
+      }
+      if (formData.confirmPassword && formData.password !== formData.confirmPassword) {
+        return { success: false, error: "Passwords do not match." };
+      }
+      passwordHash = await hashPassword(formData.password);
+    }
+
     await prisma.user.update({
       where: { id: talentId },
       data: {
-        name: formData.name,
-        email: formData.email,
-        // Only update password if a new one was typed
-        ...(formData.password ? { passwordHash: formData.password } : {}),
+        name: formData.name?.trim(),
+        ...(email ? { email } : {}),
+        ...(passwordHash ? { passwordHash } : {}),
         talentProfile: {
           update: {
-            category: formData.role,
+            category: formData.role?.trim(),
             minRate: rateValidation.minRate,
             maxRate: rateValidation.maxRate,
             baseRate: rateValidation.minRate,
-          }
-        }
-      }
+          },
+        },
+      },
     });
 
     // Invalidate Redis caches
@@ -95,7 +158,9 @@ export async function updateTalent(talentId: string, formData: any) {
       REDIS_KEYS.TALENT_DETAIL(talentId)
     );
 
-    revalidatePath("/admin/talents");
+    try {
+      revalidatePath("/admin/talents");
+    } catch {}
     return { success: true };
   } catch (error) {
     console.error("Error updating talent:", error);
@@ -109,7 +174,7 @@ export async function toggleTalentStatus(talentId: string, currentStatus: boolea
     // If currentStatus is true (Active), we set isVerified to false (Suspended)
     await prisma.user.update({
       where: { id: talentId },
-      data: { isVerified: !currentStatus }
+      data: { isVerified: !currentStatus },
     });
 
     // Invalidate Redis caches
@@ -119,7 +184,9 @@ export async function toggleTalentStatus(talentId: string, currentStatus: boolea
       REDIS_KEYS.TALENT_DETAIL(talentId)
     );
 
-    revalidatePath("/admin/talents");
+    try {
+      revalidatePath("/admin/talents");
+    } catch {}
     return { success: true };
   } catch (error) {
     console.error("Error toggling status:", error);
@@ -141,7 +208,9 @@ export async function deleteTalent(talentId: string) {
       REDIS_KEYS.TALENT_DETAIL(talentId)
     );
 
-    revalidatePath("/admin/talents");
+    try {
+      revalidatePath("/admin/talents");
+    } catch {}
     return { success: true };
   } catch (error) {
     console.error("Error deleting talent:", error);
