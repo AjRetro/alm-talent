@@ -5,9 +5,9 @@ import { useState, useEffect, useMemo } from "react";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence, Variants } from "framer-motion";
-import { 
+import {
   Star, CheckCircle2,
-  X, UserPlus, Mail, Lock, DollarSign, Tag, 
+  X, UserPlus, Mail, Lock, DollarSign, Tag,
   Pencil, Ban, Trash2, MoreHorizontal, Sparkles, Users, User, Loader2, Download
 } from "lucide-react";
 import Image from "next/image";
@@ -68,10 +68,10 @@ export default function AdminTalentsPage() {
   const [searchQuery, setSearchQuery] = useState("");
   const [sortBy, setSortBy] = useState("name");
   const [sortDir, setSortDir] = useState("asc");
-  
+
   const [dbTalents, setDbTalents] = useState<TalentData[]>([]);
   const [isLoading, setIsLoading] = useState(true);
-  
+
   // Modal State
   const [isProvisioning, setIsProvisioning] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -163,7 +163,7 @@ export default function AdminTalentsPage() {
     description: "",
     confirmLabel: "Confirm",
     variant: "danger",
-    onConfirm: async () => {},
+    onConfirm: async () => { },
   });
 
   // --- HANDLERS ---
@@ -297,11 +297,11 @@ export default function AdminTalentsPage() {
 
   return (
     <motion.div variants={container} initial="hidden" animate="show" className="flex flex-col gap-6 relative pb-10">
-      
+
       {/* =========================================
           HEADER 
           ========================================= */}
-      <ModuleHeader 
+      <ModuleHeader
         icon={<Users className="w-5 h-5" />}
         title="Talent Roster"
         breadcrumb="Roster Management"
@@ -323,7 +323,7 @@ export default function AdminTalentsPage() {
               <Download className="w-4 h-4 text-[#18181B] dark:text-[#FAFAFA]" />
               <span>Export CSV</span>
             </button>
-            <button 
+            <button
               onClick={handleOpenProvisioning}
               className="flex-1 sm:flex-none min-h-[44px] bg-[#18181B] hover:bg-[#27272A] text-white dark:bg-[#FAFAFA] dark:text-[#18181B] dark:hover:bg-white/90 px-5 py-3 rounded-xl text-[10px] font-black uppercase tracking-widest hover:scale-[1.02] active:scale-[0.98] transition-all shadow-lg shadow-black/10 flex items-center justify-center gap-2"
             >
@@ -369,8 +369,8 @@ export default function AdminTalentsPage() {
         {/* --- MOBILE CARDS (< md) --- */}
         <div className="md:hidden p-4 space-y-3.5">
           {paginatedTalents.map((talent) => (
-            <div 
-              key={talent.id} 
+            <div
+              key={talent.id}
               className="bg-[#FAFAFA] dark:bg-[#27272A]/40 border border-[#E4E4E7] dark:border-[#27272A] rounded-2xl p-4 flex flex-col gap-3.5 shadow-sm"
             >
               <div className="flex items-start justify-between gap-3">
@@ -401,7 +401,7 @@ export default function AdminTalentsPage() {
                   <span className="text-[9px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] block text-right">Rating</span>
                   {talent.rating > 0 ? (
                     <div className="flex items-center gap-1 bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] px-2 py-0.5 rounded-lg border border-[#E4E4E7] dark:border-[#3F3F46] mt-0.5">
-                      <Star className="w-3 h-3 fill-current" />
+                      <Star className="w-3 h-3 text-[#D4AF37] fill-[#D4AF37]" />
                       <span className="text-[11px] font-black">{talent.rating}</span>
                     </div>
                   ) : (
@@ -412,20 +412,20 @@ export default function AdminTalentsPage() {
 
               {/* Action Buttons for Mobile */}
               <div className="grid grid-cols-3 gap-2 pt-2 border-t border-[#E4E4E7] dark:border-[#27272A]">
-                <button 
-                  onClick={() => handleOpenEdit(talent)} 
+                <button
+                  onClick={() => handleOpenEdit(talent)}
                   className="min-h-[44px] py-2.5 px-2.5 rounded-xl bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7] dark:border-[#3F3F46] hover:bg-[#E4E4E7] dark:hover:bg-[#3F3F46] text-[9px] font-black uppercase tracking-wider flex items-center justify-center gap-1.5 active:scale-95 transition-all shadow-sm"
                 >
                   <Pencil className="w-3.5 h-3.5" /> Edit
                 </button>
-                <button 
-                  onClick={() => handleToggleSuspend(talent)} 
+                <button
+                  onClick={() => handleToggleSuspend(talent)}
                   className="min-h-[44px] py-2.5 px-2.5 rounded-xl bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7] dark:border-[#3F3F46] hover:bg-[#E4E4E7] dark:hover:bg-[#3F3F46] text-[9px] font-black uppercase tracking-wider flex items-center justify-center gap-1.5 active:scale-95 transition-all shadow-sm"
                 >
                   <Ban className="w-3.5 h-3.5" /> {talent.status === 'Active' ? "Suspend" : "Activate"}
                 </button>
-                <button 
-                  onClick={() => handleDelete(talent)} 
+                <button
+                  onClick={() => handleDelete(talent)}
                   className="min-h-[44px] py-2.5 px-2.5 rounded-xl bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7] dark:border-[#3F3F46] hover:bg-[#18181B] hover:text-white dark:hover:bg-white dark:hover:text-[#18181B] text-[9px] font-black uppercase tracking-wider flex items-center justify-center gap-1.5 active:scale-95 transition-all shadow-sm"
                 >
                   <Trash2 className="w-3.5 h-3.5" /> Delete
@@ -475,7 +475,7 @@ export default function AdminTalentsPage() {
                   <td className="px-6 py-4">
                     {talent.rating > 0 ? (
                       <div className="flex items-center gap-1.5 bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] px-2.5 py-1.5 rounded-lg w-max border border-[#E4E4E7] dark:border-[#3F3F46] shadow-sm dark:shadow-none">
-                        <Star className="w-3.5 h-3.5 fill-current" />
+                        <Star className="w-3.5 h-3.5 text-[#D4AF37] fill-[#D4AF37]" />
                         <span className="text-xs font-black">{talent.rating}</span>
                       </div>
                     ) : (
@@ -485,7 +485,7 @@ export default function AdminTalentsPage() {
                   <td className="px-6 py-4">
                     <StatusBadge status={talent.status} />
                   </td>
-                  
+
                   {/* HOVER ACTIONS */}
                   <td className="px-8 py-4">
                     <div className="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
@@ -533,12 +533,12 @@ export default function AdminTalentsPage() {
       <AnimatePresence>
         {isProvisioning && (
           <>
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
               onClick={() => setIsProvisioning(false)}
               className="fixed inset-0 bg-[#18181B]/60 backdrop-blur-md z-50 rounded-3xl"
             />
-            <motion.div 
+            <motion.div
               initial={{ x: "100%", opacity: 0 }} animate={{ x: 0, opacity: 1 }} exit={{ x: "100%", opacity: 0 }}
               transition={{ type: "spring", damping: 25, stiffness: 200 }}
               className="fixed inset-y-0 right-0 sm:top-4 sm:bottom-4 sm:right-4 w-full sm:max-w-md bg-white dark:bg-[#18181B] rounded-none sm:rounded-[1.5rem] sm:rounded-[2rem] shadow-[0_20px_60px_-15px_rgba(0,0,0,0.3)] z-50 flex flex-col border border-[#E4E4E7] dark:border-[#27272A] overflow-hidden transform-gpu will-change-transform"
@@ -559,7 +559,7 @@ export default function AdminTalentsPage() {
               </div>
 
               <div className="flex-1 overflow-y-auto custom-scrollbar p-8 space-y-6">
-                
+
                 {/* Credentials */}
                 <div className="space-y-4">
                   <div>
@@ -594,11 +594,11 @@ export default function AdminTalentsPage() {
                     <label className="text-[9px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] block mb-1.5 ml-1">Primary Role (Tag)</label>
                     <div className="relative">
                       <Tag className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#71717A] dark:text-[#A1A1AA]" />
-                      <input 
+                      <input
                         name="role" value={formData.role} onChange={handleFormChange}
-                        list="role-options" 
-                        placeholder="Select or type custom role..." 
-                        className="w-full bg-[#F4F4F5] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] rounded-xl py-3.5 pl-11 pr-4 text-sm font-bold text-[#18181B] dark:text-[#FAFAFA] focus:bg-white dark:focus:bg-[#18181B] focus:border-[#18181B] dark:focus:border-[#FAFAFA] transition-all outline-none shadow-sm dark:shadow-none" 
+                        list="role-options"
+                        placeholder="Select or type custom role..."
+                        className="w-full bg-[#F4F4F5] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] rounded-xl py-3.5 pl-11 pr-4 text-sm font-bold text-[#18181B] dark:text-[#FAFAFA] focus:bg-white dark:focus:bg-[#18181B] focus:border-[#18181B] dark:focus:border-[#FAFAFA] transition-all outline-none shadow-sm dark:shadow-none"
                       />
                       <datalist id="role-options">
                         <option value="Singer" />
@@ -610,7 +610,7 @@ export default function AdminTalentsPage() {
                       </datalist>
                     </div>
                   </div>
-                  
+
                   {/* Negotiable Rate Range Required Fields */}
                   <div className="space-y-2">
                     <div className="flex items-center justify-between">
@@ -638,9 +638,8 @@ export default function AdminTalentsPage() {
                             required
                             min="1"
                             placeholder="7000"
-                            className={`w-full bg-[#F4F4F5] dark:bg-[#27272A] border ${
-                              rateError ? "border-red-500 animate-shake" : "border-[#E4E4E7] dark:border-[#3F3F46]"
-                            } rounded-xl py-3 pl-9 pr-3 text-sm font-bold text-[#18181B] dark:text-[#FAFAFA] focus:bg-white dark:focus:bg-[#18181B] focus:border-[#18181B] dark:focus:border-[#FAFAFA] transition-all outline-none shadow-sm dark:shadow-none`}
+                            className={`w-full bg-[#F4F4F5] dark:bg-[#27272A] border ${rateError ? "border-red-500 animate-shake" : "border-[#E4E4E7] dark:border-[#3F3F46]"
+                              } rounded-xl py-3 pl-9 pr-3 text-sm font-bold text-[#18181B] dark:text-[#FAFAFA] focus:bg-white dark:focus:bg-[#18181B] focus:border-[#18181B] dark:focus:border-[#FAFAFA] transition-all outline-none shadow-sm dark:shadow-none`}
                           />
                         </div>
                       </div>
@@ -660,9 +659,8 @@ export default function AdminTalentsPage() {
                             required
                             min="1"
                             placeholder="12000"
-                            className={`w-full bg-[#F4F4F5] dark:bg-[#27272A] border ${
-                              rateError ? "border-red-500 animate-shake" : "border-[#E4E4E7] dark:border-[#3F3F46]"
-                            } rounded-xl py-3 pl-9 pr-3 text-sm font-bold text-[#18181B] dark:text-[#FAFAFA] focus:bg-white dark:focus:bg-[#18181B] focus:border-[#18181B] dark:focus:border-[#FAFAFA] transition-all outline-none shadow-sm dark:shadow-none`}
+                            className={`w-full bg-[#F4F4F5] dark:bg-[#27272A] border ${rateError ? "border-red-500 animate-shake" : "border-[#E4E4E7] dark:border-[#3F3F46]"
+                              } rounded-xl py-3 pl-9 pr-3 text-sm font-bold text-[#18181B] dark:text-[#FAFAFA] focus:bg-white dark:focus:bg-[#18181B] focus:border-[#18181B] dark:focus:border-[#FAFAFA] transition-all outline-none shadow-sm dark:shadow-none`}
                           />
                         </div>
                       </div>
@@ -694,7 +692,7 @@ export default function AdminTalentsPage() {
 
               {/* Action Footer */}
               <div className="p-6 bg-[#FAFAFA] dark:bg-[#18181B] border-t border-[#E4E4E7] dark:border-[#27272A] shrink-0">
-                <button 
+                <button
                   onClick={submitProvisioning}
                   disabled={isSubmitting}
                   className="w-full bg-[#18181B] text-white dark:bg-[#FAFAFA] dark:text-[#18181B] py-4 rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-[#27272A] dark:hover:bg-white/90 hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-2 shadow-xl shadow-black/10 disabled:opacity-50 disabled:cursor-not-allowed"

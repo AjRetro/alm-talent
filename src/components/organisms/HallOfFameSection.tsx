@@ -343,11 +343,7 @@ export default function HallOfFameSection() {
                                   isHovered ? "text-[#18181B]" : "text-[#A1A1AA]"
                                 }`}
                               >
-                                <Star
-                                  className={`w-3 h-3 ${
-                                    isHovered ? "text-[#18181B] fill-[#18181B]" : "text-white fill-white"
-                                  }`}
-                                />
+                                <Star className="w-3 h-3 text-[#D4AF37] fill-[#D4AF37]" />
                                 <span>{talent.rating}</span>
                               </div>
                             </div>
@@ -516,7 +512,7 @@ function ArchitecturalPodiumCard({
               </p>
             </div>
             <div className="flex items-center gap-1.5 bg-white/10 px-2.5 md:px-3 py-1 md:py-1.5 rounded-full shrink-0 border border-white/10">
-              <Star className="w-3 h-3 md:w-3.5 md:h-3.5 text-[#FFFFFF] fill-[#FFFFFF]" />
+              <Star className="w-3 h-3 md:w-3.5 md:h-3.5 text-[#D4AF37] fill-[#D4AF37]" />
               <span className="font-sans text-[10px] md:text-xs font-bold text-[#FFFFFF]">
                 {talent.rating}
               </span>

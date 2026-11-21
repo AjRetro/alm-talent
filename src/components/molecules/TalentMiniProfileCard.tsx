@@ -79,8 +79,8 @@ export const TalentMiniProfileCard: React.FC<TalentMiniProfileCardProps> = ({
           <span className="text-[7.5px] font-bold uppercase tracking-wider text-[#71717A] block">
             Client Rating
           </span>
-          <div className="flex items-center justify-center gap-1 text-[10px] font-bold text-brand mt-0.5">
-            <Star className="w-2.5 h-2.5 fill-brand text-brand" />
+          <div className="flex items-center justify-center gap-1 text-[10px] font-bold text-[#18181B] dark:text-[#FAFAFA] mt-0.5">
+            <Star className="w-2.5 h-2.5 text-[#D4AF37] fill-[#D4AF37]" />
             <span>{displayRating}</span>
           </div>
         </div>

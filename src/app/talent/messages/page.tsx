@@ -14,6 +14,7 @@ import { uploadSingleImage } from "@/lib/upload-engine";
 import { toast } from "sonner";
 import { exportToCSV } from "@/lib/export-utils";
 import { ConfirmActionModal } from "@/components/molecules/ConfirmActionModal";
+import FormattedMessage, { stripAsterisks } from "@/components/atoms/FormattedMessage";
 
 // --- SERVER ACTIONS ---
 import { 
@@ -143,7 +144,7 @@ export default function TalentDirectMessages() {
       .map((m: any) => ({
         ID: m.id,
         Sender: m.senderId === userId ? "You" : m.sender?.name || selectedRoom.client?.name || "User",
-        Message: m.text,
+        Message: stripAsterisks(m.text),
         File: m.fileUrl || "None",
         Timestamp: new Date(m.createdAt).toLocaleString()
       }));
@@ -431,7 +432,7 @@ export default function TalentDirectMessages() {
                     </p>
 
                     <p className="text-xs font-medium text-[#71717A] dark:text-[#A1A1AA] truncate mt-1">
-                      {latestMsg ? latestMsg.text : "Wants to connect with you..."}
+                      {latestMsg ? stripAsterisks(latestMsg.text) : "Wants to connect with you..."}
                     </p>
                   </div>
                 </button>
@@ -522,7 +523,7 @@ export default function TalentDirectMessages() {
                             : "bg-[#FFFFFF] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] text-[#18181B] dark:text-[#FAFAFA] rounded-bl-none"
                         }`}
                       >
-                        {msg.text}
+                        <FormattedMessage content={msg.text} isMe={isMe} />
                         {msg.attachment && (
                           <a href={msg.attachment} target="_blank" rel="noopener noreferrer" className="mt-3 flex items-center gap-2 p-2 rounded-lg bg-black/10 dark:bg-white/10 hover:bg-black/20 dark:hover:bg-white/20 transition-colors w-fit">
                             <FileIcon className="w-4 h-4 text-current" />

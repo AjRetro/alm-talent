@@ -162,7 +162,7 @@ export function DateCategoryFilter3D({
                 {talentName}
               </span>
               <span className="text-[9px] font-sans font-medium text-[#71717A]">
-                Singer / Vocalist • ★ 5.0
+                Singer / Vocalist • <span className="text-[#D4AF37]">★</span> 5.0
               </span>
             </div>
           </div>

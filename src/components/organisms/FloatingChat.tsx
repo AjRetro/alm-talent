@@ -1167,7 +1167,7 @@ export default function FloatingChat() {
                                               </span>
                                               {t.rating > 0 && (
                                                 <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-black/5 dark:bg-white/10 text-[9px] font-bold text-[#18181B] dark:text-[#FFFFFF]">
-                                                  <Star size={8} className="text-[#18181B] dark:text-[#FFFFFF] fill-current" />
+                                                  <Star size={8} className="text-[#D4AF37] fill-[#D4AF37]" />
                                                   {t.rating.toFixed(1)}
                                                 </span>
                                               )}

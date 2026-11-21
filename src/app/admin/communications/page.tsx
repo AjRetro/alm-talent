@@ -18,6 +18,7 @@ import { exportToCSV } from "@/lib/export-utils";
 import { TablePagination } from "@/components/molecules/TablePagination";
 import { ConfirmActionModal } from "@/components/molecules/ConfirmActionModal";
 import { usePagination } from "@/hooks/usePagination";
+import FormattedMessage, { stripAsterisks } from "@/components/atoms/FormattedMessage";
 
 // --- SERVER ACTIONS ---
 import { 
@@ -654,7 +655,7 @@ export default function CommunicationsPage() {
                                 ? "bg-[#18181B] text-white dark:bg-[#FAFAFA] dark:text-[#18181B] border-[#18181B] dark:border-[#FAFAFA] rounded-tr-none" 
                                 : "bg-white dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border-[#E4E4E7] dark:border-[#3F3F46] rounded-tl-none"
                             }`}>
-                              <p className="text-sm font-medium leading-relaxed">{msg.text}</p>
+                              <FormattedMessage content={msg.text} isMe={isAdmin} />
                             </div>
                             <div className={`mt-2 flex items-center gap-2 ${isAdmin ? "justify-end" : "justify-start"}`}>
                               <p className="text-[9px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA]">{msg.sender.name}</p>
@@ -772,7 +773,7 @@ export default function CommunicationsPage() {
                             <div className={`px-4 py-3 rounded-2xl text-sm font-medium leading-relaxed ${
                               isAdmin ? "bg-[#18181B] text-white dark:bg-[#FAFAFA] dark:text-[#18181B] rounded-tr-sm" : "bg-[#F4F4F5] text-[#18181B] dark:bg-[#27272A] dark:text-[#FAFAFA] border border-[#E4E4E7] dark:border-[#3F3F46] rounded-tl-sm"
                             }`}>
-                              {msg.text && <p>{msg.text}</p>}
+                              {msg.text && <FormattedMessage content={msg.text} isMe={isAdmin} />}
                               {msg.fileUrl && isImage && (
                                 <a href={msg.fileUrl} target="_blank" rel="noopener noreferrer" className="block mt-1">
                                   <img src={msg.fileUrl} alt={msg.fileName || "attachment"} className="max-w-[180px] rounded-lg border border-[#E4E4E7] dark:border-[#27272A] hover:opacity-90 transition-opacity" />

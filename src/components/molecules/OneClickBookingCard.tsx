@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
@@ -236,7 +236,7 @@ export function OneClickBookingCard({
               </span>
               <span className="text-[10px] text-[#A1A1AA]">·</span>
               <span className="inline-flex items-center gap-0.5 text-[10px] font-bold text-[#18181B] dark:text-[#FFFFFF]">
-                <Star size={9} className="text-[#18181B] dark:text-[#FFFFFF] fill-current" strokeWidth={1.75} />
+                <Star size={9} className="text-[#D4AF37] fill-[#D4AF37]" strokeWidth={1.75} />
                 {(data.rating || 4.9).toFixed(1)}
               </span>
             </div>
@@ -256,7 +256,17 @@ export function OneClickBookingCard({
       <div className="px-3 py-2 rounded-xl bg-[#F4F4F5] dark:bg-[#27272A] border border-black/5 dark:border-white/5 flex items-center gap-2 text-[11px] font-sans font-medium text-[#18181B] dark:text-[#E4E4E7]">
         <CheckCircle2 size={13} className="text-emerald-500 shrink-0" strokeWidth={1.75} />
         <span className="truncate">
-          {data.highlightBadge || `✓ Best fit for ${data.category} • ★ ${(data.rating || 4.9).toFixed(1)} • Free on ${data.eventDate}`}
+          {(() => {
+            const badgeText = data.highlightBadge || `✓ Best fit for ${data.category} • ★ ${(data.rating || 4.9).toFixed(1)} • Free on ${data.eventDate}`;
+            if (!badgeText.includes("★")) return badgeText;
+            const parts = badgeText.split("★");
+            return parts.map((part, i) => (
+              <React.Fragment key={i}>
+                {part}
+                {i < parts.length - 1 && <span className="text-[#D4AF37]">★</span>}
+              </React.Fragment>
+            ));
+          })()}
         </span>
       </div>
 

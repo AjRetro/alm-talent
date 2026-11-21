@@ -229,7 +229,7 @@ export default function LeaderboardEnginePage() {
                     </div>
                     <div className="text-right">
                       <p className="text-[10px] font-black text-[#18181B] dark:text-[#FAFAFA]">{t.events} Evt</p>
-                      <p className="text-[10px] font-bold text-[#18181B] dark:text-[#FAFAFA] flex items-center justify-end gap-1"><Star className="w-3 h-3 fill-current" /> {t.rating.toFixed(1)}</p>
+                      <p className="text-[10px] font-bold text-[#18181B] dark:text-[#FAFAFA] flex items-center justify-end gap-1"><Star className="w-3 h-3 text-[#D4AF37] fill-[#D4AF37]" /> {t.rating.toFixed(1)}</p>
                     </div>
                     <div className="text-[10px] font-black text-[#18181B] dark:text-[#FAFAFA] bg-[#F4F4F5] dark:bg-[#27272A] px-2.5 py-1.5 rounded-lg border border-[#E4E4E7] dark:border-[#3F3F46] flex items-center gap-1 shadow-sm">
                       Base Data <Users className="w-3 h-3" />
