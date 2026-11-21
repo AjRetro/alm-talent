@@ -1338,13 +1338,13 @@ export default function FloatingChat() {
 
                                 {/* Talent header with image */}
                                 <div className="flex items-center gap-3 pb-2">
-                                  {msg.draft.imageUrl ? (
+                                  {msg.draft.imageUrl && (msg.draft.imageUrl.startsWith("http://") || msg.draft.imageUrl.startsWith("https://") || msg.draft.imageUrl.startsWith("/")) ? (
                                     <div className="w-11 h-11 rounded-full overflow-hidden relative border border-black/10 dark:border-white/20 shrink-0">
-                                      <Image src={msg.draft.imageUrl} alt={msg.draft.talentName} fill className="object-cover" />
+                                      <Image src={msg.draft.imageUrl} alt="" fill className="object-cover" />
                                     </div>
                                   ) : (
-                                    <div className="w-11 h-11 rounded-full bg-[#18181B] dark:bg-[#FFFFFF] text-white dark:text-[#18181B] flex items-center justify-center text-sm font-black shrink-0">
-                                      {msg.draft.talentName.charAt(0)}
+                                    <div aria-hidden="true" className="w-11 h-11 rounded-full bg-[#18181B] dark:bg-[#FFFFFF] text-white dark:text-[#18181B] flex items-center justify-center text-sm font-black shrink-0">
+                                      {msg.draft.talentName.split(" ").map((n: string) => n[0]).join("").slice(0, 2).toUpperCase()}
                                     </div>
                                   )}
                                   <div>

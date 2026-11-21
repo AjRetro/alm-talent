@@ -128,3 +128,30 @@ export function validateRateRange(
 
   return { isValid: true, minRate: min, maxRate: max };
 }
+
+/**
+ * Formats any date string (ISO YYYY-MM-DD, ISO timestamp, or human date) consistently as "MMM D, YYYY" (e.g. "Nov 22, 2026").
+ * 100% crash-proof against null or undefined.
+ */
+export function formatHumanDate(dateStr?: string | null): string {
+  if (!dateStr) return "";
+  const s = String(dateStr).trim();
+  if (!s) return "";
+  if (/^[A-Za-z]{3}\s+\d{1,2},?\s+\d{4}$/.test(s)) return s;
+
+  const isoMatch = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (isoMatch) {
+    const year = parseInt(isoMatch[1], 10);
+    const month = parseInt(isoMatch[2], 10) - 1;
+    const day = parseInt(isoMatch[3], 10);
+    const d = new Date(year, month, day);
+    return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+  }
+
+  const parsed = new Date(s);
+  if (!isNaN(parsed.getTime())) {
+    return parsed.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+  }
+
+  return s;
+}

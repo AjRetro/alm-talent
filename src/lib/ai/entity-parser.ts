@@ -6,6 +6,8 @@
 // Enforces strict non-past date/time validation.
 // ─────────────────────────────────────────────────────────────
 
+import { formatHumanDate } from "@/lib/rate-utils";
+
 export interface ExtractedBookingEntities {
   talentName?: string;
   talentId?: string;
@@ -239,6 +241,43 @@ export function extractEventDate(text: string): {
 
 // ── 4. Venue Extraction ─────────────────────────────────────────────────────
 export function extractVenue(text: string): string | null {
+  if (!text) return null;
+  const raw = text.trim();
+
+  // 1. Explicit prefix: "venue is ...", "venue: ...", "location is ...", "location: ..."
+  const explicitMatch = raw.match(
+    /\b(?:venue|location)\s*(?:is|at|:|[:\s]+)\s*([a-zA-Z0-9\s,&'.-]+?)(?:\s+(?:on|at|date|this|for|with|time|starting|starts)|$|[.!?])/i
+  );
+  if (explicitMatch) {
+    let candidate = explicitMatch[1].trim();
+    // Strip leading prepositions/articles if any remain
+    candidate = candidate.replace(/^(?:is|at|in|on|to|near|the|a|an)\s+/i, "").trim();
+    if (candidate.length >= 2 && candidate.length <= 60 && !/^(tomorrow|today|tonight|this\s*weekend)$/i.test(candidate)) {
+      return candidate
+        .split(/\s+/)
+        .map((w) => (w.length <= 3 && /^[a-z]+$/i.test(w) ? w.toUpperCase() : w.charAt(0).toUpperCase() + w.slice(1)))
+        .join(" ");
+    }
+  }
+
+  // 2. Prepositional phrases: "on [venue/city]", "at [venue/city]", "in [venue/city]"
+  // e.g. "on sm city daet", "at okada manila", "in daet sm"
+  const prepMatch = raw.match(
+    /\b(?:at|in|on)\s+((?:sm\b|shangri|solaire|okada|grand\s*hyatt|manila|bgc|makati|quezon|cebu|boracay|palawan|daet|[A-Z][a-zA-Z0-9.-]*)[a-zA-Z0-9\s,&'.-]*?)(?:\s+(?:on|date|this|for|with|time|at|starting|starts|\d{1,2}(?::\d{2})?\s*(?:am|pm)?)|$|[.!?])/i
+  );
+  if (prepMatch) {
+    let candidate = prepMatch[1].trim();
+    candidate = candidate.replace(/^(?:is|at|in|on|to|near|the|a|an)\s+/i, "").trim();
+    // Exclude temporal words
+    if (candidate.length >= 2 && candidate.length <= 60 && !/^(tomorrow|today|tonight|this|next|saturday|sunday|monday|tuesday|wednesday|thursday|friday|jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)/i.test(candidate)) {
+      return candidate
+        .split(/\s+/)
+        .map((w) => (w.length <= 3 && /^[a-z]+$/i.test(w) ? w.toUpperCase() : w.charAt(0).toUpperCase() + w.slice(1)))
+        .join(" ");
+    }
+  }
+
+  // 3. Known famous venues check
   const venues = [
     "BGC Arts Center",
     "Bonifacio Global City",
@@ -255,20 +294,13 @@ export function extractVenue(text: string): string | null {
     "Cebu City",
     "Boracay",
     "Palawan",
+    "SM City Daet",
+    "Daet SM",
   ];
 
   for (const v of venues) {
-    if (new RegExp(`\\b${v}\\b`, "i").test(text)) {
+    if (new RegExp(`\\b${v.replace("/", "\\/")}\\b`, "i").test(raw)) {
       return v;
-    }
-  }
-
-  // Prepositional match e.g. "at [Venue]" or "in [City]"
-  const prepMatch = text.match(/\b(?:at|in|venue:?)\s+([A-Z][a-zA-Z0-9\s,&'-]+?)(?:\s+(?:on|date|this|for|with)|$|\.)/i);
-  if (prepMatch) {
-    const val = prepMatch[1].trim();
-    if (val.length >= 3 && val.length <= 40 && !/^(the|a|my|an|our)\b/i.test(val)) {
-      return val;
     }
   }
 
@@ -352,12 +384,12 @@ export function parseBookingEntities(
     talentId,
     eventType: eventType || undefined,
     eventName,
-    eventDate: dateInfo.eventDate,
+    eventDate: dateInfo.eventDate ? formatHumanDate(dateInfo.eventDate) : undefined,
     startDate: dateInfo.startDate,
     endDate: dateInfo.endDate,
     startTime: timeWindow.startTime,
     endTime: timeWindow.endTime,
-    eventLocation: venue || "BGC / Taguig",
+    eventLocation: venue || undefined,
     description: text.length > 40 ? text : undefined,
     isDirectBookingIntent,
     isPronounBooking,

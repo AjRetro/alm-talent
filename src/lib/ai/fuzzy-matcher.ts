@@ -2,7 +2,8 @@
 // ─────────────────────────────────────────────────────────────
 // Robust Live-Roster Fuzzy Name Matcher for ALM Concierge.
 // Supports typo tolerance (Levenshtein distance <= 2),
-// middle-initial stripping, and natural intent trigger parsing.
+// middle-initial stripping, space-insensitive compact matching,
+// and talent rejection / negation detection.
 // ─────────────────────────────────────────────────────────────
 
 export interface MatchableTalent {
@@ -72,6 +73,15 @@ export function tokenize(str: string): string[] {
 }
 
 /**
+ * Strip all non-alphanumeric characters for compact space-insensitive matching.
+ * e.g., "Jan Arick Alberto" -> "janarickalberto"
+ * e.g., "janarick" -> "janarick"
+ */
+export function normalizeCompact(str: string): string {
+  return (str || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+}
+
+/**
  * Common intent stopwords to strip when looking for talent names in queries.
  */
 const INTENT_STOPWORDS = new Set([
@@ -79,7 +89,8 @@ const INTENT_STOPWORDS = new Set([
   "choose", "pick", "get", "hire", "reserve", "lock", "in", "can", "have", "give",
   "me", "for", "my", "our", "event", "party", "birthday", "wedding", "singer",
   "host", "emcee", "dj", "dancer", "model", "the", "a", "an", "is", "with",
-  "instead", "prefer", "like", "need", "let", "see", "show", "tell", "about"
+  "instead", "prefer", "like", "need", "let", "see", "show", "tell", "about",
+  "wait", "on", "at", "venue", "sm", "city", "daet", "manila", "bgc"
 ]);
 
 /**
@@ -92,7 +103,6 @@ function extractQueryNameCandidate(query: string): string {
     .split(/\s+/)
     .filter(Boolean);
 
-  // Filter out leading intent words e.g. "please change pleas i want jan arick alberto"
   const meaningfulWords = words.filter((w) => !INTENT_STOPWORDS.has(w));
   return meaningfulWords.join(" ").trim();
 }
@@ -105,12 +115,73 @@ export interface FuzzyMatchResult<T = MatchableTalent> {
   matchReason: string;
 }
 
+export interface NegatedTalentResult<T = MatchableTalent> {
+  isNegated: boolean;
+  negatedTalent?: T;
+  cleanName?: string;
+}
+
+const NEGATION_PATTERNS = [
+  /\b(?:no|not|don'?t|dont|never|won'?t|wont|stop|cancel|remove|drop|pass\s+on|skip|dislike|hate|anything\s+but|anyone\s+but|other\s+than)\b/i,
+  /\b(?:i\s+don'?t\s+want|no\s+longer\s+want|do\s+not\s+want|rather\s+not\s+have|don'?t\s+book|do\s+not\s+book)\b/i,
+  /\b(?:change\s+from|instead\s+of|switch\s+away\s+from)\b/i,
+];
+
+/**
+ * Checks whether a user query expresses rejection or negation of a talent.
+ * e.g. "no i dont want jolo", "don't book arick", "cancel him", "anyone except jolo"
+ */
+export function checkNegatedTalent<T extends MatchableTalent>(
+  query: string,
+  talents: T[]
+): NegatedTalentResult<T> | null {
+  if (!query || !talents || talents.length === 0) return null;
+  const lower = query.toLowerCase().trim();
+
+  const hasNegation = NEGATION_PATTERNS.some((p) => p.test(lower));
+  if (!hasNegation) return null;
+
+  // Check if a specific talent is named in the negated query
+  for (const talent of talents) {
+    const rawTalentName = talent.name || (talent as any).user?.name || "";
+    if (!rawTalentName) continue;
+    const cleaned = cleanTalentName(rawTalentName);
+    const cleanedLower = cleaned.toLowerCase();
+    const compactTalent = normalizeCompact(cleaned);
+    const tokens = tokenize(cleaned);
+
+    // Full name or compact match in negated context
+    if (lower.includes(cleanedLower) || (compactTalent.length >= 6 && normalizeCompact(lower).includes(compactTalent))) {
+      return { isNegated: true, negatedTalent: talent, cleanName: cleaned };
+    }
+
+    // Individual significant tokens (e.g. "jolo", "balte", "arick", "alberto")
+    for (const tToken of tokens) {
+      if (tToken.length >= 4 || tToken === "jan" || tToken === "dj") {
+        const regex = new RegExp(`\\b${tToken}\\b`, "i");
+        if (regex.test(lower)) {
+          return { isNegated: true, negatedTalent: talent, cleanName: cleaned };
+        }
+      }
+    }
+  }
+
+  // Generic pronoun negation e.g. "no i dont want him", "cancel him", "not her"
+  if (/\b(?:no|don'?t|dont|not|cancel|remove)\s+(?:him|her|them|this\s*talent|this\s*artist|this\s*one)\b/i.test(lower)) {
+    return { isNegated: true };
+  }
+
+  return null;
+}
+
 /**
  * Searches a list of talents for a match against the user query.
  * Checks for:
- * 1. Exact full-name match or multi-word substring match.
- * 2. Exact token match (e.g. "arick", "jan", "alberto", "jolo", "balte").
- * 3. Typo-tolerant Levenshtein match (e.g. "arck" -> "arick" with distance 1).
+ * 1. Negation rejection guard (never matches if query negates candidate).
+ * 2. Compact space-insensitive match (e.g. "janarick" matches "Jan Arick Alberto").
+ * 3. Exact full-name match or multi-word substring match.
+ * 4. Exact token match (e.g. "arick", "alberto", "jolo", "balte").
+ * 5. Typo-tolerant Levenshtein match (e.g. "arck" -> "arick" with distance 1).
  */
 export function findTalentByFuzzyName<T extends MatchableTalent>(
   query: string,
@@ -120,8 +191,12 @@ export function findTalentByFuzzyName<T extends MatchableTalent>(
 
   const rawLower = query.toLowerCase().trim();
   const queryTokens = tokenize(query);
+  const compactQuery = normalizeCompact(query);
   const candidateStr = extractQueryNameCandidate(query);
   const candidateTokens = candidateStr ? tokenize(candidateStr) : queryTokens;
+
+  // Pre-check: if the entire query is a negation, return null immediately
+  const queryNegation = checkNegatedTalent(query, talents);
 
   let bestMatch: FuzzyMatchResult<T> | null = null;
   let highestScore = 0;
@@ -132,10 +207,52 @@ export function findTalentByFuzzyName<T extends MatchableTalent>(
 
     const cleaned = cleanTalentName(rawTalentName);
     const cleanedLower = cleaned.toLowerCase();
-    const talentTokens = tokenize(cleaned); // e.g. ["jan", "arick", "alberto"] or ["jolo", "balte"]
+    const compactTalent = normalizeCompact(cleaned);
+    const talentTokens = tokenize(cleaned);
 
-    // 1. Direct multi-word substring match
-    // e.g. "jan arick alberto" in query or query candidate in "jan arick alberto"
+    // If this specific talent is negated in the query, DO NOT MATCH
+    if (queryNegation?.negatedTalent) {
+      const negName = cleanTalentName((queryNegation.negatedTalent as any).name || (queryNegation.negatedTalent as any).user?.name || "");
+      if (negName === cleaned || (queryNegation.negatedTalent as any).id === talent.id) {
+        continue;
+      }
+    }
+
+    // 1. Compact space-insensitive match (e.g. "janarick" -> "janarickalberto")
+    for (const qToken of queryTokens) {
+      if (qToken.length >= 5 && compactTalent.includes(qToken)) {
+        const score = 0.96;
+        if (score > highestScore) {
+          highestScore = score;
+          bestMatch = {
+            talent,
+            matchedName: rawTalentName,
+            cleanName: cleaned,
+            confidence: score,
+            matchReason: `Compact space-insensitive match: "${qToken}" in "${compactTalent}"`,
+          };
+        }
+      }
+    }
+
+    // Also check if entire candidate compact matches compact talent
+    const compactCandidate = normalizeCompact(candidateStr);
+    if (compactCandidate.length >= 5 && (compactTalent.includes(compactCandidate) || compactCandidate.includes(compactTalent))) {
+      const score = 0.97;
+      if (score > highestScore) {
+        highestScore = score;
+        bestMatch = {
+          talent,
+          matchedName: rawTalentName,
+          cleanName: cleaned,
+          confidence: score,
+          matchReason: `Compact candidate match: "${compactCandidate}" matches "${compactTalent}"`,
+        };
+        continue;
+      }
+    }
+
+    // 2. Direct multi-word substring match
     if (candidateStr && (cleanedLower.includes(candidateStr) || candidateStr.includes(cleanedLower))) {
       const score = 0.98;
       if (score > highestScore) {
@@ -151,7 +268,7 @@ export function findTalentByFuzzyName<T extends MatchableTalent>(
       }
     }
 
-    // Also check if raw query directly includes the cleaned talent name or vice versa
+    // Also check if raw query directly includes the cleaned talent name
     if (rawLower.includes(cleanedLower) || (cleanedLower.length >= 6 && rawLower.includes(cleanedLower.slice(0, -1)))) {
       const score = 0.95;
       if (score > highestScore) {
@@ -167,7 +284,7 @@ export function findTalentByFuzzyName<T extends MatchableTalent>(
       }
     }
 
-    // 2. Token-by-token comparison (matching key tokens like "arick", "alberto", "jolo", "balte")
+    // 3. Token-by-token comparison (matching key tokens like "arick", "alberto", "jolo", "balte")
     for (const qToken of candidateTokens) {
       if (INTENT_STOPWORDS.has(qToken) || qToken.length < 3) continue;
 
