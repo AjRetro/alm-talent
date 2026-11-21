@@ -218,18 +218,18 @@ export function OneClickBookingCard({
       {/* Talent Info Module */}
       <div className="flex items-center justify-between gap-3 bg-[#FAFAFA] dark:bg-[#27272A]/50 p-3 rounded-2xl border border-black/5 dark:border-white/5">
         <div className="flex items-center gap-3 min-w-0">
-          {!imageError && data.imageUrl ? (
+          {!imageError && data.imageUrl && (data.imageUrl.startsWith("http://") || data.imageUrl.startsWith("https://") || data.imageUrl.startsWith("/")) ? (
             <div className="w-11 h-11 rounded-full overflow-hidden relative border border-black/10 dark:border-white/20 shrink-0">
               <Image 
                 src={data.imageUrl} 
-                alt={data.talentName} 
+                alt="" 
                 fill 
                 className="object-cover" 
                 onError={() => setImageError(true)}
               />
             </div>
           ) : (
-            <div className="w-11 h-11 rounded-full bg-[#18181B] dark:bg-white text-white dark:text-[#18181B] flex items-center justify-center text-xs font-black font-heading shrink-0 border border-black/10 dark:border-white/20">
+            <div aria-hidden="true" className="w-11 h-11 rounded-full bg-[#18181B] dark:bg-white text-white dark:text-[#18181B] flex items-center justify-center text-xs font-black font-heading shrink-0 border border-black/10 dark:border-white/20">
               {data.talentName.split(" ").map((n) => n[0]).join("").slice(0, 2).toUpperCase()}
             </div>
           )}

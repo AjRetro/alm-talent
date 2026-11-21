@@ -28,8 +28,8 @@ import {
   getUnifiedRoster,
 } from "./ai-rag-engine";
 import { OneClickBookingData } from "@/components/molecules/OneClickBookingCard";
-import { formatRateRange } from "@/lib/rate-utils";
-import { findTalentByFuzzyName, cleanTalentName, isExplicitPolicyQuery } from "./ai/fuzzy-matcher";
+import { formatRateRange, formatHumanDate } from "@/lib/rate-utils";
+import { findTalentByFuzzyName, cleanTalentName, isExplicitPolicyQuery, checkNegatedTalent } from "./ai/fuzzy-matcher";
 
 export type NavPill = {
   label: string;
@@ -88,12 +88,69 @@ export async function handleLocalConcierge(
     };
   });
 
+  // Preserve any previously selected talent from incoming slots in the known roster
+  if (incomingSlots?.selectedTalent && !knownTalentList.some((k) => k.id === incomingSlots.selectedTalent!.id)) {
+    knownTalentList.unshift(incomingSlots.selectedTalent);
+  }
+
   // Update Slot Memory across turns
   const currentSlots = mergeUserTurnIntoSlots(
     incomingSlots || INITIAL_SLOT_MEMORY,
     message,
     knownTalentList
   );
+
+  // ══════════════════════════════════════════════════════════
+  // -1. TALENT REJECTION / NEGATION (e.g. "no i dont want jolo")
+  // ══════════════════════════════════════════════════════════
+  const talentNegation = checkNegatedTalent(message, knownTalentList);
+  if (talentNegation && talentNegation.isNegated) {
+    const rejectedName = talentNegation.cleanName || (currentSlots.selectedTalent ? cleanTalentName(currentSlots.selectedTalent.name) : "that talent");
+    currentSlots.selectedTalent = null;
+    currentSlots.readyToBook = false;
+
+    // Pick a recommended alternative from roster
+    const alternatives = knownTalentList.filter((t) => cleanTalentName(t.name) !== rejectedName);
+    const altSuggestion = alternatives.length > 0 ? cleanTalentName(alternatives[0].name) : "another artist";
+    const altCategory = alternatives.length > 0 ? alternatives[0].category : "entertainment";
+
+    return {
+      type: "text",
+      reply: `Understood! I have removed **${rejectedName}** from your reservation. Would you prefer **${altSuggestion}** (${altCategory}) or someone else from our roster?`,
+      navPills: [
+        { label: "Explore Talent Roster ↗", url: "/roster" },
+        { label: "Top 10 Hall of Fame ↗", url: "/#hall-of-fame" },
+      ],
+      quickReplies: [
+        ...(altSuggestion !== "another artist" ? [`Recommend ${altSuggestion}`] : []),
+        "Recommend a Host",
+        "Recommend a Singer",
+        "Browse Full Roster ↗",
+      ],
+      slotMemory: currentSlots,
+    };
+  }
+
+  // ══════════════════════════════════════════════════════════
+  // -0.5. AI CONCIERGE IDENTITY & CAPABILITIES ("Who are you?")
+  // ══════════════════════════════════════════════════════════
+  if (/^(who\s*are\s*you|what\s*can\s*you\s*do|what\s*is\s*alm|tell\s*me\s*about\s*(yourself|alm)|what\s*do\s*you\s*do)[\s?.]*$/i.test(lowerMsg)) {
+    return {
+      type: "text",
+      reply: "I am the ALM T.A.L.E.N.T. AI Concierge — your executive talent booking advisor. I help you discover verified artists, check live rates and availability, and prepare 1-click bookings for your celebration.",
+      navPills: [
+        { label: "Explore Talent Roster ↗", url: "/roster" },
+        { label: "Top 10 Hall of Fame ↗", url: "/#hall-of-fame" },
+        { label: "3-Step Booking Process ↗", url: "/#how-it-works" },
+      ],
+      quickReplies: [
+        "Recommend a talent for my birthday party",
+        "I need a singer for an event",
+        "Explore Talent Roster ↗",
+      ],
+      slotMemory: currentSlots,
+    };
+  }
 
   // ══════════════════════════════════════════════════════════
   // 0. PRIORITY 1: EXPLICIT TALENT MATCH (FUZZY OR DIRECT OVERRIDE)
@@ -108,7 +165,7 @@ export async function handleLocalConcierge(
 
     // If date is already known from previous turns, immediately return the 1-Click Booking Card!
     if (currentSlots.date || currentSlots.startDate) {
-      const displayDate = currentSlots.date || currentSlots.startDate;
+      const displayDate = formatHumanDate(currentSlots.startDate || currentSlots.date);
       return {
         type: "one_click_booking",
         reply: `Great choice! I have updated your booking to **${cleanName}** (${matchedTalent.category}) for ${displayDate}. You can lock them in with one click below:`,
@@ -175,7 +232,7 @@ export async function handleLocalConcierge(
   if (currentSlots.selectedTalent && (currentSlots.date || currentSlots.startDate)) {
     const matchedTalent = currentSlots.selectedTalent;
     const cleanName = cleanTalentName(matchedTalent.name);
-    const displayDate = currentSlots.startDate || currentSlots.date;
+    const displayDate = formatHumanDate(currentSlots.startDate || currentSlots.date);
     return {
       type: "one_click_booking",
       reply: `I have updated your reservation to **${cleanName}** for ${displayDate}. Review the details below and confirm with one click:`,

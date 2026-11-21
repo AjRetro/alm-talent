@@ -13,8 +13,8 @@ import { checkFastPathIntent } from "@/lib/ai/intent-gate";
 import { queryCache } from "@/lib/ai/query-cache";
 import { keyPool } from "@/lib/ai/key-pool";
 import { redisRateLimit, redisSet, redisDel, REDIS_KEYS, REDIS_TTL } from "@/lib/redis";
-import { findTalentByFuzzyName, cleanTalentName, isExplicitPolicyQuery } from "@/lib/ai/fuzzy-matcher";
-import { formatRateRange } from "@/lib/rate-utils";
+import { findTalentByFuzzyName, cleanTalentName, isExplicitPolicyQuery, checkNegatedTalent } from "@/lib/ai/fuzzy-matcher";
+import { formatRateRange, formatHumanDate } from "@/lib/rate-utils";
 import { ConversationSlotMemory, INITIAL_SLOT_MEMORY } from "@/lib/ai/slot-engine";
 
 // ── History Sanitizer ──────────────────────────────────────────────────────
@@ -229,15 +229,23 @@ export async function POST(req: Request) {
 
   // ── LAYER 3: MULTI-KEY POOL & HEALTH SELECTION ────────────────────────────
   let activeKey = keyPool.getNextApiKey();
+  let lastErrorReason: string | undefined = undefined;
 
   if (!activeKey) {
     console.log("[ALM Concierge] Mode: FALLBACK (no API keys available)");
     const fallback = await handleLocalConcierge(trimmedMessage, history, userId, slotMemory);
-    return NextResponse.json(fallback);
+    return NextResponse.json({ ...fallback, mode: "fallback", fallbackReason: "No active API key available" });
   }
 
   // ── LAYER 4: TRUE CONVERSATIONAL LLM (JSON MODE + LIVE RAG) ──────────────
   const MAX_KEY_ATTEMPTS = 2;
+  const CANDIDATE_MODELS = [
+    process.env.GEMINI_MODEL,
+    "gemini-3.1-flash-lite",
+    "gemini-2.5-flash",
+    "gemini-2.0-flash",
+    "gemini-1.5-flash",
+  ].filter(Boolean) as string[];
 
   for (let attempt = 0; attempt < MAX_KEY_ATTEMPTS; attempt++) {
     try {
@@ -249,8 +257,9 @@ export async function POST(req: Request) {
       const isQuestionOrInquiry = /^(why|how|what|who|tell me|explain|is|are|can|could|would)\b/i.test(trimmedMessage);
       const isBookingAction = /^(book|i want|switch to|choose|change to|hire|pick|reserve)\b/i.test(trimmedMessage);
       const hasDateOrTimeInfo = /\b(tomorrow|today|tonight|next|this|sat|sun|mon|tue|wed|thu|fri|jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec|\d{1,2}(?::\d{2})?\s*(?:am|pm)?|\d{4}-\d{2}-\d{2})\b/i.test(trimmedMessage);
+      const isNegation = Boolean(checkNegatedTalent(trimmedMessage, liveRoster));
 
-      const fuzzyMatchWithRoster = (!isQuestionOrInquiry && isBookingAction && !hasDateOrTimeInfo)
+      const fuzzyMatchWithRoster = (!isQuestionOrInquiry && isBookingAction && !hasDateOrTimeInfo && !isNegation)
         ? findTalentByFuzzyName(trimmedMessage, liveRoster)
         : null;
       if (fuzzyMatchWithRoster && fuzzyMatchWithRoster.confidence >= 0.85) {
@@ -274,11 +283,13 @@ export async function POST(req: Request) {
 
         const baseType = currentSlots.eventType || "Event";
         currentSlots.eventName = `${baseType} with ${cleanName}`;
-        const displayDate = currentSlots.startDate || currentSlots.date;
+        const rawDate = currentSlots.startDate || currentSlots.date;
+        const displayDate = rawDate ? formatHumanDate(rawDate) : null;
 
         if (displayDate) {
           const responsePayload = {
             type: "one_click_booking",
+            mode: "llm",
             reply: `I have selected ${cleanName} for your ${baseType} on ${displayDate}. Review the details below and confirm with one click.`,
             oneClickData: {
               talentId: matchedTalent.id,
@@ -317,6 +328,7 @@ export async function POST(req: Request) {
         // Date missing — ask for date
         const responsePayload = {
           type: "text",
+          mode: "llm",
           reply: `I have selected ${cleanName} (${matchedTalent.category}) for your event. What date is your celebration so I can prepare the booking?`,
           linkUrl: `/roster/${matchedTalent.userId || matchedTalent.id}`,
           linkText: `View ${cleanName}'s Profile`,
@@ -336,25 +348,44 @@ export async function POST(req: Request) {
         return NextResponse.json(responsePayload);
       }
 
-      // ── True LLM Call (JSON mode) ─────────────────────────────────────────
-      const modelName = process.env.GEMINI_MODEL || "gemini-3.1-flash-lite";
-      console.log(`[ALM Concierge] Mode: LIVE LLM (${modelName}) | attempt ${attempt + 1}`);
-
+      // ── True LLM Call with Model Cascade ─────────────────────────────────
       const genAI = new GoogleGenerativeAI(activeKey.key);
-      const model = genAI.getGenerativeModel({
-        model: modelName,
-        systemInstruction: systemPrompt,
-        generationConfig: {
-          responseMimeType: "application/json",
-          temperature: 0.2,
-          maxOutputTokens: 2048,
-        },
-      });
-
       const sanitizedHistory = sanitizeHistory(history.slice(-14));
-      const chat = model.startChat({ history: sanitizedHistory });
+      let response: any = null;
+      let usedModel = CANDIDATE_MODELS[0] || "gemini-3.1-flash-lite";
 
-      const response = await chat.sendMessage(trimmedMessage);
+      for (const candidateModel of CANDIDATE_MODELS) {
+        try {
+          usedModel = candidateModel;
+          console.log(`[ALM Concierge] Mode: LIVE LLM (${candidateModel}) | attempt ${attempt + 1}`);
+
+          const model = genAI.getGenerativeModel({
+            model: candidateModel,
+            systemInstruction: systemPrompt,
+            generationConfig: {
+              responseMimeType: "application/json",
+              temperature: 0.2,
+              maxOutputTokens: 2048,
+            },
+          });
+
+          const chat = model.startChat({ history: sanitizedHistory });
+          response = await chat.sendMessage(trimmedMessage);
+          if (response) break;
+        } catch (modelErr: any) {
+          const mMsg = modelErr?.message || String(modelErr);
+          if (mMsg.includes("404") || mMsg.includes("not found") || mMsg.includes("no longer available")) {
+            console.warn(`[ALM Concierge] Model ${candidateModel} unavailable (404). Cascading to next candidate...`);
+            continue;
+          }
+          throw modelErr;
+        }
+      }
+
+      if (!response) {
+        throw new Error("All candidate models failed to return a response.");
+      }
+
       keyPool.reportSuccess(activeKey.key);
 
       const rawText = response.response.text();
@@ -417,9 +448,11 @@ export async function POST(req: Request) {
           const eventName = `${structured.eventType || updatedSlots.eventType || "Event"} with ${talent.name}`;
           const startTime = structured.callTime?.split(/\s*[–-]\s*/)[0]?.trim() || updatedSlots.startTime || "18:00";
           const endTime = structured.callTime?.split(/\s*[–-]\s*/)[1]?.trim() || updatedSlots.endTime || "22:00";
+          const displayDate = formatHumanDate(structured.date);
 
           const responsePayload = {
             type: "one_click_booking",
+            mode: "llm",
             reply: structured.reply,
             oneClickData: {
               talentId: talent.id,
@@ -435,7 +468,7 @@ export async function POST(req: Request) {
               imageUrl: talent.imageUrl,
               rating: talent.rating,
               eventName,
-              eventDate: structured.date!,
+              eventDate: displayDate,
               startDate: structured.date!,
               startTime,
               endTime,
@@ -462,6 +495,7 @@ export async function POST(req: Request) {
       // Plain text response (talent recommended but no date yet, or pure FAQ/chat)
       const finalResponse = {
         type: "text",
+        mode: "llm",
         reply: structured.reply,
         linkUrl: structured.navLinks[0]?.href || "",
         linkText: structured.navLinks[0]?.label || "",
@@ -481,7 +515,8 @@ export async function POST(req: Request) {
 
     } catch (error: any) {
       const errMsg = error?.message || String(error);
-      console.warn(`[ALM Concierge] Gemini attempt ${attempt + 1} error on key ${activeKey?.maskedKey}:`, errMsg);
+      console.error("[ALM Concierge LLM ERROR]:", error);
+      lastErrorReason = errMsg;
 
       const isRateLimit =
         errMsg.includes("429") ||
@@ -503,15 +538,22 @@ export async function POST(req: Request) {
   }
 
   // ── ZERO-DOWNTIME LOCAL FALLBACK ──────────────────────────────────────────
-  console.log("[ALM Concierge] Mode: FALLBACK (local concierge)");
+  console.log(`[ALM Concierge] Mode: FALLBACK (local concierge) | Reason: ${lastErrorReason || "Key pool / rate limit"}`);
   try {
     const fallback = await handleLocalConcierge(trimmedMessage, history, userId, slotMemory);
-    await persistSessionState(fallback);
-    return NextResponse.json(fallback);
+    const fallbackPayload = {
+      ...fallback,
+      mode: "fallback",
+      fallbackReason: lastErrorReason || "API key rate limited or offline",
+    };
+    await persistSessionState(fallbackPayload);
+    return NextResponse.json(fallbackPayload);
   } catch (fallbackError) {
     console.error("[ALM Concierge] Local concierge fallback error:", fallbackError);
     return NextResponse.json({
       type: "text",
+      mode: "fallback",
+      fallbackReason: String(fallbackError),
       reply: "I am ready to assist with booking our premier talents. What type of celebration are you organizing?",
       linkUrl: "/roster",
       linkText: "View Talent Roster",

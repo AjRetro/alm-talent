@@ -38,8 +38,11 @@ class GeminiKeyPool {
         .forEach((k) => rawKeys.push(k));
     }
 
-    // Check standard GEMINI_API_KEY
-    const singleKey = process.env.GEMINI_API_KEY;
+    // Check standard GEMINI_API_KEY, GOOGLE_GENERATIVE_AI_API_KEY, or GOOGLE_API_KEY
+    const singleKey =
+      process.env.GEMINI_API_KEY ||
+      process.env.GOOGLE_GENERATIVE_AI_API_KEY ||
+      process.env.GOOGLE_API_KEY;
     if (singleKey && !rawKeys.includes(singleKey.trim())) {
       rawKeys.push(singleKey.trim());
     }

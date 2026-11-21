@@ -7,7 +7,8 @@
 
 import { parseBookingEntities } from "./entity-parser";
 import { matchEventPlaybook } from "./event-playbooks";
-import { findTalentByFuzzyName, cleanTalentName } from "./fuzzy-matcher";
+import { findTalentByFuzzyName, cleanTalentName, checkNegatedTalent } from "./fuzzy-matcher";
+import { formatHumanDate } from "@/lib/rate-utils";
 
 export interface SelectedTalentSlot {
   id: string;
@@ -92,10 +93,12 @@ export function mergeUserTurnIntoSlots(
     merged.eventVibe = detectedVibe;
   }
 
-  // 3. Merge Dates
+  // 3. Merge Dates (always format display date consistently)
   if (parsed.startDate) {
     merged.startDate = parsed.startDate;
-    merged.date = parsed.eventDate || parsed.startDate;
+    merged.date = formatHumanDate(parsed.startDate);
+  } else if (parsed.eventDate) {
+    merged.date = formatHumanDate(parsed.eventDate);
   }
   if (parsed.endDate) {
     merged.endDate = parsed.endDate;
@@ -107,7 +110,7 @@ export function mergeUserTurnIntoSlots(
     merged.endTime = parsed.endTime || (parseInt(parsed.startTime.split(":")[0]) + 4).toString().padStart(2, "0") + ":00";
   }
 
-  // 5. Merge Location (with smart default)
+  // 5. Merge Location (preserve previous venue if not specified in this turn)
   if (parsed.eventLocation) {
     merged.eventLocation = parsed.eventLocation;
   }
@@ -119,31 +122,34 @@ export function mergeUserTurnIntoSlots(
     merged.eventName = `${merged.eventType} Celebration`;
   }
 
-  // 7. Merge Selected Talent (Priority 1: Fuzzy Name Matching against Live Roster)
-  const lower = userText.toLowerCase();
-
-  // Try robust fuzzy matching against all available live talents first
-  const fuzzyMatch = findTalentByFuzzyName(userText, knownTalents);
-
-  if (fuzzyMatch) {
-    const t = fuzzyMatch.talent;
-    merged.selectedTalent = {
-      id: t.id,
-      profileId: t.profileId || (t as any).userId || t.id,
-      name: fuzzyMatch.matchedName,
-      category: t.category || "Professional Artist",
-      baseRate: t.baseRate || 7000,
-      minRate: t.minRate || 7000,
-      maxRate: t.maxRate || 15000,
-      rateRange: t.rateRange || "₱7,000 – ₱15,000",
-      isNegotiable: true,
-      rating: t.rating || 5.0,
-      imageUrl: t.imageUrl || (t as any).images?.[0]?.url || (t as any).user?.image || "",
-    };
-    merged.recommendedCategory = t.category;
-    const cleanName = cleanTalentName(fuzzyMatch.matchedName);
-    merged.eventName = `${merged.eventType || "Celebration"} with ${cleanName}`;
+  // 7. Check for Talent Rejection / Negation (e.g. "no i dont want jolo")
+  const negation = checkNegatedTalent(userText, safeKnown);
+  if (negation && negation.isNegated) {
+    merged.selectedTalent = null;
+    merged.readyToBook = false;
   } else {
+    // Merge Selected Talent (Priority 1: Fuzzy Name Matching against Live Roster)
+    const fuzzyMatch = findTalentByFuzzyName(userText, knownTalents);
+
+    if (fuzzyMatch) {
+      const t = fuzzyMatch.talent;
+      merged.selectedTalent = {
+        id: t.id,
+        profileId: t.profileId || (t as any).userId || t.id,
+        name: fuzzyMatch.matchedName,
+        category: t.category || "Professional Artist",
+        baseRate: t.baseRate || 7000,
+        minRate: t.minRate || 7000,
+        maxRate: t.maxRate || 15000,
+        rateRange: t.rateRange || "₱7,000 – ₱15,000",
+        isNegotiable: true,
+        rating: t.rating || 5.0,
+        imageUrl: t.imageUrl || (t as any).images?.[0]?.url || (t as any).user?.image || "",
+      };
+      merged.recommendedCategory = t.category;
+      const cleanName = cleanTalentName(fuzzyMatch.matchedName);
+      merged.eventName = `${merged.eventType || "Celebration"} with ${cleanName}`;
+    } else {
     // ── Role/Discipline Switching Detection (Only if no specific talent matched) ──
     const isSingingMentioned = /\b(sing|singer|singers|singing|song|songs|vocal|vocals|vocalist|vocalists|acoustic|serenade|melody|music|musician|band)\b/i.test(userText);
     const isDancingMentioned = /\b(dance|dancer|dancers|dancing|choreograph|choreography|hiphop|choreo|breakdance)\b/i.test(userText);
@@ -177,6 +183,7 @@ export function mergeUserTurnIntoSlots(
       merged.selectedTalent = current.selectedTalent;
     }
   }
+}
 
   // Always keep eventName in sync with the current selected talent
   if (merged.selectedTalent) {
