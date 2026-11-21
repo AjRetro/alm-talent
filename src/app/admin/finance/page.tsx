@@ -6,10 +6,10 @@ import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence, Variants } from "framer-motion";
 import { 
-  Wallet, Star, Zap, Calculator, FileText, BarChart3, Search, 
+  Wallet, Star, Calculator, FileText, BarChart3, Search, 
   ChevronDown, Download, TrendingUp, Banknote, 
   UserPlus, Loader2, X, AlertCircle, Lock, CheckCircle2, Clock, 
-  Eye, ArrowRight, ShieldCheck, Activity, DollarSign, Calendar, Sparkles
+  Eye, ArrowRight, ShieldCheck, Activity, DollarSign, Calendar
 } from "lucide-react";
 import { ModuleHeader } from "@/components/organisms/ModuleHeader";
 import { exportToCSV, exportToPDF } from "@/lib/export-utils";
@@ -544,7 +544,7 @@ export default function FinancialOperationsPage() {
         title="Financial Operations"
         breadcrumb="Ledger & Treasury"
         badge={
-          <span className="px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7]/60 dark:border-[#27272A]">
+          <span className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#71717A]">
             Escrow Guarded
           </span>
         }
@@ -620,8 +620,8 @@ export default function FinancialOperationsPage() {
                       <div className="flex items-center justify-between">
                         <label className="text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA]">Select Un-Billed Event</label>
                         {selectedEvent?.deliverables?.some((d: any) => d.status === "VERIFIED") && (
-                          <span className="text-[9px] font-black uppercase tracking-wider text-[#18181B] dark:text-[#FAFAFA] bg-[#F4F4F5] dark:bg-[#27272A] px-2 py-0.5 rounded-full border border-[#E4E4E7] dark:border-[#3F3F46] flex items-center gap-1">
-                            <Sparkles className="w-2.5 h-2.5" /> Deliverable Approved
+                          <span className="text-[9px] font-black uppercase tracking-wider text-[#18181B] dark:text-[#FAFAFA] bg-[#F4F4F5] dark:bg-[#27272A] px-2 py-0.5 rounded-md border border-[#E4E4E7] dark:border-[#3F3F46]">
+                            Deliverable Approved
                           </span>
                         )}
                       </div>
@@ -636,7 +636,7 @@ export default function FinancialOperationsPage() {
                             const isDeliverableApproved = e.deliverables?.some((d: any) => d.status === "VERIFIED");
                             return (
                               <option key={e.id} value={e.id} className="bg-white dark:bg-[#18181B] text-[#18181B] dark:text-[#FAFAFA] font-medium">
-                                {isDeliverableApproved ? "⚡ [Approved Deliverable] " : ""}{e.name} ({new Date(e.date).toLocaleDateString()})
+                                {isDeliverableApproved ? "[Approved Deliverable] " : ""}{e.name} ({new Date(e.date).toLocaleDateString()})
                               </option>
                             );
                           })}
@@ -828,7 +828,7 @@ export default function FinancialOperationsPage() {
                   <p className="text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA]">Ready to Release</p>
                   <h3 className="text-2xl sm:text-3xl font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tighter mt-1">₱{totalReadyToClaim.toLocaleString()}</h3>
                   <span className="inline-flex items-center gap-1 text-[9px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] mt-1">
-                    <Zap className="w-3 h-3" /> Event Verified
+                    Event Verified
                   </span>
                 </div>
                 
@@ -852,7 +852,7 @@ export default function FinancialOperationsPage() {
                     {[
                       { id: "All", label: "All Records", icon: <Activity className="w-3 h-3" /> },
                       { id: "PROCESSING", label: "Locked in Escrow", icon: <Lock className="w-3 h-3" /> },
-                      { id: "READY_TO_CLAIM", label: "Ready to Release", icon: <Zap className="w-3 h-3" /> },
+                      { id: "READY_TO_CLAIM", label: "Ready to Release", icon: <CheckCircle2 className="w-3 h-3" /> },
                       { id: "CLAIMED", label: "Settled", icon: <CheckCircle2 className="w-3 h-3" /> },
                     ].map((pill) => (
                       <button
@@ -935,9 +935,9 @@ export default function FinancialOperationsPage() {
                               "bg-[#F4F4F5] dark:bg-[#27272A] text-[#71717A] dark:text-[#A1A1AA] border-[#E4E4E7] dark:border-[#3F3F46]"
                             }`}
                           >
-                            <option value="PROCESSING" className="bg-white dark:bg-[#18181B] text-[#18181B] dark:text-[#FAFAFA]">🔒 Locked Escrow</option>
-                            <option value="READY_TO_CLAIM" className="bg-white dark:bg-[#18181B] text-[#18181B] dark:text-[#FAFAFA]">⚡ Ready to Release</option>
-                            <option value="CLAIMED" className="bg-white dark:bg-[#18181B] text-[#18181B] dark:text-[#FAFAFA]">💎 Settled</option>
+                            <option value="PROCESSING" className="bg-white dark:bg-[#18181B] text-[#18181B] dark:text-[#FAFAFA]">Locked Escrow</option>
+                            <option value="READY_TO_CLAIM" className="bg-white dark:bg-[#18181B] text-[#18181B] dark:text-[#FAFAFA]">Ready to Release</option>
+                            <option value="CLAIMED" className="bg-white dark:bg-[#18181B] text-[#18181B] dark:text-[#FAFAFA]">Settled</option>
                           </select>
                         </div>
                       </div>
@@ -998,9 +998,9 @@ export default function FinancialOperationsPage() {
                                 "bg-[#F4F4F5] dark:bg-[#27272A] text-[#71717A] dark:text-[#A1A1AA] border-[#E4E4E7] dark:border-[#3F3F46]"
                               }`}
                             >
-                              <option value="PROCESSING" className="bg-white dark:bg-[#18181B] text-[#18181B] dark:text-[#FAFAFA]">🔒 Locked Escrow</option>
-                              <option value="READY_TO_CLAIM" className="bg-white dark:bg-[#18181B] text-[#18181B] dark:text-[#FAFAFA]">⚡ Ready to Release</option>
-                              <option value="CLAIMED" className="bg-white dark:bg-[#18181B] text-[#18181B] dark:text-[#FAFAFA]">💎 Settled</option>
+                              <option value="PROCESSING" className="bg-white dark:bg-[#18181B] text-[#18181B] dark:text-[#FAFAFA]">Locked Escrow</option>
+                              <option value="READY_TO_CLAIM" className="bg-white dark:bg-[#18181B] text-[#18181B] dark:text-[#FAFAFA]">Ready to Release</option>
+                              <option value="CLAIMED" className="bg-white dark:bg-[#18181B] text-[#18181B] dark:text-[#FAFAFA]">Settled</option>
                             </select>
                           </td>
                           <td className="px-6 py-4 text-right whitespace-nowrap">
@@ -1104,8 +1104,8 @@ export default function FinancialOperationsPage() {
                 <div className="bg-white dark:bg-[#18181B] p-6 rounded-[2rem] border border-[#E4E4E7] dark:border-[#27272A] shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
                   <div className="flex items-center justify-between mb-3">
                     <span className="text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA]">Avg Turnaround</span>
-                    <span className="px-2 py-0.5 rounded-full text-[8.5px] font-black uppercase tracking-wider bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7] dark:border-[#3F3F46] flex items-center gap-1">
-                      <Zap className="w-2.5 h-2.5" /> 12% Faster
+                    <span className="text-[9px] font-black uppercase tracking-wider text-[#71717A] dark:text-[#A1A1AA]">
+                      12% Faster
                     </span>
                   </div>
                   <h3 className="text-3xl font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tight">
@@ -1180,8 +1180,8 @@ export default function FinancialOperationsPage() {
 
                   <div className="p-4 rounded-xl bg-[#F4F4F5] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] flex items-center justify-between">
                     <div>
-                      <p className="text-[9px] font-black uppercase tracking-widest text-[#18181B] dark:text-[#FAFAFA] flex items-center gap-1.5">
-                        <Zap className="w-3 h-3 text-[#18181B] dark:text-[#FAFAFA]" /> Ready for Release
+                      <p className="text-[9px] font-black uppercase tracking-widest text-[#18181B] dark:text-[#FAFAFA]">
+                        Ready for Release
                       </p>
                       <p className="text-lg font-black text-[#18181B] dark:text-[#FAFAFA] mt-1">₱{horizonReady.toLocaleString()}</p>
                     </div>
@@ -1206,7 +1206,7 @@ export default function FinancialOperationsPage() {
                 <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-10">
                   <div>
                     <div className="flex items-center gap-2 mb-1">
-                      <div className="w-2.5 h-2.5 rounded-full bg-[#18181B] dark:bg-[#FAFAFA] animate-pulse"></div>
+                      <div className="w-2.5 h-2.5 rounded-full bg-[#18181B] dark:bg-[#FAFAFA]"></div>
                       <h3 className="text-base sm:text-lg font-black uppercase tracking-widest text-[#18181B] dark:text-[#FAFAFA]">
                         Financial Matrix: Flow vs Retainer
                       </h3>

@@ -11,7 +11,6 @@ import {
   Clock,
   MapPin,
   CheckCircle2,
-  Zap,
   Star,
   ChevronDown,
   ChevronUp,
@@ -20,7 +19,6 @@ import {
   Lock,
   Loader2,
   ShieldCheck,
-  Sparkles,
 } from "lucide-react";
 import { executeChatBooking } from "@/actions/chat-booking";
 import { formatRateRange } from "@/lib/rate-utils";
@@ -220,14 +218,11 @@ export function OneClickBookingCard({
     <div className="rounded-3xl p-4 sm:p-5 bg-white dark:bg-[#18181B] border border-black/10 dark:border-white/15 shadow-xl space-y-4">
       {/* Ticket Header */}
       <div className="flex items-center justify-between border-b border-black/5 dark:border-white/10 pb-3">
-        <div className="flex items-center gap-2">
-          <div className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
-          <span className="text-[10px] font-heading font-black uppercase tracking-widest text-[#18181B] dark:text-[#FFFFFF]">
-            {data.executiveMatchTitle || "RECOMMENDED TALENT • READY TO BOOK"}
-          </span>
-        </div>
-        <span className="text-[9px] font-sans font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-black/5 dark:bg-white/10 text-[#71717A] dark:text-[#A1A1AA]">
-          Available {data.eventDate} ✓
+        <span className="text-[10px] font-heading font-black uppercase tracking-widest text-[#18181B] dark:text-[#FFFFFF]">
+          {data.executiveMatchTitle || "RECOMMENDED TALENT • READY TO BOOK"}
+        </span>
+        <span className="text-[10px] font-sans font-bold uppercase tracking-[0.16em] text-[#71717A] dark:text-[#A1A1AA] tabular-nums">
+          Available {data.eventDate}
         </span>
       </div>
 
@@ -433,10 +428,7 @@ export function OneClickBookingCard({
             <span>Locking Reservation...</span>
           </>
         ) : (
-          <>
-            <Zap size={14} className="fill-white text-white group-hover:scale-110 transition-transform" strokeWidth={1.75} />
-            <span>Confirm & Book {data.talentName.split(" ")[0]} Now →</span>
-          </>
+          <span>Confirm &amp; Book {data.talentName.split(" ")[0]} Now →</span>
         )}
       </button>
     </div>

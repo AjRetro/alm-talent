@@ -2,7 +2,7 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import { Star, ShieldCheck, Sparkles, CheckCircle2 } from "lucide-react";
+import { Star, ShieldCheck, CheckCircle2 } from "lucide-react";
 
 export interface TalentMiniProfileData {
   id?: string;
@@ -56,7 +56,7 @@ export const TalentMiniProfileCard: React.FC<TalentMiniProfileCardProps> = ({
             className="w-11 h-11 rounded-xl object-cover border border-[#E4E4E7]/60 dark:border-[#27272A] shadow-sm"
           />
           <span className="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-brand ring-2 ring-white dark:ring-[#09090B] flex items-center justify-center">
-            <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
+            <span className="w-1.5 h-1.5 rounded-full bg-white" />
           </span>
         </div>
 
@@ -97,8 +97,7 @@ export const TalentMiniProfileCard: React.FC<TalentMiniProfileCardProps> = ({
 
       {/* Footer Tag */}
       <div className="mt-2.5 flex items-center justify-between text-[8px] font-medium text-[#71717A]">
-        <span className="flex items-center gap-1 text-[#18181B] dark:text-[#F4F4F5] font-bold">
-          <Sparkles className="w-2.5 h-2.5 text-brand" />
+        <span className="text-[#18181B] dark:text-[#F4F4F5] font-bold">
           Ready to Assign
         </span>
         <span className="flex items-center gap-1">

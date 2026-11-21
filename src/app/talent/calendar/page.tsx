@@ -8,7 +8,7 @@ import { motion, AnimatePresence, Variants } from "framer-motion";
 import { 
   Calendar as CalendarIcon, MapPin, Clock, Users, Plus, X, 
   ChevronLeft, ChevronRight, AtSign, CheckCircle2,
-  ShieldAlert, Sparkles, Send, LayoutList, Loader2, Pencil, Trash2, Download
+  ShieldAlert, Send, LayoutList, Loader2, Pencil, Trash2, Download
 } from "lucide-react";
 
 // --- SERVER ACTIONS ---
@@ -743,7 +743,7 @@ export default function TalentCalendarPage() {
                           <div className="flex items-center gap-2 mb-1 flex-wrap">
                             {evt.status === "action_needed" || evt.type === "bidding" || (evt.tags && evt.tags.some(t => t.type === "ROLE")) ? (
                               <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[8.5px] font-black uppercase tracking-wider bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7] dark:border-[#3F3F46] shadow-sm">
-                                <span className="w-1.5 h-1.5 rounded-full bg-[#18181B] dark:bg-[#FAFAFA] animate-pulse" />
+                                <span className="w-1.5 h-1.5 rounded-full bg-[#18181B] dark:bg-[#FAFAFA]" />
                                 Finding {evt.tags?.filter(t => t.type === "ROLE").map(t => getRoleDisplayLabel(t.label)).join(", ") || "Talent"}
                               </span>
                             ) : (
@@ -830,10 +830,8 @@ export default function TalentCalendarPage() {
                             >
                               {isSubmittingInterest === evt.id ? (
                                 <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                              ) : (
-                                <Sparkles className="w-3.5 h-3.5" />
-                              )}
-                              Show Interest in this Gig
+                              ) : null}
+                              <span>Show Interest in this Gig</span>
                             </button>
                           );
                         }
@@ -885,8 +883,7 @@ export default function TalentCalendarPage() {
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2 mb-1 flex-wrap">
                         {evt.status === "action_needed" || evt.type === "bidding" || (evt.tags && evt.tags.some(t => t.type === "ROLE")) ? (
-                          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[8.5px] font-black uppercase tracking-wider bg-[#18181B] text-[#FFFFFF] dark:bg-[#FAFAFA] dark:text-[#18181B] border border-[#18181B] dark:border-[#FAFAFA] shadow-sm animate-pulse">
-                            <span className="w-1.5 h-1.5 rounded-full bg-[#FFFFFF] dark:bg-[#18181B]" />
+                          <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#18181B] dark:text-[#FAFAFA]">
                             Finding {evt.tags?.filter(t => t.type === "ROLE").map(t => getRoleDisplayLabel(t.label)).join(", ") || "Talent"}
                           </span>
                         ) : (
@@ -973,10 +970,8 @@ export default function TalentCalendarPage() {
                         >
                           {isSubmittingInterest === evt.id ? (
                             <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                          ) : (
-                            <Sparkles className="w-3.5 h-3.5" />
-                          )}
-                          Show Interest in this Gig
+                          ) : null}
+                          <span>Show Interest in this Gig</span>
                         </button>
                       );
                     }
@@ -1015,10 +1010,6 @@ export default function TalentCalendarPage() {
             >
               <div className="p-8 bg-[#FAFAFA] dark:bg-[#18181B] border-b border-[#E4E4E7] dark:border-[#27272A] flex justify-between items-start shrink-0">
                 <div>
-                  <span className="px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest mb-3 inline-flex items-center gap-1.5 border border-[#E4E4E7] dark:border-[#3F3F46] bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] shadow-sm">
-                    {editingEventId ? <Pencil className="w-3 h-3" /> : <Sparkles className="w-3 h-3" />} 
-                    {editingEventId ? "Event Editor" : "Event Creator"}
-                  </span>
                   <h2 className="text-2xl font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tight">{editingEventId ? "Edit Logistics" : "Draft Logistics"}</h2>
                 </div>
                 <button onClick={() => setIsDrafting(false)} className="w-8 h-8 rounded-full bg-[#F4F4F5] dark:bg-[#27272A] flex items-center justify-center hover:bg-[#E4E4E7] dark:hover:bg-[#3F3F46] transition-colors">
@@ -1080,7 +1071,6 @@ export default function TalentCalendarPage() {
                     {/* Auto-included Drafter Badge for Talents */}
                     {(activeUserRole === "TALENT" || myTalentProfile) && (
                       <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[10px] font-black uppercase tracking-widest shadow-sm border bg-[#18181B] text-[#FFFFFF] dark:bg-[#FAFAFA] dark:text-[#18181B] border-[#18181B] dark:border-[#FAFAFA]">
-                        <span className="w-2 h-2 rounded-full bg-[#FFFFFF] dark:bg-[#18181B] animate-pulse" />
                         You (Event Lead / Drafter)
                       </span>
                     )}

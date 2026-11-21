@@ -229,7 +229,7 @@ export default function TalentWallet() {
             <div className="w-10 h-10 bg-[#F4F4F5] dark:bg-[#27272A] rounded-2xl flex items-center justify-center text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7] dark:border-[#3F3F46] shadow-sm">
               <Banknote className="w-4 h-4 text-current" />
             </div>
-            {totalAvailable > 0 && <span className="absolute top-2 right-2 w-3 h-3 bg-[#18181B] dark:bg-[#FAFAFA] rounded-full animate-pulse border-2 border-white dark:border-[#18181B] shadow-sm"></span>}
+            {totalAvailable > 0 && <span className="absolute top-2 right-2 w-2.5 h-2.5 bg-[#18181B] dark:bg-[#FAFAFA] rounded-full border-2 border-white dark:border-[#18181B] shadow-sm"></span>}
           </div>
           <div className="relative z-10">
             <p className="text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA]">Ready for Pickup</p>
@@ -422,7 +422,7 @@ function StatusBadge({ status }: { status: string }) {
   if (status === "READY_TO_CLAIM") {
     return (
       <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7]/60 dark:border-[#27272A] text-[8px] font-black uppercase tracking-widest shadow-sm relative whitespace-nowrap">
-        <span className="absolute -top-1 -right-1 w-2 h-2 bg-[#18181B] dark:bg-[#FAFAFA] rounded-full animate-pulse border border-white dark:border-[#18181B]"></span>
+        <span className="absolute -top-1 -right-1 w-2 h-2 bg-[#18181B] dark:bg-[#FAFAFA] rounded-full border border-white dark:border-[#18181B]"></span>
         <MapPin className="w-3 h-3 text-current" /> Ready for Pickup
       </span>
     );

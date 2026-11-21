@@ -138,17 +138,14 @@ export function ReservationPass3D({
           }}
           className="absolute -bottom-3 left-4 right-4 p-2.5 rounded-xl bg-[#FFFFFF] border border-[#18181B]/25 shadow-[0_16px_36px_rgba(24,24,27,0.25)] flex items-center justify-between"
         >
-          <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            <span className="text-[10px] font-heading font-black uppercase tracking-wider text-[#18181B]">
-              Live in Client Portal
-            </span>
-          </div>
+          <span className="text-[10px] font-heading font-black uppercase tracking-wider text-[#18181B]">
+            Live in Client Portal
+          </span>
 
-          <div className="flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#18181B] text-white text-[8px] font-heading font-black uppercase tracking-wider shadow-sm">
-            <ShieldCheck className="w-3 h-3 text-emerald-400" />
-            <span>Confirmed & Locked</span>
-          </div>
+          <span className="text-[9px] font-heading font-bold uppercase tracking-wider text-[#71717A] flex items-center gap-1">
+            <ShieldCheck className="w-3 h-3 text-[#18181B]" />
+            Confirmed &amp; Locked
+          </span>
         </div>
       </motion.div>
     </div>

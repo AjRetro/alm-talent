@@ -17,7 +17,7 @@ import Navbar from "@/components/organisms/Navbar";
 import Footer from "@/components/organisms/Footer";
 
 // --- ICONS & DATA ---
-import { Search, Sparkles, Filter, Award, Star, ArrowDown, Users, ChevronRight, ChevronLeft, ChevronDown, SlidersHorizontal, Trophy, Activity, Zap, Globe, CalendarDays, MapPin } from "lucide-react";
+import { Search, Filter, Award, Star, ArrowDown, Users, ChevronRight, ChevronLeft, ChevronDown, SlidersHorizontal, Trophy, Activity, Zap, Globe, CalendarDays, MapPin } from "lucide-react";
 import { getRoster, getRosterEvents, getRosterVitals } from "@/actions/roster";
 
 const categories = [
@@ -253,10 +253,6 @@ export default function RosterPage() {
           
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 sm:mb-12">
             <motion.div style={{ y: headerY, opacity: headerOpacity }} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#E4E4E7]/70 bg-[#F4F4F5] mb-3 shadow-sm">
-                <Sparkles className="w-3.5 h-3.5 text-[#18181B]" strokeWidth={1.75} />
-                <span className="text-[10px] font-sans font-semibold uppercase tracking-wider text-[#18181B]">Curated Talent Directory</span>
-              </div>
               <h1 className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl tracking-tight text-[#18181B] leading-tight drop-shadow-sm">
                 The Talent <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#18181B] via-[#52525B] to-[#71717A]">Roster.</span>
               </h1>
@@ -480,8 +476,7 @@ export default function RosterPage() {
                         )}
                       </span>
                       {currentEvent.hasDeliverable && (
-                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/10 border border-white/20 text-[8px] font-bold text-[#FFFFFF] uppercase tracking-wider shrink-0">
-                          <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
+                        <span className="text-[10px] font-medium uppercase tracking-[0.16em] text-[#E4E4E7] shrink-0">
                           Verified Deliverable
                         </span>
                       )}

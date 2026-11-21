@@ -162,7 +162,7 @@ export async function reviewDeliverable(id: string, status: "VERIFIED" | "REJECT
         await prisma.notification.create({
           data: {
             userId: deliverable.talent.userId,
-            title: "Deliverable Approved! 🎉",
+            title: "Deliverable Approved",
             message: `Your proof of work for "${deliverable.event?.name || 'Event'}" was approved by Admin. Your payout is now moving forward!`,
             type: "DELIVERABLE_APPROVED",
             link: "/talent/deliverables",
@@ -188,7 +188,7 @@ export async function reviewDeliverable(id: string, status: "VERIFIED" | "REJECT
       await prisma.notification.create({
         data: {
           userId: deliverable.talent.userId,
-          title: "Deliverable Revision Required ⚠️",
+          title: "Deliverable Revision Required",
           message: `Admin requested a revision on "${deliverable.event?.name || 'Event'}": "${feedback ? feedback.trim() : 'Please update and resubmit your deliverable proof.'}"`,
           type: "DELIVERABLE_REJECTED",
           link: "/talent/deliverables",

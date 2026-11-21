@@ -292,7 +292,7 @@ export default function CommunicationsPage() {
         title="Partner Relations"
         breadcrumb="Partnerships"
         badge={
-          <span className="px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7]/60 dark:border-[#27272A]">
+          <span className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#71717A]">
             Client Matrix
           </span>
         }

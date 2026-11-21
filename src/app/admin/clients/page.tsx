@@ -8,7 +8,7 @@ import { motion, AnimatePresence, Variants } from "framer-motion";
 import { 
   Building2, CheckCircle2, ShieldAlert, 
   Mail, Briefcase, Plus, X, UserPlus, Lock, Building,
-  User, Pencil, Ban, Trash2, MoreHorizontal, Sparkles, Loader2, Download, AlertCircle,
+  User, Pencil, Ban, Trash2, MoreHorizontal, Loader2, Download, AlertCircle,
   Eye, EyeOff
 } from "lucide-react";
 import Image from "next/image";
@@ -342,7 +342,7 @@ export default function AdminClientsPage() {
         title="Client Roster"
         breadcrumb="Client Partnerships"
         badge={
-          <span className="px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7] dark:border-[#3F3F46]">
+          <span className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#71717A] tabular-nums">
             {dbClients.length} Accounts
           </span>
         }
@@ -588,10 +588,6 @@ export default function AdminClientsPage() {
             >
               <div className="p-8 bg-[#FAFAFA] dark:bg-[#18181B] border-b border-[#E4E4E7] dark:border-[#27272A] flex justify-between items-start shrink-0">
                 <div>
-                  <span className="px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest mb-3 inline-flex items-center gap-1.5 shadow-sm dark:shadow-none border bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border-[#E4E4E7] dark:border-[#3F3F46]">
-                    {editingId ? <Pencil className="w-3 h-3" /> : <Sparkles className="w-3 h-3" />}
-                    {editingId ? "Edit Client" : "Partner Access"}
-                  </span>
                   <h2 className="text-2xl font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tight">
                     {editingId ? "Edit Client" : "Provision Client"}
                   </h2>
@@ -748,21 +744,21 @@ export default function AdminClientsPage() {
 function StatusBadge({ status }: { status: ClientData["status"] }) {
   if (status === "Active") {
     return (
-      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7] dark:border-[#3F3F46] text-[9px] font-black uppercase tracking-widest shadow-sm dark:shadow-none whitespace-nowrap">
+      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7] dark:border-[#3F3F46] text-[9px] font-black uppercase tracking-widest whitespace-nowrap">
         <CheckCircle2 className="w-3 h-3 text-[#18181B] dark:text-[#FAFAFA]" /> Verified
       </span>
     );
   }
   if (status === "Pending Verification") {
     return (
-      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F4F4F5] dark:bg-[#27272A] text-[#71717A] dark:text-[#A1A1AA] border border-[#E4E4E7] dark:border-[#3F3F46] text-[9px] font-black uppercase tracking-widest shadow-sm dark:shadow-none relative whitespace-nowrap">
-        <ShieldAlert className="w-3 h-3 relative z-10" /> Pending KYC
+      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#F4F4F5] dark:bg-[#27272A] text-[#71717A] dark:text-[#A1A1AA] border border-[#E4E4E7] dark:border-[#3F3F46] text-[9px] font-black uppercase tracking-widest whitespace-nowrap">
+        <ShieldAlert className="w-3 h-3" /> Pending KYC
       </span>
     );
   }
   if (status === "Suspended") {
     return (
-      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#18181B] text-white dark:bg-white dark:text-[#18181B] border border-[#18181B] dark:border-[#FAFAFA] text-[9px] font-black uppercase tracking-widest shadow-sm dark:shadow-none whitespace-nowrap">
+      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#18181B] text-white dark:bg-white dark:text-[#18181B] border border-[#18181B] dark:border-[#FAFAFA] text-[9px] font-black uppercase tracking-widest whitespace-nowrap">
         <Ban className="w-3 h-3" /> Suspended
       </span>
     );

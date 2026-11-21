@@ -10,7 +10,6 @@ import {
   Home, 
   Search, 
   ArrowRight, 
-  Sparkles, 
   ShieldAlert, 
   ArrowLeft,
   Building2

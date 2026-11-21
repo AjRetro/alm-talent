@@ -5,7 +5,6 @@ import { motion, AnimatePresence } from "framer-motion";
 import {
   Calendar as CalendarIcon,
   MapPin,
-  Sparkles,
   AlertCircle,
   ShieldCheck,
   ChevronRight,
@@ -406,7 +405,6 @@ export function BookingIntakeCard({
 
       {(Boolean(initialData?.eventName) || Boolean(initialData?.eventDate)) && (
         <div className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-black/[0.03] dark:bg-white/[0.06] border border-black/10 dark:border-white/15 text-[10px] font-sans font-medium text-midnight dark:text-white">
-          <Sparkles className="w-3.5 h-3.5 text-[#18181B] dark:text-white shrink-0" />
           <span>Details auto-extracted from chat! Review or customize your reservation below:</span>
         </div>
       )}
@@ -429,7 +427,6 @@ export function BookingIntakeCard({
               <h4 className="text-xs sm:text-sm font-black text-midnight dark:text-white truncate">
                 {talent.name}
               </h4>
-              <span className="w-2 h-2 rounded-full bg-brand shrink-0" title="Verified Roster Artist" />
             </div>
             <div className="flex items-center gap-2 mt-0.5">
               <span className="text-[10px] font-bold text-carbon/70 dark:text-white/60 uppercase tracking-wider">
@@ -527,10 +524,7 @@ export function BookingIntakeCard({
         {/* FIELD 1: EVENT NAME */}
         <div className="space-y-1.5">
           <label className="text-[10px] font-black uppercase tracking-wider text-carbon dark:text-white/70 flex items-center justify-between">
-            <span className="flex items-center gap-1.5">
-              <Sparkles className="w-3 h-3 text-brand" />
-              1. Event Name
-            </span>
+            <span>1. Event Name</span>
             <span className="text-[9px] text-brand font-bold lowercase">required</span>
           </label>
 
@@ -882,7 +876,6 @@ export function BookingIntakeCard({
         {/* FIELD 5: SPECIAL NOTES & DESCRIPTION */}
         <div className="space-y-1">
           <label className="text-[9px] font-black uppercase tracking-wider text-carbon/60 dark:text-white/50 flex items-center gap-1">
-            <Sparkles className="w-2.5 h-2.5 text-brand" />
             <span>5. Description & Special Requests (Optional)</span>
           </label>
           <input
@@ -910,7 +903,6 @@ export function BookingIntakeCard({
             type="submit"
             className="w-full py-3.5 rounded-xl bg-gradient-to-r from-[#18181B] to-[#27272A] text-white border border-[#18181B]/50 shadow-[0_4px_16px_rgba(24,24,27,0.18)] hover:brightness-110 font-black uppercase tracking-widest text-[10px] transition-all flex items-center justify-center gap-2 cursor-pointer"
           >
-            <Sparkles className="w-3.5 h-3.5" />
             <span>Generate Booking Draft (Instant)</span>
             <ChevronRight className="w-3.5 h-3.5" />
           </motion.button>

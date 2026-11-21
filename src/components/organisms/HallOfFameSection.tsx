@@ -5,7 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useState, useEffect, useRef, MouseEvent } from "react";
 import { motion, Variants, useMotionValue, useSpring, useTransform, useInView } from "framer-motion";
-import { Trophy, Award, Crown, Star, ArrowRight, Loader2, Sparkles } from "lucide-react";
+import { Award, Star, ArrowRight, Loader2 } from "lucide-react";
 import { getLandingTalents } from "@/actions/landing";
 
 export default function HallOfFameSection() {
@@ -116,14 +116,8 @@ export default function HallOfFameSection() {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center mb-12 sm:mb-16"
+          className="text-center mb-10 sm:mb-14"
         >
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-white/10 bg-white/5 backdrop-blur-md mb-4 shadow-lg">
-            <Trophy className="w-4 h-4 text-[#FFFFFF]" strokeWidth={1.75} />
-            <span className="text-[10px] font-sans font-semibold uppercase tracking-widest text-[#F4F4F5]">
-              Executive Rankings
-            </span>
-          </div>
           <h2 className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl tracking-tight leading-tight mb-3 text-[#FFFFFF]">
             Hall of{" "}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFFFFF] via-[#F4F4F5] to-[#A1A1AA]">
@@ -437,28 +431,18 @@ function ArchitecturalPodiumCard({
             {rankPadded}
           </div>
 
-          {/* Top Rank Badge & Emblem */}
+          {/* Top Rank Editorial Label */}
           <div className="pt-6 relative z-10 flex items-center justify-center">
             {rank === 1 ? (
-              <div className="px-3.5 py-1.5 rounded-full bg-white text-[#18181B] flex items-center gap-1.5 shadow-[0_0_20px_rgba(255,255,255,0.4)] border border-white">
-                <Crown className="w-4 h-4 text-[#18181B] fill-[#18181B]" />
-                <span className="font-heading font-bold text-[10px] uppercase tracking-widest text-[#18181B]">
-                  Top Performer #01
-                </span>
-              </div>
+              <span className="font-heading font-black text-[11px] uppercase tracking-[0.16em] text-white tabular-nums">
+                Top Performer #01
+              </span>
             ) : (
-              <div className="px-3 py-1 rounded-full bg-white/10 text-white/90 border border-white/15 flex items-center gap-1.5 backdrop-blur-md">
-                <span className="font-heading font-bold text-[9px] uppercase tracking-wider text-white">
-                  Rank #{rankPadded}
-                </span>
-              </div>
+              <span className="font-heading font-bold text-[11px] uppercase tracking-[0.16em] text-[#A1A1AA] tabular-nums">
+                Rank #{rankPadded}
+              </span>
             )}
           </div>
-
-          {/* Halo Glow for Rank 1 */}
-          {rank === 1 && (
-            <div className="absolute top-4 w-40 h-40 bg-white/10 rounded-full blur-[50px] pointer-events-none" />
-          )}
 
           {/* Avatar Frame with Studio Rim Glow */}
           <div

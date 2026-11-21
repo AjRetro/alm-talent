@@ -5,8 +5,8 @@ import { useSession } from "next-auth/react";
 import { motion, Variants } from "framer-motion";
 import { 
   Wallet, Calendar, Users, TrendingUp, CheckCircle2, 
-  AlertCircle, Sparkles, ShieldAlert, 
-  Briefcase, MessageSquare, Activity, ChevronRight, Zap, FileText, Loader2
+  AlertCircle, ShieldAlert, 
+  Briefcase, MessageSquare, Activity, ChevronRight, FileText, Loader2
 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { getAdminDashboardData } from "@/actions/admin-dashboard";
@@ -176,12 +176,9 @@ export default function AdminDashboardPage() {
         
         <div className="relative z-10 flex flex-col h-full">
           <div className="flex items-center justify-between mb-2 shrink-0">
-            <div className="flex items-center gap-2">
-              <Zap className="w-5 h-5 text-[#FAFAFA] fill-white/20" />
-              <h2 className="text-xl sm:text-2xl font-black tracking-tight leading-none text-[#FAFAFA]">{triageTitle}</h2>
-            </div>
-            <span className="bg-[#27272A] text-white border border-[#3F3F46] px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest flex items-center gap-1.5 [&_svg]:text-white">
-              <ShieldAlert className="w-3 h-3" /> {filteredTasks.filter(t => t.urgent).length} Critical
+            <h2 className="text-xl sm:text-2xl font-black tracking-tight leading-none text-[#FAFAFA]">{triageTitle}</h2>
+            <span className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#A1A1AA] tabular-nums">
+              {filteredTasks.filter(t => t.urgent).length} Critical
             </span>
           </div>
           <p className="text-xs font-medium text-[#A1A1AA] mb-6 max-w-sm shrink-0">High-priority bottlenecks requiring immediate attention.</p>
@@ -245,9 +242,7 @@ export default function AdminDashboardPage() {
                   {activity.type === "finance" && <Wallet className="w-4 h-4" />}
                   {activity.type === "ops" && <Calendar className="w-4 h-4" />}
                   {activity.type === "comms" && <MessageSquare className="w-4 h-4" />}
-                  {activity.type === "system" && <Sparkles className="w-4 h-4" />}
-                   
-                  {i === 0 && <span className="absolute inset-0 rounded-full border border-[#18181B] dark:border-[#FAFAFA] animate-ping opacity-30"></span>}
+                  {activity.type === "system" && <Activity className="w-4 h-4" />}
                 </div>
                 
                 {/* Timeline Content */}
@@ -289,7 +284,7 @@ function ActionRow({ category, title, desc, urgent = false, onClick }: { categor
       className="flex items-center justify-between p-4 bg-white/5 hover:bg-white/10 dark:bg-white/5 dark:hover:bg-white/10 rounded-2xl border border-white/10 dark:border-white/10 transition-all cursor-pointer group"
     >
       <div className="flex items-center gap-4 min-w-0">
-        <div className={`w-2 h-2 rounded-full shrink-0 ${urgent ? "bg-white animate-pulse" : "bg-white/30"}`}></div>
+        <div className={`w-2 h-2 rounded-full shrink-0 ${urgent ? "bg-white" : "bg-white/30"}`}></div>
         
         <div className="min-w-0">
           <h4 className="text-sm font-black text-[#FFFFFF] group-hover:text-[#FFFFFF] transition-colors truncate">{title}</h4>

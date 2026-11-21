@@ -5,7 +5,7 @@ import { useState, useRef, useEffect, MouseEvent } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion, useMotionValue, useSpring, useTransform, useInView } from "framer-motion";
-import { ArrowRight, Sparkles, ShieldCheck, Handshake } from "lucide-react";
+import { ArrowRight, ShieldCheck, Handshake } from "lucide-react";
 
 const LOOKBOOK_TALENTS = [
   {
@@ -261,14 +261,6 @@ export default function CTASection() {
             Framed tightly by fine hairline borders
             ======================================================== */}
         <div className="relative z-20 max-w-3xl text-center flex flex-col items-center p-6 sm:p-8 rounded-3xl border border-white/10 bg-white/[0.02] backdrop-blur-md shadow-2xl">
-          {/* Eyebrow Pill */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-white/10 bg-white/5 backdrop-blur-md mb-4 shadow-sm">
-            <Sparkles className="w-3.5 h-3.5 text-[#FFFFFF]" strokeWidth={1.75} />
-            <span className="text-[10px] font-sans font-semibold uppercase tracking-widest text-[#FAFAFA]">
-              Curated Talent Network
-            </span>
-          </div>
-
           {/* Master Headline with Italic Keyword */}
           <h2 className="font-heading font-black text-3xl sm:text-4xl lg:text-5xl tracking-tight text-[#FFFFFF] mb-4 leading-tight">
             Ready to curate your{" "}
@@ -287,7 +279,6 @@ export default function CTASection() {
               href="/roster"
               className="group inline-flex items-center justify-center gap-3 px-8 py-3.5 rounded-full bg-[#FFFFFF] text-[#18181B] font-heading text-xs sm:text-sm font-black uppercase tracking-wider border border-white hover:bg-[#F4F4F5] shadow-[0_8px_30px_rgba(255,255,255,0.2)] hover:scale-105 active:scale-95 transition-all duration-200"
             >
-              <span className="w-2 h-2 rounded-full bg-[#18181B] animate-pulse shadow-[0_0_8px_rgba(0,0,0,0.4)]" />
               <span>Explore The Roster</span>
               <ArrowRight className="w-4 h-4 text-[#18181B] group-hover:translate-x-1 transition-transform" strokeWidth={1.75} />
             </Link>

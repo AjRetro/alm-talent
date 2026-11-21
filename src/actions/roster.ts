@@ -880,7 +880,7 @@ export async function requestBooking(data: {
       data: {
         roomId: chatRoom.id,
         senderId: data.clientId, // Client sends the automated request details
-        text: `✨ New Booking Request ✨\n\nEvent: ${data.eventName}\nLocation: ${data.eventLocation}\n\n${data.description}`
+        text: `New Booking Request\n\nEvent: ${data.eventName}\nLocation: ${data.eventLocation}\n\n${data.description}`
       }
     });
 

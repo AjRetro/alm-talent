@@ -273,7 +273,7 @@ export default function StaffAccessPage() {
         title="System Administration"
         breadcrumb="Access & Security"
         badge={
-          <span className="px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7] dark:border-[#3F3F46]">
+          <span className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#71717A]">
             CEO Exclusive
           </span>
         }
@@ -553,7 +553,6 @@ export default function StaffAccessPage() {
                       {/* Timeline Icon */}
                       <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center shrink-0 shadow-sm border relative z-10 bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border-[#E4E4E7] dark:border-[#3F3F46]">
                         {log.status === "danger" ? <AlertTriangle className="w-4 h-4" /> : <Activity className="w-4 h-4" />}
-                        {i === 0 && <span className="absolute inset-0 rounded-full border-2 border-[#18181B] dark:border-[#FAFAFA] animate-ping opacity-30"></span>}
                       </div>
                       
                       {/* Timeline Content */}

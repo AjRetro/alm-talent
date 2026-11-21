@@ -402,7 +402,7 @@ export async function acceptTalentBid(bidId: string, eventId: string) {
     await prisma.notification.create({
       data: {
         userId: bid.talent.userId,
-        title: `You're Confirmed for ${event.name}! 🎉`,
+        title: `You're Confirmed for ${event.name}!`,
         message: `Your application for ${event.name} as ${bid.role} was accepted. You are now officially booked!`,
         type: "BID_ACCEPTED",
         link: `/talent/calendar?eventId=${eventId}`,

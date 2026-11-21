@@ -141,7 +141,7 @@ export default function LeaderboardEnginePage() {
         title="Leaderboard Engine"
         breadcrumb="Algorithm & Scoring"
         badge={
-          <span className="px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7] dark:border-[#3F3F46]">
+          <span className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#71717A]">
             Live Simulation
           </span>
         }
@@ -252,7 +252,7 @@ export default function LeaderboardEnginePage() {
             {/* Header & Publish Button */}
             <div className="flex flex-wrap items-center justify-between gap-3 mb-10 relative z-10">
               <span className="bg-white/10 text-white border border-white/20 px-3.5 py-1.5 rounded-full text-[9px] font-black uppercase tracking-widest flex items-center gap-2 backdrop-blur-md">
-                <span className="w-2 h-2 rounded-full bg-white animate-pulse"></span> Preview Output
+                <span className="w-2 h-2 rounded-full bg-white"></span> Preview Output
               </span>
               
               <button 

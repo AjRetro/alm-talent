@@ -5,13 +5,11 @@ import { motion, AnimatePresence, type PanInfo } from "framer-motion";
 import {
   X,
   Star,
-  Sparkles,
   MapPin,
   Calendar,
   CheckCircle2,
   ShieldCheck,
   ChevronLeft,
-  Flame,
   User,
   Share2,
   Check,
@@ -296,12 +294,9 @@ export function TalentProfileModal({
                   <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
 
                   <div className="absolute bottom-3 left-4 right-4 text-white">
-                    <div className="flex items-center gap-2 mb-1">
-                      <span className="px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-[#FFFFFF] text-[#18181B] shadow-sm">
-                        {profile.category}
-                      </span>
-                      <span className="px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-white/20 text-[#F4F4F5] border border-white/30 flex items-center gap-1 shadow-sm">
-                        <CheckCircle2 size={10} /> Verified Roster
+                    <div className="mb-1">
+                      <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-white/90 drop-shadow-sm">
+                        {profile.category} • Verified Roster
                       </span>
                     </div>
                     <h2 className="text-xl font-black tracking-tight">{profile.name}</h2>
@@ -364,11 +359,6 @@ export function TalentProfileModal({
                     <p className="text-[9px] font-medium text-[#71717A] mt-1 leading-snug">
                       Rate is negotiable upon event scope communication.
                     </p>
-                  </div>
-                  <div className="text-right">
-                    <span className="inline-flex items-center gap-1 text-[9px] font-bold text-[#18181B] bg-[#FFFFFF] border border-[#E4E4E7]/60 px-2 py-1 rounded-lg">
-                      <Flame size={11} className="text-[#18181B]" /> Star Power: {profile.score || 95}
-                    </span>
                   </div>
                 </div>
 
@@ -447,7 +437,6 @@ export function TalentProfileModal({
                 }}
                 className="flex-1 py-3 px-4 rounded-xl bg-[#18181B] hover:bg-[#27272A] text-[#FFFFFF] shadow-md font-black uppercase tracking-widest text-[10px] shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2 cursor-pointer"
               >
-                <Sparkles size={13} />
                 <span>Book with AI Concierge</span>
               </motion.button>
             </div>

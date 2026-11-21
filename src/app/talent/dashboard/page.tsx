@@ -6,7 +6,7 @@ import { useSession } from "next-auth/react";
 import Link from "next/link";
 import { motion, Variants } from "framer-motion";
 import { 
-  CalendarRange, Wallet, Star, Sparkles, CheckCircle2, 
+  CalendarRange, Wallet, Star, CheckCircle2, 
   MessageSquare, BellRing, ArrowRight, UploadCloud, 
   MapPin, UserCircle, AlertCircle, Loader2
 } from "lucide-react";
@@ -210,13 +210,10 @@ export default function TalentDashboard() {
         
         <div className="relative z-10 flex flex-col h-full">
           <div className="flex items-center justify-between mb-2 shrink-0">
-            <div className="flex items-center gap-2">
-              <Sparkles className="w-5 h-5 text-white fill-white/20" />
-              <h2 className="text-2xl font-black tracking-tight leading-none text-white">Needs Your Attention</h2>
-            </div>
+            <h2 className="text-2xl font-black tracking-tight leading-none text-white">Needs Your Attention</h2>
             {tasks.filter((t: any) => t.urgent).length > 0 && (
-              <span className="bg-white/10 text-white border border-white/20 px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest flex items-center gap-1.5 shadow-sm">
-                <BellRing className="w-3 h-3 text-white" /> {tasks.filter((t: any) => t.urgent).length} Urgent
+              <span className="text-[11px] font-medium uppercase tracking-[0.16em] text-white/70 tabular-nums">
+                {tasks.filter((t: any) => t.urgent).length} Urgent
               </span>
             )}
           </div>
@@ -289,8 +286,6 @@ export default function TalentDashboard() {
                   {activity.type === "gig" && <CalendarRange className="w-4 h-4" />}
                   {activity.type === "message" && <MessageSquare className="w-4 h-4" />}
                   {activity.type === "profile" && <Star className="w-4 h-4 fill-current" />}
-                   
-                  {i === 0 && <span className="absolute inset-0 rounded-full border-2 border-[#18181B] dark:border-[#FAFAFA] animate-ping opacity-30"></span>}
                 </div>
                 
                 {/* Timeline Content */}
@@ -350,7 +345,7 @@ function ActionRow({
       className="flex items-center justify-between p-4 bg-white/5 rounded-2xl border border-white/10 hover:bg-white/10 hover:border-white/20 transition-all cursor-pointer group"
     >
       <div className="flex items-center gap-4 min-w-0">
-        <div className={`w-2 h-2 rounded-full shrink-0 ${urgent ? "bg-white animate-pulse" : "bg-white/40"}`}></div>
+        <div className={`w-2 h-2 rounded-full shrink-0 ${urgent ? "bg-white" : "bg-white/40"}`}></div>
         
         <div className="min-w-0">
           <h4 className="text-sm font-black text-white group-hover:text-white transition-colors truncate">{title}</h4>

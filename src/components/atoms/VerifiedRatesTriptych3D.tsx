@@ -4,7 +4,7 @@
 import React, { useRef } from "react";
 import Image from "next/image";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
-import { Star, ShieldCheck, Sparkles, Award } from "lucide-react";
+import { Star, ShieldCheck, Award } from "lucide-react";
 
 interface VerifiedRatesTriptych3DProps {
   talentImage?: string;
@@ -166,10 +166,10 @@ export function VerifiedRatesTriptych3D({
             </span>
           </div>
 
-          <div className="flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#18181B] text-white text-[9px] font-heading font-black uppercase tracking-wider shadow-sm">
-            <ShieldCheck className="w-3 h-3 text-white" />
-            <span>₱0 Hidden Fees</span>
-          </div>
+          <span className="text-[10px] font-medium uppercase tracking-[0.16em] text-[#71717A] flex items-center gap-1">
+            <ShieldCheck className="w-3.5 h-3.5 text-[#18181B]" />
+            ₱0 Hidden Fees
+          </span>
         </div>
       </motion.div>
     </div>

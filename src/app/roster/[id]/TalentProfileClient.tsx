@@ -8,7 +8,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { DateRange } from "react-day-picker";
 import { 
-  ArrowLeft, Star, CalendarCheck, CheckCircle2, Share2, Check, Sparkles, ArrowRight, 
+  ArrowLeft, Star, CalendarCheck, CheckCircle2, Share2, Check, ArrowRight, 
   Mail, Globe, Music, Quote, X, ThumbsUp, Loader2, Send
 } from "lucide-react"; 
 import { useSession } from "next-auth/react";
@@ -289,9 +289,8 @@ ${description}`;
               </div>
 
               <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
-                <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/20 backdrop-blur-md border border-white/20 mb-3 lg:mb-4 shadow-sm">
-                  <Sparkles className="w-3 h-3 text-[#FFFFFF]" />
-                  <span className="text-[9px] font-black uppercase tracking-[0.2em] text-[#FFFFFF]">{talent.category}</span>
+                <div className="mb-2 lg:mb-3">
+                  <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#E4E4E7] drop-shadow-sm">{talent.category}</span>
                 </div>
                 <h1 className="text-4xl sm:text-5xl lg:text-7xl font-black text-[#FFFFFF] tracking-tighter leading-[0.9] mb-4">
                   {talent.name}
@@ -678,10 +677,6 @@ ${description}`;
                   {/* Sticky Header */}
                   <div className="flex justify-between items-start p-6 lg:p-8 pb-4 sm:pb-5 border-b border-black/5 bg-white shrink-0">
                     <div>
-                      <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#F4F4F5] text-[#52525B] border border-[#E4E4E7]/70 text-[9px] font-black uppercase tracking-wider mb-1.5">
-                        <Sparkles className="w-3 h-3 text-[#18181B]" />
-                        Official Booking Request
-                      </div>
                       <h3 className="text-xl lg:text-2xl font-black tracking-tighter text-[#18181B]">
                         Book {talent.name || "Talent"}
                       </h3>

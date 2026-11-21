@@ -4,7 +4,7 @@
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { Camera, Sparkles } from "lucide-react";
+import { Camera } from "lucide-react";
 import { getLandingGallery } from "@/actions/landing";
 
 interface GalleryItem {
@@ -130,12 +130,9 @@ export default function GallerySection() {
                         transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
                         className="flex flex-col gap-2 max-w-lg"
                       >
-                        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/20 shadow-sm w-max">
-                          <Sparkles className="w-3 h-3 text-[#FFFFFF]" strokeWidth={1.75} />
-                          <span className="text-[9px] font-heading font-bold uppercase tracking-widest text-[#FFFFFF]">
-                            {item.category}
-                          </span>
-                        </div>
+                        <span className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#FAFAFA] drop-shadow-sm">
+                          {item.category}
+                        </span>
                         <h3 className="text-2xl sm:text-3xl lg:text-4xl font-heading font-black text-white tracking-tight drop-shadow-md">
                           {item.title}
                         </h3>
@@ -174,12 +171,9 @@ export default function GallerySection() {
                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
 
                 <div className="absolute inset-0 p-6 flex flex-col justify-between text-white">
-                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/20 shadow-sm w-max">
-                    <Sparkles className="w-3 h-3 text-white" strokeWidth={1.75} />
-                    <span className="text-[9px] font-heading font-bold uppercase tracking-widest text-white">
-                      {item.category}
-                    </span>
-                  </div>
+                  <span className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#FAFAFA] drop-shadow-sm">
+                    {item.category}
+                  </span>
 
                   <div>
                     <h3 className="text-2xl font-heading font-bold text-white tracking-tight mb-1">
