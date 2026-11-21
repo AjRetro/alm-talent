@@ -305,9 +305,9 @@ export function TalentProfileModal({
                       </span>
                     </div>
                     <h2 className="text-xl font-black tracking-tight">{profile.name}</h2>
-                    <div className="flex items-center gap-2 text-xs text-white/80 mt-0.5 font-bold">
+                    <div className="flex items-center gap-2 text-white/80 mt-0.5 font-bold">
                       <span className="flex items-center gap-1 text-[#FFFFFF]">
-                        <Star size={12} className="fill-[#FFFFFF] text-[#FFFFFF]" />
+                        <Star size={12} className="text-[#D4AF37] fill-[#D4AF37]" />
                         {profile.rating?.toFixed(1) || "5.0"}
                       </span>
                       <span>•</span>
@@ -398,9 +398,9 @@ export function TalentProfileModal({
                             <span className="font-bold text-midnight dark:text-white">
                               {rev.authorName}
                             </span>
-                            <span className="flex text-brand">
+                            <span className="flex">
                               {Array.from({ length: rev.rating || 5 }).map((_, i) => (
-                                <Star key={i} size={10} className="fill-brand text-brand" />
+                                <Star key={i} size={10} className="text-[#D4AF37] fill-[#D4AF37]" />
                               ))}
                             </span>
                           </div>

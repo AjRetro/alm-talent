@@ -141,7 +141,16 @@ export function SmartAiMatch3D({
                 </span>
               </div>
               <span className="text-[10px] font-sans font-medium text-[#71717A] block">
-                {talentRole}
+                {typeof talentRole === "string" && talentRole.includes("★") ? (
+                  talentRole.split("★").map((part, i, arr) => (
+                    <React.Fragment key={i}>
+                      {part}
+                      {i < arr.length - 1 && <span className="text-[#D4AF37]">★</span>}
+                    </React.Fragment>
+                  ))
+                ) : (
+                  talentRole
+                )}
               </span>
             </div>
           </div>

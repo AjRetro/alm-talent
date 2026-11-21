@@ -2,16 +2,60 @@
 
 import React from "react";
 
+/**
+ * Utility to strip any raw Markdown asterisks (*, **, ***) from strings.
+ * Use for plain-text previews, exports, notifications, and labels.
+ */
+export function stripAsterisks(text?: string | null): string {
+  if (!text) return "";
+  return text.replace(/\*+/g, "");
+}
+
 interface FormattedMessageProps {
   content: string;
   className?: string;
+  isMe?: boolean;
+}
+
+/**
+ * Highlights currency values like ₱9,500 or ₱15,000 inside plain text,
+ * and strips any stray literal asterisks so none are ever visible to users.
+ */
+function renderPlainText(text: string, baseKey: number, isMe?: boolean): React.ReactNode {
+  // Strip any stray literal asterisks that were not matched by inline formatting
+  const sanitized = text.replace(/\*+/g, "");
+  if (!sanitized) return null;
+
+  // If text contains currency symbol ₱, highlight it cleanly
+  if (sanitized.includes("₱")) {
+    const segments = sanitized.split(/(₱[\d,]+)/g);
+    return (
+      <React.Fragment key={`pt-${baseKey}`}>
+        {segments.map((seg, sIdx) => {
+          if (seg.startsWith("₱")) {
+            return (
+              <span
+                key={`curr-${sIdx}`}
+                className={`font-bold ${isMe ? "text-current" : "text-[#18181B] dark:text-[#FAFAFA]"}`}
+              >
+                {seg}
+              </span>
+            );
+          }
+          return seg;
+        })}
+      </React.Fragment>
+    );
+  }
+  return sanitized;
 }
 
 /**
  * Parses inline formatting:
  * **bold**, *italic*, _italic_, `code`, and currency highlights (₱...).
+ * Strips all raw asterisks so zero raw asterisks ever appear in the UI.
  */
-function parseInline(text: string): React.ReactNode[] {
+function parseInline(text: string, isMe?: boolean): React.ReactNode[] {
   if (!text) return [];
 
   const parts: React.ReactNode[] = [];
@@ -23,14 +67,17 @@ function parseInline(text: string): React.ReactNode[] {
   let key = 0;
   while ((match = regex.exec(text)) !== null) {
     if (match.index > lastIndex) {
-      parts.push(renderPlainText(text.substring(lastIndex, match.index), key++));
+      parts.push(renderPlainText(text.substring(lastIndex, match.index), key++, isMe));
     }
 
     const token = match[0];
     if (token.startsWith("**") && token.endsWith("**")) {
-      const inner = token.slice(2, -2);
+      const inner = stripAsterisks(token.slice(2, -2));
       parts.push(
-        <strong key={`b-${key++}`} className="font-bold text-charcoal">
+        <strong
+          key={`b-${key++}`}
+          className={`font-semibold ${isMe ? "text-current" : "text-[#18181B] dark:text-[#FAFAFA]"}`}
+        >
           {inner}
         </strong>
       );
@@ -38,7 +85,7 @@ function parseInline(text: string): React.ReactNode[] {
       (token.startsWith("*") && token.endsWith("*")) ||
       (token.startsWith("_") && token.endsWith("_"))
     ) {
-      const inner = token.slice(1, -1);
+      const inner = stripAsterisks(token.slice(1, -1));
       parts.push(
         <em key={`i-${key++}`} className="italic opacity-90">
           {inner}
@@ -49,7 +96,11 @@ function parseInline(text: string): React.ReactNode[] {
       parts.push(
         <code
           key={`c-${key++}`}
-          className="rounded bg-[#F4F4F5] px-1 py-0.5 font-mono text-[11px] font-semibold text-brand"
+          className={`rounded px-1 py-0.5 font-mono text-[11px] font-semibold ${
+            isMe
+              ? "bg-white/20 text-current"
+              : "bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA]"
+          }`}
         >
           {inner}
         </code>
@@ -60,41 +111,13 @@ function parseInline(text: string): React.ReactNode[] {
   }
 
   if (lastIndex < text.length) {
-    parts.push(renderPlainText(text.substring(lastIndex), key++));
+    parts.push(renderPlainText(text.substring(lastIndex), key++, isMe));
   }
 
   return parts;
 }
 
-/**
- * Highlights currency values like ₱9,500 or ₱15,000 inside plain text.
- */
-function renderPlainText(text: string, baseKey: number): React.ReactNode {
-  // If text contains currency symbol ₱, highlight it
-  if (text.includes("₱")) {
-    const segments = text.split(/(₱[\d,]+)/g);
-    return (
-      <React.Fragment key={`pt-${baseKey}`}>
-        {segments.map((seg, sIdx) => {
-          if (seg.startsWith("₱")) {
-            return (
-              <span
-                key={`curr-${sIdx}`}
-                className="font-bold text-brand"
-              >
-                {seg}
-              </span>
-            );
-          }
-          return seg;
-        })}
-      </React.Fragment>
-    );
-  }
-  return text;
-}
-
-export default function FormattedMessage({ content, className = "" }: FormattedMessageProps) {
+export default function FormattedMessage({ content, className = "", isMe = false }: FormattedMessageProps) {
   if (!content) return null;
 
   // Split content by lines
@@ -116,7 +139,7 @@ export default function FormattedMessage({ content, className = "" }: FormattedM
       elements.push(
         <hr
           key={`hr-${i}`}
-          className="my-2.5 border-border"
+          className={`my-2.5 ${isMe ? "border-white/20" : "border-[#E4E4E7] dark:border-[#27272A]"}`}
         />
       );
       continue;
@@ -129,9 +152,11 @@ export default function FormattedMessage({ content, className = "" }: FormattedM
       elements.push(
         <h4
           key={`h-${i}`}
-          className="font-heading font-bold text-xs text-charcoal uppercase tracking-wider mt-3 mb-1 flex items-center gap-1.5"
+          className={`font-heading font-bold text-xs uppercase tracking-wider mt-3 mb-1 flex items-center gap-1.5 ${
+            isMe ? "text-current" : "text-[#18181B] dark:text-[#FAFAFA]"
+          }`}
         >
-          {parseInline(headerText)}
+          {parseInline(headerText, isMe)}
         </h4>
       );
       continue;
@@ -143,8 +168,14 @@ export default function FormattedMessage({ content, className = "" }: FormattedM
       const bulletText = bulletMatch[2];
       elements.push(
         <div key={`bl-${i}`} className="flex items-start gap-2 my-1 text-xs leading-relaxed">
-          <span className="text-brand font-bold shrink-0 mt-0.5">•</span>
-          <span className="flex-1 text-charcoal">{parseInline(bulletText)}</span>
+          <span
+            className={`font-bold shrink-0 mt-0.5 ${
+              isMe ? "text-current" : "text-[#18181B] dark:text-[#FAFAFA]"
+            }`}
+          >
+            •
+          </span>
+          <span className="flex-1">{parseInline(bulletText, isMe)}</span>
         </div>
       );
       continue;
@@ -157,10 +188,16 @@ export default function FormattedMessage({ content, className = "" }: FormattedM
       const itemText = numberedMatch[2];
       elements.push(
         <div key={`nl-${i}`} className="flex items-start gap-2 my-1 text-xs leading-relaxed">
-          <span className="w-4 h-4 rounded-full bg-brand-tint text-brand text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">
+          <span
+            className={`w-4 h-4 rounded-full text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5 ${
+              isMe
+                ? "bg-white/20 text-current"
+                : "bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA]"
+            }`}
+          >
             {num}
           </span>
-          <span className="flex-1 text-charcoal">{parseInline(itemText)}</span>
+          <span className="flex-1">{parseInline(itemText, isMe)}</span>
         </div>
       );
       continue;
@@ -172,9 +209,13 @@ export default function FormattedMessage({ content, className = "" }: FormattedM
       elements.push(
         <div
           key={`bq-${i}`}
-          className="border-l-2 border-brand/50 pl-2.5 py-0.5 my-1.5 italic text-xs text-charcoal-muted bg-brand-tint/40 rounded-r"
+          className={`border-l-2 pl-2.5 py-0.5 my-1.5 italic text-xs rounded-r ${
+            isMe
+              ? "border-white/40 bg-white/10 text-current"
+              : "border-[#18181B]/40 dark:border-[#FAFAFA]/40 bg-[#F4F4F5]/60 dark:bg-[#27272A]/60 text-[#71717A] dark:text-[#A1A1AA]"
+          }`}
         >
-          {parseInline(quoteText)}
+          {parseInline(quoteText, isMe)}
         </div>
       );
       continue;
@@ -182,8 +223,13 @@ export default function FormattedMessage({ content, className = "" }: FormattedM
 
     // 7. Regular paragraph
     elements.push(
-      <p key={`p-${i}`} className="leading-relaxed text-xs my-0.5 font-medium text-charcoal">
-        {parseInline(line)}
+      <p
+        key={`p-${i}`}
+        className={`leading-relaxed text-xs my-0.5 font-medium ${
+          isMe ? "text-current" : "text-[#18181B] dark:text-[#FAFAFA]"
+        }`}
+      >
+        {parseInline(line, isMe)}
       </p>
     );
   }

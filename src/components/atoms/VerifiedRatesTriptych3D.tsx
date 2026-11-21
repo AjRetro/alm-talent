@@ -113,7 +113,14 @@ export function VerifiedRatesTriptych3D({
                   {talentName}
                 </span>
                 <span className="inline-flex items-center gap-0.5 px-1.5 py-0.2 rounded bg-[#18181B] text-white text-[8px] font-heading font-bold">
-                  {rating}
+                  {typeof rating === "string" && rating.includes("★") ? (
+                    <>
+                      <span className="text-[#D4AF37]">★</span>
+                      <span>{rating.replace("★", "").trim()}</span>
+                    </>
+                  ) : (
+                    rating
+                  )}
                 </span>
               </div>
               <span className="text-[10px] font-sans font-medium text-[#71717A] block">

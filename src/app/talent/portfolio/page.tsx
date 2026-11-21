@@ -3,8 +3,8 @@
 import { useState, useEffect, useRef } from "react";
 import { useSession } from "next-auth/react";
 import { motion, Variants, AnimatePresence } from "framer-motion";
-import { 
-  UserCircle, Save, Loader2, CheckCircle2, 
+import {
+  UserCircle, Save, Loader2, CheckCircle2,
   Globe, Music, Camera, Image as ImageIcon, Trash2, Plus, Star
 } from "lucide-react";
 import Image from "next/image";
@@ -18,13 +18,13 @@ import { getMyProfile, updateMyProfile } from "@/actions/talent-portfolio";
 import { formatRateRange, validateRateRange, RATE_NEGOTIATION_DISCLAIMER } from "@/lib/rate-utils";
 
 // --- ANIMATION VARIANTS ---
-const container: Variants = { 
-  hidden: { opacity: 0 }, 
-  show: { opacity: 1, transition: { staggerChildren: 0.1 } } 
+const container: Variants = {
+  hidden: { opacity: 0 },
+  show: { opacity: 1, transition: { staggerChildren: 0.1 } }
 };
-const item: Variants = { 
-  hidden: { opacity: 0, y: 20 }, 
-  show: { opacity: 1, y: 0, transition: { type: "spring" as const, stiffness: 300, damping: 24 } } 
+const item: Variants = {
+  hidden: { opacity: 0, y: 20 },
+  show: { opacity: 1, y: 0, transition: { type: "spring" as const, stiffness: 300, damping: 24 } }
 };
 
 export default function TalentPortfolio() {
@@ -46,14 +46,14 @@ export default function TalentPortfolio() {
   const [formData, setFormData] = useState({
     bio: "",
     category: "Singer",
-    baseRate: "", 
+    baseRate: "",
     minRate: "",
     maxRate: "",
     instagram: "",
     facebook: "",
     tiktok: "",
     twitter: "",
-    portfolio: "" 
+    portfolio: ""
   });
   const [rateError, setRateError] = useState<string | null>(null);
 
@@ -66,19 +66,19 @@ export default function TalentPortfolio() {
       if (res.success && res.data) {
         const minR = res.data.minRate || res.data.baseRate || 0;
         const maxR = res.data.maxRate || (res.data.baseRate ? Math.round((res.data.baseRate * 1.6) / 1000) * 1000 : 0);
-        
+
         // Load text fields
         setFormData({
           bio: res.data.bio || "",
           category: res.data.category || "Singer",
-          baseRate: (res.data.baseRate || minR)?.toString() || "", 
+          baseRate: (res.data.baseRate || minR)?.toString() || "",
           minRate: minR ? minR.toString() : "",
           maxRate: maxR ? maxR.toString() : "",
           instagram: res.data.instagram || "",
           facebook: res.data.facebook || "",
           tiktok: res.data.tiktok || "",
           twitter: res.data.twitter || "",
-          portfolio: res.data.portfolio || "" 
+          portfolio: res.data.portfolio || ""
         });
 
         // Load images
@@ -172,7 +172,7 @@ export default function TalentPortfolio() {
     description: "",
     confirmLabel: "Confirm",
     variant: "danger",
-    onConfirm: () => {},
+    onConfirm: () => { },
   });
 
   const handleConfirmRemoveGalleryImage = (indexToRemove: number) => {
@@ -217,7 +217,7 @@ export default function TalentPortfolio() {
     };
 
     const res = await updateMyProfile(userId, payload);
-    
+
     setIsSaving(false);
     if (res.success) {
       setSaveSuccess(true);
@@ -230,7 +230,7 @@ export default function TalentPortfolio() {
 
   return (
     <motion.div variants={container} initial="hidden" animate="show" className="flex flex-col gap-6 pb-10 relative">
-      
+
       {isLoading && (
         <div className="absolute inset-0 z-50 flex items-center justify-center bg-white/50 dark:bg-[#09090B]/50 backdrop-blur-sm rounded-[2.5rem]">
           <Loader2 className="w-8 h-8 text-[#18181B] dark:text-[#FAFAFA] animate-spin" />
@@ -252,7 +252,7 @@ export default function TalentPortfolio() {
           </div>
         </div>
         <div className="flex items-center gap-3 shrink-0">
-          <button 
+          <button
             onClick={handleSaveProfile}
             disabled={isSaving || isLoading}
             className="bg-[#18181B] text-[#FFFFFF] dark:bg-[#FAFAFA] dark:text-[#18181B] hover:bg-[#27272A] dark:hover:bg-[#E4E4E7] px-6 py-3.5 rounded-xl text-[10px] font-black uppercase tracking-widest hover:scale-[1.02] active:scale-[0.98] transition-all shadow-[0_4px_14px_rgba(24,24,27,0.18)] flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed shrink-0 cursor-pointer"
@@ -264,24 +264,24 @@ export default function TalentPortfolio() {
       </motion.div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        
+
         {/* =========================================
             LEFT COLUMN: IMAGES & BASIC INFO
             ========================================= */}
         <motion.div variants={item} className="lg:col-span-2 flex flex-col gap-6">
-          
+
           {/* PROFILE CARD & BIO */}
           <div className="bg-white/90 dark:bg-[#18181B]/95 backdrop-blur-xl rounded-[2.5rem] border border-[#E4E4E7] dark:border-[#27272A] shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-none p-5 sm:p-8">
             <div className="flex flex-col sm:flex-row gap-8 items-start">
-              
+
               {/* Profile Picture Uploader */}
               <div className="flex flex-col items-center gap-3 shrink-0">
-                <input 
-                  type="file" 
-                  ref={avatarInputRef} 
-                  accept="image/*" 
-                  onChange={handleAvatarFileChange} 
-                  className="hidden" 
+                <input
+                  type="file"
+                  ref={avatarInputRef}
+                  accept="image/*"
+                  onChange={handleAvatarFileChange}
+                  className="hidden"
                 />
                 <button
                   type="button"
@@ -295,7 +295,7 @@ export default function TalentPortfolio() {
                   ) : (
                     <UserCircle className="w-12 h-12 text-[#71717A] dark:text-[#A1A1AA]" />
                   )}
-                  
+
                   {/* Hover/Tap Overlay */}
                   <div className={`absolute inset-0 bg-black/40 transition-opacity flex items-center justify-center backdrop-blur-[2px] ${isUploadingAvatar ? 'opacity-100' : 'opacity-0 sm:group-hover:opacity-100'}`}>
                     {isUploadingAvatar ? (
@@ -315,13 +315,13 @@ export default function TalentPortfolio() {
               <div className="flex-1 w-full space-y-5">
                 <div>
                   <label className="text-[9px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] block mb-1.5 ml-1">Professional Bio</label>
-                  <textarea 
+                  <textarea
                     name="bio"
                     value={formData.bio}
                     onChange={handleInputChange}
-                    rows={4} 
-                    placeholder="Tell clients about your experience, your style, and why they should book you..." 
-                    className="w-full bg-[#FAFAFA] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] rounded-xl py-3.5 px-4 text-sm font-bold text-[#18181B] dark:text-[#FAFAFA] placeholder:text-[#71717A] focus:bg-white dark:focus:bg-[#18181B] focus:border-[#18181B] dark:focus:border-[#FAFAFA] transition-all outline-none shadow-sm resize-none" 
+                    rows={4}
+                    placeholder="Tell clients about your experience, your style, and why they should book you..."
+                    className="w-full bg-[#FAFAFA] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] rounded-xl py-3.5 px-4 text-sm font-bold text-[#18181B] dark:text-[#FAFAFA] placeholder:text-[#71717A] focus:bg-white dark:focus:bg-[#18181B] focus:border-[#18181B] dark:focus:border-[#FAFAFA] transition-all outline-none shadow-sm resize-none"
                   />
                 </div>
                 {/* Negotiable Rate Range */}
@@ -342,13 +342,13 @@ export default function TalentPortfolio() {
                       </label>
                       <div className="relative">
                         <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs font-black text-[#71717A] dark:text-[#A1A1AA]">₱</span>
-                        <input 
-                          type="number" 
+                        <input
+                          type="number"
                           name="minRate"
                           value={formData.minRate}
                           onChange={handleInputChange}
-                          placeholder="e.g. 7000" 
-                          className="w-full bg-[#FAFAFA] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] rounded-xl py-3 pl-8 pr-3 text-sm font-bold text-[#18181B] dark:text-[#FAFAFA] placeholder:text-[#71717A] focus:bg-white dark:focus:bg-[#18181B] focus:border-[#18181B] dark:focus:border-[#FAFAFA] transition-all outline-none shadow-sm" 
+                          placeholder="e.g. 7000"
+                          className="w-full bg-[#FAFAFA] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] rounded-xl py-3 pl-8 pr-3 text-sm font-bold text-[#18181B] dark:text-[#FAFAFA] placeholder:text-[#71717A] focus:bg-white dark:focus:bg-[#18181B] focus:border-[#18181B] dark:focus:border-[#FAFAFA] transition-all outline-none shadow-sm"
                         />
                       </div>
                     </div>
@@ -358,13 +358,13 @@ export default function TalentPortfolio() {
                       </label>
                       <div className="relative">
                         <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs font-black text-[#71717A] dark:text-[#A1A1AA]">₱</span>
-                        <input 
-                          type="number" 
+                        <input
+                          type="number"
                           name="maxRate"
                           value={formData.maxRate}
                           onChange={handleInputChange}
-                          placeholder="e.g. 12000" 
-                          className="w-full bg-[#FAFAFA] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] rounded-xl py-3 pl-8 pr-3 text-sm font-bold text-[#18181B] dark:text-[#FAFAFA] placeholder:text-[#71717A] focus:bg-white dark:focus:bg-[#18181B] focus:border-[#18181B] dark:focus:border-[#FAFAFA] transition-all outline-none shadow-sm" 
+                          placeholder="e.g. 12000"
+                          className="w-full bg-[#FAFAFA] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] rounded-xl py-3 pl-8 pr-3 text-sm font-bold text-[#18181B] dark:text-[#FAFAFA] placeholder:text-[#71717A] focus:bg-white dark:focus:bg-[#18181B] focus:border-[#18181B] dark:focus:border-[#FAFAFA] transition-all outline-none shadow-sm"
                         />
                       </div>
                     </div>
@@ -393,7 +393,7 @@ export default function TalentPortfolio() {
                 </div>
                 <div>
                   <label className="text-[9px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] block mb-1.5 ml-1">Primary Role / Category</label>
-                  <select 
+                  <select
                     name="category"
                     value={formData.category}
                     onChange={handleInputChange as any}
@@ -427,16 +427,16 @@ export default function TalentPortfolio() {
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
               <AnimatePresence>
                 {gallery.map((imgUrl, index) => (
-                  <motion.div 
+                  <motion.div
                     key={index}
                     initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.8 }}
                     className="aspect-[4/5] rounded-2xl overflow-hidden relative group shadow-sm bg-[#F4F4F5] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#27272A]"
                   >
                     <img src={imgUrl} alt={`Gallery ${index}`} className="w-full h-full object-cover" />
-                    
+
                     {/* Delete Button Overlay */}
                     <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-sm">
-                      <button 
+                      <button
                         onClick={() => handleConfirmRemoveGalleryImage(index)}
                         className="bg-[#18181B] text-[#FFFFFF] dark:bg-[#FAFAFA] dark:text-[#18181B] p-3 rounded-full hover:scale-110 active:scale-95 transition-transform shadow-lg z-10 cursor-pointer"
                       >
@@ -449,7 +449,7 @@ export default function TalentPortfolio() {
 
               {/* Upload New Image Button */}
               {gallery.length < 6 && (
-                <motion.div 
+                <motion.div
                   layout
                   onClick={() => !isUploadingGallery && galleryInputRef.current?.click()}
                   className="aspect-[4/5] relative rounded-2xl border-2 border-dashed border-[#E4E4E7] dark:border-[#3F3F46] hover:border-[#18181B] dark:hover:border-[#FAFAFA] bg-[#FAFAFA] dark:bg-[#27272A]/50 hover:bg-[#F4F4F5] dark:hover:bg-[#27272A] flex flex-col items-center justify-center gap-2 transition-all group overflow-hidden cursor-pointer active:scale-98"
@@ -462,7 +462,7 @@ export default function TalentPortfolio() {
                     onChange={handleGalleryFilesChange}
                     className="hidden"
                   />
-                  
+
                   <div className="w-10 h-10 rounded-full bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7] dark:border-[#3F3F46] flex items-center justify-center group-hover:scale-110 transition-transform pointer-events-none relative z-0">
                     {isUploadingGallery ? <Loader2 className="w-5 h-5 animate-spin text-current" /> : <Plus className="w-5 h-5 text-current" />}
                   </div>
@@ -483,50 +483,50 @@ export default function TalentPortfolio() {
             RIGHT COLUMN: SOCIAL LINKS
             ========================================= */}
         <motion.div variants={item} className="bg-white/90 dark:bg-[#18181B]/95 backdrop-blur-xl rounded-[2.5rem] border border-[#E4E4E7] dark:border-[#27272A] shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-none p-5 sm:p-8 h-fit">
-           <h3 className="text-lg font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tight mb-6">Integrations</h3>
-           <div className="space-y-4">
-             
-             <div>
-                <label className="text-[9px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] block mb-1.5 ml-1">Instagram Link</label>
-                <div className="relative">
-                  <InstagramIcon className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#71717A] dark:text-[#A1A1AA]" />
-                  <input type="url" name="instagram" value={formData.instagram} onChange={handleInputChange} placeholder="https://instagram.com/..." className="w-full bg-[#FAFAFA] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] rounded-xl py-3 pl-11 pr-4 text-xs font-bold text-[#18181B] dark:text-[#FAFAFA] placeholder:text-[#71717A] focus:bg-white dark:focus:bg-[#18181B] focus:border-[#18181B] dark:focus:border-[#FAFAFA] transition-all outline-none shadow-sm" />
-                </div>
-             </div>
+          <h3 className="text-lg font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tight mb-6">Integrations</h3>
+          <div className="space-y-4">
 
-             <div>
-                <label className="text-[9px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] block mb-1.5 ml-1">Facebook Link</label>
-                <div className="relative">
-                  <FacebookIcon className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#71717A] dark:text-[#A1A1AA]" />
-                  <input type="url" name="facebook" value={formData.facebook} onChange={handleInputChange} placeholder="https://facebook.com/..." className="w-full bg-[#FAFAFA] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] rounded-xl py-3 pl-11 pr-4 text-xs font-bold text-[#18181B] dark:text-[#FAFAFA] placeholder:text-[#71717A] focus:bg-white dark:focus:bg-[#18181B] focus:border-[#18181B] dark:focus:border-[#FAFAFA] transition-all outline-none shadow-sm" />
-                </div>
-             </div>
+            <div>
+              <label className="text-[9px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] block mb-1.5 ml-1">Instagram Link</label>
+              <div className="relative">
+                <InstagramIcon className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#71717A] dark:text-[#A1A1AA]" />
+                <input type="url" name="instagram" value={formData.instagram} onChange={handleInputChange} placeholder="https://instagram.com/..." className="w-full bg-[#FAFAFA] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] rounded-xl py-3 pl-11 pr-4 text-xs font-bold text-[#18181B] dark:text-[#FAFAFA] placeholder:text-[#71717A] focus:bg-white dark:focus:bg-[#18181B] focus:border-[#18181B] dark:focus:border-[#FAFAFA] transition-all outline-none shadow-sm" />
+              </div>
+            </div>
 
-             <div>
-                <label className="text-[9px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] block mb-1.5 ml-1">TikTok Link</label>
-                <div className="relative">
-                  <Music className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#71717A] dark:text-[#A1A1AA]" />
-                  <input type="url" name="tiktok" value={formData.tiktok} onChange={handleInputChange} placeholder="https://tiktok.com/@..." className="w-full bg-[#FAFAFA] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] rounded-xl py-3 pl-11 pr-4 text-xs font-bold text-[#18181B] dark:text-[#FAFAFA] placeholder:text-[#71717A] focus:bg-white dark:focus:bg-[#18181B] focus:border-[#18181B] dark:focus:border-[#FAFAFA] transition-all outline-none shadow-sm" />
-                </div>
-             </div>
+            <div>
+              <label className="text-[9px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] block mb-1.5 ml-1">Facebook Link</label>
+              <div className="relative">
+                <FacebookIcon className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#71717A] dark:text-[#A1A1AA]" />
+                <input type="url" name="facebook" value={formData.facebook} onChange={handleInputChange} placeholder="https://facebook.com/..." className="w-full bg-[#FAFAFA] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] rounded-xl py-3 pl-11 pr-4 text-xs font-bold text-[#18181B] dark:text-[#FAFAFA] placeholder:text-[#71717A] focus:bg-white dark:focus:bg-[#18181B] focus:border-[#18181B] dark:focus:border-[#FAFAFA] transition-all outline-none shadow-sm" />
+              </div>
+            </div>
 
-             <div>
-                <label className="text-[9px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] block mb-1.5 ml-1">X (Twitter) Link</label>
-                <div className="relative">
-                  <TwitterIcon className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#71717A] dark:text-[#A1A1AA]" />
-                  <input type="url" name="twitter" value={formData.twitter} onChange={handleInputChange} placeholder="https://x.com/..." className="w-full bg-[#FAFAFA] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] rounded-xl py-3 pl-11 pr-4 text-xs font-bold text-[#18181B] dark:text-[#FAFAFA] placeholder:text-[#71717A] focus:bg-white dark:focus:bg-[#18181B] focus:border-[#18181B] dark:focus:border-[#FAFAFA] transition-all outline-none shadow-sm" />
-                </div>
-             </div>
+            <div>
+              <label className="text-[9px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] block mb-1.5 ml-1">TikTok Link</label>
+              <div className="relative">
+                <Music className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#71717A] dark:text-[#A1A1AA]" />
+                <input type="url" name="tiktok" value={formData.tiktok} onChange={handleInputChange} placeholder="https://tiktok.com/@..." className="w-full bg-[#FAFAFA] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] rounded-xl py-3 pl-11 pr-4 text-xs font-bold text-[#18181B] dark:text-[#FAFAFA] placeholder:text-[#71717A] focus:bg-white dark:focus:bg-[#18181B] focus:border-[#18181B] dark:focus:border-[#FAFAFA] transition-all outline-none shadow-sm" />
+              </div>
+            </div>
 
-             <div className="pt-2">
-                <label className="text-[9px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] block mb-1.5 ml-1">Personal Portfolio / Linktree Link</label>
-                <div className="relative">
-                  <Globe className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#71717A] dark:text-[#A1A1AA]" />
-                  <input type="url" name="portfolio" value={formData.portfolio} onChange={handleInputChange} placeholder="https://..." className="w-full bg-[#FAFAFA] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] rounded-xl py-3 pl-11 pr-4 text-xs font-bold text-[#18181B] dark:text-[#FAFAFA] placeholder:text-[#71717A] focus:bg-white dark:focus:bg-[#18181B] focus:border-[#18181B] dark:focus:border-[#FAFAFA] transition-all outline-none shadow-sm" />
-                </div>
-             </div>
+            <div>
+              <label className="text-[9px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] block mb-1.5 ml-1">X (Twitter) Link</label>
+              <div className="relative">
+                <TwitterIcon className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#71717A] dark:text-[#A1A1AA]" />
+                <input type="url" name="twitter" value={formData.twitter} onChange={handleInputChange} placeholder="https://x.com/..." className="w-full bg-[#FAFAFA] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] rounded-xl py-3 pl-11 pr-4 text-xs font-bold text-[#18181B] dark:text-[#FAFAFA] placeholder:text-[#71717A] focus:bg-white dark:focus:bg-[#18181B] focus:border-[#18181B] dark:focus:border-[#FAFAFA] transition-all outline-none shadow-sm" />
+              </div>
+            </div>
 
-           </div>
+            <div className="pt-2">
+              <label className="text-[9px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] block mb-1.5 ml-1">Personal Portfolio / Linktree Link</label>
+              <div className="relative">
+                <Globe className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#71717A] dark:text-[#A1A1AA]" />
+                <input type="url" name="portfolio" value={formData.portfolio} onChange={handleInputChange} placeholder="https://..." className="w-full bg-[#FAFAFA] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] rounded-xl py-3 pl-11 pr-4 text-xs font-bold text-[#18181B] dark:text-[#FAFAFA] placeholder:text-[#71717A] focus:bg-white dark:focus:bg-[#18181B] focus:border-[#18181B] dark:focus:border-[#FAFAFA] transition-all outline-none shadow-sm" />
+              </div>
+            </div>
+
+          </div>
         </motion.div>
       </div>
 
@@ -535,9 +535,9 @@ export default function TalentPortfolio() {
           ========================================= */}
       <motion.div variants={item} className="bg-white/90 dark:bg-[#18181B]/95 backdrop-blur-xl rounded-[2.5rem] border border-[#E4E4E7] dark:border-[#27272A] shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-none p-5 sm:p-8 flex flex-col mt-4">
         <h3 className="text-xl font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tight flex items-center gap-2 mb-6">
-          <Star className="w-5 h-5 text-[#18181B] dark:text-[#FAFAFA] fill-[#18181B] dark:fill-[#FAFAFA]" /> My Reviews
+          <Star className="w-5 h-5 text-[#D4AF37] fill-[#D4AF37]" /> My Reviews
         </h3>
-        
+
         {reviews.length === 0 ? (
           <div className="text-center py-10 bg-[#FAFAFA] dark:bg-[#27272A]/40 rounded-2xl border border-[#E4E4E7] dark:border-[#27272A]">
             <p className="text-sm font-black text-[#71717A] dark:text-[#A1A1AA]">No reviews yet.</p>
@@ -550,7 +550,7 @@ export default function TalentPortfolio() {
                 <div>
                   <div className="flex items-center gap-1 mb-2">
                     {Array.from({ length: 5 }).map((_, i) => (
-                      <Star key={i} className={`w-4 h-4 ${i < review.rating ? 'text-[#18181B] dark:text-[#FAFAFA] fill-[#18181B] dark:fill-[#FAFAFA]' : 'text-[#E4E4E7] dark:text-[#3F3F46] fill-[#E4E4E7] dark:fill-[#3F3F46]'}`} />
+                      <Star key={i} className={`w-4 h-4 ${i < review.rating ? 'text-[#D4AF37] fill-[#D4AF37]' : 'text-[#D4D4D8] dark:text-[#3F3F46] fill-[#D4D4D8] dark:fill-[#3F3F46]'}`} />
                     ))}
                   </div>
                   <p className="text-xs font-medium text-[#18181B] dark:text-[#FAFAFA]/90 italic mb-4">&quot;{review.comment}&quot;</p>

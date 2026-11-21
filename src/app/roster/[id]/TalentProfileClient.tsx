@@ -135,8 +135,8 @@ export default function TalentProfileClient({ initialTalent }: TalentProfileClie
     if (!userId) return;
     setIsSubmittingBooking(true);
     
-    const formattedDescription = `**Event Dates:** ${bookingDateRange.from.toLocaleDateString()} to ${bookingDateRange.to.toLocaleDateString()}
-**Event Times:** ${startTime} to ${endTime}
+    const formattedDescription = `Event Dates: ${bookingDateRange.from.toLocaleDateString()} to ${bookingDateRange.to.toLocaleDateString()}
+Event Times: ${startTime} to ${endTime}
 
 ${description}`;
 
@@ -294,7 +294,7 @@ ${description}`;
                 
                 <div className="flex items-center gap-3 lg:gap-4 flex-wrap">
                   <div className="flex items-center gap-1.5 text-[#F4F4F5] text-xs lg:text-sm font-bold bg-white/10 backdrop-blur-md px-3 lg:px-4 py-2 rounded-xl border border-white/10">
-                    <Star className="w-3.5 h-3.5 text-[#FFFFFF] fill-[#FFFFFF]" /> {talent.rating} Rating
+                    <Star className="w-3.5 h-3.5 text-[#D4AF37] fill-[#D4AF37]" /> {talent.rating} Rating
                   </div>
                   <div className="flex items-center gap-1.5 text-[#F4F4F5] text-xs lg:text-sm font-bold bg-white/10 backdrop-blur-md px-3 lg:px-4 py-2 rounded-xl border border-white/10">
                     <CheckCircle2 className="w-3.5 h-3.5 text-[#FFFFFF]" /> {info.completedEvents || 0} Bookings
@@ -434,7 +434,7 @@ ${description}`;
                   <div className="flex items-center gap-3">
                     <h3 className="text-xl lg:text-2xl font-black tracking-tighter text-[#18181B]">Client Reviews</h3>
                     <div className="flex items-center gap-1 bg-[#F4F4F5] border border-[#E4E4E7] px-2 py-1 rounded-lg">
-                      <Star className="w-3.5 h-3.5 text-[#18181B] fill-[#18181B]" />
+                      <Star className="w-3.5 h-3.5 text-[#D4AF37] fill-[#D4AF37]" />
                       <span className="text-xs font-black text-[#18181B]">{talent.rating}</span>
                     </div>
                   </div>
@@ -463,7 +463,7 @@ ${description}`;
                     <div className="flex items-center gap-2 mb-4">
                       {[1, 2, 3, 4, 5].map((star) => (
                         <button key={star} onClick={() => setReviewRating(star)}>
-                          <Star className={`w-5 h-5 ${reviewRating >= star ? "text-[#18181B] fill-[#18181B]" : "text-[#E4E4E7]"}`} />
+                          <Star className={`w-5 h-5 ${reviewRating >= star ? "text-[#D4AF37] fill-[#D4AF37]" : "text-[#D4D4D8] fill-none"}`} />
                         </button>
                       ))}
                     </div>
@@ -503,7 +503,7 @@ ${description}`;
                           <div className="flex items-center justify-between mb-3 relative z-10">
                             <div className="flex gap-1">
                               {[...Array(review.rating || 5)].map((_, i) => (
-                                <Star key={i} className="w-3.5 h-3.5 text-[#18181B] fill-[#18181B]" />
+                                <Star key={i} className="w-3.5 h-3.5 text-[#D4AF37] fill-[#D4AF37]" />
                               ))}
                             </div>
                           </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
@@ -139,7 +139,7 @@ export function OneClickBookingCard({
       <div className="rounded-3xl p-5 sm:p-6 bg-[#18181B] dark:bg-[#18181B] text-[#FFFFFF] border border-white/15 shadow-xl space-y-4">
         <div className="flex items-center justify-between border-b border-white/10 pb-3">
           <div className="flex items-center gap-2.5">
-            <motion.div 
+            <motion.div
               initial={{ scale: 0.4, opacity: 0 }}
               animate={{ scale: [0.4, 1.25, 1.0], opacity: 1 }}
               transition={{ duration: 0.45, ease: [0.34, 1.56, 0.64, 1] }}
@@ -236,7 +236,7 @@ export function OneClickBookingCard({
               </span>
               <span className="text-[10px] text-[#A1A1AA]">·</span>
               <span className="inline-flex items-center gap-0.5 text-[10px] font-bold text-[#18181B] dark:text-[#FFFFFF]">
-                <Star size={9} className="text-[#18181B] dark:text-[#FFFFFF] fill-current" strokeWidth={1.75} />
+                <Star size={9} className="text-[#D4AF37] fill-[#D4AF37]" strokeWidth={1.75} />
                 {(data.rating || 4.9).toFixed(1)}
               </span>
             </div>
@@ -256,7 +256,17 @@ export function OneClickBookingCard({
       <div className="px-3 py-2 rounded-xl bg-[#F4F4F5] dark:bg-[#27272A] border border-black/5 dark:border-white/5 flex items-center gap-2 text-[11px] font-sans font-medium text-[#18181B] dark:text-[#E4E4E7]">
         <CheckCircle2 size={13} className="text-emerald-500 shrink-0" strokeWidth={1.75} />
         <span className="truncate">
-          {data.highlightBadge || `✓ Best fit for ${data.category} • ★ ${(data.rating || 4.9).toFixed(1)} • Free on ${data.eventDate}`}
+          {(() => {
+            const badgeText = data.highlightBadge || `✓ Best fit for ${data.category} • ★ ${(data.rating || 4.9).toFixed(1)} • Free on ${data.eventDate}`;
+            if (!badgeText.includes("★")) return badgeText;
+            const parts = badgeText.split("★");
+            return parts.map((part, i) => (
+              <React.Fragment key={i}>
+                {part}
+                {i < parts.length - 1 && <span className="text-[#D4AF37]">★</span>}
+              </React.Fragment>
+            ));
+          })()}
         </span>
       </div>
 
@@ -332,11 +342,10 @@ export function OneClickBookingCard({
                     key={timeOption}
                     type="button"
                     onClick={() => setModifiedTime(timeOption)}
-                    className={`px-2.5 py-1 rounded-lg text-[10px] font-bold transition ${
-                      modifiedTime === timeOption
-                        ? "bg-[#18181B] text-white dark:bg-white dark:text-[#18181B]"
-                        : "bg-black/5 dark:bg-white/10 text-[#52525B] dark:text-[#E4E4E7]"
-                    }`}
+                    className={`px-2.5 py-1 rounded-lg text-[10px] font-bold transition ${modifiedTime === timeOption
+                      ? "bg-[#18181B] text-white dark:bg-white dark:text-[#18181B]"
+                      : "bg-black/5 dark:bg-white/10 text-[#52525B] dark:text-[#E4E4E7]"
+                      }`}
                   >
                     {timeOption}
                   </button>

@@ -21,6 +21,7 @@ import {
 } from "@/actions/communications";
 import { uploadSingleImage } from "@/lib/upload-engine";
 import { toast } from "sonner";
+import FormattedMessage from "@/components/atoms/FormattedMessage";
 
 const trustedBrands = [
   "Vogue", "L'Oreal", "Netflix", "Spotify", "SMX", 
@@ -472,7 +473,7 @@ export default function PartnershipPage() {
                                 <div className={`max-w-[75%] rounded-2xl p-4 text-xs font-medium leading-relaxed ${
                                   isMe ? "bg-[#FFFFFF] text-[#18181B] rounded-br-none" : "bg-white/10 text-[#FFFFFF] rounded-bl-none border border-white/10"
                                 }`}>
-                                  {msg.text && <p className="whitespace-pre-wrap">{msg.text}</p>}
+                                  {msg.text && <FormattedMessage content={msg.text} isMe={isMe} />}
                                   {msg.fileUrl && (
                                     <FileAttachment fileUrl={msg.fileUrl} fileName={msg.fileName} isMe={isMe} />
                                   )}

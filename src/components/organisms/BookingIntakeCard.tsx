@@ -433,7 +433,7 @@ export function BookingIntakeCard({
             </div>
             <div className="flex items-center gap-2 mt-0.5">
               <span className="text-[10px] font-bold text-carbon/70 dark:text-white/60 uppercase tracking-wider">
-                {talent.category} • {talent.rating ? `${talent.rating.toFixed(1)}★` : "5.0★"}
+                {talent.category} • {talent.rating ? talent.rating.toFixed(1) : "5.0"}<span className="text-[#D4AF37]">★</span>
               </span>
               {onViewProfile && (
                 <button

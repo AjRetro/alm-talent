@@ -3,7 +3,7 @@ import NextAuth from "next-auth"
 import CredentialsProvider from "next-auth/providers/credentials"
 import { PrismaAdapter } from "@auth/prisma-adapter"
 import prisma from "@/lib/prisma"
-import bcrypt from "bcryptjs"
+import { normalizeEmail, verifyPassword, isBcryptHash, hashPassword } from "@/lib/auth-utils"
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
   adapter: PrismaAdapter(prisma),
@@ -21,7 +21,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       async authorize(credentials) {
         if (!credentials?.email || !credentials?.password) return null
 
-        const cleanEmail = (credentials.email as string).trim().toLowerCase()
+        const cleanEmail = normalizeEmail(credentials.email as string)
 
         // Case-insensitive user lookup to ensure all usernames/emails match reliably
         const user = await prisma.user.findFirst({
@@ -35,8 +35,21 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
 
         if (!user || !user.passwordHash) return null
 
-        const isValid = await bcrypt.compare(credentials.password as string, user.passwordHash)
+        const isValid = await verifyPassword(credentials.password as string, user.passwordHash)
         if (!isValid) return null
+
+        // Auto-heal legacy plaintext password to secure bcrypt hash
+        if (!isBcryptHash(user.passwordHash)) {
+          try {
+            const upgradedHash = await hashPassword(credentials.password as string)
+            await prisma.user.update({
+              where: { id: user.id },
+              data: { passwordHash: upgradedHash },
+            })
+          } catch (e) {
+            console.error("Failed to upgrade legacy password hash:", e)
+          }
+        }
 
         return {
           id: user.id,

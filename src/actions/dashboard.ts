@@ -3,7 +3,7 @@
 import { auth } from "@/lib/auth";
 import prisma from "@/lib/prisma";
 import { revalidatePath } from "next/cache";
-import bcrypt from "bcryptjs";
+import { verifyPassword, hashPassword } from "@/lib/auth-utils";
 
 // Fetch the current user's profile and their bookings
 export async function getUserProfile() {
@@ -130,12 +130,12 @@ export async function changePassword(currentPass: string, newPass: string) {
       return { error: "User not found or uses OAuth" };
     }
 
-    const isValid = await bcrypt.compare(currentPass, user.passwordHash);
+    const isValid = await verifyPassword(currentPass, user.passwordHash);
     if (!isValid) {
       return { error: "Current password is incorrect" };
     }
 
-    const newHash = await bcrypt.hash(newPass, 10);
+    const newHash = await hashPassword(newPass);
 
     await prisma.user.update({
       where: { email: session.user.email },

@@ -15,6 +15,7 @@ import Navbar from "@/components/organisms/Navbar";
 import { getPartnerPortal, sendPartnerMessage } from "@/actions/communications";
 import { uploadSingleImage } from "@/lib/upload-engine";
 import { toast } from "sonner";
+import FormattedMessage from "@/components/atoms/FormattedMessage";
 
 const STATUS_CONFIG: Record<string, { label: string; color: string; bg: string; icon: any }> = {
   SUBMITTED:    { label: "Submitted",    color: "text-charcoal", bg: "bg-[#F4F4F5] border-border",  icon: Clock },
@@ -286,7 +287,7 @@ export default function PartnerPortalPage() {
                         )}
                         <div className={`max-w-[70%] px-4 py-3 rounded-2xl text-sm font-medium leading-relaxed ${isMe ? "bg-white text-midnight rounded-br-sm" : "bg-white/10 text-white rounded-bl-sm"}`}>
                           {!isMe && <p className="text-[9px] font-black text-[#FFFFFF] mb-1 uppercase tracking-widest">{msg.sender?.name || "ALM Team"}</p>}
-                          {msg.text && <p>{msg.text}</p>}
+                          {msg.text && <FormattedMessage content={msg.text} isMe={isMe} />}
                           {msg.fileUrl && <FileAttachment fileUrl={msg.fileUrl} fileName={msg.fileName} isMe={isMe} />}
                           <p className={`text-[9px] mt-1.5 ${isMe ? "text-midnight/40" : "text-white/30"}`}>
                             {new Date(msg.createdAt).toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" })}

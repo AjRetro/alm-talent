@@ -46,7 +46,7 @@ export async function proxy(req: NextRequest) {
     // 2. If a logged-in user visits the auth page, redirect them to their respective portal or roster
     if (isAuthRoute) {
       if (isLoggedIn) {
-        if (role && ["FINANCE_ADMIN", "COMMS_ADMIN", "CEO"].includes(role)) {
+        if (role && ["FINANCE_ADMIN", "COMMS_ADMIN", "CEO", "ADMIN"].includes(role)) {
           return NextResponse.redirect(new URL("/admin/dashboard", nextUrl));
         }
         if (role === "TALENT") {
@@ -75,7 +75,7 @@ export async function proxy(req: NextRequest) {
     if (isLoggedIn) {
       if (
         isAdminRoute &&
-        (!role || !["FINANCE_ADMIN", "COMMS_ADMIN", "CEO"].includes(role))
+        (!role || !["FINANCE_ADMIN", "COMMS_ADMIN", "CEO", "ADMIN"].includes(role))
       ) {
         return NextResponse.redirect(new URL("/roster", nextUrl));
       }
@@ -83,7 +83,7 @@ export async function proxy(req: NextRequest) {
         return NextResponse.redirect(new URL("/roster", nextUrl));
       }
       if (isClientRoute) {
-        if (role && ["FINANCE_ADMIN", "COMMS_ADMIN", "CEO"].includes(role)) {
+        if (role && ["FINANCE_ADMIN", "COMMS_ADMIN", "CEO", "ADMIN"].includes(role)) {
           return NextResponse.redirect(new URL("/admin/dashboard", nextUrl));
         }
         if (role === "TALENT") {

@@ -340,7 +340,7 @@ export default function HowItWorksSection() {
                               Marcus Reyes
                             </span>
                             <span className="text-[10px] font-sans font-medium text-[#71717A]">
-                              Host / Emcee • ★ 4.9 (34 events)
+                              Host / Emcee • <span className="text-[#D4AF37]">★</span> 4.9 (34 events)
                             </span>
                           </div>
                         </div>

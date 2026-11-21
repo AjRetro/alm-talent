@@ -148,8 +148,8 @@ export async function executeChatBooking(data: {
     const endTime = data.endTime || "22:00";
 
     // Format description to mirror Manual Booking Modal 100%
-    const formattedDescription = `**Event Dates:** ${displayRange}
-**Event Times:** ${startTime} to ${endTime}
+    const formattedDescription = `Event Dates: ${displayRange}
+Event Times: ${startTime} to ${endTime}
 
 ${data.description?.trim() || "No additional special requests provided."}`;
 
