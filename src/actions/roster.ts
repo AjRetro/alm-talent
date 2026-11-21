@@ -2,7 +2,8 @@
 
 import prisma from "@/lib/prisma";
 import { redisGet, redisSet, redisDel, REDIS_KEYS, REDIS_TTL } from "@/lib/redis";
-import { formatRateRange } from "@/lib/rate-utils";
+import { formatRateRange, cleanRateNumber } from "@/lib/rate-utils";
+import { placeholderData } from "@/lib/dummy-data";
 
 const COLOR_PALETTES = [
   { color: "from-slate-100 via-white to-slate-200", text: "text-brand", border: "border-[#E4E4E7]" },
@@ -58,18 +59,22 @@ export async function getRoster() {
           status: b.status
         }));
 
-      const minR = p?.minRate || p?.baseRate || 0;
-      const maxR = p?.maxRate || (p?.baseRate ? Math.round((p.baseRate * 1.6) / 1000) * 1000 : 0);
+      const minR = cleanRateNumber(p?.minRate || p?.baseRate);
+      const maxR = cleanRateNumber(p?.maxRate || (p?.baseRate ? Math.round((p.baseRate * 1.6) / 1000) * 1000 : 0));
+      const baseR = cleanRateNumber(p?.baseRate || minR);
 
       return {
         id: t.id,
+        userId: t.id,
+        talentProfileId: p?.id || "",
         name: t.name || "Unknown Talent",
         category: p?.category || "Other",
         score: starPower, 
         rating: p?.rating ?? 5.0,
-        rate: formatRateRange(minR, maxR, p?.baseRate),
+        rate: formatRateRange(minR, maxR, baseR),
         minRate: minR,
         maxRate: maxR,
+        baseRate: baseR,
         isNegotiable: true,
         image: t.image || "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80",
         initials: (t.name || "U").substring(0, 2).toUpperCase(),
@@ -323,68 +328,374 @@ export type TalentDetailResponse =
   | { success: true; data: TalentDetailData }
   | { success: false; error: string };
 
+export type FullTalentProfile = {
+  id: string;
+  talentProfileId: string;
+  userId: string;
+  name: string;
+  category: string;
+  score: number;
+  rating: number;
+  rate: string;
+  minRate: number;
+  maxRate: number;
+  baseRate: number;
+  isNegotiable: boolean;
+  image: string;
+  initials: string;
+  bookedDates: { date: string; eventName: string; status: string }[];
+  info: TalentDetailData;
+  recommendedTalents: {
+    id: string;
+    name: string;
+    category: string;
+    rating: number;
+    rate: string;
+    minRate: number;
+    maxRate: number;
+    image: string;
+    initials: string;
+  }[];
+};
+
+export async function getTalentById(idOrSlug: string): Promise<{ success: boolean; data: FullTalentProfile | null }> {
+  try {
+    const q = (idOrSlug || "").trim();
+    if (!q) return { success: false, data: null };
+
+    // 1. Read-Through Redis Cache (< 8ms)
+    const cacheKey = `alm:talent:full:${q}`;
+    const cached = await redisGet<{ success: boolean; data: FullTalentProfile }>(cacheKey);
+    if (cached && cached.success && cached.data) {
+      return cached;
+    }
+
+    // 2. Query Postgres safely (handling UUID errors and flexible id/profileId/name matching)
+    let user: any = null;
+    try {
+      user = await prisma.user.findFirst({
+        where: {
+          OR: [
+            { id: q },
+            { talentProfile: { id: q } },
+            { name: { equals: q, mode: "insensitive" } },
+          ],
+          role: "TALENT",
+        },
+        include: {
+          talentProfile: {
+            include: {
+              images: true,
+              leaderboardEntry: true,
+              reviews: {
+                include: { author: true },
+                orderBy: { createdAt: "desc" },
+              },
+              bookings: {
+                include: { event: true },
+              },
+            },
+          },
+        },
+      });
+    } catch (dbErr) {
+      console.warn("[getTalentById] Safe DB lookup catch:", dbErr);
+    }
+
+    if (user && user.talentProfile) {
+      const p = user.talentProfile;
+      const minR = cleanRateNumber(p.minRate || p.baseRate);
+      const maxR = cleanRateNumber(p.maxRate || (p.baseRate ? Math.round((p.baseRate * 1.6) / 1000) * 1000 : 0));
+      const baseR = cleanRateNumber(p.baseRate || minR);
+      const rating = Number(p.rating) || 5.0;
+      const score = p.leaderboardEntry?.score
+        ? Math.round(Number(p.leaderboardEntry.score))
+        : Math.round(rating * 1800);
+
+      const completedBookings = (p.bookings || []).filter((b: any) => b.status === "COMPLETED").length;
+
+      const bookedDates = (p.bookings || [])
+        .filter((b: any) => b.status !== "CANCELLED" && b.status !== "REJECTED")
+        .map((b: any) => ({
+          date: (b.event?.date ? new Date(b.event.date) : (b.date ? new Date(b.date) : new Date())).toISOString(),
+          eventName: b.event?.name || b.details || "Booked Event",
+          status: b.status || "CONFIRMED",
+        }));
+
+      // Recommended talents in same category
+      let recommendedTalents: any[] = [];
+      try {
+        const others = await prisma.user.findMany({
+          where: {
+            role: "TALENT",
+            isVerified: true,
+            id: { not: user.id },
+            talentProfile: { category: p.category },
+          },
+          include: { talentProfile: true },
+          take: 2,
+        });
+
+        recommendedTalents = others.map((o) => {
+          const op = o.talentProfile;
+          const oMin = cleanRateNumber(op?.minRate || op?.baseRate);
+          const oMax = cleanRateNumber(op?.maxRate || (op?.baseRate ? Math.round((op.baseRate * 1.6) / 1000) * 1000 : 0));
+          return {
+            id: o.id,
+            name: o.name || "Talent",
+            category: op?.category || "Other",
+            rating: Number(op?.rating) || 5.0,
+            rate: formatRateRange(oMin, oMax, op?.baseRate),
+            minRate: oMin,
+            maxRate: oMax,
+            image: o.image || "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80",
+            initials: (o.name || "U").substring(0, 2).toUpperCase(),
+          };
+        });
+      } catch {
+        recommendedTalents = [];
+      }
+
+      const fullProfile: FullTalentProfile = {
+        id: user.id,
+        talentProfileId: p.id,
+        userId: user.id,
+        name: user.name || "Unknown Talent",
+        category: p.category || "Talent",
+        score,
+        rating,
+        rate: formatRateRange(minR, maxR, baseR),
+        minRate: minR,
+        maxRate: maxR,
+        baseRate: baseR,
+        isNegotiable: true,
+        image: user.image || (p.images && p.images[0]?.url) || "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80",
+        initials: (user.name || "U").substring(0, 2).toUpperCase(),
+        bookedDates,
+        info: {
+          bio: p.bio || `${user.name} is a premier talent in the ALM Agency network. Known for exceptional professionalism and a commanding presence, they have elevated high-profile campaigns and exclusive events across the region. With a track record of ${rating} stars, they bring unparalleled energy to every project.`,
+          completedEvents: completedBookings,
+          talentId: p.id,
+          socials: {
+            email: user.email || null,
+            instagram: p.instagram || null,
+            tiktok: p.tiktok || null,
+            twitter: p.twitter || null,
+            facebook: p.facebook || null,
+            portfolio: p.portfolio || null,
+          },
+          gallery: (p.images || []).map((img: any) => ({
+            url: img.url,
+            width: 800,
+            height: 1000,
+          })),
+          reviews: (p.reviews || []).map((r: any) => ({
+            id: r.id,
+            author: r.author?.name || "Anonymous",
+            role: r.author?.organization || "Client",
+            rating: Number(r.rating) || 5,
+            date: r.createdAt ? new Date(r.createdAt).toLocaleDateString('en-US', { month: 'long', year: 'numeric' }) : "Recently",
+            helpful: 0,
+            text: r.text || "",
+          })),
+        },
+        recommendedTalents,
+      };
+
+      const response = { success: true, data: fullProfile };
+      await redisSet(cacheKey, response, REDIS_TTL.TALENT_DETAIL);
+      return response;
+    }
+
+    // 3. Fallback to placeholder data for mock IDs (p1, p2, f1, etc.)
+    const mock = placeholderData.find(
+      (m) =>
+        m.id.toLowerCase() === q.toLowerCase() ||
+        m.name.toLowerCase() === q.toLowerCase() ||
+        q.toLowerCase().includes(m.id.toLowerCase())
+    );
+
+    if (mock) {
+      const minR = cleanRateNumber(mock.minRate);
+      const maxR = cleanRateNumber(mock.maxRate);
+      const baseR = minR;
+
+      const fullMock: FullTalentProfile = {
+        id: mock.id,
+        talentProfileId: `tp-${mock.id}`,
+        userId: mock.id,
+        name: mock.name,
+        category: mock.category,
+        score: mock.score,
+        rating: mock.rating,
+        rate: formatRateRange(minR, maxR, baseR),
+        minRate: minR,
+        maxRate: maxR,
+        baseRate: baseR,
+        isNegotiable: true,
+        image: mock.image,
+        initials: mock.initials,
+        bookedDates: [],
+        info: {
+          bio: `${mock.name} is a premier talent in the ALM Agency network. Known for exceptional professionalism and commanding presence across high-fashion runways and celebrity events.`,
+          completedEvents: 12,
+          talentId: `tp-${mock.id}`,
+          socials: {
+            email: "booking@almtalent.com",
+            instagram: `@${mock.name.toLowerCase().replace(/\s+/g, "")}`,
+            tiktok: `@${mock.name.toLowerCase().replace(/\s+/g, "")}`,
+            twitter: null,
+            facebook: null,
+            portfolio: null,
+          },
+          gallery: [
+            { url: mock.image, width: 800, height: 1000 },
+            { url: "https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=800&q=80", width: 800, height: 1000 },
+          ],
+          reviews: [
+            {
+              id: "rev-mock-1",
+              author: "Vogue Philippines",
+              role: "Editorial Director",
+              rating: 5,
+              date: "March 2026",
+              helpful: 4,
+              text: "Exceeded all expectations on set. Punctual, magnetic, and completely elevated the production.",
+            },
+          ],
+        },
+        recommendedTalents: placeholderData.filter((p) => p.id !== mock.id).slice(0, 2),
+      };
+
+      return { success: true, data: fullMock };
+    }
+
+    return { success: false, data: null };
+  } catch (error) {
+    console.error("[getTalentById] Critical catch error:", error);
+    return { success: false, data: null };
+  }
+}
+
 export async function getTalentDetail(userId: string): Promise<TalentDetailResponse> {
   try {
+    const q = (userId || "").trim();
+    if (!q) return { success: false, error: "Invalid talent ID" };
+
     // 1. Read-Through Redis Cache (< 8ms)
-    const cacheKey = REDIS_KEYS.TALENT_DETAIL(userId);
+    const cacheKey = REDIS_KEYS.TALENT_DETAIL(q);
     const cached = await redisGet<TalentDetailResponse>(cacheKey);
     if (cached && cached.success === true) {
       return cached;
     }
 
-    const user = await prisma.user.findUnique({
-      where: { id: userId, role: "TALENT" },
-      include: {
-        talentProfile: {
-          include: {
-            images: true,
-            reviews: {
-              include: { author: true },
-              orderBy: { createdAt: "desc" }
-            }
-          }
-        }
-      }
-    });
+    // 2. Safe DB lookup matching either user.id or talentProfile.id
+    let user: any = null;
+    try {
+      user = await prisma.user.findFirst({
+        where: {
+          OR: [
+            { id: q },
+            { talentProfile: { id: q } },
+            { name: { equals: q, mode: "insensitive" } },
+          ],
+          role: "TALENT",
+        },
+        include: {
+          talentProfile: {
+            include: {
+              images: true,
+              reviews: {
+                include: { author: true },
+                orderBy: { createdAt: "desc" },
+              },
+            },
+          },
+        },
+      });
+    } catch (dbErr) {
+      console.warn("[getTalentDetail] DB lookup warning:", dbErr);
+    }
 
-    if (!user || !user.talentProfile) return { success: false, error: "Not found" };
+    if (!user || !user.talentProfile) {
+      // Fallback check against placeholder data
+      const mock = placeholderData.find(
+        (m) => m.id.toLowerCase() === q.toLowerCase() || m.name.toLowerCase() === q.toLowerCase()
+      );
+      if (mock) {
+        return {
+          success: true,
+          data: {
+            bio: `${mock.name} is a premier talent in the ALM Agency network. Known for exceptional professionalism and commanding presence.`,
+            completedEvents: 12,
+            talentId: `tp-${mock.id}`,
+            socials: {
+              email: "booking@almtalent.com",
+              instagram: `@${mock.name.toLowerCase().replace(/\s+/g, "")}`,
+              tiktok: null,
+              twitter: null,
+              facebook: null,
+              portfolio: null,
+            },
+            gallery: [{ url: mock.image, width: 800, height: 1000 }],
+            reviews: [
+              {
+                id: "rev-mock-1",
+                author: "Verified Client",
+                role: "Event Director",
+                rating: 5,
+                date: "March 2026",
+                helpful: 2,
+                text: "Fantastic experience working with this artist. Highly professional.",
+              },
+            ],
+          },
+        };
+      }
+      return { success: false, error: "Not found" };
+    }
 
     const p = user.talentProfile;
     
     // Count completed bookings for this talent
-    const completedBookings = await prisma.booking.count({
-      where: { talentId: p.id, status: "COMPLETED" }
-    });
+    let completedBookings = 0;
+    try {
+      completedBookings = await prisma.booking.count({
+        where: { talentId: p.id, status: "COMPLETED" },
+      });
+    } catch {
+      completedBookings = 0;
+    }
 
     const response: TalentDetailResponse = {
       success: true,
       data: {
-        bio: p.bio || `${user.name} is a premier talent in the ALM Agency network. Known for exceptional professionalism and a commanding presence, they have elevated high-profile campaigns and exclusive events across the region. With a track record of ${p.rating ?? 0} stars over dozens of bookings, they bring unparalleled energy to every project.`,
+        bio: p.bio || `${user.name} is a premier talent in the ALM Agency network. Known for exceptional professionalism and a commanding presence, they have elevated high-profile campaigns and exclusive events across the region. With a track record of ${Number(p.rating) || 5.0} stars over dozens of bookings, they bring unparalleled energy to every project.`,
         completedEvents: completedBookings,
         talentId: p.id,
         socials: {
-          email: user.email,
+          email: user.email || null,
           instagram: p.instagram || null,
           tiktok: p.tiktok || null,
           twitter: p.twitter || null,
           facebook: p.facebook || null,
           portfolio: p.portfolio || null,
         },
-        gallery: p.images.map(img => ({
+        gallery: (p.images || []).map((img: any) => ({
           url: img.url,
           width: 800,
-          height: 1000
+          height: 1000,
         })),
-        reviews: p.reviews.map(r => ({
+        reviews: (p.reviews || []).map((r: any) => ({
           id: r.id,
           author: r.author?.name || "Anonymous",
           role: r.author?.organization || "Client",
-          rating: r.rating,
-          date: r.createdAt.toLocaleDateString('en-US', { month: 'long', year: 'numeric' }),
+          rating: Number(r.rating) || 5,
+          date: r.createdAt ? new Date(r.createdAt).toLocaleDateString('en-US', { month: 'long', year: 'numeric' }) : "Recently",
           helpful: 0,
-          text: r.text
-        }))
-      }
+          text: r.text || "",
+        })),
+      },
     };
 
     // 2. Populate Redis with 30-minute TTL
@@ -392,7 +703,7 @@ export async function getTalentDetail(userId: string): Promise<TalentDetailRespo
 
     return response;
   } catch (error) {
-    console.error(error);
+    console.error("[getTalentDetail] Error:", error);
     return { success: false, error: "Failed to load talent details" };
   }
 }
