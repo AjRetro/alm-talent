@@ -8,13 +8,18 @@ import { motion, AnimatePresence, Variants } from "framer-motion";
 import { 
   MessageSquare, Search, Send, CheckCircle2, 
   XCircle, Clock, ShieldAlert, User, Sparkles, 
-  Loader2, Inbox, ShieldCheck, FileIcon, ExternalLink, ChevronLeft, Download
+  Loader2, Inbox, ShieldCheck, FileIcon, ExternalLink, ChevronLeft, Download,
+  FileSignature
 } from "lucide-react";
 import { uploadSingleImage } from "@/lib/upload-engine";
 import { toast } from "sonner";
 import { exportToCSV } from "@/lib/export-utils";
 import { ConfirmActionModal } from "@/components/molecules/ConfirmActionModal";
 import FormattedMessage, { stripAsterisks } from "@/components/atoms/FormattedMessage";
+import { IssueMOAModal } from "@/components/organisms/IssueMOAModal";
+import { MOADocumentModal } from "@/components/organisms/MOADocumentModal";
+import { MOAChatCard } from "@/components/molecules/MOAChatCard";
+import { isMOAMessage, parseMOAMessage, MOAPayload } from "@/lib/moa-utils";
 
 // --- SERVER ACTIONS ---
 import { 
@@ -75,6 +80,12 @@ export default function TalentDirectMessages() {
     onConfirm: () => {},
   });
 
+  // --- MOA MODAL & VIEW STATES ---
+  const [isIssueMOAModalOpen, setIsIssueMOAModalOpen] = useState(false);
+  const [isMOADocModalOpen, setIsMOADocModalOpen] = useState(false);
+  const [activeMOADoc, setActiveMOADoc] = useState<MOAPayload | null>(null);
+  const [activeMOAMessageId, setActiveMOAMessageId] = useState<string | null>(null);
+
   // --- DATA FETCHING ---
   const loadRooms = async (background = false) => {
     if (!userId) return;
@@ -108,6 +119,27 @@ export default function TalentDirectMessages() {
   const selectedRoom = useMemo(() => {
     return (rooms || []).find((r) => r.id === selectedRoomId) || null;
   }, [rooms, selectedRoomId]);
+
+  // Detect latest MOA in selected room and determine smart button state
+  const activeMOAMessage = useMemo(() => {
+    if (!selectedRoom?.messages) return null;
+    for (let i = selectedRoom.messages.length - 1; i >= 0; i--) {
+      const m = selectedRoom.messages[i];
+      if (isMOAMessage(m.text)) {
+        const payload = parseMOAMessage(m.text);
+        if (payload) {
+          return { messageId: m.id, payload };
+        }
+      }
+    }
+    return null;
+  }, [selectedRoom]);
+
+  const moaButtonState = useMemo<"unissued" | "sent" | "signed">(() => {
+    if (!activeMOAMessage) return "unissued";
+    if (activeMOAMessage.payload.status === "SIGNED") return "signed";
+    return "sent";
+  }, [activeMOAMessage]);
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -501,6 +533,26 @@ export default function TalentDirectMessages() {
                   .filter((msg: any) => msg.text !== "__SYSTEM_CHAT_ACCEPTED__")
                   .map((msg: any) => {
                   const isMe = msg.senderId === userId;
+                  const isMOA = isMOAMessage(msg.text);
+
+                  if (isMOA) {
+                    const moaPayload = parseMOAMessage(msg.text);
+                    if (moaPayload) {
+                      return (
+                        <div key={msg.id} className="w-full flex justify-center py-2">
+                          <MOAChatCard
+                            moa={moaPayload}
+                            isClientView={false}
+                            onOpenDocument={() => {
+                              setActiveMOADoc(moaPayload);
+                              setActiveMOAMessageId(msg.id);
+                              setIsMOADocModalOpen(true);
+                            }}
+                          />
+                        </div>
+                      );
+                    }
+                  }
 
                   return (
                     <div
@@ -585,9 +637,9 @@ export default function TalentDirectMessages() {
               {/* Bottom Bar: Either the ACCEPTANCE GATE or the MESSAGE INPUT */}
               {selectedRoom.isAccepted ? (
                 <div
-                  className="p-4 bg-white dark:bg-[#18181B] border-t border-[#E4E4E7] dark:border-[#27272A] flex items-center gap-3 shrink-0"
+                  className="p-4 bg-white dark:bg-[#18181B] border-t border-[#E4E4E7] dark:border-[#27272A] flex items-center gap-2.5 sm:gap-3 shrink-0"
                 >
-                  <div className="shrink-0">
+                  <div className="shrink-0 flex items-center gap-2">
                     <input
                       type="file"
                       ref={fileInputRef}
@@ -607,6 +659,43 @@ export default function TalentDirectMessages() {
                       ) : (
                         <FileIcon className="w-5 h-5 text-[#18181B] dark:text-[#FAFAFA]" />
                       )}
+                    </button>
+
+                    {/* Issue MOA Button - Placed directly next to Upload Button (Talent Side Only) */}
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (moaButtonState === "signed") {
+                          setActiveMOADoc(activeMOAMessage!.payload);
+                          setActiveMOAMessageId(activeMOAMessage!.messageId);
+                          setIsMOADocModalOpen(true);
+                        } else {
+                          setIsIssueMOAModalOpen(true);
+                        }
+                      }}
+                      title={
+                        moaButtonState === "signed"
+                          ? "MOA Signed & Executed (Click to View Contract)"
+                          : moaButtonState === "sent"
+                          ? "MOA Sent (Click to Review or Revise)"
+                          : "Issue Memorandum of Agreement to Client"
+                      }
+                      className={`h-[52px] px-3 sm:px-4 rounded-xl border text-[11px] font-black uppercase tracking-wider transition-all flex items-center gap-2 shadow-sm cursor-pointer select-none shrink-0 ${
+                        moaButtonState === "signed"
+                          ? "bg-[#18181B] text-[#FFFFFF] dark:bg-[#FAFAFA] dark:text-[#18181B] border-[#18181B] dark:border-[#FAFAFA]"
+                          : moaButtonState === "sent"
+                          ? "bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border-[#18181B] dark:border-[#FAFAFA] ring-1 ring-[#18181B]/20 dark:ring-white/20"
+                          : "bg-[#F4F4F5] dark:bg-[#27272A] hover:bg-[#E4E4E7] dark:hover:bg-[#3F3F46] text-[#18181B] dark:text-[#FAFAFA] border-[#E4E4E7] dark:border-[#3F3F46]"
+                      }`}
+                    >
+                      <FileSignature className="w-4 h-4 shrink-0 text-current" strokeWidth={1.75} />
+                      <span className="hidden sm:inline">
+                        {moaButtonState === "signed"
+                          ? "MOA Signed"
+                          : moaButtonState === "sent"
+                          ? "MOA Sent"
+                          : "Issue MOA"}
+                      </span>
                     </button>
                   </div>
                   <form onSubmit={handleSendMessage} className="flex-1 flex items-center gap-3">
@@ -694,6 +783,39 @@ export default function TalentDirectMessages() {
         confirmLabel={confirmModal.confirmLabel}
         variant={confirmModal.variant}
         isLoading={isProcessingRequest}
+      />
+
+      {/* Issue / Revise MOA Modal (Talent Side Only) */}
+      {selectedRoom && (
+        <IssueMOAModal
+          isOpen={isIssueMOAModalOpen}
+          onClose={() => setIsIssueMOAModalOpen(false)}
+          roomId={selectedRoom.id}
+          talentUserId={userId}
+          talentName={(session?.user as any)?.name || "Talent Partner"}
+          talentCategory={selectedRoom.talentProfile?.category || "Professional Artist"}
+          talentMinRate={selectedRoom.talentProfile?.minRate || 7000}
+          talentMaxRate={selectedRoom.talentProfile?.maxRate || 15000}
+          clientUser={selectedRoom.client}
+          linkedBooking={selectedRoom.pendingBookings?.[0] || null}
+          existingMOA={moaButtonState === "sent" ? activeMOAMessage?.payload : null}
+          existingMessageId={moaButtonState === "sent" ? activeMOAMessage?.messageId : null}
+          onSuccess={async (newMOA) => {
+            await loadRooms(true);
+            setActiveMOADoc(newMOA);
+          }}
+        />
+      )}
+
+      {/* View MOA Document Modal (Talent View) */}
+      <MOADocumentModal
+        isOpen={isMOADocModalOpen}
+        onClose={() => setIsMOADocModalOpen(false)}
+        moa={activeMOADoc}
+        messageId={activeMOAMessageId || undefined}
+        isClientView={false}
+        currentUserId={userId}
+        currentUserName={(session?.user as any)?.name || "Talent"}
       />
     </motion.div>
   );

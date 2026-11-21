@@ -9,7 +9,14 @@ export async function getTalentChatRooms(userId: string) {
   try {
     await getOrCreateTalent(userId);
     const talent = await prisma.talent.findUnique({
-      where: { userId }
+      where: { userId },
+      select: {
+        id: true,
+        category: true,
+        minRate: true,
+        maxRate: true,
+        baseRate: true,
+      },
     });
 
     if (!talent) return { success: false, error: "Talent profile not found." };
@@ -42,7 +49,14 @@ export async function getTalentChatRooms(userId: string) {
       return {
         ...room,
         isAccepted: hasTalentReplied,
-        pendingBookings: roomBookings
+        pendingBookings: roomBookings,
+        talentProfile: {
+          id: talent.id,
+          category: talent.category,
+          minRate: talent.minRate,
+          maxRate: talent.maxRate,
+          baseRate: talent.baseRate,
+        },
       };
     });
 
@@ -69,8 +83,10 @@ export async function acceptChatRequest(roomId: string, talentUserId: string) {
       })
     ]);
 
-    revalidatePath("/talent/messages");
-    revalidatePath("/admin/communications");
+    try {
+      revalidatePath("/talent/messages");
+      revalidatePath("/admin/communications");
+    } catch {}
     return { success: true };
   } catch (error) {
     console.error("Error accepting chat request:", error);
@@ -89,8 +105,10 @@ export async function declineChatRequest(roomId: string) {
       })
     ]);
 
-    revalidatePath("/talent/messages");
-    revalidatePath("/admin/communications");
+    try {
+      revalidatePath("/talent/messages");
+      revalidatePath("/admin/communications");
+    } catch {}
     return { success: true };
   } catch (error) {
     console.error("Error declining chat request:", error);
@@ -138,6 +156,10 @@ export async function acceptBooking(bookingId: string) {
       });
     }
 
+    try {
+      revalidatePath("/talent/messages");
+      revalidatePath("/talent/calendar");
+    } catch {}
     return { success: true, booking };
   } catch (error) {
     console.error("Error accepting booking:", error);
@@ -167,9 +189,13 @@ export async function declineBooking(bookingId: string) {
       });
     }
 
+    try {
+      revalidatePath("/talent/messages");
+      revalidatePath("/talent/calendar");
+    } catch {}
     return { success: true };
   } catch (error) {
     console.error("Error declining booking:", error);
     return { success: false, error: "Failed to decline booking." };
   }
-}
+}
