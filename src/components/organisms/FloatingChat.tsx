@@ -42,7 +42,6 @@ import { ConversationSlotMemory, INITIAL_SLOT_MEMORY } from "@/lib/ai/slot-engin
 import { TalentProfileModal } from "./TalentProfileModal";
 import { BookingStepProgress } from "@/components/molecules/BookingStepProgress";
 import { AiMessageSkeletonLoader, RoomsListSkeletonLoader } from "@/components/molecules/ChatSkeletonLoaders";
-import { parseBookingEntities } from "@/lib/ai/entity-parser";
 import { formatRateRange } from "@/lib/rate-utils";
 import { MOAChatCard } from "@/components/molecules/MOAChatCard";
 import { MOADocumentModal } from "@/components/organisms/MOADocumentModal";
@@ -247,6 +246,14 @@ export default function FloatingChat() {
   const [showAuthGateForDraft, setShowAuthGateForDraft] = useState<BookingDraft | null>(null);
   const [inspectingTalentId, setInspectingTalentId] = useState<string | null>(null);
   const [slotMemory, setSlotMemory] = useState<ConversationSlotMemory>(INITIAL_SLOT_MEMORY);
+  const [activeDraft, setActiveDraft] = useState<{
+    selectedTalentId: string | null;
+    eventType: string | null;
+    date: string | null;
+    displayDate: string | null;
+    callTime: string | null;
+    venue: string | null;
+  }>({ selectedTalentId: null, eventType: null, date: null, displayDate: null, callTime: null, venue: null });
   const [showClearConfirm, setShowClearConfirm] = useState(false);
   const [inputShake, setInputShake] = useState(false);
 
@@ -383,6 +390,7 @@ export default function FloatingChat() {
     animatedIdsRef.current.clear();
     animatedIdsRef.current.add(freshDefault.id);
     setSlotMemory(INITIAL_SLOT_MEMORY);
+    setActiveDraft({ selectedTalentId: null, eventType: null, date: null, displayDate: null, callTime: null, venue: null });
     try {
       localStorage.removeItem("alm_chat_history");
       localStorage.removeItem("alm_slot_memory");
@@ -604,56 +612,6 @@ export default function FloatingChat() {
       });
     }
 
-    // Conversational Talk-to-Book interceptor (e.g. "Book Marcus Reyes for my birthday party next Saturday at 6 PM", "book him guys")
-    const parsed = parseBookingEntities(
-      text,
-      knownTalents.map((k) => ({ id: k.id, name: k.name }))
-    );
-
-    const isPronounMatch = Boolean(parsed.isPronounBooking && slotMemory.selectedTalent);
-    if ((parsed.isDirectBookingIntent && parsed.talentName) || isPronounMatch) {
-      let matchedObj = isPronounMatch ? slotMemory.selectedTalent : null;
-      if (!matchedObj) {
-        const matched = knownTalents.find(
-          (k) =>
-            (parsed.talentId && k.id === parsed.talentId) ||
-            k.name.toLowerCase() === parsed.talentName?.toLowerCase() ||
-            k.name.toLowerCase().includes(parsed.talentName?.toLowerCase() || "")
-        );
-        matchedObj = matched?.talentObj || null;
-      }
-      if (matchedObj) {
-        handleOpenBookingIntake(matchedObj, {
-          eventName: parsed.eventName || (parsed.eventType ? `${parsed.eventType} Celebration` : slotMemory.eventName || ""),
-          eventDate: parsed.eventDate || slotMemory.date,
-          startDate: parsed.startDate || slotMemory.startDate,
-          endDate: parsed.endDate || slotMemory.endDate,
-          startTime: parsed.startTime || slotMemory.startTime,
-          endTime: parsed.endTime || slotMemory.endTime,
-          eventLocation: parsed.eventLocation || slotMemory.eventLocation,
-          description: parsed.description || slotMemory.notes,
-        });
-        setInput("");
-        return;
-      }
-    }
-
-    // Fast-path: Check if client tapped "Book [Talent Name]" chip WITHOUT active event context
-    const bookMatch = text.match(/^book\s+(.+)$/i);
-    if (bookMatch && !slotMemory.eventType && !slotMemory.date) {
-      const targetName = bookMatch[1].trim().toLowerCase();
-      const found = knownTalents.find(
-        (k) =>
-          k.name.toLowerCase() === targetName ||
-          k.name.toLowerCase().includes(targetName)
-      );
-      if (found?.talentObj) {
-        handleOpenBookingIntake(found.talentObj);
-        setInput("");
-        return;
-      }
-    }
-
     // Phase 1.2: Optimistic UI — inject user message immediately with unique ID
     const userMessage: TextMessage = { id: generateMessageId(), role: "user", type: "text", text };
     const updatedMessages: Message[] = [...messages, userMessage];
@@ -684,6 +642,7 @@ export default function FloatingChat() {
           userId,
           userName,
           slotMemory,
+          activeDraft,
         }),
       });
 
@@ -698,6 +657,19 @@ export default function FloatingChat() {
         try {
           localStorage.setItem("alm_slot_memory", JSON.stringify(data.slotMemory));
         } catch { }
+        // Sync activeDraft from slotMemory for future requests
+        if (data.slotMemory.selectedTalent?.id) {
+          setActiveDraft((prev) => ({
+            selectedTalentId: data.slotMemory.selectedTalent?.id || prev.selectedTalentId,
+            eventType: data.slotMemory.eventType || prev.eventType,
+            date: data.slotMemory.startDate || data.slotMemory.date || prev.date,
+            displayDate: prev.displayDate,
+            callTime: data.slotMemory.startTime
+              ? `${data.slotMemory.startTime} – ${data.slotMemory.endTime || "22:00"}`
+              : prev.callTime,
+            venue: data.slotMemory.eventLocation || prev.venue,
+          }));
+        }
       }
 
       let botMessage: Message;
@@ -738,6 +710,15 @@ export default function FloatingChat() {
           navPills: data.navPills,
           quickReplies: data.quickReplies,
         };
+        // Keep activeDraft in sync so follow-up messages preserve talent & date
+        setActiveDraft({
+          selectedTalentId: data.oneClickData.talentId || null,
+          eventType: data.oneClickData.eventName?.split(" with ")[0] || null,
+          date: data.oneClickData.eventDate || null,
+          displayDate: data.oneClickData.displayDate || null,
+          callTime: data.oneClickData.callTime || null,
+          venue: data.oneClickData.eventLocation || null,
+        });
       } else if (data.type === "talent_results" && data.data?.talents) {
         botMessage = {
           id: botId,
