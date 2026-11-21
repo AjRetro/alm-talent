@@ -10,8 +10,15 @@ export async function generateMetadata({
   const { id } = await params;
 
   try {
-    const user = await prisma.user.findUnique({
-      where: { id, role: "TALENT" },
+    const user = await prisma.user.findFirst({
+      where: {
+        OR: [
+          { id },
+          { talentProfile: { id } },
+          { name: { equals: id, mode: "insensitive" } },
+        ],
+        role: "TALENT",
+      },
       include: {
         talentProfile: {
           include: {
