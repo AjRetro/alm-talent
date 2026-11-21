@@ -63,12 +63,14 @@ interface OneClickBookingCardProps {
     eventDate: string;
   }) => void;
   onViewProfile?: (talentId: string) => void;
+  onChatWithTalent?: (chatRoomId?: string | null, talentId?: string) => void;
 }
 
 export function OneClickBookingCard({
   data,
   onBookingConfirmed,
   onViewProfile,
+  onChatWithTalent,
 }: OneClickBookingCardProps) {
   const { data: session, status } = useSession();
 
@@ -179,21 +181,35 @@ export function OneClickBookingCard({
         </div>
 
         <div className="flex gap-2 pt-1">
-          {confirmedChatRoomId ? (
-            <Link
-              href={`/client/dashboard`}
-              className="flex-1 py-2.5 px-3 rounded-xl bg-white text-[#18181B] font-heading font-bold uppercase tracking-wider text-[10px] hover:opacity-90 transition shadow flex items-center justify-center gap-1.5"
-            >
-              <MessageCircle size={13} strokeWidth={1.75} /> Chat w/ Talent
-            </Link>
-          ) : (
-            <Link
-              href="/client/dashboard"
-              className="flex-1 py-2.5 px-3 rounded-xl bg-white text-[#18181B] font-heading font-bold uppercase tracking-wider text-[10px] hover:opacity-90 transition shadow flex items-center justify-center gap-1.5"
-            >
-              <ExternalLink size={13} strokeWidth={1.75} /> Client Dashboard
-            </Link>
-          )}
+          <button
+            type="button"
+            onClick={() => {
+              const targetTalentId = data.talentProfileId || data.talentId;
+              if (onChatWithTalent) {
+                onChatWithTalent(confirmedChatRoomId, targetTalentId);
+              }
+              // Also dispatch window custom event so global listeners can catch it
+              if (typeof window !== "undefined") {
+                window.dispatchEvent(
+                  new CustomEvent("open-talent-chat", {
+                    detail: {
+                      roomId: confirmedChatRoomId,
+                      talentId: targetTalentId,
+                    },
+                  })
+                );
+              }
+            }}
+            className="flex-1 py-2.5 px-3 rounded-xl bg-white text-[#18181B] font-heading font-bold uppercase tracking-wider text-[10px] hover:opacity-90 transition shadow flex items-center justify-center gap-1.5 cursor-pointer active:scale-[0.98]"
+          >
+            <MessageCircle size={13} strokeWidth={1.75} /> Chat w/ Talent
+          </button>
+          <Link
+            href="/client/dashboard?tab=bookings"
+            className="py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-heading font-bold uppercase tracking-wider text-[10px] transition flex items-center justify-center gap-1.5"
+          >
+            <ExternalLink size={13} strokeWidth={1.75} /> View Bookings
+          </Link>
         </div>
       </div>
     );

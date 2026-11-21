@@ -7,6 +7,7 @@ import { MOAPayload, parseMOAMessage, serializeMOAMessage } from "@/lib/moa-util
 
 /**
  * 1. Issue a Memorandum of Agreement directly from Talent Chat Composer
+ * Dual-Signature Requirement: Talent must sign before issuing.
  */
 export async function issueMOA(params: {
   roomId: string;
@@ -20,9 +21,79 @@ export async function issueMOA(params: {
       return { success: false, error: "Missing required MOA parameters." };
     }
 
-    const serializedText = serializeMOAMessage(moa);
+    // Require Talent Signature and Printed Legal Name
+    if (!moa.talentSignedName?.trim() || !moa.talentSignatureData?.trim()) {
+      return {
+        success: false,
+        error: "Talent digital signature and printed legal name are strictly required before issuing the MOA.",
+      };
+    }
+
+    const chatRoom = await prisma.chatRoom.findUnique({
+      where: { id: roomId },
+      select: { clientId: true, talentId: true },
+    });
+
+    if (!chatRoom) {
+      return { success: false, error: "Associated chat room was not found." };
+    }
+
+    const talentSignedAt = moa.talentSignedAt || new Date().toISOString();
+    const issuedAt = moa.issuedAt || new Date().toISOString();
+
+    const finalizedMOA: MOAPayload = {
+      ...moa,
+      status: "SENT",
+      talentSignedAt,
+      issuedAt,
+    };
+
+    const serializedText = serializeMOAMessage(finalizedMOA);
 
     const message = await prisma.$transaction(async (tx) => {
+      // 1. Upsert MOA record in database table
+      await tx.mOA.upsert({
+        where: { moaNumber: finalizedMOA.id },
+        create: {
+          moaNumber: finalizedMOA.id,
+          status: "SENT",
+          roomId,
+          bookingId: finalizedMOA.bookingId || null,
+          clientId: chatRoom.clientId,
+          talentId: chatRoom.talentId,
+          eventTitle: finalizedMOA.eventTitle,
+          eventDate: finalizedMOA.eventDate,
+          callTime: finalizedMOA.callTime,
+          venue: finalizedMOA.venue,
+          agreedRate: finalizedMOA.agreedRate,
+          minRate: finalizedMOA.minRate || null,
+          maxRate: finalizedMOA.maxRate || null,
+          scopeOfServices: finalizedMOA.scopeOfServices,
+          specialTerms: finalizedMOA.specialTerms || null,
+          issuedAt: new Date(issuedAt),
+          talentSignedName: finalizedMOA.talentSignedName,
+          talentSignatureData: finalizedMOA.talentSignatureData,
+          talentSignedAt: new Date(talentSignedAt),
+          talentSignatureType: finalizedMOA.talentSignatureType || "DRAW",
+        },
+        update: {
+          eventTitle: finalizedMOA.eventTitle,
+          eventDate: finalizedMOA.eventDate,
+          callTime: finalizedMOA.callTime,
+          venue: finalizedMOA.venue,
+          agreedRate: finalizedMOA.agreedRate,
+          minRate: finalizedMOA.minRate || null,
+          maxRate: finalizedMOA.maxRate || null,
+          scopeOfServices: finalizedMOA.scopeOfServices,
+          specialTerms: finalizedMOA.specialTerms || null,
+          talentSignedName: finalizedMOA.talentSignedName,
+          talentSignatureData: finalizedMOA.talentSignatureData,
+          talentSignedAt: new Date(talentSignedAt),
+          talentSignatureType: finalizedMOA.talentSignatureType || "DRAW",
+        },
+      });
+
+      // 2. Drop interactive MOA card message into chat stream
       const msg = await tx.chatMessage.create({
         data: {
           roomId,
@@ -34,6 +105,7 @@ export async function issueMOA(params: {
         },
       });
 
+      // 3. Update room activity timestamp
       await tx.chatRoom.update({
         where: { id: roomId },
         data: { updatedAt: new Date() },
@@ -53,6 +125,9 @@ export async function issueMOA(params: {
     return { success: false, error: "Failed to issue MOA." };
   }
 }
+
+// Named alias for issueBookingMOA
+export const issueBookingMOA = issueMOA;
 
 /**
  * 2. Sign and execute an MOA directly from Client Chat Card
@@ -85,6 +160,10 @@ export async function signMOA(params: {
     const updatedMOA: MOAPayload = {
       ...currentMOA,
       status: "SIGNED",
+      clientSignedName: signerName,
+      clientSignatureData: signatureData,
+      clientSignedAt: signedAt,
+      clientSignatureType: signatureType,
       signedAt,
       signerName,
       signatureData,
@@ -100,13 +179,25 @@ export async function signMOA(params: {
         data: { text: updatedSerialized },
       });
 
-      // 2. Update chat room activity
+      // 2. Update MOA record in database table with Client counter-signature
+      await tx.mOA.updateMany({
+        where: { moaNumber: currentMOA.id },
+        data: {
+          status: "SIGNED",
+          clientSignedName: signerName,
+          clientSignatureData: signatureData,
+          clientSignedAt: new Date(signedAt),
+          clientSignatureType: signatureType,
+        },
+      });
+
+      // 3. Update chat room activity
       await tx.chatRoom.update({
         where: { id: roomId },
         data: { updatedAt: new Date() },
       });
 
-      // 3. Post a system confirmation notice in the chat stream
+      // 4. Post a system confirmation notice in the chat stream
       await tx.chatMessage.create({
         data: {
           roomId,
@@ -115,7 +206,7 @@ export async function signMOA(params: {
         },
       });
 
-      // 4. Update linked booking to CONFIRMED
+      // 5. Update linked booking to CONFIRMED
       if (currentMOA.bookingId) {
         await tx.booking.update({
           where: { id: currentMOA.bookingId },
@@ -189,23 +280,62 @@ export async function reviseMOA(params: {
       return { success: false, error: "Executed agreements cannot be revised." };
     }
 
-    const updatedSerialized = serializeMOAMessage({
+    // Require Talent Signature and Printed Legal Name when revising terms
+    if (!moa.talentSignedName?.trim() || !moa.talentSignatureData?.trim()) {
+      return {
+        success: false,
+        error: "Talent digital signature and printed legal name are strictly required when issuing a revised MOA.",
+      };
+    }
+
+    const talentSignedAt = moa.talentSignedAt || new Date().toISOString();
+    const issuedAt = new Date().toISOString();
+
+    const updatedMOA: MOAPayload = {
       ...moa,
       status: "SENT",
-      issuedAt: new Date().toISOString(),
-    });
+      issuedAt,
+      talentSignedAt,
+    };
+
+    const updatedSerialized = serializeMOAMessage(updatedMOA);
 
     await prisma.$transaction(async (tx) => {
+      // 1. Update MOA in database table
+      await tx.mOA.updateMany({
+        where: { moaNumber: moa.id },
+        data: {
+          eventTitle: moa.eventTitle,
+          eventDate: moa.eventDate,
+          callTime: moa.callTime,
+          venue: moa.venue,
+          agreedRate: moa.agreedRate,
+          minRate: moa.minRate || null,
+          maxRate: moa.maxRate || null,
+          scopeOfServices: moa.scopeOfServices,
+          specialTerms: moa.specialTerms || null,
+          issuedAt: new Date(issuedAt),
+          talentSignedName: moa.talentSignedName,
+          talentSignatureData: moa.talentSignatureData,
+          talentSignedAt: new Date(talentSignedAt),
+          talentSignatureType: moa.talentSignatureType || "DRAW",
+          status: "SENT",
+        },
+      });
+
+      // 2. Update chat message content
       await tx.chatMessage.update({
         where: { id: messageId },
         data: { text: updatedSerialized },
       });
 
+      // 3. Update room activity
       await tx.chatRoom.update({
         where: { id: roomId },
         data: { updatedAt: new Date() },
       });
 
+      // 4. Drop revision notice
       await tx.chatMessage.create({
         data: {
           roomId,

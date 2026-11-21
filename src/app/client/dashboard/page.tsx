@@ -7,7 +7,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   User, Calendar, Edit3, MapPin, Building2, 
-  Mail, ShieldCheck, Camera, Clock, ArrowLeft, ArrowRight, Key, Handshake, Loader2
+  Mail, ShieldCheck, Camera, Clock, ArrowLeft, ArrowRight, Key, Handshake, Loader2, MessageCircle
 } from "lucide-react";
 import Image from "next/image";
 import { uploadSingleImage } from "@/lib/upload-engine";
@@ -66,6 +66,28 @@ export default function ClientDashboard() {
   useEffect(() => {
     setMounted(true);
     fetchData();
+
+    if (typeof window !== "undefined") {
+      const params = new URLSearchParams(window.location.search);
+      const tabParam = params.get("tab");
+      const talentIdParam = params.get("talentId");
+      const roomIdParam = params.get("roomId");
+
+      if (tabParam === "bookings") {
+        setActiveTab("bookings");
+      }
+
+      if (tabParam === "messages" || talentIdParam || roomIdParam) {
+        window.dispatchEvent(
+          new CustomEvent("open-talent-chat", {
+            detail: {
+              roomId: roomIdParam,
+              talentId: talentIdParam,
+            },
+          })
+        );
+      }
+    }
   }, []);
 
   const fetchData = async () => {
@@ -418,9 +440,26 @@ export default function ClientDashboard() {
                             <h4 className="text-lg sm:text-xl font-black text-midnight dark:text-frost">{booking.event?.name || "Event Booking"}</h4>
                             <p className="text-xs sm:text-sm font-medium text-carbon dark:text-chrome mt-0.5 sm:mt-1">Talent: <span className="text-midnight dark:text-frost font-bold">{booking.talent?.name || "ID: " + booking.talentId}</span></p>
                           </div>
-                          <button className="w-full sm:w-auto px-5 py-2.5 sm:px-6 sm:py-3 bg-white dark:bg-white/10 border border-black/10 dark:border-white/20 rounded-full text-[9px] sm:text-[10px] font-black uppercase tracking-widest text-midnight dark:text-frost hover:bg-midnight hover:text-white dark:hover:bg-frost dark:hover:text-midnight transition-colors shrink-0 shadow-sm flex justify-center">
-                            View Details
-                          </button>
+                          <div className="flex items-center gap-2 w-full sm:w-auto">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                window.dispatchEvent(
+                                  new CustomEvent("open-talent-chat", {
+                                    detail: {
+                                      talentId: booking.talentId,
+                                    },
+                                  })
+                                );
+                              }}
+                              className="flex-1 sm:flex-none px-4 py-2.5 sm:px-5 sm:py-3 bg-[#18181B] hover:bg-black text-white dark:bg-white dark:hover:bg-[#E4E4E7] dark:text-[#18181B] rounded-full text-[9px] sm:text-[10px] font-black uppercase tracking-widest transition-all shadow-sm flex items-center justify-center gap-1.5 cursor-pointer"
+                            >
+                              <MessageCircle className="w-3.5 h-3.5" /> Chat w/ Talent
+                            </button>
+                            <button className="w-full sm:w-auto px-4 py-2.5 sm:px-5 sm:py-3 bg-white dark:bg-white/10 border border-black/10 dark:border-white/20 rounded-full text-[9px] sm:text-[10px] font-black uppercase tracking-widest text-midnight dark:text-frost hover:bg-midnight hover:text-white dark:hover:bg-frost dark:hover:text-midnight transition-colors shrink-0 shadow-sm flex justify-center">
+                              View Details
+                            </button>
+                          </div>
                         </div>
                       ))}
                     </div>

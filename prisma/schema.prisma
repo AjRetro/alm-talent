@@ -92,6 +92,7 @@ model User {
   chatRooms      ChatRoom[]
   partnerships   Partnership[]
   notifications  Notification[]
+  moasAsClient   MOA[]         @relation("ClientMOAs")
 }
 
 model Talent {
@@ -121,6 +122,7 @@ model Talent {
   chatRooms        ChatRoom[]
   reviews          Review[]
   leaderboardEntry LeaderboardEntry?
+  moasAsTalent     MOA[]             @relation("TalentMOAs")
 
   @@index([minRate])
   @@index([maxRate])
@@ -178,7 +180,8 @@ model Booking {
   // ADDED CASCADES
   client User   @relation("Client", fields: [clientId], references: [id], onDelete: Cascade)
   talent Talent @relation("Talent", fields: [talentId], references: [id], onDelete: Cascade)
-  event  Event? @relation(fields: [eventId], references: [id], onDelete: SetNull) 
+  event  Event? @relation(fields: [eventId], references: [id], onDelete: SetNull)
+  moas   MOA[]
 }
 
 model Ledger {
@@ -255,6 +258,7 @@ model ChatRoom {
   client   User          @relation(fields: [clientId], references: [id], onDelete: Cascade)
   talent   Talent        @relation(fields: [talentId], references: [id], onDelete: Cascade)
   messages ChatMessage[]
+  moas     MOA[]
 }
 
 model ChatMessage {
@@ -340,4 +344,49 @@ model Notification {
 
   @@index([userId, read])
   @@index([userId, createdAt])
+}
+
+model MOA {
+  id                  String    @id @default(cuid())
+  moaNumber           String    @unique // e.g. "MOA-2026-8492"
+  status              String    @default("SENT") // "SENT" | "SIGNED"
+  roomId              String
+  bookingId           String?
+  clientId            String
+  talentId            String
+  eventTitle          String
+  eventDate           String
+  callTime            String
+  venue               String
+  agreedRate          Float
+  minRate             Float?
+  maxRate             Float?
+  scopeOfServices     String
+  specialTerms        String?
+  issuedAt            DateTime  @default(now())
+
+  // Talent Signature (Dual-Signature requirement: signed on issuance)
+  talentSignedName    String
+  talentSignatureData String    @db.Text
+  talentSignedAt      DateTime  @default(now())
+  talentSignatureType String    @default("DRAW") // "DRAW" | "TYPE"
+
+  // Client Counter-Signature (Signed on client confirmation)
+  clientSignedName    String?
+  clientSignatureData String?   @db.Text
+  clientSignedAt      DateTime?
+  clientSignatureType String?   // "DRAW" | "TYPE"
+
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+
+  room                ChatRoom  @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  client              User      @relation("ClientMOAs", fields: [clientId], references: [id], onDelete: Cascade)
+  talent              Talent    @relation("TalentMOAs", fields: [talentId], references: [id], onDelete: Cascade)
+  booking             Booking?  @relation(fields: [bookingId], references: [id], onDelete: SetNull)
+
+  @@index([roomId])
+  @@index([clientId])
+  @@index([talentId])
+  @@index([status])
 }

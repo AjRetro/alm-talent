@@ -32,7 +32,7 @@ import { useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
 import { toast } from "sonner";
 
-import { getClientChatRooms, sendClientMessage } from "@/actions/client-messages";
+import { getClientChatRooms, sendClientMessage, getOrCreateClientChatRoom } from "@/actions/client-messages";
 import { executeChatBooking } from "@/actions/chat-booking";
 import { uploadSingleImage } from "@/lib/upload-engine";
 import FormattedMessage from "@/components/atoms/FormattedMessage";
@@ -282,7 +282,7 @@ export default function FloatingChat() {
   const [activeMOADoc, setActiveMOADoc] = useState<MOAPayload | null>(null);
   const [activeMOAMessageId, setActiveMOAMessageId] = useState<string | null>(null);
 
-  const loadRooms = async (background = false) => {
+  const loadRooms = useCallback(async (background = false) => {
     if (status !== "authenticated") return;
     const userId = (session?.user as any)?.id;
     if (!userId) return;
@@ -291,11 +291,13 @@ export default function FloatingChat() {
       const res = await getClientChatRooms(userId);
       if (res.success && res.data) {
         setClientRooms(res.data);
+        return res.data;
       }
+      return [];
     } finally {
       if (!background) setIsLoadingRooms(false);
     }
-  };
+  }, [session, status]);
 
   useEffect(() => {
     if (isOpen) {
@@ -856,14 +858,74 @@ export default function FloatingChat() {
   };
 
   // Open Direct Chat with Booked Talent
-  const handleOpenTalentChat = async (roomId?: string | null) => {
+  const handleOpenTalentChat = useCallback(async (roomId?: string | null, talentId?: string | null) => {
+    setIsOpen(true);
     setActiveTab("talents");
+
+    const userId = (session?.user as any)?.id;
+
     if (roomId) {
       setSelectedRoomId(roomId);
-    } else {
-      await loadRooms();
+      await loadRooms(true);
+      return;
     }
-  };
+
+    if (userId) {
+      // 1. Check existing loaded or fresh rooms
+      const rooms = await loadRooms(true);
+      if (talentId && rooms && rooms.length > 0) {
+        const match = rooms.find(
+          (r: any) =>
+            r.talentId === talentId ||
+            r.talent?.id === talentId ||
+            r.talent?.userId === talentId
+        );
+        if (match) {
+          setSelectedRoomId(match.id);
+          return;
+        }
+      }
+
+      // 2. If talentId is provided but room not yet in list, ensure/create it
+      if (talentId) {
+        const res = await getOrCreateClientChatRoom(userId, talentId);
+        if (res.success && res.data) {
+          setSelectedRoomId(res.data.id);
+          await loadRooms(true);
+          return;
+        }
+      }
+    }
+
+    // 3. Fallback: refresh room list
+    await loadRooms();
+  }, [session, loadRooms]);
+
+  // Global listener for "open-talent-chat" custom events
+  useEffect(() => {
+    const handleOpenChatEvent = (e: Event) => {
+      const customEvent = e as CustomEvent<{ roomId?: string | null; talentId?: string | null }>;
+      const { roomId, talentId } = customEvent.detail || {};
+      handleOpenTalentChat(roomId, talentId);
+    };
+
+    window.addEventListener("open-talent-chat", handleOpenChatEvent);
+    return () => window.removeEventListener("open-talent-chat", handleOpenChatEvent);
+  }, [handleOpenTalentChat]);
+
+  // Check URL search parameters on mount for deep links (e.g., ?tab=messages&talentId=...)
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      const params = new URLSearchParams(window.location.search);
+      const tabParam = params.get("tab");
+      const talentIdParam = params.get("talentId");
+      const roomIdParam = params.get("roomId");
+
+      if (tabParam === "messages" || talentIdParam || roomIdParam) {
+        handleOpenTalentChat(roomIdParam, talentIdParam);
+      }
+    }
+  }, [handleOpenTalentChat]);
 
   const handleSendTalentMessage = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -1261,6 +1323,9 @@ export default function FloatingChat() {
                                   onBookingConfirmed={async () => {
                                     await loadRooms(true);
                                   }}
+                                  onChatWithTalent={(roomId, talentId) => {
+                                    handleOpenTalentChat(roomId, talentId || msg.oneClickData.talentProfileId || msg.oneClickData.talentId);
+                                  }}
                                 />
                                 {/* Navigation pills if present */}
                                 {msg.navPills && msg.navPills.length > 0 && (
@@ -1482,13 +1547,13 @@ export default function FloatingChat() {
 
                                 <div className="flex gap-2 pt-1">
                                   <button
-                                    onClick={() => handleOpenTalentChat(msg.booking.chatRoomId)}
+                                    onClick={() => handleOpenTalentChat(msg.booking.chatRoomId, msg.booking.talentProfileId)}
                                     className="flex-1 py-2.5 px-3 rounded-xl bg-[#18181B] dark:bg-white text-white dark:text-[#18181B] font-bold uppercase tracking-wider text-[9px] hover:opacity-90 transition shadow flex items-center justify-center gap-1.5"
                                   >
                                     <MessageCircle size={12} /> Chat w/ Talent
                                   </button>
                                   <Link
-                                    href="/client/dashboard"
+                                    href="/client/dashboard?tab=bookings"
                                     className="py-2.5 px-3 rounded-xl bg-black/5 dark:bg-white/10 border border-black/10 dark:border-white/10 text-[#18181B] dark:text-[#FFFFFF] font-bold uppercase tracking-wider text-[9px] hover:bg-black/10 dark:hover:bg-white/20 transition flex items-center justify-center gap-1"
                                   >
                                     Dashboard <ExternalLink size={10} />
