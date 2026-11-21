@@ -34,9 +34,11 @@ export async function getClientChatRooms(clientId: string) {
           }
         });
         
+        const hasTalentReplied = room.messages.some((m: any) => m.senderId !== clientId);
+
         return {
           ...room,
-          isAccepted: activeBookings.length > 0
+          isAccepted: activeBookings.length > 0 || hasTalentReplied
         };
       })
     );

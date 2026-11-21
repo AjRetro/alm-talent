@@ -42,6 +42,9 @@ import { BookingStepProgress } from "@/components/molecules/BookingStepProgress"
 import { AiMessageSkeletonLoader, RoomsListSkeletonLoader } from "@/components/molecules/ChatSkeletonLoaders";
 import { parseBookingEntities } from "@/lib/ai/entity-parser";
 import { formatRateRange } from "@/lib/rate-utils";
+import { MOAChatCard } from "@/components/molecules/MOAChatCard";
+import { MOADocumentModal } from "@/components/organisms/MOADocumentModal";
+import { isMOAMessage, parseMOAMessage, MOAPayload } from "@/lib/moa-utils";
 
 // --- Utility: Generate a unique ID for each message ---
 function generateMessageId(): string {
@@ -263,6 +266,11 @@ export default function FloatingChat() {
   const [isUploadingTalentFile, setIsUploadingTalentFile] = useState(false);
   const talentMessagesEndRef = useRef<HTMLDivElement>(null);
   const talentFileInputRef = useRef<HTMLInputElement>(null);
+
+  // Client MOA Document Modal State
+  const [isMOADocOpen, setIsMOADocOpen] = useState(false);
+  const [activeMOADoc, setActiveMOADoc] = useState<MOAPayload | null>(null);
+  const [activeMOAMessageId, setActiveMOAMessageId] = useState<string | null>(null);
 
   const loadRooms = async (background = false) => {
     if (status !== "authenticated") return;
@@ -1725,6 +1733,27 @@ export default function FloatingChat() {
                     <div className="flex-1 min-h-0 overflow-y-auto p-4 space-y-3 bg-[#FAFAFA] dark:bg-[#09090B]/70 overscroll-contain" style={{ WebkitOverflowScrolling: "touch" }}>
                       {selectedRoom?.messages.map((msg: any) => {
                         const isMe = msg.senderId === (session?.user as any)?.id;
+                        const isMOA = isMOAMessage(msg.text);
+
+                        if (isMOA) {
+                          const moaPayload = parseMOAMessage(msg.text);
+                          if (moaPayload) {
+                            return (
+                              <div key={msg.id} className="w-full flex justify-center py-1.5">
+                                <MOAChatCard
+                                  moa={moaPayload}
+                                  isClientView={true}
+                                  onOpenDocument={() => {
+                                    setActiveMOADoc(moaPayload);
+                                    setActiveMOAMessageId(msg.id);
+                                    setIsMOADocOpen(true);
+                                  }}
+                                />
+                              </div>
+                            );
+                          }
+                        }
+
                         return (
                           <div key={msg.id} className={`flex ${isMe ? "justify-end" : "justify-start"}`}>
                             <div
@@ -1808,6 +1837,22 @@ export default function FloatingChat() {
               onBookTalent={(t) => {
                 setInspectingTalentId(null);
                 handleOpenBookingIntake(t);
+              }}
+            />
+
+            {/* Client MOA Review & Signing Document Modal */}
+            <MOADocumentModal
+              isOpen={isMOADocOpen}
+              onClose={() => setIsMOADocOpen(false)}
+              moa={activeMOADoc}
+              messageId={activeMOAMessageId || undefined}
+              isClientView={true}
+              currentUserId={(session?.user as any)?.id}
+              currentUserName={(session?.user as any)?.name || "Client"}
+              onSignedSuccess={async (updatedMOA) => {
+                setActiveMOADoc(updatedMOA);
+                await loadRooms(true);
+                toast.success("Memorandum of Agreement signed! Your booking is confirmed.");
               }}
             />
 
