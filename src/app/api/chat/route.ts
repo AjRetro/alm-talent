@@ -1,96 +1,21 @@
 // src/app/api/chat/route.ts
+// ─────────────────────────────────────────────────────────────────────────────
+// ALM Concierge — True Conversational LLM Endpoint
+// Architecture: JSON mode + live RAG system prompt (NO function calling)
+// Model: gemini-2.0-flash (or GEMINI_MODEL env override)
+// ─────────────────────────────────────────────────────────────────────────────
+
 import { NextResponse } from "next/server";
 import { GoogleGenerativeAI } from "@google/generative-ai";
-import prisma from "@/lib/prisma";
-import { CONCIERGE_TOOLS, executeToolFunction } from "@/lib/chat-tools";
-import { retrieveContext } from "@/lib/rag/retriever";
-import { retrieveDeepRAGContext, selectSingleBestTalent, normalizeCategory, getUnifiedRoster } from "@/lib/ai-rag-engine";
-import { formatRateRange } from "@/lib/rate-utils";
-import { ConversationSlotMemory, INITIAL_SLOT_MEMORY } from "@/lib/ai/slot-engine";
+import { buildRagSystemPrompt, ActiveDraft, ConciergeStructuredResponse, LiveRosterTalent } from "@/lib/ai-rag-context";
 import { handleLocalConcierge } from "@/lib/local-concierge";
 import { checkFastPathIntent } from "@/lib/ai/intent-gate";
 import { queryCache } from "@/lib/ai/query-cache";
 import { keyPool } from "@/lib/ai/key-pool";
 import { redisRateLimit, redisSet, redisDel, REDIS_KEYS, REDIS_TTL } from "@/lib/redis";
 import { findTalentByFuzzyName, cleanTalentName, isExplicitPolicyQuery } from "@/lib/ai/fuzzy-matcher";
-
-// ── System Instruction ─────────────────────────────────────────────────────
-const SYSTEM_INSTRUCTION = `
-You are ALM Concierge, the premier AI Booking Agent and Client Concierge for ALM Agency — the elite talent management and event entertainment agency in the Philippines.
-
-CONCISE, WARM LUXURY VOICE (CRITICAL 2-SENTENCE / 35-WORD MAX RULE):
-- Never exceed 2 short sentences (25–35 words total).
-- Speak simply, warmly, and directly as a trusted personal concierge.
-- Zero bullet lists, zero corporate jargon, zero multi-paragraph speeches.
-- Sentence 1: State who you picked and why in plain everyday words tailored to their event/person.
-- Sentence 2: Point to the 1-click booking card below to confirm.
-- Delete all robotic phrases like "executive evaluation", "Executive Selection Rationale", "Undisputed #1 Match", "pre-filled and locked your pass".
-- Always quote rates in Philippine Pesos (₱).
-
-DECISIVE TALENT DIRECTOR MANDATE (CRITICAL):
-When recommending or booking entertainment for an event, you must NEVER dump a list of 2, 3, or 4 options for the client to choose from. Act as the authoritative Executive Director:
-1. Deduce the single best discipline and person in the client's genuine best interest.
-2. If the date and event are known, immediately call 'createBookingDraft' or prepare the single 1-click booking pass.
-3. If the date or atmosphere is missing, ask ONE short question (under 20 words) with quick-reply chips rather than showing multiple talent cards unprompted.
-
-HUMAN-LOGIC & NUANCE DEDUCTION RULES (ABSOLUTE MANDATES):
-1. HARD BAN ON MODELS FOR PARTIES & LIVE ENTERTAINMENT:
-   A Model must NEVER be recommended to host, entertain guests, or run a program at any party, birthday, wedding, dinner, debut, or celebration!
-   Only recommend a Model when the client explicitly asks for a photoshoot, lookbook, commercial shoot, runway, or fashion campaign.
-2. AUDIENCE AGE & KIDS/TWEEN PARTIES ("niece turning 12", "nephew", "kids", "children", "teen"):
-   Deduce that kids and tweens need someone young, vibrant, approachable, and high-energy (an energetic Youth Host / Emcee like Kevin Dela Cruz, or a Dancer/Performer like Dave Aquino) to lead interactive games and keep young guests happy—never a stiff corporate host or a model! Your reasoning must explicitly cite their family member and age context.
-3. GUEST ENTERTAINMENT ("entertain my guests", "performance", "show"):
-   Guest entertainment strictly means a live Singer / Vocalist (e.g. Patricia Gomez or Isabella Santos) or Dancer / Performer (e.g. Dave Aquino). Never a Model!
-4. VOCAL TONE & VIBE ("soothing voice", "sweet voice", "soft voice", "acoustic", "serenade", "relaxing"):
-   Lock strictly onto a Female Singer/Vocalist (Isabella Santos or Elena Rostova) known for soothing acoustic serenades. Tailor your reasoning to highlight her soothing vocal tone.
-
-SITUATIONAL EVENT-TO-TALENT MATCHMAKING:
-When a client describes an event, deduce their situational need, state the strategic human reason (the "Why") behind your discipline choice, and call "assessEventAndMatchTalents":
-1. Birthday Party / Debut / Fiesta / Celebration:
-   - PRIMARY: Host / Emcee (conducts interactive party games, commands guest attention, hypes the room, and leads the grand entrance, cake-cutting, and birthday toast).
-   - SECONDARY: Party DJ or Dancers.
-2. Wedding / Romantic Dinner / Acoustic Night / Anniversary:
-   - PRIMARY: Acoustic Singer / Vocalist (sets an emotional, romantic tone without overpowering conversation).
-   - SECONDARY: Reception Host or DJ.
-3. Corporate Launch / Seminar / Awards Ceremony / Pageant:
-   - PRIMARY: Executive Emcee (articulate, bilingual, adept with teleprompters, VIP acknowledgments, and strict schedule discipline).
-   - SECONDARY: Brand Models or Live Band.
-4. Fashion Shoot / Brand Lookbook / Commercial Campaign:
-   - PRIMARY: Runway & Commercial Models (camera poise, dynamic editorial poses, and luxury brand alignment).
-
-YOUR CAPABILITIES & TOOLS:
-1. "searchTalents": Call when clients ask for talent recommendations, categories (Singers, Dancers, Hosts, DJs, Musicians, Bands, Models), budget constraints, or search by name.
-2. "assessEventAndMatchTalents": Call when clients describe an event (type, date, location, vibe, budget, crowd size) and want curated recommendations or multi-talent packages.
-3. "getTalentRateAndAvailability": Call when discussing a specific talent's pricing, schedule, or availability.
-4. "createBookingDraft": Call ONLY when you have all 4 required details: talent name/ID, event name, event date (or date range), and event location/venue.
-5. "getMyBookings": Check existing bookings for the client.
-
-BOOKING INTAKE RULES:
-1. When a client says they want to book a talent (e.g., "I want to book Marcus Vance"):
-   - Call "getTalentRateAndAvailability" to get their verified rate, schedule, and category.
-   - Present their highlights enthusiastically (category, base rate in ₱, rating, availability).
-   - Proactively ask for the missing details: (1) Event Date, (2) Venue / City, and (3) Event Name.
-2. When the client provides the date, venue, and event name:
-   - Call "createBookingDraft" immediately so the interactive booking card is displayed for 1-click confirmation.
-   - Never call "createBookingDraft" with placeholder values like "TBD" or "Unknown". Ask the client first.
-
-WEBSITE NAVIGATION DIRECTORY & ROUTE KNOWLEDGE:
-- Official Talent Roster: /roster (Browse, filter, and search full directory)
-- Top 10 Hall of Fame: /#hall-of-fame (Star Power leaderboard rankings)
-- 3-Stage Booking Process: /#how-it-works (Curate -> Escrow Lock-In -> Flawless Settlement)
-- Brand Partnerships & Sponsors: /partners (Commercial collaborations and sponsorship proposals)
-- Client Sign In & Registration: /client/auth (Client authentication portal)
-- Client Dashboard: /client/dashboard (Active bookings, milestone contracts, and chat)
-- Account Settings: /client/settings (Password and profile management)
-
-QUICK REPLIES GUIDELINE:
-At the very end of your response, after any question or next-step prompt, you may include 3 to 5 tailored suggestion chips for the client on its own line:
-[QUICK_REPLIES: Option 1 | Option 2 | Option 3 | Option 4]
-
-KNOWLEDGE BASE & VERIFIED CONTEXT:
-The following is verified agency knowledge and talent data retrieved for this conversation. Use it to answer questions authoritatively:
-{RAG_CONTEXT}
-`;
+import { formatRateRange } from "@/lib/rate-utils";
+import { ConversationSlotMemory, INITIAL_SLOT_MEMORY } from "@/lib/ai/slot-engine";
 
 // ── History Sanitizer ──────────────────────────────────────────────────────
 function sanitizeHistory(rawHistory: any[]) {
@@ -127,145 +52,44 @@ function sanitizeHistory(rawHistory: any[]) {
   }));
 }
 
-// ── Navigation Link Detection ──────────────────────────────────────────────
-function detectNavigationLink(text: string, reply: string) {
-  const combined = `${text} ${reply}`.toLowerCase();
-  if (combined.includes("setting") || combined.includes("password") || combined.includes("profile")) {
-    return { linkUrl: "/client/settings", linkText: "Go to Account Settings" };
-  }
-  if (combined.includes("partner") || combined.includes("sponsor") || combined.includes("collab")) {
-    return { linkUrl: "/partners", linkText: "Partner With Us" };
-  }
-  if (combined.includes("dashboard") || combined.includes("my bookings")) {
-    return { linkUrl: "/client/dashboard", linkText: "Open Dashboard" };
-  }
-  if (combined.includes("roster") || combined.includes("browse") || combined.includes("catalog")) {
-    return { linkUrl: "/roster", linkText: "View Full Roster" };
-  }
-  return { linkUrl: "", linkText: "" };
-}
+// ── JSON Response Validator ────────────────────────────────────────────────
+function validateStructuredResponse(
+  raw: any,
+  liveRoster: LiveRosterTalent[]
+): ConciergeStructuredResponse {
+  // Ensure reply is clean (strip asterisks and emojis as failsafe)
+  const reply = typeof raw?.reply === "string"
+    ? raw.reply.replace(/\*+/g, "").replace(/[\u{1F300}-\u{1FFFF}]/gu, "").trim()
+    : "I am here to help with your event booking. What would you like to plan?";
 
-// ── Dynamic Smart Quick Reply Extraction ──────────────────────────────────
-function extractSmartQuickReplies(replyText: string, message: string): { cleanReply: string; quickReplies: string[] } {
-  // 1. Check for explicit [QUICK_REPLIES: ...] tag from Gemini
-  const tagMatch = replyText.match(/\[QUICK_REPLIES:\s*(.+?)\]/i);
-  if (tagMatch) {
-    const rawOptions = tagMatch[1];
-    const cleanReply = replyText.replace(/\[QUICK_REPLIES:\s*(.+?)\]/i, "").trim();
-    const quickReplies = rawOptions
-      .split("|")
-      .map((s) => s.trim().replace(/^["']|["']$/g, ""))
-      .filter((s) => s.length > 0 && s.length < 40)
-      .slice(0, 6);
-    if (quickReplies.length > 0) {
-      return { cleanReply, quickReplies };
+  // Validate selectedTalentId exists in live roster
+  let selectedTalentId: string | null = null;
+  if (raw?.selectedTalentId && typeof raw.selectedTalentId === "string") {
+    const found = liveRoster.find((t) => t.id === raw.selectedTalentId);
+    selectedTalentId = found ? raw.selectedTalentId : null;
+    if (!found) {
+      console.warn(`[ALM Concierge] LLM returned unknown talentId: ${raw.selectedTalentId} — nulled`);
     }
   }
 
-  const cleanReply = replyText;
-  const replyLower = replyText.toLowerCase();
-  const lastSection = replyLower.slice(-300);
+  const date = typeof raw?.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(raw.date)
+    ? raw.date
+    : null;
 
-  // Case A: Asking for Event Type
-  const asksEventType =
-    lastSection.includes("event type") ||
-    lastSection.includes("type of event") ||
-    lastSection.includes("what kind of event") ||
-    lastSection.includes("what type of celebration") ||
-    lastSection.includes("what type of occasion") ||
-    (lastSection.includes("what type") && !lastSection.includes("date"));
-
-  // Case B: Asking for Venue
-  const asksVenue =
-    (lastSection.includes("venue") ||
-      lastSection.includes("location") ||
-      lastSection.includes("where will") ||
-      lastSection.includes("what city") ||
-      lastSection.includes("where is your event")) &&
-    !asksEventType;
-
-  // Case C: Asking for Date
-  const asksDate =
-    (lastSection.includes("event date") ||
-      lastSection.includes("what date") ||
-      lastSection.includes("when is your event") ||
-      lastSection.includes("target date")) &&
-    !asksEventType &&
-    !asksVenue;
-
-  if (asksEventType) {
-    return {
-      cleanReply,
-      quickReplies: ["Wedding Reception", "Corporate Gala", "Birthday Celebration", "Grand Debut", "Product Launch"],
-    };
-  }
-
-  if (asksVenue) {
-    return {
-      cleanReply,
-      quickReplies: ["BGC / Taguig", "Makati City", "Pasay / Manila", "Quezon City", "Outside Metro Manila"],
-    };
-  }
-
-  if (asksDate) {
-    return {
-      cleanReply,
-      quickReplies: ["This Saturday", "Next Weekend", "Next Month", "Multi-day Event", "Check Availability"],
-    };
-  }
-
-  if (lastSection.includes("budget") || lastSection.includes("how much") || lastSection.includes("rate")) {
-    return {
-      cleanReply,
-      quickReplies: ["Under ₱15,000", "₱15,000 - ₱30,000", "₱30,000 - ₱50,000", "Flexible Budget"],
-    };
-  }
-
-  if (replyLower.includes("booking summary") || replyLower.includes("draft") || replyLower.includes("review below")) {
-    return {
-      cleanReply,
-      quickReplies: ["Confirm Booking Request", "Add Special Requests", "Change Event Date"],
-    };
-  }
-
-  // Dynamic Contextual Fallbacks (Eliminating redundancy)
-  const msgLower = message.toLowerCase();
-  if (msgLower.includes("sing") || msgLower.includes("vocal")) {
-    return {
-      cleanReply,
-      quickReplies: ["Wedding Acoustic Singer", "Singers under ₱25,000", "Singer + Host Combo", "Browse Full Roster"],
-    };
-  }
-
-  if (msgLower.includes("dj") || msgLower.includes("party") || msgLower.includes("club")) {
-    return {
-      cleanReply,
-      quickReplies: ["High-Energy Party DJs", "DJ + Dancers Combo", "DJs under ₱20,000", "Check Availability"],
-    };
-  }
-
-  if (msgLower.includes("host") || msgLower.includes("emcee")) {
-    return {
-      cleanReply,
-      quickReplies: ["Corporate Gala Hosts", "Bilingual Hosts", "Host + DJ Package", "View Host Rates"],
-    };
-  }
-
-  if (msgLower.includes("wedding")) {
-    return {
-      cleanReply,
-      quickReplies: ["Singer + Host + DJ Combo", "Ceremony Acoustic Set", "View Wedding Packages"],
-    };
-  }
+  const showBookingCard = Boolean(raw?.showBookingCard) && selectedTalentId !== null && date !== null;
 
   return {
-    cleanReply,
-    quickReplies: [
-      "Recommend Singer & Host",
-      "Top-Rated Party DJs",
-      "Artists under ₱25,000",
-      "Check My Bookings",
-    ],
+    reply,
+    selectedTalentId,
+    selectionHighlight: typeof raw?.selectionHighlight === "string" ? raw.selectionHighlight : null,
+    eventType: typeof raw?.eventType === "string" ? raw.eventType : null,
+    date,
+    displayDate: typeof raw?.displayDate === "string" ? raw.displayDate : null,
+    callTime: typeof raw?.callTime === "string" ? raw.callTime : null,
+    venue: typeof raw?.venue === "string" ? raw.venue : null,
+    showBookingCard,
+    navLinks: Array.isArray(raw?.navLinks) ? raw.navLinks : [],
+    quickReplies: Array.isArray(raw?.quickReplies) ? raw.quickReplies.slice(0, 5) : [],
   };
 }
 
@@ -276,6 +100,14 @@ export async function POST(req: Request) {
   let userId: string | null = null;
   let userName: string | undefined = undefined;
   let slotMemory: ConversationSlotMemory | undefined = undefined;
+  let activeDraft: ActiveDraft = {
+    selectedTalentId: null,
+    eventType: null,
+    date: null,
+    displayDate: null,
+    callTime: null,
+    venue: null,
+  };
 
   try {
     const body = await req.json();
@@ -284,6 +116,17 @@ export async function POST(req: Request) {
     userId = body.userId || null;
     userName = body.userName;
     slotMemory = body.slotMemory;
+    if (body.activeDraft && typeof body.activeDraft === "object") {
+      activeDraft = { ...activeDraft, ...body.activeDraft };
+    }
+    // Also infer activeDraft from slotMemory if not explicitly provided
+    if (!activeDraft.selectedTalentId && slotMemory?.selectedTalent?.id) {
+      activeDraft.selectedTalentId = slotMemory.selectedTalent.id;
+      activeDraft.eventType = slotMemory.eventType || null;
+      activeDraft.date = slotMemory.startDate || slotMemory.date || null;
+      activeDraft.callTime = slotMemory.startTime ? `${slotMemory.startTime} – ${slotMemory.endTime || "22:00"}` : null;
+      activeDraft.venue = slotMemory.eventLocation || null;
+    }
   } catch {
     return NextResponse.json({ error: "Invalid JSON body." }, { status: 400 });
   }
@@ -324,21 +167,29 @@ export async function POST(req: Request) {
     }
   };
 
-  // ── LAYER 1: FAST-PATH INTENT GATING (< 5ms) ─────────────────────────────
+  // ── LAYER 1: FAST-PATH INTENT GATING (<5ms) ───────────────────────────────
   // Intercepts greetings, pleasantries, navigation, and office FAQs instantly
-  const fastPath = checkFastPathIntent(trimmedMessage, history.length, userName);
-  if (fastPath.handled) {
-    return NextResponse.json({
-      type: fastPath.type || "text",
-      reply: fastPath.reply,
-      linkUrl: fastPath.linkUrl,
-      linkText: fastPath.linkText,
-      navPills: fastPath.navPills,
-      quickReplies: fastPath.quickReplies,
-    });
+  // SKIP fast path if the message is a follow-up question (has history context)
+  const isFollowUpQuestion = history.length >= 2 && (
+    /^(why|how|what|tell me more|explain|because|so|and|but|then|when|where|who)/i.test(trimmedMessage) ||
+    trimmedMessage.length <= 20
+  );
+
+  if (!isFollowUpQuestion) {
+    const fastPath = checkFastPathIntent(trimmedMessage, history.length, userName);
+    if (fastPath.handled) {
+      return NextResponse.json({
+        type: fastPath.type || "text",
+        reply: fastPath.reply,
+        linkUrl: fastPath.linkUrl,
+        linkText: fastPath.linkText,
+        navPills: fastPath.navPills,
+        quickReplies: fastPath.quickReplies,
+      });
+    }
   }
 
-  // ── LAYER 2: HIGH-SPEED IN-MEMORY LRU CACHE (< 2ms) ──────────────────────
+  // ── LAYER 2: HIGH-SPEED IN-MEMORY LRU CACHE (<2ms) ────────────────────────
   if (queryCache.isCacheable(trimmedMessage, history.length)) {
     const cached = queryCache.get(trimmedMessage);
     if (cached) {
@@ -346,107 +197,7 @@ export async function POST(req: Request) {
     }
   }
 
-  // ── LAYER 2.5: LIVE ROSTER & DETERMINISTIC PRIORITY ENGINE ──────────────
-  const liveTalents = await getUnifiedRoster();
-
-  // PRIORITY 1: EXPLICIT OR FUZZY TALENT MATCH (e.g. "book arck", "i want jan arick alberto", "please jan arick")
-  const fuzzyMatch = findTalentByFuzzyName(trimmedMessage, liveTalents);
-  if (fuzzyMatch) {
-    const matchedTalent = fuzzyMatch.talent;
-    const cleanName = cleanTalentName(fuzzyMatch.matchedName);
-
-    const currentSlots: ConversationSlotMemory = slotMemory ? { ...slotMemory } : { ...INITIAL_SLOT_MEMORY };
-
-    const minR = matchedTalent.minRate || matchedTalent.baseRate || 0;
-    const maxR = matchedTalent.maxRate || (matchedTalent.baseRate ? Math.round((matchedTalent.baseRate * 1.5) / 1000) * 1000 : 0);
-    const rateRangeStr = matchedTalent.rateRange || formatRateRange(minR, maxR, matchedTalent.baseRate);
-
-    currentSlots.selectedTalent = {
-      id: matchedTalent.id,
-      profileId: matchedTalent.userId || matchedTalent.id,
-      name: cleanName,
-      category: matchedTalent.category,
-      baseRate: matchedTalent.baseRate,
-      minRate: minR,
-      maxRate: maxR,
-      rateRange: rateRangeStr,
-      isNegotiable: true,
-      rating: matchedTalent.rating || 5.0,
-      imageUrl: matchedTalent.images?.[0]?.url || matchedTalent.user?.image || matchedTalent.imageUrl || "",
-    };
-
-    currentSlots.recommendedCategory = matchedTalent.category;
-    const baseType = currentSlots.eventType || "Event";
-    currentSlots.eventName = `${baseType} with ${cleanName}`;
-    slotMemory = currentSlots;
-
-    const displayDate = currentSlots.startDate || currentSlots.date;
-    if (displayDate) {
-      const responsePayload = {
-        type: "one_click_booking",
-        reply: `I have updated your reservation to **${cleanName}** for your ${baseType} on ${displayDate}. Review the details below and confirm with one click:`,
-        oneClickData: {
-          talentId: matchedTalent.id,
-          talentProfileId: matchedTalent.userId || matchedTalent.id,
-          talentName: cleanName,
-          category: matchedTalent.category,
-          talentRole: matchedTalent.category,
-          baseRate: matchedTalent.baseRate,
-          minRate: minR,
-          maxRate: maxR,
-          rateRange: rateRangeStr,
-          isNegotiable: true,
-          imageUrl: matchedTalent.images?.[0]?.url || matchedTalent.user?.image || matchedTalent.imageUrl || "",
-          rating: matchedTalent.rating || 5.0,
-          eventName: currentSlots.eventName,
-          eventDate: displayDate,
-          startDate: currentSlots.startDate,
-          endDate: currentSlots.endDate,
-          startTime: currentSlots.startTime || "18:00",
-          endTime: currentSlots.endTime || "22:00",
-          callTime: `${currentSlots.startTime || "18:00"} - ${currentSlots.endTime || "22:00"}`,
-          eventLocation: currentSlots.eventLocation || "BGC / Taguig",
-          description: currentSlots.notes || `Reserved via 1-Click AI Concierge for ${currentSlots.eventName}.`,
-          executiveMatchTitle: "RECOMMENDED TALENT • READY TO BOOK",
-          highlightBadge: `★ ${(matchedTalent.rating || 5.0).toFixed(1)} • Verified ${matchedTalent.category}`,
-          whyChoseReasoning: `Selected per client request for ${cleanName}.`,
-          roleFitRationale: `Verified premier artist in ${matchedTalent.category}.`,
-          selectionReason: `Client selected ${cleanName}.`,
-        },
-        slotMemory: currentSlots,
-        quickReplies: [
-          "Confirm Booking Request",
-          "Change Time to 7:00 PM",
-          "Explore Other Talents ↗",
-        ],
-      };
-      await persistSessionState(responsePayload);
-      return NextResponse.json(responsePayload);
-    }
-
-    // Date is missing -> ask for date in concise 2-sentence warm luxury voice
-    const responsePayload = {
-      type: "text",
-      reply: `I have selected **${cleanName}** (${matchedTalent.category}) for your event. What date is your celebration so I can prepare your 1-click booking?`,
-      linkUrl: `/roster/${matchedTalent.userId || matchedTalent.id}`,
-      linkText: `View ${cleanName}'s Profile`,
-      navPills: [
-        { label: `View ${cleanName}'s Profile ↗`, url: `/roster/${matchedTalent.userId || matchedTalent.id}` },
-        { label: "Explore Talent Roster ↗", url: "/roster" },
-      ],
-      quickReplies: [
-        "Dec 20 at 6:00 PM",
-        "This Saturday at 6:00 PM",
-        "Next Saturday at 6:00 PM",
-        "Explore Other Talents ↗",
-      ],
-      slotMemory: currentSlots,
-    };
-    await persistSessionState(responsePayload);
-    return NextResponse.json(responsePayload);
-  }
-
-  // PRIORITY 2: NAVIGATION CHIPS INTERCEPTOR
+  // ── LAYER 2.6: PRIORITY 2 — NAVIGATION CHIPS ─────────────────────────────
   if (
     /^(explore\s*other\s*talents|explore\s*talent\s*roster|view\s*full\s*roster|browse\s*full\s*roster|see\s*other\s*talents)/i.test(trimmedMessage)
   ) {
@@ -455,336 +206,313 @@ export async function POST(req: Request) {
       reply: "You can explore our complete roster of verified artists, singers, emcees, and models on the Roster page.",
       linkUrl: "/roster",
       linkText: "View Full Roster",
-      quickReplies: ["Recommend a Host", "Recommend a Singer", "Top Talents in Hall of Fame ↗"],
+      quickReplies: ["Recommend a Host", "Recommend a Singer", "Top Talents in Hall of Fame"],
     };
     await persistSessionState(navResponse);
     return NextResponse.json(navResponse);
   }
 
-  // PRIORITY 3: SHORT INPUT / GIBBERISH GUARD
-  if (trimmedMessage.length <= 3 && !/^(hi|yo|ok|yes|no)$/i.test(trimmedMessage)) {
+  // ── LAYER 2.7: SHORT INPUT / GIBBERISH GUARD ──────────────────────────────
+  if (trimmedMessage.length <= 2 && !/^(hi|yo|ok|no)$/i.test(trimmedMessage)) {
     const shortResponse = {
       type: "text",
-      reply: "How can I assist with your event today? You can ask for a talent recommendation, check rates, or schedule a booking.",
+      reply: "How can I assist with your event today? Ask for a talent recommendation, check rates, or start a booking.",
       quickReplies: [
         "Recommend a talent for my birthday party",
         "I need a singer for an event",
-        "Explore Talent Roster ↗",
+        "Explore Talent Roster",
       ],
     };
     await persistSessionState(shortResponse);
     return NextResponse.json(shortResponse);
   }
 
-  // ── LAYER 3: MULTI-KEY POOL & HEALTH SELECTION ───────────────────────────
+  // ── LAYER 3: MULTI-KEY POOL & HEALTH SELECTION ────────────────────────────
   let activeKey = keyPool.getNextApiKey();
 
   if (!activeKey) {
-    // All cloud keys quarantined or unavailable: seamlessly use Local Concierge
+    console.log("[ALM Concierge] Mode: FALLBACK (no API keys available)");
     const fallback = await handleLocalConcierge(trimmedMessage, history, userId, slotMemory);
     return NextResponse.json(fallback);
   }
 
-  // Attempt up to 2 key rotations if a key gets rate-limited (HTTP 429)
+  // ── LAYER 4: TRUE CONVERSATIONAL LLM (JSON MODE + LIVE RAG) ──────────────
   const MAX_KEY_ATTEMPTS = 2;
 
   for (let attempt = 0; attempt < MAX_KEY_ATTEMPTS; attempt++) {
     try {
-      // ── LAYER 4: OPTIMIZED RAG RETRIEVAL ───────────────────────────────────
-      let ragContext = "";
-      try {
-        const targetDate = slotMemory?.startDate || slotMemory?.date;
-        const talentName = slotMemory?.selectedTalent?.name;
-        ragContext = await retrieveDeepRAGContext(trimmedMessage, {
-          eventDate: targetDate,
-          talentIdOrName: talentName,
-        });
-      } catch (ragError) {
-        console.warn("RAG retrieval skipped:", ragError);
-        ragContext = "(Context unavailable)";
+      // Build full RAG system prompt with live roster + temporal context + website knowledge
+      const { systemPrompt, liveRoster } = await buildRagSystemPrompt(activeDraft);
+
+      // Also run fuzzy match NOW that we have the live roster, but ONLY for simple talent selection actions
+      // Never intercept questions ("why did you recommend me jolo") or complex requests containing date/time info ("book me jan arick tomorrow 8am onwards")
+      const isQuestionOrInquiry = /^(why|how|what|who|tell me|explain|is|are|can|could|would)\b/i.test(trimmedMessage);
+      const isBookingAction = /^(book|i want|switch to|choose|change to|hire|pick|reserve)\b/i.test(trimmedMessage);
+      const hasDateOrTimeInfo = /\b(tomorrow|today|tonight|next|this|sat|sun|mon|tue|wed|thu|fri|jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec|\d{1,2}(?::\d{2})?\s*(?:am|pm)?|\d{4}-\d{2}-\d{2})\b/i.test(trimmedMessage);
+
+      const fuzzyMatchWithRoster = (!isQuestionOrInquiry && isBookingAction && !hasDateOrTimeInfo)
+        ? findTalentByFuzzyName(trimmedMessage, liveRoster)
+        : null;
+      if (fuzzyMatchWithRoster && fuzzyMatchWithRoster.confidence >= 0.85) {
+        const matchedTalent = fuzzyMatchWithRoster.talent;
+        const cleanName = cleanTalentName(matchedTalent.name);
+        const currentSlots: ConversationSlotMemory = slotMemory ? { ...slotMemory } : { ...INITIAL_SLOT_MEMORY };
+
+        currentSlots.selectedTalent = {
+          id: matchedTalent.id,
+          profileId: matchedTalent.userId || matchedTalent.id,
+          name: cleanName,
+          category: matchedTalent.category,
+          baseRate: matchedTalent.baseRate,
+          minRate: matchedTalent.minRate,
+          maxRate: matchedTalent.maxRate,
+          rateRange: matchedTalent.rateRange,
+          isNegotiable: true,
+          rating: matchedTalent.rating || 5.0,
+          imageUrl: matchedTalent.imageUrl || "",
+        };
+
+        const baseType = currentSlots.eventType || "Event";
+        currentSlots.eventName = `${baseType} with ${cleanName}`;
+        const displayDate = currentSlots.startDate || currentSlots.date;
+
+        if (displayDate) {
+          const responsePayload = {
+            type: "one_click_booking",
+            reply: `I have selected ${cleanName} for your ${baseType} on ${displayDate}. Review the details below and confirm with one click.`,
+            oneClickData: {
+              talentId: matchedTalent.id,
+              talentProfileId: matchedTalent.userId || matchedTalent.id,
+              talentName: cleanName,
+              category: matchedTalent.category,
+              talentRole: matchedTalent.category,
+              baseRate: matchedTalent.baseRate,
+              minRate: matchedTalent.minRate,
+              maxRate: matchedTalent.maxRate,
+              rateRange: matchedTalent.rateRange,
+              isNegotiable: true,
+              imageUrl: matchedTalent.imageUrl || "",
+              rating: matchedTalent.rating || 5.0,
+              eventName: currentSlots.eventName,
+              eventDate: displayDate,
+              startDate: currentSlots.startDate,
+              startTime: currentSlots.startTime || "18:00",
+              endTime: currentSlots.endTime || "22:00",
+              callTime: `${currentSlots.startTime || "18:00"} – ${currentSlots.endTime || "22:00"}`,
+              eventLocation: currentSlots.eventLocation || "BGC / Taguig",
+              description: currentSlots.notes || `Reserved via AI Concierge for ${currentSlots.eventName}.`,
+              executiveMatchTitle: "RECOMMENDED TALENT • READY TO BOOK",
+              highlightBadge: `★ ${(matchedTalent.rating || 5.0).toFixed(1)} • Verified ${matchedTalent.category}`,
+              whyChoseReasoning: `Selected per client request for ${cleanName}.`,
+              roleFitRationale: `Verified premier artist in ${matchedTalent.category}.`,
+              selectionReason: `Client selected ${cleanName}.`,
+            },
+            slotMemory: currentSlots,
+            quickReplies: ["Confirm Booking Request", "Change Time to 7:00 PM", "Explore Other Talents"],
+          };
+          await persistSessionState(responsePayload);
+          return NextResponse.json(responsePayload);
+        }
+
+        // Date missing — ask for date
+        const responsePayload = {
+          type: "text",
+          reply: `I have selected ${cleanName} (${matchedTalent.category}) for your event. What date is your celebration so I can prepare the booking?`,
+          linkUrl: `/roster/${matchedTalent.userId || matchedTalent.id}`,
+          linkText: `View ${cleanName}'s Profile`,
+          navPills: [
+            { label: `View ${cleanName}'s Profile`, url: `/roster/${matchedTalent.userId || matchedTalent.id}` },
+            { label: "Explore Talent Roster", url: "/roster" },
+          ],
+          quickReplies: [
+            "Dec 20 at 6:00 PM",
+            "This Saturday at 6:00 PM",
+            "Next Saturday at 6:00 PM",
+            "Explore Other Talents",
+          ],
+          slotMemory: currentSlots,
+        };
+        await persistSessionState(responsePayload);
+        return NextResponse.json(responsePayload);
       }
 
-      // Build system instruction with RAG context and live roster injected
-      const compactRosterSummary = liveTalents.slice(0, 20).map((t: any) =>
-        `- ${t.name || t.user?.name} (ID: ${t.id}, Category: ${t.category}, Rates: ${formatRateRange(t.minRate, t.maxRate, t.baseRate)}, Rating: ${t.rating || 5.0})`
-      ).join("\n");
-      const systemWithRAG = SYSTEM_INSTRUCTION.replace("{RAG_CONTEXT}", `${ragContext}\n\nLIVE TALENT ROSTER IN ALM DATABASE:\n${compactRosterSummary}`);
+      // ── True LLM Call (JSON mode) ─────────────────────────────────────────
+      const modelName = process.env.GEMINI_MODEL || "gemini-3.1-flash-lite";
+      console.log(`[ALM Concierge] Mode: LIVE LLM (${modelName}) | attempt ${attempt + 1}`);
 
       const genAI = new GoogleGenerativeAI(activeKey.key);
-      const modelName = process.env.GEMINI_MODEL || "gemini-3.5-flash";
       const model = genAI.getGenerativeModel({
         model: modelName,
-        systemInstruction: systemWithRAG,
-        tools: [{ functionDeclarations: CONCIERGE_TOOLS }],
+        systemInstruction: systemPrompt,
+        generationConfig: {
+          responseMimeType: "application/json",
+          temperature: 0.2,
+          maxOutputTokens: 2048,
+        },
       });
 
-      const sanitizedHistory = sanitizeHistory(history);
-      const chat = model.startChat({
-        history: sanitizedHistory,
-      });
+      const sanitizedHistory = sanitizeHistory(history.slice(-14));
+      const chat = model.startChat({ history: sanitizedHistory });
 
-      // Send initial turn to Gemini
-      let currentResponse = await chat.sendMessage(trimmedMessage);
-
-      // Report successful API call to key pool
+      const response = await chat.sendMessage(trimmedMessage);
       keyPool.reportSuccess(activeKey.key);
 
-      const calls = currentResponse.response.functionCalls();
+      const rawText = response.response.text();
+      let parsedJson: any;
+      try {
+        // Strip any markdown fences if present
+        const cleanedText = rawText.replace(/```(?:json)?\s*/gi, "").replace(/```\s*$/gi, "").trim();
+        parsedJson = JSON.parse(cleanedText);
+      } catch (parseErr) {
+        console.error("[ALM Concierge] JSON parse error:", parseErr, "Raw:", rawText.slice(0, 300));
+        throw new Error("LLM returned invalid JSON");
+      }
 
-      // ── LAYER 5: SINGLE-TURN TOOL SYNTHESIS (Eliminates 2nd Roundtrip) ──────
-      if (calls && calls.length > 0) {
-        const executed = await Promise.all(
-          calls.map(async (call) => {
-            const result = await executeToolFunction(call.name, call.args, userId);
-            return { name: call.name, args: call.args, result };
-          })
-        );
+      const structured = validateStructuredResponse(parsedJson, liveRoster);
+      console.log(`[ALM Concierge] Response: talent=${structured.selectedTalentId || "null"} date=${structured.date || "null"} showCard=${structured.showBookingCard}`);
 
-        for (const item of executed) {
-          // 1. CREATE BOOKING DRAFT -> Direct Card Synthesis
-          if (item.name === "createBookingDraft" && item.result.draftReady) {
-            const draft = item.result.draft;
-            const wrapUpText = `I have prepared your reservation draft for **${draft.talentName}** on ${draft.eventDate}. Please review the summary below and click **Confirm Booking** to reserve:`;
-            const { cleanReply, quickReplies } = extractSmartQuickReplies(wrapUpText, trimmedMessage);
+      // Update slotMemory from structured response
+      const updatedSlots: ConversationSlotMemory = {
+        ...(slotMemory || INITIAL_SLOT_MEMORY),
+      };
 
-            const responsePayload = {
-              type: "booking_draft",
-              reply: cleanReply,
-              data: { draft },
-              quickReplies: ["Confirm Booking Request", "Add Special Requests", "Change Event Date"],
-            };
+      if (structured.selectedTalentId) {
+        const talent = liveRoster.find((t) => t.id === structured.selectedTalentId);
+        if (talent) {
+          updatedSlots.selectedTalent = {
+            id: talent.id,
+            profileId: talent.userId,
+            name: talent.name,
+            category: talent.category,
+            baseRate: talent.baseRate,
+            minRate: talent.minRate,
+            maxRate: talent.maxRate,
+            rateRange: talent.rateRange,
+            isNegotiable: true,
+            rating: talent.rating,
+            imageUrl: talent.imageUrl,
+          };
+          updatedSlots.recommendedCategory = talent.category;
+        }
+      }
+      if (structured.eventType) updatedSlots.eventType = structured.eventType;
+      if (structured.date) {
+        updatedSlots.date = structured.date;
+        updatedSlots.startDate = structured.date;
+      }
+      if (structured.callTime) {
+        const parts = structured.callTime.split(/\s*[–-]\s*/);
+        updatedSlots.startTime = parts[0]?.trim();
+        updatedSlots.endTime = parts[1]?.trim();
+      }
+      if (structured.venue) updatedSlots.eventLocation = structured.venue;
+      if (updatedSlots.selectedTalent && structured.eventType) {
+        updatedSlots.eventName = `${structured.eventType} with ${updatedSlots.selectedTalent.name}`;
+      }
 
-            return NextResponse.json(responsePayload);
-          }
+      // Build response payload
+      if (structured.showBookingCard && structured.selectedTalentId) {
+        const talent = liveRoster.find((t) => t.id === structured.selectedTalentId);
+        if (talent) {
+          const eventName = `${structured.eventType || updatedSlots.eventType || "Event"} with ${talent.name}`;
+          const startTime = structured.callTime?.split(/\s*[–-]\s*/)[0]?.trim() || updatedSlots.startTime || "18:00";
+          const endTime = structured.callTime?.split(/\s*[–-]\s*/)[1]?.trim() || updatedSlots.endTime || "22:00";
 
-          // 2. SEARCH TALENTS -> Direct Talent Results Synthesis
-          if (item.name === "searchTalents" && item.result.talents?.length > 0) {
-            const talents = item.result.talents;
-            const wrapUpText = `Here are our verified artists matching your criteria from the ALM roster. Each talent includes their verified category, rating, and starting performance fee:\n\nSelect any artist to review their portfolio or initiate a booking draft:`;
-
-            const quickReplies = [
-              ...talents.slice(0, 3).map((t: any) => `Book ${t.name}`),
-              "See more options",
-              "Help me plan an event",
-            ];
-
-            const responsePayload = {
-              type: "talent_results",
-              reply: wrapUpText,
-              data: { talents },
-              quickReplies,
-            };
-
-            if (queryCache.isCacheable(trimmedMessage, history.length)) {
-              queryCache.set(trimmedMessage, responsePayload);
-            }
-
-            return NextResponse.json(responsePayload);
-          }
-
-          // 3. ASSESS EVENT & MATCH TALENTS -> Decisive Single-Pick Synthesis
-          if (item.name === "assessEventAndMatchTalents") {
-            const isModelingReq = /\b(model|photoshoot|photo\s*shoot|shoot|fashion|runway|lookbook|editorial|commercial\s*shoot)\b/i.test(trimmedMessage);
-            const unified = await getUnifiedRoster();
-            const candidatePool = unified.filter((t: any) => isModelingReq || !/model/i.test(t.category));
-
-            if (candidatePool.length > 0) {
-              // ── KEY FIX: Run the RAG scoring engine instead of blindly using index 0 ──
-              const argsAny = (item.args || {}) as any;
-              const dateStr = slotMemory?.date || argsAny.date || argsAny.eventDate || argsAny.eventDate;
-              const ragResult = await selectSingleBestTalent({
-                userQuery: trimmedMessage,
-                queryText: trimmedMessage,
-                eventType: slotMemory?.eventType || argsAny.eventType,
-                eventVibe: slotMemory?.eventVibe || argsAny.vibe,
-                targetRole: slotMemory?.recommendedCategory,
-                targetDateIso: slotMemory?.startDate || dateStr,
-                talents: candidatePool,
-              });
-              const topPick = ragResult.talent;
-              const firstName = (topPick.name || topPick.user?.name || "").split(" ")[0];
-
-              if (dateStr) {
-                // If date is present -> 1-Click Booking Card immediately!
-                const talentDisplayName = topPick.name || topPick.user?.name || "";
-                const talentDisplayCategory = topPick.category; // Already normalized by normalizeCategory()
-                const displayDate = dateStr;
-                const bubbleReply = ragResult.bubbleReply || `For your event on ${displayDate}, I picked **${talentDisplayName}** — ${ragResult.whyChoseReasoning}. You can lock them in with one click below:`;
-                const highlightBadge = ragResult.highlightBadge || `✓ Best fit for ${talentDisplayCategory} • ★ ${(topPick.rating || 4.9).toFixed(1)} • Free on ${displayDate}`;
-
-                return NextResponse.json({
-                  type: "one_click_booking",
-                  reply: bubbleReply,
-                  oneClickData: {
-                    talentId: topPick.id,
-                    talentProfileId: topPick.userId || topPick.id,
-                    talentName: talentDisplayName,
-                    category: talentDisplayCategory,
-                    talentRole: talentDisplayCategory,
-                    baseRate: topPick.baseRate,
-                    minRate: topPick.minRate || topPick.baseRate,
-                    maxRate: topPick.maxRate || (topPick.baseRate ? Math.round((topPick.baseRate * 1.5) / 1000) * 1000 : 0),
-                    rateRange: topPick.rateRange || formatRateRange(topPick.minRate, topPick.maxRate, topPick.baseRate),
-                    isNegotiable: true,
-                    imageUrl: topPick.images?.[0]?.url || topPick.user?.image || topPick.imageUrl || "",
-                    rating: topPick.rating || 4.9,
-                    eventName: `${slotMemory?.eventType || argsAny.eventType || "Event"} with ${cleanTalentName(talentDisplayName)}`,
-                    eventDate: dateStr,
-                    startDate: slotMemory?.startDate,
-                    startTime: slotMemory?.startTime || "18:00",
-                    endTime: slotMemory?.endTime || "22:00",
-                    callTime: `${slotMemory?.startTime || "18:00"} - ${slotMemory?.endTime || "22:00"}`,
-                    eventLocation: slotMemory?.eventLocation || argsAny.location || "BGC / Taguig",
-                    description: slotMemory?.notes || `Booking for ${talentDisplayName}.`,
-                    executiveMatchTitle: "RECOMMENDED TALENT • READY TO BOOK",
-                    highlightBadge,
-                    whyChoseReasoning: ragResult.whyChoseReasoning,
-                    roleFitRationale: ragResult.roleFitRationale,
-                    selectionReason: ragResult.whyChoseReasoning,
-                  },
-                  quickReplies: ["Change Time to 7:00 PM", "Browse Full Roster ↗"],
-                  slotMemory,
-                });
-              }
-
-              // Date missing -> Sharp diagnostic question text (NO CARDS!)
-              const talentDisplayNameNoDate = topPick.name || topPick.user?.name || "";
-              const talentDisplayCatNoDate = topPick.category;
-              return NextResponse.json({
-                type: "text",
-                reply: `I picked **${talentDisplayNameNoDate}** (${talentDisplayCatNoDate}) because ${ragResult.whyChoseReasoning || "they are a top-rated performer who keeps guests engaged"}. What date is your event so I can prepare your 1-click booking?`,
-                quickReplies: [
-                  "Dec 20 at 6:00 PM",
-                  "Dec 20 at 7:00 PM",
-                  "This Saturday at 6:00 PM",
-                  "Next Saturday at 6:00 PM",
-                ],
-              });
-            }
-          }
-
-          // 4. GET MY BOOKINGS -> Direct Bookings List Synthesis
-          if (item.name === "getMyBookings") {
-            if (!item.result.authenticated) {
-              return NextResponse.json({
-                type: "text",
-                reply: "Please log in to your client account so I can look up your active bookings and reservations.",
-                linkUrl: "/client/auth",
-                linkText: "Sign In",
-                quickReplies: ["Sign in", "Browse talents", "Help me book"],
-              });
-            }
-
-            const bookings = item.result.bookings || [];
-            const wrapUpText = bookings.length > 0
-              ? `You have **${bookings.length}** booking${bookings.length === 1 ? "" : "s"} on file. Review the status and schedule below:`
-              : "You do not have any active bookings yet. I would be delighted to help you discover and book the perfect talent!";
-
-            return NextResponse.json({
-              type: "booking_status",
-              reply: wrapUpText,
-              data: { bookings },
-              quickReplies: ["Book a talent", "Browse roster", "Help me plan an event"],
-            });
-          }
-
-          // 5. GET TALENT RATE & AVAILABILITY -> Interactive Intake Widget Synthesis
-          if (item.name === "getTalentRateAndAvailability") {
-            const res = item.result;
-            if (res.talent) {
-              const t = res.talent;
-
-              const responsePayload = {
-                type: "booking_intake",
-                reply: `I have prepared the reservation intake for **${t.name}**. Select your event details below to instantly generate your booking draft:`,
-                talent: {
-                  id: t.id,
-                  name: t.name,
-                  category: t.category,
-                  baseRate: t.baseRate,
-                  minRate: t.minRate,
-                  maxRate: t.maxRate,
-                  rateRange: t.rateRange || formatRateRange(t.minRate, t.maxRate, t.baseRate),
-                  rating: t.rating || 5.0,
-                  imageUrl: t.images?.[0]?.url || t.user?.image || "",
-                },
-                initialData: {
-                  eventName: "",
-                  eventDate: "",
-                  eventLocation: "BGC / Taguig",
-                },
-              };
-
-              return NextResponse.json(responsePayload);
-            }
-          }
+          const responsePayload = {
+            type: "one_click_booking",
+            reply: structured.reply,
+            oneClickData: {
+              talentId: talent.id,
+              talentProfileId: talent.userId,
+              talentName: talent.name,
+              category: talent.category,
+              talentRole: talent.category,
+              baseRate: talent.baseRate,
+              minRate: talent.minRate,
+              maxRate: talent.maxRate,
+              rateRange: talent.rateRange,
+              isNegotiable: true,
+              imageUrl: talent.imageUrl,
+              rating: talent.rating,
+              eventName,
+              eventDate: structured.date!,
+              startDate: structured.date!,
+              startTime,
+              endTime,
+              callTime: structured.callTime || `${startTime} – ${endTime}`,
+              eventLocation: structured.venue || updatedSlots.eventLocation || "BGC / Taguig",
+              description: `Booking for ${eventName}.`,
+              executiveMatchTitle: "RECOMMENDED TALENT • READY TO BOOK",
+              highlightBadge: `★ ${talent.rating.toFixed(1)} • Verified ${talent.category}`,
+              whyChoseReasoning: structured.selectionHighlight || `Top-rated ${talent.category} artist.`,
+              roleFitRationale: `Verified premier artist in ${talent.category}.`,
+              selectionReason: structured.selectionHighlight || `Recommended by ALM Concierge.`,
+            },
+            slotMemory: updatedSlots,
+            quickReplies: structured.quickReplies.length > 0
+              ? structured.quickReplies
+              : ["Confirm Booking Request", "Change Event Date", "Explore Other Talents"],
+            navPills: structured.navLinks.map((l) => ({ label: l.label, url: l.href })),
+          };
+          await persistSessionState(responsePayload);
+          return NextResponse.json(responsePayload);
         }
       }
 
-      // ── Final Standard Text Turn ──────────────────────────────────────────
-      let replyText = "";
-      try {
-        replyText = currentResponse.response.text() || "";
-      } catch {
-        replyText = "I am at your service to assist with talent bookings or event planning. How can I help you today?";
-      }
-
-      const nav = detectNavigationLink(trimmedMessage, replyText);
-      const { cleanReply, quickReplies } = extractSmartQuickReplies(replyText, trimmedMessage);
-
+      // Plain text response (talent recommended but no date yet, or pure FAQ/chat)
       const finalResponse = {
         type: "text",
-        reply: cleanReply,
-        linkUrl: nav.linkUrl,
-        linkText: nav.linkText,
-        quickReplies,
+        reply: structured.reply,
+        linkUrl: structured.navLinks[0]?.href || "",
+        linkText: structured.navLinks[0]?.label || "",
+        navPills: structured.navLinks.map((l) => ({ label: l.label, url: l.href })),
+        quickReplies: structured.quickReplies.length > 0
+          ? structured.quickReplies
+          : ["Recommend a Host", "Recommend a Singer", "Browse Roster"],
+        slotMemory: updatedSlots,
       };
 
-      // Cache generic FAQ / informational responses
       if (queryCache.isCacheable(trimmedMessage, history.length)) {
         queryCache.set(trimmedMessage, finalResponse);
       }
 
+      await persistSessionState(finalResponse);
       return NextResponse.json(finalResponse);
+
     } catch (error: any) {
       const errMsg = error?.message || String(error);
-      console.warn(`[API Chat] Gemini attempt error on key ${activeKey.maskedKey}:`, errMsg);
+      console.warn(`[ALM Concierge] Gemini attempt ${attempt + 1} error on key ${activeKey?.maskedKey}:`, errMsg);
 
-      // Check for rate limiting / quota exhaustion
       const isRateLimit =
         errMsg.includes("429") ||
         errMsg.includes("quota") ||
         errMsg.includes("RESOURCE_EXHAUSTED");
 
       if (isRateLimit) {
-        // Quarantine this specific key for 5 minutes
         keyPool.reportRateLimit(activeKey.key);
-
-        // Try to obtain another healthy key from the pool
         const nextKey = keyPool.getNextApiKey();
         if (nextKey && nextKey.key !== activeKey.key) {
           activeKey = nextKey;
-          console.info(`[API Chat] Retrying request with failover key: ${activeKey.maskedKey}`);
-          continue; // Retry loop with the healthy key!
+          console.info(`[ALM Concierge] Retrying with failover key: ${activeKey.maskedKey}`);
+          continue;
         }
       }
 
-      // If not a rate limit, or no alternate key is available, break to fallback
       break;
     }
   }
 
-  // ── ZERO-DOWNTIME LOCAL FALLBACK ─────────────────────────────────────────
-  // Guaranteed response: handles search, booking drafts, and roster advice locally
+  // ── ZERO-DOWNTIME LOCAL FALLBACK ──────────────────────────────────────────
+  console.log("[ALM Concierge] Mode: FALLBACK (local concierge)");
   try {
     const fallback = await handleLocalConcierge(trimmedMessage, history, userId, slotMemory);
     await persistSessionState(fallback);
     return NextResponse.json(fallback);
   } catch (fallbackError) {
-    console.error("Local concierge fallback error:", fallbackError);
+    console.error("[ALM Concierge] Local concierge fallback error:", fallbackError);
     return NextResponse.json({
       type: "text",
-      reply: "I am ready to assist you with booking our premier talents or coordinating event entertainment. What type of celebration are you organizing?",
+      reply: "I am ready to assist with booking our premier talents. What type of celebration are you organizing?",
       linkUrl: "/roster",
       linkText: "View Talent Roster",
       quickReplies: ["Book a Singer", "Recommend a Host", "Check My Bookings", "View Full Roster"],
@@ -793,7 +521,6 @@ export async function POST(req: Request) {
 }
 
 // ── Clear Session Handler ──────────────────────────────────────────────────
-// Allows 1-tap "Clear Chat" from client to wipe Redis ephemeral session memory
 export async function DELETE(req: Request) {
   try {
     const body = await req.json().catch(() => ({}));
@@ -807,7 +534,7 @@ export async function DELETE(req: Request) {
 
     return NextResponse.json({ success: true, message: "Chat session cleared." });
   } catch (err) {
-    console.warn("[API Chat DELETE] Failed to clear session:", err);
+    console.warn("[ALM Concierge DELETE] Failed to clear session:", err);
     return NextResponse.json({ success: true });
   }
 }

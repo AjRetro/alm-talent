@@ -170,6 +170,74 @@ export async function handleLocalConcierge(
   }
 
   // ══════════════════════════════════════════════════════════
+  // 0.5. PRESERVED TALENT + INCOMING DATE (Turn 1 picked talent, Turn 2 gives date like "Dec 20 at 6:00 PM")
+  // ══════════════════════════════════════════════════════════
+  if (currentSlots.selectedTalent && (currentSlots.date || currentSlots.startDate)) {
+    const matchedTalent = currentSlots.selectedTalent;
+    const cleanName = cleanTalentName(matchedTalent.name);
+    const displayDate = currentSlots.startDate || currentSlots.date;
+    return {
+      type: "one_click_booking",
+      reply: `I have updated your reservation to **${cleanName}** for ${displayDate}. Review the details below and confirm with one click:`,
+      oneClickData: {
+        talentId: matchedTalent.id,
+        talentProfileId: matchedTalent.profileId || matchedTalent.id,
+        talentName: cleanName,
+        category: matchedTalent.category,
+        talentRole: matchedTalent.category,
+        baseRate: matchedTalent.baseRate,
+        minRate: matchedTalent.minRate,
+        maxRate: matchedTalent.maxRate,
+        rateRange: matchedTalent.rateRange,
+        isNegotiable: true,
+        imageUrl: matchedTalent.imageUrl,
+        rating: matchedTalent.rating,
+        eventName: currentSlots.eventName || `Event with ${cleanName}`,
+        eventDate: displayDate || "Upcoming Event",
+        startDate: currentSlots.startDate,
+        endDate: currentSlots.endDate,
+        startTime: currentSlots.startTime || "18:00",
+        endTime: currentSlots.endTime || "22:00",
+        callTime: `${currentSlots.startTime || "18:00"} - ${currentSlots.endTime || "22:00"}`,
+        eventLocation: currentSlots.eventLocation || "BGC / Taguig",
+        description: currentSlots.notes || `Reserved via 1-Click AI Concierge for ${cleanName}.`,
+        executiveMatchTitle: "RECOMMENDED TALENT • READY TO BOOK",
+        highlightBadge: `★ ${(matchedTalent.rating || 5.0).toFixed(1)} • Verified ${matchedTalent.category}`,
+        whyChoseReasoning: `Client selected ${cleanName} for their event.`,
+        roleFitRationale: `Verified premier artist in ${matchedTalent.category}.`,
+        selectionReason: `Client selected ${cleanName}.`,
+      },
+      slotMemory: currentSlots,
+      quickReplies: [
+        "Confirm Booking Request",
+        "Change Time to 7:00 PM",
+        "Explore Other Talents ↗",
+      ],
+    };
+  }
+
+  // ══════════════════════════════════════════════════════════
+  // 0.6. MOA & RATE NEGOTIATION FAQ GUARDS
+  // ══════════════════════════════════════════════════════════
+  if (/\b(moa|memorandum of agreement|e-sign|contract|agreement)\b/i.test(lowerMsg)) {
+    return {
+      type: "text",
+      reply: "Once your talent accepts your booking request, they will issue an interactive MOA directly in your chat. You can review and e-sign it right in the app—making it official and legally binding under Philippine law (R.A. 8792).",
+      quickReplies: ["Browse Full Roster ↗", "Check My Bookings", "Recommend a Host"],
+      slotMemory: currentSlots,
+    };
+  }
+
+  if (/\b(negotiable|rate range|starting rate|pricing flexible|haggle)\b/i.test(lowerMsg) || (/\b(rate|price|fee)\b/i.test(lowerMsg) && /\b(negotiable|negotiate|discuss|final)\b/i.test(lowerMsg))) {
+    return {
+      type: "text",
+      reply: "Yes, all listed rates are negotiable starting ranges. Once the talent accepts your booking request, you can discuss and negotiate the final performance fee directly with them in chat.",
+      quickReplies: ["Explore Talent Roster ↗", "Recommend a Singer", "How does booking work?"],
+      slotMemory: currentSlots,
+    };
+  }
+
+  // ══════════════════════════════════════════════════════════
   // 1. SITE NAVIGATION & DIRECTORY QUERIES
   // ══════════════════════════════════════════════════════════
   if (/where\s*(is|are)\s*(the\s*)?(roster|catalog|talents?|artists?)(\s*page)?/i.test(lowerMsg)) {
@@ -297,8 +365,8 @@ export async function handleLocalConcierge(
 
       const talentCategoryMatches = currentSlots.selectedTalent && currentSlots.recommendedCategory
         ? currentSlots.selectedTalent.category
-            .toLowerCase()
-            .includes(currentSlots.recommendedCategory.toLowerCase().split(/[\s/]+/)[0])
+          .toLowerCase()
+          .includes(currentSlots.recommendedCategory.toLowerCase().split(/[\s/]+/)[0])
         : true;
 
       if (!currentSlots.selectedTalent || !talentCategoryMatches) {
