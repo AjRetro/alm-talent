@@ -7,6 +7,7 @@
 
 import { parseBookingEntities } from "./entity-parser";
 import { matchEventPlaybook } from "./event-playbooks";
+import { findTalentByFuzzyName, cleanTalentName } from "./fuzzy-matcher";
 
 export interface SelectedTalentSlot {
   id: string;
@@ -118,57 +119,69 @@ export function mergeUserTurnIntoSlots(
     merged.eventName = `${merged.eventType} Celebration`;
   }
 
-  // 7. Merge Selected Talent (via exact match, entity parsing, or quick reply selection)
+  // 7. Merge Selected Talent (Priority 1: Fuzzy Name Matching against Live Roster)
   const lower = userText.toLowerCase();
 
-  // ── Role/Discipline Switching Detection ─────────────────────────────────
-  const isSingingMentioned = /\b(sing|singer|singers|singing|song|songs|vocal|vocals|vocalist|vocalists|acoustic|serenade|melody|music|musician|band)\b/i.test(userText);
-  const isDancingMentioned = /\b(dance|dancer|dancers|dancing|choreograph|choreography|hiphop|choreo|breakdance)\b/i.test(userText);
-  const isHostingMentioned = /\b(host|hosts|hosting|emcee|emcees|mc|mcs|program\s*flow|master\s*of\s*ceremonies)\b/i.test(userText);
-  const isModelingMentioned = /\b(model|models|modeling|photoshoot|photo\s*shoot|shoot|runway|fashion|lookbook|editorial)\b/i.test(userText);
+  // Try robust fuzzy matching against all available live talents first
+  const fuzzyMatch = findTalentByFuzzyName(userText, knownTalents);
 
-  if (isSingingMentioned) {
-    merged.recommendedCategory = "Singer / Vocalist";
-    // Overwrite and clear previous non-singer talent selection
-    if (merged.selectedTalent && !/sing|vocal/i.test(merged.selectedTalent.category)) {
-      merged.selectedTalent = null;
+  if (fuzzyMatch) {
+    const t = fuzzyMatch.talent;
+    merged.selectedTalent = {
+      id: t.id,
+      profileId: t.profileId || (t as any).userId || t.id,
+      name: fuzzyMatch.matchedName,
+      category: t.category || "Professional Artist",
+      baseRate: t.baseRate || 7000,
+      minRate: t.minRate || 7000,
+      maxRate: t.maxRate || 15000,
+      rateRange: t.rateRange || "₱7,000 – ₱15,000",
+      isNegotiable: true,
+      rating: t.rating || 5.0,
+      imageUrl: t.imageUrl || (t as any).images?.[0]?.url || (t as any).user?.image || "",
+    };
+    merged.recommendedCategory = t.category;
+    const cleanName = cleanTalentName(fuzzyMatch.matchedName);
+    merged.eventName = `${merged.eventType || "Celebration"} with ${cleanName}`;
+  } else {
+    // ── Role/Discipline Switching Detection (Only if no specific talent matched) ──
+    const isSingingMentioned = /\b(sing|singer|singers|singing|song|songs|vocal|vocals|vocalist|vocalists|acoustic|serenade|melody|music|musician|band)\b/i.test(userText);
+    const isDancingMentioned = /\b(dance|dancer|dancers|dancing|choreograph|choreography|hiphop|choreo|breakdance)\b/i.test(userText);
+    const isHostingMentioned = /\b(host|hosts|hosting|emcee|emcees|mc|mcs|program\s*flow|master\s*of\s*ceremonies)\b/i.test(userText);
+    const isModelingMentioned = /\b(model|models|modeling|photoshoot|photo\s*shoot|shoot|runway|fashion|lookbook|editorial)\b/i.test(userText);
+
+    if (isSingingMentioned) {
+      merged.recommendedCategory = "Singer / Vocalist";
+      if (merged.selectedTalent && !/sing|vocal/i.test(merged.selectedTalent.category)) {
+        merged.selectedTalent = null;
+      }
+    } else if (isDancingMentioned) {
+      merged.recommendedCategory = "Dancer / Performer";
+      if (merged.selectedTalent && !/dance/i.test(merged.selectedTalent.category)) {
+        merged.selectedTalent = null;
+      }
+    } else if (isHostingMentioned) {
+      merged.recommendedCategory = "Host / Emcee";
+      if (merged.selectedTalent && !/host|emcee/i.test(merged.selectedTalent.category)) {
+        merged.selectedTalent = null;
+      }
+    } else if (isModelingMentioned) {
+      merged.recommendedCategory = "Model";
+      if (merged.selectedTalent && !/model/i.test(merged.selectedTalent.category)) {
+        merged.selectedTalent = null;
+      }
     }
-  } else if (isDancingMentioned) {
-    merged.recommendedCategory = "Dancer / Performer";
-    if (merged.selectedTalent && !/dance/i.test(merged.selectedTalent.category)) {
-      merged.selectedTalent = null;
-    }
-  } else if (isHostingMentioned) {
-    merged.recommendedCategory = "Host / Emcee";
-    if (merged.selectedTalent && !/host|emcee/i.test(merged.selectedTalent.category)) {
-      merged.selectedTalent = null;
-    }
-  } else if (isModelingMentioned) {
-    merged.recommendedCategory = "Model";
-    if (merged.selectedTalent && !/model/i.test(merged.selectedTalent.category)) {
-      merged.selectedTalent = null;
+
+    // Pronoun booking e.g. "book him", "book her", "book him guys"
+    if (parsed.isPronounBooking && current.selectedTalent) {
+      merged.selectedTalent = current.selectedTalent;
     }
   }
 
-  // A. If user used pronoun booking (e.g. "book him", "book her", "book him guys"), retain previously chosen talent
-  if (parsed.isPronounBooking && current.selectedTalent) {
-    merged.selectedTalent = current.selectedTalent;
-  } else {
-    // B. Check if user typed or clicked "Book [Name]"
-    for (const talent of knownTalents) {
-      const nameLower = talent.name.toLowerCase();
-      const firstNameLower = talent.name.split(" ")[0].toLowerCase();
-      if (
-        lower.includes(`book ${nameLower}`) ||
-        lower.includes(`book ${firstNameLower}`) ||
-        lower === nameLower ||
-        lower === firstNameLower ||
-        (parsed.talentName && (nameLower.includes(parsed.talentName.toLowerCase()) || parsed.talentName.toLowerCase().includes(nameLower)))
-      ) {
-        merged.selectedTalent = talent;
-        break;
-      }
-    }
+  // Always keep eventName in sync with the current selected talent
+  if (merged.selectedTalent) {
+    const cleanName = cleanTalentName(merged.selectedTalent.name);
+    merged.eventName = `${merged.eventType || "Event"} with ${cleanName}`;
   }
 
   // If parsed has talentName but not matched in knownTalents (NEVER create talent for pronouns like "him guys")
@@ -251,16 +264,16 @@ export function generateDiagnosticClarification(
     const isEntertainment = /entertainment|performance|singer|soothing/i.test(slots.eventType || "");
     const quickReplies = isEntertainment
       ? [
-          "🎤 Book a Live Singer",
-          "💃 Book a Dynamic Dancer",
-          "🎉 This Saturday at 7:00 PM",
-          "📅 Dec 20 at 6:00 PM",
+          "Book a Live Singer",
+          "Book a Dynamic Dancer",
+          "This Saturday at 7:00 PM",
+          "Dec 20 at 6:00 PM",
         ]
       : [
-          "🎉 Dec 20 at 6:00 PM",
-          "🎶 Dec 20 at 7:00 PM",
-          "📅 This Saturday at 6:00 PM",
-          "📅 Next Saturday at 6:00 PM",
+          "Dec 20 at 6:00 PM",
+          "Dec 20 at 7:00 PM",
+          "This Saturday at 6:00 PM",
+          "Next Saturday at 6:00 PM",
         ];
 
     return {
@@ -274,12 +287,12 @@ export function generateDiagnosticClarification(
   if (slots.selectedTalent && (!slots.date && !slots.startDate)) {
     const firstName = slots.selectedTalent.name.split(" ")[0];
     return {
-      acknowledgement: `Great pick — **${slots.selectedTalent.name}** (${slots.selectedTalent.category}) is available for bookings.`,
+      acknowledgement: `Great choice — **${slots.selectedTalent.name}** (${slots.selectedTalent.category}) is available!`,
       clarifyingQuestion: `What date is your event so I can prepare ${firstName}'s 1-click booking?`,
       quickReplies: [
-        "🎉 Dec 20 at 6:00 PM",
-        "📅 This Saturday at 6:00 PM",
-        "📅 Next Saturday at 6:00 PM",
+        "Dec 20 at 6:00 PM",
+        "This Saturday at 6:00 PM",
+        "Next Saturday at 6:00 PM",
         "Dec 25 at 7:00 PM",
       ],
     };
@@ -290,10 +303,10 @@ export function generateDiagnosticClarification(
     acknowledgement: `Hi! Welcome to ALM Agency.`,
     clarifyingQuestion: `Tell me about your event and date, and I'll pick the best talent for you.`,
     quickReplies: [
-      "🎉 Birthday Party on Dec 20",
-      "💍 Wedding Reception",
-      "⚡ Corporate Annual Gala",
-      "🎤 Book a Live Singer",
+      "Birthday Party on Dec 20",
+      "Wedding Reception",
+      "Corporate Annual Gala",
+      "Book a Live Singer",
     ],
   };
 }

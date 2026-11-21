@@ -24,9 +24,11 @@ import {
   RotateCcw,
   User,
   Loader2,
+  AlertCircle,
 } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
 import { toast } from "sonner";
 
@@ -232,6 +234,7 @@ const messageBubbleVariants: Variants = {
 };
 
 export default function FloatingChat() {
+  const router = useRouter();
   const { data: session, status } = useSession();
 
   const [isOpen, setIsOpen] = useState(false);
@@ -516,6 +519,32 @@ export default function FloatingChat() {
     if (/^\/?(clear(\s*chat|\s*history)?|reset(\s*chat|\s*history)?)$/i.test(text)) {
       setShowClearConfirm(true);
       setInput("");
+      return;
+    }
+
+    // Intercept Navigation Chips to actually navigate instead of sending dead chat messages
+    if (
+      text === "Explore Other Talents ↗" ||
+      text === "Explore Talent Roster ↗" ||
+      text === "View Full Roster ↗" ||
+      text === "Browse Full Roster ↗" ||
+      text === "Browse Full Roster" ||
+      text === "View Full Roster"
+    ) {
+      setIsOpen(false);
+      router.push("/roster");
+      return;
+    }
+
+    if (text === "Top 10 Hall of Fame ↗" || text === "View Hall of Fame ↗") {
+      setIsOpen(false);
+      router.push("/#hall-of-fame");
+      return;
+    }
+
+    if (text === "View Booking Storyboard ↗" || text === "3-Stage Booking Process ↗") {
+      setIsOpen(false);
+      router.push("/#how-it-works");
       return;
     }
 
@@ -884,7 +913,7 @@ export default function FloatingChat() {
       const uploadRes = await uploadSingleImage(file, { endpoint: "attachmentUploader" });
       if (uploadRes.success && uploadRes.url) {
         setIsSendingTalent(true);
-        const response = await sendClientMessage(selectedRoomId, userId, "📎 Attached File", uploadRes.url);
+        const response = await sendClientMessage(selectedRoomId, userId, "Attached File", uploadRes.url);
         if (response.success) {
           await loadRooms(true);
           toast.success("File sent!");
@@ -1392,8 +1421,9 @@ export default function FloatingChat() {
                                     </span>
                                   </div>
                                   {msg.draft.surchargeNote && (
-                                    <p className="text-[10px] text-[#18181B] dark:text-[#FFFFFF] bg-black/5 dark:bg-white/10 px-2 py-1 rounded-lg font-bold">
-                                      ⚠️ {msg.draft.surchargeNote}
+                                    <p className="text-[10px] text-[#18181B] dark:text-[#FFFFFF] bg-black/5 dark:bg-white/10 px-2 py-1 rounded-lg font-bold flex items-center gap-1">
+                                      <AlertCircle className="w-3 h-3 text-[#71717A] shrink-0" strokeWidth={1.75} />
+                                      <span>{msg.draft.surchargeNote}</span>
                                     </p>
                                   )}
                                   {msg.draft.description && (

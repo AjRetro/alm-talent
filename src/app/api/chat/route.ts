@@ -1,16 +1,18 @@
 // src/app/api/chat/route.ts
 import { NextResponse } from "next/server";
 import { GoogleGenerativeAI } from "@google/generative-ai";
+import prisma from "@/lib/prisma";
 import { CONCIERGE_TOOLS, executeToolFunction } from "@/lib/chat-tools";
 import { retrieveContext } from "@/lib/rag/retriever";
 import { retrieveDeepRAGContext, selectSingleBestTalent, normalizeCategory, getUnifiedRoster } from "@/lib/ai-rag-engine";
 import { formatRateRange } from "@/lib/rate-utils";
-import { ConversationSlotMemory } from "@/lib/ai/slot-engine";
+import { ConversationSlotMemory, INITIAL_SLOT_MEMORY } from "@/lib/ai/slot-engine";
 import { handleLocalConcierge } from "@/lib/local-concierge";
 import { checkFastPathIntent } from "@/lib/ai/intent-gate";
 import { queryCache } from "@/lib/ai/query-cache";
 import { keyPool } from "@/lib/ai/key-pool";
 import { redisRateLimit, redisSet, redisDel, REDIS_KEYS, REDIS_TTL } from "@/lib/redis";
+import { findTalentByFuzzyName, cleanTalentName, isExplicitPolicyQuery } from "@/lib/ai/fuzzy-matcher";
 
 // ── System Instruction ─────────────────────────────────────────────────────
 const SYSTEM_INSTRUCTION = `
@@ -344,6 +346,136 @@ export async function POST(req: Request) {
     }
   }
 
+  // ── LAYER 2.5: LIVE ROSTER & DETERMINISTIC PRIORITY ENGINE ──────────────
+  const liveTalents = await getUnifiedRoster();
+
+  // PRIORITY 1: EXPLICIT OR FUZZY TALENT MATCH (e.g. "book arck", "i want jan arick alberto", "please jan arick")
+  const fuzzyMatch = findTalentByFuzzyName(trimmedMessage, liveTalents);
+  if (fuzzyMatch) {
+    const matchedTalent = fuzzyMatch.talent;
+    const cleanName = cleanTalentName(fuzzyMatch.matchedName);
+
+    const currentSlots: ConversationSlotMemory = slotMemory ? { ...slotMemory } : { ...INITIAL_SLOT_MEMORY };
+
+    const minR = matchedTalent.minRate || matchedTalent.baseRate || 0;
+    const maxR = matchedTalent.maxRate || (matchedTalent.baseRate ? Math.round((matchedTalent.baseRate * 1.5) / 1000) * 1000 : 0);
+    const rateRangeStr = matchedTalent.rateRange || formatRateRange(minR, maxR, matchedTalent.baseRate);
+
+    currentSlots.selectedTalent = {
+      id: matchedTalent.id,
+      profileId: matchedTalent.userId || matchedTalent.id,
+      name: cleanName,
+      category: matchedTalent.category,
+      baseRate: matchedTalent.baseRate,
+      minRate: minR,
+      maxRate: maxR,
+      rateRange: rateRangeStr,
+      isNegotiable: true,
+      rating: matchedTalent.rating || 5.0,
+      imageUrl: matchedTalent.images?.[0]?.url || matchedTalent.user?.image || matchedTalent.imageUrl || "",
+    };
+
+    currentSlots.recommendedCategory = matchedTalent.category;
+    const baseType = currentSlots.eventType || "Event";
+    currentSlots.eventName = `${baseType} with ${cleanName}`;
+    slotMemory = currentSlots;
+
+    const displayDate = currentSlots.startDate || currentSlots.date;
+    if (displayDate) {
+      const responsePayload = {
+        type: "one_click_booking",
+        reply: `I have updated your reservation to **${cleanName}** for your ${baseType} on ${displayDate}. Review the details below and confirm with one click:`,
+        oneClickData: {
+          talentId: matchedTalent.id,
+          talentProfileId: matchedTalent.userId || matchedTalent.id,
+          talentName: cleanName,
+          category: matchedTalent.category,
+          talentRole: matchedTalent.category,
+          baseRate: matchedTalent.baseRate,
+          minRate: minR,
+          maxRate: maxR,
+          rateRange: rateRangeStr,
+          isNegotiable: true,
+          imageUrl: matchedTalent.images?.[0]?.url || matchedTalent.user?.image || matchedTalent.imageUrl || "",
+          rating: matchedTalent.rating || 5.0,
+          eventName: currentSlots.eventName,
+          eventDate: displayDate,
+          startDate: currentSlots.startDate,
+          endDate: currentSlots.endDate,
+          startTime: currentSlots.startTime || "18:00",
+          endTime: currentSlots.endTime || "22:00",
+          callTime: `${currentSlots.startTime || "18:00"} - ${currentSlots.endTime || "22:00"}`,
+          eventLocation: currentSlots.eventLocation || "BGC / Taguig",
+          description: currentSlots.notes || `Reserved via 1-Click AI Concierge for ${currentSlots.eventName}.`,
+          executiveMatchTitle: "RECOMMENDED TALENT • READY TO BOOK",
+          highlightBadge: `★ ${(matchedTalent.rating || 5.0).toFixed(1)} • Verified ${matchedTalent.category}`,
+          whyChoseReasoning: `Selected per client request for ${cleanName}.`,
+          roleFitRationale: `Verified premier artist in ${matchedTalent.category}.`,
+          selectionReason: `Client selected ${cleanName}.`,
+        },
+        slotMemory: currentSlots,
+        quickReplies: [
+          "Confirm Booking Request",
+          "Change Time to 7:00 PM",
+          "Explore Other Talents ↗",
+        ],
+      };
+      await persistSessionState(responsePayload);
+      return NextResponse.json(responsePayload);
+    }
+
+    // Date is missing -> ask for date in concise 2-sentence warm luxury voice
+    const responsePayload = {
+      type: "text",
+      reply: `I have selected **${cleanName}** (${matchedTalent.category}) for your event. What date is your celebration so I can prepare your 1-click booking?`,
+      linkUrl: `/roster/${matchedTalent.userId || matchedTalent.id}`,
+      linkText: `View ${cleanName}'s Profile`,
+      navPills: [
+        { label: `View ${cleanName}'s Profile ↗`, url: `/roster/${matchedTalent.userId || matchedTalent.id}` },
+        { label: "Explore Talent Roster ↗", url: "/roster" },
+      ],
+      quickReplies: [
+        "Dec 20 at 6:00 PM",
+        "This Saturday at 6:00 PM",
+        "Next Saturday at 6:00 PM",
+        "Explore Other Talents ↗",
+      ],
+      slotMemory: currentSlots,
+    };
+    await persistSessionState(responsePayload);
+    return NextResponse.json(responsePayload);
+  }
+
+  // PRIORITY 2: NAVIGATION CHIPS INTERCEPTOR
+  if (
+    /^(explore\s*other\s*talents|explore\s*talent\s*roster|view\s*full\s*roster|browse\s*full\s*roster|see\s*other\s*talents)/i.test(trimmedMessage)
+  ) {
+    const navResponse = {
+      type: "text",
+      reply: "You can explore our complete roster of verified artists, singers, emcees, and models on the Roster page.",
+      linkUrl: "/roster",
+      linkText: "View Full Roster",
+      quickReplies: ["Recommend a Host", "Recommend a Singer", "Top Talents in Hall of Fame ↗"],
+    };
+    await persistSessionState(navResponse);
+    return NextResponse.json(navResponse);
+  }
+
+  // PRIORITY 3: SHORT INPUT / GIBBERISH GUARD
+  if (trimmedMessage.length <= 3 && !/^(hi|yo|ok|yes|no)$/i.test(trimmedMessage)) {
+    const shortResponse = {
+      type: "text",
+      reply: "How can I assist with your event today? You can ask for a talent recommendation, check rates, or schedule a booking.",
+      quickReplies: [
+        "Recommend a talent for my birthday party",
+        "I need a singer for an event",
+        "Explore Talent Roster ↗",
+      ],
+    };
+    await persistSessionState(shortResponse);
+    return NextResponse.json(shortResponse);
+  }
+
   // ── LAYER 3: MULTI-KEY POOL & HEALTH SELECTION ───────────────────────────
   let activeKey = keyPool.getNextApiKey();
 
@@ -372,11 +504,14 @@ export async function POST(req: Request) {
         ragContext = "(Context unavailable)";
       }
 
-      // Build system instruction with RAG context injected
-      const systemWithRAG = SYSTEM_INSTRUCTION.replace("{RAG_CONTEXT}", ragContext);
+      // Build system instruction with RAG context and live roster injected
+      const compactRosterSummary = liveTalents.slice(0, 20).map((t: any) =>
+        `- ${t.name || t.user?.name} (ID: ${t.id}, Category: ${t.category}, Rates: ${formatRateRange(t.minRate, t.maxRate, t.baseRate)}, Rating: ${t.rating || 5.0})`
+      ).join("\n");
+      const systemWithRAG = SYSTEM_INSTRUCTION.replace("{RAG_CONTEXT}", `${ragContext}\n\nLIVE TALENT ROSTER IN ALM DATABASE:\n${compactRosterSummary}`);
 
       const genAI = new GoogleGenerativeAI(activeKey.key);
-      const modelName = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+      const modelName = process.env.GEMINI_MODEL || "gemini-3.5-flash";
       const model = genAI.getGenerativeModel({
         model: modelName,
         systemInstruction: systemWithRAG,
@@ -493,7 +628,7 @@ export async function POST(req: Request) {
                     isNegotiable: true,
                     imageUrl: topPick.images?.[0]?.url || topPick.user?.image || topPick.imageUrl || "",
                     rating: topPick.rating || 4.9,
-                    eventName: slotMemory?.eventName || argsAny.eventType || "Private Celebration",
+                    eventName: `${slotMemory?.eventType || argsAny.eventType || "Event"} with ${cleanTalentName(talentDisplayName)}`,
                     eventDate: dateStr,
                     startDate: slotMemory?.startDate,
                     startTime: slotMemory?.startTime || "18:00",
@@ -519,10 +654,10 @@ export async function POST(req: Request) {
                 type: "text",
                 reply: `I picked **${talentDisplayNameNoDate}** (${talentDisplayCatNoDate}) because ${ragResult.whyChoseReasoning || "they are a top-rated performer who keeps guests engaged"}. What date is your event so I can prepare your 1-click booking?`,
                 quickReplies: [
-                  "🎉 Dec 20 at 6:00 PM",
-                  "🎶 Dec 20 at 7:00 PM",
-                  "📅 This Saturday at 6:00 PM",
-                  "📅 Next Saturday at 6:00 PM",
+                  "Dec 20 at 6:00 PM",
+                  "Dec 20 at 7:00 PM",
+                  "This Saturday at 6:00 PM",
+                  "Next Saturday at 6:00 PM",
                 ],
               });
             }

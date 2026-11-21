@@ -55,10 +55,10 @@ How can I elevate your event today?`,
         { label: "Brand Partnerships ↗", url: "/partners" },
       ],
       quickReplies: [
-        "🎉 Recommend a talent for my birthday party",
-        "🎤 I need a singer for an event",
-        "🧭 Where is the Roster page?",
-        "🏆 Top talents in Hall of Fame",
+        "Recommend a talent for my birthday party",
+        "I need a singer for an event",
+        "Where is the Roster page?",
+        "Top talents in Hall of Fame",
       ],
     };
   }
@@ -86,9 +86,9 @@ How may I assist your event planning today?`,
         { label: "Top 10 Hall of Fame ↗", url: "/#hall-of-fame" },
       ],
       quickReplies: [
-        "🎉 Recommend a talent for my birthday party",
-        "🎤 I need a singer for an event",
-        "🧭 Where is the Roster page?",
+        "Recommend a talent for my birthday party",
+        "I need a singer for an event",
+        "Where is the Roster page?",
         "Check My Bookings",
       ],
     };
@@ -275,7 +275,7 @@ Once signed in, you can monitor pending booking requests, chat directly with tal
       type: "text",
       reply: `**ALM Talent & Event Management Agency** is headquartered at:
 
-📍 **ALM Executive Tower, 28th Street cor. 7th Avenue, Bonifacio Global City (BGC), Taguig, Metro Manila, Philippines**.
+**ALM Executive Tower, 28th Street cor. 7th Avenue, Bonifacio Global City (BGC), Taguig, Metro Manila, Philippines**.
 
 While our executive offices are in BGC, our artists and production teams fulfill bookings across Metro Manila, destination resorts (Boracay, Palawan, Cebu), and select international engagements.`,
       linkUrl: "/partners",
@@ -306,9 +306,9 @@ While our executive offices are in BGC, our artists and production teams fulfill
 
 Please let me know if you would like to proceed with a booking, adjust any requirements, or explore other artists on our roster.`,
       quickReplies: [
-        "🎉 Recommend a talent for my birthday party",
-        "🎤 Book a Singer",
-        "🧭 View Full Roster",
+        "Recommend a talent for my birthday party",
+        "Book a Singer",
+        "View Full Roster",
       ],
     };
   }
