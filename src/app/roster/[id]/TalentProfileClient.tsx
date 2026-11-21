@@ -2,6 +2,7 @@
 "use client";
 
 import { useState, useEffect, useMemo } from "react";
+import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
@@ -46,6 +47,11 @@ export default function TalentProfileClient({ initialTalent }: TalentProfileClie
   const [isSubmittingBooking, setIsSubmittingBooking] = useState(false);
   const [activeReviewFilter, setActiveReviewFilter] = useState("Top Reviews"); 
   const [isCopied, setIsCopied] = useState(false); 
+  const [isMounted, setIsMounted] = useState(false);
+
+  useEffect(() => {
+    setIsMounted(true);
+  }, []); 
 
   // Real-time clock helpers for date/time validation
   const isStartDateToday = Boolean(
@@ -132,7 +138,10 @@ export default function TalentProfileClient({ initialTalent }: TalentProfileClie
       return;
     }
 
-    if (!userId) return;
+    if (!userId) {
+      setIsAuthModalOpen(true);
+      return;
+    }
     setIsSubmittingBooking(true);
     
     const formattedDescription = `Event Dates: ${bookingDateRange.from.toLocaleDateString()} to ${bookingDateRange.to.toLocaleDateString()}
@@ -165,15 +174,11 @@ ${description}`;
   };
 
   const openBookingModal = () => {
-    if (!userId) {
-      setIsAuthModalOpen(true);
-    } else {
-      setIsModalOpen(true);
-    }
+    setIsModalOpen(true);
   };
 
   useEffect(() => {
-    if (isModalOpen) {
+    if (isModalOpen || isAuthModalOpen || Boolean(selectedImage)) {
       document.body.style.overflow = "hidden";
     } else {
       document.body.style.overflow = "auto";
@@ -181,7 +186,7 @@ ${description}`;
     return () => {
       document.body.style.overflow = "auto";
     };
-  }, [isModalOpen]);
+  }, [isModalOpen, isAuthModalOpen, selectedImage]);
 
   const info = talent.info || {
     bio: "",
@@ -598,222 +603,290 @@ ${description}`;
         <div className="flex-1"></div>
       </div>
 
-      {/* LIGHTBOX MODAL */}
-      <AnimatePresence>
-        {selectedImage && (
-          <div className="fixed inset-0 z-[110] flex items-center justify-center p-4">
-            <motion.div 
-              initial={{ opacity: 0 }} 
-              animate={{ opacity: 1 }} 
-              exit={{ opacity: 0 }} 
-              onClick={() => setSelectedImage(null)} 
-              className="absolute inset-0 bg-black/90 backdrop-blur-sm cursor-pointer" 
-            />
-            
-            <button 
-              onClick={() => setSelectedImage(null)} 
-              className="absolute top-6 right-6 w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors z-20 cursor-pointer"
-            >
-              <X className="w-6 h-6" />
-            </button>
-
-            <motion.div 
-              initial={{ opacity: 0, scale: 0.95 }} 
-              animate={{ opacity: 1, scale: 1 }} 
-              exit={{ opacity: 0, scale: 0.95 }} 
-              className="relative z-10 max-w-5xl w-full max-h-[90vh] flex items-center justify-center"
-            >
-              <Image 
-                src={selectedImage} 
-                alt="Enlarged view" 
-                width={1200}
-                height={1200}
-                className="max-w-full max-h-[90vh] object-contain rounded-lg"
-              />
-            </motion.div>
-          </div>
-        )}
-      </AnimatePresence>
-
-      {/* BOOKING REQUEST MODAL */}
-      <AnimatePresence>
-        {isModalOpen && (
-          <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6">
-            <motion.div 
-              initial={{ opacity: 0 }} 
-              animate={{ opacity: 1 }} 
-              exit={{ opacity: 0 }} 
-              onClick={() => setIsModalOpen(false)} 
-              className="absolute inset-0 bg-[#18181B]/60 backdrop-blur-sm cursor-pointer" 
-            />
-            
-            <motion.div 
-              initial={{ opacity: 0, scale: 0.95, y: 20 }} 
-              animate={{ opacity: 1, scale: 1, y: 0 }} 
-              exit={{ opacity: 0, scale: 0.95, y: 20 }} 
-              transition={{ type: "spring", damping: 25, stiffness: 300 }}
-              className="bg-white w-full max-w-xl rounded-[2rem] lg:rounded-[2.5rem] relative z-10 shadow-2xl max-h-[90vh] sm:max-h-[85vh] flex flex-col overflow-hidden border border-black/5"
-            >
-              {/* Sticky Header */}
-              <div className="flex justify-between items-start p-6 lg:p-8 pb-4 sm:pb-5 border-b border-black/5 bg-white shrink-0">
-                <div>
-                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#F4F4F5] text-[#52525B] border border-[#E4E4E7]/70 text-[9px] font-black uppercase tracking-wider mb-1.5">
-                    <Sparkles className="w-3 h-3 text-[#18181B]" />
-                    Official Booking Request
-                  </div>
-                  <h3 className="text-xl lg:text-2xl font-black tracking-tighter text-[#18181B]">Book {talent.name}</h3>
-                  <p className="text-xs lg:text-sm font-medium text-[#71717A] mt-0.5">Fill out your event details below to initiate instant booking clearance.</p>
-                </div>
+      {/* PORTAL MODALS (Rendered directly in document.body to prevent stacking context clipping) */}
+      {isMounted && typeof document !== "undefined" && createPortal(
+        <>
+          {/* LIGHTBOX MODAL */}
+          <AnimatePresence>
+            {selectedImage && (
+              <motion.div 
+                key="lightbox-modal-overlay"
+                initial={{ opacity: 0 }} 
+                animate={{ opacity: 1 }} 
+                exit={{ opacity: 0 }} 
+                transition={{ duration: 0.2 }}
+                className="fixed inset-0 z-[110] flex items-center justify-center p-4"
+              >
+                <div 
+                  onClick={() => setSelectedImage(null)} 
+                  className="absolute inset-0 bg-black/90 backdrop-blur-sm cursor-pointer" 
+                />
+                
                 <button 
                   type="button"
-                  onClick={() => setIsModalOpen(false)} 
-                  className="w-8 h-8 lg:w-10 lg:h-10 rounded-full bg-black/5 hover:bg-black/10 flex items-center justify-center transition-colors shrink-0 cursor-pointer active:scale-95"
-                  aria-label="Close modal"
+                  onClick={() => setSelectedImage(null)} 
+                  className="absolute top-6 right-6 w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors z-20 cursor-pointer"
+                  aria-label="Close enlarged image"
                 >
-                  <X className="w-4 h-4 lg:w-5 lg:h-5 text-[#18181B]" />
+                  <X className="w-6 h-6" />
                 </button>
-              </div>
 
-              {/* Scrollable Form Body */}
-              <div className="flex-1 overflow-y-auto p-6 lg:p-8 py-5 space-y-4 lg:space-y-5 scrollbar-thin scrollbar-thumb-black/20 hover:scrollbar-thumb-black/40 scrollbar-track-black/5">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 lg:gap-5">
-                  <div className="space-y-1.5 lg:space-y-2">
-                    <label className="text-[9px] lg:text-[10px] font-black uppercase tracking-widest text-[#18181B] pl-1">Event Name</label>
-                    <input type="text" value={eventName} onChange={e => setEventName(e.target.value)} placeholder="e.g. Manila Fashion Week 2026" className="w-full bg-[#FAFAFA] border border-[#E4E4E7]/60 hover:border-[#18181B]/50 rounded-xl lg:rounded-2xl px-4 py-3 lg:py-3.5 text-xs lg:text-sm font-medium text-[#18181B] focus:outline-none focus:border-[#18181B] transition-colors" />
-                  </div>
-                  <div className="space-y-1.5 lg:space-y-2">
-                    <label className="text-[9px] lg:text-[10px] font-black uppercase tracking-widest text-[#18181B] pl-1">Event Date (Start - End)</label>
-                    <DateTimePicker 
-                      placeholder="Select start & end date..." 
-                      onChange={(val) => setBookingDateRange(val as DateRange)} 
-                      className="w-full [&>button]:w-full [&>button]:bg-[#FAFAFA] [&>button]:border [&>button]:border-[#E4E4E7]/60 hover:[&>button]:border-[#18181B]/50 [&>button]:rounded-xl lg:[&>button]:rounded-2xl [&>button]:px-4 [&>button]:py-3 lg:[&>button]:py-3.5 [&>button]:text-xs lg:[&>button]:text-sm [&>button]:font-medium [&>button]:text-[#18181B] focus:[&>button]:border-[#18181B] focus:[&>button]:outline-none transition-colors"
-                    />
-                  </div>
-                </div>
+                <motion.div 
+                  key="lightbox-modal-content"
+                  initial={{ opacity: 0, scale: 0.95 }} 
+                  animate={{ opacity: 1, scale: 1 }} 
+                  exit={{ opacity: 0, scale: 0.95 }} 
+                  transition={{ duration: 0.2 }}
+                  className="relative z-10 max-w-5xl w-full max-h-[90vh] flex items-center justify-center pointer-events-auto"
+                >
+                  <Image 
+                    src={selectedImage} 
+                    alt="Enlarged view" 
+                    width={1200}
+                    height={1200}
+                    className="max-w-full max-h-[90vh] object-contain rounded-lg"
+                  />
+                </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 lg:gap-5">
-                  <div className="space-y-1.5 lg:space-y-2">
-                    <label className="text-[9px] lg:text-[10px] font-black uppercase tracking-widest text-[#18181B] pl-1 flex items-center justify-between">
-                      <span>Start Time</span>
-                      {isStartDateToday && (
-                        <span className="text-[9px] text-[#18181B] font-bold normal-case">
-                          Min: {currentHHmm}
+          {/* BOOKING REQUEST MODAL */}
+          <AnimatePresence>
+            {isModalOpen && (
+              <motion.div 
+                key="booking-request-overlay"
+                initial={{ opacity: 0 }} 
+                animate={{ opacity: 1 }} 
+                exit={{ opacity: 0 }} 
+                transition={{ duration: 0.2 }}
+                className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6"
+              >
+                <div 
+                  onClick={() => setIsModalOpen(false)} 
+                  className="absolute inset-0 bg-[#18181B]/60 backdrop-blur-sm cursor-pointer" 
+                />
+                
+                <motion.div 
+                  key="booking-request-card"
+                  initial={{ opacity: 0, scale: 0.95, y: 16 }} 
+                  animate={{ opacity: 1, scale: 1, y: 0 }} 
+                  exit={{ opacity: 0, scale: 0.95, y: 16 }} 
+                  transition={{ type: "spring", damping: 26, stiffness: 320 }}
+                  className="bg-white w-full max-w-xl rounded-[2rem] lg:rounded-[2.5rem] relative z-10 shadow-2xl max-h-[90vh] sm:max-h-[85vh] flex flex-col overflow-hidden border border-[#E4E4E7]"
+                >
+                  {/* Sticky Header */}
+                  <div className="flex justify-between items-start p-6 lg:p-8 pb-4 sm:pb-5 border-b border-black/5 bg-white shrink-0">
+                    <div>
+                      <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#F4F4F5] text-[#52525B] border border-[#E4E4E7]/70 text-[9px] font-black uppercase tracking-wider mb-1.5">
+                        <Sparkles className="w-3 h-3 text-[#18181B]" />
+                        Official Booking Request
+                      </div>
+                      <h3 className="text-xl lg:text-2xl font-black tracking-tighter text-[#18181B]">
+                        Book {talent.name || "Talent"}
+                      </h3>
+                      <p className="text-xs lg:text-sm font-medium text-[#71717A] mt-0.5">
+                        Fill out your event details below to initiate instant booking clearance.
+                      </p>
+                    </div>
+                    <button 
+                      type="button"
+                      onClick={() => setIsModalOpen(false)} 
+                      className="w-8 h-8 lg:w-10 lg:h-10 rounded-full bg-black/5 hover:bg-black/10 flex items-center justify-center transition-colors shrink-0 cursor-pointer active:scale-95"
+                      aria-label="Close modal"
+                    >
+                      <X className="w-4 h-4 lg:w-5 lg:h-5 text-[#18181B]" />
+                    </button>
+                  </div>
+
+                  {/* Scrollable Form Body */}
+                  <div className="flex-1 overflow-y-auto p-6 lg:p-8 py-5 space-y-4 lg:space-y-5 scrollbar-thin scrollbar-thumb-black/20 hover:scrollbar-thumb-black/40 scrollbar-track-black/5">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 lg:gap-5">
+                      <div className="space-y-1.5 lg:space-y-2">
+                        <label className="text-[9px] lg:text-[10px] font-black uppercase tracking-widest text-[#18181B] pl-1">Event Name</label>
+                        <input 
+                          type="text" 
+                          value={eventName} 
+                          onChange={e => setEventName(e.target.value)} 
+                          placeholder="e.g. Manila Fashion Week 2026" 
+                          className="w-full bg-[#FAFAFA] border border-[#E4E4E7]/60 hover:border-[#18181B]/50 rounded-xl lg:rounded-2xl px-4 py-3 lg:py-3.5 text-xs lg:text-sm font-medium text-[#18181B] focus:outline-none focus:border-[#18181B] transition-colors" 
+                        />
+                      </div>
+                      <div className="space-y-1.5 lg:space-y-2">
+                        <label className="text-[9px] lg:text-[10px] font-black uppercase tracking-widest text-[#18181B] pl-1">Event Date (Start - End)</label>
+                        <DateTimePicker 
+                          mode="range"
+                          variant="standard"
+                          placeholder="Select start & end date..." 
+                          onChange={(val) => setBookingDateRange(val as DateRange)} 
+                          className="w-full [&>button]:w-full [&>button]:bg-[#FAFAFA] [&>button]:border [&>button]:border-[#E4E4E7]/60 hover:[&>button]:border-[#18181B]/50 [&>button]:rounded-xl lg:[&>button]:rounded-2xl [&>button]:px-4 [&>button]:py-3 lg:[&>button]:py-3.5 [&>button]:text-xs lg:[&>button]:text-sm [&>button]:font-medium [&>button]:text-[#18181B] focus:[&>button]:border-[#18181B] focus:[&>button]:outline-none transition-colors"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 lg:gap-5">
+                      <div className="space-y-1.5 lg:space-y-2">
+                        <label className="text-[9px] lg:text-[10px] font-black uppercase tracking-widest text-[#18181B] pl-1 flex items-center justify-between">
+                          <span>Start Time</span>
+                          {isStartDateToday && (
+                            <span className="text-[9px] text-[#18181B] font-bold normal-case">
+                              Min: {currentHHmm}
+                            </span>
+                          )}
+                        </label>
+                        <input 
+                          type="time" 
+                          value={startTime} 
+                          min={isStartDateToday ? currentHHmm : undefined}
+                          onChange={e => {
+                            const val = e.target.value;
+                            if (isStartDateToday && val < currentHHmm) {
+                              toast.error(`Cannot select a past time for today (current time: ${currentHHmm}).`);
+                              setStartTime(currentHHmm);
+                            } else {
+                              setStartTime(val);
+                            }
+                          }} 
+                          className="w-full bg-[#FAFAFA] border border-[#E4E4E7]/60 hover:border-[#18181B]/50 rounded-xl lg:rounded-2xl px-4 py-3 lg:py-3.5 text-xs lg:text-sm font-medium text-[#18181B] focus:outline-none focus:border-[#18181B] transition-colors" 
+                        />
+                      </div>
+                      <div className="space-y-1.5 lg:space-y-2">
+                        <label className="text-[9px] lg:text-[10px] font-black uppercase tracking-widest text-[#18181B] pl-1">End Time</label>
+                        <input 
+                          type="time" 
+                          value={endTime} 
+                          min={isSingleDay && startTime ? startTime : undefined}
+                          onChange={e => setEndTime(e.target.value)} 
+                          className="w-full bg-[#FAFAFA] border border-[#E4E4E7]/60 hover:border-[#18181B]/50 rounded-xl lg:rounded-2xl px-4 py-3 lg:py-3.5 text-xs lg:text-sm font-medium text-[#18181B] focus:outline-none focus:border-[#18181B] transition-colors" 
+                        />
+                      </div>
+                    </div>
+                    
+                    <div className="space-y-1.5 lg:space-y-2">
+                      <label className="text-[9px] lg:text-[10px] font-black uppercase tracking-widest text-[#18181B] pl-1">Venue (Location)</label>
+                      <input 
+                        type="text" 
+                        value={eventLocation} 
+                        onChange={e => setEventLocation(e.target.value)} 
+                        placeholder="e.g. BGC, Metro Manila / Shangri-La" 
+                        className="w-full bg-[#FAFAFA] border border-[#E4E4E7]/60 hover:border-[#18181B]/50 rounded-xl lg:rounded-2xl px-4 py-3 lg:py-3.5 text-xs lg:text-sm font-medium text-[#18181B] focus:outline-none focus:border-[#18181B] transition-colors" 
+                      />
+                    </div>
+
+                    <div className="space-y-1.5 lg:space-y-2">
+                      <label className="text-[9px] lg:text-[10px] font-black uppercase tracking-widest text-[#18181B] pl-1">Description</label>
+                      <textarea 
+                        rows={4} 
+                        value={description} 
+                        onChange={e => setDescription(e.target.value)} 
+                        placeholder="Describe the event, the role expected, and any specific requirements..." 
+                        className="w-full bg-[#FAFAFA] border border-[#E4E4E7]/60 hover:border-[#18181B]/50 rounded-xl lg:rounded-2xl px-4 py-3 lg:py-3.5 text-xs lg:text-sm font-medium text-[#18181B] focus:outline-none focus:border-[#18181B] transition-colors resize-none"
+                      />
+                    </div>
+                  </div>
+
+                  {/* Action Footer */}
+                  <div className="p-6 lg:p-8 py-4 sm:py-5 border-t border-black/5 bg-white shrink-0 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-[0_-4px_20px_rgba(0,0,0,0.03)] z-20">
+                    <div className="hidden sm:block text-left">
+                      <div className="flex items-center gap-2">
+                        <p className="text-[9px] lg:text-[10px] font-bold uppercase tracking-widest text-[#71717A]">Negotiable Rate Range</p>
+                        <span className="text-[8px] font-black uppercase tracking-wider px-1.5 py-0.2 rounded-full bg-[#F4F4F5] text-[#18181B] border border-[#E4E4E7]/60">
+                          Negotiable
+                        </span>
+                        {bookingDaysCount > 1 && (
+                          <span className="text-[8.5px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#F4F4F5] text-[#18181B] border border-[#E4E4E7]/60">
+                            {bookingDaysCount} Days
+                          </span>
+                        )}
+                      </div>
+                      <p className="text-base lg:text-lg font-black text-[#18181B]">
+                        {formatRateRange(talent.minRate, talent.maxRate, talent.baseRate)}
+                        <span className="text-[9px] lg:text-[10px] text-[#71717A] ml-0.5">/day</span>
+                        {bookingDaysCount > 1 && estimatedTotalRange.max > 0 && (
+                          <span className="ml-2 text-xs font-black text-[#52525B]">
+                            (Est. Range: {estimatedTotalRange.formatted})
+                          </span>
+                        )}
+                      </p>
+                      <p className="text-[9px] font-medium text-[#71717A] mt-0.5">
+                        Final rate is negotiable upon communication with ALM Management.
+                      </p>
+                    </div>
+                    <div className="w-full sm:w-auto flex flex-col sm:flex-row items-center gap-2">
+                      {!userId && (
+                        <span className="text-[9px] font-bold text-[#71717A] uppercase tracking-wider hidden lg:inline">
+                          Sign-in required to submit
                         </span>
                       )}
-                    </label>
-                    <input 
-                      type="time" 
-                      value={startTime} 
-                      min={isStartDateToday ? currentHHmm : undefined}
-                      onChange={e => {
-                        const val = e.target.value;
-                        if (isStartDateToday && val < currentHHmm) {
-                          toast.error(`Cannot select a past time for today (current time: ${currentHHmm}).`);
-                          setStartTime(currentHHmm);
-                        } else {
-                          setStartTime(val);
-                        }
-                      }} 
-                      className="w-full bg-[#FAFAFA] border border-[#E4E4E7]/60 hover:border-[#18181B]/50 rounded-xl lg:rounded-2xl px-4 py-3 lg:py-3.5 text-xs lg:text-sm font-medium text-[#18181B] focus:outline-none focus:border-[#18181B] transition-colors" 
-                    />
+                      <button 
+                        disabled={isSubmittingBooking} 
+                        onClick={handleBookingSubmit} 
+                        className="w-full sm:w-auto bg-[#18181B] hover:bg-[#27272A] text-[#FFFFFF] px-8 py-3.5 lg:py-4 rounded-full font-black uppercase tracking-widest text-[9px] lg:text-[10px] shadow-[0_4px_14px_rgba(24,24,27,0.18)] hover:shadow-xl hover:scale-105 active:scale-95 disabled:opacity-50 transition-all flex items-center justify-center gap-2 cursor-pointer"
+                      >
+                        {isSubmittingBooking && <Loader2 className="w-4 h-4 animate-spin" />}
+                        {userId ? "Submit Request" : "Sign In to Request"}
+                      </button>
+                    </div>
                   </div>
-                  <div className="space-y-1.5 lg:space-y-2">
-                    <label className="text-[9px] lg:text-[10px] font-black uppercase tracking-widest text-[#18181B] pl-1">End Time</label>
-                    <input 
-                      type="time" 
-                      value={endTime} 
-                      min={isSingleDay && startTime ? startTime : undefined}
-                      onChange={e => setEndTime(e.target.value)} 
-                      className="w-full bg-[#FAFAFA] border border-[#E4E4E7]/60 hover:border-[#18181B]/50 rounded-xl lg:rounded-2xl px-4 py-3 lg:py-3.5 text-xs lg:text-sm font-medium text-[#18181B] focus:outline-none focus:border-[#18181B] transition-colors" 
-                    />
-                  </div>
-                </div>
+                </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+
+          {/* AUTH MODAL */}
+          <AnimatePresence>
+            {isAuthModalOpen && (
+              <motion.div 
+                key="auth-modal-overlay"
+                initial={{ opacity: 0 }} 
+                animate={{ opacity: 1 }} 
+                exit={{ opacity: 0 }} 
+                transition={{ duration: 0.2 }}
+                className="fixed inset-0 z-[120] flex items-center justify-center p-4"
+              >
+                <div 
+                  onClick={() => setIsAuthModalOpen(false)} 
+                  className="absolute inset-0 bg-black/50 backdrop-blur-sm cursor-pointer" 
+                />
                 
-                <div className="space-y-1.5 lg:space-y-2">
-                  <label className="text-[9px] lg:text-[10px] font-black uppercase tracking-widest text-[#18181B] pl-1">Venue (Location)</label>
-                  <input type="text" value={eventLocation} onChange={e => setEventLocation(e.target.value)} placeholder="e.g. BGC, Metro Manila / Shangri-La" className="w-full bg-[#FAFAFA] border border-[#E4E4E7]/60 hover:border-[#18181B]/50 rounded-xl lg:rounded-2xl px-4 py-3 lg:py-3.5 text-xs lg:text-sm font-medium text-[#18181B] focus:outline-none focus:border-[#18181B] transition-colors" />
-                </div>
-
-                <div className="space-y-1.5 lg:space-y-2">
-                  <label className="text-[9px] lg:text-[10px] font-black uppercase tracking-widest text-[#18181B] pl-1">Description</label>
-                  <textarea rows={4} value={description} onChange={e => setDescription(e.target.value)} placeholder="Describe the event, the role expected, and any specific requirements..." className="w-full bg-[#FAFAFA] border border-[#E4E4E7]/60 hover:border-[#18181B]/50 rounded-xl lg:rounded-2xl px-4 py-3 lg:py-3.5 text-xs lg:text-sm font-medium text-[#18181B] focus:outline-none focus:border-[#18181B] transition-colors resize-none"></textarea>
-                </div>
-              </div>
-
-              {/* Action Footer */}
-              <div className="p-6 lg:p-8 py-4 sm:py-5 border-t border-black/5 bg-white shrink-0 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-[0_-4px_20px_rgba(0,0,0,0.03)] z-20">
-                <div className="hidden sm:block text-left">
-                  <div className="flex items-center gap-2">
-                    <p className="text-[9px] lg:text-[10px] font-bold uppercase tracking-widest text-[#71717A]">Negotiable Rate Range</p>
-                    <span className="text-[8px] font-black uppercase tracking-wider px-1.5 py-0.2 rounded-full bg-[#F4F4F5] text-[#18181B] border border-[#E4E4E7]/60">
-                      Negotiable
-                    </span>
-                    {bookingDaysCount > 1 && (
-                      <span className="text-[8.5px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#F4F4F5] text-[#18181B] border border-[#E4E4E7]/60">
-                        {bookingDaysCount} Days
-                      </span>
-                    )}
-                  </div>
-                  <p className="text-base lg:text-lg font-black text-[#18181B]">
-                    {formatRateRange(talent.minRate, talent.maxRate, talent.baseRate)}
-                    <span className="text-[9px] lg:text-[10px] text-[#71717A] ml-0.5">/day</span>
-                    {bookingDaysCount > 1 && estimatedTotalRange.max > 0 && (
-                      <span className="ml-2 text-xs font-black text-[#52525B]">
-                        (Est. Range: {estimatedTotalRange.formatted})
-                      </span>
-                    )}
-                  </p>
-                  <p className="text-[9px] font-medium text-[#71717A] mt-0.5">
-                    Final rate is negotiable upon communication with ALM Management.
-                  </p>
-                </div>
-                <button 
-                  disabled={isSubmittingBooking} 
-                  onClick={handleBookingSubmit} 
-                  className="w-full sm:w-auto bg-[#18181B] hover:bg-[#27272A] text-[#FFFFFF] px-8 py-3.5 lg:py-4 rounded-full font-black uppercase tracking-widest text-[9px] lg:text-[10px] shadow-[0_4px_14px_rgba(24,24,27,0.18)] hover:shadow-xl hover:scale-105 active:scale-95 disabled:opacity-50 transition-all flex items-center justify-center gap-2 cursor-pointer"
+                <motion.div 
+                  key="auth-modal-card"
+                  initial={{ opacity: 0, scale: 0.95, y: 16 }} 
+                  animate={{ opacity: 1, scale: 1, y: 0 }} 
+                  exit={{ opacity: 0, scale: 0.95, y: 16 }} 
+                  transition={{ type: "spring", damping: 26, stiffness: 320 }}
+                  className="relative z-10 bg-white max-w-sm w-full p-8 rounded-[2rem] shadow-2xl text-center border border-[#E4E4E7]"
                 >
-                  {isSubmittingBooking && <Loader2 className="w-4 h-4 animate-spin" />}
-                  Submit Request
-                </button>
-              </div>
-            </motion.div>
-          </div>
-        )}
-      </AnimatePresence>
-
-      {/* AUTH MODAL */}
-      <AnimatePresence>
-        {isAuthModalOpen && (
-          <div className="fixed inset-0 z-[110] flex items-center justify-center p-4">
-            <motion.div 
-              initial={{ opacity: 0 }} 
-              animate={{ opacity: 1 }} 
-              exit={{ opacity: 0 }} 
-              onClick={() => setIsAuthModalOpen(false)} 
-              className="absolute inset-0 bg-black/40 backdrop-blur-sm cursor-pointer" 
-            />
-            
-            <motion.div 
-              initial={{ opacity: 0, scale: 0.95 }} 
-              animate={{ opacity: 1, scale: 1 }} 
-              exit={{ opacity: 0, scale: 0.95 }} 
-              className="relative z-10 bg-white max-w-sm w-full p-8 rounded-3xl shadow-2xl text-center"
-            >
-              <h3 className="text-xl font-black text-[#18181B] mb-2">Sign In Required</h3>
-              <p className="text-sm text-[#71717A] mb-6">You need to be logged in to book {talent.name.split(' ')[0]}.</p>
-              
-              <div className="flex flex-col gap-3">
-                <Link href="/client/auth" className="bg-[#18181B] hover:bg-[#27272A] text-white px-6 py-3 rounded-full font-black uppercase tracking-widest text-[10px] shadow-md shadow-black/10 transition-all active:scale-95">
-                  Go to Login
-                </Link>
-                <button onClick={() => setIsAuthModalOpen(false)} className="px-6 py-3 rounded-full font-black uppercase tracking-widest text-[10px] text-[#71717A] hover:text-[#18181B] transition-colors cursor-pointer">
-                  Cancel
-                </button>
-              </div>
-            </motion.div>
-          </div>
-        )}
-      </AnimatePresence>
+                  <div className="w-12 h-12 rounded-full bg-[#F4F4F5] border border-[#E4E4E7] flex items-center justify-center mx-auto mb-4">
+                    <CalendarCheck className="w-6 h-6 text-[#18181B]" />
+                  </div>
+                  <h3 className="text-xl font-black text-[#18181B] mb-2 tracking-tight">Sign In Required</h3>
+                  <p className="text-xs text-[#71717A] mb-6 leading-relaxed">
+                    You need to be signed in as a client to submit a booking request for {(talent?.name || "this talent").split(' ')[0]}.
+                  </p>
+                  
+                  <div className="flex flex-col gap-2.5">
+                    <Link 
+                      href={`/client/auth?callbackUrl=/roster/${talent.id}`} 
+                      className="w-full bg-[#18181B] hover:bg-[#27272A] text-white py-3.5 rounded-full font-black uppercase tracking-widest text-[10px] shadow-md shadow-black/10 transition-all active:scale-95 flex items-center justify-center gap-2"
+                    >
+                      Sign In as Client <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+                    <button 
+                      type="button"
+                      onClick={() => setIsAuthModalOpen(false)} 
+                      className="w-full py-2.5 rounded-full font-black uppercase tracking-widest text-[10px] text-[#71717A] hover:text-[#18181B] transition-colors cursor-pointer"
+                    >
+                      Cancel
+                    </button>
+                  </div>
+                </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </>,
+        document.body
+      )}
     </>
   );
 }
