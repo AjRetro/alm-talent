@@ -53,12 +53,16 @@ export default function ClientAuthPage() {
     }
   }, [])
 
-  // Auto-fill most recently saved email on initial load if available
+  // Track if we have already hydrated the remembered email strictly ONCE on initial mount
+  const hasHydratedEmailRef = useRef(false)
+
+  // Auto-fill most recently saved email strictly ONCE on initial load if available
   useEffect(() => {
-    if (rememberedAccounts.length > 0 && !emailValue) {
+    if (!hasHydratedEmailRef.current && rememberedAccounts.length > 0) {
       setEmailValue(rememberedAccounts[0].email)
+      hasHydratedEmailRef.current = true
     }
-  }, [rememberedAccounts, emailValue])
+  }, [rememberedAccounts])
   
   // --- LOADING & ANIMATION STATES ---
   const [loading, setLoading] = useState(false)

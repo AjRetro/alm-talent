@@ -199,19 +199,29 @@ ${data.description?.trim() || "No additional special requests provided."}`;
       }
     }
 
-    const realTalentId = talent?.id || data.talentId;
+    const realTalentId = result.data.talentId || talent?.id || data.talentId;
 
-    // 3. Find the ChatRoom for the success card
-    const chatRoom = await prisma.chatRoom.findFirst({
+    // 3. Find or ensure ChatRoom exists for the success card and direct messaging
+    let chatRoom = await prisma.chatRoom.findFirst({
       where: { clientId: data.clientId, talentId: realTalentId },
       select: { id: true },
     });
+
+    if (!chatRoom) {
+      chatRoom = await prisma.chatRoom.create({
+        data: {
+          clientId: data.clientId,
+          talentId: realTalentId,
+        },
+        select: { id: true },
+      });
+    }
 
     return {
       success: true,
       data: {
         bookingId: result.data.id,
-        chatRoomId: chatRoom?.id || null,
+        chatRoomId: chatRoom.id,
         talentName: talent?.user?.name || "Talent",
         talentProfileId: realTalentId,
         eventDate: displayRange,

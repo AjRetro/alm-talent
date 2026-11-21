@@ -21,6 +21,20 @@ export interface MOAPayload {
   scopeOfServices: string;
   specialTerms?: string;
   issuedAt: string;  // ISO string
+
+  // Talent Signature (Dual-Signature: required before issuing)
+  talentSignedName: string;
+  talentSignatureData: string; // canvas data URL or typed text
+  talentSignedAt: string;     // ISO string
+  talentSignatureType?: "DRAW" | "TYPE";
+
+  // Client Counter-Signature (Client confirms)
+  clientSignedName?: string;
+  clientSignatureData?: string;
+  clientSignedAt?: string;
+  clientSignatureType?: "DRAW" | "TYPE";
+
+  // Backward compatibility aliases
   signedAt?: string; // ISO string
   signatureData?: string; // canvas data URL or typed text
   signatureType?: "DRAW" | "TYPE";
