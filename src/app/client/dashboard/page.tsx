@@ -280,8 +280,8 @@ export default function ClientDashboard() {
               <h3 className="text-xl sm:text-2xl font-black text-white">{userData.name}</h3>
               <p className="text-xs sm:text-sm font-medium text-white/60 mt-1">{userData.organization || "Private Client"}</p>
               
-              <div className="mt-3 sm:mt-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/10 text-white/80 text-[8px] sm:text-[9px] font-black uppercase tracking-widest">
-                <ShieldCheck className="w-3 h-3 text-brand" />
+              <div className="mt-3 sm:mt-4 flex items-center justify-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-white/70">
+                <ShieldCheck className="w-3.5 h-3.5 text-white/80" />
                 <span>Verified Client</span>
               </div>
 
@@ -430,7 +430,7 @@ export default function ClientDashboard() {
                         <div key={booking.id} className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 sm:p-6 bg-white dark:bg-white/5 border border-[#E4E4E7]/60 hover:border-[#18181B]/30 rounded-2xl sm:rounded-3xl hover:shadow-md transition-all">
                           <div>
                             <div className="flex items-center gap-2 mb-1.5 sm:mb-2">
-                              <span className={`text-[8px] sm:text-[9px] font-black uppercase tracking-widest px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full ${
+                              <span className={`text-[8px] sm:text-[9px] font-black uppercase tracking-widest px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-md ${
                                 booking.status === "CONFIRMED" ? "bg-[#F4F4F5] text-[#18181B] border border-[#E4E4E7]/60" : booking.status === "PENDING" ? "bg-[#F4F4F5] text-[#52525B] border border-[#E4E4E7]/70" : booking.status === "COMPLETED" ? "bg-[#F4F4F5] text-[#18181B] border border-[#E4E4E7]" : booking.status === "REJECTED" ? "bg-[#F4F4F5] text-[#18181B] border border-[#E4E4E7]" : "bg-black/5 dark:bg-white/10 text-carbon dark:text-chrome"
                               }`}>
                                 {booking.status}

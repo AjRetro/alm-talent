@@ -4,7 +4,7 @@
 import React, { useRef } from "react";
 import Image from "next/image";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
-import { Bot, Sparkles, Check, ArrowRight, Zap, ShieldCheck } from "lucide-react";
+import { Bot, Check, ArrowRight, Zap, ShieldCheck } from "lucide-react";
 
 interface SmartAiMatch3DProps {
   talentImage?: string;
@@ -80,12 +80,9 @@ export function SmartAiMatch3D({
                 ALM AI Concierge
               </span>
             </div>
-            <div className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-              <span className="text-[8px] font-sans font-bold text-emerald-400 uppercase tracking-wider">
-                Live RAG Sync
-              </span>
-            </div>
+            <span className="text-[9px] font-medium uppercase tracking-[0.16em] text-white/70">
+              Live RAG Sync
+            </span>
           </div>
 
           {/* Chat Watermark Texture */}
@@ -177,7 +174,7 @@ export function SmartAiMatch3D({
           className="absolute -bottom-3 left-6 right-6 p-2 rounded-xl bg-[#18181B] border border-[#27272A] shadow-[0_16px_36px_rgba(24,24,27,0.35)] flex items-center justify-between text-white"
         >
           <div className="flex items-center gap-2 pl-1">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+            <span className="w-2 h-2 rounded-full bg-emerald-400" />
             <span className="text-[10px] font-heading font-black uppercase tracking-wider text-white">
               1-Click Fast Pass Ready
             </span>

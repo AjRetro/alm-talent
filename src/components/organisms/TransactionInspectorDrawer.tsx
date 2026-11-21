@@ -4,7 +4,7 @@ import React, { useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { 
   X, CheckCircle2, Clock, ShieldCheck, Download, 
-  FileText, Sparkles, Building2, User, Calendar, 
+  FileText, Building2, User, Calendar, 
   MapPin, Lock, Zap, ArrowRight, Banknote, AlertCircle
 } from "lucide-react";
 import { exportToPDF, exportToCSV } from "@/lib/export-utils";
@@ -284,7 +284,7 @@ export function TransactionInspectorDrawer({
               {/* 5-Step Money Pipeline Timeline */}
               <div className="p-5 rounded-2xl bg-white dark:bg-midnight/40 border border-black/10 dark:border-white/5 shadow-sm space-y-4">
                 <div className="flex items-center gap-2">
-                  <div className="w-2 h-2 rounded-full bg-brand animate-pulse" />
+                  <div className="w-2 h-2 rounded-full bg-brand" />
                   <h4 className="text-xs font-black uppercase tracking-widest text-midnight dark:text-white">
                     Money Lifecycle Timeline
                   </h4>
@@ -368,7 +368,7 @@ export function TransactionInspectorDrawer({
                     <div className={`w-6 h-6 rounded-full flex items-center justify-center shrink-0 text-xs shadow-sm z-10${
                       isClaimed ? "bg-charcoal text-white" : "bg-black/10 dark:bg-white/10 text-carbon dark:text-white/60"
                     }`}>
-                      {isClaimed ? "💎" : "5"}
+                      {isClaimed ? "✓" : "5"}
                     </div>
                     <div className="min-w-0 flex-1 pt-0.5">
                       <div className="flex items-center justify-between">

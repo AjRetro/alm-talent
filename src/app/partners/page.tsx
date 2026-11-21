@@ -283,12 +283,6 @@ export default function PartnershipPage() {
           <div className="w-full lg:w-[42%] p-6 sm:p-10 lg:p-16 flex flex-col justify-between relative z-10 border-b lg:border-b-0 lg:border-r border-white/10">
             <div>
               <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-                {/* Clean, authentic label badge without clutter */}
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-white/20 bg-white/10 backdrop-blur-md mb-6 sm:mb-8">
-                  <Handshake className="w-3.5 h-3.5 text-[#FFFFFF]" />
-                  <span className="text-[9px] sm:text-[10px] font-black uppercase tracking-widest text-[#F4F4F5]">ALM Partnerships</span>
-                </div>
-
                 <h1 className="text-4xl sm:text-5xl lg:text-7xl font-black tracking-tighter text-[#FFFFFF] leading-[0.9] mb-4 sm:mb-6">
                   Elevating <br /><span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFFFFF] via-[#F4F4F5] to-[#A1A1AA]">Brands.</span>
                 </h1>
@@ -340,7 +334,7 @@ export default function PartnershipPage() {
                     <MessageSquare className="w-3.5 h-3.5" />
                     My Inquiry & Chat
                     {messages.length > 0 && (
-                      <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-white" />
                     )}
                   </button>
                   <button

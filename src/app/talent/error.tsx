@@ -2,7 +2,7 @@
 
 import React, { useEffect } from "react";
 import Link from "next/link";
-import { RotateCcw, Home, Sparkles } from "lucide-react";
+import { RotateCcw, Home, AlertCircle } from "lucide-react";
 
 export default function TalentError({
   error,
@@ -20,11 +20,7 @@ export default function TalentError({
       <div className="w-full max-w-md bg-white dark:bg-[#18181B] border border-[#E4E4E7] dark:border-[#27272A] rounded-3xl p-6 sm:p-8 shadow-2xl backdrop-blur-xl text-center relative overflow-hidden">
         <div className="relative z-10 flex flex-col items-center">
           <div className="w-14 h-14 rounded-2xl bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7] dark:border-[#3F3F46] flex items-center justify-center mb-5">
-            <Sparkles className="w-7 h-7" />
-          </div>
-
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F4F5] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] text-[9px] font-bold uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] mb-2">
-            <span>Talent Studio Guard</span>
+            <AlertCircle className="w-7 h-7" />
           </div>
 
           <h2 className="font-heading text-xl sm:text-2xl font-bold tracking-tight text-[#18181B] dark:text-[#FAFAFA] mb-2">

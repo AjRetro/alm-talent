@@ -13,14 +13,12 @@ import {
   Calendar,
   MapPin,
   CheckCircle2,
-  Sparkles,
   Lock,
   ArrowRight,
   ArrowDown,
   Clock,
   ExternalLink,
   Star,
-  Zap,
   RotateCcw,
   User,
   Loader2,
@@ -1068,12 +1066,11 @@ export default function FloatingChat() {
               <div className="flex items-center justify-between mb-3">
                 <div className="flex items-center gap-2.5">
                   <div className="w-8 h-8 rounded-full bg-[#FFFFFF] flex items-center justify-center text-[#18181B] font-black shadow-sm">
-                    <Sparkles size={16} />
+                    <Bot size={16} />
                   </div>
                   <div>
                     <h3 className="font-black tracking-tight text-base leading-none">ALM Concierge</h3>
-                    <p className="text-[10px] text-[#E4E4E7] font-semibold mt-0.5 flex items-center gap-1">
-                      <Zap size={9} className="text-[#E4E4E7]" />
+                    <p className="text-[10px] text-[#E4E4E7] font-semibold mt-0.5">
                       AI-Powered Talent Booking
                     </p>
                   </div>
@@ -1210,9 +1207,8 @@ export default function FloatingChat() {
                             {/* 2. TALENT RESULTS MINI-CARDS */}
                             {msg.type === "talent_results" && (
                               <div className="rounded-2xl p-4 bg-white dark:bg-[#18181B] border border-black/10 dark:border-white/15 shadow-sm rounded-bl-sm space-y-3">
-                                <div className="flex items-start gap-2 text-xs text-[#27272A] dark:text-[#E4E4E7]">
-                                  <Sparkles size={14} className="text-[#18181B] dark:text-[#FFFFFF] shrink-0 mt-0.5" />
-                                  <div className="flex-1 font-medium leading-relaxed">
+                                <div className="text-xs text-[#27272A] dark:text-[#E4E4E7]">
+                                  <div className="font-medium leading-relaxed">
                                     <FormattedMessage content={msg.text} />
                                   </div>
                                 </div>
@@ -1679,7 +1675,6 @@ export default function FloatingChat() {
                       disabled={isLoading}
                       className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl border border-[#E4E4E7]/60 dark:border-[#27272A] bg-[#F4F4F5]/80 dark:bg-[#18181B] px-3 py-1.5 text-[9px] font-bold text-[#18181B] dark:text-[#A1A1AA] hover:bg-[#F4F4F5] dark:hover:bg-[#27272A] hover:border-[#18181B]/30 transition-all active:scale-[0.97] disabled:opacity-50"
                     >
-                      <Sparkles className="w-2.5 h-2.5 text-[#18181B] dark:text-[#FAFAFA] shrink-0" strokeWidth={1.75} />
                       <span>{q}</span>
                     </button>
                   ))}
@@ -2027,7 +2022,6 @@ export default function FloatingChat() {
             >
               <MessageCircle size={24} className="stroke-[2.5]" />
               <span className="absolute -top-1 -right-1 flex h-3.5 w-3.5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-white border-2 border-[#18181B]"></span>
               </span>
             </motion.div>

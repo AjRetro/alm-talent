@@ -8,7 +8,7 @@ import { motion, AnimatePresence, Variants } from "framer-motion";
 import {
   Star, CheckCircle2,
   X, UserPlus, Mail, Lock, DollarSign, Tag,
-  Pencil, Ban, Trash2, MoreHorizontal, Sparkles, Users, User, Loader2, Download,
+  Pencil, Ban, Trash2, MoreHorizontal, Users, User, Loader2, Download,
   Eye, EyeOff
 } from "lucide-react";
 import Image from "next/image";
@@ -340,7 +340,7 @@ export default function AdminTalentsPage() {
         title="Talent Roster"
         breadcrumb="Roster Management"
         badge={
-          <span className="px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7] dark:border-[#3F3F46]">
+          <span className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#71717A] tabular-nums">
             {dbTalents.length} Profiles
           </span>
         }
@@ -579,10 +579,6 @@ export default function AdminTalentsPage() {
             >
               <div className="p-8 bg-[#FAFAFA] dark:bg-[#18181B] border-b border-[#E4E4E7] dark:border-[#27272A] flex justify-between items-start shrink-0">
                 <div>
-                  <span className="px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest mb-3 inline-flex items-center gap-1.5 shadow-sm dark:shadow-none border bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border-[#E4E4E7] dark:border-[#3F3F46]">
-                    {editingId ? <Pencil className="w-3 h-3" /> : <Sparkles className="w-3 h-3" />}
-                    {editingId ? "Edit Roster" : "System Access"}
-                  </span>
                   <h2 className="text-2xl font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tight">
                     {editingId ? "Edit Talent" : "Provision Talent"}
                   </h2>

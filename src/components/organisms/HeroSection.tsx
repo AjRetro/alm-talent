@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Spotlight } from "@/components/ui/spotlight";
 import { HeroParallax } from "@/components/ui/hero-parallax";
-import { Star, ArrowRight, Sparkles } from "lucide-react";
+import { Star, ArrowRight } from "lucide-react";
 import { getLandingTalents, getLandingStats } from "@/actions/landing";
 
 export default function HeroSection() {
@@ -67,11 +67,6 @@ function HeroHeaderContent({ stats }: { stats: { talentsCount: string; eventsCou
       
       {/* PERFORMANCE FIX 1: The Zero-Lag Glowing Orb */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[150%] sm:w-[800px] h-[150%] sm:h-[600px] bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.9)_0%,rgba(255,255,255,0.5)_40%,transparent_70%)] pointer-events-none z-[-1]"></div>
-
-      <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1, duration: 0.3 }} className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[#E4E4E7]/60 bg-[#FFFFFF]/90 backdrop-blur-md shadow-sm relative">
-        <Sparkles className="w-4 h-4 text-[#18181B]" strokeWidth={1.75} />
-        <span className="text-[10px] sm:text-xs font-heading font-black uppercase tracking-widest text-[#52525B]">The Agency Roster</span>
-      </motion.div>
       
       <div className="relative flex items-center h-[125px] xs:h-[135px] sm:h-[140px] md:h-[160px] lg:h-[180px] w-full">
         <AnimatePresence mode="wait">
@@ -106,7 +101,6 @@ function HeroHeaderContent({ stats }: { stats: { talentsCount: string; eventsCou
           href="/roster" 
           className="group inline-flex px-8 py-4 text-xs sm:text-sm font-heading font-black uppercase tracking-widest rounded-full transition-all duration-200 items-center justify-center gap-3 bg-[#18181B] text-[#FFFFFF] hover:bg-[#27272A] border border-[#27272A] shadow-[0_12px_28px_-6px_rgba(24,24,27,0.3)] hover:-translate-y-1 active:scale-[0.96]"
         >
-          <span className="w-2 h-2 rounded-full bg-[#FFFFFF] animate-pulse shadow-[0_0_8px_rgba(255,255,255,0.6)]" />
           <span>Explore Roster</span>
           <ArrowRight className="w-4 h-4 text-[#FFFFFF] group-hover:translate-x-1 transition-transform" strokeWidth={1.75} />
         </Link>

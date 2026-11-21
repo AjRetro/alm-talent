@@ -467,16 +467,6 @@ export default function ClientAuthPage() {
 
                     <div className="p-6 sm:p-10">
                       <div className="mb-6 sm:mb-8 text-center">
-                        {isLogin && isAdminPortal && (
-                          <motion.div
-                            initial={{ opacity: 0, y: -4 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#18181B] text-white text-[10px] font-bold border border-[#18181B]/40 tracking-wider uppercase mb-2.5 shadow-sm"
-                          >
-                            <span className="w-1.5 h-1.5 rounded-full bg-brand animate-pulse" />
-                            Operations Portal Sign In
-                          </motion.div>
-                        )}
                         <h2 className="text-2xl sm:text-3xl font-black text-midnight tracking-tight mb-1.5 sm:mb-2">{isLogin ? "Log In" : "Create Account"}</h2>
                         <p className="text-xs font-medium text-nickel">{isLogin ? (isAdminPortal ? "Sign in with your administrative credentials." : "Enter your credentials to securely book talent.") : "Register to request availability and quotes."}</p>
                       </div>

@@ -8,7 +8,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useTheme } from "next-themes";
 import {
   LayoutDashboard, Calendar, Wallet, UserCircle, Menu, X,
-  LogOut, Sparkles, Search, Bell, FileUp, Star, Award,
+  LogOut, Search, Bell, FileUp, Star, Award,
   CheckCircle2, MessageSquare, Settings, ChevronRight,
   Loader2, Shield, Camera, Sun, Moon, Monitor,
   Eye, EyeOff,
@@ -421,7 +421,7 @@ export default function TalentLayout({ children }: { children: React.ReactNode }
               >
                 <Bell className="w-5 h-5" />
                 {urgentCount > 0 && (
-                  <span className="absolute top-3 right-3 w-2 h-2 bg-[#18181B] dark:bg-[#FAFAFA] rounded-full border-2 border-surface animate-pulse" />
+                  <span className="absolute top-3 right-3 w-2 h-2 bg-[#18181B] dark:bg-[#FAFAFA] rounded-full border-2 border-surface" />
                 )}
               </button>
 
@@ -479,7 +479,7 @@ export default function TalentLayout({ children }: { children: React.ReactNode }
             {userId && (
               <Link href={`/roster/${userId}`} target="_blank"
                 className="hidden lg:flex items-center gap-2 bg-[#18181B] dark:bg-[#FAFAFA] text-white dark:text-[#18181B] px-5 py-3 rounded-2xl text-[10px] font-black uppercase tracking-widest hover:bg-[#27272A] dark:hover:bg-white hover:scale-[1.02] active:scale-[0.98] transition-all shadow-[0_4px_14px_rgba(24,24,27,0.18)]">
-                <Sparkles className="w-4 h-4 text-white dark:text-[#18181B]" /> Public Profile
+                Public Profile
               </Link>
             )}
           </div>

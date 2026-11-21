@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useRef, useState, useEffect, useCallback } from "react";
-import { PenLine, Type, RotateCcw, Check, Sparkles } from "lucide-react";
+import { PenLine, Type, RotateCcw, Check } from "lucide-react";
 
 export interface SignaturePadProps {
   value?: string; // Existing base64 PNG data URL or empty

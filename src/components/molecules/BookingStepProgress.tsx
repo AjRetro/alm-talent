@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Check, Sparkles, Calendar, ShieldCheck, FileText } from "lucide-react";
+import { Check, Calendar, ShieldCheck, FileText } from "lucide-react";
 
 interface BookingStepProgressProps {
   currentStep: 1 | 2 | 3;
@@ -45,11 +45,7 @@ export function BookingStepProgress({ currentStep, className = "" }: BookingStep
                 }`}
               >
                 {isCompleted ? (
-                  currentStep === 3 && step.number === 3 ? (
-                    <Sparkles size={12} className="text-white" />
-                  ) : (
-                    <Check size={12} className="stroke-[3]" />
-                  )
+                  <Check size={12} className="stroke-[3]" />
                 ) : (
                   step.number
                 )}

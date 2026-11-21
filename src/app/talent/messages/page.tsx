@@ -7,7 +7,7 @@ import { useSession } from "next-auth/react";
 import { motion, AnimatePresence, Variants } from "framer-motion";
 import { 
   MessageSquare, Search, Send, CheckCircle2, 
-  XCircle, Clock, ShieldAlert, User, Sparkles, 
+  XCircle, Clock, ShieldAlert, User, 
   Loader2, Inbox, ShieldCheck, FileIcon, ExternalLink, ChevronLeft, Download,
   FileSignature
 } from "lucide-react";
@@ -254,7 +254,7 @@ export default function TalentDirectMessages() {
       const uploadRes = await uploadSingleImage(file, { endpoint: "attachmentUploader" });
       if (uploadRes.success && uploadRes.url) {
         setIsSending(true);
-        const response = await sendTalentMessage(selectedRoom.id, userId, "📎 Attached File", uploadRes.url);
+        const response = await sendTalentMessage(selectedRoom.id, userId, "Attached File", uploadRes.url);
         if (response.success) {
           await loadRooms(true);
           toast.success("File attached successfully!");
@@ -353,14 +353,11 @@ export default function TalentDirectMessages() {
           </div>
         </div>
 
-        {/* Request Counter Pill */}
+        {/* Request Counter */}
         <div className="flex items-center gap-2 self-start sm:self-auto">
-          <div className="px-4 py-2.5 rounded-xl bg-[#F4F4F5] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] flex items-center gap-2 shadow-sm">
-            <Sparkles className="w-3.5 h-3.5 text-[#18181B] dark:text-[#FAFAFA]" />
-            <span className="text-[10px] font-black uppercase tracking-widest text-[#18181B] dark:text-[#FAFAFA]">
-              {requestChats.length} Pending {requestChats.length === 1 ? "Request" : "Requests"}
-            </span>
-          </div>
+          <span className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#71717A] tabular-nums">
+            {requestChats.length} Pending {requestChats.length === 1 ? "Request" : "Requests"}
+          </span>
         </div>
       </motion.div>
 
@@ -405,7 +402,7 @@ export default function TalentDirectMessages() {
               >
                 Requests ({requestChats.length})
                 {requestChats.length > 0 && (
-                  <span className="w-2 h-2 rounded-full bg-[#18181B] dark:bg-[#FAFAFA] animate-pulse" />
+                  <span className="w-2 h-2 rounded-full bg-[#18181B] dark:bg-[#FAFAFA]" />
                 )}
               </button>
             </div>

@@ -24,14 +24,8 @@ export default function FeaturesSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-          className="text-center mb-16 lg:mb-20"
+          className="text-center mb-14 lg:mb-16"
         >
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#E4E4E7] bg-[#FFFFFF] shadow-sm mb-4">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#18181B] animate-pulse" />
-            <span className="text-[10px] font-heading font-black uppercase tracking-widest text-[#52525B]">
-              The ALM Standard
-            </span>
-          </div>
           <h2 className="text-3xl md:text-5xl font-heading font-black tracking-tight text-[#18181B]">
             Why Choose{" "}
             <span className="italic font-semibold text-transparent bg-clip-text bg-gradient-to-r from-[#18181B] via-[#52525B] to-[#9CA3AF] pr-1">

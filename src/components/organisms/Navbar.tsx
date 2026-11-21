@@ -185,7 +185,6 @@ export default function Navbar() {
                 href="/roster" 
                 className="hidden sm:inline-flex items-center gap-2 px-5 py-2 text-[10px] font-black uppercase tracking-widest rounded-full bg-[#18181B] text-[#FFFFFF] hover:bg-[#27272A] border border-[#27272A] shadow-[0_4px_16px_rgba(24,24,27,0.2)] transition-all hover:scale-[1.02] active:scale-[0.96]"
               >
-                <span className="w-1.5 h-1.5 rounded-full bg-[#FFFFFF] animate-pulse shadow-[0_0_6px_rgba(255,255,255,0.6)]" />
                 Book Talent
               </Link>
             )}

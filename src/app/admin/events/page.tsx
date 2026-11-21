@@ -8,7 +8,7 @@ import { motion, AnimatePresence, Variants } from "framer-motion";
 import {
   Calendar as CalendarIcon, MapPin, Clock, Users, Plus, X,
   ChevronLeft, ChevronRight, AtSign, CheckCircle2,
-  ShieldAlert, Sparkles, Send, LayoutList, Loader2, Pencil, Trash2, Download, AlertCircle
+  ShieldAlert, Send, LayoutList, Loader2, Pencil, Trash2, Download, AlertCircle
 } from "lucide-react";
 import { ModuleHeader } from "@/components/organisms/ModuleHeader";
 import { exportToCSV } from "@/lib/export-utils";
@@ -484,7 +484,7 @@ export default function MasterCalendarPage() {
             {selectedDay ? `${monthName.substring(0, 3)} ${selectedDay}, ${year}` : "Select a Date"}
           </h2>
         </div>
-        <span className="px-2.5 py-1 rounded-full text-[9px] font-black uppercase tracking-wider bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7] dark:border-[#3F3F46]">
+        <span className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#71717A] tabular-nums">
           {selectedDay && eventsByDay[selectedDay.toString()] ? `${eventsByDay[selectedDay.toString()].length} ${eventsByDay[selectedDay.toString()].length === 1 ? 'Event' : 'Events'}` : '0 Events'}
         </span>
       </div>
@@ -500,7 +500,7 @@ export default function MasterCalendarPage() {
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2 mb-1 flex-wrap">
                       {evt.status === "action_needed" || evt.type === "bidding" || (evt.tags && evt.tags.some(t => t.type === "ROLE")) ? (
-                        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[8.5px] font-black uppercase tracking-wider bg-[#F4F4F5] dark:bg-[#27272A] text-[#52525B] dark:text-[#A1A1AA] border border-[#E4E4E7] dark:border-[#3F3F46] shadow-sm animate-pulse">
+                        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[8.5px] font-black uppercase tracking-wider bg-[#F4F4F5] dark:bg-[#27272A] text-[#52525B] dark:text-[#A1A1AA] border border-[#E4E4E7] dark:border-[#3F3F46] shadow-sm">
                           <span className="w-1.5 h-1.5 rounded-full bg-[#18181B] dark:bg-[#FAFAFA]" />
                           Finding {evt.tags?.filter(t => t.type === "ROLE").map(t => getRoleDisplayLabel(t.label)).join(", ") || "Talent"}
                         </span>
@@ -582,7 +582,7 @@ export default function MasterCalendarPage() {
         title="Master Calendar"
         breadcrumb="Operations"
         badge={
-          <span className="px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7]/60 dark:border-[#27272A]">
+          <span className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#71717A] tabular-nums">
             {dbEvents.length} Events
           </span>
         }
@@ -835,10 +835,6 @@ export default function MasterCalendarPage() {
             >
               <div className="p-8 bg-[#FAFAFA] dark:bg-[#18181B] border-b border-[#E4E4E7] dark:border-[#27272A] flex justify-between items-start shrink-0">
                 <div>
-                  <span className={`${editingEventId ? 'bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border-[#E4E4E7] dark:border-[#3F3F46]' : 'bg-[#18181B] text-white dark:bg-[#27272A] dark:text-[#FAFAFA] border-[#27272A] dark:border-[#3F3F46]'} px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest mb-3 inline-flex items-center gap-1.5 border shadow-sm dark:shadow-none`}>
-                    {editingEventId ? <Pencil className="w-3 h-3 text-current" /> : <Sparkles className="w-3 h-3 text-current" />}
-                    {editingEventId ? "Event Editor" : "Event Creator"}
-                  </span>
                   <h2 className="text-2xl font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tight">{editingEventId ? "Edit Logistics" : "Draft Logistics"}</h2>
                 </div>
                 <button onClick={() => setIsDrafting(false)} className="w-8 h-8 rounded-full bg-[#F4F4F5] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] flex items-center justify-center hover:bg-[#E4E4E7] dark:hover:bg-[#3F3F46] transition-colors">
@@ -1044,7 +1040,7 @@ export default function MasterCalendarPage() {
               <div className="p-6 border-b border-[#E4E4E7] dark:border-[#27272A] flex items-center justify-between shrink-0 bg-[#FAFAFA] dark:bg-[#18181B]">
                 <div>
                   <div className="flex items-center gap-2 mb-1">
-                    <span className="px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7] dark:border-[#3F3F46]">
+                    <span className="text-[10px] font-black uppercase tracking-wider text-[#18181B] dark:text-[#FAFAFA]">
                       Casting Review
                     </span>
                     <span className="text-[10px] font-bold text-[#71717A] dark:text-[#A1A1AA]">

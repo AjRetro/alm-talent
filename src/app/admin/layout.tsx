@@ -7,7 +7,7 @@ import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { 
   LayoutDashboard, Users, Calendar, Wallet, 
-  Bell, Search, Menu, X, LogOut, Sparkles, Shield, 
+  Bell, Search, Menu, X, LogOut, Shield, 
   Briefcase, MessageSquare, Command, Trophy, FileCheck, ChevronRight, Settings, Moon, Sun, Monitor, Loader2, CheckCircle2,
   Eye, EyeOff
 } from "lucide-react";
@@ -294,9 +294,6 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             <div className="min-w-0">
               <div className="flex items-center gap-2">
                 <h1 className="text-base sm:text-xl font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tight leading-none truncate">Command Center</h1>
-                <span className="hidden xs:inline-flex bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7] dark:border-[#3F3F46] px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-md text-[8px] font-black uppercase tracking-widest items-center gap-1 shadow-sm shrink-0 [&_svg]:text-[#18181B] dark:[&_svg]:text-[#FAFAFA]">
-                  <Sparkles className="w-2.5 h-2.5 sm:w-3 sm:h-3" /> Secure
-                </span>
               </div>
               <p suppressHydrationWarning className="text-[9px] sm:text-[10px] font-bold text-[#71717A] dark:text-[#A1A1AA] mt-1 uppercase tracking-widest truncate">{formatDate()}</p>
             </div>
@@ -388,7 +385,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
               >
                 <Bell className="w-5 h-5" />
                 {smartNotifications.length > 0 && (
-                  <span className="absolute top-3 right-3 w-2 h-2 bg-danger rounded-full border-2 border-surface animate-pulse shadow-[0_0_8px_rgba(24,24,27,0.30)]"></span>
+                  <span className="absolute top-3 right-3 w-2 h-2 bg-danger rounded-full border-2 border-surface shadow-[0_0_8px_rgba(24,24,27,0.30)]"></span>
                 )}
               </button>
 

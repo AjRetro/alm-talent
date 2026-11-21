@@ -10,7 +10,6 @@ import {
   ShieldCheck,
   Layers,
   ArrowRight,
-  Sparkles,
   Lock,
   Clock,
   MapPin,
@@ -127,13 +126,7 @@ export default function HowItWorksSection() {
         {/* ========================================================
             HEADER: ARCHITECTURAL EYEBROW & SECTION HEADLINE
             ======================================================== */}
-        <div className="mb-14 lg:mb-20 text-center max-w-2xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#E4E4E7] bg-[#FFFFFF] shadow-sm mb-4">
-            <Layers className="w-3.5 h-3.5 text-[#18181B]" strokeWidth={1.75} />
-            <span className="text-[10px] font-heading font-black uppercase tracking-widest text-[#52525B]">
-              The Booking Process
-            </span>
-          </div>
+        <div className="mb-12 lg:mb-16 text-center max-w-2xl mx-auto">
           <h2 className="font-heading font-black text-3xl sm:text-4xl lg:text-5xl tracking-tight text-[#18181B] leading-tight">
             How It{" "}
             <span className="italic font-semibold text-transparent bg-clip-text bg-gradient-to-r from-[#18181B] via-[#52525B] to-[#9CA3AF] pr-1">
@@ -161,7 +154,7 @@ export default function HowItWorksSection() {
                 >
                   <span
                     className={`w-1.5 h-1.5 rounded-full ${
-                      isActive ? "bg-white animate-pulse" : "bg-[#71717A]"
+                      isActive ? "bg-white" : "bg-[#71717A]"
                     }`}
                   />
                   <span>Step {step.number}</span>
@@ -212,8 +205,7 @@ export default function HowItWorksSection() {
                     </div>
 
                     {isActive && (
-                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-[9px] font-heading font-bold text-emerald-700 uppercase tracking-wider">
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                      <span className="text-[10px] font-heading font-black uppercase tracking-[0.16em] text-[#18181B]">
                         Active Step
                       </span>
                     )}
@@ -266,7 +258,7 @@ export default function HowItWorksSection() {
               {/* Top Deck Info Bar */}
               <div className="flex items-center justify-between pb-3 border-b border-[#E4E4E7] relative z-20">
                 <div className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-[#18181B] animate-pulse" />
+                  <span className="w-2 h-2 rounded-full bg-[#18181B]" />
                   <span className="text-[10px] font-heading font-black tracking-widest uppercase text-[#18181B]">
                     Interactive 3D Stage Deck
                   </span>
@@ -376,7 +368,7 @@ export default function HowItWorksSection() {
                           className="absolute -bottom-2 left-6 right-6 p-2 rounded-xl bg-[#18181B] border border-[#27272A] shadow-[0_16px_36px_rgba(24,24,27,0.35)] flex items-center justify-between text-white"
                         >
                           <div className="flex items-center gap-1.5 text-[9px] font-heading font-black uppercase tracking-wider">
-                            <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
+                            <span className="w-1.5 h-1.5 rounded-full bg-white" />
                             <span>Available May 15</span>
                           </div>
                           <span className="px-2 py-0.5 rounded bg-white text-[#18181B] text-[8px] font-heading font-black uppercase">
@@ -527,8 +519,8 @@ export default function HowItWorksSection() {
                               REF #ALM-2027
                             </span>
                           </div>
-                          <span className="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[8px] font-heading font-bold uppercase">
-                            Confirmed ✓
+                          <span className="px-2 py-0.5 rounded-md bg-[#F4F4F5] text-[#18181B] border border-[#E4E4E7] text-[8px] font-heading font-bold uppercase">
+                            Confirmed
                           </span>
                         </div>
 
@@ -563,7 +555,7 @@ export default function HowItWorksSection() {
                           className="absolute -bottom-2 left-6 right-6 p-2 rounded-xl bg-[#18181B] border border-[#27272A] shadow-[0_16px_36px_rgba(24,24,27,0.35)] flex items-center justify-between text-white"
                         >
                           <div className="flex items-center gap-2 pl-1">
-                            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                            <span className="w-1.5 h-1.5 rounded-full bg-white" />
                             <span className="text-[10px] font-heading font-black uppercase tracking-wider text-white">
                               Dispatched & Locked
                             </span>
@@ -580,10 +572,7 @@ export default function HowItWorksSection() {
 
               {/* Bottom Deck Navigation Cue */}
               <div className="pt-3 border-t border-[#E4E4E7] flex items-center justify-between text-[10px] font-sans text-[#71717A] relative z-20">
-                <span className="flex items-center gap-1.5">
-                  <Sparkles className="w-3 h-3 text-[#18181B]" />
-                  <span>Interactive 3D depth reacts to cursor movement</span>
-                </span>
+                <span>Interactive 3D depth reacts to cursor movement</span>
                 <span className="font-heading font-bold text-[#18181B]">
                   3-Plane Parallax
                 </span>

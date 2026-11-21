@@ -13,7 +13,6 @@ import {
   DollarSign,
   Send,
   Loader2,
-  Sparkles,
   Building2,
   User,
   ShieldCheck,

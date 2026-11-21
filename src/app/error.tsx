@@ -3,7 +3,7 @@
 import React, { useEffect } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { AlertTriangle, RotateCcw, Home, Sparkles, ShieldAlert } from "lucide-react";
+import { AlertTriangle, RotateCcw, Home, ShieldAlert } from "lucide-react";
 
 export default function GlobalError({
   error,

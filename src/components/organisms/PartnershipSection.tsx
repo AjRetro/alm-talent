@@ -6,7 +6,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { TypewriterEffectSmooth } from "@/components/ui/typewriter-effect";
-import { Handshake, ArrowRight, Sparkles, Quote } from "lucide-react";
+import { ArrowRight, Quote } from "lucide-react";
 
 export default function PartnershipSection() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -107,13 +107,6 @@ export default function PartnershipSection() {
               LEFT COLUMN: ARCHITECTURAL EDITORIAL NARRATIVE (5 cols)
               ==================================================== */}
           <div className="lg:col-span-5 flex flex-col items-start">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-white/10 bg-white/5 backdrop-blur-md mb-6 shadow-sm">
-              <Handshake className="w-4 h-4 text-[#FFFFFF]" strokeWidth={1.75} />
-              <span className="text-[10px] font-sans font-semibold uppercase tracking-widest text-[#F4F4F5]">
-                The Ecosystem
-              </span>
-            </div>
-
             <TypewriterEffectSmooth words={typeWriterWords} cursorClassName="bg-[#FFFFFF]" />
 
             <p className="text-[#E4E4E7] font-sans font-normal mb-8 leading-relaxed text-sm sm:text-base max-w-md">
@@ -148,7 +141,6 @@ export default function PartnershipSection() {
                 href="/roster"
                 className="inline-flex px-6 py-4 text-xs font-heading font-bold uppercase tracking-widest rounded-full transition-all items-center justify-center gap-2 border border-white/15 bg-white/5 text-[#F4F4F5] hover:bg-white/10 hover:border-white/30"
               >
-                <Sparkles className="w-3.5 h-3.5 text-white" />
                 <span>View Roster</span>
               </Link>
             </div>
@@ -236,10 +228,10 @@ export default function PartnershipSection() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-black/20" />
 
-                {/* Top Corner Badge */}
-                <div className="absolute top-4 left-4 px-3 py-1 rounded-full bg-black/70 backdrop-blur-md border border-white/20 text-[9px] font-sans font-semibold text-white uppercase tracking-wider">
+                {/* Top Corner Watermark */}
+                <span className="absolute top-4 left-4 text-[10px] font-medium text-white/80 uppercase tracking-[0.16em] drop-shadow-sm">
                   Featured Tear-Sheet
-                </div>
+                </span>
 
                 {/* Bottom Details */}
                 <div className="absolute bottom-5 left-5 right-5">

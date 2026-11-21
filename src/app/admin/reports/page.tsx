@@ -8,7 +8,7 @@ import { motion, AnimatePresence, Variants } from "framer-motion";
 import { 
   FileCheck, Search, CheckCircle2, Clock, 
   Loader2, ShieldAlert, Link as LinkIcon, 
-  FileText, X, Sparkles, Download, AlertCircle,
+  FileText, X, Award, Star, Download, AlertCircle,
   ExternalLink, Copy, Check, ChevronLeft, ChevronRight,
   Maximize2, AlertTriangle, FolderArchive
 } from "lucide-react";
@@ -354,7 +354,7 @@ export default function ReportReviewerPage() {
         title="Report Reviewer"
         breadcrumb="Deliverables & QA"
         badge={
-          <span className="px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7]/60 dark:border-[#27272A]">
+          <span className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#71717A] tabular-nums">
             {deliverables.filter(d => d.status === "UNDER_REVIEW").length} Pending Review
           </span>
         }
@@ -420,7 +420,7 @@ export default function ReportReviewerPage() {
         <div className="bg-white dark:bg-[#18181B] backdrop-blur-xl p-5 sm:p-6 rounded-[1.5rem] sm:rounded-[2rem] border border-[#E4E4E7] dark:border-[#27272A] shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-none relative overflow-hidden group hover:-translate-y-1 transition-transform cursor-default">
           <div className="flex justify-between items-start mb-4 relative z-10">
             <div className="w-10 h-10 bg-[#F4F4F5] dark:bg-[#27272A] rounded-2xl flex items-center justify-center text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7] dark:border-[#3F3F46] shadow-sm [&_svg]:text-[#18181B] dark:[&_svg]:text-[#FAFAFA]">
-              <Sparkles className="w-4 h-4" />
+              <Award className="w-4 h-4" />
             </div>
           </div>
           <div className="relative z-10">
@@ -604,7 +604,7 @@ export default function ReportReviewerPage() {
                         : "bg-white dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border-[#E4E4E7] dark:border-[#3F3F46]"
                     }`}
                   >
-                    <Sparkles className={`w-3.5 h-3.5 ${deliv.isFeatured ? "text-current fill-current" : "text-[#18181B] dark:text-[#FAFAFA]"}`} />
+                    <Star className={`w-3.5 h-3.5 ${deliv.isFeatured ? "text-current fill-current" : "text-[#18181B] dark:text-[#FAFAFA]"}`} />
                     {deliv.isFeatured ? "Featured" : "Showcase"}
                   </button>
 
@@ -803,7 +803,7 @@ export default function ReportReviewerPage() {
                               : "bg-white hover:bg-black/5 text-midnight dark:text-white border-black/10 dark:border-white/10"
                           }`}
                         >
-                          <Sparkles className={`w-3 h-3${deliv.isFeatured ? "text-brand fill-brand" : "text-brand"}`} />
+                          <Star className={`w-3 h-3 ${deliv.isFeatured ? "text-brand fill-brand" : "text-brand"}`} />
                           <span>{deliv.isFeatured ? "Featured" : "Showcase"}</span>
                         </button>
 
@@ -987,9 +987,6 @@ export default function ReportReviewerPage() {
             >
               <div className="p-6 sm:p-7 bg-[#18181B] border-b border-[#27272A] flex justify-between items-start shrink-0 text-white">
                 <div>
-                  <span className="bg-[#27272A] text-[#FAFAFA] border border-[#3F3F46] px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest mb-2.5 inline-flex items-center gap-1.5 shadow-xs [&_svg]:text-[#FAFAFA]">
-                    <Sparkles className="w-3 h-3 text-[#FAFAFA]" /> Visual Mastery Showcase
-                  </span>
                   <h2 className="text-xl sm:text-2xl font-black text-white tracking-tight">Feature on Landing Page</h2>
                 </div>
                 <button 
