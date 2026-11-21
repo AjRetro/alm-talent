@@ -3,6 +3,7 @@ import { FunctionDeclaration, SchemaType } from "@google/generative-ai";
 import prisma from "@/lib/prisma";
 import { getUnifiedRoster, normalizeCategory } from "./ai-rag-engine";
 import { formatRateRange } from "@/lib/rate-utils";
+import { findTalentByFuzzyName, cleanTalentName } from "./ai/fuzzy-matcher";
 
 // ── Tool Declarations for Gemini Function Calling ──────────────────────────
 export const CONCIERGE_TOOLS: FunctionDeclaration[] = [
@@ -211,8 +212,11 @@ async function findTalentByIdOrName(query: string) {
     console.warn("[ChatTools] Database lookup error for query:", q, err);
   }
 
-  // 5. Fallback search against unified roster
+  // 5. Fallback search against unified roster with fuzzy matching
   const unified = await getUnifiedRoster();
+  const fuzzy = findTalentByFuzzyName(q, unified);
+  if (fuzzy) return fuzzy.talent;
+
   const matched = unified.find((t) => {
     const tName = (t.user?.name || t.name || "").toLowerCase();
     const tFirst = tName.split(" ")[0];

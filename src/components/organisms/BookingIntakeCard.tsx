@@ -69,12 +69,12 @@ interface BookingIntakeCardProps {
 
 // 1-Tap Inspiration presets for Event Name
 const EVENT_NAME_PRESETS = [
-  { label: "Wedding Celebration", icon: "💍" },
-  { label: "Corporate Annual Gala", icon: "🏢" },
-  { label: "Grand Birthday Party", icon: "🎂" },
-  { label: "Grand Debut Showcase", icon: "🌟" },
-  { label: "Music & Live Concert", icon: "🎤" },
-  { label: "Brand Launch Party", icon: "🍸" },
+  { label: "Wedding Celebration" },
+  { label: "Corporate Annual Gala" },
+  { label: "Grand Birthday Party" },
+  { label: "Grand Debut Showcase" },
+  { label: "Music & Live Concert" },
+  { label: "Brand Launch Party" },
 ];
 
 const LOCATION_PRESETS = [
@@ -561,7 +561,6 @@ export function BookingIntakeCard({
                     : "bg-black/[0.02] dark:bg-white/[0.04] text-midnight dark:text-white border-black/5 dark:border-white/10 hover:border-brand-border"
                 }`}
               >
-                <span>{preset.icon}</span>
                 <span>{preset.label}</span>
               </button>
             ))}

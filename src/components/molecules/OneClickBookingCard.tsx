@@ -78,6 +78,7 @@ export function OneClickBookingCard({
   const [confirmedChatRoomId, setConfirmedChatRoomId] = useState<string | null>(null);
   const [showAuthGate, setShowAuthGate] = useState(false);
   const [showModifyAccordion, setShowModifyAccordion] = useState(false);
+  const [imageError, setImageError] = useState(false);
 
   // Editable fields inside the quick modifier
   const [modifiedTime, setModifiedTime] = useState(data.startTime || "18:00");
@@ -217,13 +218,19 @@ export function OneClickBookingCard({
       {/* Talent Info Module */}
       <div className="flex items-center justify-between gap-3 bg-[#FAFAFA] dark:bg-[#27272A]/50 p-3 rounded-2xl border border-black/5 dark:border-white/5">
         <div className="flex items-center gap-3 min-w-0">
-          {data.imageUrl ? (
+          {!imageError && data.imageUrl ? (
             <div className="w-11 h-11 rounded-full overflow-hidden relative border border-black/10 dark:border-white/20 shrink-0">
-              <Image src={data.imageUrl} alt={data.talentName} fill className="object-cover" />
+              <Image 
+                src={data.imageUrl} 
+                alt={data.talentName} 
+                fill 
+                className="object-cover" 
+                onError={() => setImageError(true)}
+              />
             </div>
           ) : (
-            <div className="w-11 h-11 rounded-full bg-[#18181B] dark:bg-white text-white dark:text-[#18181B] flex items-center justify-center text-sm font-black font-heading shrink-0">
-              {data.talentName.charAt(0)}
+            <div className="w-11 h-11 rounded-full bg-[#18181B] dark:bg-white text-white dark:text-[#18181B] flex items-center justify-center text-xs font-black font-heading shrink-0 border border-black/10 dark:border-white/20">
+              {data.talentName.split(" ").map((n) => n[0]).join("").slice(0, 2).toUpperCase()}
             </div>
           )}
           <div className="min-w-0">
@@ -236,7 +243,7 @@ export function OneClickBookingCard({
               </span>
               <span className="text-[10px] text-[#A1A1AA]">·</span>
               <span className="inline-flex items-center gap-0.5 text-[10px] font-bold text-[#18181B] dark:text-[#FFFFFF]">
-                <Star size={9} className="text-[#D4AF37] fill-[#D4AF37]" strokeWidth={1.75} />
+                <Star size={9} className="text-[#EAB308] fill-[#EAB308]" strokeWidth={1.75} />
                 {(data.rating || 4.9).toFixed(1)}
               </span>
             </div>

@@ -29,6 +29,7 @@ import {
 } from "./ai-rag-engine";
 import { OneClickBookingData } from "@/components/molecules/OneClickBookingCard";
 import { formatRateRange } from "@/lib/rate-utils";
+import { findTalentByFuzzyName, cleanTalentName, isExplicitPolicyQuery } from "./ai/fuzzy-matcher";
 
 export type NavPill = {
   label: string;
@@ -93,6 +94,80 @@ export async function handleLocalConcierge(
     message,
     knownTalentList
   );
+
+  // ══════════════════════════════════════════════════════════
+  // 0. PRIORITY 1: EXPLICIT TALENT MATCH (FUZZY OR DIRECT OVERRIDE)
+  // ══════════════════════════════════════════════════════════
+  const fuzzyMatch = findTalentByFuzzyName(message, knownTalentList);
+  if (fuzzyMatch) {
+    const matchedTalent = fuzzyMatch.talent;
+    currentSlots.selectedTalent = matchedTalent;
+    currentSlots.recommendedCategory = matchedTalent.category;
+    const cleanName = cleanTalentName(fuzzyMatch.matchedName);
+    currentSlots.eventName = `${currentSlots.eventType || "Event"} with ${cleanName}`;
+
+    // If date is already known from previous turns, immediately return the 1-Click Booking Card!
+    if (currentSlots.date || currentSlots.startDate) {
+      const displayDate = currentSlots.date || currentSlots.startDate;
+      return {
+        type: "one_click_booking",
+        reply: `Great choice! I have updated your booking to **${cleanName}** (${matchedTalent.category}) for ${displayDate}. You can lock them in with one click below:`,
+        oneClickData: {
+          talentId: matchedTalent.id,
+          talentProfileId: matchedTalent.profileId || matchedTalent.id,
+          talentName: cleanName,
+          category: matchedTalent.category,
+          talentRole: matchedTalent.category,
+          baseRate: matchedTalent.baseRate,
+          minRate: matchedTalent.minRate,
+          maxRate: matchedTalent.maxRate,
+          rateRange: matchedTalent.rateRange,
+          isNegotiable: true,
+          imageUrl: matchedTalent.imageUrl,
+          rating: matchedTalent.rating,
+          eventName: currentSlots.eventName,
+          eventDate: displayDate || "Upcoming Event",
+          startDate: currentSlots.startDate,
+          endDate: currentSlots.endDate,
+          startTime: currentSlots.startTime || "18:00",
+          endTime: currentSlots.endTime || "22:00",
+          callTime: `${currentSlots.startTime || "18:00"} - ${currentSlots.endTime || "22:00"}`,
+          eventLocation: currentSlots.eventLocation || "BGC / Taguig",
+          description: currentSlots.notes || `Reserved via 1-Click AI Concierge for ${currentSlots.eventName}.`,
+          executiveMatchTitle: "RECOMMENDED TALENT • READY TO BOOK",
+          highlightBadge: `✓ Best fit for ${matchedTalent.category} • ★ ${(matchedTalent.rating || 5.0).toFixed(1)} • Free on ${displayDate}`,
+          whyChoseReasoning: `Client requested ${cleanName} for their event.`,
+          roleFitRationale: `Verified premier artist in ${matchedTalent.category}.`,
+          selectionReason: `Client selected ${cleanName}.`,
+        },
+        slotMemory: currentSlots,
+        quickReplies: [
+          "Change Time to 7:00 PM",
+          "Change Venue",
+          "Explore Other Talents ↗",
+        ],
+      };
+    }
+
+    // Date is missing: ask for the date
+    return {
+      type: "text",
+      reply: `Great choice — **${cleanName}** (${matchedTalent.category}) is available! What date is your event so I can prepare your 1-click booking?`,
+      linkUrl: `/roster/${matchedTalent.profileId || matchedTalent.id}`,
+      linkText: `View ${cleanName}'s Profile`,
+      navPills: [
+        { label: `View ${cleanName}'s Profile ↗`, url: `/roster/${matchedTalent.profileId || matchedTalent.id}` },
+        { label: "Explore Talent Roster ↗", url: "/roster" },
+      ],
+      quickReplies: [
+        "Dec 20 at 6:00 PM",
+        "This Saturday at 6:00 PM",
+        "Next Saturday at 6:00 PM",
+        "Explore Other Talents ↗",
+      ],
+      slotMemory: currentSlots,
+    };
+  }
 
   // ══════════════════════════════════════════════════════════
   // 1. SITE NAVIGATION & DIRECTORY QUERIES
@@ -266,7 +341,7 @@ export async function handleLocalConcierge(
           : "";
         return {
           type: "text",
-          reply: `⚠️ **Calendar Conflict Alert**: **${currentSlots.selectedTalent.name}** is already locked for a private engagement on **${currentSlots.date || currentSlots.startDate}**.${altText}\n\nWould you like me to lock in ${alt ? alt.name : "an available alternative"}, or select another date?`,
+          reply: `**Calendar Conflict Alert**: **${currentSlots.selectedTalent.name}** is already locked for a private engagement on **${currentSlots.date || currentSlots.startDate}**.${altText}\n\nWould you like me to lock in ${alt ? alt.name : "an available alternative"}, or select another date?`,
           slotMemory: currentSlots,
           quickReplies: [
             ...(alt ? [`Lock in ${alt.name}`] : []),
@@ -308,7 +383,7 @@ export async function handleLocalConcierge(
           imageUrl: currentSlots.selectedTalent.imageUrl,
           rating: currentSlots.selectedTalent.rating,
           eventName: currentSlots.eventName || `${currentSlots.eventType} Celebration`,
-          eventDate: displayDate,
+          eventDate: displayDate || "Upcoming Event",
           startDate: currentSlots.startDate,
           endDate: currentSlots.endDate,
           startTime: currentSlots.startTime || "18:00",
@@ -382,41 +457,55 @@ export async function handleLocalConcierge(
   }
 
   // ══════════════════════════════════════════════════════════
-  // 6. POLICY & RAG KNOWLEDGE BASE LOOKUP
+  // 5. SHORT / UNRECOGNIZED INPUT GUARD (e.g. "jw")
   // ══════════════════════════════════════════════════════════
-  const policyMatches = AGENCY_KNOWLEDGE_DOCUMENTS.map((doc) => {
-    let score = 0;
-    const tokens = lowerMsg.split(/\s+/).filter((w) => w.length > 2);
-    for (const t of tokens) {
-      if (doc.title.toLowerCase().includes(t)) score += 3;
-      if (doc.category.toLowerCase().includes(t)) score += 2;
-      if (doc.content.toLowerCase().includes(t)) score += 1;
-    }
-    return { doc, score };
-  })
-    .filter((m) => m.score > 1)
-    .sort((a, b) => b.score - a.score);
-
-  if (policyMatches.length > 0) {
-    const top = policyMatches[0].doc;
+  if (lowerMsg.length <= 3 && !hasDate && !hasEvent && !currentSlots.selectedTalent) {
     return {
       type: "text",
-      reply: `### 📋 ${top.title}
-*Category: ${top.category}*
-
-${top.content}
-
-Is there anything else I can clarify regarding our booking guidelines or entertainment packages?`,
-      navPills: [
-        { label: "Explore Talent Roster ↗", url: "/roster" },
-        { label: "3-Stage Booking Process ↗", url: "/#how-it-works" },
-      ],
+      reply: "I didn't quite catch that — tell me the talent name, event type, or date you have in mind so I can prepare a recommendation!",
       quickReplies: [
-        "🎉 Recommend a talent for my birthday party",
-        "🎤 Book a Singer",
-        "View Full Roster",
+        "Recommend a talent for my birthday party",
+        "Book a Singer",
+        "Explore Talent Roster ↗",
       ],
+      slotMemory: currentSlots,
     };
+  }
+
+  // ══════════════════════════════════════════════════════════
+  // 6. POLICY & RAG KNOWLEDGE BASE LOOKUP
+  // (STRICT: Only triggers if the query explicitly asks about policy)
+  // ══════════════════════════════════════════════════════════
+  if (isExplicitPolicyQuery(message)) {
+    const policyMatches = AGENCY_KNOWLEDGE_DOCUMENTS.map((doc) => {
+      let score = 0;
+      const tokens = lowerMsg.split(/\s+/).filter((w) => w.length > 2);
+      for (const t of tokens) {
+        if (doc.title.toLowerCase().includes(t)) score += 3;
+        if (doc.category.toLowerCase().includes(t)) score += 2;
+        if (doc.content.toLowerCase().includes(t)) score += 1;
+      }
+      return { doc, score };
+    })
+      .filter((m) => m.score > 1)
+      .sort((a, b) => b.score - a.score);
+
+    if (policyMatches.length > 0) {
+      const top = policyMatches[0].doc;
+      return {
+        type: "text",
+        reply: `**${top.title}** (${top.category}):\n\n${top.content}\n\nIs there anything else I can clarify regarding our booking guidelines or entertainment packages?`,
+        navPills: [
+          { label: "Explore Talent Roster ↗", url: "/roster" },
+          { label: "3-Stage Booking Process ↗", url: "/#how-it-works" },
+        ],
+        quickReplies: [
+          "Recommend a talent for my birthday party",
+          "Book a Singer",
+          "View Full Roster",
+        ],
+      };
+    }
   }
 
   // ══════════════════════════════════════════════════════════
@@ -431,10 +520,10 @@ Is there anything else I can clarify regarding our booking guidelines or enterta
       { label: "3-Step Booking ↗", url: "/#how-it-works" },
     ],
     quickReplies: [
-      "🎉 Birthday Party on Dec 20",
-      "🎤 Book a Live Singer",
-      "🧭 Where is the Roster?",
-      "🏆 Top talents in Hall of Fame",
+      "Birthday Party on Dec 20",
+      "Book a Live Singer",
+      "Where is the Roster?",
+      "Top talents in Hall of Fame",
     ],
   };
 }
