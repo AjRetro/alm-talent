@@ -118,7 +118,10 @@ export default function HallOfFameSection() {
           viewport={{ once: true }}
           className="text-center mb-10 sm:mb-14"
         >
-          <h2 className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl tracking-tight leading-tight mb-3 text-[#FFFFFF]">
+          <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#A1A1AA] mb-3">
+            The Verified Standard // Top 10
+          </p>
+          <h2 className="font-heading font-black text-3xl sm:text-4xl lg:text-5xl tracking-tight leading-tight mb-3 text-[#FFFFFF]">
             Hall of{" "}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFFFFF] via-[#F4F4F5] to-[#A1A1AA]">
               Fame.
@@ -337,7 +340,7 @@ export default function HallOfFameSection() {
                                   isHovered ? "text-[#18181B]" : "text-[#A1A1AA]"
                                 }`}
                               >
-                                <Star className="w-3 h-3 text-[#D4AF37] fill-[#D4AF37]" />
+                                <Star className="w-3 h-3 text-[#EAB308] fill-[#EAB308]" />
                                 <span>{talent.rating}</span>
                               </div>
                             </div>
@@ -496,7 +499,7 @@ function ArchitecturalPodiumCard({
               </p>
             </div>
             <div className="flex items-center gap-1.5 bg-white/10 px-2.5 md:px-3 py-1 md:py-1.5 rounded-full shrink-0 border border-white/10">
-              <Star className="w-3 h-3 md:w-3.5 md:h-3.5 text-[#D4AF37] fill-[#D4AF37]" />
+              <Star className="w-3 h-3 md:w-3.5 md:h-3.5 text-[#EAB308] fill-[#EAB308]" />
               <span className="font-sans text-[10px] md:text-xs font-bold text-[#FFFFFF]">
                 {talent.rating}
               </span>

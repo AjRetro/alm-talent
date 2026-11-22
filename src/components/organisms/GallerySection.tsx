@@ -4,7 +4,6 @@
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { Camera } from "lucide-react";
 import { getLandingGallery } from "@/actions/landing";
 
 interface GalleryItem {
@@ -46,12 +45,9 @@ export default function GallerySection() {
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
             className="max-w-xl"
           >
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#E4E4E7] bg-[#FFFFFF] shadow-sm mb-4">
-              <Camera className="w-3.5 h-3.5 text-[#18181B]" strokeWidth={1.75} />
-              <span className="text-[10px] font-heading font-black uppercase tracking-widest text-[#52525B]">
-                The Portfolio
-              </span>
-            </div>
+            <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#71717A] mb-3">
+              The Portfolio
+            </p>
             <h2 className="font-heading font-black text-3xl sm:text-4xl lg:text-5xl tracking-tight text-[#18181B]">
               Visual{" "}
               <span className="italic font-semibold text-transparent bg-clip-text bg-gradient-to-r from-[#18181B] via-[#52525B] to-[#9CA3AF] pr-1">
