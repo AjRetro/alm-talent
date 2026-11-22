@@ -5,7 +5,7 @@ import { useEffect } from "react";
 
 // --- ATOMS ---
 import { LandingAurora } from "@/components/atoms/LandingAurora"; 
-import { ScrollMorphSection } from "@/components/atoms/ScrollMorphSection";
+import { SectionTransitionStage } from "@/components/atoms/SectionTransitionStage";
 import { SmoothScroll } from "@/components/atoms/SmoothScroll";
 
 // --- ORGANISMS ---
@@ -13,15 +13,12 @@ import Preloader from "@/components/organisms/Preloader";
 import Navbar from "@/components/organisms/Navbar";
 import Footer from "@/components/organisms/Footer";
 import HeroSection from "@/components/organisms/HeroSection";
-import CommercialParallaxFlow from "@/components/organisms/CommercialParallaxFlow";
-import TalentLookbookMagazine from "@/components/organisms/TalentLookbookMagazine";
 import FeaturesSection from "@/components/organisms/FeaturesSection";
 import HowItWorksSection from "@/components/organisms/HowItWorksSection";
-import GallerySection from "@/components/organisms/GallerySection"; 
-import PartnershipSection from "@/components/organisms/PartnershipSection";
+import CommercialParallaxFlow from "@/components/organisms/CommercialParallaxFlow";
+import TalentLookbookMagazine from "@/components/organisms/TalentLookbookMagazine";
 import HallOfFameSection from "@/components/organisms/HallOfFameSection";
-import TestimonialSection from "@/components/organisms/TestimonialSection"; 
-import FAQSection from "@/components/organisms/FAQSection";
+import PartnershipSection from "@/components/organisms/PartnershipSection";
 import CTASection from "@/components/organisms/CTASection"; 
 
 export default function PublicLandingPage() {
@@ -40,7 +37,7 @@ export default function PublicLandingPage() {
 
   return (
     <SmoothScroll>
-      <div className="min-h-screen font-sans text-[#18181B] overflow-x-hidden flex flex-col relative z-0">
+      <div className="min-h-screen font-sans text-[#18181B] overflow-x-clip flex flex-col relative z-0">
         
         {/* =========================================
             MINIMALIST FORMAL PRELOADER
@@ -56,60 +53,43 @@ export default function PublicLandingPage() {
 
         <Navbar />
 
-        {/* Hero Section: Parallax Scrolling Carousel 100% Intact */}
+        {/* 1. Hero Section: Parallax Scrolling Carousel (100% Intact) */}
         <HeroSection />
 
-        {/* =========================================
-            MANDATORY CENTERPIECE 1:
-            Full-Screen Commercial Motion-Graphics Parallax Flow
-            ========================================= */}
-        <CommercialParallaxFlow />
-
-        {/* =========================================
-            MANDATORY CENTERPIECE 2:
-            Interactive 3D Agency Magazine / Lookbook
-            ========================================= */}
-        <ScrollMorphSection depth="subtle">
-          <TalentLookbookMagazine />
-        </ScrollMorphSection>
-
-        {/* Continuous 3D Scroll-Morph Wrapper: Features (Why Choose ALM) */}
-        <ScrollMorphSection depth="subtle">
+        {/* 2. Why ALM Agency? (FeaturesSection — 1st right after Hero!) */}
+        <SectionTransitionStage variant="light-reveal">
           <FeaturesSection />
-        </ScrollMorphSection>
+        </SectionTransitionStage>
 
-        {/* Continuous 3D Scroll-Morph Wrapper: How It Works */}
-        <ScrollMorphSection depth="subtle">
+        {/* 3. How It Works (Immediately after "Why ALM Agency?") */}
+        <SectionTransitionStage variant="light-reveal" divider>
           <HowItWorksSection />
-        </ScrollMorphSection>
+        </SectionTransitionStage>
 
-        {/* Continuous 3D Scroll-Morph Wrapper: Visual Mastery Portfolio */}
-        <ScrollMorphSection depth="subtle">
-          <GallerySection /> 
-        </ScrollMorphSection>
+        {/* 4. Commercial Talent Showcase Reel (Section 4 — 300vh Studio Canvas) */}
+        <SectionTransitionStage variant="none">
+          <CommercialParallaxFlow />
+        </SectionTransitionStage>
 
-        {/* Theatrical Twilight Portal: The Ecosystem & Partnerships */}
-        <PartnershipSection />
+        {/* 5. Interactive 3D Talent Lookbook Magazine (Section 5 — Light Marble Gallery) */}
+        <SectionTransitionStage variant="light-reveal">
+          <TalentLookbookMagazine />
+        </SectionTransitionStage>
 
-        {/* Top 10 Tiered Amphitheater */}
-        <ScrollMorphSection depth="subtle">
+        {/* 6. Hall of Fame (Section 6 — Strict Top 10 Cap, Dark Curtain Expansion Reveal) */}
+        <SectionTransitionStage variant="dark-curtain">
           <HallOfFameSection />
-        </ScrollMorphSection>
+        </SectionTransitionStage>
 
-        {/* Testimonials */}
-        <ScrollMorphSection depth="subtle">
-          <TestimonialSection /> 
-        </ScrollMorphSection>
+        {/* 7. Theatrical Twilight Portal: The Ecosystem & Partnerships (Section 7 — Dark Stage) */}
+        <SectionTransitionStage variant="none">
+          <PartnershipSection />
+        </SectionTransitionStage>
 
-        {/* FAQ Monolith */}
-        <ScrollMorphSection depth="subtle">
-          <FAQSection />
-        </ScrollMorphSection>
-
-        {/* CTA Lookbook Arc */}
-        <ScrollMorphSection depth="subtle">
+        {/* 8. CTA Section: Finale Lookbook Arc & AI Concierge Pass (Section 8 — Finale) */}
+        <SectionTransitionStage variant="none">
           <CTASection /> 
-        </ScrollMorphSection>
+        </SectionTransitionStage>
 
         <Footer />
         

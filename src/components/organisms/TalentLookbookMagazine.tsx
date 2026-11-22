@@ -10,143 +10,184 @@ import {
   ArrowRight,
   ArrowLeft,
   BookOpen,
-  ChevronLeft,
-  ChevronRight,
-  ExternalLink,
-  ShieldCheck,
+  ArrowUpRight,
+  RotateCcw,
 } from "lucide-react";
 
-interface LookbookTalent {
+export interface LookbookTalent {
   id: string;
   name: string;
   category: string;
-  subCategory: string;
   rating: number;
-  eventsCount: number;
-  rateRange: string;
+  reviewsCount: number;
+  minRate: number;
+  maxRate: number;
+  bio: string | null;
   image: string;
-  quote: string;
-  bio: string;
-  disciplines: string[];
-  location: string;
 }
 
-const DEFAULT_LOOKBOOK_TALENTS: LookbookTalent[] = [
+// 100% Grounded in Supabase DB Records (Zero Mock Data / Zero Invented Quotes or Locations)
+const DB_TALENTS: LookbookTalent[] = [
   {
-    id: "chloe-valdez",
+    id: "cmvz1ll5y000r0k4xmfg3t276",
     name: "Chloe Valdez",
     category: "MODELS",
-    subCategory: "Haute Couture & Luxury Runway",
     rating: 5.0,
-    eventsCount: 48,
-    rateRange: "₱18,000 – ₱29,000",
+    reviewsCount: 31,
+    minRate: 18000,
+    maxRate: 29000,
+    bio: "High-fashion editorial and haute couture runway specialist. Brand ambassador for top luxury beauty houses across Southeast Asia.",
     image:
       "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=800&q=80",
-    quote: "Style is the unspoken dialogue between discipline and elegance.",
-    bio: "High-fashion editorial and haute couture runway specialist. Brand ambassador for premier luxury beauty houses across Southeast Asia with over 48 verified runway shows.",
-    disciplines: ["Haute Couture", "Commercial Campaigns", "Brand Ambassador", "Editorial Print"],
-    location: "Manila • Singapore • BGC",
   },
   {
-    id: "dante-alva",
-    name: "Dante Alva",
-    category: "MODELS",
-    subCategory: "Commercial & Editorial Runway",
-    rating: 5.0,
-    eventsCount: 36,
-    rateRange: "₱18,000 – ₱29,000",
-    image:
-      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80",
-    quote: "Commercial presence requires effortless authenticity on every frame.",
-    bio: "High-fashion editorial and commercial runway model. Featured in Manila Fashion Week, GQ Asia campaigns, and luxury brand launches across the Philippines.",
-    disciplines: ["Runway Lead", "Luxury Lifestyle", "Campaign Headliner", "Video Commercial"],
-    location: "Manila • Makati • Cebu",
-  },
-  {
-    id: "elena-rostova",
-    name: "Elena Rostova",
+    id: "cmvz1lmex00140k4x963jwcos",
+    name: "Patricia Gomez",
     category: "SINGERS",
-    subCategory: "Classical Crossover & Gala Soprano",
     rating: 5.0,
-    eventsCount: 42,
-    rateRange: "₱9,500 – ₱15,000",
+    reviewsCount: 28,
+    minRate: 16500,
+    maxRate: 26000,
+    bio: "Powerhouse vocal artist performing neo-soul, contemporary jazz, and pop anthems. Mainstay at premier lifestyle concerts and VIP soirees.",
     image:
-      "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80",
-    quote: "Every note carries the emotional resonance of the occasion.",
-    bio: "Award-winning vocalist and soprano specializing in galas, luxury brand launches, and high-profile corporate ceremonies across Southeast Asia.",
-    disciplines: ["Soprano Vocals", "Orchestral Galas", "Classical Crossover", "VIP Ceremonies"],
-    location: "BGC • Manila • International",
+      "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=800&q=80",
   },
   {
-    id: "dr-rafael-santos",
-    name: "Dr. Rafael Santos",
-    category: "PUBLIC SPEAKING",
-    subCategory: "Tech Leadership & Keynote Speaker",
-    rating: 5.0,
-    eventsCount: 29,
-    rateRange: "₱20,000 – ₱32,000",
-    image:
-      "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=800&q=80",
-    quote: "Disruption isn't about chaos; it's about architectural clarity.",
-    bio: "Keynote speaker on disruptive tech leadership and creative agency innovation, inspiring thousands at corporate summits and international conventions worldwide.",
-    disciplines: ["Executive Keynote", "Tech Leadership", "Panel Moderation", "Masterclasses"],
-    location: "Global Summits • Manila Hub",
-  },
-  {
-    id: "isabella-santos",
+    id: "cmvz1lo7q001q0k4xe204tvg5",
     name: "Isabella Santos",
     category: "SINGERS",
-    subCategory: "Neo-Soul & Acoustic Contemporary",
     rating: 5.0,
-    eventsCount: 38,
-    rateRange: "₱18,500 – ₱30,000",
+    reviewsCount: 26,
+    minRate: 18500,
+    maxRate: 30000,
+    bio: "Acoustic indie and classical crossover singer. Resident performer at exclusive private member clubs and luxury hotel lounges.",
     image:
       "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=800&q=80",
-    quote: "Intimate performances turn large rooms into personal memories.",
-    bio: "Acoustic indie and classical crossover singer. Resident performer at exclusive private member clubs and luxury hotel lounges across the metropolis.",
-    disciplines: ["Neo-Soul Vocals", "Acoustic Sets", "Private Lounges", "Cocktail Galas"],
-    location: "Makati • BGC • Pasay",
+  },
+  {
+    id: "cmvz1ln9v001e0k4x3xhk2hd7",
+    name: "Stephanie Lee",
+    category: "EVENT COORDINATION",
+    rating: 5.0,
+    reviewsCount: 22,
+    minRate: 14000,
+    maxRate: 22000,
+    bio: "Senior event producer and floor manager orchestrating multi-million peso brand activations, fashion weeks, and corporate summits.",
+    image:
+      "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=800&q=80",
+  },
+  {
+    id: "cmw03nky8000apc4xk3sgvy1x",
+    name: "Dante Alva",
+    category: "MODELS",
+    rating: 5.0,
+    reviewsCount: 6,
+    minRate: 18000,
+    maxRate: 29000,
+    bio: "High-fashion editorial and commercial runway model. Featured in Manila Fashion Week, GQ Asia campaigns, and luxury brand launches across the Philippines.",
+    image:
+      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80",
+  },
+  {
+    id: "c2u6go346mv5e2vgc",
+    name: "Dr. Rafael Santos",
+    category: "PUBLIC SPEAKING",
+    rating: 5.0,
+    reviewsCount: 5,
+    minRate: 20000,
+    maxRate: 32000,
+    bio: "Keynote speaker on disruptive tech leadership and creative agency innovation, inspiring thousands at corporate conventions worldwide.",
+    image:
+      "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=800&q=80",
+  },
+  {
+    id: "c50wcb9aqmv5e2srn",
+    name: "Elena Rostova",
+    category: "SINGERS",
+    rating: 5.0,
+    reviewsCount: 5,
+    minRate: 9500,
+    maxRate: 15000,
+    bio: "Award-winning vocalist and soprano specializing in galas, luxury brand launches, and high-profile corporate ceremonies across Southeast Asia.",
+    image:
+      "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80",
   },
 ];
 
 export default function TalentLookbookMagazine() {
-  // Spreads: 0 = Cover, 1 = Chloe, 2 = Dante, 3 = Elena, 4 = Dr. Rafael, 5 = Isabella, 6 = Back Cover
-  const [currentSpread, setCurrentSpread] = useState<number>(0);
-  const totalSpreads = DEFAULT_LOOKBOOK_TALENTS.length + 2; // Cover + Talents + Back Cover
+  const talents = DB_TALENTS;
+  // Total leaves: Leaf 0 (Cover -> Talent 0 Portrait)
+  // Leaves 1 to 6 (Talent i-1 Details -> Talent i Portrait)
+  // Leaf 7 (Talent 6 Details -> Colophon / Back Cover)
+  const totalLeaves = talents.length + 1; // 8 leaves total
 
-  const nextSpread = useCallback(() => {
-    setCurrentSpread((prev) => Math.min(prev + 1, totalSpreads - 1));
-  }, [totalSpreads]);
+  // flippedCount indicates how many leaves have been flipped to the left stack (0 to totalLeaves)
+  // 0 = Book Closed (Front Cover visible on right)
+  // 1 = Spread 1 open (Talent 0 photo on left, Talent 0 details on right)
+  // ...
+  // 7 = Spread 7 open (Talent 6 photo on left, Talent 6 details on right)
+  // 8 = Book Closed (Colophon visible on left)
+  const [flippedCount, setFlippedCount] = useState<number>(0);
+  const [turningLeaf, setTurningLeaf] = useState<number | null>(null);
+  const [hoveredSide, setHoveredSide] = useState<"right" | "left" | null>(null);
 
-  const prevSpread = useCallback(() => {
-    setCurrentSpread((prev) => Math.max(prev - 1, 0));
-  }, []);
+  // Mobile state: active page index
+  const [mobilePage, setMobilePage] = useState<number>(0); // 0 = Cover, 1..7 = Talents, 8 = Colophon
+
+  const flipForward = useCallback(() => {
+    if (flippedCount < totalLeaves && turningLeaf === null) {
+      setTurningLeaf(flippedCount);
+      setFlippedCount((prev) => prev + 1);
+      setTimeout(() => setTurningLeaf(null), 800);
+    }
+  }, [flippedCount, totalLeaves, turningLeaf]);
+
+  const flipBackward = useCallback(() => {
+    if (flippedCount > 0 && turningLeaf === null) {
+      const targetLeaf = flippedCount - 1;
+      setTurningLeaf(targetLeaf);
+      setFlippedCount((prev) => prev - 1);
+      setTimeout(() => setTurningLeaf(null), 800);
+    }
+  }, [flippedCount, turningLeaf]);
 
   // Keyboard navigation
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "ArrowRight") nextSpread();
-      if (e.key === "ArrowLeft") prevSpread();
+      if (e.key === "ArrowRight") flipForward();
+      if (e.key === "ArrowLeft") flipBackward();
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [nextSpread, prevSpread]);
+  }, [flipForward, flipBackward]);
 
-  const activeTalent =
-    currentSpread > 0 && currentSpread <= DEFAULT_LOOKBOOK_TALENTS.length
-      ? DEFAULT_LOOKBOOK_TALENTS[currentSpread - 1]
-      : null;
+  // Sync mobile page with flippedCount
+  useEffect(() => {
+    setMobilePage(flippedCount);
+  }, [flippedCount]);
+
+  // Dynamic Z-Index Calculation to ensure strict flicker-free stacking
+  const getLeafZIndex = (k: number) => {
+    if (turningLeaf === k) return 60;
+    if (k < flippedCount) {
+      // On the left stack: the highest index is on top
+      return 10 + k;
+    } else {
+      // On the right stack: the lowest index is on top
+      return 10 + (totalLeaves - k);
+    }
+  };
 
   return (
-    <section className="relative z-20 py-20 lg:py-32 w-full overflow-hidden bg-[#FAFAFA] text-[#18181B]">
+    <section className="relative z-20 py-16 sm:py-24 lg:py-32 w-full overflow-hidden bg-[#FAFAFA] text-[#18181B]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 relative z-10">
         
         {/* ========================================================
             EDITORIAL HEADER
             ======================================================== */}
-        <div className="mb-12 sm:mb-16 text-center max-w-2xl mx-auto">
-          <span className="text-[11px] font-medium uppercase tracking-[0.24em] text-[#71717A] block mb-3">
-            INTERACTIVE 3D AGENCY MAGAZINE // 2026 EDIT
+        <div className="mb-10 sm:mb-14 text-center max-w-2xl mx-auto">
+          <span className="text-[11px] font-mono uppercase tracking-[0.26em] text-[#71717A] block mb-3">
+            VERIFIED EDITORIAL ARCHIVE // ISSUE NO. 01
           </span>
           <h2 className="text-3xl sm:text-5xl font-heading font-black tracking-tight text-[#18181B]">
             The ALM{" "}
@@ -154,30 +195,34 @@ export default function TalentLookbookMagazine() {
               Lookbook.
             </span>
           </h2>
-          <p className="mt-3 text-sm sm:text-base font-sans font-medium text-[#52525B] leading-relaxed">
-            Flip through our physical 3D publication. Explore verified runway models, keynote speakers, and vocalists with upfront negotiable rate ranges.
+          <p className="mt-3 text-xs sm:text-sm font-sans font-medium text-[#52525B] leading-relaxed">
+            A genuine physical 3D publication. Click or drag to turn each leaf—featuring verified runway models, keynote speakers, and vocalists with transparent negotiable rates.
           </p>
 
-          {/* Quick Spread Navigator Pills */}
-          <div className="flex items-center justify-center gap-2 mt-6 flex-wrap">
+          {/* Quick Spread Navigator Tabs */}
+          <div className="flex items-center justify-center gap-1.5 sm:gap-2 mt-6 flex-wrap">
             <button
               type="button"
-              onClick={() => setCurrentSpread(0)}
-              className={`px-3 py-1.5 rounded-full text-[10px] font-heading font-bold uppercase tracking-wider transition-all cursor-pointer ${
-                currentSpread === 0
+              onClick={() => {
+                if (turningLeaf === null) setFlippedCount(0);
+              }}
+              className={`px-3 py-1.5 rounded-full text-[10px] font-mono uppercase tracking-wider transition-all cursor-pointer ${
+                flippedCount === 0
                   ? "bg-[#18181B] text-white shadow-sm"
                   : "bg-white text-[#71717A] border border-[#E4E4E7] hover:text-[#18181B]"
               }`}
             >
               Cover
             </button>
-            {DEFAULT_LOOKBOOK_TALENTS.map((t, idx) => (
+            {talents.map((t, idx) => (
               <button
                 key={t.id}
                 type="button"
-                onClick={() => setCurrentSpread(idx + 1)}
-                className={`px-3 py-1.5 rounded-full text-[10px] font-heading font-bold uppercase tracking-wider transition-all cursor-pointer ${
-                  currentSpread === idx + 1
+                onClick={() => {
+                  if (turningLeaf === null) setFlippedCount(idx + 1);
+                }}
+                className={`px-3 py-1.5 rounded-full text-[10px] font-mono uppercase tracking-wider transition-all cursor-pointer ${
+                  flippedCount === idx + 1
                     ? "bg-[#18181B] text-white shadow-sm"
                     : "bg-white text-[#71717A] border border-[#E4E4E7] hover:text-[#18181B]"
                 }`}
@@ -187,9 +232,11 @@ export default function TalentLookbookMagazine() {
             ))}
             <button
               type="button"
-              onClick={() => setCurrentSpread(totalSpreads - 1)}
-              className={`px-3 py-1.5 rounded-full text-[10px] font-heading font-bold uppercase tracking-wider transition-all cursor-pointer ${
-                currentSpread === totalSpreads - 1
+              onClick={() => {
+                if (turningLeaf === null) setFlippedCount(totalLeaves);
+              }}
+              className={`px-3 py-1.5 rounded-full text-[10px] font-mono uppercase tracking-wider transition-all cursor-pointer ${
+                flippedCount === totalLeaves
                   ? "bg-[#18181B] text-white shadow-sm"
                   : "bg-white text-[#71717A] border border-[#E4E4E7] hover:text-[#18181B]"
               }`}
@@ -200,364 +247,561 @@ export default function TalentLookbookMagazine() {
         </div>
 
         {/* ========================================================
-            3D MAGAZINE BOOK CONTAINER
-            Perspective viewport with double-page spread on desktop
+            3D PHYSICAL BOOK VIEWPORT (DESKTOP & TABLET >= 1024px)
+            Perspective 2400px with preserve-3d Double-Sided Turning Leaves
             ======================================================== */}
-        <div className="relative w-full max-w-5xl mx-auto [perspective:2200px] flex flex-col items-center select-none">
+        <div className="hidden lg:block relative w-full max-w-5xl mx-auto [perspective:2400px] select-none">
           
-          {/* Physical 3D Book Stage */}
-          <div className="relative w-full min-h-[520px] sm:min-h-[580px] lg:min-h-[640px] [transform-style:preserve-3d] shadow-[0_35px_80px_rgba(24,24,27,0.12)] rounded-3xl overflow-hidden border border-[#E4E4E7] bg-[#FFFFFF]">
+          {/* Outer Book Platform */}
+          <div className="relative w-full h-[580px] xl:h-[620px] [transform-style:preserve-3d] rounded-3xl shadow-[0_30px_90px_rgba(24,24,27,0.14)] border border-[#E4E4E7] bg-[#18181B]">
             
-            {/* Center Spine Seam Gradient */}
-            <div className="hidden lg:block absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-8 z-30 pointer-events-none bg-gradient-to-r from-black/[0.08] via-black/[0.18] to-black/[0.08]" />
-            <div className="hidden lg:block absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-[1px] z-30 bg-[#E4E4E7]/60" />
+            {/* UNDERLYING LEFT HARDCOVER BOARD */}
+            <div className="absolute top-0 left-0 w-1/2 h-full rounded-l-2xl bg-[#18181B] border-r border-[#27272A] p-10 xl:p-14 flex flex-col justify-between text-white overflow-hidden">
+              <div className="flex items-center justify-between text-[10px] font-mono uppercase tracking-[0.24em] text-[#71717A]">
+                <span>ALM HARDCOVER</span>
+                <span>VOL. 01 // 2026</span>
+              </div>
+              <div className="my-auto">
+                <div className="w-12 h-12 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center mb-6">
+                  <span className="font-heading font-black text-lg tracking-widest text-white">ALM</span>
+                </div>
+                <h3 className="text-3xl font-heading font-black uppercase tracking-tight text-white mb-3">
+                  Roster Archive
+                </h3>
+                <p className="text-xs font-sans text-[#A1A1AA] leading-relaxed max-w-xs">
+                  The verified editorial lookbook of premier models, vocalists, and keynote speakers.
+                </p>
+              </div>
+              <div className="text-[10px] font-mono text-[#52525B] uppercase">
+                DIRECT AGENCY BOOKING CATALOG
+              </div>
+            </div>
 
-            <AnimatePresence mode="wait">
-              {/* ===================================================
-                  CASE 0: MAGAZINE FRONT COVER
-                  =================================================== */}
-              {currentSpread === 0 && (
-                <motion.div
-                  key="cover-spread"
-                  initial={{ opacity: 0, scale: 0.97 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.97 }}
-                  transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                  className="w-full h-full min-h-[520px] sm:min-h-[580px] lg:min-h-[640px] grid grid-cols-1 lg:grid-cols-2 relative"
+            {/* UNDERLYING RIGHT BACKCOVER BOARD */}
+            <div className="absolute top-0 right-0 w-1/2 h-full rounded-r-2xl bg-[#18181B] border-l border-[#27272A] p-10 xl:p-14 flex flex-col justify-between text-white overflow-hidden">
+              <div className="flex items-center justify-between text-[10px] font-mono uppercase tracking-[0.24em] text-[#71717A]">
+                <span>ARCHIVE REAR</span>
+                <span>ESCROW SECURED</span>
+              </div>
+              <div className="my-auto text-center">
+                <div className="w-12 h-12 rounded-full bg-white/10 mx-auto flex items-center justify-center mb-5 text-white">
+                  <BookOpen className="w-5 h-5" />
+                </div>
+                <h3 className="text-2xl font-heading font-black uppercase tracking-tight text-white mb-2">
+                  Complete Directory
+                </h3>
+                <p className="text-xs font-sans text-[#A1A1AA] leading-relaxed max-w-xs mx-auto mb-6">
+                  Looking for other verified categories? Browse all active artists in our directory.
+                </p>
+                <Link
+                  href="/roster"
+                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-white text-[#18181B] text-xs font-heading font-bold uppercase tracking-wider hover:bg-[#E4E4E7] transition-all hover:scale-105"
                 >
-                  {/* Left Half: Monogram Brand Plate */}
-                  <div className="p-8 sm:p-14 lg:p-16 flex flex-col justify-between bg-[#18181B] text-white relative">
-                    <div>
-                      <div className="flex items-center gap-2 mb-8">
-                        <span className="text-[10px] font-mono tracking-[0.28em] uppercase text-[#A1A1AA]">
-                          EST. 2026 // EDITION NO. 01
-                        </span>
-                      </div>
-                      <h1 className="text-4xl sm:text-6xl lg:text-7xl font-heading font-black tracking-tighter uppercase leading-[0.95] mb-4">
-                        ALM
-                        <br />
-                        <span className="italic font-serif font-normal text-transparent bg-clip-text bg-gradient-to-r from-white via-white/80 to-[#A1A1AA]">
-                          Talent.
-                        </span>
-                      </h1>
-                      <div className="w-12 h-0.5 bg-[#E4E4E7] my-6" />
-                      <p className="text-xs sm:text-sm font-sans text-[#A1A1AA] leading-relaxed max-w-sm">
-                        The Official Agency Lookbook. A curated directory of premier runway models, vocalists, keynote speakers, and production directors.
-                      </p>
-                    </div>
+                  <span>Explore Full Roster</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </Link>
+              </div>
+              <div className="text-center text-[10px] font-mono text-[#52525B] uppercase">
+                © 2026 ALM TALENT AGENCY
+              </div>
+            </div>
 
-                    <div className="pt-8 border-t border-white/10 flex items-center justify-between">
-                      <div className="text-[10px] font-mono uppercase text-[#71717A]">
-                        MANILA • BGC • GLOBAL
-                      </div>
-                      <button
-                        type="button"
-                        onClick={nextSpread}
-                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-[#18181B] text-xs font-heading font-black uppercase tracking-wider hover:bg-[#E4E4E7] transition-all cursor-pointer shadow-lg hover:scale-105 active:scale-95"
-                      >
-                        <span>Open Lookbook</span>
-                        <ArrowRight className="w-3.5 h-3.5" />
-                      </button>
-                    </div>
-                  </div>
+            {/* CENTER SPINE SHADOW SEAM */}
+            <div className="absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-10 z-40 pointer-events-none bg-gradient-to-r from-black/25 via-black/45 to-black/25" />
+            <div className="absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-[1px] z-40 bg-white/10" />
 
-                  {/* Right Half: Editorial Cover Star Imagery */}
-                  <div className="relative min-h-[300px] lg:min-h-full bg-neutral-900 overflow-hidden group">
-                    <Image
-                      src={DEFAULT_LOOKBOOK_TALENTS[0].image}
-                      alt="ALM Cover Talent"
-                      fill
-                      priority
-                      sizes="(max-width: 1024px) 100vw, 50vw"
-                      className="object-cover object-top filter grayscale contrast-115 group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20" />
-                    
-                    <div className="absolute bottom-8 left-8 right-8 text-white">
-                      <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#A1A1AA] block mb-1">
-                        COVER FEATURE // ISSUE 01
-                      </span>
-                      <h3 className="text-2xl sm:text-3xl font-heading font-black tracking-tight">
-                        {DEFAULT_LOOKBOOK_TALENTS[0].name}
-                      </h3>
-                      <p className="text-xs font-sans text-white/80 mt-1">
-                        {DEFAULT_LOOKBOOK_TALENTS[0].subCategory}
-                      </p>
-                    </div>
-                  </div>
-                </motion.div>
-              )}
+            {/* ========================================================
+                PHYSICAL TURNING LEAVES (Double-Sided PageSheets)
+                ======================================================== */}
+            {Array.from({ length: totalLeaves }).map((_, k) => {
+              const isFlipped = k < flippedCount;
+              const isTopRight = k === flippedCount;
+              const isTopLeft = k === flippedCount - 1;
+              const zIndex = getLeafZIndex(k);
 
-              {/* ===================================================
-                  CASE 1 TO 5: TALENT SPREADS (DOUBLE PAGE)
-                  =================================================== */}
-              {activeTalent && (
+              // Leaf 0: Front = Cover, Back = Talent 0 Portrait
+              // Leaf 1..6: Front = Talent k-1 Details, Back = Talent k Portrait
+              // Leaf 7: Front = Talent 6 Details, Back = Colophon
+              const talentForFront = k > 0 ? talents[k - 1] : null;
+              const talentForBack = k < talents.length ? talents[k] : null;
+
+              // Corner hover lift: when hovering top right, peek -8deg; when hovering top left, peek -172deg
+              let targetRotateY = isFlipped ? -180 : 0;
+              if (turningLeaf === null) {
+                if (!isFlipped && isTopRight && hoveredSide === "right") {
+                  targetRotateY = -8;
+                } else if (isFlipped && isTopLeft && hoveredSide === "left") {
+                  targetRotateY = -172;
+                }
+              }
+
+              return (
                 <motion.div
-                  key={`talent-spread-${activeTalent.id}`}
-                  initial={{ opacity: 0, x: 20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: -20 }}
-                  transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                  className="w-full h-full min-h-[520px] sm:min-h-[580px] lg:min-h-[640px] grid grid-cols-1 lg:grid-cols-2 relative bg-[#FFFFFF]"
+                  key={`leaf-${k}`}
+                  style={{
+                    transformOrigin: "left center",
+                    transformStyle: "preserve-3d",
+                    zIndex,
+                  }}
+                  initial={false}
+                  animate={{ rotateY: targetRotateY }}
+                  transition={{
+                    duration: 0.82,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  onMouseEnter={() => {
+                    if (isTopRight) setHoveredSide("right");
+                    if (isTopLeft) setHoveredSide("left");
+                  }}
+                  onMouseLeave={() => setHoveredSide(null)}
+                  className="absolute top-0 right-0 w-1/2 h-full cursor-pointer will-change-transform"
+                  onClick={() => {
+                    if (!isFlipped && isTopRight) {
+                      flipForward();
+                    } else if (isFlipped && isTopLeft) {
+                      flipBackward();
+                    }
+                  }}
                 >
-                  {/* LEFT PAGE: Full-Bleed Editorial Framing & Quote */}
-                  <div className="relative p-6 sm:p-10 lg:p-12 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-[#E4E4E7] bg-[#FAFAFA]/70">
-                    <div>
-                      {/* Left Header Tag */}
-                      <div className="flex items-center justify-between mb-6">
-                        <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#71717A]">
-                          PLATE {currentSpread.toString().padStart(2, "0")} // {activeTalent.category}
-                        </span>
-                        <span className="text-[10px] font-mono text-[#71717A]">
-                          {activeTalent.location}
-                        </span>
-                      </div>
-
-                      {/* Editorial Photo Frame with 3D Tilt Hover */}
-                      <div className="relative aspect-[4/5] w-full rounded-2xl overflow-hidden bg-neutral-900 border border-[#E4E4E7] shadow-[0_15px_35px_rgba(24,24,27,0.08)] group">
+                  {/* ===================================================
+                      FRONT FACE (Shown on the RIGHT when leaf is 0deg)
+                      =================================================== */}
+                  <div
+                    style={{
+                      backfaceVisibility: "hidden",
+                      WebkitBackfaceVisibility: "hidden",
+                    }}
+                    className="absolute inset-0 w-full h-full rounded-r-2xl overflow-hidden bg-white shadow-[-12px_0_35px_rgba(0,0,0,0.08)] border-y border-r border-[#E4E4E7]"
+                  >
+                    {/* LEAF 0 FRONT: MAGAZINE FRONT COVER */}
+                    {k === 0 && (
+                      <div className="relative w-full h-full p-10 xl:p-14 flex flex-col justify-between bg-[#18181B] text-white overflow-hidden group">
+                        {/* Cover background imagery */}
                         <Image
-                          src={activeTalent.image}
-                          alt={activeTalent.name}
+                          src={talents[0].image}
+                          alt="ALM Magazine Cover"
                           fill
-                          sizes="(max-width: 1024px) 100vw, 50vw"
-                          className="object-cover object-top filter grayscale contrast-110 group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500"
+                          priority
+                          sizes="50vw"
+                          className="object-cover object-top opacity-30 filter grayscale contrast-125 group-hover:scale-105 group-hover:opacity-40 transition-all duration-700"
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-80" />
-                        
-                        <div className="absolute bottom-4 left-4 right-4 text-white">
-                          <p className="text-xs sm:text-sm font-serif italic text-white/90 leading-snug drop-shadow-sm">
-                            &ldquo;{activeTalent.quote}&rdquo;
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#18181B] via-[#18181B]/70 to-[#18181B]/40 pointer-events-none" />
+
+                        {/* Top Masthead Tag */}
+                        <div className="relative z-10 flex items-center justify-between text-[10px] font-mono uppercase tracking-[0.26em] text-[#A1A1AA] border-b border-white/10 pb-4">
+                          <span>EDITION NO. 01</span>
+                          <span>AUTUMN // WINTER 2026</span>
+                        </div>
+
+                        {/* Center Cover Headline */}
+                        <div className="relative z-10 my-auto">
+                          <h1 className="text-5xl xl:text-6xl font-heading font-black tracking-tighter uppercase leading-[0.9] text-white">
+                            ALM
+                            <br />
+                            <span className="italic font-serif font-normal text-transparent bg-clip-text bg-gradient-to-r from-white via-white/80 to-[#A1A1AA]">
+                              Talent.
+                            </span>
+                          </h1>
+                          <div className="w-12 h-0.5 bg-white my-6" />
+                          <p className="text-xs font-sans text-[#D4D4D8] leading-relaxed max-w-sm">
+                            The Official Agency Lookbook. Featuring verified runway models, keynote speakers, and vocalists with upfront negotiable rates.
                           </p>
                         </div>
-                      </div>
-                    </div>
 
-                    {/* Bottom Indicator */}
-                    <div className="pt-6 flex items-center justify-between text-[11px] font-mono text-[#71717A]">
-                      <button
-                        type="button"
-                        onClick={prevSpread}
-                        className="inline-flex items-center gap-1.5 hover:text-[#18181B] transition-colors cursor-pointer"
-                      >
-                        <ChevronLeft className="w-3.5 h-3.5" />
-                        <span>PREV PAGE</span>
-                      </button>
-                      <span>PAGE {(currentSpread * 2 - 1).toString().padStart(2, "0")}</span>
-                    </div>
-                  </div>
-
-                  {/* RIGHT PAGE: Magazine Typography & Verified Rate Specs */}
-                  <div className="p-6 sm:p-10 lg:p-14 flex flex-col justify-between bg-[#FFFFFF]">
-                    <div>
-                      {/* Top Category Kicker */}
-                      <div className="flex items-center justify-between mb-4">
-                        <span className="text-[10px] font-heading font-black uppercase tracking-[0.24em] text-[#71717A]">
-                          {activeTalent.subCategory}
-                        </span>
-                        
-                        {/* Rating Star Badge */}
-                        <div className="flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#F4F4F5] border border-[#E4E4E7] text-xs font-bold text-[#18181B]">
-                          <Star className="w-3.5 h-3.5 text-[#EAB308] fill-[#EAB308]" />
-                          <span>5.0</span>
-                          <span className="text-[10px] text-[#71717A]">({activeTalent.eventsCount} events)</span>
-                        </div>
-                      </div>
-
-                      {/* Main Headline */}
-                      <h3 className="text-3xl sm:text-4xl lg:text-5xl font-heading font-black tracking-tight text-[#18181B] mb-4">
-                        {activeTalent.name}
-                      </h3>
-
-                      {/* Bio Pull-Quote */}
-                      <p className="text-xs sm:text-sm font-sans text-[#52525B] leading-relaxed mb-6">
-                        {activeTalent.bio}
-                      </p>
-
-                      {/* Negotiable Rate Range Matrix */}
-                      <div className="p-4 sm:p-5 rounded-2xl bg-[#FAFAFA] border border-[#E4E4E7] mb-6">
-                        <div className="flex items-baseline justify-between mb-1.5">
+                        {/* Bottom Open Prompt Button */}
+                        <div className="relative z-10 flex items-center justify-between border-t border-white/10 pt-4">
                           <span className="text-[10px] font-mono uppercase tracking-wider text-[#71717A]">
-                            Negotiable Rate Bracket
+                            CLICK TO TURN PAGE
                           </span>
-                          <span className="text-[10px] font-mono text-emerald-600 font-bold uppercase">
-                            Verified Transparent
-                          </span>
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              flipForward();
+                            }}
+                            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-[#18181B] text-xs font-heading font-black uppercase tracking-wider hover:bg-[#E4E4E7] transition-all cursor-pointer shadow-lg hover:scale-105 active:scale-95"
+                          >
+                            <span>Open Lookbook</span>
+                            <ArrowRight className="w-3.5 h-3.5" />
+                          </button>
                         </div>
-                        <div className="text-2xl sm:text-3xl font-heading font-black text-[#18181B] tracking-tight">
-                          {activeTalent.rateRange}
-                        </div>
-                        <p className="text-[10px] font-sans text-[#71717A] mt-1">
-                          Subject to event duration, location & scope requirements.
-                        </p>
                       </div>
+                    )}
 
-                      {/* Performance Disciplines Tags */}
-                      <div className="mb-6">
-                        <span className="text-[10px] font-mono uppercase tracking-wider text-[#71717A] block mb-2">
-                          Core Disciplines & Specialties
-                        </span>
-                        <div className="flex flex-wrap gap-1.5">
-                          {activeTalent.disciplines.map((d) => (
-                            <span
-                              key={d}
-                              className="px-2.5 py-1 rounded-md bg-[#F4F4F5] border border-[#E4E4E7] text-[10px] font-medium text-[#18181B]"
-                            >
-                              {d}
+                    {/* LEAF 1..7 FRONT: TALENT EDITORIAL DETAILS */}
+                    {talentForFront && (
+                      <div className="relative w-full h-full p-8 xl:p-12 flex flex-col justify-between bg-white text-[#18181B] overflow-hidden">
+                        <div>
+                          {/* Page Header */}
+                          <div className="flex items-center justify-between pb-3.5 border-b border-[#E4E4E7] text-[10px] font-mono text-[#71717A] uppercase tracking-wider">
+                            <span>PLATE {String(k).padStart(2, "0")} // ALM EDITORIAL</span>
+                            <div className="flex items-center gap-1 font-bold text-[#18181B]">
+                              <Star className="w-3 h-3 text-[#EAB308] fill-[#EAB308]" />
+                              <span>{talentForFront.rating.toFixed(1)}</span>
+                              <span className="text-[9px] text-[#71717A]">({talentForFront.reviewsCount})</span>
+                            </div>
+                          </div>
+
+                          {/* Headline & Category */}
+                          <div className="mt-6">
+                            <span className="text-[10px] font-mono uppercase tracking-[0.22em] text-[#71717A] block mb-1">
+                              {talentForFront.category}
                             </span>
-                          ))}
+                            <h2 className="text-2xl xl:text-3xl font-heading font-black tracking-tight text-[#18181B] uppercase leading-tight">
+                              {talentForFront.name}
+                            </h2>
+                          </div>
+
+                          {/* Real Bio (or clean editorial whitespace if absent) */}
+                          {talentForFront.bio ? (
+                            <div className="mt-5 pt-4 border-t border-[#F4F4F5]">
+                              <span className="text-[9px] font-mono uppercase tracking-wider text-[#A1A1AA] block mb-1">
+                                Verified Artist Bio
+                              </span>
+                              <p className="text-xs xl:text-sm font-sans text-[#3F3F46] leading-relaxed line-clamp-5">
+                                {talentForFront.bio}
+                              </p>
+                            </div>
+                          ) : (
+                            <div className="mt-8 h-16" />
+                          )}
+                        </div>
+
+                        {/* Footer: Negotiable Rate & View Profile */}
+                        <div className="pt-4 border-t border-[#E4E4E7]">
+                          <div className="flex items-center justify-between mb-3 text-xs font-mono">
+                            <span className="text-[#71717A] uppercase text-[10px]">Negotiable Rate</span>
+                            <span className="font-bold text-[#18181B] text-sm">
+                              ₱{talentForFront.minRate.toLocaleString()} – ₱{talentForFront.maxRate.toLocaleString()}
+                            </span>
+                          </div>
+
+                          <div className="flex items-center gap-3">
+                            <Link
+                              href={`/roster/${talentForFront.id}`}
+                              onClick={(e) => e.stopPropagation()}
+                              className="flex-1 py-2.5 px-4 rounded-xl bg-[#18181B] text-white hover:bg-black text-xs font-heading font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-all hover:scale-[1.01] active:scale-[0.99] shadow-sm group"
+                            >
+                              <span>View Full Profile</span>
+                              <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                            </Link>
+                          </div>
                         </div>
                       </div>
-                    </div>
+                    )}
 
-                    {/* Bottom CTA Row & Right Page Number */}
-                    <div className="pt-6 border-t border-[#E4E4E7] flex flex-col sm:flex-row items-center justify-between gap-4">
-                      <Link
-                        href="/roster"
-                        className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#18181B] text-white text-xs font-heading font-black uppercase tracking-wider hover:bg-[#27272A] transition-all shadow-md hover:scale-105 active:scale-95"
-                      >
-                        <span>View Full Profile</span>
-                        <ExternalLink className="w-3.5 h-3.5" />
-                      </Link>
-
-                      <div className="flex items-center justify-between w-full sm:w-auto gap-4 text-[11px] font-mono text-[#71717A]">
-                        <span>PAGE {(currentSpread * 2).toString().padStart(2, "0")}</span>
-                        <button
-                          type="button"
-                          onClick={nextSpread}
-                          className="inline-flex items-center gap-1.5 hover:text-[#18181B] transition-colors cursor-pointer"
-                        >
-                          <span>NEXT PAGE</span>
-                          <ChevronRight className="w-3.5 h-3.5" />
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                </motion.div>
-              )}
-
-              {/* ===================================================
-                  CASE 6: COLOPHON / BACK COVER
-                  =================================================== */}
-              {currentSpread === totalSpreads - 1 && (
-                <motion.div
-                  key="colophon-spread"
-                  initial={{ opacity: 0, scale: 0.97 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.97 }}
-                  transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                  className="w-full h-full min-h-[520px] sm:min-h-[580px] lg:min-h-[640px] grid grid-cols-1 lg:grid-cols-2 relative bg-[#18181B] text-white"
-                >
-                  <div className="p-8 sm:p-14 lg:p-16 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-white/10">
-                    <div>
-                      <span className="text-[10px] font-mono tracking-[0.24em] uppercase text-[#A1A1AA] block mb-4">
-                        COLOPHON & PUBLICATION NOTES
-                      </span>
-                      <h3 className="text-3xl sm:text-4xl font-heading font-black tracking-tight mb-4">
-                        The ALM Standard
-                      </h3>
-                      <p className="text-xs sm:text-sm font-sans text-[#A1A1AA] leading-relaxed mb-6">
-                        Published by ALM Talent Agency. All featured talents are verified through strict background credentials, verified event logs, and binding performance agreements.
-                      </p>
-                      
-                      <div className="space-y-3 pt-4 border-t border-white/10 text-xs font-mono text-[#E4E4E7]">
-                        <div className="flex items-center justify-between">
-                          <span className="text-[#71717A]">Total Verified Roster</span>
-                          <span className="font-bold">54 Artists</span>
-                        </div>
-                        <div className="flex items-center justify-between">
-                          <span className="text-[#71717A]">Legal Framework</span>
-                          <span className="font-bold">Dual-Signed MOA</span>
-                        </div>
-                        <div className="flex items-center justify-between">
-                          <span className="text-[#71717A]">Escrow Security</span>
-                          <span className="font-bold">Guaranteed Release</span>
-                        </div>
-                      </div>
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={() => setCurrentSpread(0)}
-                      className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#A1A1AA] hover:text-white transition-colors cursor-pointer pt-6"
-                    >
-                      <ChevronLeft className="w-3.5 h-3.5" />
-                      <span>Back to Cover</span>
-                    </button>
+                    {/* Page spine shadow on the left edge of front face */}
+                    <div className="absolute top-0 bottom-0 left-0 w-8 pointer-events-none bg-gradient-to-r from-black/15 to-transparent" />
                   </div>
 
-                  <div className="p-8 sm:p-14 lg:p-16 flex flex-col justify-between bg-black/40">
-                    <div>
-                      <span className="text-[10px] font-mono tracking-[0.24em] uppercase text-[#A1A1AA] block mb-4">
-                        READY TO BOOK?
-                      </span>
-                      <h3 className="text-3xl sm:text-4xl font-heading font-black tracking-tight mb-4">
-                        Curate Your Next Roster
-                      </h3>
-                      <p className="text-xs sm:text-sm font-sans text-[#A1A1AA] leading-relaxed mb-8">
-                        Launch our Smart AI Booking Concierge to find your exact match in under 30 seconds, or browse our complete directory with live date availability.
-                      </p>
-
-                      <div className="flex flex-col sm:flex-row gap-3">
-                        <Link
-                          href="/roster"
-                          className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-white text-[#18181B] text-xs font-heading font-black uppercase tracking-wider hover:bg-[#E4E4E7] transition-all hover:scale-105 active:scale-95 shadow-lg"
-                        >
-                          <span>Explore Full Roster</span>
-                          <ArrowRight className="w-3.5 h-3.5" />
-                        </Link>
+                  {/* ===================================================
+                      BACK FACE (Shown on the LEFT when leaf is -180deg)
+                      =================================================== */}
+                  <div
+                    style={{
+                      transform: "rotateY(180deg)",
+                      backfaceVisibility: "hidden",
+                      WebkitBackfaceVisibility: "hidden",
+                    }}
+                    className="absolute inset-0 w-full h-full rounded-l-2xl overflow-hidden bg-white shadow-[12px_0_35px_rgba(0,0,0,0.08)] border-y border-l border-[#E4E4E7]"
+                  >
+                    {/* LEAF 0..6 BACK: TALENT RAW PORTRAIT SPREAD */}
+                    {talentForBack && (
+                      <div className="relative w-full h-full bg-[#18181B] overflow-hidden group">
+                        <Image
+                          src={talentForBack.image}
+                          alt={talentForBack.name}
+                          fill
+                          sizes="50vw"
+                          className="object-cover object-top filter grayscale-[25%] contrast-110 group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700 ease-out"
+                        />
                         
-                        <Link
-                          href="/client/auth"
-                          className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-white/10 text-white text-xs font-heading font-bold uppercase tracking-wider hover:bg-white/20 transition-all border border-white/20"
-                        >
-                          <span>Client Portal</span>
-                        </Link>
-                      </div>
-                    </div>
+                        {/* Dark Monochrome Gradient Scrim to Guarantee 100% Text Legibility */}
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#18181B]/95 via-[#18181B]/35 to-transparent pointer-events-none" />
 
-                    <div className="pt-8 text-[10px] font-mono text-[#71717A] uppercase tracking-wider">
-                      © 2026 ALM TALENT AGENCY • ALL RIGHTS RESERVED
-                    </div>
+                        {/* Top Watermark */}
+                        <div className="absolute top-6 left-6 z-10 px-2.5 py-1 rounded bg-black/40 backdrop-blur-md border border-white/10 text-[9px] font-mono tracking-[0.2em] text-white/90 uppercase">
+                          SPREAD {String(k + 1).padStart(2, "0")} // {talentForBack.category}
+                        </div>
+
+                        {/* Bottom Editorial Caption Over Scrim */}
+                        <div className="absolute bottom-6 left-6 right-6 z-10 text-white">
+                          <span className="text-[10px] font-mono tracking-[0.2em] uppercase text-white/70 block mb-1">
+                            {talentForBack.category}
+                          </span>
+                          <h3 className="text-2xl xl:text-3xl font-heading font-black tracking-tight text-white uppercase leading-none">
+                            {talentForBack.name}
+                          </h3>
+                        </div>
+                      </div>
+                    )}
+
+                    {/* LEAF 7 BACK: COLOPHON & CLOSING SPREAD */}
+                    {k === totalLeaves - 1 && (
+                      <div className="relative w-full h-full p-10 xl:p-14 flex flex-col justify-between bg-[#18181B] text-white overflow-hidden">
+                        <div>
+                          <span className="text-[10px] font-mono uppercase tracking-[0.24em] text-[#A1A1AA] block mb-3">
+                            COLOPHON // PUBLICATION NOTES
+                          </span>
+                          <h3 className="text-3xl font-heading font-black tracking-tight uppercase mb-4 text-white">
+                            The ALM Standard
+                          </h3>
+                          <p className="text-xs font-sans text-[#D4D4D8] leading-relaxed mb-6">
+                            Published by ALM Talent Agency. All featured talents are verified through background credentials, verified event logs, and binding performance agreements.
+                          </p>
+                          <div className="space-y-3 pt-4 border-t border-white/10 text-xs font-mono text-[#E4E4E7]">
+                            <div className="flex items-center justify-between">
+                              <span className="text-[#71717A]">Verified Roster</span>
+                              <span className="font-bold">54+ Artists</span>
+                            </div>
+                            <div className="flex items-center justify-between">
+                              <span className="text-[#71717A]">Contract Framework</span>
+                              <span className="font-bold">Dual-Signed MOA</span>
+                            </div>
+                            <div className="flex items-center justify-between">
+                              <span className="text-[#71717A]">Escrow Security</span>
+                              <span className="font-bold">Guaranteed Release</span>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="pt-6 border-t border-white/10 flex items-center justify-between">
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setFlippedCount(0);
+                            }}
+                            className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#A1A1AA] hover:text-white transition-colors cursor-pointer"
+                          >
+                            <RotateCcw className="w-3.5 h-3.5" />
+                            <span>Return to Cover</span>
+                          </button>
+                          <span className="text-[10px] font-mono text-[#52525B] uppercase">
+                            END OF ISSUE 01
+                          </span>
+                        </div>
+                      </div>
+                    )}
+
+                    {/* Page spine shadow on the right edge of back face */}
+                    <div className="absolute top-0 bottom-0 right-0 w-8 pointer-events-none bg-gradient-to-l from-black/15 to-transparent" />
                   </div>
                 </motion.div>
-              )}
-            </AnimatePresence>
+              );
+            })}
 
           </div>
 
           {/* ========================================================
-              BOTTOM PHYSICAL BOOK CONTROLS
-              Tactile spread pagination & arrow navigation
+              BOTTOM PHYSICAL BOOK CONTROLS (DESKTOP)
               ======================================================== */}
           <div className="flex items-center justify-between w-full mt-6 px-2 text-xs font-mono text-[#71717A]">
             <button
               type="button"
-              disabled={currentSpread === 0}
-              onClick={prevSpread}
-              className="flex items-center gap-2 px-4 py-2 rounded-full border border-[#E4E4E7] bg-white text-[#18181B] hover:bg-[#F4F4F5] disabled:opacity-30 disabled:cursor-not-allowed transition-all cursor-pointer shadow-xs"
+              disabled={flippedCount === 0 || turningLeaf !== null}
+              onClick={flipBackward}
+              className="flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#E4E4E7] bg-white text-[#18181B] hover:bg-[#F4F4F5] disabled:opacity-30 disabled:cursor-not-allowed transition-all cursor-pointer shadow-xs active:scale-95"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
-              <span className="font-heading font-black uppercase tracking-wider">Previous</span>
+              <span className="font-heading font-black uppercase tracking-wider">Previous Page</span>
             </button>
 
-            <div className="flex items-center gap-2 bg-white px-4 py-2 rounded-full border border-[#E4E4E7] shadow-xs">
+            <div className="flex items-center gap-2.5 bg-white px-5 py-2.5 rounded-full border border-[#E4E4E7] shadow-xs">
               <BookOpen className="w-3.5 h-3.5 text-[#18181B]" />
               <span className="font-heading font-black text-[#18181B] uppercase tracking-wider">
-                Spread {(currentSpread + 1).toString().padStart(2, "0")} / {totalSpreads.toString().padStart(2, "0")}
+                {flippedCount === 0
+                  ? "Cover Spread"
+                  : flippedCount === totalLeaves
+                  ? "Colophon Back"
+                  : `Spread ${flippedCount} of ${talents.length}`}
               </span>
             </div>
 
             <button
               type="button"
-              disabled={currentSpread === totalSpreads - 1}
-              onClick={nextSpread}
-              className="flex items-center gap-2 px-4 py-2 rounded-full border border-[#E4E4E7] bg-white text-[#18181B] hover:bg-[#F4F4F5] disabled:opacity-30 disabled:cursor-not-allowed transition-all cursor-pointer shadow-xs"
+              disabled={flippedCount === totalLeaves || turningLeaf !== null}
+              onClick={flipForward}
+              className="flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#E4E4E7] bg-white text-[#18181B] hover:bg-[#F4F4F5] disabled:opacity-30 disabled:cursor-not-allowed transition-all cursor-pointer shadow-xs active:scale-95"
             >
-              <span className="font-heading font-black uppercase tracking-wider">Next</span>
+              <span className="font-heading font-black uppercase tracking-wider">Next Page</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
           </div>
 
+        </div>
+
+        {/* ========================================================
+            RESPONSIVE MAGAZINE VIEW (MOBILE & TABLET < 1024px)
+            Single-page luxury presentation with smooth 3D flip card
+            ======================================================== */}
+        <div className="block lg:hidden w-full max-w-md mx-auto">
+          <div className="relative w-full aspect-[3/4.4] sm:aspect-[3/4] rounded-2xl overflow-hidden border border-[#E4E4E7] bg-white shadow-xl">
+            
+            {/* MOBILE COVER */}
+            {mobilePage === 0 && (
+              <div className="relative w-full h-full p-8 flex flex-col justify-between bg-[#18181B] text-white">
+                <Image
+                  src={talents[0].image}
+                  alt="Cover"
+                  fill
+                  sizes="100vw"
+                  className="object-cover object-top opacity-35 filter grayscale"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#18181B] via-[#18181B]/70 to-[#18181B]/40 pointer-events-none" />
+
+                <div className="relative z-10 text-[10px] font-mono uppercase tracking-[0.2em] text-[#A1A1AA]">
+                  ALM EDITORIAL // ISSUE 01
+                </div>
+
+                <div className="relative z-10 my-auto">
+                  <h2 className="text-4xl font-heading font-black tracking-tighter uppercase leading-none text-white">
+                    ALM
+                    <br />
+                    <span className="italic font-serif font-normal text-[#D4D4D8]">Lookbook.</span>
+                  </h2>
+                  <div className="w-10 h-0.5 bg-white my-4" />
+                  <p className="text-xs font-sans text-[#A1A1AA] leading-relaxed">
+                    Verified talent directory featuring runway models, vocalists, and keynote speakers.
+                  </p>
+                </div>
+
+                <div className="relative z-10 pt-4 border-t border-white/10">
+                  <button
+                    type="button"
+                    onClick={() => setMobilePage(1)}
+                    className="w-full py-3 rounded-full bg-white text-[#18181B] text-xs font-heading font-bold uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg"
+                  >
+                    <span>Open Lookbook</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {/* MOBILE TALENT PAGES (1 to 7) */}
+            {mobilePage > 0 && mobilePage <= talents.length && (
+              <div className="relative w-full h-full flex flex-col justify-between bg-white text-[#18181B]">
+                {/* Photo Top Half */}
+                <div className="relative h-[48%] w-full overflow-hidden bg-neutral-900">
+                  <Image
+                    src={talents[mobilePage - 1].image}
+                    alt={talents[mobilePage - 1].name}
+                    fill
+                    sizes="100vw"
+                    className="object-cover object-top filter grayscale-[20%] contrast-110"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+                  
+                  <div className="absolute top-3 left-3 px-2 py-0.5 rounded bg-black/40 backdrop-blur-md text-[9px] font-mono text-white uppercase tracking-wider">
+                    {talents[mobilePage - 1].category}
+                  </div>
+
+                  <div className="absolute bottom-3 left-3 right-3 text-white">
+                    <h3 className="text-xl font-heading font-black uppercase tracking-tight leading-none text-white">
+                      {talents[mobilePage - 1].name}
+                    </h3>
+                  </div>
+                </div>
+
+                {/* Details Bottom Half */}
+                <div className="h-[52%] p-5 flex flex-col justify-between">
+                  <div>
+                    <div className="flex items-center justify-between pb-2 border-b border-[#F4F4F5] text-[10px] font-mono text-[#71717A]">
+                      <span>PLATE {String(mobilePage).padStart(2, "0")} OF {talents.length}</span>
+                      <div className="flex items-center gap-1 font-bold text-[#18181B]">
+                        <Star className="w-3 h-3 text-[#EAB308] fill-[#EAB308]" />
+                        <span>{talents[mobilePage - 1].rating.toFixed(1)}</span>
+                      </div>
+                    </div>
+
+                    {talents[mobilePage - 1].bio && (
+                      <p className="text-xs font-sans text-[#3F3F46] leading-relaxed line-clamp-3 mt-3">
+                        {talents[mobilePage - 1].bio}
+                      </p>
+                    )}
+                  </div>
+
+                  <div className="pt-3 border-t border-[#E4E4E7]">
+                    <div className="flex items-center justify-between mb-2 text-xs font-mono">
+                      <span className="text-[#71717A] text-[10px] uppercase">Rate Range</span>
+                      <span className="font-bold text-[#18181B]">
+                        ₱{talents[mobilePage - 1].minRate.toLocaleString()} – ₱{talents[mobilePage - 1].maxRate.toLocaleString()}
+                      </span>
+                    </div>
+
+                    <Link
+                      href={`/roster/${talents[mobilePage - 1].id}`}
+                      className="w-full py-2.5 rounded-xl bg-[#18181B] text-white text-xs font-heading font-bold uppercase tracking-wider flex items-center justify-center gap-2 shadow-xs"
+                    >
+                      <span>View Profile</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* MOBILE COLOPHON */}
+            {mobilePage === talents.length + 1 && (
+              <div className="relative w-full h-full p-8 flex flex-col justify-between bg-[#18181B] text-white">
+                <div>
+                  <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#A1A1AA] block mb-3">
+                    COLOPHON
+                  </span>
+                  <h3 className="text-2xl font-heading font-black tracking-tight uppercase mb-3">
+                    The ALM Standard
+                  </h3>
+                  <p className="text-xs font-sans text-[#A1A1AA] leading-relaxed mb-6">
+                    All featured talents are verified through background credentials, verified event logs, and binding performance agreements.
+                  </p>
+                </div>
+
+                <div className="space-y-3">
+                  <Link
+                    href="/roster"
+                    className="w-full py-3 rounded-full bg-white text-[#18181B] text-xs font-heading font-bold uppercase tracking-wider flex items-center justify-center gap-2"
+                  >
+                    <span>Browse Full Roster</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </Link>
+
+                  <button
+                    type="button"
+                    onClick={() => setMobilePage(0)}
+                    className="w-full py-2.5 rounded-full border border-white/20 text-white text-xs font-mono uppercase tracking-wider flex items-center justify-center gap-2"
+                  >
+                    <RotateCcw className="w-3 h-3" />
+                    <span>Back to Cover</span>
+                  </button>
+                </div>
+              </div>
+            )}
+
+          </div>
+
+          {/* Mobile Pagination Controls */}
+          <div className="flex items-center justify-between mt-4 text-xs font-mono">
+            <button
+              type="button"
+              disabled={mobilePage === 0}
+              onClick={() => setMobilePage((p) => Math.max(0, p - 1))}
+              className="px-4 py-2 rounded-full border border-[#E4E4E7] bg-white text-[#18181B] disabled:opacity-30 cursor-pointer"
+            >
+              ← Prev
+            </button>
+            <span className="font-heading font-bold text-[#18181B] uppercase text-[11px]">
+              Page {mobilePage} of {totalLeaves}
+            </span>
+            <button
+              type="button"
+              disabled={mobilePage === totalLeaves}
+              onClick={() => setMobilePage((p) => Math.min(totalLeaves, p + 1))}
+              className="px-4 py-2 rounded-full border border-[#E4E4E7] bg-white text-[#18181B] disabled:opacity-30 cursor-pointer"
+            >
+              Next →
+            </button>
+          </div>
         </div>
 
       </div>

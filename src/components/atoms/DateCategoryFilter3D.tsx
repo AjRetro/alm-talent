@@ -162,14 +162,14 @@ export function DateCategoryFilter3D({
                 {talentName}
               </span>
               <span className="text-[9px] font-sans font-medium text-[#71717A]">
-                Singer / Vocalist • <span className="text-[#D4AF37]">★</span> 5.0
+                Singer / Vocalist • <span className="text-[#EAB308]">★</span> 5.0
               </span>
             </div>
           </div>
 
           {/* Date Verified Tag */}
           <div className="flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#18181B] text-white text-[8px] font-heading font-black uppercase tracking-wider shrink-0 shadow-sm">
-            <Check className="w-2.5 h-2.5 text-emerald-400 stroke-[3]" />
+            <Check className="w-2.5 h-2.5 text-white stroke-[3]" />
             <span>Available May 15</span>
           </div>
         </div>

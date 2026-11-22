@@ -142,7 +142,7 @@ export function SmartAiMatch3D({
                   talentRole.split("★").map((part, i, arr) => (
                     <React.Fragment key={i}>
                       {part}
-                      {i < arr.length - 1 && <span className="text-[#D4AF37]">★</span>}
+                      {i < arr.length - 1 && <span className="text-[#EAB308]">★</span>}
                     </React.Fragment>
                   ))
                 ) : (
@@ -174,7 +174,7 @@ export function SmartAiMatch3D({
           className="absolute -bottom-3 left-6 right-6 p-2 rounded-xl bg-[#18181B] border border-[#27272A] shadow-[0_16px_36px_rgba(24,24,27,0.35)] flex items-center justify-between text-white"
         >
           <div className="flex items-center gap-2 pl-1">
-            <span className="w-2 h-2 rounded-full bg-emerald-400" />
+            <span className="w-2 h-2 rounded-full bg-white shadow-xs" />
             <span className="text-[10px] font-heading font-black uppercase tracking-wider text-white">
               1-Click Fast Pass Ready
             </span>
