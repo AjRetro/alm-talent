@@ -96,7 +96,7 @@ export default function FeaturesSection() {
                 <SmartAiMatch3D
                   talentImage="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=85"
                   talentName="Marcus Reyes"
-                  talentRole="Host / Emcee • ★ 4.9 (34 events)"
+                  talentRole="Host / Emcee • ★ 4.9 (19 events)"
                   matchScore="99.4% Match"
                   queryText="Need a bilingual host for our BGC Tech Gala on May 15"
                 />
@@ -232,12 +232,12 @@ export default function FeaturesSection() {
               {/* 3D Visual Centerpiece */}
               <div className="my-6">
                 <VerifiedRatesTriptych3D
-                  talentImage="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=85"
-                  talentName="Elena Rostova"
-                  talentRole="Runway & Editorial Model"
-                  startingRate="₱15,000 – ₱25,000"
-                  rating="★ 4.9"
-                  eventsCount="42 Events"
+                  talentImage="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=800&q=80"
+                  talentName="Chloe Valdez"
+                  talentRole="Haute Couture Runway Specialist"
+                  startingRate="₱18,000 – ₱29,000"
+                  rating="★ 5.0"
+                  eventsCount="31 Events"
                 />
               </div>
             </div>
@@ -299,10 +299,10 @@ export default function FeaturesSection() {
               {/* 3D Visual Centerpiece */}
               <div className="my-6">
                 <ReservationPass3D
-                  talentImage="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=85"
-                  talentName="Julian Vance"
-                  talentRole="Performer / MC • 19 Events"
-                  bookingRef="REF #ALM-2027"
+                  talentImage="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=800&q=80"
+                  talentName="Stephanie Lee"
+                  talentRole="Senior Event Producer • 22 Events"
+                  bookingRef="REF #ALM-2026"
                   venue="BGC Grand Ballroom, Taguig"
                   callTime="6:00 PM Call Time"
                 />
