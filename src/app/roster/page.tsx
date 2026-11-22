@@ -10,6 +10,7 @@ import { format } from "date-fns";
 
 // --- ATOMS & MOLECULES ---
 import { TalentCard } from "@/components/molecules/TalentCard";
+import { TalentCardSkeleton } from "@/components/atoms/SkeletonPrimitives";
 import DateTimePicker from "@/components/molecules/DateTimePicker";
 
 // --- ORGANISMS ---
@@ -17,7 +18,7 @@ import Navbar from "@/components/organisms/Navbar";
 import Footer from "@/components/organisms/Footer";
 
 // --- ICONS & DATA ---
-import { Search, Filter, Award, Star, ArrowDown, Users, ChevronRight, ChevronLeft, ChevronDown, SlidersHorizontal, Trophy, Activity, Zap, Globe, CalendarDays, MapPin } from "lucide-react";
+import { Search, Filter, Award, Star, ArrowDown, Users, ChevronRight, ChevronLeft, ChevronDown, SlidersHorizontal, Trophy, Activity, Zap, Globe, CalendarDays, MapPin, X, RotateCcw, ArrowRight } from "lucide-react";
 import { getRoster, getRosterEvents, getRosterVitals } from "@/actions/roster";
 
 const categories = [
@@ -37,7 +38,9 @@ export default function RosterPage() {
   const [dateRange, setDateRange] = useState<DateRange | undefined>(undefined);
   const [sortBy, setSortBy] = useState("score-desc");
   const [isSortOpen, setIsSortOpen] = useState(false);
+  const [isMobileFiltersOpen, setIsMobileFiltersOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
+  const [isFiltering, setIsFiltering] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
   const ITEMS_PER_PAGE = 12;
   
@@ -56,9 +59,9 @@ export default function RosterPage() {
     }
   ]);
   const [agencyVitals, setAgencyVitals] = useState<any[]>([
-    { label: "Elite Talents", value: "10 Talents", icon: <Globe className="w-4 h-4 text-[#FFFFFF]" strokeWidth={1.75} /> },
+    { label: "Elite Talents", value: "27 Talents", icon: <Globe className="w-4 h-4 text-[#FFFFFF]" strokeWidth={1.75} /> },
     { label: "Overall Rating", value: "5.0 Rating", icon: <Award className="w-4 h-4 text-[#FFFFFF]" strokeWidth={1.75} /> },
-    { label: "Events Curated", value: "9 Events", icon: <Activity className="w-4 h-4 text-[#FFFFFF]" strokeWidth={1.75} /> },
+    { label: "Events Curated", value: "57 Events", icon: <Activity className="w-4 h-4 text-[#FFFFFF]" strokeWidth={1.75} /> },
     { label: "Fast Booking", value: "< 2 Hours", icon: <Zap className="w-4 h-4 text-[#FFFFFF]" strokeWidth={1.75} /> },
   ]);
   
@@ -77,6 +80,25 @@ export default function RosterPage() {
 
   const handleNextEvent = () => {
     setEventIndex((prev) => (prev + 1) % recentEvents.length);
+  };
+
+  const handleCategoryChange = (category: string) => {
+    if (category === activeCategory) return;
+    setIsFiltering(true);
+    setActiveCategory(category);
+    setTimeout(() => setIsFiltering(false), 140);
+  };
+
+  const handleSearchChange = (val: string) => {
+    setIsFiltering(true);
+    setSearchQuery(val);
+    setTimeout(() => setIsFiltering(false), 180);
+  };
+
+  const handleDateChange = (val: DateRange | undefined) => {
+    setIsFiltering(true);
+    setDateRange(val);
+    setTimeout(() => setIsFiltering(false), 180);
   };
 
   useEffect(() => {
@@ -125,6 +147,17 @@ export default function RosterPage() {
       document.removeEventListener("mousedown", handleClickOutside);
     };
   }, []);
+
+  useEffect(() => {
+    if (isMobileFiltersOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [isMobileFiltersOpen]);
 
   // Autonomous rotation timers
   useEffect(() => {
@@ -554,33 +587,87 @@ export default function RosterPage() {
             ========================================= */}
         <div className="sticky top-20 sm:top-24 z-40 mx-auto w-full max-w-6xl bg-[#18181B]/95 backdrop-blur-2xl border border-[#18181B]/20 p-4 sm:p-5 rounded-[1.5rem] sm:rounded-[2.5rem] shadow-2xl mb-8 sm:mb-12">
           
-          {/* Mobile optimized stacked search/date filters */}
-          <div className="flex flex-col md:flex-row gap-3 mb-3 sm:mb-4">
+          {/* DESKTOP COMMAND CONSOLE (Search + Date Picker) */}
+          <div className="hidden md:flex gap-3 mb-3 sm:mb-4">
              <div className="relative flex-1 group">
                 <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#E4E4E7]/60 group-focus-within:text-[#FFFFFF] transition-colors" strokeWidth={1.75} />
                 <input 
                   type="text" placeholder="Search roster..." value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
+                  onChange={(e) => handleSearchChange(e.target.value)}
                   className="w-full bg-white/5 border border-white/10 text-[#FFFFFF] placeholder-[#E4E4E7]/60 rounded-xl sm:rounded-2xl h-12 sm:h-14 pl-10 sm:pl-12 pr-4 text-xs sm:text-sm font-medium focus:outline-none focus:ring-1 focus:ring-white/30 focus:bg-white/10 transition-all"
                 />
              </div>
-             <div className="w-full md:w-[280px] shrink-0">
+             <div className="w-[280px] shrink-0">
                 <DateTimePicker 
-                  placeholder="Check availability..." onChange={(val) => setDateRange(val as DateRange)} 
+                  placeholder="Check availability..." onChange={(val) => handleDateChange(val as DateRange)} 
                   className="[&>button]:bg-white/10 hover:[&>button]:bg-white/20 [&>button]:border-white/15 hover:[&>button]:border-white/30 [&>button]:text-[#FFFFFF] hover:[&>button]:text-[#FFFFFF] focus:[&>button]:text-[#FFFFFF] [&>button]:h-12 sm:[&>button]:h-14 [&>button]:rounded-xl sm:[&>button]:rounded-2xl [&_svg]:text-[#FFFFFF] hover:[&_svg]:text-[#FFFFFF] [&_svg]:opacity-100 hover:[&_svg]:opacity-100 [&_svg]:transition-colors"
                 />
              </div>
           </div>
 
+          {/* MOBILE COMMAND CONSOLE (Search + Filters & Date Bottom Sheet Trigger) */}
+          <div className="flex md:hidden items-center gap-2 mb-3">
+             <div className="relative flex-1 group">
+                <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#E4E4E7]/60 group-focus-within:text-[#FFFFFF] transition-colors" strokeWidth={1.75} />
+                <input 
+                  type="text" placeholder="Search..." value={searchQuery}
+                  onChange={(e) => handleSearchChange(e.target.value)}
+                  className="w-full bg-white/5 border border-white/10 text-[#FFFFFF] placeholder-[#E4E4E7]/60 rounded-xl h-11 pl-9 pr-8 text-xs font-medium focus:outline-none focus:ring-1 focus:ring-white/30 transition-all"
+                />
+                {searchQuery && (
+                  <button 
+                    onClick={() => handleSearchChange("")}
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-white/50 hover:text-white p-1 text-xs"
+                    aria-label="Clear search"
+                  >
+                    ✕
+                  </button>
+                )}
+             </div>
+
+             <button
+               type="button"
+               onClick={() => setIsMobileFiltersOpen(true)}
+               className={`min-h-[44px] px-3.5 rounded-xl border flex items-center gap-1.5 text-xs font-black uppercase tracking-wider transition-all shrink-0 cursor-pointer active:scale-95 ${
+                 (dateRange?.from ? 1 : 0) + (sortBy !== "score-desc" ? 1 : 0) > 0
+                   ? "bg-white text-[#18181B] border-white shadow-md"
+                   : "bg-white/10 text-white border-white/15 hover:bg-white/20"
+               }`}
+             >
+               <Filter className="w-3.5 h-3.5" strokeWidth={2} />
+               <span>Filters</span>
+               {(dateRange?.from ? 1 : 0) + (sortBy !== "score-desc" ? 1 : 0) > 0 && (
+                 <span className="w-4 h-4 rounded-full bg-[#18181B] text-white text-[9px] font-mono flex items-center justify-center font-bold">
+                   {(dateRange?.from ? 1 : 0) + (sortBy !== "score-desc" ? 1 : 0)}
+                 </span>
+               )}
+             </button>
+          </div>
+
           <div className="relative w-full rounded-xl sm:rounded-2xl overflow-hidden bg-white/5 border border-white/5">
             <button onClick={() => scrollCategories('left')} className="absolute left-0 top-0 bottom-0 w-11 sm:w-12 z-10 flex items-center justify-center bg-gradient-to-r from-[#18181B] to-transparent text-[#E4E4E7]/70 hover:text-[#FFFFFF]" aria-label="Scroll categories left"><ChevronLeft size={18} strokeWidth={1.75} /></button>
-            <div ref={scrollRef} className="flex overflow-x-auto no-scrollbar gap-2 items-center w-full px-12 py-2.5 sm:py-3 overscroll-x-contain" style={{ WebkitOverflowScrolling: "touch" }}>
-              {categories.map((category) => (
-                <button key={category} onClick={() => setActiveCategory(category)}
-                  className={`px-4 py-2 sm:px-5 sm:py-2.5 min-h-[44px] flex items-center justify-center rounded-full text-[9px] sm:text-[10px] font-black uppercase tracking-widest transition-all shrink-0 border ${
-                    activeCategory === category ? "bg-[#FFFFFF] text-[#18181B] font-black border-[#FFFFFF] shadow-sm scale-105" : "bg-transparent text-[#F4F4F5]/70 border-transparent hover:text-[#FFFFFF] hover:bg-white/5"
-                  }`}>{category}</button>
-              ))}
+            <div ref={scrollRef} className="flex overflow-x-auto no-scrollbar gap-2 items-center w-full px-12 py-2.5 sm:py-3 overscroll-x-contain relative" style={{ WebkitOverflowScrolling: "touch" }}>
+              {categories.map((category) => {
+                const isActive = activeCategory === category;
+                return (
+                  <button 
+                    key={category} 
+                    onClick={() => handleCategoryChange(category)}
+                    className={`relative px-4 py-2 sm:px-5 sm:py-2.5 min-h-[44px] flex items-center justify-center rounded-full text-[9px] sm:text-[10px] font-black uppercase tracking-widest shrink-0 transition-colors cursor-pointer select-none ${
+                      isActive ? "text-[#18181B]" : "text-[#F4F4F5]/70 hover:text-[#FFFFFF] hover:bg-white/5"
+                    }`}
+                  >
+                    {isActive && (
+                      <motion.div
+                        layoutId="activeRosterCategory"
+                        className="absolute inset-0 bg-[#FFFFFF] rounded-full shadow-sm z-0"
+                        transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                      />
+                    )}
+                    <span className="relative z-10">{category}</span>
+                  </button>
+                );
+              })}
             </div>
             <button onClick={() => scrollCategories('right')} className="absolute right-0 top-0 bottom-0 w-11 sm:w-12 z-10 flex items-center justify-center bg-gradient-to-l from-[#18181B] to-transparent text-[#E4E4E7]/70 hover:text-[#FFFFFF]" aria-label="Scroll categories right"><ChevronRight size={18} strokeWidth={1.75} /></button>
           </div>
@@ -636,19 +723,10 @@ export default function RosterPage() {
         </div>
 
         {/* E-Commerce Style Grid, Skeleton Loader, or Clean Empty State */}
-        {isLoading ? (
+        {isLoading || isFiltering ? (
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6 relative z-10 my-4">
             {Array.from({ length: 8 }).map((_, i) => (
-              <div
-                key={i}
-                className="h-[300px] sm:h-[380px] rounded-[1.8rem] bg-white border border-black/5 shadow-sm p-3 flex flex-col justify-between animate-pulse overflow-hidden"
-              >
-                <div className="w-full flex-1 rounded-[1.4rem] bg-black/5" />
-                <div className="pt-3 pb-1 space-y-2">
-                  <div className="h-3.5 w-3/4 bg-black/10 rounded" />
-                  <div className="h-2.5 w-1/2 bg-black/5 rounded" />
-                </div>
-              </div>
+              <TalentCardSkeleton key={i} />
             ))}
           </div>
         ) : sortedTalents.length === 0 ? (
@@ -681,10 +759,10 @@ export default function RosterPage() {
                   <motion.div 
                     layout 
                     key={talent.id} 
-                    initial={{ opacity: 0, y: 35 }} 
-                    whileInView={{ opacity: 1, y: 0 }} 
-                    viewport={{ once: true, margin: "-50px" }}
-                    transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1], delay: (idx % 4) * 0.08 }}
+                    initial={{ opacity: 0, y: 24, scale: 0.98 }} 
+                    animate={{ opacity: 1, y: 0, scale: 1 }} 
+                    exit={{ opacity: 0, scale: 0.95, transition: { duration: 0.2 } }}
+                    transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1], delay: (idx % 4) * 0.05 }}
                   >
                     <TalentCard talent={talent} />
                   </motion.div>
@@ -753,6 +831,136 @@ export default function RosterPage() {
             )}
           </>
         )}
+
+      {/* MOBILE FILTER BOTTOM SHEET DRAWER */}
+      <AnimatePresence>
+        {isMobileFiltersOpen && (
+          <div className="fixed inset-0 z-[120] md:hidden">
+            {/* Backdrop */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setIsMobileFiltersOpen(false)}
+              className="absolute inset-0 bg-black/60 backdrop-blur-xs cursor-pointer"
+            />
+
+            {/* Bottom Sheet Card */}
+            <motion.div
+              initial={{ y: "100%" }}
+              animate={{ y: 0 }}
+              exit={{ y: "100%" }}
+              transition={{ type: "spring", damping: 28, stiffness: 320 }}
+              className="absolute inset-x-0 bottom-0 max-h-[85vh] rounded-t-[2.2rem] bg-[#18181B] border-t border-white/15 p-6 overflow-y-auto text-white shadow-2xl space-y-6 flex flex-col overscroll-contain"
+            >
+              {/* Drawer Pull Handle */}
+              <div className="w-12 h-1 rounded-full bg-white/20 mx-auto -mt-2 shrink-0" />
+
+              {/* Drawer Header */}
+              <div className="flex items-center justify-between border-b border-white/10 pb-4 shrink-0">
+                <div>
+                  <h3 className="text-lg font-heading font-black tracking-tight text-white">
+                    Filter &amp; Availability
+                  </h3>
+                  <p className="text-xs text-[#A1A1AA] font-sans">
+                    Refine results by date and ranking
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setIsMobileFiltersOpen(false)}
+                  className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white/80 transition-colors"
+                  aria-label="Close filters"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+
+              {/* Drawer Body */}
+              <div className="space-y-5 flex-1 overflow-y-auto">
+                {/* Date Availability */}
+                <div>
+                  <label className="text-[10px] font-mono uppercase tracking-widest text-[#A1A1AA] block mb-2 font-bold">
+                    Event Date Availability
+                  </label>
+                  <DateTimePicker
+                    placeholder="Select dates..."
+                    onChange={(val) => handleDateChange(val as DateRange)}
+                    className="w-full [&>button]:w-full [&>button]:bg-white/10 [&>button]:border-white/15 [&>button]:text-white [&>button]:h-12 [&>button]:rounded-xl"
+                  />
+                  {dateRange?.from && (
+                    <div className="flex items-center justify-between mt-2 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs">
+                      <span className="text-[#A1A1AA]">
+                        {format(dateRange.from, "MMM d, yyyy")}
+                        {dateRange.to ? ` - ${format(dateRange.to, "MMM d, yyyy")}` : ""}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => handleDateChange(undefined)}
+                        className="text-xs text-danger font-bold hover:underline cursor-pointer"
+                      >
+                        Clear Date
+                      </button>
+                    </div>
+                  )}
+                </div>
+
+                {/* Sort Option Selection */}
+                <div>
+                  <label className="text-[10px] font-mono uppercase tracking-widest text-[#A1A1AA] block mb-2 font-bold">
+                    Sort Talent By
+                  </label>
+                  <div className="grid grid-cols-2 gap-2">
+                    {sortOptions.map((opt) => {
+                      const isSelected = sortBy === opt.value;
+                      return (
+                        <button
+                          key={opt.value}
+                          type="button"
+                          onClick={() => setSortBy(opt.value)}
+                          className={`min-h-[44px] px-3 py-2.5 rounded-xl border text-xs font-heading font-bold uppercase tracking-wider text-left transition-all ${
+                            isSelected
+                              ? "bg-white text-[#18181B] border-white shadow-sm"
+                              : "bg-white/5 text-[#A1A1AA] border-white/10 hover:bg-white/10"
+                          }`}
+                        >
+                          {opt.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
+
+              {/* Drawer Action Footer */}
+              <div className="pt-2 border-t border-white/10 flex items-center gap-3 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => {
+                    handleDateChange(undefined);
+                    setSortBy("score-desc");
+                    setSearchQuery("");
+                  }}
+                  className="min-h-[48px] px-5 rounded-full border border-white/15 text-white/70 hover:text-white text-xs font-mono uppercase tracking-wider transition-colors shrink-0"
+                >
+                  Reset
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsMobileFiltersOpen(false);
+                    scrollToRoster();
+                  }}
+                  className="min-h-[48px] flex-1 rounded-full bg-white text-[#18181B] font-heading font-black uppercase tracking-widest text-xs shadow-lg active:scale-95 transition-all flex items-center justify-center gap-2 cursor-pointer"
+                >
+                  <span>Apply Filters ({sortedTalents.length})</span>
+                  <ArrowRight className="w-4 h-4 text-[#18181B]" />
+                </button>
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
 
       </main>
       <Footer />

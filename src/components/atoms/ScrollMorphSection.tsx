@@ -56,7 +56,11 @@ export function ScrollMorphSection({
   );
 
   if (disableMorph) {
-    return <div className={className}>{children}</div>;
+    return (
+      <div ref={containerRef} className={className}>
+        {children}
+      </div>
+    );
   }
 
   return (

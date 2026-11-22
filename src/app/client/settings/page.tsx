@@ -14,6 +14,7 @@ import { useSession } from "next-auth/react";
 import { toast } from "sonner";
 import { ConfirmActionModal } from "@/components/molecules/ConfirmActionModal";
 import Navbar from "@/components/organisms/Navbar";
+import { ClientDashboardSkeleton } from "@/components/atoms/SkeletonPrimitives";
 
 type Tab = "security" | "account";
 
@@ -90,12 +91,10 @@ export default function SettingsPage() {
 
   if (status === "loading") {
     return (
-      <div className="min-h-[80vh] flex flex-col items-center justify-center relative z-10 font-sans">
-        <div className="w-10 h-10 border-4 border-midnight/20 border-t-midnight rounded-full animate-spin mb-4" />
-        <p className="text-xs font-black uppercase tracking-widest text-midnight animate-pulse">
-          Verifying Session...
-        </p>
-      </div>
+      <>
+        <Navbar />
+        <ClientDashboardSkeleton />
+      </>
     );
   }
 
@@ -175,7 +174,11 @@ export default function SettingsPage() {
                 
                 <form onSubmit={handlePasswordSave} className="space-y-5">
                   {passError && <div className="text-danger text-xs font-black">{passError}</div>}
-                  {passSuccess && <div className="text-brand text-xs font-black">{passSuccess}</div>}
+                  {passSuccess && (
+                    <div className="text-[#18181B] bg-[#F4F4F5] border border-[#E4E4E7] rounded-xl px-4 py-2.5 text-xs font-black">
+                      {passSuccess}
+                    </div>
+                  )}
                   
                   <div className="space-y-1.5">
                     <label className="text-[9px] font-black uppercase tracking-widest text-midnight pl-1">Current Password</label>
@@ -269,13 +272,22 @@ function TabButton({ icon, label, isActive, onClick }: { icon: React.ReactNode, 
   return (
     <button
       onClick={onClick}
-      className={`min-h-[44px] flex items-center gap-3 px-4 py-3.5 lg:w-full rounded-xl sm:rounded-2xl text-[10px] sm:text-xs font-black uppercase tracking-widest transition-all shrink-0 border ${
+      className={`relative min-h-[44px] flex items-center gap-3 px-4 py-3.5 lg:w-full rounded-xl sm:rounded-2xl text-[10px] sm:text-xs font-black uppercase tracking-widest transition-all shrink-0 border cursor-pointer ${
         isActive 
-          ? "bg-white text-midnight border-black/5 shadow-sm font-black" 
+          ? "text-midnight border-black/5" 
           : "bg-transparent text-carbon border-transparent hover:bg-white/40 hover:text-midnight"
       }`}
     >
-      {icon} {label}
+      {isActive && (
+        <motion.div
+          layoutId="activeSettingsTab"
+          className="absolute inset-0 bg-white rounded-xl sm:rounded-2xl shadow-sm border border-black/5"
+          transition={{ type: "spring", stiffness: 400, damping: 32 }}
+        />
+      )}
+      <span className="relative z-10 flex items-center gap-3">
+        {icon} {label}
+      </span>
     </button>
   );
 }

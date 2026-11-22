@@ -309,7 +309,7 @@ ${description}`;
           </div>
 
           {/* RIGHT COLUMN: The "Bottom Sheet" */}
-          <div className="lg:w-[55%] bg-[#FFFFFF] lg:bg-[#FFFFFF]/95 lg:backdrop-blur-xl relative z-20 lg:min-h-screen rounded-t-[2.5rem] lg:rounded-none -mt-8 lg:mt-0 shadow-[0_-10px_40px_rgba(24,24,27,0.05)] lg:shadow-none border-l border-[#E4E4E7]/40">
+          <div className="lg:w-[55%] bg-[#FFFFFF] lg:bg-[#FFFFFF]/95 lg:backdrop-blur-xl relative z-20 lg:min-h-screen rounded-t-[2.5rem] lg:rounded-none -mt-8 lg:mt-0 shadow-[0_-10px_40px_rgba(24,24,27,0.05)] lg:shadow-none border-l border-[#E4E4E7]/40 pb-24 lg:pb-0">
             <div className="max-w-3xl mx-auto px-5 py-10 sm:px-8 sm:py-12 lg:px-16 lg:py-24">
               
               {/* DESKTOP ONLY Booking Header */}
@@ -882,6 +882,31 @@ ${description}`;
         </>,
         document.body
       )}
+
+      {/* STICKY BOTTOM MOBILE ACTION BAR (< lg) */}
+      <div className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-[#FFFFFF]/95 backdrop-blur-md border-t border-[#E4E4E7] px-4 py-3 shadow-[0_-8px_24px_rgba(24,24,27,0.08)] flex items-center justify-between gap-3 safe-area-bottom">
+        <div className="min-w-0">
+          <div className="flex items-center gap-1.5">
+            <span className="text-[9px] font-bold uppercase tracking-wider text-[#71717A]">Negotiable Rate</span>
+            <span className="text-[7.5px] font-black uppercase tracking-wider px-1.5 py-0.2 rounded-full bg-[#F4F4F5] text-[#18181B] border border-[#E4E4E7]/60">
+              Range
+            </span>
+          </div>
+          <p className="text-sm font-black text-[#18181B] tracking-tight truncate">
+            {formatRateRange(talent.minRate, talent.maxRate, talent.baseRate)}
+            <span className="text-[9px] text-[#71717A] ml-0.5 font-bold">/day</span>
+          </p>
+        </div>
+
+        <button 
+          type="button"
+          onClick={openBookingModal}
+          className="min-h-[44px] px-6 py-2.5 rounded-full bg-[#18181B] text-white hover:bg-[#27272A] text-xs font-heading font-black uppercase tracking-widest shadow-md active:scale-95 transition-all flex items-center justify-center gap-2 shrink-0 cursor-pointer"
+        >
+          <span>Book Now</span>
+          <ArrowRight className="w-3.5 h-3.5" />
+        </button>
+      </div>
     </>
   );
 }

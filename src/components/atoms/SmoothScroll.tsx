@@ -40,6 +40,13 @@ export function SmoothScroll({ children }: { children?: React.ReactNode }) {
     lenisRef.current = lenis;
     (window as any).lenis = lenis;
 
+    // Ensure page reload starts cleanly at the top of the viewport
+    if ("scrollRestoration" in window.history) {
+      window.history.scrollRestoration = "manual";
+    }
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    lenis.scrollTo(0, { immediate: true });
+
     // Debounced and immediate resize dispatcher
     let resizeTimer: NodeJS.Timeout | null = null;
     const triggerResize = () => {
