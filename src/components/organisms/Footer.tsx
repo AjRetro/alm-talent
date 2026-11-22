@@ -36,7 +36,7 @@ import {
 
 export default function Footer() {
   return (
-    <footer className="bg-[#18181B] pt-20 pb-8 px-6 relative z-10 w-full mt-auto overflow-hidden">
+    <footer className="bg-[#18181B] pt-20 pb-8 px-6 relative z-10 w-full mt-auto overflow-x-clip">
 
       {/* --- IMMERSIVE DOT BACKGROUND START --- */}
       <div className="absolute inset-0 z-0 pointer-events-none">

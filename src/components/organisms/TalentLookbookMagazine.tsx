@@ -179,7 +179,7 @@ export default function TalentLookbookMagazine() {
   };
 
   return (
-    <section className="relative z-20 py-16 sm:py-24 lg:py-32 w-full overflow-hidden bg-[#FAFAFA] text-[#18181B]">
+    <section className="relative z-20 py-16 sm:py-24 lg:py-32 w-full overflow-x-clip bg-[#FAFAFA] text-[#18181B]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 relative z-10">
         
         {/* ========================================================

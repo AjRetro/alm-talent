@@ -89,6 +89,9 @@ export default function Preloader({ imageUrls = DEFAULT_PRELOAD_IMAGES, onComple
       setIsVisible(false);
       document.body.style.overflow = "";
       scrollToTop();
+      if (typeof window !== "undefined") {
+        window.dispatchEvent(new CustomEvent("lenis-resize"));
+      }
       try {
         sessionStorage.setItem("alm_preloader_seen", "true");
       } catch {}

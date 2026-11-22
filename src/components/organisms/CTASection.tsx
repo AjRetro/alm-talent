@@ -144,7 +144,7 @@ export default function CTASection() {
       ref={sectionRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="relative z-20 py-24 lg:py-32 w-full overflow-hidden bg-[#09090B] text-white select-none"
+      className="relative z-20 py-24 lg:py-32 w-full overflow-x-clip bg-[#09090B] text-white"
     >
       {/* Soft Architectural Horizon Gradient to blend with previous stage */}
       <div className="absolute top-0 left-0 w-full h-32 bg-gradient-to-b from-[#18181B] via-[#09090B]/60 to-transparent pointer-events-none" />

@@ -549,6 +549,19 @@
   }
 }
 
+@keyframes gold-shimmer {
+  0% {
+    background-position: 200% 50%;
+  }
+  100% {
+    background-position: -200% 50%;
+  }
+}
+
+@utility animate-gold-shimmer {
+  animation: gold-shimmer 7s ease-in-out infinite;
+}
+
 /* =========================================
    REFINED GLOBAL MONOCHROMATIC SCROLLBARS
    ========================================= */
