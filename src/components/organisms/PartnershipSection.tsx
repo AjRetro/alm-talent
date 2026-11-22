@@ -61,7 +61,7 @@ export default function PartnershipSection() {
   ];
 
   return (
-    <div className="relative bg-[#18181B] z-30 pt-6 sm:pt-10 overflow-hidden">
+    <div className="relative bg-[#18181B] z-30 pt-6 sm:pt-10 overflow-x-clip">
       {/* ========================================================
           MONOCHROME TICKER MARQUEE
           Architectural divider with pure silver stars
@@ -94,7 +94,7 @@ export default function PartnershipSection() {
 
       <section
         ref={sectionRef}
-        className="relative py-24 lg:py-32 overflow-hidden w-full z-10 bg-[#18181B]"
+        className="relative py-24 lg:py-32 overflow-x-clip w-full z-10 bg-[#18181B]"
       >
         {/* Ambient Depth Glows */}
         <div className="hidden md:block pointer-events-none">

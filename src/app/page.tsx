@@ -53,26 +53,28 @@ export default function PublicLandingPage() {
 
         <Navbar />
 
-        {/* 1. Hero Section: Parallax Scrolling Carousel (100% Intact) */}
-        <HeroSection />
+        {/* 1. Hero Section: Parallax Scrolling Carousel (Starts at 1.0, softly recedes on scroll down) */}
+        <SectionTransitionStage variant="hero">
+          <HeroSection />
+        </SectionTransitionStage>
 
         {/* 2. Why ALM Agency? (FeaturesSection — 1st right after Hero!) */}
-        <SectionTransitionStage variant="light-reveal">
+        <SectionTransitionStage variant="spatial-walk">
           <FeaturesSection />
         </SectionTransitionStage>
 
         {/* 3. How It Works (Immediately after "Why ALM Agency?") */}
-        <SectionTransitionStage variant="light-reveal" divider>
+        <SectionTransitionStage variant="spatial-walk" divider>
           <HowItWorksSection />
         </SectionTransitionStage>
 
-        {/* 4. Commercial Talent Showcase Reel (Section 4 — 300vh Studio Canvas) */}
+        {/* 4. Commercial Talent Showcase Reel (Section 4 — 300vh Studio Canvas, Sticky-Safe) */}
         <SectionTransitionStage variant="none">
           <CommercialParallaxFlow />
         </SectionTransitionStage>
 
         {/* 5. Interactive 3D Talent Lookbook Magazine (Section 5 — Light Marble Gallery) */}
-        <SectionTransitionStage variant="light-reveal">
+        <SectionTransitionStage variant="spatial-walk">
           <TalentLookbookMagazine />
         </SectionTransitionStage>
 
@@ -82,12 +84,12 @@ export default function PublicLandingPage() {
         </SectionTransitionStage>
 
         {/* 7. Theatrical Twilight Portal: The Ecosystem & Partnerships (Section 7 — Dark Stage) */}
-        <SectionTransitionStage variant="none">
+        <SectionTransitionStage variant="dark-curtain">
           <PartnershipSection />
         </SectionTransitionStage>
 
-        {/* 8. CTA Section: Finale Lookbook Arc & AI Concierge Pass (Section 8 — Finale) */}
-        <SectionTransitionStage variant="none">
+        {/* 8. CTA Section: Finale Lookbook Arc & AI Concierge Pass (Section 8 — Finale, Stays at 1.0) */}
+        <SectionTransitionStage variant="finale">
           <CTASection /> 
         </SectionTransitionStage>
 

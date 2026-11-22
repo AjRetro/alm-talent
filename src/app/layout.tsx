@@ -125,9 +125,9 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${fontHeading.variable} ${fontBody.variable} h-full antialiased font-sans`}
+      className={`${fontHeading.variable} ${fontBody.variable} antialiased font-sans`}
     >
-      <body className="min-h-full flex flex-col bg-background text-foreground relative overflow-x-hidden">
+      <body className="min-h-screen flex flex-col bg-background text-foreground relative overflow-x-clip">
         
         {/* Wrap everything inside Providers */}
         <Providers>

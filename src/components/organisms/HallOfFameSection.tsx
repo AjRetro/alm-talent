@@ -7,6 +7,7 @@ import { useState, useEffect, useRef, MouseEvent } from "react";
 import { motion, Variants, useMotionValue, useSpring, useTransform, useInView } from "framer-motion";
 import { Award, Star, ArrowRight, Loader2 } from "lucide-react";
 import { getLandingTalents } from "@/actions/landing";
+import { HallOfFameLaurel } from "@/components/atoms/HallOfFameLaurel";
 
 export default function HallOfFameSection() {
   const [activeCategory, setActiveCategory] = useState("Overall");
@@ -40,9 +41,18 @@ export default function HallOfFameSection() {
       const data = await getLandingTalents();
       setTalents(data);
       setLoading(false);
+      if (typeof window !== "undefined") {
+        window.dispatchEvent(new CustomEvent("lenis-resize"));
+      }
     }
     load();
   }, []);
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      window.dispatchEvent(new CustomEvent("lenis-resize"));
+    }
+  }, [activeCategory]);
 
   const normalizeCategory = (cat: string) => {
     return (cat || "")
@@ -86,7 +96,7 @@ export default function HallOfFameSection() {
     <section
       ref={sectionRef}
       onMouseMove={handleMouseMove}
-      className="bg-[#18181B] text-white py-24 lg:py-32 relative overflow-hidden w-full z-10 shadow-[0_-20px_40px_rgba(0,0,0,0.3)]"
+      className="bg-[#18181B] text-white py-24 lg:py-32 relative overflow-x-clip w-full z-10 shadow-[0_-20px_40px_rgba(0,0,0,0.3)]"
     >
       {/* ========================================================
           HOLLYWOOD STUDIO SPOTLIGHT & 3D VOLUMETRIC CONE
@@ -111,26 +121,65 @@ export default function HallOfFameSection() {
       </div>
 
       <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
-        {/* Header Eyebrow & Title */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-center mb-10 sm:mb-14"
-        >
-          <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#A1A1AA] mb-3">
-            The Verified Standard // Top 10
-          </p>
-          <h2 className="font-heading font-black text-3xl sm:text-4xl lg:text-5xl tracking-tight leading-tight mb-3 text-[#FFFFFF]">
+        {/* ========================================================
+            LUMINOUS AWARDS-CEREMONY CENTERPIECE HEADER
+            Bespoke gold laurel wreath emblem, atmospheric gold halo,
+            metallic gold shimmer typography, and anchored hairline divider
+            ======================================================== */}
+        <div className="relative text-center mb-10 sm:mb-14 flex flex-col items-center">
+          {/* Ambient Warm Gold Halo */}
+          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[650px] sm:w-[850px] h-[340px] bg-[radial-gradient(ellipse_at_50%_35%,rgba(234,179,8,0.20)_0%,rgba(234,179,8,0.06)_48%,transparent_75%)] pointer-events-none blur-[65px] -z-10" />
+
+          {/* Prestige Architectural Badge */}
+          <motion.div
+            initial={{ opacity: 0, y: 15 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-[#EAB308]/30 bg-[#EAB308]/[0.06] backdrop-blur-md mb-4 sm:mb-5 shadow-[0_0_25px_rgba(234,179,8,0.14)]"
+          >
+            <span className="w-1.5 h-1.5 rounded-full bg-[#EAB308] shadow-[0_0_8px_#EAB308]" />
+            <span className="text-[10px] sm:text-[11px] font-heading font-bold uppercase tracking-[0.24em] text-[#FEF08A]">
+              ALM Annual Honors • The Verified Standard
+            </span>
+            <span className="w-1.5 h-1.5 rounded-full bg-[#EAB308] shadow-[0_0_8px_#EAB308]" />
+          </motion.div>
+
+          {/* Bespoke Vector Award Laurel Wreath Emblem */}
+          <HallOfFameLaurel size="md" className="mb-3 sm:mb-5" />
+
+          {/* Master Headline with Metallic Gold Shimmer Sweep */}
+          <motion.h2
+            initial={{ opacity: 0, y: 15 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7, delay: 0.1 }}
+            className="font-heading font-black text-3xl sm:text-5xl lg:text-6xl tracking-tight leading-tight mb-4 text-[#FFFFFF]"
+          >
             Hall of{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFFFFF] via-[#F4F4F5] to-[#A1A1AA]">
+            <span className="relative inline-block text-transparent bg-clip-text bg-[linear-gradient(110deg,#EAB308_0%,#FEF08A_35%,#FFFFFF_50%,#FEF08A_65%,#CA8A04_100%)] bg-[length:250%_100%] animate-gold-shimmer drop-shadow-[0_2px_28px_rgba(234,179,8,0.35)]">
               Fame.
             </span>
-          </h2>
-          <p className="text-[#E4E4E7] font-sans text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
+          </motion.h2>
+
+          {/* Understated Editorial Caption */}
+          <motion.p
+            initial={{ opacity: 0, y: 15 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7, delay: 0.15 }}
+            className="text-[#E4E4E7] font-sans text-sm sm:text-base max-w-xl mx-auto leading-relaxed font-normal"
+          >
             The verified Top 10 ranking of our most requested, highest-rated luxury event professionals.
-          </p>
-        </motion.div>
+          </motion.p>
+
+          {/* Delicate Hairline Horizontal Gold Anchor Divider */}
+          <div className="w-full max-w-2xl mx-auto mt-6 sm:mt-8 pointer-events-none flex items-center justify-center gap-3">
+            <div className="h-px flex-1 bg-gradient-to-r from-transparent via-[#EAB308]/50 to-transparent" />
+            <div className="w-1.5 h-1.5 rotate-45 border border-[#EAB308] bg-[#FEF08A] shadow-[0_0_10px_#EAB308]" />
+            <div className="h-px flex-1 bg-gradient-to-r from-transparent via-[#EAB308]/50 to-transparent" />
+          </div>
+        </div>
 
         {/* Category Filter Pills */}
         <div className="relative mb-12 sm:mb-16">
