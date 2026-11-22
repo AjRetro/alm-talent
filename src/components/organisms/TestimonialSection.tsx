@@ -3,7 +3,7 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Star, Quote } from "lucide-react";
+import { Star } from "lucide-react";
 
 export interface TestimonialItem {
   id: string | number;
@@ -70,10 +70,9 @@ export default function TestimonialSection({ initialItems }: { initialItems?: Te
           viewport={{ once: true }}
           className="text-center"
         >
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#E4E4E7]/70 bg-[#F4F4F5] backdrop-blur-md mb-4 shadow-sm">
-            <Quote className="w-4 h-4 text-[#18181B]" />
-            <span className="text-[10px] font-black uppercase tracking-widest text-[#18181B]">Client Stories</span>
-          </div>
+          <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#71717A] mb-3">
+            Client Stories
+          </p>
           <h2 className="text-3xl md:text-5xl font-black tracking-tighter text-[#18181B]">
             Trusted by <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#18181B] via-[#52525B] to-[#9CA3AF]">Visionaries.</span>
           </h2>
@@ -96,7 +95,7 @@ export default function TestimonialSection({ initialItems }: { initialItems?: Te
             >
               <div className="flex items-center gap-1 mb-6">
                 {[1, 2, 3, 4, 5].map((star) => (
-                  <Star key={star} className="w-4 h-4 text-[#D4AF37] fill-[#D4AF37]" />
+                  <Star key={star} className="w-4 h-4 text-[#EAB308] fill-[#EAB308]" />
                 ))}
               </div>
               

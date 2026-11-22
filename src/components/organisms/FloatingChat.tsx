@@ -908,7 +908,11 @@ export default function FloatingChat() {
     };
 
     window.addEventListener("open-talent-chat", handleOpenChatEvent);
-    return () => window.removeEventListener("open-talent-chat", handleOpenChatEvent);
+    window.addEventListener("open-ai-concierge", () => setIsOpen(true));
+    return () => {
+      window.removeEventListener("open-talent-chat", handleOpenChatEvent);
+      window.removeEventListener("open-ai-concierge", () => setIsOpen(true));
+    };
   }, [handleOpenTalentChat]);
 
   // Check URL search parameters on mount for deep links (e.g., ?tab=messages&talentId=...)
@@ -1050,7 +1054,7 @@ export default function FloatingChat() {
   };
 
   return (
-    <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex flex-col items-end pointer-events-none">
+    <div id="floating-chat-container" data-lenis-prevent className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex flex-col items-end pointer-events-none">
       <AnimatePresence>
         {isOpen && (
           <motion.div
@@ -1243,7 +1247,7 @@ export default function FloatingChat() {
                                               </span>
                                               {t.rating > 0 && (
                                                 <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-black/5 dark:bg-white/10 text-[9px] font-bold text-[#18181B] dark:text-[#FFFFFF]">
-                                                  <Star size={8} className="text-[#D4AF37] fill-[#D4AF37]" />
+                                                  <Star size={8} className="text-[#EAB308] fill-[#EAB308]" />
                                                   {t.rating.toFixed(1)}
                                                 </span>
                                               )}

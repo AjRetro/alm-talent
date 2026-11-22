@@ -107,6 +107,9 @@ export default function PartnershipSection() {
               LEFT COLUMN: ARCHITECTURAL EDITORIAL NARRATIVE (5 cols)
               ==================================================== */}
           <div className="lg:col-span-5 flex flex-col items-start">
+            <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#A1A1AA] mb-3">
+              The Ecosystem // Brand Collaborations
+            </p>
             <TypewriterEffectSmooth words={typeWriterWords} cursorClassName="bg-[#FFFFFF]" />
 
             <p className="text-[#E4E4E7] font-sans font-normal mb-8 leading-relaxed text-sm sm:text-base max-w-md">

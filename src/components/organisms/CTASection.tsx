@@ -5,7 +5,7 @@ import { useState, useRef, useEffect, MouseEvent } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion, useMotionValue, useSpring, useTransform, useInView } from "framer-motion";
-import { ArrowRight, ShieldCheck, Handshake } from "lucide-react";
+import { ArrowRight, ShieldCheck, Handshake, Bot } from "lucide-react";
 
 const LOOKBOOK_TALENTS = [
   {
@@ -261,6 +261,9 @@ export default function CTASection() {
             Framed tightly by fine hairline borders
             ======================================================== */}
         <div className="relative z-20 max-w-3xl text-center flex flex-col items-center p-6 sm:p-8 rounded-3xl border border-white/10 bg-white/[0.02] backdrop-blur-md shadow-2xl">
+          <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#A1A1AA] mb-3">
+            Begin Your Booking
+          </p>
           {/* Master Headline with Italic Keyword */}
           <h2 className="font-heading font-black text-3xl sm:text-4xl lg:text-5xl tracking-tight text-[#FFFFFF] mb-4 leading-tight">
             Ready to curate your{" "}
@@ -282,6 +285,19 @@ export default function CTASection() {
               <span>Explore The Roster</span>
               <ArrowRight className="w-4 h-4 text-[#18181B] group-hover:translate-x-1 transition-transform" strokeWidth={1.75} />
             </Link>
+
+            <button
+              type="button"
+              onClick={() => {
+                if (typeof window !== "undefined") {
+                  window.dispatchEvent(new CustomEvent("open-ai-concierge"));
+                }
+              }}
+              className="group inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full border border-white/25 bg-white/10 text-white font-heading text-xs sm:text-sm font-semibold uppercase tracking-wider hover:bg-white/20 hover:border-white/50 active:scale-95 transition-all duration-200 cursor-pointer shadow-sm hover:shadow-md"
+            >
+              <Bot className="w-4 h-4 text-white group-hover:scale-110 transition-transform" strokeWidth={1.75} />
+              <span>Ask AI Concierge</span>
+            </button>
 
             <Link
               href="/partners"
