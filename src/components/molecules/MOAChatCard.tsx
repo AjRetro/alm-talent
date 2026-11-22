@@ -135,7 +135,7 @@ export function MOAChatCard({
           <button
             type="button"
             onClick={onOpenDocument}
-            className="w-full bg-[#18181B] text-white hover:bg-[#27272A] py-3 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all flex items-center justify-center gap-2 shadow-sm cursor-pointer"
+            className="w-full bg-[#18181B] text-white hover:bg-[#27272A] py-3 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all flex items-center justify-center gap-2 shadow-sm cursor-pointer active:scale-[0.98] hover:scale-[1.01]"
           >
             <FileSignature className="w-3.5 h-3.5" strokeWidth={1.75} />
             View Signed MOA / Save PDF
@@ -144,7 +144,7 @@ export function MOAChatCard({
           <button
             type="button"
             onClick={onOpenDocument}
-            className="w-full bg-[#18181B] text-white hover:bg-[#27272A] py-3.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all flex items-center justify-center gap-2 shadow-[0_4px_14px_rgba(24,24,27,0.18)] hover:scale-[1.01] active:scale-[0.99] cursor-pointer"
+            className="w-full bg-[#18181B] text-white hover:bg-[#27272A] py-3.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all flex items-center justify-center gap-2 shadow-[0_4px_14px_rgba(24,24,27,0.18)] hover:scale-[1.01] active:scale-[0.98] cursor-pointer"
           >
             Review & Sign MOA <ArrowRight className="w-3.5 h-3.5" />
           </button>
@@ -153,7 +153,7 @@ export function MOAChatCard({
             <button
               type="button"
               onClick={onOpenDocument}
-              className="w-full bg-[#F4F4F5] text-[#18181B] hover:bg-[#E4E4E7] border border-[#E4E4E7] py-3 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+              className="w-full bg-[#F4F4F5] text-[#18181B] hover:bg-[#E4E4E7] border border-[#E4E4E7] py-3 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all flex items-center justify-center gap-1.5 cursor-pointer active:scale-[0.98] hover:scale-[1.01]"
             >
               <FileSignature className="w-3.5 h-3.5" strokeWidth={1.75} />
               View Issued MOA

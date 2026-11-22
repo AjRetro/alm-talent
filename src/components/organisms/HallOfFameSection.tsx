@@ -7,7 +7,7 @@ import { useState, useEffect, useRef, MouseEvent } from "react";
 import { motion, Variants, useMotionValue, useSpring, useTransform, useInView } from "framer-motion";
 import { Award, Star, ArrowRight, Loader2 } from "lucide-react";
 import { getLandingTalents } from "@/actions/landing";
-import { HallOfFameLaurel } from "@/components/atoms/HallOfFameLaurel";
+import { GoldLaurelBranch } from "@/components/atoms/HallOfFameLaurel";
 
 export default function HallOfFameSection() {
   const [activeCategory, setActiveCategory] = useState("Overall");
@@ -123,44 +123,35 @@ export default function HallOfFameSection() {
       <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
         {/* ========================================================
             LUMINOUS AWARDS-CEREMONY CENTERPIECE HEADER
-            Bespoke gold laurel wreath emblem, atmospheric gold halo,
-            metallic gold shimmer typography, and anchored hairline divider
+            Gold laurel leaves directly framing "Hall of Fame."
+            Zero floating badges, zero pill containers, clean typography
             ======================================================== */}
         <div className="relative text-center mb-10 sm:mb-14 flex flex-col items-center">
           {/* Ambient Warm Gold Halo */}
           <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[650px] sm:w-[850px] h-[340px] bg-[radial-gradient(ellipse_at_50%_35%,rgba(234,179,8,0.20)_0%,rgba(234,179,8,0.06)_48%,transparent_75%)] pointer-events-none blur-[65px] -z-10" />
 
-          {/* Prestige Architectural Badge */}
+          {/* Master Heading Framed Directly by Gold Laurel Branches */}
           <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, scale: 0.92, y: 15 }}
+            whileInView={{ opacity: 1, scale: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-[#EAB308]/30 bg-[#EAB308]/[0.06] backdrop-blur-md mb-4 sm:mb-5 shadow-[0_0_25px_rgba(234,179,8,0.14)]"
+            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            className="flex items-center justify-center gap-2 sm:gap-5 md:gap-7 flex-nowrap mb-4"
           >
-            <span className="w-1.5 h-1.5 rounded-full bg-[#EAB308] shadow-[0_0_8px_#EAB308]" />
-            <span className="text-[10px] sm:text-[11px] font-heading font-bold uppercase tracking-[0.24em] text-[#FEF08A]">
-              ALM Annual Honors • The Verified Standard
-            </span>
-            <span className="w-1.5 h-1.5 rounded-full bg-[#EAB308] shadow-[0_0_8px_#EAB308]" />
+            {/* Left Gold Laurel Branch */}
+            <GoldLaurelBranch side="left" className="h-8 sm:h-14 md:h-16 lg:h-20 w-auto shrink-0" />
+
+            {/* Display Headline with Metallic Gold Shimmer Sweep */}
+            <h2 className="font-heading font-black text-xl sm:text-4xl md:text-5xl lg:text-6xl tracking-tight leading-tight text-[#FFFFFF] text-center whitespace-nowrap">
+              Hall of{" "}
+              <span className="relative inline-block text-transparent bg-clip-text bg-[linear-gradient(110deg,#EAB308_0%,#FEF08A_35%,#FFFFFF_50%,#FEF08A_65%,#CA8A04_100%)] bg-[length:250%_100%] animate-gold-shimmer drop-shadow-[0_2px_28px_rgba(234,179,8,0.35)]">
+                Fame.
+              </span>
+            </h2>
+
+            {/* Right Gold Laurel Branch (Mirrored) */}
+            <GoldLaurelBranch side="right" className="h-8 sm:h-14 md:h-16 lg:h-20 w-auto shrink-0" />
           </motion.div>
-
-          {/* Bespoke Vector Award Laurel Wreath Emblem */}
-          <HallOfFameLaurel size="md" className="mb-3 sm:mb-5" />
-
-          {/* Master Headline with Metallic Gold Shimmer Sweep */}
-          <motion.h2
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7, delay: 0.1 }}
-            className="font-heading font-black text-3xl sm:text-5xl lg:text-6xl tracking-tight leading-tight mb-4 text-[#FFFFFF]"
-          >
-            Hall of{" "}
-            <span className="relative inline-block text-transparent bg-clip-text bg-[linear-gradient(110deg,#EAB308_0%,#FEF08A_35%,#FFFFFF_50%,#FEF08A_65%,#CA8A04_100%)] bg-[length:250%_100%] animate-gold-shimmer drop-shadow-[0_2px_28px_rgba(234,179,8,0.35)]">
-              Fame.
-            </span>
-          </motion.h2>
 
           {/* Understated Editorial Caption */}
           <motion.p

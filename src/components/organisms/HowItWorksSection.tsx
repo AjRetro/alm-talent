@@ -164,7 +164,10 @@ export default function HowItWorksSection() {
             Structurally distinct from the card bento above it
             ======================================================== */}
         <div className="max-w-4xl mx-auto mb-10 sm:mb-12">
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-3 p-1.5 rounded-2xl bg-[#F4F4F5] border border-[#E4E4E7]">
+          <div 
+            className="flex sm:grid sm:grid-cols-3 gap-2 sm:gap-3 p-1.5 rounded-2xl bg-[#F4F4F5] border border-[#E4E4E7] overflow-x-auto no-scrollbar overscroll-x-contain"
+            style={{ WebkitOverflowScrolling: "touch" }}
+          >
             {STEPS.map((step, idx) => {
               const isActive = activeStep === idx;
               return (
@@ -172,7 +175,7 @@ export default function HowItWorksSection() {
                   key={step.id}
                   type="button"
                   onClick={() => setActiveStep(idx)}
-                  className={`relative py-3.5 px-4 rounded-xl text-left transition-all duration-300 cursor-pointer ${
+                  className={`relative py-3 sm:py-3.5 px-3.5 sm:px-4 rounded-xl text-left transition-all duration-300 cursor-pointer min-w-[200px] sm:min-w-0 shrink-0 min-h-[48px] ${
                     isActive
                       ? "bg-[#18181B] text-white shadow-[0_8px_20px_rgba(24,24,27,0.18)]"
                       : "text-[#71717A] hover:text-[#18181B] hover:bg-white/70"
@@ -317,7 +320,7 @@ export default function HowItWorksSection() {
                 ref={deckRef}
                 onMouseMove={handleDeckMouseMove}
                 onMouseLeave={handleDeckMouseLeave}
-                className="relative w-full max-w-[460px] sm:max-w-[500px] h-[380px] sm:h-[420px] rounded-2xl bg-[#09090B] border border-[#27272A] p-6 shadow-2xl flex items-center justify-center select-none [perspective:1400px]"
+                className="relative w-full max-w-[460px] sm:max-w-[500px] h-[340px] sm:h-[420px] rounded-2xl bg-[#09090B] border border-[#27272A] p-4 sm:p-6 shadow-2xl flex items-center justify-center select-none [perspective:1400px]"
               >
                 {/* Architectural Grid Texture Inside Deck */}
                 <div className="absolute inset-0 pointer-events-none opacity-20">

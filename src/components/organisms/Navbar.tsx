@@ -161,7 +161,7 @@ export default function Navbar() {
                             <User className="w-4 h-4 text-neutral-500 dark:text-chrome" strokeWidth={1.75} /> {profileLabel}
                           </Link>
                           <Link href="/partners" onClick={() => setIsProfileOpen(false)} className="w-full text-left px-3 py-2.5 text-xs font-bold text-midnight dark:text-frost hover:bg-black/5 dark:hover:bg-white/5 rounded-xl transition-colors flex items-center gap-3">
-                            <Handshake className="w-4 h-4 text-brand" strokeWidth={1.75} /> Partnerships & Chat
+                            <Handshake className="w-4 h-4 text-[#18181B]" strokeWidth={1.75} /> Partnerships & Chat
                           </Link>
                           <Link href={settingsHref} onClick={() => setIsProfileOpen(false)} className="w-full text-left px-3 py-2.5 text-xs font-bold text-midnight dark:text-frost hover:bg-black/5 dark:hover:bg-white/5 rounded-xl transition-colors flex items-center gap-3">
                             <Settings className="w-4 h-4 text-neutral-500 dark:text-chrome" strokeWidth={1.75} /> Settings
@@ -227,23 +227,44 @@ export default function Navbar() {
               </div>
               
               {/* Main navigation */}
-              <nav className="flex flex-col gap-6 text-2xl sm:text-3xl font-black uppercase tracking-tight text-midnight dark:text-frost shrink-0">
-                <Link href="/roster" onClick={() => setMobileMenuOpen(false)} className="hover:text-[#18181B] transition-colors">The Roster</Link>
-                <Link href="/partners" onClick={() => setMobileMenuOpen(false)} className="hover:text-[#18181B] transition-colors">Partnerships</Link>
+              <nav className="flex flex-col gap-4 text-xl sm:text-2xl font-black uppercase tracking-tight text-midnight dark:text-frost shrink-0">
+                <Link 
+                  href="/roster" 
+                  onClick={() => setMobileMenuOpen(false)} 
+                  className="min-h-[48px] flex items-center px-4 py-2 rounded-2xl bg-black/[0.03] hover:bg-black/5 transition-colors"
+                >
+                  The Roster
+                </Link>
+                <Link 
+                  href="/partners" 
+                  onClick={() => setMobileMenuOpen(false)} 
+                  className="min-h-[48px] flex items-center px-4 py-2 rounded-2xl bg-black/[0.03] hover:bg-black/5 transition-colors"
+                >
+                  Partnerships
+                </Link>
               </nav>
 
-              <div className="h-px w-full bg-black/5 dark:bg-white/5 my-6 shrink-0" />
+              <div className="h-px w-full bg-black/5 dark:bg-white/5 my-4 shrink-0" />
 
               {/* Bottom user profile and actions */}
-              <div className="mt-auto shrink-0 flex flex-col gap-4 pt-4">
+              <div className="mt-auto shrink-0 flex flex-col gap-4 pt-2">
                 {!isClientLoggedIn ? (
-                  <Link 
-                    href="/client/auth" 
-                    onClick={() => setMobileMenuOpen(false)} 
-                    className="w-full text-center py-4 text-xs font-black uppercase tracking-widest rounded-full border-2 border-midnight dark:border-frost text-midnight dark:text-frost bg-white dark:bg-transparent min-h-[48px] flex items-center justify-center active:scale-98 transition-all shadow-sm"
-                  >
-                    Log In
-                  </Link>
+                  <div className="flex flex-col gap-2.5">
+                    <Link 
+                      href="/roster" 
+                      onClick={() => setMobileMenuOpen(false)} 
+                      className="w-full text-center py-4 text-xs font-black uppercase tracking-widest rounded-full bg-[#18181B] text-white min-h-[48px] flex items-center justify-center active:scale-98 transition-all shadow-md"
+                    >
+                      Explore The Roster
+                    </Link>
+                    <Link 
+                      href="/client/auth" 
+                      onClick={() => setMobileMenuOpen(false)} 
+                      className="w-full text-center py-4 text-xs font-black uppercase tracking-widest rounded-full border border-black/15 text-midnight dark:text-frost bg-white dark:bg-transparent min-h-[48px] flex items-center justify-center active:scale-98 transition-all shadow-sm"
+                    >
+                      Log In to Client Portal
+                    </Link>
+                  </div>
                 ) : (
                   <div className="flex flex-col gap-4">
                     {/* User info card */}
@@ -262,7 +283,7 @@ export default function Navbar() {
                       <Link 
                         href={profileHref} 
                         onClick={() => setMobileMenuOpen(false)} 
-                        className="w-full flex items-center gap-3 px-4 py-3.5 min-h-[44px] rounded-xl text-xs font-black uppercase tracking-widest text-midnight dark:text-frost bg-white dark:bg-white/5 border border-black/10 dark:border-white/10 active:scale-98 transition-all shadow-sm hover:bg-black/5 dark:hover:bg-white/10"
+                        className="w-full flex items-center gap-3 px-4 py-3.5 min-h-[48px] rounded-xl text-xs font-black uppercase tracking-widest text-midnight dark:text-frost bg-white dark:bg-white/5 border border-black/10 dark:border-white/10 active:scale-98 transition-all shadow-sm hover:bg-black/5 dark:hover:bg-white/10"
                       >
                         <User className="w-4 h-4 text-carbon dark:text-white/60 shrink-0" strokeWidth={1.75} /> 
                         <span>{profileLabel}</span>
@@ -270,15 +291,15 @@ export default function Navbar() {
                       <Link 
                         href="/partners" 
                         onClick={() => setMobileMenuOpen(false)} 
-                        className="w-full flex items-center gap-3 px-4 py-3.5 min-h-[44px] rounded-xl text-xs font-black uppercase tracking-widest text-midnight dark:text-frost bg-white dark:bg-white/5 border border-black/10 dark:border-white/10 active:scale-98 transition-all shadow-sm hover:bg-black/5 dark:hover:bg-white/10"
+                        className="w-full flex items-center gap-3 px-4 py-3.5 min-h-[48px] rounded-xl text-xs font-black uppercase tracking-widest text-midnight dark:text-frost bg-white dark:bg-white/5 border border-black/10 dark:border-white/10 active:scale-98 transition-all shadow-sm hover:bg-black/5 dark:hover:bg-white/10"
                       >
-                        <Handshake className="w-4 h-4 text-brand shrink-0" strokeWidth={1.75} /> 
+                        <Handshake className="w-4 h-4 text-[#18181B] shrink-0" strokeWidth={1.75} /> 
                         <span>Partnerships & Chat</span>
                       </Link>
                       <Link 
                         href={settingsHref} 
                         onClick={() => setMobileMenuOpen(false)} 
-                        className="w-full flex items-center gap-3 px-4 py-3.5 min-h-[44px] rounded-xl text-xs font-black uppercase tracking-widest text-midnight dark:text-frost bg-white dark:bg-white/5 border border-black/10 dark:border-white/10 active:scale-98 transition-all shadow-sm hover:bg-black/5 dark:hover:bg-white/10"
+                        className="w-full flex items-center gap-3 px-4 py-3.5 min-h-[48px] rounded-xl text-xs font-black uppercase tracking-widest text-midnight dark:text-frost bg-white dark:bg-white/5 border border-black/10 dark:border-white/10 active:scale-98 transition-all shadow-sm hover:bg-black/5 dark:hover:bg-white/10"
                       >
                         <Settings className="w-4 h-4 text-carbon dark:text-white/60 shrink-0" strokeWidth={1.75} /> 
                         <span>Settings</span>

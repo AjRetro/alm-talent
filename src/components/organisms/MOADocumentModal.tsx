@@ -174,12 +174,12 @@ export function MOADocumentModal({
                 <FileSignature className="w-5 h-5" strokeWidth={1.75} />
               </div>
               <div>
-                <div className="flex items-center gap-2.5">
-                  <h3 className="text-sm sm:text-base font-black text-[#18181B] tracking-tight uppercase">
+                <div className="flex flex-wrap items-center gap-1.5 sm:gap-2.5">
+                  <h3 className="text-xs sm:text-base font-black text-[#18181B] tracking-tight uppercase">
                     Memorandum of Agreement
                   </h3>
                   <span
-                    className={`px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider border ${
+                    className={`px-2.5 py-0.5 rounded-full text-[8px] sm:text-[9px] font-black uppercase tracking-wider border ${
                       isSigned
                         ? "bg-[#18181B] text-white border-[#18181B]"
                         : "bg-[#F4F4F5] text-[#18181B] border-[#E4E4E7]"
@@ -188,7 +188,7 @@ export function MOADocumentModal({
                     {isSigned ? "Fully Signed & Confirmed" : "Talent Signed • Awaiting Client"}
                   </span>
                 </div>
-                <p className="text-[10px] font-bold text-[#71717A] uppercase tracking-widest mt-0.5">
+                <p className="text-[9px] sm:text-[10px] font-bold text-[#71717A] uppercase tracking-widest mt-0.5">
                   Ref: {moa.id} • Republic Act No. 8792 Electronic Commerce Act
                 </p>
               </div>
@@ -220,7 +220,7 @@ export function MOADocumentModal({
           {/* Document Sheet Body (Printable Target) */}
           <div
             id="moa-printable-document"
-            className="flex-1 overflow-y-auto custom-scrollbar px-6 sm:px-12 py-8 space-y-8 bg-[#FFFFFF] text-[#18181B]"
+            className="flex-1 overflow-y-auto custom-scrollbar px-4 sm:px-12 py-6 sm:py-8 space-y-6 sm:space-y-8 bg-[#FFFFFF] text-[#18181B]"
           >
             {/* Legal Paper Header */}
             <div className="text-center space-y-1.5 pb-6 border-b border-[#E4E4E7]">

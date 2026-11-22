@@ -52,8 +52,8 @@ export function SectionTransitionStage({
     activeVariant === "hero"
       ? ["start start", "end start"]
       : activeVariant === "finale"
-      ? ["start end", "start 22%"]
-      : ["start end", "start 22%", "end 78%", "end start"];
+        ? ["start end", "start 22%"]
+        : ["start end", "start 22%", "end 78%", "end start"];
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -145,7 +145,7 @@ export function SectionTransitionStage({
   // Reduced motion fallback or sticky-safe bypass (Guardrail 3)
   if (shouldReduceMotion || activeVariant === "none") {
     return (
-      <div id={id} className={`relative w-full overflow-x-clip ${className}`}>
+      <div ref={containerRef} id={id} className={`relative w-full overflow-x-clip ${className}`}>
         {divider && (
           <div className="w-full max-w-7xl mx-auto px-6 lg:px-12 pointer-events-none mb-2">
             <div className="w-full h-px bg-gradient-to-r from-transparent via-[#E4E4E7] to-transparent" />

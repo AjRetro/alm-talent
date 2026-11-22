@@ -8,15 +8,16 @@ import { motion } from "framer-motion";
 import { Share2, Check } from "lucide-react";
 import { toast } from "sonner";
 import { formatRateRange } from "@/lib/rate-utils";
+import { SkeletonBlock } from "@/components/atoms/SkeletonPrimitives";
 
 const Icons = {
   Star: (
-    <svg viewBox="0 0 24 24" fill="currentColor" className="w-3.5 h-3.5 text-[#D4AF37] fill-[#D4AF37]">
+    <svg viewBox="0 0 24 24" fill="currentColor" className="w-3.5 h-3.5 text-[#EAB308] fill-[#EAB308]">
       <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
     </svg>
   ),
   ArrowRight: (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-3.5 h-3.5 text-[#18181B]">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-3.5 h-3.5 text-[#18181B] group-hover:translate-x-1 transition-transform duration-300">
       <line x1="5" y1="12" x2="19" y2="12"></line>
       <polyline points="12 5 19 12 12 19"></polyline>
     </svg>
@@ -25,6 +26,7 @@ const Icons = {
 
 export function TalentCard({ talent, className = "" }: { talent: any; className?: string }) {
   const [imgError, setImgError] = useState(false);
+  const [imgLoaded, setImgLoaded] = useState(false);
   const [isCopied, setIsCopied] = useState(false);
 
   const handleShare = async (e: React.MouseEvent) => {
@@ -69,7 +71,10 @@ export function TalentCard({ talent, className = "" }: { talent: any; className?
         {/* IMAGE OR FALLBACK GRADIENT */}
         {talent.image && !imgError ? (
           <>
-            <div className="relative w-full h-full overflow-hidden">
+            <div className="relative w-full h-full overflow-hidden bg-[#18181B]">
+              {!imgLoaded && (
+                <SkeletonBlock dark rounded="rounded-none" className="absolute inset-0 z-0" />
+              )}
               <Image 
                 src={talent.image} 
                 alt={talent.name} 
@@ -77,8 +82,19 @@ export function TalentCard({ talent, className = "" }: { talent: any; className?
                 loading="lazy"
                 decoding="async"
                 sizes="(max-width: 640px) 50vw, 25vw"
-                className="object-cover transition-all duration-700 ease-out group-hover:scale-105"
-                onError={() => setImgError(true)}
+                className={`object-cover transition-all duration-700 ease-out group-hover:scale-[1.03] ${
+                  imgLoaded ? "opacity-100 scale-100" : "opacity-0 scale-105"
+                }`}
+                onLoad={() => setImgLoaded(true)}
+                ref={(img) => {
+                  if (img?.complete) {
+                    setImgLoaded(true);
+                  }
+                }}
+                onError={() => {
+                  setImgError(true);
+                  setImgLoaded(true);
+                }}
               />
             </div>
             <div className="absolute inset-0 bg-gradient-to-t from-[#09090B] via-[#09090B]/30 to-transparent opacity-85 group-hover:opacity-90 transition-opacity duration-500 z-0" />

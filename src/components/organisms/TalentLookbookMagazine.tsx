@@ -114,12 +114,19 @@ const DB_TALENTS: LookbookTalent[] = [
   },
 ];
 
-export default function TalentLookbookMagazine() {
-  const talents = DB_TALENTS;
+export interface TalentLookbookMagazineProps {
+  initialTalents?: LookbookTalent[];
+}
+
+export default function TalentLookbookMagazine({
+  initialTalents,
+}: TalentLookbookMagazineProps = {}) {
+  const talents =
+    initialTalents && initialTalents.length > 0 ? initialTalents : DB_TALENTS;
   // Total leaves: Leaf 0 (Cover -> Talent 0 Portrait)
-  // Leaves 1 to 6 (Talent i-1 Details -> Talent i Portrait)
-  // Leaf 7 (Talent 6 Details -> Colophon / Back Cover)
-  const totalLeaves = talents.length + 1; // 8 leaves total
+  // Leaves 1 to N (Talent i-1 Details -> Talent i Portrait)
+  // Leaf N+1 (Talent N Details -> Colophon / Back Cover)
+  const totalLeaves = talents.length + 1;
 
   // flippedCount indicates how many leaves have been flipped to the left stack (0 to totalLeaves)
   // 0 = Book Closed (Front Cover visible on right)
@@ -133,6 +140,25 @@ export default function TalentLookbookMagazine() {
 
   // Mobile state: active page index
   const [mobilePage, setMobilePage] = useState<number>(0); // 0 = Cover, 1..7 = Talents, 8 = Colophon
+  const [touchStartX, setTouchStartX] = useState<number | null>(null);
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    setTouchStartX(e.touches[0].clientX);
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    if (touchStartX === null) return;
+    const touchEndX = e.changedTouches[0].clientX;
+    const diff = touchStartX - touchEndX;
+    if (diff > 50) {
+      // Swiped left -> Next
+      setMobilePage((p) => Math.min(totalLeaves, p + 1));
+    } else if (diff < -50) {
+      // Swiped right -> Prev
+      setMobilePage((p) => Math.max(0, p - 1));
+    }
+    setTouchStartX(null);
+  };
 
   const flipForward = useCallback(() => {
     if (flippedCount < totalLeaves && turningLeaf === null) {
@@ -636,7 +662,11 @@ export default function TalentLookbookMagazine() {
             Single-page luxury presentation with smooth 3D flip card
             ======================================================== */}
         <div className="block lg:hidden w-full max-w-md mx-auto">
-          <div className="relative w-full aspect-[3/4.4] sm:aspect-[3/4] rounded-2xl overflow-hidden border border-[#E4E4E7] bg-white shadow-xl">
+          <div 
+            onTouchStart={handleTouchStart}
+            onTouchEnd={handleTouchEnd}
+            className="relative w-full aspect-[3/4.4] sm:aspect-[3/4] rounded-2xl overflow-hidden border border-[#E4E4E7] bg-white shadow-xl touch-pan-y select-none"
+          >
             
             {/* MOBILE COVER */}
             {mobilePage === 0 && (
@@ -786,7 +816,8 @@ export default function TalentLookbookMagazine() {
               type="button"
               disabled={mobilePage === 0}
               onClick={() => setMobilePage((p) => Math.max(0, p - 1))}
-              className="px-4 py-2 rounded-full border border-[#E4E4E7] bg-white text-[#18181B] disabled:opacity-30 cursor-pointer"
+              className="min-h-[48px] px-6 py-2.5 rounded-full border border-[#E4E4E7] bg-white text-[#18181B] disabled:opacity-30 cursor-pointer shadow-xs active:scale-95 transition-all flex items-center justify-center font-bold"
+              aria-label="Previous Page"
             >
               ← Prev
             </button>
@@ -797,7 +828,8 @@ export default function TalentLookbookMagazine() {
               type="button"
               disabled={mobilePage === totalLeaves}
               onClick={() => setMobilePage((p) => Math.min(totalLeaves, p + 1))}
-              className="px-4 py-2 rounded-full border border-[#E4E4E7] bg-white text-[#18181B] disabled:opacity-30 cursor-pointer"
+              className="min-h-[48px] px-6 py-2.5 rounded-full border border-[#E4E4E7] bg-white text-[#18181B] disabled:opacity-30 cursor-pointer shadow-xs active:scale-95 transition-all flex items-center justify-center font-bold"
+              aria-label="Next Page"
             >
               Next →
             </button>

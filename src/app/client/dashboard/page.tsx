@@ -12,6 +12,7 @@ import {
 import Image from "next/image";
 import { uploadSingleImage } from "@/lib/upload-engine";
 import Navbar from "@/components/organisms/Navbar";
+import { ClientDashboardSkeleton } from "@/components/atoms/SkeletonPrimitives";
 
 // Server Actions
 import { getUserProfile, updateUserProfile, updateProfilePicture } from "@/actions/dashboard";
@@ -149,10 +150,10 @@ export default function ClientDashboard() {
 
   if (loading) {
     return (
-      <div className="min-h-[80vh] flex flex-col items-center justify-center relative z-10">
-        <div className="w-12 h-12 border-4 border-midnight/20 dark:border-frost/20 border-t-midnight dark:border-t-frost rounded-full animate-spin mb-4"></div>
-        <p className="text-sm font-black uppercase tracking-widest text-midnight dark:text-frost animate-pulse">Loading Portal...</p>
-      </div>
+      <>
+        <Navbar />
+        <ClientDashboardSkeleton />
+      </>
     );
   }
 
@@ -186,7 +187,7 @@ export default function ClientDashboard() {
   return (
     <>
       <Navbar />
-      <div className="min-h-screen pt-28 pb-16 px-4 sm:px-6 lg:px-12 max-w-[1440px] mx-auto relative z-10">
+      <div className="min-h-screen pt-28 pb-28 md:pb-16 px-4 sm:px-6 lg:px-12 max-w-[1440px] mx-auto relative z-10">
         
         {/* Top Navigation Bar with Direct Links */}
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
@@ -303,17 +304,17 @@ export default function ClientDashboard() {
             <TabButton icon={<Calendar className="w-3.5 h-3.5 sm:w-4 sm:h-4" />} label="My Bookings" isActive={activeTab === "bookings"} onClick={() => setActiveTab("bookings")} />
             <Link 
               href="/partners" 
-              className="flex items-center gap-3 px-5 py-3.5 rounded-2xl text-[10px] sm:text-xs font-black uppercase tracking-wider text-brand bg-brand-tint hover:bg-brand-tint/80 border border-brand-border transition-all shrink-0 mt-2"
+              className="flex items-center gap-3 px-5 py-3.5 rounded-2xl text-[10px] sm:text-xs font-black uppercase tracking-wider text-[#18181B] bg-white hover:bg-[#F4F4F5] border border-[#E4E4E7] shadow-xs active:scale-[0.98] transition-all shrink-0 mt-2"
             >
-              <Handshake className="w-4 h-4 text-brand shrink-0" />
+              <Handshake className="w-4 h-4 text-[#18181B] shrink-0" />
               <span>Partnership & Chat</span>
             </Link>
           </div>
         </div>
 
-        {/* RIGHT COLUMN - FIXED HEIGHT TO PREVENT TWITCH */}
+        {/* RIGHT COLUMN - RESPONSIVE HEIGHT ON MOBILE, FIXED ON DESKTOP */}
         <div className="w-full lg:flex-1">
-          <div className="bg-white/80 dark:bg-white/5 backdrop-blur-xl border border-[#E4E4E7]/60 dark:border-white/10 rounded-[2rem] sm:rounded-[2.5rem] p-5 sm:p-8 lg:p-10 shadow-[0_20px_60px_rgba(0,0,0,0.05)] dark:shadow-[0_20px_60px_rgba(0,0,0,0.3)] h-[650px] lg:h-[700px] overflow-y-auto no-scrollbar relative">
+          <div className="bg-white/80 dark:bg-white/5 backdrop-blur-xl border border-[#E4E4E7]/60 dark:border-white/10 rounded-[2rem] sm:rounded-[2.5rem] p-5 sm:p-8 lg:p-10 shadow-[0_20px_60px_rgba(0,0,0,0.05)] dark:shadow-[0_20px_60px_rgba(0,0,0,0.3)] h-auto min-h-[460px] lg:h-[700px] overflow-y-auto no-scrollbar relative">
             <AnimatePresence mode="wait">
               
               {/* --- PROFILE TAB --- */}
@@ -426,12 +427,28 @@ export default function ClientDashboard() {
 
                   {userData.clientBookings && userData.clientBookings.length > 0 ? (
                     <div className="space-y-3 sm:space-y-4">
-                      {userData.clientBookings.map((booking: any) => (
-                        <div key={booking.id} className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 sm:p-6 bg-white dark:bg-white/5 border border-[#E4E4E7]/60 hover:border-[#18181B]/30 rounded-2xl sm:rounded-3xl hover:shadow-md transition-all">
+                      {userData.clientBookings.map((booking: any, index: number) => (
+                        <motion.div 
+                          key={booking.id} 
+                          initial={{ opacity: 0, y: 12 }} 
+                          animate={{ opacity: 1, y: 0 }} 
+                          transition={{ delay: index * 0.05, duration: 0.25 }}
+                          className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 sm:p-6 bg-white dark:bg-white/5 border border-[#E4E4E7]/60 hover:border-[#18181B]/30 rounded-2xl sm:rounded-3xl hover:shadow-md transition-all"
+                        >
                           <div>
                             <div className="flex items-center gap-2 mb-1.5 sm:mb-2">
                               <span className={`text-[8px] sm:text-[9px] font-black uppercase tracking-widest px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-md ${
-                                booking.status === "CONFIRMED" ? "bg-[#F4F4F5] text-[#18181B] border border-[#E4E4E7]/60" : booking.status === "PENDING" ? "bg-[#F4F4F5] text-[#52525B] border border-[#E4E4E7]/70" : booking.status === "COMPLETED" ? "bg-[#F4F4F5] text-[#18181B] border border-[#E4E4E7]" : booking.status === "REJECTED" ? "bg-[#F4F4F5] text-[#18181B] border border-[#E4E4E7]" : "bg-black/5 dark:bg-white/10 text-carbon dark:text-chrome"
+                                booking.status === "CONFIRMED" 
+                                  ? "bg-[#18181B] text-white border border-[#18181B]" 
+                                  : booking.status === "PENDING" 
+                                  ? "bg-[#F4F4F5] text-[#52525B] border border-[#E4E4E7]" 
+                                  : booking.status === "IN_CHAT"
+                                  ? "bg-[#F4F4F5] text-[#18181B] border border-[#E4E4E7]"
+                                  : booking.status === "MOA_SENT"
+                                  ? "bg-[#18181B]/10 text-[#18181B] border border-[#18181B]/20"
+                                  : booking.status === "COMPLETED" 
+                                  ? "bg-[#F4F4F5] text-[#18181B] border border-[#E4E4E7]" 
+                                  : "bg-black/5 text-[#71717A] border border-black/10"
                               }`}>
                                 {booking.status}
                               </span>
@@ -452,15 +469,15 @@ export default function ClientDashboard() {
                                   })
                                 );
                               }}
-                              className="flex-1 sm:flex-none px-4 py-2.5 sm:px-5 sm:py-3 bg-[#18181B] hover:bg-black text-white dark:bg-white dark:hover:bg-[#E4E4E7] dark:text-[#18181B] rounded-full text-[9px] sm:text-[10px] font-black uppercase tracking-widest transition-all shadow-sm flex items-center justify-center gap-1.5 cursor-pointer"
+                              className="flex-1 sm:flex-none px-4 py-2.5 sm:px-5 sm:py-3 bg-[#18181B] hover:bg-black text-white dark:bg-white dark:hover:bg-[#E4E4E7] dark:text-[#18181B] rounded-full text-[9px] sm:text-[10px] font-black uppercase tracking-widest transition-all shadow-sm flex items-center justify-center gap-1.5 cursor-pointer hover:scale-[1.02] active:scale-[0.97]"
                             >
                               <MessageCircle className="w-3.5 h-3.5" /> Chat w/ Talent
                             </button>
-                            <button className="w-full sm:w-auto px-4 py-2.5 sm:px-5 sm:py-3 bg-white dark:bg-white/10 border border-black/10 dark:border-white/20 rounded-full text-[9px] sm:text-[10px] font-black uppercase tracking-widest text-midnight dark:text-frost hover:bg-midnight hover:text-white dark:hover:bg-frost dark:hover:text-midnight transition-colors shrink-0 shadow-sm flex justify-center">
+                            <button className="w-full sm:w-auto px-4 py-2.5 sm:px-5 sm:py-3 bg-white dark:bg-white/10 border border-black/10 dark:border-white/20 rounded-full text-[9px] sm:text-[10px] font-black uppercase tracking-widest text-midnight dark:text-frost hover:bg-midnight hover:text-white dark:hover:bg-frost dark:hover:text-midnight transition-colors shrink-0 shadow-sm flex justify-center hover:scale-[1.02] active:scale-[0.97]">
                               View Details
                             </button>
                           </div>
-                        </div>
+                        </motion.div>
                       ))}
                     </div>
                   ) : (
@@ -483,6 +500,76 @@ export default function ClientDashboard() {
 
       </div>
     </div>
+
+    {/* MOBILE BOTTOM NAVIGATION BAR (< md) */}
+    <nav
+      aria-label="Client Portal Mobile Navigation"
+      className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-[#18181B]/95 backdrop-blur-md border-t border-[#E4E4E7] dark:border-white/10 px-4 py-2 flex items-center justify-around shadow-[0_-4px_24px_rgba(24,24,27,0.08)]"
+      style={{ paddingBottom: "max(0.5rem, env(safe-area-inset-bottom))" }}
+    >
+      <button
+        type="button"
+        onClick={() => setActiveTab("profile")}
+        className={`flex flex-col items-center justify-center min-w-[64px] min-h-[48px] px-2 py-1 rounded-xl transition-all cursor-pointer ${
+          activeTab === "profile"
+            ? "text-[#18181B] dark:text-[#FFFFFF] font-black"
+            : "text-[#71717A] dark:text-[#A1A1AA] font-medium hover:text-[#18181B]"
+        }`}
+      >
+        <User className="w-4 h-4 mb-0.5" />
+        <span className="text-[10px] uppercase tracking-wider">Profile</span>
+        {activeTab === "profile" && (
+          <motion.div
+            layoutId="activeMobileBottomTab"
+            className="w-4 h-0.5 bg-[#18181B] dark:bg-white rounded-full mt-0.5"
+            transition={{ type: "spring", stiffness: 400, damping: 32 }}
+          />
+        )}
+      </button>
+
+      <button
+        type="button"
+        onClick={() => setActiveTab("bookings")}
+        className={`relative flex flex-col items-center justify-center min-w-[64px] min-h-[48px] px-2 py-1 rounded-xl transition-all cursor-pointer ${
+          activeTab === "bookings"
+            ? "text-[#18181B] dark:text-[#FFFFFF] font-black"
+            : "text-[#71717A] dark:text-[#A1A1AA] font-medium hover:text-[#18181B]"
+        }`}
+      >
+        <div className="relative">
+          <Calendar className="w-4 h-4 mb-0.5" />
+          {userData?.clientBookings && userData.clientBookings.length > 0 && (
+            <span className="absolute -top-1 -right-2 px-1 min-w-[14px] h-3.5 rounded-full bg-[#18181B] text-white text-[8px] font-black flex items-center justify-center">
+              {userData.clientBookings.length}
+            </span>
+          )}
+        </div>
+        <span className="text-[10px] uppercase tracking-wider">Bookings</span>
+        {activeTab === "bookings" && (
+          <motion.div
+            layoutId="activeMobileBottomTab"
+            className="w-4 h-0.5 bg-[#18181B] dark:bg-white rounded-full mt-0.5"
+            transition={{ type: "spring", stiffness: 400, damping: 32 }}
+          />
+        )}
+      </button>
+
+      <Link
+        href="/partners"
+        className="flex flex-col items-center justify-center min-w-[64px] min-h-[48px] px-2 py-1 rounded-xl text-[#71717A] dark:text-[#A1A1AA] hover:text-[#18181B] transition-all font-medium cursor-pointer"
+      >
+        <Handshake className="w-4 h-4 mb-0.5" />
+        <span className="text-[10px] uppercase tracking-wider">Partners</span>
+      </Link>
+
+      <Link
+        href="/client/settings"
+        className="flex flex-col items-center justify-center min-w-[64px] min-h-[48px] px-2 py-1 rounded-xl text-[#71717A] dark:text-[#A1A1AA] hover:text-[#18181B] transition-all font-medium cursor-pointer"
+      >
+        <Key className="w-4 h-4 mb-0.5" />
+        <span className="text-[10px] uppercase tracking-wider">Settings</span>
+      </Link>
+    </nav>
     </>
   );
 }
@@ -493,13 +580,22 @@ function TabButton({ icon, label, isActive, onClick }: { icon: React.ReactNode, 
   return (
     <button
       onClick={onClick}
-      className={`flex items-center gap-2 sm:gap-3 px-4 py-3 sm:px-5 sm:py-4 lg:w-full rounded-xl sm:rounded-2xl text-[9px] sm:text-[10px] lg:text-xs font-black uppercase tracking-widest transition-all shrink-0 border ${
+      className={`relative flex items-center gap-2 sm:gap-3 px-4 py-3 sm:px-5 sm:py-4 lg:w-full rounded-xl sm:rounded-2xl text-[9px] sm:text-[10px] lg:text-xs font-black uppercase tracking-widest transition-all shrink-0 border cursor-pointer ${
         isActive 
-          ? "bg-white dark:bg-white/10 text-midnight dark:text-frost border-black/5 dark:border-white/10 shadow-md" 
+          ? "text-midnight dark:text-frost border-black/5 dark:border-white/10" 
           : "bg-white/40 dark:bg-white/5 text-carbon dark:text-chrome border-transparent hover:bg-white/80 dark:hover:bg-white/10 hover:text-midnight dark:hover:text-frost"
       }`}
     >
-      {icon} {label}
+      {isActive && (
+        <motion.div
+          layoutId="activeClientTab"
+          className="absolute inset-0 bg-white dark:bg-white/10 rounded-xl sm:rounded-2xl shadow-sm border border-black/5 dark:border-white/10"
+          transition={{ type: "spring", stiffness: 400, damping: 32 }}
+        />
+      )}
+      <span className="relative z-10 flex items-center gap-2 sm:gap-3">
+        {icon} {label}
+      </span>
     </button>
   );
 }

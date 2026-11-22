@@ -15,6 +15,7 @@ import {
   CheckCircle2,
   Lock,
   ArrowRight,
+  ArrowLeft,
   ArrowDown,
   Clock,
   ExternalLink,
@@ -26,7 +27,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
+import { useRouter, usePathname } from "next/navigation";
 import { useSession } from "next-auth/react";
 import { toast } from "sonner";
 
@@ -232,6 +233,10 @@ const messageBubbleVariants: Variants = {
 
 export default function FloatingChat() {
   const router = useRouter();
+  const pathname = usePathname();
+  const isTalentProfilePage = pathname?.startsWith("/roster/") && pathname !== "/roster";
+  const isClientPortal = pathname?.startsWith("/client");
+  const needsBottomOffset = isTalentProfilePage || isClientPortal;
   const { data: session, status } = useSession();
 
   const [isOpen, setIsOpen] = useState(false);
@@ -1054,7 +1059,11 @@ export default function FloatingChat() {
   };
 
   return (
-    <div id="floating-chat-container" data-lenis-prevent className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex flex-col items-end pointer-events-none">
+    <div
+      id="floating-chat-container"
+      data-lenis-prevent
+      className={`fixed ${needsBottomOffset ? "bottom-20" : "bottom-4"} right-4 sm:bottom-6 sm:right-6 z-50 flex flex-col items-end pointer-events-none transition-all duration-300`}
+    >
       <AnimatePresence>
         {isOpen && (
           <motion.div
@@ -1789,10 +1798,11 @@ export default function FloatingChat() {
                     <div className="shrink-0 px-4 py-3 bg-white dark:bg-[#09090B] border-b border-black/5 dark:border-white/10 flex items-center gap-3">
                       <button
                         onClick={() => setSelectedRoomId(null)}
-                        className="w-7 h-7 rounded-full hover:bg-black/5 dark:hover:bg-white/10 flex items-center justify-center text-carbon dark:text-chrome"
-                        aria-label="Back to rooms"
+                        className="min-h-[36px] px-2.5 py-1 rounded-full bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/15 flex items-center gap-1.5 text-midnight dark:text-frost text-xs font-semibold active:scale-95 transition-all"
+                        aria-label="Back to messages list"
                       >
-                        <X size={15} />
+                        <ArrowLeft size={14} />
+                        <span className="text-[11px] font-bold">Back</span>
                       </button>
                       <div>
                         <h4 className="text-xs font-black text-midnight dark:text-frost">

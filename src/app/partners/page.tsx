@@ -50,8 +50,9 @@ const collaborationModels = [
 ];
 
 const agencyStats = [
-  { value: "150+", label: "Brand Partners" },
-  { value: "40M+", label: "Audience Reach" },
+  { value: "27+", label: "Verified Talents" },
+  { value: "57+", label: "Productions Executed" },
+  { value: "10+", label: "Brand Alliances" },
 ];
 
 const whatHappensNext = [
@@ -562,12 +563,35 @@ export default function PartnershipPage() {
                   >
                     <div>
                       <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tighter text-[#FFFFFF] mb-6 lg:mb-10">How We Collaborate</h2>
-                      <div className="space-y-3 sm:space-y-4">
+                      <motion.div 
+                        initial="hidden"
+                        animate="show"
+                        variants={{
+                          hidden: { opacity: 0 },
+                          show: {
+                            opacity: 1,
+                            transition: { staggerChildren: 0.08 }
+                          }
+                        }}
+                        className="space-y-3 sm:space-y-4"
+                      >
                         {collaborationModels.map((model, index) => {
                           const isActive = activeAccordion === index;
                           const Icon = model.icon;
                           return (
-                            <div key={index} onClick={() => setActiveAccordion(isActive ? -1 : index)} className={`border rounded-2xl cursor-pointer transition-colors overflow-hidden ${isActive ? "bg-white/10 border-white/20" : "bg-transparent border-white/5 hover:border-white/10"}`}>
+                            <motion.div 
+                              key={index} 
+                              variants={{
+                                hidden: { opacity: 0, y: 14 },
+                                show: { opacity: 1, y: 0, transition: { duration: 0.3 } }
+                              }}
+                              onClick={() => setActiveAccordion(isActive ? -1 : index)} 
+                              className={`border rounded-2xl cursor-pointer transition-all overflow-hidden ${
+                                isActive 
+                                  ? "bg-white/10 border-white/20 shadow-md" 
+                                  : "bg-white/[0.02] border-white/5 hover:border-white/20 hover:bg-white/[0.05] hover:scale-[1.008] active:scale-[0.99]"
+                              }`}
+                            >
                               <div className="px-5 py-4 sm:px-6 sm:py-5 flex items-center justify-between">
                                 <div className="flex items-center gap-3 sm:gap-4">
                                   <div className={`w-8 h-8 sm:w-10 sm:h-10 rounded-xl flex shrink-0 items-center justify-center transition-colors ${isActive ? "bg-[#FFFFFF] text-[#18181B] [&_svg]:text-[#18181B]" : "bg-white/5 text-[#FFFFFF] [&_svg]:text-[#FFFFFF]"}`}>
@@ -593,10 +617,10 @@ export default function PartnershipPage() {
                                   </motion.div>
                                 )}
                               </AnimatePresence>
-                            </div>
+                            </motion.div>
                           );
                         })}
-                      </div>
+                      </motion.div>
                     </div>
 
                     <div className="mt-8 lg:mt-12 pt-6 lg:pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
@@ -705,9 +729,22 @@ export default function PartnershipPage() {
                             <textarea required id="details" rows={3} value={details} onChange={e => setDetails(e.target.value)} className="peer w-full h-full min-h-[80px] bg-transparent border-b border-white/20 px-0 py-2 text-white text-sm placeholder-transparent focus:outline-none focus:border-white transition-colors resize-none" placeholder="Details"></textarea>
                             <label htmlFor="details" className="absolute left-0 -top-4 text-[9px] font-bold uppercase tracking-widest text-white/40 transition-all peer-placeholder-shown:text-sm peer-placeholder-shown:text-white/60 peer-placeholder-shown:top-2 peer-focus:-top-4 peer-focus:text-[9px] peer-focus:text-white/40 cursor-text">Project Overview</label>
                           </div>
-                          <button type="submit" disabled={formStatus === "submitting"} className="w-full mt-4 sm:mt-auto bg-[#FFFFFF] text-[#18181B] hover:bg-[#F4F4F5] px-8 py-4 sm:px-10 sm:py-5 rounded-full font-black uppercase tracking-widest text-[10px] sm:text-[11px] shadow-lg sm:hover:scale-[1.02] transition-all flex items-center justify-center gap-3 disabled:opacity-50 disabled:cursor-not-allowed group">
-                            {formStatus === "submitting" ? "Sending..." : "Submit Proposal"}
-                            {formStatus === "idle" && <ArrowRight className="w-4 h-4 sm:group-hover:translate-x-1 transition-transform" />}
+                          <button 
+                            type="submit" 
+                            disabled={formStatus === "submitting"} 
+                            className="w-full mt-4 sm:mt-auto bg-[#FFFFFF] text-[#18181B] hover:bg-[#F4F4F5] px-8 py-4 sm:px-10 sm:py-5 rounded-full font-black uppercase tracking-widest text-[10px] sm:text-[11px] shadow-lg hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-3 disabled:opacity-50 disabled:cursor-not-allowed group cursor-pointer"
+                          >
+                            {formStatus === "submitting" ? (
+                              <>
+                                <Loader2 className="w-4 h-4 animate-spin text-[#18181B]" />
+                                <span>Submitting Proposal...</span>
+                              </>
+                            ) : (
+                              <>
+                                <span>Submit Proposal</span>
+                                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                              </>
+                            )}
                           </button>
                         </form>
                       </div>

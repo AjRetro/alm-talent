@@ -6,31 +6,51 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Spotlight } from "@/components/ui/spotlight";
 import { HeroParallax } from "@/components/ui/hero-parallax";
 import { Star, ArrowRight } from "lucide-react";
-import { getLandingTalents, getLandingStats } from "@/actions/landing";
+import { getLandingTalents, getLandingStats, type LandingStats } from "@/actions/landing";
+import { NumberTicker } from "@/components/atoms/NumberTicker";
 
-export default function HeroSection() {
-  const [talents, setTalents] = useState<any[]>([]);
-  const [stats, setStats] = useState<{ talentsCount: string; eventsCount: string; overallRating: string }>({
-    talentsCount: "10+",
-    eventsCount: "9+",
-    overallRating: "5.0"
+interface HeroSectionProps {
+  initialStats?: LandingStats;
+  initialTalents?: any[];
+}
+
+export default function HeroSection({ initialStats, initialTalents }: HeroSectionProps) {
+  const [talents, setTalents] = useState<any[]>(() => {
+    if (initialTalents && initialTalents.length > 0) {
+      const shuffled = [...initialTalents].sort(() => 0.5 - Math.random());
+      return [...shuffled, ...shuffled].slice(0, 15);
+    }
+    return [];
+  });
+
+  const [stats, setStats] = useState<LandingStats>(() => {
+    return initialStats || {
+      talentsCount: 27,
+      eventsCount: 57,
+      categoriesCount: 8,
+      overallRating: 5.0,
+      formattedTalents: "27+",
+      formattedEvents: "57+",
+      formattedCategories: "8 Disciplines",
+      formattedRating: "5.0",
+    };
   });
 
   useEffect(() => {
-    async function loadData() {
-      const [data, liveStats] = await Promise.all([
-        getLandingTalents(),
-        getLandingStats()
-      ]);
-      setStats(liveStats);
-      // Shuffle the data
-      const shuffled = [...data].sort(() => 0.5 - Math.random());
-      
-      // Double the data to ensure the parallax has enough items
-      setTalents([...shuffled, ...shuffled].slice(0, 15));
+    // If props were not supplied from server, fetch client-side as resilient fallback
+    if (!initialStats || !initialTalents || initialTalents.length === 0) {
+      async function loadData() {
+        const [data, liveStats] = await Promise.all([
+          getLandingTalents(),
+          getLandingStats()
+        ]);
+        setStats(liveStats);
+        const shuffled = [...data].sort(() => 0.5 - Math.random());
+        setTalents([...shuffled, ...shuffled].slice(0, 15));
+      }
+      loadData();
     }
-    loadData();
-  }, []);
+  }, [initialStats, initialTalents]);
 
   return (
     <div className="relative pb-0 overflow-hidden">
@@ -45,7 +65,7 @@ export default function HeroSection() {
   );
 }
 
-function HeroHeaderContent({ stats }: { stats: { talentsCount: string; eventsCount: string; overallRating: string } }) {
+function HeroHeaderContent({ stats }: { stats: LandingStats }) {
   const phrases = [
     { prefix: "Hire Your ", italic: "Extraordinary", suffix: " Talents." },
     { prefix: "Curating World-Class ", italic: "Masterpieces", suffix: "." },
@@ -112,26 +132,32 @@ function HeroHeaderContent({ stats }: { stats: { talentsCount: string; eventsCou
         </Link>
       </motion.div>
 
-      <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5, duration: 0.35, ease: [0.22, 1, 0.36, 1] }} className="flex flex-wrap items-center gap-6 sm:gap-10 pt-6 sm:pt-8 relative">
-        <div>
-          <p className="text-3xl sm:text-4xl font-black font-heading text-[#18181B] tracking-tighter drop-shadow-[0_0_15px_rgba(255,255,255,1)]">
-            {stats.talentsCount}
+      <motion.div 
+        initial={{ opacity: 0, y: 20 }} 
+        animate={{ opacity: 1, y: 0 }} 
+        transition={{ delay: 0.5, duration: 0.35, ease: [0.22, 1, 0.36, 1] }} 
+        className="grid grid-cols-3 gap-2 sm:flex sm:items-center sm:gap-10 pt-6 sm:pt-8 relative w-full max-w-lg"
+      >
+        <div className="text-left">
+          <p className="text-2xl sm:text-4xl font-black font-heading text-[#18181B] tracking-tighter drop-shadow-[0_0_15px_rgba(255,255,255,1)]">
+            <NumberTicker value={stats.talentsCount} suffix="+" />
           </p>
-          <p className="text-[9px] sm:text-[10px] font-sans uppercase tracking-widest text-[#52525B] font-bold mt-1">Elite Talents</p>
+          <p className="text-[8.5px] sm:text-[10px] font-sans uppercase tracking-widest text-[#52525B] font-bold mt-1">Elite Talents</p>
         </div>
         <div className="w-px h-10 bg-black/15 hidden sm:block"></div>
-        <div>
-          <p className="text-3xl sm:text-4xl font-black font-heading text-[#18181B] tracking-tighter drop-shadow-[0_0_15px_rgba(255,255,255,1)]">
-            {stats.eventsCount}
+        <div className="text-left border-l sm:border-l-0 border-[#E4E4E7] pl-2.5 sm:pl-0">
+          <p className="text-2xl sm:text-4xl font-black font-heading text-[#18181B] tracking-tighter drop-shadow-[0_0_15px_rgba(255,255,255,1)]">
+            <NumberTicker value={stats.eventsCount} suffix="+" />
           </p>
-          <p className="text-[9px] sm:text-[10px] font-sans uppercase tracking-widest text-[#52525B] font-bold mt-1">Events Curated</p>
+          <p className="text-[8.5px] sm:text-[10px] font-sans uppercase tracking-widest text-[#52525B] font-bold mt-1">Events Curated</p>
         </div>
         <div className="w-px h-10 bg-black/15 hidden sm:block"></div>
-        <div>
-          <p className="text-3xl sm:text-4xl font-black font-heading text-[#18181B] tracking-tighter flex items-center gap-1.5 drop-shadow-[0_0_15px_rgba(255,255,255,1)]">
-            {stats.overallRating} <Star className="w-5 h-5 text-[#EAB308] fill-[#EAB308] drop-shadow-[0_0_10px_rgba(234,179,8,0.3)] mb-0.5" strokeWidth={1.75} />
+        <div className="text-left border-l sm:border-l-0 border-[#E4E4E7] pl-2.5 sm:pl-0">
+          <p className="text-2xl sm:text-4xl font-black font-heading text-[#18181B] tracking-tighter flex items-center gap-1 drop-shadow-[0_0_15px_rgba(255,255,255,1)]">
+            <NumberTicker value={stats.overallRating} decimalPlaces={1} />
+            <Star className="w-4 h-4 sm:w-5 sm:h-5 text-[#EAB308] fill-[#EAB308] drop-shadow-[0_0_10px_rgba(234,179,8,0.3)] mb-0.5 shrink-0" strokeWidth={1.75} />
           </p>
-          <p className="text-[9px] sm:text-[10px] font-sans uppercase tracking-widest text-[#52525B] font-bold mt-1">Overall Rating</p>
+          <p className="text-[8.5px] sm:text-[10px] font-sans uppercase tracking-widest text-[#52525B] font-bold mt-1">Overall Rating</p>
         </div>
       </motion.div>
     </div>
