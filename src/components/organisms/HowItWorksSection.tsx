@@ -1,668 +1,304 @@
 // src/components/organisms/HowItWorksSection.tsx
 "use client";
 
-import { useRef, useState, useEffect } from "react";
-import Image from "next/image";
 import Link from "next/link";
-import { motion, AnimatePresence, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { motion } from "framer-motion";
 import {
-  Calendar as CalendarIcon,
-  CheckCircle2,
-  ShieldCheck,
-  ArrowRight,
-  ArrowLeft,
-  Clock,
-  MapPin,
-  Check,
+  Bot,
   MessageSquare,
   FileSignature,
-  FileText,
-  Bot,
-  UserCheck,
-  Star,
-  Lock,
+  ArrowRight,
+  Check,
 } from "lucide-react";
+import { LUXURY_EASE, VIEWPORT_ONCE } from "@/lib/motion-config";
 
-interface StepData {
-  id: string;
-  number: string;
+interface WorkflowStep {
+  number: "01" | "02" | "03";
   phase: string;
-  tabLabel: string;
   title: string;
   description: string;
-  capabilities: string[];
-  ctaLabel?: string;
+  features: string[];
+  icon: React.ElementType;
+  ctaText: string;
   ctaAction?: () => void;
   ctaHref?: string;
 }
 
 export default function HowItWorksSection() {
-  const [activeStep, setActiveStep] = useState<number>(0);
-  const deckRef = useRef<HTMLDivElement>(null);
-
-  // Zero-rerender cursor spring physics for the 3D Stage Deck
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
-
-  const springConfig = { damping: 24, stiffness: 130 };
-  const rotateX = useSpring(useTransform(mouseY, [-0.5, 0.5], [7, -7]), springConfig);
-  const rotateY = useSpring(useTransform(mouseX, [-0.5, 0.5], [-9, 9]), springConfig);
-
-  const handleDeckMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!deckRef.current) return;
-    const rect = deckRef.current.getBoundingClientRect();
-    const x = (e.clientX - rect.left) / rect.width - 0.5;
-    const y = (e.clientY - rect.top) / rect.height - 0.5;
-    mouseX.set(x);
-    mouseY.set(y);
-  };
-
-  const handleDeckMouseLeave = () => {
-    mouseX.set(0);
-    mouseY.set(0);
-  };
-
   const handleOpenAiConcierge = () => {
     if (typeof window !== "undefined") {
       window.dispatchEvent(new CustomEvent("open-ai-concierge"));
     }
   };
 
-  const STEPS: StepData[] = [
+  const WORKFLOW_STEPS: WorkflowStep[] = [
     {
-      id: "step-01",
       number: "01",
       phase: "DISCOVERY & MATCHING",
-      tabLabel: "01 // Prompt AI or Filter Roster",
-      title: "Discover or Prompt AI Concierge",
+      title: "Discover or Ask AI",
       description:
-        "Describe your event vision directly to our Smart AI Concierge or filter verified artists by exact date and category. Receive your single best match in under 30 seconds with conflict-free availability and transparent negotiable rate ranges.",
-      capabilities: [
-        "< 30s Intelligent Match Speed",
-        "Conflict-Free Date Verification",
-        "Negotiable ₱min – ₱max Brackets",
-        "1-Click Reservation Pass",
+        "Describe your event vision to our AI Concierge or filter verified artists by exact date and category. Receive your best match in seconds with conflict-free availability and upfront rate brackets.",
+      features: [
+        "< 30s Intelligent AI Match Speed",
+        "Conflict-Free Date Calendar Sync",
+        "Transparent ₱min – ₱max Rate Brackets",
       ],
-      ctaLabel: "Ask AI Concierge Now",
+      icon: Bot,
+      ctaText: "Ask AI Concierge",
       ctaAction: handleOpenAiConcierge,
     },
     {
-      id: "step-02",
       number: "02",
       phase: "ACCEPTANCE & DIRECT CHAT",
-      tabLabel: "02 // Talent Accepts & Chat Opens",
-      title: "Talent Accepts & Direct Chat Opens",
+      title: "Talent Accepts & Chat Opens",
       description:
-        "Once you issue a reservation pass, the talent reviews your call-sheet schedule and venue within 24 hours. Upon confirmation, unlock a private direct messaging channel to align on call times, soundcheck, and wardrobe.",
-      capabilities: [
-        "24-Hour Confirmation SLA",
-        "Private Direct Chat Channel",
-        "Live Call-Sheet Alignment",
-        "Scope & Final Rate Negotiation",
+        "Your reservation pass is reviewed directly by the talent within 24 hours. Upon acceptance, unlock a private direct messaging channel to align on call times, final rate, and scope.",
+      features: [
+        "24-Hour Confirmation Window",
+        "Private Direct Messaging Channel",
+        "Call-Sheet & Scope Alignment",
       ],
-      ctaLabel: "Explore Talent Roster",
+      icon: MessageSquare,
+      ctaText: "Explore The Roster",
       ctaHref: "/roster",
     },
     {
-      id: "step-03",
       number: "03",
       phase: "LEGAL EXECUTION",
-      tabLabel: "03 // Dual-Signed Electronic MOA",
       title: "Dual-Signed Electronic MOA",
       description:
-        "The talent issues the digital Memorandum of Agreement (MOA) directly in chat. Both parties sign via touchscreen or mouse in a full-screen legal modal. Cryptographically sealed with audit timestamps and escrow protection before event day.",
-      capabilities: [
-        "In-Chat MOA Issuance",
-        "Dual-Party Touchscreen Signatures",
-        "Cryptographic Audit Reference #",
-        "100% Escrow-Guarded Terms",
+        "The talent signs and issues a digital Memorandum of Agreement straight inside chat. Review the full-screen agreement and counter-sign electronically to lock in your confirmed event.",
+      features: [
+        "In-Chat Digital MOA Issuance",
+        "Dual Touchscreen Signatures (R.A. 8792)",
+        "Instant Printable PDF Record",
       ],
-      ctaLabel: "View Partnership Terms",
+      icon: FileSignature,
+      ctaText: "View Partnership Terms",
       ctaHref: "/partners",
     },
   ];
 
-  const currentStepData = STEPS[activeStep];
-
-  // Keyboard navigation between steps (Left / Right Arrow)
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "ArrowRight") {
-        setActiveStep((prev) => (prev + 1) % STEPS.length);
-      } else if (e.key === "ArrowLeft") {
-        setActiveStep((prev) => (prev - 1 + STEPS.length) % STEPS.length);
-      }
-    };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [STEPS.length]);
-
   return (
-    <section className="relative z-20 py-20 lg:py-32 w-full overflow-x-clip bg-[#FAFAFA] text-[#18181B]">
+    <section className="relative z-20 py-16 sm:py-20 lg:py-32 w-full overflow-x-clip bg-[#FAFAFA] text-[#18181B]">
       <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
-        
         {/* ========================================================
             EDITORIAL SECTION HEADER
             ======================================================== */}
-        <div className="mb-12 lg:mb-16 text-center max-w-2xl mx-auto">
-          <span className="text-[11px] font-medium uppercase tracking-[0.24em] text-[#71717A] block mb-3">
+        <motion.div
+          initial={{ opacity: 0, y: 22 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={VIEWPORT_ONCE}
+          transition={{ duration: 0.6, ease: LUXURY_EASE }}
+          className="mb-14 sm:mb-16 lg:mb-20 text-center max-w-2xl mx-auto"
+        >
+          <span className="text-[11px] font-heading font-bold uppercase tracking-[0.24em] text-[#71717A] block mb-3">
             THE 3-STEP PRODUCTION PIPELINE
           </span>
-          <h2 className="font-heading font-black text-3xl sm:text-5xl lg:text-6xl tracking-tight text-[#18181B]">
+          <h2 className="font-heading font-black text-3xl sm:text-5xl lg:text-6xl tracking-tight text-[#18181B] leading-[1.15] sm:leading-[1.12]">
             How It{" "}
-            <span className="italic font-serif font-normal text-transparent bg-clip-text bg-gradient-to-r from-[#18181B] via-[#52525B] to-[#71717A]">
+            <span className="inline-block py-0.5 pr-2 italic font-semibold text-transparent bg-clip-text bg-gradient-to-r from-[#18181B] via-[#52525B] to-[#71717A]">
               Works.
             </span>
           </h2>
           <p className="text-[#52525B] font-sans text-sm sm:text-base mt-3 leading-relaxed">
-            From initial discovery to dual-signed contract in minutes. Engineered for zero schedule friction, transparent pricing, and enterprise-grade legal security.
+            From initial discovery to dual-signed contract in minutes. Engineered for zero schedule friction, transparent pricing, and clear legal execution.
           </p>
-        </div>
+        </motion.div>
 
         {/* ========================================================
-            HORIZONTAL TABBED DIRECTOR'S TIMELINE RAIL
-            Structurally distinct from the card bento above it
+            DESKTOP LAYOUT (>= md): 3-COLUMN EDITORIAL ARCHITECTURE
+            Connected by animated horizontal progress line
             ======================================================== */}
-        <div className="max-w-4xl mx-auto mb-10 sm:mb-12">
-          <div 
-            className="flex sm:grid sm:grid-cols-3 gap-2 sm:gap-3 p-1.5 rounded-2xl bg-[#F4F4F5] border border-[#E4E4E7] overflow-x-auto no-scrollbar overscroll-x-contain"
-            style={{ WebkitOverflowScrolling: "touch" }}
-          >
-            {STEPS.map((step, idx) => {
-              const isActive = activeStep === idx;
-              return (
-                <button
-                  key={step.id}
-                  type="button"
-                  onClick={() => setActiveStep(idx)}
-                  className={`relative py-3 sm:py-3.5 px-3.5 sm:px-4 rounded-xl text-left transition-all duration-300 cursor-pointer min-w-[200px] sm:min-w-0 shrink-0 min-h-[48px] ${
-                    isActive
-                      ? "bg-[#18181B] text-white shadow-[0_8px_20px_rgba(24,24,27,0.18)]"
-                      : "text-[#71717A] hover:text-[#18181B] hover:bg-white/70"
-                  }`}
-                >
-                  <div className="flex items-center justify-between mb-1">
-                    <span
-                      className={`text-[10px] font-mono font-bold uppercase tracking-wider ${
-                        isActive ? "text-white/60" : "text-[#71717A]"
-                      }`}
-                    >
-                      Phase {step.number}
-                    </span>
-                    {isActive && (
-                      <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
-                    )}
-                  </div>
-                  <p
-                    className={`font-heading text-xs sm:text-sm font-bold tracking-tight truncate ${
-                      isActive ? "text-white" : "text-[#18181B]"
-                    }`}
-                  >
-                    {step.title}
-                  </p>
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Animated Connecting Progress Track */}
-          <div className="relative w-full h-1 bg-[#E4E4E7] rounded-full mt-3 overflow-hidden">
+        <div className="hidden md:block relative">
+          {/* Animated Connecting Horizontal Progress Rail */}
+          <div className="absolute top-[3.75rem] left-[16.6%] right-[16.6%] h-[2px] bg-[#E4E4E7] -z-0 pointer-events-none overflow-hidden rounded-full">
             <motion.div
-              className="absolute top-0 bottom-0 left-0 bg-[#18181B] rounded-full"
-              animate={{
-                width: `${((activeStep + 1) / STEPS.length) * 100}%`,
-              }}
-              transition={{ type: "spring", stiffness: 260, damping: 28 }}
+              initial={{ scaleX: 0 }}
+              whileInView={{ scaleX: 1 }}
+              viewport={VIEWPORT_ONCE}
+              transition={{ duration: 1.05, ease: LUXURY_EASE, delay: 0.18 }}
+              style={{ transformOrigin: "left" }}
+              className="w-full h-full bg-[#18181B]"
             />
           </div>
+
+          <div className="grid grid-cols-3 gap-7 lg:gap-8 items-stretch relative z-10">
+            {WORKFLOW_STEPS.map((step, idx) => (
+              <motion.div
+                key={step.number}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={VIEWPORT_ONCE}
+                transition={{
+                  duration: 0.58,
+                  delay: idx * 0.14,
+                  ease: LUXURY_EASE,
+                }}
+                className="group relative rounded-3xl bg-white border border-[#E4E4E7] p-8 lg:p-9 shadow-[0_10px_35px_rgba(0,0,0,0.03)] hover:shadow-[0_28px_56px_rgba(24,24,27,0.09)] hover:border-[#18181B]/40 hover:-translate-y-1.5 transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] flex flex-col justify-between"
+              >
+                <div>
+                  {/* Top Row: Icon Circle + Oversized Numeral */}
+                  <div className="flex items-center justify-between mb-8 pb-5 border-b border-[#E4E4E7]/70">
+                    <div className="w-13 h-13 rounded-2xl bg-[#F4F4F5] border border-[#E4E4E7] text-[#18181B] flex items-center justify-center group-hover:bg-[#18181B] group-hover:text-white group-hover:scale-105 transition-all duration-300 shadow-xs">
+                      <step.icon className="w-5 h-5" strokeWidth={1.75} />
+                    </div>
+                    <span className="font-heading font-black text-5xl lg:text-6xl text-[#18181B]/12 group-hover:text-[#18181B]/28 transition-colors duration-300 tracking-tighter select-none">
+                      {step.number}
+                    </span>
+                  </div>
+
+                  {/* Phase Kicker */}
+                  <span className="text-[10px] font-heading font-black uppercase tracking-[0.22em] text-[#71717A] block mb-2">
+                    Phase {step.number} {"//"} {step.phase}
+                  </span>
+
+                  {/* Title */}
+                  <h3 className="text-xl lg:text-2xl font-heading font-black text-[#18181B] tracking-tight mb-3">
+                    {step.title}
+                  </h3>
+
+                  {/* Description */}
+                  <p className="text-sm font-sans text-[#52525B] leading-relaxed mb-6">
+                    {step.description}
+                  </p>
+
+                  {/* Feature Bullets */}
+                  <div className="space-y-2.5 mb-8">
+                    {step.features.map((feat, fIdx) => (
+                      <div
+                        key={fIdx}
+                        className="flex items-center gap-2.5 text-xs font-sans text-[#27272A]"
+                      >
+                        <span className="w-5 h-5 rounded-md bg-[#F4F4F5] border border-[#E4E4E7] group-hover:border-[#18181B]/30 flex items-center justify-center shrink-0 transition-colors">
+                          <Check className="w-3 h-3 text-[#18181B]" strokeWidth={2.2} />
+                        </span>
+                        <span>{feat}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Bottom CTA Button */}
+                <div className="pt-6 border-t border-[#E4E4E7]">
+                  {step.ctaAction ? (
+                    <button
+                      type="button"
+                      onClick={step.ctaAction}
+                      className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-[#F4F4F5] hover:bg-[#18181B] text-[#18181B] hover:text-white text-xs font-heading font-bold uppercase tracking-wider transition-all duration-300 cursor-pointer shadow-xs active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#18181B]"
+                    >
+                      <span>{step.ctaText}</span>
+                      <ArrowRight
+                        className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform duration-300"
+                        strokeWidth={1.75}
+                      />
+                    </button>
+                  ) : (
+                    <Link
+                      href={step.ctaHref || "/roster"}
+                      className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-[#F4F4F5] hover:bg-[#18181B] text-[#18181B] hover:text-white text-xs font-heading font-bold uppercase tracking-wider transition-all duration-300 cursor-pointer shadow-xs active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#18181B]"
+                    >
+                      <span>{step.ctaText}</span>
+                      <ArrowRight
+                        className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform duration-300"
+                        strokeWidth={1.75}
+                      />
+                    </Link>
+                  )}
+                </div>
+              </motion.div>
+            ))}
+          </div>
         </div>
 
         {/* ========================================================
-            FULL-WIDTH CINEMA STAGE CONSOLE
-            Widescreen 2-column layout: Left Narrative + Right 3D Visual Preview
+            MOBILE LAYOUT (< md): CONNECTED ANIMATED VERTICAL TIMELINE
             ======================================================== */}
-        <div className="relative w-full rounded-3xl border border-[#E4E4E7] bg-white shadow-[0_25px_60px_rgba(24,24,27,0.06)] overflow-hidden">
-          
-          {/* Subtle Stage Ambient Header Bar */}
-          <div className="flex items-center justify-between px-6 sm:px-8 py-4 border-b border-[#E4E4E7] bg-[#FAFAFA]/80 backdrop-blur-sm">
-            <div className="flex items-center gap-2.5">
-              <span className="w-2 h-2 rounded-full bg-[#18181B]" />
-              <span className="text-[10px] sm:text-[11px] font-heading font-black tracking-[0.2em] uppercase text-[#18181B]">
-                Live Workflow Simulation
-              </span>
-            </div>
-            <div className="flex items-center gap-4 text-[10px] sm:text-[11px] font-mono text-[#71717A] uppercase tracking-wider">
-              <span>Step 0{activeStep + 1} of 03</span>
-              <span className="hidden sm:inline">•</span>
-              <span className="hidden sm:inline text-[#18181B] font-bold">100% Verified Flow</span>
-            </div>
+        <div className="md:hidden relative pl-6 sm:pl-8 space-y-6">
+          {/* Continuous Left Vertical Hairline Rail */}
+          <div className="absolute top-6 bottom-6 left-3 sm:left-4 w-[2px] bg-[#E4E4E7] -translate-x-1/2 overflow-hidden">
+            <motion.div
+              initial={{ scaleY: 0 }}
+              whileInView={{ scaleY: 1 }}
+              viewport={VIEWPORT_ONCE}
+              transition={{ duration: 0.9, ease: LUXURY_EASE }}
+              style={{ transformOrigin: "top" }}
+              className="w-full h-full bg-[#18181B]"
+            />
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 p-6 sm:p-10 lg:p-12 items-center">
-            
-            {/* ====================================================
-                LEFT COLUMN: STEP EDITORIAL NARRATIVE & SPECS (5 cols)
-                ==================================================== */}
-            <div className="lg:col-span-5 flex flex-col justify-center relative">
-              
-              {/* Giant Sculpted Step Numeral Watermark */}
-              <div className="absolute -top-10 -left-6 text-7xl sm:text-8xl lg:text-9xl font-heading font-black text-[#18181B]/[0.05] pointer-events-none select-none leading-none">
-                {currentStepData.number}
+          {WORKFLOW_STEPS.map((step, idx) => (
+            <motion.div
+              key={step.number}
+              initial={{ opacity: 0, y: 22 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={VIEWPORT_ONCE}
+              transition={{ duration: 0.5, delay: idx * 0.1, ease: LUXURY_EASE }}
+              className="relative group"
+            >
+              {/* Timeline Step Node Circle */}
+              <div className="absolute -left-6 sm:-left-8 top-6 -translate-x-1/2 w-6 h-6 rounded-full bg-white border-2 border-[#18181B] flex items-center justify-center text-[10px] font-mono font-black text-[#18181B] shadow-xs z-10">
+                {idx + 1}
               </div>
 
-              <div className="relative z-10">
-                <span className="text-[10px] sm:text-[11px] font-heading font-black uppercase tracking-[0.22em] text-[#71717A] block mb-2">
-                  {currentStepData.phase}
-                </span>
-
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={currentStepData.id}
-                    initial={{ opacity: 0, y: 12 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -12 }}
-                    transition={{ duration: 0.25, ease: "easeInOut" }}
-                  >
-                    <h3 className="text-2xl sm:text-3xl lg:text-4xl font-heading font-black tracking-tight text-[#18181B] mb-4 leading-tight">
-                      {currentStepData.title}
-                    </h3>
-
-                    <p className="text-sm sm:text-base font-sans text-[#52525B] leading-relaxed mb-6">
-                      {currentStepData.description}
-                    </p>
-
-                    {/* Step Capabilities */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-8">
-                      {currentStepData.capabilities.map((cap, cIdx) => (
-                        <div
-                          key={cIdx}
-                          className="flex items-center gap-2 px-3 py-2 rounded-xl bg-[#F4F4F5] border border-[#E4E4E7] text-[11px] font-sans font-medium text-[#18181B]"
-                        >
-                          <Check className="w-3.5 h-3.5 text-[#18181B] shrink-0" strokeWidth={2} />
-                          <span className="truncate">{cap}</span>
-                        </div>
-                      ))}
+              {/* Step Card */}
+              <div className="rounded-3xl bg-white border border-[#E4E4E7] p-6 shadow-[0_6px_24px_rgba(0,0,0,0.03)]">
+                <div className="flex items-center justify-between mb-4 pb-4 border-b border-[#E4E4E7]/70">
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-xl bg-[#F4F4F5] border border-[#E4E4E7] text-[#18181B] flex items-center justify-center shrink-0">
+                      <step.icon className="w-4 h-4" strokeWidth={1.75} />
                     </div>
-
-                    {/* Action Link / Button */}
                     <div>
-                      {currentStepData.ctaAction ? (
-                        <button
-                          type="button"
-                          onClick={currentStepData.ctaAction}
-                          className="group inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-[#18181B] text-white font-heading text-xs font-bold uppercase tracking-wider hover:bg-[#27272A] transition-all shadow-md active:scale-95 cursor-pointer"
-                        >
-                          <Bot className="w-4 h-4 text-white" />
-                          <span>{currentStepData.ctaLabel}</span>
-                          <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-                        </button>
-                      ) : (
-                        <Link
-                          href={currentStepData.ctaHref || "/roster"}
-                          className="group inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-[#18181B] text-white font-heading text-xs font-bold uppercase tracking-wider hover:bg-[#27272A] transition-all shadow-md active:scale-95 cursor-pointer"
-                        >
-                          <span>{currentStepData.ctaLabel}</span>
-                          <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-                        </Link>
-                      )}
+                      <span className="text-[9px] font-heading font-black uppercase tracking-[0.2em] text-[#71717A] block">
+                        Phase {step.number} // {step.phase}
+                      </span>
+                      <h3 className="text-base sm:text-lg font-heading font-black text-[#18181B] tracking-tight">
+                        {step.title}
+                      </h3>
                     </div>
-                  </motion.div>
-                </AnimatePresence>
-              </div>
-            </div>
-
-            {/* ====================================================
-                RIGHT COLUMN: 3D TACTILE WORKFLOW PREVIEW STAGE (7 cols)
-                Guaranteed 100% visible on Step 1, Step 2, AND Step 3!
-                ==================================================== */}
-            <div className="lg:col-span-7 w-full flex items-center justify-center">
-              <div
-                ref={deckRef}
-                onMouseMove={handleDeckMouseMove}
-                onMouseLeave={handleDeckMouseLeave}
-                className="relative w-full max-w-[460px] sm:max-w-[500px] h-[340px] sm:h-[420px] rounded-2xl bg-[#09090B] border border-[#27272A] p-4 sm:p-6 shadow-2xl flex items-center justify-center select-none [perspective:1400px]"
-              >
-                {/* Architectural Grid Texture Inside Deck */}
-                <div className="absolute inset-0 pointer-events-none opacity-20">
-                  <div className="w-full h-full border border-white/5 rounded-2xl" />
+                  </div>
+                  <span className="font-heading font-black text-2xl text-[#18181B]/15">
+                    {step.number}
+                  </span>
                 </div>
 
-                <motion.div
-                  style={{
-                    rotateX,
-                    rotateY,
-                    transformStyle: "preserve-3d",
-                  }}
-                  className="relative w-full h-full flex items-center justify-center will-change-transform"
-                >
-                  <AnimatePresence mode="wait">
-                    
-                    {/* ==================================================
-                        DECK 01: DISCOVER OR ASK AI CONCIERGE
-                        ================================================== */}
-                    {activeStep === 0 && (
-                      <motion.div
-                        key="deck-01"
-                        initial={{ opacity: 0, scale: 0.94, z: -30 }}
-                        animate={{ opacity: 1, scale: 1, z: 0 }}
-                        exit={{ opacity: 0, scale: 0.94, z: -30 }}
-                        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                        style={{ transformStyle: "preserve-3d" }}
-                        className="absolute inset-0 w-full h-full flex flex-col justify-between"
-                      >
-                        {/* Top Deck Info Header */}
-                        <div
-                          style={{ transform: "translateZ(15px)" }}
-                          className="flex items-center justify-between pb-3 border-b border-[#27272A] text-white"
-                        >
-                          <div className="flex items-center gap-2">
-                            <Bot className="w-4 h-4 text-white" />
-                            <span className="text-[11px] font-heading font-black uppercase tracking-wider">
-                              Smart AI Concierge
-                            </span>
-                          </div>
-                          <span className="text-[9px] font-mono font-bold text-[#A1A1AA] uppercase bg-white/10 px-2 py-0.5 rounded">
-                            Match &lt; 30s
-                          </span>
-                        </div>
+                <p className="text-xs font-sans text-[#52525B] leading-relaxed mb-4">
+                  {step.description}
+                </p>
 
-                        {/* Middle Simulated User Prompt Bubble */}
-                        <div
-                          style={{
-                            transform: "translateZ(40px)",
-                            transformStyle: "preserve-3d",
-                          }}
-                          className="p-3.5 rounded-xl bg-white/10 border border-white/15 backdrop-blur-md text-white shadow-lg space-y-1.5"
-                        >
-                          <div className="text-[9px] font-mono text-[#A1A1AA] uppercase tracking-wider flex items-center gap-1.5">
-                            <span className="w-1.5 h-1.5 rounded-full bg-white" />
-                            Client Prompt
-                          </div>
-                          <p className="text-xs sm:text-sm font-sans font-medium leading-snug text-white">
-                            &ldquo;Need a bilingual luxury host for BGC Tech Gala on May 15&rdquo;
-                          </p>
-                        </div>
+                <div className="space-y-2 mb-5">
+                  {step.features.map((feat, fIdx) => (
+                    <div key={fIdx} className="flex items-center gap-2 text-[11px] font-sans text-[#27272A]">
+                      <span className="w-4 h-4 rounded-md bg-[#F4F4F5] border border-[#E4E4E7] flex items-center justify-center shrink-0">
+                        <Check className="w-2.5 h-2.5 text-[#18181B]" strokeWidth={2.4} />
+                      </span>
+                      <span>{feat}</span>
+                    </div>
+                  ))}
+                </div>
 
-                        {/* Bottom Verified Match Card */}
-                        <div
-                          style={{
-                            transform: "translateZ(65px)",
-                            transformStyle: "preserve-3d",
-                          }}
-                          className="p-3.5 rounded-xl bg-white text-[#18181B] shadow-[0_16px_36px_rgba(0,0,0,0.4)] flex items-center gap-3.5 border border-white"
-                        >
-                          <div className="relative w-12 h-12 rounded-lg overflow-hidden shrink-0 border border-[#E4E4E7] bg-[#F4F4F5]">
-                            <Image
-                              src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80"
-                              alt="Dante Alva"
-                              fill
-                              sizes="48px"
-                              className="object-cover"
-                            />
-                          </div>
-                          <div className="flex-1 min-w-0">
-                            <div className="flex items-center justify-between mb-0.5">
-                              <span className="text-xs sm:text-sm font-heading font-black text-[#18181B] truncate">
-                                Dante Alva
-                              </span>
-                              <div className="flex items-center gap-1 text-[10px] font-bold text-[#18181B]">
-                                <Star className="w-3 h-3 text-[#EAB308] fill-[#EAB308]" />
-                                <span>5.0</span>
-                              </div>
-                            </div>
-                            <p className="text-[10px] font-sans text-[#71717A] truncate mb-1">
-                              Runway & Keynote Host • Available May 15
-                            </p>
-                            <span className="text-[10px] font-mono font-bold text-[#18181B] bg-[#F4F4F5] px-2 py-0.5 rounded">
-                              ₱18,000 – ₱29,000 Negotiable
-                            </span>
-                          </div>
-                        </div>
-
-                        {/* Fast Pass Status Footer */}
-                        <div
-                          style={{ transform: "translateZ(25px)" }}
-                          className="pt-2 flex items-center justify-between text-[10px] font-mono text-[#A1A1AA]"
-                        >
-                          <span>Conflict-Free Calendar Verified</span>
-                          <span className="text-white font-bold">1-Click Fast Pass</span>
-                        </div>
-                      </motion.div>
-                    )}
-
-                    {/* ==================================================
-                        DECK 02: TALENT ACCEPTS & DIRECT CHAT OPENS
-                        ================================================== */}
-                    {activeStep === 1 && (
-                      <motion.div
-                        key="deck-02"
-                        initial={{ opacity: 0, scale: 0.94, z: -30 }}
-                        animate={{ opacity: 1, scale: 1, z: 0 }}
-                        exit={{ opacity: 0, scale: 0.94, z: -30 }}
-                        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                        style={{ transformStyle: "preserve-3d" }}
-                        className="absolute inset-0 w-full h-full flex flex-col justify-between"
-                      >
-                        {/* Top Deck Info Header */}
-                        <div
-                          style={{ transform: "translateZ(15px)" }}
-                          className="flex items-center justify-between pb-3 border-b border-[#27272A] text-white"
-                        >
-                          <div className="flex items-center gap-2">
-                            <MessageSquare className="w-4 h-4 text-white" />
-                            <span className="text-[11px] font-heading font-black uppercase tracking-wider">
-                              Dedicated Production Chat
-                            </span>
-                          </div>
-                          <span className="text-[9px] font-mono font-bold text-white bg-white/10 px-2 py-0.5 rounded">
-                            Talent Confirmed
-                          </span>
-                        </div>
-
-                        {/* Acceptance Notification Plaque */}
-                        <div
-                          style={{
-                            transform: "translateZ(40px)",
-                            transformStyle: "preserve-3d",
-                          }}
-                          className="p-3.5 rounded-xl bg-white/10 border border-white/15 backdrop-blur-md text-white shadow-lg flex items-center justify-between"
-                        >
-                          <div className="flex items-center gap-3">
-                            <div className="w-8 h-8 rounded-lg bg-white text-[#18181B] flex items-center justify-center shrink-0">
-                              <UserCheck className="w-4 h-4" />
-                            </div>
-                            <div>
-                              <p className="text-xs font-heading font-black text-white">
-                                Reservation Accepted
-                              </p>
-                              <p className="text-[10px] font-sans text-[#A1A1AA]">
-                                Dante Alva accepted your May 15 booking
-                              </p>
-                            </div>
-                          </div>
-                          <span className="text-[9px] font-mono text-[#A1A1AA]">1h 42m Response</span>
-                        </div>
-
-                        {/* Real-time Message Bubble */}
-                        <div
-                          style={{
-                            transform: "translateZ(65px)",
-                            transformStyle: "preserve-3d",
-                          }}
-                          className="p-3.5 rounded-xl bg-white text-[#18181B] shadow-[0_16px_36px_rgba(0,0,0,0.4)] border border-white space-y-2"
-                        >
-                          <div className="flex items-center justify-between text-[9px] font-mono text-[#71717A]">
-                            <span className="font-bold text-[#18181B]">Dante Alva • 14:15 PST</span>
-                            <span>Direct Channel</span>
-                          </div>
-                          <p className="text-xs font-sans text-[#18181B] font-medium leading-snug">
-                            &ldquo;Confirmed for Grand Ballroom! I will arrive for soundcheck at 4:30 PM. Call sheet noted.&rdquo;
-                          </p>
-                        </div>
-
-                        {/* Call Sheet Sync Footer */}
-                        <div
-                          style={{ transform: "translateZ(25px)" }}
-                          className="pt-2 flex items-center justify-between text-[10px] font-mono text-[#A1A1AA]"
-                        >
-                          <span className="flex items-center gap-1.5">
-                            <Clock className="w-3.5 h-3.5 text-white" />
-                            Call Sheet Synced: 4:30 PM Prep
-                          </span>
-                          <span className="text-white font-bold">Scope & Final Rate Set</span>
-                        </div>
-                      </motion.div>
-                    )}
-
-                    {/* ==================================================
-                        DECK 03: DUAL-SIGNED ELECTRONIC MOA
-                        GUARANTEED 100% VISIBLE & ALIGNED
-                        ================================================== */}
-                    {activeStep === 2 && (
-                      <motion.div
-                        key="deck-03"
-                        initial={{ opacity: 0, scale: 0.94, z: -30 }}
-                        animate={{ opacity: 1, scale: 1, z: 0 }}
-                        exit={{ opacity: 0, scale: 0.94, z: -30 }}
-                        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                        style={{ transformStyle: "preserve-3d" }}
-                        className="absolute inset-0 w-full h-full flex flex-col justify-between"
-                      >
-                        {/* Top Deck Info Header */}
-                        <div
-                          style={{ transform: "translateZ(15px)" }}
-                          className="flex items-center justify-between pb-3 border-b border-[#27272A] text-white"
-                        >
-                          <div className="flex items-center gap-2">
-                            <FileSignature className="w-4 h-4 text-white" />
-                            <span className="text-[11px] font-heading font-black uppercase tracking-wider">
-                              Electronic MOA Agreement
-                            </span>
-                          </div>
-                          <span className="text-[9px] font-mono font-bold text-white bg-white/10 px-2 py-0.5 rounded">
-                            Dual Signed
-                          </span>
-                        </div>
-
-                        {/* Contract Agreement Specs */}
-                        <div
-                          style={{
-                            transform: "translateZ(40px)",
-                            transformStyle: "preserve-3d",
-                          }}
-                          className="p-3.5 rounded-xl bg-white/10 border border-white/15 backdrop-blur-md text-white shadow-lg space-y-2"
-                        >
-                          <div className="flex items-center justify-between text-[9px] font-mono text-[#A1A1AA]">
-                            <span>REF #MOA-2026-0842</span>
-                            <span className="text-white font-bold">AUDIT VERIFIED</span>
-                          </div>
-                          <div className="flex items-center justify-between">
-                            <span className="text-xs sm:text-sm font-heading font-bold text-white">
-                              Event Host Engagement
-                            </span>
-                            <span className="text-xs font-mono font-bold text-white">
-                              ₱25,000.00 Fixed
-                            </span>
-                          </div>
-                        </div>
-
-                        {/* Dual Signature Block */}
-                        <div
-                          style={{
-                            transform: "translateZ(65px)",
-                            transformStyle: "preserve-3d",
-                          }}
-                          className="p-3.5 rounded-xl bg-white text-[#18181B] shadow-[0_16px_36px_rgba(0,0,0,0.4)] border border-white flex items-center justify-between"
-                        >
-                          {/* Talent Signature Column */}
-                          <div className="space-y-0.5">
-                            <div className="flex items-center gap-1.5 text-xs font-heading font-black text-[#18181B]">
-                              <CheckCircle2 className="w-3.5 h-3.5 text-[#18181B]" />
-                              <span>Talent Signed</span>
-                            </div>
-                            <span className="text-[9px] font-mono text-[#71717A] block">
-                              May 10 • 14:22 PST
-                            </span>
-                          </div>
-
-                          <div className="w-px h-8 bg-[#E4E4E7]" />
-
-                          {/* Client Signature Column */}
-                          <div className="space-y-0.5 text-right">
-                            <div className="flex items-center justify-end gap-1.5 text-xs font-heading font-black text-[#18181B]">
-                              <span>Client Signed</span>
-                              <CheckCircle2 className="w-3.5 h-3.5 text-[#18181B]" />
-                            </div>
-                            <span className="text-[9px] font-mono text-[#71717A] block">
-                              May 10 • 15:04 PST
-                            </span>
-                          </div>
-                        </div>
-
-                        {/* Escrow & Audit Protection Footer */}
-                        <div
-                          style={{ transform: "translateZ(25px)" }}
-                          className="pt-2 flex items-center justify-between text-[10px] font-mono text-[#A1A1AA]"
-                        >
-                          <span className="flex items-center gap-1.5">
-                            <ShieldCheck className="w-3.5 h-3.5 text-white" />
-                            100% Escrow Protected
-                          </span>
-                          <span className="text-white font-bold">Legally Executed</span>
-                        </div>
-                      </motion.div>
-                    )}
-
-                  </AnimatePresence>
-                </motion.div>
-              </div>
-            </div>
-
-          </div>
-
-          {/* Console Step Navigation Strip */}
-          <div className="flex items-center justify-between px-6 sm:px-8 py-3.5 border-t border-[#E4E4E7] bg-[#FAFAFA]">
-            <div className="flex items-center gap-2">
-              <span className="text-[10px] font-mono uppercase tracking-wider text-[#71717A]">
-                Navigation:
-              </span>
-              <div className="flex items-center gap-1.5">
-                {STEPS.map((_, i) => (
+                {step.ctaAction ? (
                   <button
-                    key={i}
                     type="button"
-                    onClick={() => setActiveStep(i)}
-                    className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
-                      activeStep === i ? "w-6 bg-[#18181B]" : "w-2 bg-[#E4E4E7] hover:bg-[#71717A]"
-                    }`}
-                    aria-label={`Jump to step ${i + 1}`}
-                  />
-                ))}
+                    onClick={step.ctaAction}
+                    className="w-full min-h-[48px] py-3 px-4 rounded-xl bg-[#18181B] text-white font-heading text-xs font-bold uppercase tracking-wider hover:bg-[#27272A] transition-all flex items-center justify-center gap-2 cursor-pointer shadow-sm active:scale-[0.98]"
+                  >
+                    <span>{step.ctaText}</span>
+                    <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.75} />
+                  </button>
+                ) : (
+                  <Link
+                    href={step.ctaHref || "/roster"}
+                    className="w-full min-h-[48px] py-3 px-4 rounded-xl bg-[#18181B] text-white font-heading text-xs font-bold uppercase tracking-wider hover:bg-[#27272A] transition-all flex items-center justify-center gap-2 cursor-pointer shadow-sm active:scale-[0.98]"
+                  >
+                    <span>{step.ctaText}</span>
+                    <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.75} />
+                  </Link>
+                )}
               </div>
-            </div>
-
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => setActiveStep((prev) => (prev - 1 + STEPS.length) % STEPS.length)}
-                className="p-2 rounded-full border border-[#E4E4E7] bg-white hover:bg-[#F4F4F5] text-[#18181B] transition-colors cursor-pointer"
-                aria-label="Previous step"
-              >
-                <ArrowLeft className="w-3.5 h-3.5" />
-              </button>
-              <button
-                type="button"
-                onClick={() => setActiveStep((prev) => (prev + 1) % STEPS.length)}
-                className="p-2 rounded-full border border-[#E4E4E7] bg-white hover:bg-[#F4F4F5] text-[#18181B] transition-colors cursor-pointer"
-                aria-label="Next step"
-              >
-                <ArrowRight className="w-3.5 h-3.5" />
-              </button>
-            </div>
-          </div>
-
+            </motion.div>
+          ))}
         </div>
-
       </div>
     </section>
   );

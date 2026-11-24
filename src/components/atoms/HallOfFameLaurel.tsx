@@ -3,6 +3,7 @@
 
 import React from "react";
 import { motion } from "framer-motion";
+import { LUXURY_EASE, VIEWPORT_ONCE } from "@/lib/motion-config";
 
 interface GoldLaurelBranchProps {
   side?: "left" | "right";
@@ -11,27 +12,38 @@ interface GoldLaurelBranchProps {
 
 /**
  * Single Symmetrical Gold Laurel Branch
- * Designed to cleanly flank prestigious award headings (e.g. Hall of Fame)
- * Zero box/pill container, pure vector elegance with metallic gold gradients.
+ * Designed to cleanly flank the Hall of Fame heading.
+ * Zero box/pill container — pure vector elegance with metallic gold gradients.
  */
 export function GoldLaurelBranch({
   side = "left",
-  className = "h-8 sm:h-14 md:h-16 lg:h-20 w-auto",
+  className = "h-9 sm:h-14 md:h-16 lg:h-20 w-auto",
 }: GoldLaurelBranchProps) {
   const isRight = side === "right";
 
   return (
-    <svg
+    <motion.svg
       viewBox="0 0 70 115"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className={`overflow-visible select-none drop-shadow-[0_2px_16px_rgba(234,179,8,0.35)] shrink-0 transition-transform ${
+      initial={{
+        opacity: 0,
+        scale: 0.84,
+        rotate: isRight ? 10 : -10,
+      }}
+      whileInView={{
+        opacity: 1,
+        scale: 1,
+        rotate: 0,
+      }}
+      viewport={VIEWPORT_ONCE}
+      transition={{ duration: 0.75, delay: 0.12, ease: LUXURY_EASE }}
+      className={`overflow-visible select-none drop-shadow-[0_2px_16px_rgba(234,179,8,0.35)] shrink-0 ${
         isRight ? "-scale-x-100" : ""
       } ${className}`}
       aria-hidden="true"
     >
       <defs>
-        {/* Refined Metallic Gold Multi-Stop Gradient */}
         <linearGradient
           id={`hofLaurelGoldGrad-${side}`}
           x1="0%"
@@ -56,7 +68,7 @@ export function GoldLaurelBranch({
           strokeLinecap="round"
         />
 
-        {/* Leaf Pair 1 (Bottom Anchor) */}
+        {/* Leaf Pair 1 */}
         <path
           d="M 92 112 C 80 110 70 102 70 94 C 79 94 89 102 92 112 Z"
           fill={`url(#hofLaurelGoldGrad-${side})`}
@@ -66,7 +78,7 @@ export function GoldLaurelBranch({
           fill={`url(#hofLaurelGoldGrad-${side})`}
         />
 
-        {/* Leaf Pair 2 (Lower Arc) */}
+        {/* Leaf Pair 2 */}
         <path
           d="M 66 94 C 54 89 44 78 44 69 C 53 70 63 81 66 94 Z"
           fill={`url(#hofLaurelGoldGrad-${side})`}
@@ -76,7 +88,7 @@ export function GoldLaurelBranch({
           fill={`url(#hofLaurelGoldGrad-${side})`}
         />
 
-        {/* Leaf Pair 3 (Mid Swell) */}
+        {/* Leaf Pair 3 */}
         <path
           d="M 46 61 C 36 52 32 40 36 31 C 45 36 50 48 49 60 Z"
           fill={`url(#hofLaurelGoldGrad-${side})`}
@@ -86,7 +98,7 @@ export function GoldLaurelBranch({
           fill={`url(#hofLaurelGoldGrad-${side})`}
         />
 
-        {/* Leaf Pair 4 (Upper Crest Curve) */}
+        {/* Leaf Pair 4 */}
         <path
           d="M 64 30 C 64 17 75 8 85 6 C 85 18 76 26 64 30 Z"
           fill={`url(#hofLaurelGoldGrad-${side})`}
@@ -102,11 +114,8 @@ export function GoldLaurelBranch({
           fill={`url(#hofLaurelGoldGrad-${side})`}
         />
       </g>
-    </svg>
+    </motion.svg>
   );
 }
 
-/**
- * Backward compatibility alias
- */
 export const HallOfFameLaurel = GoldLaurelBranch;

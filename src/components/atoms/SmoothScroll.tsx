@@ -1,8 +1,9 @@
+// src/components/atoms/SmoothScroll.tsx
 "use client";
 
 import { useEffect, useRef } from "react";
 import Lenis from "lenis";
-import { frame, cancelFrame } from "framer-motion";
+import { frame, cancelFrame, MotionConfig } from "framer-motion";
 
 export function SmoothScroll({ children }: { children?: React.ReactNode }) {
   const lenisRef = useRef<Lenis | null>(null);
@@ -10,7 +11,6 @@ export function SmoothScroll({ children }: { children?: React.ReactNode }) {
   useEffect(() => {
     if (typeof window === "undefined") return;
 
-    // Detect if user prefers reduced motion
     const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
@@ -18,95 +18,70 @@ export function SmoothScroll({ children }: { children?: React.ReactNode }) {
     if (prefersReducedMotion) return;
 
     const lenis = new Lenis({
-      duration: 1.15,
+      duration: 1.1,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       orientation: "vertical",
       gestureOrientation: "vertical",
       smoothWheel: true,
-      touchMultiplier: 1.75,
+      wheelMultiplier: 0.95,
+      touchMultiplier: 1.6,
       autoResize: true,
-      // CRITICAL: Never hijack scroll inside modals, FloatingChat, or dialogs
+      // CRITICAL: Never hijack scroll inside modals, dialogs, or FloatingChat
       prevent: (node) => {
         return (
           node.hasAttribute("data-lenis-prevent") ||
           node.closest("[data-lenis-prevent]") !== null ||
           node.closest('[role="dialog"]') !== null ||
-          node.closest(".fixed") !== null ||
-          node.closest("#floating-chat-container") !== null
+          node.closest("#floating-chat-container") !== null ||
+          node.closest(".custom-scrollbar") !== null
         );
       },
     });
 
     lenisRef.current = lenis;
-    (window as any).lenis = lenis;
+    (window as unknown as { lenis?: Lenis | null }).lenis = lenis;
 
-    // Ensure page reload starts cleanly at the top of the viewport
+    // Ensure fresh page loads open cleanly at top of viewport
     if ("scrollRestoration" in window.history) {
       window.history.scrollRestoration = "manual";
     }
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
     lenis.scrollTo(0, { immediate: true });
 
-    // Debounced and immediate resize dispatcher
-    let resizeTimer: NodeJS.Timeout | null = null;
+    let resizeTimer: ReturnType<typeof setTimeout> | null = null;
     const triggerResize = () => {
       if (resizeTimer) clearTimeout(resizeTimer);
       resizeTimer = setTimeout(() => {
-        if (lenisRef.current) {
-          lenisRef.current.resize();
-        }
-      }, 80);
+        lenisRef.current?.resize();
+      }, 100);
     };
 
-    // 1. Initial forced resize on RAF
     requestAnimationFrame(() => {
       lenis.resize();
     });
 
-    // 2. Hydration & Async Data Fallback Timers
-    // Catches Supabase data fetches (Showcase, Lookbook, Hall of Fame) and image loads
-    const hydrationTimers = [150, 400, 800, 1500, 2500, 4000].map((delay) =>
+    // Catch async hydration & image layout expansion cleanly without subtree MutationObserver thrashing
+    const hydrationTimers = [200, 600, 1500, 3000].map((delay) =>
       setTimeout(() => {
-        if (lenisRef.current) {
-          lenisRef.current.resize();
-        }
+        lenisRef.current?.resize();
       }, delay)
     );
 
-    // 3. Attach ResizeObserver directly to document.body & document.documentElement
     let resizeObserver: ResizeObserver | null = null;
-    if (typeof ResizeObserver !== "undefined") {
-      resizeObserver = new ResizeObserver(() => {
-        triggerResize();
-      });
-      if (document.body) resizeObserver.observe(document.body);
-      if (document.documentElement) resizeObserver.observe(document.documentElement);
+    if (typeof ResizeObserver !== "undefined" && document.body) {
+      resizeObserver = new ResizeObserver(triggerResize);
+      resizeObserver.observe(document.body);
     }
 
-    // 4. Attach MutationObserver to document.body to detect async component insertions
-    let mutationObserver: MutationObserver | null = null;
-    if (typeof MutationObserver !== "undefined" && document.body) {
-      mutationObserver = new MutationObserver(() => {
-        triggerResize();
-      });
-      mutationObserver.observe(document.body, {
-        childList: true,
-        subtree: true,
-      });
-    }
-
-    // 5. Global Window and custom events
     const handleLenisResizeEvent = () => {
-      if (lenisRef.current) {
-        lenisRef.current.resize();
-      }
+      lenisRef.current?.resize();
     };
 
-    window.addEventListener("resize", triggerResize);
+    window.addEventListener("resize", triggerResize, { passive: true });
     window.addEventListener("load", triggerResize);
     window.addEventListener("lenis-resize", handleLenisResizeEvent);
 
-    // Synchronize Lenis with Framer Motion frame loop
+    // Synchronize Lenis directly with Framer Motion's unified RAF scheduler
     function update(data: { timestamp: number }) {
       lenis.raf(data.timestamp);
     }
@@ -116,16 +91,16 @@ export function SmoothScroll({ children }: { children?: React.ReactNode }) {
     return () => {
       if (resizeTimer) clearTimeout(resizeTimer);
       hydrationTimers.forEach(clearTimeout);
-      if (resizeObserver) resizeObserver.disconnect();
-      if (mutationObserver) mutationObserver.disconnect();
+      resizeObserver?.disconnect();
       window.removeEventListener("resize", triggerResize);
       window.removeEventListener("load", triggerResize);
       window.removeEventListener("lenis-resize", handleLenisResizeEvent);
       cancelFrame(update);
       lenis.destroy();
-      (window as any).lenis = null;
+      lenisRef.current = null;
+      (window as unknown as { lenis?: Lenis | null }).lenis = null;
     };
   }, []);
 
-  return <>{children}</>;
+  return <MotionConfig reducedMotion="user">{children}</MotionConfig>;
 }
