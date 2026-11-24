@@ -581,11 +581,6 @@ export default function MasterCalendarPage() {
         icon={<CalendarIcon className="w-5 h-5" />}
         title="Master Calendar"
         breadcrumb="Operations"
-        badge={
-          <span className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#71717A] tabular-nums">
-            {dbEvents.length} Events
-          </span>
-        }
         gradientFrom="from-charcoal"
         gradientTo="to-charcoal"
         shadowColor="shadow-violet-500/20"

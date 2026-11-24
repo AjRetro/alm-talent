@@ -175,13 +175,12 @@ export default function AdminDashboardPage() {
         </div>
         
         <div className="relative z-10 flex flex-col h-full">
-          <div className="flex items-center justify-between mb-2 shrink-0">
+          <div className="flex items-center justify-between mb-6 shrink-0">
             <h2 className="text-xl sm:text-2xl font-black tracking-tight leading-none text-[#FAFAFA]">{triageTitle}</h2>
             <span className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#A1A1AA] tabular-nums">
               {filteredTasks.filter(t => t.urgent).length} Critical
             </span>
           </div>
-          <p className="text-xs font-medium text-[#A1A1AA] mb-6 max-w-sm shrink-0">High-priority bottlenecks requiring immediate attention.</p>
           
           <div className="space-y-3 flex-1 overflow-y-auto custom-scrollbar dark:dark-scrollbar pr-2">
             {filteredTasks.length > 0 ? (
@@ -193,8 +192,7 @@ export default function AdminDashboardPage() {
             ) : (
               <div className="h-full flex flex-col items-center justify-center text-center opacity-50 py-10">
                 <CheckCircle2 className="w-10 h-10 text-white mb-3 opacity-50" />
-                <p className="text-sm font-black text-white">All Clear</p>
-                <p className="text-[10px] font-medium text-white mt-1 uppercase tracking-widest">No pending triage items</p>
+                <p className="text-sm font-black text-white">No pending items.</p>
               </div>
             )}
           </div>
@@ -258,7 +256,7 @@ export default function AdminDashboardPage() {
           ) : (
              <div className="h-full flex flex-col items-center justify-center text-center opacity-40 pb-10">
                 <Activity className="w-8 h-8 text-[#18181B] dark:text-[#FAFAFA] mb-2 opacity-50" />
-                <p className="text-sm font-black text-[#18181B] dark:text-[#FAFAFA]">No Recent Activity</p>
+                <p className="text-sm font-black text-[#18181B] dark:text-[#FAFAFA]">No recent activity.</p>
               </div>
           )}
         </div>

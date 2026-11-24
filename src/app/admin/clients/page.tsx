@@ -341,11 +341,6 @@ export default function AdminClientsPage() {
         icon={<Briefcase className="w-5 h-5" />}
         title="Client Roster"
         breadcrumb="Client Partnerships"
-        badge={
-          <span className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#71717A] tabular-nums">
-            {dbClients.length} Accounts
-          </span>
-        }
         gradientFrom="from-[#18181B]"
         gradientTo="to-[#27272A]"
         shadowColor="shadow-black/5"
@@ -465,11 +460,11 @@ export default function AdminClientsPage() {
           <table className="w-full text-left border-collapse min-w-[800px]">
             <thead className="bg-[#F4F4F5] dark:bg-[#27272A] border-b border-[#E4E4E7] dark:border-[#3F3F46] sticky top-0 z-10">
               <tr>
-                <th className="px-8 py-5 text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] whitespace-nowrap w-2/5">Organization Type</th>
-                <th className="px-6 py-5 text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] whitespace-nowrap w-1/5">Primary Contact</th>
-                <th className="px-6 py-5 text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] whitespace-nowrap w-1/5">Total Lifetime Spend</th>
-                <th className="px-6 py-5 text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] whitespace-nowrap w-1/5">Account Status</th>
-                <th className="px-8 py-5 text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] text-right whitespace-nowrap w-[140px]">Manage</th>
+                <th className="px-8 py-5 text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] whitespace-nowrap w-2/5">Organization</th>
+                <th className="px-6 py-5 text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] whitespace-nowrap w-1/5">Contact</th>
+                <th className="px-6 py-5 text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] whitespace-nowrap w-1/5">Lifetime Spend</th>
+                <th className="px-6 py-5 text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] whitespace-nowrap w-1/5">Status</th>
+                <th className="px-8 py-5 text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] text-right whitespace-nowrap w-[140px]">Action</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#E4E4E7] dark:divide-[#27272A]">
@@ -543,28 +538,28 @@ export default function AdminClientsPage() {
         
         {!isLoading && filteredClients.length === 0 && (
           <div className="p-12 text-center">
-            <div className="w-16 h-16 bg-[#F4F4F5] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] rounded-full flex items-center justify-center mx-auto mb-4">
-              {fetchError ? (
-                <AlertCircle className="w-6 h-6 text-[#18181B] dark:text-[#FAFAFA]" />
-              ) : (
-                <Building2 className="w-6 h-6 text-[#71717A] dark:text-[#A1A1AA]" />
-              )}
-            </div>
-            <p className="text-sm font-black text-[#18181B] dark:text-[#FAFAFA]">
-              {fetchError ? "Failed to Load Clients" : "No Clients Found"}
-            </p>
-            <p className="text-[10px] font-bold text-[#71717A] dark:text-[#A1A1AA] mt-1 uppercase tracking-widest">
-              {fetchError
-                ? "There was an error communicating with the database"
-                : "Adjust filters or provision a new account"}
-            </p>
-            {fetchError && (
-              <button
-                onClick={() => loadClientData()}
-                className="mt-4 px-5 py-2.5 rounded-xl bg-[#18181B] dark:bg-[#FAFAFA] text-white dark:text-[#18181B] text-xs font-black uppercase tracking-wider hover:scale-102 active:scale-98 transition-all cursor-pointer shadow-md"
-              >
-                Retry Connection
-              </button>
+            {fetchError ? (
+              <>
+                <div className="w-16 h-16 bg-[#F4F4F5] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] rounded-full flex items-center justify-center mx-auto mb-4">
+                  <AlertCircle className="w-6 h-6 text-[#18181B] dark:text-[#FAFAFA]" />
+                </div>
+                <p className="text-sm font-black text-[#18181B] dark:text-[#FAFAFA]">
+                  Failed to Load Clients
+                </p>
+                <p className="text-[10px] font-bold text-[#71717A] dark:text-[#A1A1AA] mt-1 uppercase tracking-widest">
+                  There was an error communicating with the database
+                </p>
+                <button
+                  onClick={() => loadClientData()}
+                  className="mt-4 px-5 py-2.5 rounded-xl bg-[#18181B] dark:bg-[#FAFAFA] text-white dark:text-[#18181B] text-xs font-black uppercase tracking-wider hover:scale-102 active:scale-98 transition-all cursor-pointer shadow-md"
+                >
+                  Retry Connection
+                </button>
+              </>
+            ) : (
+              <p className="text-sm font-black text-[#18181B] dark:text-[#FAFAFA]">
+                No clients found.
+              </p>
             )}
           </div>
         )}
