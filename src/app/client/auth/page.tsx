@@ -287,7 +287,6 @@ export default function ClientAuthPage() {
             LEFT COLUMN: OBSIDIAN STUDIO PANEL (Desktop Only — >= lg)
             ======================================================== */}
         <AuthHeroPanel
-          badgeText={isAdminPortal ? "EXECUTIVE CONSOLE" : "CLIENT & TALENT ECOSYSTEM"}
           title={
             isAdminPortal ? (
               <>
@@ -306,11 +305,7 @@ export default function ClientAuthPage() {
               </>
             )
           }
-          description={
-            isAdminPortal
-              ? "Confidential management gateway for executive scheduling, financial escrow clearance, and roster oversight."
-              : "Access verified Philippine luminaries, runway models, and keynote vocalists with dual-signed MOA agreements and escrow protection."
-          }
+          description="Enter your verified credentials to book talents and manage schedules."
         />
 
         {/* ========================================================
@@ -337,9 +332,6 @@ export default function ClientAuthPage() {
                 <div>
                   <span className="text-sm font-heading font-black tracking-widest uppercase text-[#18181B] block leading-none">
                     ALM
-                  </span>
-                  <span className="text-[9px] font-mono tracking-[0.2em] uppercase text-[#71717A] block mt-0.5">
-                    {isAdminPortal ? "EXECUTIVE PORTAL" : "CLIENT AUTHENTICATION"}
                   </span>
                 </div>
               </div>
@@ -556,22 +548,15 @@ export default function ClientAuthPage() {
                       </button>
                     </div>
 
-                    {/* Section Eyebrow & Title */}
+                    {/* Section Header */}
                     <div className="mb-6 sm:mb-8 text-center">
-                      <span className="text-[10px] font-mono uppercase tracking-[0.22em] text-[#71717A] block mb-1">
-                        {isLogin
-                          ? (isAdminPortal ? "ADMIN CONSOLE // SIGN IN" : "CLIENT ACCESS // AUTHENTICATION")
-                          : "NEW CLIENT DOSSIER // REGISTRATION"}
-                      </span>
                       <h2 className="text-2xl sm:text-3xl font-heading font-black text-[#18181B] uppercase tracking-tight mb-2">
-                        {isLogin ? "Access Portal" : "Create Account"}
+                        {isLogin ? "Log In" : "Sign Up"}
                       </h2>
                       <p className="text-xs text-[#52525B] leading-relaxed">
                         {isLogin
-                          ? (isAdminPortal
-                              ? "Authenticate with authorized administrative credentials."
-                              : "Enter your verified credentials to book talents and manage schedules.")
-                          : "Register your organization to access negotiable talent rate schedules and book verified talent."}
+                          ? "Enter your verified credentials to book talents and manage schedules."
+                          : "Register your organization to book verified talents and manage schedules."}
                       </p>
                     </div>
 
@@ -878,7 +863,7 @@ export default function ClientAuthPage() {
                             </>
                           ) : (
                             <>
-                              <span>{isLogin ? "Sign In to Portal" : "Complete Registration"}</span>
+                              <span>{isLogin ? "Sign In" : "Register"}</span>
                               <ArrowRight className="w-4 h-4" />
                             </>
                           )}

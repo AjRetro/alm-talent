@@ -1,6 +1,7 @@
 "use server";
 
 import prisma from "@/lib/prisma";
+import { revalidatePath } from "next/cache";
 
 export async function getClientChatRooms(clientId: string) {
   try {
@@ -152,5 +153,68 @@ export async function getOrCreateClientChatRoom(clientId: string, talentIdOrUser
   } catch (error) {
     console.error("Error getting or creating chat room:", error);
     return { success: false, error: "Failed to access talent chat room." };
+  }
+}
+
+// ─── Archive / Unarchive ────────────────────────────────────────────────────
+
+export async function archiveChatRoomAsClient(roomId: string, archived: boolean) {
+  try {
+    await prisma.chatRoom.update({
+      where: { id: roomId },
+      data: { archivedByClient: archived },
+    });
+    try { revalidatePath("/client/dashboard"); } catch {}
+    return { success: true };
+  } catch (error) {
+    console.error("Error archiving room (client):", error);
+    return { success: false, error: "Failed to update archive status." };
+  }
+}
+
+// ─── Cancel Booking ─────────────────────────────────────────────────────────
+
+export async function cancelBookingAsClient(bookingId: string, clientId: string) {
+  try {
+    // Only allow cancellation of PENDING bookings
+    const booking = await prisma.booking.findUnique({
+      where: { id: bookingId },
+      include: { talent: { include: { user: true } }, event: true }
+    });
+
+    if (!booking) return { success: false, error: "Booking not found." };
+    if (booking.clientId !== clientId) return { success: false, error: "Unauthorized." };
+    if (booking.status !== "PENDING") {
+      return { success: false, error: "Only pending bookings can be cancelled." };
+    }
+
+    await prisma.booking.update({
+      where: { id: bookingId },
+      data: { status: "CANCELLED" }
+    });
+
+    // Notify talent of cancellation
+    if (booking.talent?.userId) {
+      try {
+        await prisma.notification.create({
+          data: {
+            userId: booking.talent.userId,
+            title: "Booking Cancelled",
+            message: `A client cancelled their booking request for "${booking.event?.name || "an event"}".`,
+            type: "BOOKING_CANCELLED",
+            link: "/talent/messages",
+          }
+        });
+      } catch {}
+    }
+
+    try {
+      revalidatePath("/client/dashboard");
+      revalidatePath("/talent/messages");
+    } catch {}
+    return { success: true };
+  } catch (error) {
+    console.error("Error cancelling booking:", error);
+    return { success: false, error: "Failed to cancel booking." };
   }
 }

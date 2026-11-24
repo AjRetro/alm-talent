@@ -139,7 +139,7 @@ export async function acceptBooking(bookingId: string) {
     const booking = await prisma.booking.update({
       where: { id: bookingId },
       data: { status: "CONFIRMED" },
-      include: { talent: true }
+      include: { talent: true, event: true }
     });
 
     const chatRoom = await prisma.chatRoom.findFirst({
@@ -156,9 +156,23 @@ export async function acceptBooking(bookingId: string) {
       });
     }
 
+    // Notify client that booking was accepted
+    try {
+      await prisma.notification.create({
+        data: {
+          userId: booking.clientId,
+          title: "Booking Accepted!",
+          message: `Your booking request for "${booking.event?.name || "your event"}" has been accepted. Open your chat to continue.`,
+          type: "BOOKING_ACCEPTED",
+          link: "/client/dashboard?tab=bookings",
+        }
+      });
+    } catch {}
+
     try {
       revalidatePath("/talent/messages");
       revalidatePath("/talent/calendar");
+      revalidatePath("/client/dashboard");
     } catch {}
     return { success: true, booking };
   } catch (error) {
@@ -172,7 +186,7 @@ export async function declineBooking(bookingId: string) {
     const booking = await prisma.booking.update({
       where: { id: bookingId },
       data: { status: "CANCELLED" },
-      include: { talent: true }
+      include: { talent: true, event: true }
     });
 
     const chatRoom = await prisma.chatRoom.findFirst({
@@ -189,13 +203,41 @@ export async function declineBooking(bookingId: string) {
       });
     }
 
+    // Notify client that booking was declined
+    try {
+      await prisma.notification.create({
+        data: {
+          userId: booking.clientId,
+          title: "Booking Declined",
+          message: `Your booking request for "${booking.event?.name || "your event"}" was declined. You may browse other talents.`,
+          type: "BOOKING_DECLINED",
+          link: "/roster",
+        }
+      });
+    } catch {}
+
     try {
       revalidatePath("/talent/messages");
       revalidatePath("/talent/calendar");
+      revalidatePath("/client/dashboard");
     } catch {}
     return { success: true };
   } catch (error) {
     console.error("Error declining booking:", error);
     return { success: false, error: "Failed to decline booking." };
+  }
+}
+
+export async function archiveChatRoomAsTalent(roomId: string, archived: boolean) {
+  try {
+    await prisma.chatRoom.update({
+      where: { id: roomId },
+      data: { archivedByTalent: archived },
+    });
+    try { revalidatePath("/talent/messages"); } catch {}
+    return { success: true };
+  } catch (error) {
+    console.error("Error archiving room (talent):", error);
+    return { success: false, error: "Failed to update archive status." };
   }
 }

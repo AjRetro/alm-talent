@@ -9,13 +9,12 @@ import { ArrowLeft, ShieldCheck, FileCheck2, Zap } from "lucide-react";
 import { LUXURY_EASE } from "@/lib/motion-config";
 
 interface AuthHeroPanelProps {
-  badgeText: string;
+  badgeText?: string;
   title: React.ReactNode;
   description: string;
 }
 
 export default function AuthHeroPanel({
-  badgeText,
   title,
   description,
 }: AuthHeroPanelProps) {
@@ -70,11 +69,8 @@ export default function AuthHeroPanel({
               priority
             />
             <div>
-              <span className="font-heading text-base font-black tracking-widest uppercase text-white block leading-none">
+              <span className="font-heading text-lg font-black tracking-widest uppercase text-white block leading-none">
                 ALM
-              </span>
-              <span className="text-[9px] font-mono tracking-[0.22em] uppercase text-[#A1A1AA] block mt-1">
-                {badgeText || "ENTERPRISE PORTAL"}
               </span>
             </div>
           </Link>
@@ -88,21 +84,13 @@ export default function AuthHeroPanel({
           </Link>
         </motion.div>
 
-        {/* Center Stage: Display Headline & Editorial Subtext */}
+        {/* Center Stage: Display Headline & Simple Subtext */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: LUXURY_EASE, delay: 0.12 }}
-          className="relative z-10 space-y-6 my-auto py-8 pointer-events-none"
+          className="relative z-10 space-y-5 my-auto py-8 pointer-events-none"
         >
-          {/* Unboxed Kicker */}
-          <div className="flex items-center gap-2.5">
-            <span className="h-px w-6 bg-white/40" />
-            <span className="text-[10px] font-mono uppercase tracking-[0.25em] text-[#A1A1AA]">
-              ACCESS GATEWAY {"//"} SECURE AUTH
-            </span>
-          </div>
-
           <div className="font-heading text-4xl xl:text-5xl font-black text-white leading-[1.08] tracking-tight uppercase">
             {title}
           </div>
@@ -112,32 +100,8 @@ export default function AuthHeroPanel({
           </p>
         </motion.div>
 
-        {/* Bottom Stage: Quiet Editorial Trust Ledger */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: LUXURY_EASE, delay: 0.24 }}
-          className="relative z-10 pt-6 border-t border-white/10 space-y-3"
-        >
-          <div className="grid grid-cols-2 gap-3 text-[10px] font-mono uppercase tracking-wider text-[#A1A1AA]">
-            <div className="flex items-center gap-2">
-              <ShieldCheck className="w-3.5 h-3.5 text-white/80 shrink-0" />
-              <span>R.A. 8792 Digital MOA</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <Zap className="w-3.5 h-3.5 text-white/80 shrink-0" />
-              <span>Instant Escrow Clearance</span>
-            </div>
-            <div className="flex items-center gap-2 col-span-2">
-              <FileCheck2 className="w-3.5 h-3.5 text-white/80 shrink-0" />
-              <span>Verified Talent & Enterprise Governance</span>
-            </div>
-          </div>
-
-          <p className="text-[9px] font-mono uppercase tracking-[0.2em] text-white/40 pt-1">
-            ALM TALENT & EVENT MANAGEMENT {"//"} 2026 ARCHIVE
-          </p>
-        </motion.div>
+        {/* Minimal Bottom Anchor */}
+        <div className="relative z-10" />
       </div>
     </div>
   );

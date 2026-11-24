@@ -248,11 +248,13 @@ model Review {
 }
 
 model ChatRoom {
-  id        String   @id @default(cuid())
-  clientId  String
-  talentId  String
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  id               String   @id @default(cuid())
+  clientId         String
+  talentId         String
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+  archivedByClient Boolean  @default(false)
+  archivedByTalent Boolean  @default(false)
 
   // ADDED CASCADES
   client   User          @relation(fields: [clientId], references: [id], onDelete: Cascade)

@@ -799,33 +799,33 @@ export default function FinancialOperationsPage() {
 
               {/* TOP SUMMARY KPI STRIP */}
               <div className="grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
-                <div className="bg-white dark:bg-[#18181B] p-5 sm:p-6 rounded-[1.8rem] border border-[#E4E4E7] dark:border-[#27272A] shadow-sm relative overflow-hidden group hover:-translate-y-1 transition-transform">
+                <div className="bg-white dark:bg-[#18181B] p-5 sm:p-6 rounded-[1.8rem] border border-[#E4E4E7] dark:border-[#27272A] shadow-sm relative overflow-visible group hover:-translate-y-1 transition-transform">
                   <p className="text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA]">Gross Processed</p>
-                  <h3 className="text-2xl sm:text-3xl lg:text-4xl font-heading font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tight tabular-nums mt-1">₱{totalGrossYTD.toLocaleString()}</h3>
+                  <h3 className="text-xl sm:text-2xl lg:text-3xl font-heading font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tight tabular-nums mt-1 break-words">₱{totalGrossYTD.toLocaleString()}</h3>
                   <span className="inline-flex items-center gap-1 text-[9px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] mt-1">
                     <TrendingUp className="w-3 h-3" /> YTD Volume
                   </span>
                 </div>
 
-                <div className="bg-white dark:bg-[#18181B] p-5 sm:p-6 rounded-[1.8rem] border border-[#E4E4E7] dark:border-[#27272A] shadow-sm relative overflow-hidden group hover:-translate-y-1 transition-transform">
+                <div className="bg-white dark:bg-[#18181B] p-5 sm:p-6 rounded-[1.8rem] border border-[#E4E4E7] dark:border-[#27272A] shadow-sm relative overflow-visible group hover:-translate-y-1 transition-transform">
                   <p className="text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA]">Locked in Escrow</p>
-                  <h3 className="text-2xl sm:text-3xl lg:text-4xl font-heading font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tight tabular-nums mt-1">₱{totalEscrowHeld.toLocaleString()}</h3>
+                  <h3 className="text-xl sm:text-2xl lg:text-3xl font-heading font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tight tabular-nums mt-1 break-words">₱{totalEscrowHeld.toLocaleString()}</h3>
                   <span className="inline-flex items-center gap-1 text-[9px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] mt-1">
                     <Lock className="w-3 h-3" /> Active Protection
                   </span>
                 </div>
 
-                <div className="bg-white dark:bg-[#18181B] p-5 sm:p-6 rounded-[1.8rem] border border-[#E4E4E7] dark:border-[#27272A] shadow-sm relative overflow-hidden group hover:-translate-y-1 transition-transform">
+                <div className="bg-white dark:bg-[#18181B] p-5 sm:p-6 rounded-[1.8rem] border border-[#E4E4E7] dark:border-[#27272A] shadow-sm relative overflow-visible group hover:-translate-y-1 transition-transform">
                   <p className="text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA]">Ready to Release</p>
-                  <h3 className="text-2xl sm:text-3xl lg:text-4xl font-heading font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tight tabular-nums mt-1">₱{totalReadyToClaim.toLocaleString()}</h3>
+                  <h3 className="text-xl sm:text-2xl lg:text-3xl font-heading font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tight tabular-nums mt-1 break-words">₱{totalReadyToClaim.toLocaleString()}</h3>
                   <span className="inline-flex items-center gap-1 text-[9px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] mt-1">
                     Event Verified
                   </span>
                 </div>
 
-                <div className="bg-white dark:bg-[#18181B] p-5 sm:p-6 rounded-[1.8rem] border border-[#E4E4E7] dark:border-[#27272A] shadow-sm relative overflow-hidden group hover:-translate-y-1 transition-transform">
+                <div className="bg-white dark:bg-[#18181B] p-5 sm:p-6 rounded-[1.8rem] border border-[#E4E4E7] dark:border-[#27272A] shadow-sm relative overflow-visible group hover:-translate-y-1 transition-transform">
                   <p className="text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA]">Settled & Claimed</p>
-                  <h3 className="text-2xl sm:text-3xl lg:text-4xl font-heading font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tight tabular-nums mt-1">₱{totalPaidOut.toLocaleString()}</h3>
+                  <h3 className="text-xl sm:text-2xl lg:text-3xl font-heading font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tight tabular-nums mt-1 break-words">₱{totalPaidOut.toLocaleString()}</h3>
                   <span className="inline-flex items-center gap-1 text-[9px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] mt-1">
                     <CheckCircle2 className="w-3 h-3" /> Paid to Talents
                   </span>
@@ -1141,53 +1141,53 @@ export default function FinancialOperationsPage() {
               <div className="grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
 
                 {/* Gross Processed */}
-                <div className="bg-white dark:bg-[#18181B] p-5 sm:p-6 rounded-[1.8rem] border border-[#E4E4E7] dark:border-[#27272A] shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
+                <div className="bg-white dark:bg-[#18181B] p-5 sm:p-6 rounded-[1.8rem] border border-[#E4E4E7] dark:border-[#27272A] shadow-sm hover:shadow-md transition-shadow relative overflow-visible group">
                   <div className="flex items-center justify-between mb-2 sm:mb-3">
                     <span className="text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA]">Gross Flow</span>
                     <span className="px-2 py-0.5 rounded-full text-[8.5px] font-black uppercase tracking-wider bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7] dark:border-[#3F3F46] flex items-center gap-1">
                       <TrendingUp className="w-2.5 h-2.5" /> +14.2%
                     </span>
                   </div>
-                  <h3 className="text-2xl sm:text-3xl lg:text-4xl font-heading font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tight tabular-nums">
+                  <h3 className="text-xl sm:text-2xl lg:text-3xl font-heading font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tight tabular-nums break-words">
                     ₱{horizonGross.toLocaleString()}
                   </h3>
                 </div>
 
                 {/* Safe in Escrow */}
-                <div className="bg-white dark:bg-[#18181B] p-5 sm:p-6 rounded-[1.8rem] border border-[#E4E4E7] dark:border-[#27272A] shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
+                <div className="bg-white dark:bg-[#18181B] p-5 sm:p-6 rounded-[1.8rem] border border-[#E4E4E7] dark:border-[#27272A] shadow-sm hover:shadow-md transition-shadow relative overflow-visible group">
                   <div className="flex items-center justify-between mb-2 sm:mb-3">
                     <span className="text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA]">Safe in Escrow</span>
                     <span className="px-2 py-0.5 rounded-full text-[8.5px] font-black uppercase tracking-wider bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7] dark:border-[#3F3F46] flex items-center gap-1">
                       <Lock className="w-2.5 h-2.5" /> {escrowPct.toFixed(0)}% Locked
                     </span>
                   </div>
-                  <h3 className="text-2xl sm:text-3xl lg:text-4xl font-heading font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tight tabular-nums">
+                  <h3 className="text-xl sm:text-2xl lg:text-3xl font-heading font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tight tabular-nums break-words">
                     ₱{horizonEscrow.toLocaleString()}
                   </h3>
                 </div>
 
                 {/* Average Escrow Turnaround */}
-                <div className="bg-white dark:bg-[#18181B] p-5 sm:p-6 rounded-[1.8rem] border border-[#E4E4E7] dark:border-[#27272A] shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
+                <div className="bg-white dark:bg-[#18181B] p-5 sm:p-6 rounded-[1.8rem] border border-[#E4E4E7] dark:border-[#27272A] shadow-sm hover:shadow-md transition-shadow relative overflow-visible group">
                   <div className="flex items-center justify-between mb-2 sm:mb-3">
                     <span className="text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA]">Avg Turnaround</span>
                     <span className="text-[9px] font-black uppercase tracking-wider text-[#71717A] dark:text-[#A1A1AA]">
                       12% Faster
                     </span>
                   </div>
-                  <h3 className="text-2xl sm:text-3xl lg:text-4xl font-heading font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tight tabular-nums">
+                  <h3 className="text-xl sm:text-2xl lg:text-3xl font-heading font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tight tabular-nums">
                     3.8 Days
                   </h3>
                 </div>
 
                 {/* Upcoming Ready to Release */}
-                <div className="bg-white dark:bg-[#18181B] p-5 sm:p-6 rounded-[1.8rem] border border-[#E4E4E7] dark:border-[#27272A] shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
+                <div className="bg-white dark:bg-[#18181B] p-5 sm:p-6 rounded-[1.8rem] border border-[#E4E4E7] dark:border-[#27272A] shadow-sm hover:shadow-md transition-shadow relative overflow-visible group">
                   <div className="flex items-center justify-between mb-2 sm:mb-3">
                     <span className="text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA]">Ready to Claim</span>
                     <span className="px-2 py-0.5 rounded-full text-[8.5px] font-black uppercase tracking-wider bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7] dark:border-[#3F3F46] flex items-center gap-1">
                       <CheckCircle2 className="w-2.5 h-2.5" /> Ready
                     </span>
                   </div>
-                  <h3 className="text-2xl sm:text-3xl lg:text-4xl font-heading font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tight tabular-nums">
+                  <h3 className="text-xl sm:text-2xl lg:text-3xl font-heading font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tight tabular-nums break-words">
                     ₱{horizonReady.toLocaleString()}
                   </h3>
                 </div>

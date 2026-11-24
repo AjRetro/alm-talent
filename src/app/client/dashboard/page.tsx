@@ -16,6 +16,7 @@ import { ClientDashboardSkeleton } from "@/components/atoms/SkeletonPrimitives";
 
 // Server Actions
 import { getUserProfile, updateUserProfile, updateProfilePicture } from "@/actions/dashboard";
+import { cancelBookingAsClient } from "@/actions/client-messages";
 import { toast } from "sonner";
 
 type Tab = "profile" | "bookings";
@@ -458,6 +459,25 @@ export default function ClientDashboard() {
                             <p className="text-xs sm:text-sm font-medium text-carbon dark:text-chrome mt-0.5 sm:mt-1">Talent: <span className="text-midnight dark:text-frost font-bold">{booking.talent?.name || "ID: " + booking.talentId}</span></p>
                           </div>
                           <div className="flex items-center gap-2 w-full sm:w-auto">
+                            {booking.status === "PENDING" && (
+                              <button
+                                type="button"
+                                onClick={async () => {
+                                  if (confirm("Are you sure you want to cancel this booking request?")) {
+                                    const res = await cancelBookingAsClient(booking.id, userData.id);
+                                    if (res.success) {
+                                      toast.success("Booking request cancelled.");
+                                      fetchData();
+                                    } else {
+                                      toast.error(res.error || "Failed to cancel booking.");
+                                    }
+                                  }
+                                }}
+                                className="px-3 py-2 sm:px-4 sm:py-2.5 rounded-full text-[9px] sm:text-[10px] font-black uppercase tracking-widest text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-950/30 hover:bg-red-100 dark:hover:bg-red-900/50 border border-red-200 dark:border-red-800 transition-all cursor-pointer active:scale-95"
+                              >
+                                Cancel Request
+                              </button>
+                            )}
                             <button
                               type="button"
                               onClick={() => {

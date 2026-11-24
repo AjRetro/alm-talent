@@ -23,6 +23,8 @@ import {
   RotateCcw,
   User,
   Loader2,
+  Archive,
+  ArchiveRestore,
   AlertCircle,
 } from "lucide-react";
 import Link from "next/link";
@@ -31,7 +33,7 @@ import { useRouter, usePathname } from "next/navigation";
 import { useSession } from "next-auth/react";
 import { toast } from "sonner";
 
-import { getClientChatRooms, sendClientMessage, getOrCreateClientChatRoom } from "@/actions/client-messages";
+import { getClientChatRooms, sendClientMessage, getOrCreateClientChatRoom, archiveChatRoomAsClient } from "@/actions/client-messages";
 import { executeChatBooking } from "@/actions/chat-booking";
 import { uploadSingleImage } from "@/lib/upload-engine";
 import FormattedMessage from "@/components/atoms/FormattedMessage";
@@ -195,6 +197,7 @@ function ensureMessageIds(msgs: Message[]): Message[] {
 }
 
 const RECOMMENDED_QUESTIONS = [
+  "🔥 /grillme Matchmaker",
   "Recommend a talent for my birthday party",
   "I need a singer for an event",
   "Where is the Roster page?",
@@ -206,17 +209,17 @@ const DEFAULT_MESSAGE: TextMessage = {
   id: "default-greeting",
   role: "bot",
   type: "text",
-  text: "Hi! Tell me about your event and date, and I'll pick the best talent for you and prepare a 1-click booking.",
+  text: "Hi! Tell me about your event and date, or tap **/grillme** to launch our smart event matchmaking interview.",
   navPills: [
     { label: "Explore Talent Roster ↗", url: "/roster" },
     { label: "Top 10 Hall of Fame ↗", url: "/#hall-of-fame" },
     { label: "3-Stage Booking Process ↗", url: "/#how-it-works" },
   ],
   quickReplies: [
+    "🔥 /grillme Matchmaker",
     "Recommend a talent for my birthday party",
     "I need a singer for an event",
-    "Where is the Roster page?",
-    "Top talents in Hall of Fame",
+    "Explore Talent Roster",
   ],
 };
 
@@ -272,6 +275,7 @@ export default function FloatingChat() {
 
   // Talent Chat State
   const [clientRooms, setClientRooms] = useState<any[]>([]);
+  const [showArchivedClientRooms, setShowArchivedClientRooms] = useState(false);
   const [isLoadingRooms, setIsLoadingRooms] = useState(false);
   const [selectedRoomId, setSelectedRoomId] = useState<string | null>(null);
   const [talentMessageText, setTalentMessageText] = useState("");
@@ -818,6 +822,16 @@ export default function FloatingChat() {
 
       if (!result.success || !result.data) {
         toast.error(result.error || "Could not complete booking request.");
+        setMessages((prev) => [
+          ...prev,
+          {
+            id: generateMessageId(),
+            role: "bot",
+            type: "text",
+            text: `⚠️ **Booking Request Notice**\n\n${result.error || "Could not complete booking request."}`,
+            quickReplies: ["Pick a different date", "View my current bookings", "Explore other talents"],
+          },
+        ]);
         return;
       }
 
@@ -1730,28 +1744,51 @@ export default function FloatingChat() {
               <div className="flex-1 min-h-0 bg-[#FAFAFA] dark:bg-[#09090B]/70 flex flex-col overflow-hidden">
                 {!selectedRoomId ? (
                   <div className="p-4 sm:p-5 flex-1 min-h-0 overflow-y-auto no-scrollbar">
-                    <div className="mb-4">
-                      <h4 className="text-[10px] font-black text-carbon dark:text-chrome uppercase tracking-widest">
-                        Active Connections
-                      </h4>
-                      <p className="text-xs text-carbon dark:text-chrome mt-0.5">
-                        Directly message talents you have booked.
-                      </p>
+                    <div className="mb-4 flex items-center justify-between">
+                      <div>
+                        <h4 className="text-[10px] font-black text-carbon dark:text-chrome uppercase tracking-widest">
+                          {showArchivedClientRooms ? "Archived Chats" : "Active Connections"}
+                        </h4>
+                        <p className="text-xs text-carbon dark:text-chrome mt-0.5">
+                          {showArchivedClientRooms ? "Chats you have archived." : "Directly message talents you have booked."}
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => setShowArchivedClientRooms((prev) => !prev)}
+                        className="px-2.5 py-1 rounded-full text-[9px] font-bold uppercase tracking-wider bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/15 text-carbon dark:text-chrome transition-colors cursor-pointer flex items-center gap-1 shrink-0"
+                      >
+                        {showArchivedClientRooms ? (
+                          <>
+                            <ArchiveRestore size={11} />
+                            <span>Active</span>
+                          </>
+                        ) : (
+                          <>
+                            <Archive size={11} />
+                            <span>Archived ({clientRooms.filter((r) => r.archivedByClient).length})</span>
+                          </>
+                        )}
+                      </button>
                     </div>
 
                     <div className="space-y-2.5">
                       {isLoadingRooms ? (
                         <RoomsListSkeletonLoader />
-                      ) : clientRooms.length === 0 ? (
+                      ) : clientRooms.filter((r) => showArchivedClientRooms ? r.archivedByClient : !r.archivedByClient).length === 0 ? (
                         <div className="p-8 text-center border border-dashed border-black/10 dark:border-white/10 rounded-2xl bg-white/50 dark:bg-white/5">
                           <Users size={24} className="mx-auto text-carbon dark:text-chrome mb-2 opacity-50" />
-                          <p className="text-xs font-bold text-midnight dark:text-frost mb-1">No Active Connections</p>
+                          <p className="text-xs font-bold text-midnight dark:text-frost mb-1">
+                            {showArchivedClientRooms ? "No Archived Chats" : "No Active Connections"}
+                          </p>
                           <p className="text-[10px] text-carbon dark:text-chrome">
-                            Book talent through Concierge to start a conversation.
+                            {showArchivedClientRooms ? "You haven't archived any conversations." : "Book talent through Concierge to start a conversation."}
                           </p>
                         </div>
                       ) : (
-                        clientRooms.map((room) => (
+                        clientRooms
+                          .filter((r) => showArchivedClientRooms ? r.archivedByClient : !r.archivedByClient)
+                          .map((room) => (
                           <div
                             key={room.id}
                             onClick={() => setSelectedRoomId(room.id)}
@@ -1784,8 +1821,30 @@ export default function FloatingChat() {
                                 </div>
                               </div>
                             </div>
-                            <div className="w-8 h-8 rounded-full bg-black/5 dark:bg-white/10 flex items-center justify-center text-midnight dark:text-frost group-hover:bg-midnight dark:group-hover:bg-frost group-hover:text-white dark:group-hover:text-midnight transition-colors">
-                              <MessageCircle size={14} />
+                            <div className="flex items-center gap-1">
+                              <button
+                                type="button"
+                                title={room.archivedByClient ? "Unarchive chat" : "Archive chat"}
+                                onClick={async (e) => {
+                                  e.stopPropagation();
+                                  const targetState = !room.archivedByClient;
+                                  const res = await archiveChatRoomAsClient(room.id, targetState);
+                                  if (res.success) {
+                                    setClientRooms((prev) =>
+                                      prev.map((r) => (r.id === room.id ? { ...r, archivedByClient: targetState } : r))
+                                    );
+                                    toast.success(targetState ? "Chat archived" : "Chat unarchived");
+                                  } else {
+                                    toast.error(res.error || "Failed to update archive");
+                                  }
+                                }}
+                                className="w-7 h-7 rounded-full hover:bg-black/10 dark:hover:bg-white/15 flex items-center justify-center text-carbon dark:text-chrome transition-colors cursor-pointer"
+                              >
+                                {room.archivedByClient ? <ArchiveRestore size={12} /> : <Archive size={12} />}
+                              </button>
+                              <div className="w-8 h-8 rounded-full bg-black/5 dark:bg-white/10 flex items-center justify-center text-midnight dark:text-frost group-hover:bg-midnight dark:group-hover:bg-frost group-hover:text-white dark:group-hover:text-midnight transition-colors">
+                                <MessageCircle size={14} />
+                              </div>
                             </div>
                           </div>
                         ))
@@ -1795,23 +1854,54 @@ export default function FloatingChat() {
                 ) : (
                   <div className="flex-1 min-h-0 flex flex-col overflow-hidden">
                     {/* Direct Chat Header */}
-                    <div className="shrink-0 px-4 py-3 bg-white dark:bg-[#09090B] border-b border-black/5 dark:border-white/10 flex items-center gap-3">
-                      <button
-                        onClick={() => setSelectedRoomId(null)}
-                        className="min-h-[36px] px-2.5 py-1 rounded-full bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/15 flex items-center gap-1.5 text-midnight dark:text-frost text-xs font-semibold active:scale-95 transition-all"
-                        aria-label="Back to messages list"
-                      >
-                        <ArrowLeft size={14} />
-                        <span className="text-[11px] font-bold">Back</span>
-                      </button>
-                      <div>
-                        <h4 className="text-xs font-black text-midnight dark:text-frost">
-                          {selectedRoom?.talent.user?.name || "Talent"}
-                        </h4>
-                        <p className="text-[9px] uppercase font-bold text-carbon dark:text-chrome">
-                          {selectedRoom?.isAccepted ? "Confirmed Booking" : "Pending Booking"}
-                        </p>
+                    <div className="shrink-0 px-4 py-3 bg-white dark:bg-[#09090B] border-b border-black/5 dark:border-white/10 flex items-center justify-between">
+                      <div className="flex items-center gap-3">
+                        <button
+                          onClick={() => setSelectedRoomId(null)}
+                          className="min-h-[36px] px-2.5 py-1 rounded-full bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/15 flex items-center gap-1.5 text-midnight dark:text-frost text-xs font-semibold active:scale-95 transition-all"
+                          aria-label="Back to messages list"
+                        >
+                          <ArrowLeft size={14} />
+                          <span className="text-[11px] font-bold">Back</span>
+                        </button>
+                        <div>
+                          <h4 className="text-xs font-black text-midnight dark:text-frost">
+                            {selectedRoom?.talent.user?.name || "Talent"}
+                          </h4>
+                          <p className="text-[9px] uppercase font-bold text-carbon dark:text-chrome">
+                            {selectedRoom?.isAccepted ? "Confirmed Booking" : "Pending Booking"}
+                          </p>
+                        </div>
                       </div>
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          if (!selectedRoom) return;
+                          const targetState = !selectedRoom.archivedByClient;
+                          const res = await archiveChatRoomAsClient(selectedRoom.id, targetState);
+                          if (res.success) {
+                            setClientRooms((prev) =>
+                              prev.map((r) => (r.id === selectedRoom.id ? { ...r, archivedByClient: targetState } : r))
+                            );
+                            toast.success(targetState ? "Chat archived" : "Chat unarchived");
+                          } else {
+                            toast.error(res.error || "Failed to update archive");
+                          }
+                        }}
+                        className="px-2.5 py-1 rounded-full text-[9px] font-bold uppercase tracking-wider bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/15 text-carbon dark:text-chrome transition-colors cursor-pointer flex items-center gap-1"
+                      >
+                        {selectedRoom?.archivedByClient ? (
+                          <>
+                            <ArchiveRestore size={11} />
+                            <span>Unarchive</span>
+                          </>
+                        ) : (
+                          <>
+                            <Archive size={11} />
+                            <span>Archive</span>
+                          </>
+                        )}
+                      </button>
                     </div>
 
                     {/* Messages List */}
