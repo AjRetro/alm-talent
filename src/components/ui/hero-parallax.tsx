@@ -7,7 +7,7 @@ import {
   useSpring,
   MotionValue,
 } from "framer-motion";
-import { TalentCard } from "@/components/molecules/TalentCard";
+import { TalentCard, type TalentCardItem } from "@/components/molecules/TalentCard";
 import { TalentCardSkeleton } from "@/components/atoms/SkeletonPrimitives";
 import { LUXURY_EASE } from "@/lib/motion-config";
 
@@ -15,7 +15,7 @@ export const HeroParallax = ({
   talents,
   headerContent,
 }: {
-  talents: any[];
+  talents: TalentCardItem[];
   headerContent: React.ReactNode;
 }) => {
   const hasTalents = talents && talents.length > 0;
@@ -34,10 +34,10 @@ export const HeroParallax = ({
 
   const translateX = useTransform(smoothScroll, [0, 1], [0, 760]);
   const translateXReverse = useTransform(smoothScroll, [0, 1], [0, -760]);
-  const rotateX = useTransform(smoothScroll, [0, 0.22], [15, 0]);
-  const opacity = useTransform(smoothScroll, [0, 0.22], [0.35, 1]);
-  const rotateZ = useTransform(smoothScroll, [0, 0.22], [10, 0]);
-  const translateY = useTransform(smoothScroll, [0, 0.22], [-600, 0]);
+  const rotateX = useTransform(smoothScroll, [0, 0.4], [8, 0]);
+  const opacity = useTransform(smoothScroll, [0, 0.85, 1], [1, 1, 0.6]);
+  const rotateZ = useTransform(smoothScroll, [0, 0.4], [4, 0]);
+  const translateY = useTransform(smoothScroll, [0, 1], [0, 240]);
 
   return (
     <>
@@ -71,10 +71,7 @@ export const HeroParallax = ({
 
         <motion.div
           style={{ rotateX, rotateZ, translateY, opacity }}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.85, ease: LUXURY_EASE }}
-          className="mt-12 lg:mt-16 relative z-10 will-change-transform"
+          className="mt-8 lg:mt-12 relative z-10 will-change-transform"
         >
           <motion.div className="flex flex-row-reverse gap-8 mb-8">
             {firstRow.map((talent, idx) => (
@@ -131,18 +128,18 @@ export const TalentParallaxCard = ({
   translate,
   index = 0,
 }: {
-  talent: any;
+  talent: TalentCardItem | null;
   translate: MotionValue<number>;
   index?: number;
 }) => {
   return (
     <motion.div
       style={{ x: translate, translateZ: 0 }}
-      initial={{ opacity: 0, scale: 0.92, filter: "blur(8px)", y: 28 }}
-      animate={{ opacity: 1, scale: 1, filter: "blur(0px)", y: 0 }}
+      initial={{ opacity: 0, scale: 0.96, y: 18 }}
+      animate={{ opacity: 1, scale: 1, y: 0 }}
       transition={{
-        duration: 0.85,
-        delay: Math.min(0.08 + index * 0.06, 0.6),
+        duration: 0.65,
+        delay: Math.min(0.04 + index * 0.05, 0.4),
         ease: LUXURY_EASE,
       }}
       whileHover={{ y: -8, transition: { duration: 0.28, ease: LUXURY_EASE } }}
@@ -157,7 +154,7 @@ const MobileMarqueeRow = ({
   talents,
   reverse = false,
 }: {
-  talents: any[];
+  talents: TalentCardItem[];
   reverse?: boolean;
 }) => {
   const effectiveTalents = talents.length > 0 ? talents : [];
