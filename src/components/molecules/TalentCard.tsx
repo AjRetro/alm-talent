@@ -24,7 +24,20 @@ const Icons = {
   ),
 };
 
-export function TalentCard({ talent, className = "" }: { talent: any; className?: string }) {
+export interface TalentCardItem {
+  id: string;
+  name: string;
+  category: string;
+  rating: number | string;
+  rate?: string;
+  minRate?: number;
+  maxRate?: number;
+  image?: string | null;
+  initials?: string;
+  score?: number;
+}
+
+export function TalentCard({ talent, className = "" }: { talent: TalentCardItem; className?: string }) {
   const [imgError, setImgError] = useState(false);
   const [imgLoaded, setImgLoaded] = useState(false);
   const [isCopied, setIsCopied] = useState(false);
@@ -62,12 +75,11 @@ export function TalentCard({ talent, className = "" }: { talent: any; className?
   };
 
   return (
-    <Link 
-      href={`/roster/${talent.id}`} 
-      className={`group cursor-pointer block ${className}`}
+    <Link
+      href={`/roster/${talent.id}`}
+      className={`group cursor-pointer block rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#18181B] focus-visible:ring-offset-2 ${className}`}
     >
-      <div className="relative w-full aspect-[3/4] rounded-2xl overflow-hidden transition-all duration-500 ease-out transform group-hover:-translate-y-2 bg-[#18181B] border border-[#E4E4E7]/60 shadow-[0_4px_16px_rgba(0,0,0,0.06)] group-hover:shadow-[0_20px_40px_rgba(24,24,27,0.18)] group-hover:border-[#18181B]/50">
-        
+      <div className="relative w-full aspect-[3/4] rounded-2xl overflow-hidden transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] transform group-hover:-translate-y-2 bg-[#18181B] border border-[#E4E4E7]/60 shadow-[0_6px_22px_rgba(0,0,0,0.07)] group-hover:shadow-[0_24px_48px_rgba(24,24,27,0.22)] group-hover:border-[#18181B]/60">
         {/* IMAGE OR FALLBACK GRADIENT */}
         {talent.image && !imgError ? (
           <>
@@ -75,14 +87,14 @@ export function TalentCard({ talent, className = "" }: { talent: any; className?
               {!imgLoaded && (
                 <SkeletonBlock dark rounded="rounded-none" className="absolute inset-0 z-0" />
               )}
-              <Image 
-                src={talent.image} 
-                alt={talent.name} 
-                fill 
+              <Image
+                src={talent.image}
+                alt={talent.name}
+                fill
                 loading="lazy"
                 decoding="async"
                 sizes="(max-width: 640px) 50vw, 25vw"
-                className={`object-cover transition-all duration-700 ease-out group-hover:scale-[1.03] ${
+                className={`object-cover object-top transition-all duration-700 ease-out group-hover:scale-[1.05] ${
                   imgLoaded ? "opacity-100 scale-100" : "opacity-0 scale-105"
                 }`}
                 onLoad={() => setImgLoaded(true)}
@@ -97,45 +109,47 @@ export function TalentCard({ talent, className = "" }: { talent: any; className?
                 }}
               />
             </div>
-            <div className="absolute inset-0 bg-gradient-to-t from-[#09090B] via-[#09090B]/30 to-transparent opacity-85 group-hover:opacity-90 transition-opacity duration-500 z-0" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#09090B] via-[#09090B]/35 to-transparent opacity-85 group-hover:opacity-92 transition-opacity duration-500 z-0" />
           </>
         ) : (
           <>
-            <div 
-              className="absolute inset-0 bg-gradient-to-br from-white/20 via-white/10 to-white/5 opacity-50 group-hover:opacity-100 transition-opacity duration-500 z-0"
-            />
+            <div className="absolute inset-0 bg-gradient-to-br from-white/20 via-white/10 to-white/5 opacity-50 group-hover:opacity-100 transition-opacity duration-500 z-0" />
             <div className="absolute -bottom-10 -right-10 text-[8rem] font-bold leading-none opacity-[0.03] pointer-events-none select-none z-0">
               {talent.initials}
             </div>
           </>
         )}
-        
+
         {/* HOVER MARQUEE BANNER (Desktop Only Loop) */}
-        <div className="hidden sm:block motion-reduce:hidden absolute top-0 inset-x-0 bg-[#FFFFFF] py-1.5 overflow-hidden transform -translate-y-full group-hover:translate-y-0 transition-transform duration-400 z-30 pointer-events-none shadow-sm">
-          <motion.div 
+        <div className="hidden sm:block motion-reduce:hidden absolute top-0 inset-x-0 bg-[#FFFFFF] py-1.5 overflow-hidden transform -translate-y-full group-hover:translate-y-0 transition-transform duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] z-30 pointer-events-none shadow-sm">
+          <motion.div
             animate={{ x: ["0%", "-50%"] }}
             transition={{ ease: "linear", duration: 12, repeat: Infinity }}
             className="flex w-max"
           >
-            {/* Group 1 */}
             <div className="flex text-[9px] font-sans font-semibold uppercase tracking-widest text-[#18181B] pr-4">
-              <span className="mx-3">{talent.category}</span><span className="mx-1 text-[#18181B]">✦</span>
-              <span className="mx-3">Verified Talent</span><span className="mx-1 text-[#18181B]">✦</span>
-              <span className="mx-3">ALM Management</span><span className="mx-1 text-[#18181B]">✦</span>
+              <span className="mx-3">{talent.category}</span>
+              <span className="mx-1 text-[#71717A]">✦</span>
+              <span className="mx-3">Verified Talent</span>
+              <span className="mx-1 text-[#71717A]">✦</span>
+              <span className="mx-3">ALM Management</span>
+              <span className="mx-1 text-[#71717A]">✦</span>
             </div>
-            {/* Group 2 */}
             <div className="flex text-[9px] font-sans font-semibold uppercase tracking-widest text-[#18181B] pr-4">
-              <span className="mx-3">{talent.category}</span><span className="mx-1 text-[#18181B]">✦</span>
-              <span className="mx-3">Verified Talent</span><span className="mx-1 text-[#18181B]">✦</span>
-              <span className="mx-3">ALM Management</span><span className="mx-1 text-[#18181B]">✦</span>
+              <span className="mx-3">{talent.category}</span>
+              <span className="mx-1 text-[#71717A]">✦</span>
+              <span className="mx-3">Verified Talent</span>
+              <span className="mx-1 text-[#71717A]">✦</span>
+              <span className="mx-3">ALM Management</span>
+              <span className="mx-1 text-[#71717A]">✦</span>
             </div>
           </motion.div>
         </div>
 
-        {/* RATING BADGE */}
+        {/* RATING BADGE (Pure Gold Star Only) */}
         <div className="absolute top-3 right-3 flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FFFFFF]/95 backdrop-blur-md border border-[#E4E4E7]/70 z-40 shadow-sm transition-transform duration-300 group-hover:scale-105">
           {Icons.Star}
-          <span className="text-[10px] font-bold text-[#18181B]">{talent.rating}</span>
+          <span className="text-[10px] font-bold text-[#18181B] tabular-nums">{talent.rating}</span>
         </div>
 
         {/* QUICK SHARE BUTTON */}
@@ -144,16 +158,16 @@ export function TalentCard({ talent, className = "" }: { talent: any; className?
           onClick={handleShare}
           title={isCopied ? "Link Copied!" : "Share Profile"}
           aria-label="Share talent profile"
-          className="absolute top-3 left-3 z-40 flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FFFFFF]/95 backdrop-blur-md border border-[#E4E4E7]/70 text-[#18181B] shadow-sm opacity-90 sm:opacity-0 group-hover:opacity-100 transition-all hover:bg-[#FFFFFF] hover:scale-105 active:scale-95 cursor-pointer"
+          className="absolute top-3 left-3 z-40 flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FFFFFF]/95 backdrop-blur-md border border-[#E4E4E7]/70 text-[#18181B] shadow-sm opacity-90 sm:opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-all hover:bg-[#FFFFFF] hover:scale-105 active:scale-95 cursor-pointer"
         >
           {isCopied ? (
             <>
-              <Check className="w-3.5 h-3.5 text-[#18181B]" />
+              <Check className="w-3.5 h-3.5 text-[#18181B]" strokeWidth={1.75} />
               <span className="text-[9px] font-semibold uppercase tracking-wider text-[#52525B]">Copied</span>
             </>
           ) : (
             <>
-              <Share2 className="w-3.5 h-3.5 text-[#18181B]" />
+              <Share2 className="w-3.5 h-3.5 text-[#18181B]" strokeWidth={1.75} />
               <span className="hidden sm:inline text-[9px] font-semibold uppercase tracking-wider text-[#18181B]">Share</span>
             </>
           )}
@@ -161,14 +175,14 @@ export function TalentCard({ talent, className = "" }: { talent: any; className?
 
         {/* INFO OVERLAY */}
         <div className="absolute inset-0 p-4 sm:p-5 flex flex-col justify-end z-20">
-          <div className="transform transition-transform duration-400 ease-out group-hover:-translate-y-12">
+          <div className="transform transition-transform duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-12">
             <div className="flex items-center gap-2 mb-1">
               <p className="text-[9px] sm:text-[10px] font-sans font-semibold uppercase tracking-wider text-[#E4E4E7]">
                 {talent.category}
               </p>
-              {/* Mobile quick-price badge */}
+              {/* Mobile quick-price tag */}
               {(talent.rate || talent.minRate) && (
-                <span className="sm:hidden px-1.5 py-0.5 rounded bg-black/60 backdrop-blur-sm text-[8px] font-sans font-medium text-white border border-white/10 flex items-center gap-1">
+                <span className="sm:hidden px-1.5 py-0.5 rounded bg-black/65 backdrop-blur-sm text-[8px] font-sans font-medium text-white border border-white/10 flex items-center gap-1">
                   <span>{formatRateRange(talent.minRate, talent.maxRate, talent.rate)}</span>
                   <span className="text-[7px] uppercase font-bold text-[#A1A1AA]">Neg.</span>
                 </span>
@@ -180,7 +194,7 @@ export function TalentCard({ talent, className = "" }: { talent: any; className?
           </div>
 
           {/* REVEAL ON HOVER DETAILS SHEET */}
-          <div className="absolute bottom-3.5 left-4 right-4 opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-400 ease-out">
+          <div className="absolute bottom-3.5 left-4 right-4 opacity-0 translate-y-2.5 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)]">
             <div className="flex items-center justify-between border-t border-white/15 pt-2.5">
               <div>
                 <div className="flex items-center gap-1">
@@ -191,7 +205,7 @@ export function TalentCard({ talent, className = "" }: { talent: any; className?
                     Neg.
                   </span>
                 </div>
-                <p className="font-sans text-xs sm:text-sm font-bold text-[#FFFFFF]">
+                <p className="font-sans text-xs sm:text-sm font-bold text-[#FFFFFF] tabular-nums">
                   {formatRateRange(talent.minRate, talent.maxRate, talent.rate)}
                 </p>
               </div>
