@@ -8,7 +8,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useTheme } from "next-themes";
 import {
   LayoutDashboard, Calendar, Wallet, UserCircle, Menu, X,
-  LogOut, Search, Bell, FileUp, Star, Award,
+  LogOut, Search, Bell, FileUp, Award,
   CheckCircle2, MessageSquare, Settings, ChevronRight,
   Loader2, Shield, Camera, Sun, Moon, Monitor,
   Eye, EyeOff,
@@ -28,16 +28,14 @@ function SidebarItem({
   return (
     <Link
       href={href}
-      className={`w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-[10px] font-black uppercase tracking-widest transition-all relative overflow-hidden group ${
-        active 
-          ? "text-[#FFFFFF] bg-[#18181B] dark:bg-[#FAFAFA] dark:text-[#18181B] shadow-[0_4px_14px_rgba(24,24,27,0.18)]" 
-          : "text-[#52525B] dark:text-[#A1A1AA] hover:bg-[#F4F4F5] dark:hover:bg-[#27272A] hover:text-[#18181B] dark:hover:text-[#FAFAFA]"
-      }`}
+      className={`w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-[10px] font-black uppercase tracking-widest transition-all relative overflow-hidden group ${active
+        ? "text-[#FFFFFF] bg-[#18181B] dark:bg-[#FAFAFA] dark:text-[#18181B] shadow-[0_4px_14px_rgba(24,24,27,0.18)]"
+        : "text-[#52525B] dark:text-[#A1A1AA] hover:bg-[#F4F4F5] dark:hover:bg-[#27272A] hover:text-[#18181B] dark:hover:text-[#FAFAFA]"
+        }`}
     >
       <span className="relative z-10 flex items-center gap-3">
-        <div className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
-          active ? "bg-white/15 dark:bg-black/10 text-[#FFFFFF] dark:text-[#18181B]" : "bg-[#F4F4F5] dark:bg-[#27272A] text-[#71717A] dark:text-[#A1A1AA] group-hover:bg-[#E4E4E7] dark:group-hover:bg-[#3F3F46] group-hover:text-[#18181B] dark:group-hover:text-[#FAFAFA]"
-        }`}>
+        <div className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 transition-colors ${active ? "bg-white/15 dark:bg-black/10 text-[#FFFFFF] dark:text-[#18181B]" : "bg-[#F4F4F5] dark:bg-[#27272A] text-[#71717A] dark:text-[#A1A1AA] group-hover:bg-[#E4E4E7] dark:group-hover:bg-[#3F3F46] group-hover:text-[#18181B] dark:group-hover:text-[#FAFAFA]"
+          }`}>
           {icon}
         </div>
         {label}
@@ -75,17 +73,17 @@ const SidebarContent = ({ pathname, setIsSettingsOpen, onLogoutClick, session, s
         {/* Workspace */}
         <div className="space-y-1">
           <p className="text-[9px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] px-4 mb-4">Workspace</p>
-          <SidebarItem href="/talent/dashboard"  icon={<LayoutDashboard size={16}/>} label="Studio Home"     active={pathname === "/talent/dashboard"}           />
-          <SidebarItem href="/talent/calendar"   icon={<Calendar size={16}/>}        label="Master Calendar"  active={pathname.includes("/talent/calendar")}       />
-          <SidebarItem href="/talent/messages"   icon={<MessageSquare size={16}/>}   label="Direct Messages"  active={pathname.includes("/talent/messages")}       />
+          <SidebarItem href="/talent/dashboard" icon={<LayoutDashboard size={16} />} label="Studio Home" active={pathname === "/talent/dashboard"} />
+          <SidebarItem href="/talent/calendar" icon={<Calendar size={16} />} label="Master Calendar" active={pathname.includes("/talent/calendar")} />
+          <SidebarItem href="/talent/messages" icon={<MessageSquare size={16} />} label="Direct Messages" active={pathname.includes("/talent/messages")} />
         </div>
 
         {/* Career & Finance */}
         <div className="space-y-1 pt-2 border-t border-[#E4E4E7] dark:border-[#27272A]">
           <p className="text-[9px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] px-4 mb-4 mt-4">Career &amp; Finance</p>
-          <SidebarItem href="/talent/portfolio"    icon={<UserCircle size={16}/>} label="My Portfolio"       active={pathname.includes("/talent/portfolio")}      />
-          <SidebarItem href="/talent/wallet"       icon={<Wallet size={16}/>}     label="Earnings &amp; Escrow" active={pathname.includes("/talent/wallet")}      />
-          <SidebarItem href="/talent/deliverables" icon={<FileUp size={16}/>}     label="Deliverables"       active={pathname.includes("/talent/deliverables")}    />
+          <SidebarItem href="/talent/portfolio" icon={<UserCircle size={16} />} label="My Portfolio" active={pathname.includes("/talent/portfolio")} />
+          <SidebarItem href="/talent/wallet" icon={<Wallet size={16} />} label="Earnings &amp; Escrow" active={pathname.includes("/talent/wallet")} />
+          <SidebarItem href="/talent/deliverables" icon={<FileUp size={16} />} label="Deliverables" active={pathname.includes("/talent/deliverables")} />
         </div>
       </div>
 
@@ -117,7 +115,7 @@ const SidebarContent = ({ pathname, setIsSettingsOpen, onLogoutClick, session, s
           onClick={onLogoutClick}
           className="w-full flex items-center justify-center gap-2 py-3.5 sm:py-4 min-h-[44px] rounded-xl text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] hover:text-[#18181B] dark:hover:text-[#FAFAFA] hover:bg-[#F4F4F5] dark:hover:bg-[#27272A] transition-colors border border-[#E4E4E7] dark:border-[#27272A] active:scale-98"
         >
-          <LogOut size={14} /> Secure Logout
+          <LogOut size={14} /> Log Out
         </button>
       </div>
     </>
@@ -127,32 +125,32 @@ const SidebarContent = ({ pathname, setIsSettingsOpen, onLogoutClick, session, s
 // ─── Main layout ──────────────────────────────────────────────────────────────
 export default function TalentLayout({ children }: { children: React.ReactNode }) {
   const { data: session, status, update: updateSession } = useSession();
-  const pathname  = usePathname();
-  const router    = useRouter();
+  const pathname = usePathname();
+  const router = useRouter();
   const { theme, setTheme } = useTheme();
 
-  const [isMobileMenuOpen,    setIsMobileMenuOpen]    = useState(false);
-  const [isSettingsOpen,      setIsSettingsOpen]      = useState(false);
-  const [isLogoutModalOpen,    setIsLogoutModalOpen]    = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+  const [isLogoutModalOpen, setIsLogoutModalOpen] = useState(false);
   const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
-  const [dashboardData,       setDashboardData]       = useState<any>(null);
+  const [dashboardData, setDashboardData] = useState<any>(null);
 
   // Search
-  const [searchQuery,     setSearchQuery]     = useState("");
+  const [searchQuery, setSearchQuery] = useState("");
   const [isSearchFocused, setIsSearchFocused] = useState(false);
-  const [searchResults,   setSearchResults]   = useState<TalentSearchResult[]>([]);
-  const [isSearching,     setIsSearching]     = useState(false);
+  const [searchResults, setSearchResults] = useState<TalentSearchResult[]>([]);
+  const [isSearching, setIsSearching] = useState(false);
 
   // Settings form
   const [settingsForm, setSettingsForm] = useState({
     firstName: "", middleName: "", lastName: "",
     currentPassword: "", newPassword: "", confirmPassword: "",
   });
-  const [showCurrentPw,    setShowCurrentPw]    = useState(false);
-  const [showNewPw,        setShowNewPw]        = useState(false);
+  const [showCurrentPw, setShowCurrentPw] = useState(false);
+  const [showNewPw, setShowNewPw] = useState(false);
   const [isSavingSettings, setIsSavingSettings] = useState(false);
-  const [settingsSaved,    setSettingsSaved]    = useState(false);
-  const [settingsError,    setSettingsError]    = useState("");
+  const [settingsSaved, setSettingsSaved] = useState(false);
+  const [settingsError, setSettingsError] = useState("");
 
   // Optimistic name shown in sidebar while session refreshes
   const [displayName, setDisplayName] = useState<string | null>(null);
@@ -192,7 +190,7 @@ export default function TalentLayout({ children }: { children: React.ReactNode }
       try {
         const res = await getTalentDashboardData(userId);
         if (res.success) setDashboardData(res.data);
-      } catch {}
+      } catch { }
     }
     if (status === "authenticated") load();
   }, [status, userId]);
@@ -210,9 +208,9 @@ export default function TalentLayout({ children }: { children: React.ReactNode }
       if (res.success && res.data) {
         setSettingsForm(prev => ({
           ...prev,
-          firstName:  res.data!.firstName  || "",
+          firstName: res.data!.firstName || "",
           middleName: res.data!.middleName || "",
-          lastName:   res.data!.lastName   || "",
+          lastName: res.data!.lastName || "",
         }));
       }
     });
@@ -242,11 +240,11 @@ export default function TalentLayout({ children }: { children: React.ReactNode }
     }
     setIsSavingSettings(true);
     const res = await updateTalentSettings(userId, {
-      firstName:       settingsForm.firstName,
-      middleName:      settingsForm.middleName,
-      lastName:        settingsForm.lastName,
+      firstName: settingsForm.firstName,
+      middleName: settingsForm.middleName,
+      lastName: settingsForm.lastName,
       currentPassword: settingsForm.currentPassword || undefined,
-      newPassword:     settingsForm.newPassword     || undefined,
+      newPassword: settingsForm.newPassword || undefined,
     });
     setIsSavingSettings(false);
 
@@ -283,23 +281,23 @@ export default function TalentLayout({ children }: { children: React.ReactNode }
   }
 
   const tasks: any[] = dashboardData?.tasks || [];
-  const urgentCount  = tasks.filter((t: any) => t.urgent).length;
-  const shownName    = displayName || session?.user?.name || "Star Talent";
+  const urgentCount = tasks.filter((t: any) => t.urgent).length;
+  const shownName = displayName || session?.user?.name || "Star Talent";
 
   return (
     <div className="min-h-screen bg-[#FAFAFA] dark:bg-[#09090B] text-[#18181B] dark:text-[#FAFAFA] flex relative z-10 font-sans overflow-x-clip selection:bg-[#18181B] selection:text-white dark:selection:bg-[#FAFAFA] dark:selection:text-[#18181B]">
 
       {/* Background orbs */}
       <div className="fixed inset-0 z-0 pointer-events-none opacity-60">
-        <motion.div animate={{ x:[0,50,0], y:[0,30,0] }} transition={{ duration:15, repeat:Infinity, ease:"easeInOut" }}
+        <motion.div animate={{ x: [0, 50, 0], y: [0, 30, 0] }} transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
           className="absolute top-[-10%] right-[-5%] w-[600px] h-[600px] bg-black/[0.03] dark:bg-white/[0.03] rounded-full blur-[120px]" />
-        <motion.div animate={{ x:[0,-50,0], y:[0,-30,0] }} transition={{ duration:20, repeat:Infinity, ease:"easeInOut" }}
+        <motion.div animate={{ x: [0, -50, 0], y: [0, -30, 0] }} transition={{ duration: 20, repeat: Infinity, ease: "easeInOut" }}
           className="absolute bottom-[-10%] left-[-5%] w-[500px] h-[500px] bg-[#FAFAFA] dark:bg-[#18181B] rounded-full blur-[120px]" />
       </div>
 
       {/* Desktop sidebar — architectural white */}
       <aside className="hidden lg:flex flex-col w-[280px] bg-white/95 dark:bg-[#18181B]/95 backdrop-blur-3xl text-[#18181B] dark:text-[#FAFAFA] fixed h-[calc(100vh-32px)] top-4 left-4 z-20 rounded-[1.5rem] sm:rounded-[2rem] shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-[#E4E4E7] dark:border-[#27272A] overflow-hidden">
-        <SidebarContent 
+        <SidebarContent
           pathname={pathname}
           setIsSettingsOpen={setIsSettingsOpen}
           onLogoutClick={() => setIsLogoutModalOpen(true)}
@@ -312,11 +310,11 @@ export default function TalentLayout({ children }: { children: React.ReactNode }
       <AnimatePresence>
         {isMobileMenuOpen && (
           <>
-            <motion.div initial={{ opacity:0 }} animate={{ opacity:1 }} exit={{ opacity:0 }}
+            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
               onClick={() => setIsMobileMenuOpen(false)}
               className="fixed inset-0 bg-[#18181B]/60 backdrop-blur-sm z-40 lg:hidden" />
-            <motion.aside data-lenis-prevent initial={{ x:"-100%" }} animate={{ x:0 }} exit={{ x:"-100%" }}
-              transition={{ type:"spring", bounce:0, duration:0.4 }}
+            <motion.aside data-lenis-prevent initial={{ x: "-100%" }} animate={{ x: 0 }} exit={{ x: "-100%" }}
+              transition={{ type: "spring", bounce: 0, duration: 0.4 }}
               className="fixed top-0 left-0 bottom-0 h-dvh max-h-dvh w-[300px] bg-white/95 dark:bg-[#18181B]/95 backdrop-blur-3xl text-[#18181B] dark:text-[#FAFAFA] z-50 shadow-2xl flex flex-col lg:hidden border-r border-[#E4E4E7] dark:border-[#27272A] overflow-hidden">
               <button onClick={() => setIsMobileMenuOpen(false)}
                 className="absolute top-8 right-6 w-11 h-11 min-h-[44px] min-w-[44px] bg-[#F4F4F5] dark:bg-[#27272A] rounded-full flex items-center justify-center text-[#18181B] dark:text-[#FAFAFA] hover:bg-[#E4E4E7] dark:hover:bg-[#3F3F46] border border-[#E4E4E7] dark:border-[#3F3F46] transition-colors"
@@ -324,7 +322,7 @@ export default function TalentLayout({ children }: { children: React.ReactNode }
               >
                 <X size={18} />
               </button>
-              <SidebarContent 
+              <SidebarContent
                 pathname={pathname}
                 setIsSettingsOpen={setIsSettingsOpen}
                 onLogoutClick={() => setIsLogoutModalOpen(true)}
@@ -373,7 +371,7 @@ export default function TalentLayout({ children }: { children: React.ReactNode }
               />
               <AnimatePresence>
                 {isSearchFocused && searchQuery.length > 0 && (
-                  <motion.div initial={{ opacity:0, y:10, scale:0.95 }} animate={{ opacity:1, y:0, scale:1 }} exit={{ opacity:0, y:10, scale:0.95 }}
+                  <motion.div initial={{ opacity: 0, y: 10, scale: 0.95 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 10, scale: 0.95 }}
                     className="absolute top-full left-0 mt-2 w-[420px] bg-white dark:bg-[#18181B] rounded-3xl shadow-2xl border border-[#E4E4E7] dark:border-[#27272A] overflow-hidden">
                     <div className="p-2 flex flex-col gap-1 max-h-[320px] overflow-y-auto custom-scrollbar dark:dark-scrollbar">
                       <p className="text-[9px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] px-3 py-2">Results</p>
@@ -386,10 +384,10 @@ export default function TalentLayout({ children }: { children: React.ReactNode }
                             className="w-full flex items-center justify-between p-3 rounded-2xl hover:bg-black/5 dark:hover:bg-white/5 transition-colors text-left group/item">
                             <div className="flex items-center gap-3">
                               <div className="w-10 h-10 rounded-xl flex items-center justify-center group-hover/item:scale-110 transition-transform bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7] dark:border-[#3F3F46]">
-                                {item.type === "MODULE"      ? <LayoutDashboard size={14}/> :
-                                 item.type === "EVENT"       ? <Calendar size={14}/>        :
-                                 item.type === "DELIVERABLE" ? <FileUp size={14}/>          :
-                                 <MessageSquare size={14}/>}
+                                {item.type === "MODULE" ? <LayoutDashboard size={14} /> :
+                                  item.type === "EVENT" ? <Calendar size={14} /> :
+                                    item.type === "DELIVERABLE" ? <FileUp size={14} /> :
+                                      <MessageSquare size={14} />}
                               </div>
                               <div>
                                 <p className="text-sm font-black text-[#18181B] dark:text-[#FAFAFA]">{item.title}</p>
@@ -409,7 +407,7 @@ export default function TalentLayout({ children }: { children: React.ReactNode }
             </div>
 
             {/* Quick Header Theme Toggle */}
-            <button 
+            <button
               onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
               aria-label="Toggle Theme"
               className="w-12 h-12 border border-[#E4E4E7] dark:border-[#27272A] rounded-2xl flex items-center justify-center transition-all bg-white dark:bg-[#18181B] text-[#18181B] dark:text-[#FAFAFA] hover:shadow-md hover:-translate-y-0.5 shadow-sm"
@@ -421,11 +419,10 @@ export default function TalentLayout({ children }: { children: React.ReactNode }
             <div className="relative">
               <button
                 onClick={() => setIsNotificationsOpen(!isNotificationsOpen)}
-                className={`w-12 h-12 border rounded-2xl flex items-center justify-center transition-all relative shadow-sm ${
-                  isNotificationsOpen
-                    ? "bg-[#18181B] dark:bg-[#FAFAFA] text-white dark:text-[#18181B] border-[#18181B] dark:border-[#FAFAFA]"
-                    : "bg-white dark:bg-[#18181B] border-[#E4E4E7] dark:border-[#27272A] text-[#18181B] dark:text-[#FAFAFA] hover:shadow-md hover:-translate-y-0.5"
-                }`}
+                className={`w-12 h-12 border rounded-2xl flex items-center justify-center transition-all relative shadow-sm ${isNotificationsOpen
+                  ? "bg-[#18181B] dark:bg-[#FAFAFA] text-white dark:text-[#18181B] border-[#18181B] dark:border-[#FAFAFA]"
+                  : "bg-white dark:bg-[#18181B] border-[#E4E4E7] dark:border-[#27272A] text-[#18181B] dark:text-[#FAFAFA] hover:shadow-md hover:-translate-y-0.5"
+                  }`}
               >
                 <Bell className="w-5 h-5" />
                 {urgentCount > 0 && (
@@ -435,7 +432,7 @@ export default function TalentLayout({ children }: { children: React.ReactNode }
 
               <AnimatePresence>
                 {isNotificationsOpen && (
-                  <motion.div initial={{ opacity:0, y:10, scale:0.95 }} animate={{ opacity:1, y:0, scale:1 }} exit={{ opacity:0, y:10, scale:0.95 }}
+                  <motion.div initial={{ opacity: 0, y: 10, scale: 0.95 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 10, scale: 0.95 }}
                     className="absolute top-full right-0 mt-2 w-[calc(100vw-2rem)] sm:w-[400px] max-w-[400px] bg-white dark:bg-[#18181B] rounded-3xl shadow-[0_20px_60px_-15px_rgba(0,0,0,0.3)] border border-[#E4E4E7] dark:border-[#27272A] overflow-hidden z-50 flex flex-col max-h-[500px]">
                     <div className="p-5 border-b border-[#E4E4E7] dark:border-[#27272A] flex items-center justify-between bg-black/[0.02] dark:bg-white/[0.02]">
                       <h3 className="text-sm font-black text-[#18181B] dark:text-[#FAFAFA] uppercase tracking-widest">Smart Alerts</h3>
@@ -464,13 +461,13 @@ export default function TalentLayout({ children }: { children: React.ReactNode }
                       ) : (
                         <div className="py-10 flex flex-col items-center justify-center text-center opacity-50">
                           <CheckCircle2 className="w-8 h-8 mb-2 text-[#18181B] dark:text-[#FAFAFA]" />
-                          <p className="text-xs font-black uppercase tracking-widest text-[#18181B] dark:text-[#FAFAFA]">No Pending Alerts</p>
+                          <p className="text-xs font-black uppercase tracking-widest text-[#18181B] dark:text-[#FAFAFA]">No alerts.</p>
                         </div>
                       )}
                     </div>
                     {tasks.length > 0 && (
                       <div className="p-3 border-t border-[#E4E4E7] dark:border-[#27272A]">
-                        <button 
+                        <button
                           onClick={() => { router.push("/talent/dashboard"); setIsNotificationsOpen(false); }}
                           className="w-full py-3 bg-[#18181B] dark:bg-[#FAFAFA] text-white dark:text-[#18181B] text-[10px] font-black uppercase tracking-widest rounded-xl hover:bg-[#27272A] dark:hover:bg-white transition-colors"
                         >
@@ -502,13 +499,13 @@ export default function TalentLayout({ children }: { children: React.ReactNode }
       <AnimatePresence>
         {isSettingsOpen && (
           <>
-            <motion.div initial={{ opacity:0 }} animate={{ opacity:1 }} exit={{ opacity:0 }}
+            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
               onClick={() => setIsSettingsOpen(false)}
               className="fixed inset-0 bg-[#18181B]/60 backdrop-blur-md z-50" />
             <motion.div
               data-lenis-prevent
-              initial={{ x:"100%", opacity:0 }} animate={{ x:0, opacity:1 }} exit={{ x:"100%", opacity:0 }}
-              transition={{ type:"spring", damping:25, stiffness:200 }}
+              initial={{ x: "100%", opacity: 0 }} animate={{ x: 0, opacity: 1 }} exit={{ x: "100%", opacity: 0 }}
+              transition={{ type: "spring", damping: 25, stiffness: 200 }}
               className="fixed top-0 right-0 bottom-0 w-full sm:w-[450px] bg-white dark:bg-[#18181B] text-[#18181B] dark:text-[#FAFAFA] shadow-[-20px_0_60px_-15px_rgba(0,0,0,0.3)] z-50 flex flex-col border-l border-[#E4E4E7] dark:border-[#27272A] overflow-y-auto"
             >
               {/* Header */}
@@ -543,10 +540,7 @@ export default function TalentLayout({ children }: { children: React.ReactNode }
                       </div>
                     </div>
                     <div>
-                      <p className="text-sm font-black text-[#18181B] dark:text-[#FAFAFA] mb-1">{shownName}</p>
-                      <span className="bg-[#F4F4F5] dark:bg-[#27272A] text-[#71717A] dark:text-[#A1A1AA] px-2.5 py-1 rounded-md text-[9px] font-black uppercase tracking-widest border border-[#E4E4E7] dark:border-[#3F3F46]">
-                        Verified Talent
-                      </span>
+                      <p className="text-sm font-black text-[#18181B] dark:text-[#FAFAFA]">{shownName}</p>
                     </div>
                   </div>
 
@@ -597,28 +591,25 @@ export default function TalentLayout({ children }: { children: React.ReactNode }
                   <div className="grid grid-cols-2 gap-4">
                     <button
                       onClick={() => setTheme("light")}
-                      className={`p-4 border-2 rounded-2xl flex flex-col items-center justify-center gap-3 transition-colors ${
-                        theme === "light"
-                          ? "border-[#18181B] bg-[#F4F4F5] text-[#18181B] dark:border-[#FAFAFA] dark:bg-[#27272A] dark:text-[#FAFAFA]"
-                          : "border-transparent bg-[#F4F4F5] dark:bg-[#27272A] text-[#71717A] dark:text-[#A1A1AA] hover:bg-[#E4E4E7] dark:hover:bg-[#3F3F46]"
-                      }`}
+                      className={`p-4 border-2 rounded-2xl flex flex-col items-center justify-center gap-3 transition-colors ${theme === "light"
+                        ? "border-[#18181B] bg-[#F4F4F5] text-[#18181B] dark:border-[#FAFAFA] dark:bg-[#27272A] dark:text-[#FAFAFA]"
+                        : "border-transparent bg-[#F4F4F5] dark:bg-[#27272A] text-[#71717A] dark:text-[#A1A1AA] hover:bg-[#E4E4E7] dark:hover:bg-[#3F3F46]"
+                        }`}
                     >
                       <Sun className="w-6 h-6" />
                       <span className="text-[10px] font-black uppercase tracking-widest">Light Mode</span>
                     </button>
                     <button
                       onClick={() => setTheme("dark")}
-                      className={`p-4 border-2 rounded-2xl flex flex-col items-center justify-center gap-3 transition-colors ${
-                        theme === "dark"
-                          ? "border-[#18181B] bg-[#18181B] text-white dark:border-[#FAFAFA] dark:bg-[#FAFAFA] dark:text-[#18181B]"
-                          : "border-transparent bg-[#F4F4F5] dark:bg-[#27272A] text-[#71717A] dark:text-[#A1A1AA] hover:bg-[#E4E4E7] dark:hover:bg-[#3F3F46]"
-                      }`}
+                      className={`p-4 border-2 rounded-2xl flex flex-col items-center justify-center gap-3 transition-colors ${theme === "dark"
+                        ? "border-[#18181B] bg-[#18181B] text-white dark:border-[#FAFAFA] dark:bg-[#FAFAFA] dark:text-[#18181B]"
+                        : "border-transparent bg-[#F4F4F5] dark:bg-[#27272A] text-[#71717A] dark:text-[#A1A1AA] hover:bg-[#E4E4E7] dark:hover:bg-[#3F3F46]"
+                        }`}
                     >
                       <Moon className="w-6 h-6" />
                       <span className="text-[10px] font-black uppercase tracking-widest">Dark Mode</span>
                     </button>
                   </div>
-                  <p className="text-[9px] font-bold text-[#71717A] dark:text-[#A1A1AA] mt-3 text-center">Toggle between Light and Dark interface themes globally.</p>
                 </section>
 
                 <hr className="border-[#E4E4E7] dark:border-[#27272A]" />

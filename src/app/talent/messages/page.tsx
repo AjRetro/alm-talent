@@ -4,16 +4,15 @@
 import { useState, useEffect, useMemo, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
-import { motion, AnimatePresence, Variants } from "framer-motion";
+import { motion, Variants } from "framer-motion";
 import { 
   MessageSquare, Search, Send, CheckCircle2, 
   XCircle, Clock, ShieldAlert, User, 
-  Loader2, Inbox, ShieldCheck, FileIcon, ExternalLink, ChevronLeft, Download,
+  Loader2, Inbox, ShieldCheck, FileIcon, ExternalLink, ChevronLeft,
   FileSignature
 } from "lucide-react";
 import { uploadSingleImage } from "@/lib/upload-engine";
 import { toast } from "sonner";
-import { exportToCSV } from "@/lib/export-utils";
 import { ConfirmActionModal } from "@/components/molecules/ConfirmActionModal";
 import FormattedMessage, { stripAsterisks } from "@/components/atoms/FormattedMessage";
 import { IssueMOAModal } from "@/components/organisms/IssueMOAModal";
@@ -166,25 +165,6 @@ export default function TalentDirectMessages() {
   }, [activeTab, activeChats, requestChats, searchQuery]);
 
   // --- HANDLERS ---
-  const handleExportChat = () => {
-    if (!selectedRoom || !selectedRoom.messages || selectedRoom.messages.length === 0) {
-      toast.error("No messages to export for this conversation.");
-      return;
-    }
-    const exportData = selectedRoom.messages
-      .filter((m: any) => m.text !== "__SYSTEM_CHAT_ACCEPTED__")
-      .map((m: any) => ({
-        ID: m.id,
-        Sender: m.senderId === userId ? "You" : m.sender?.name || selectedRoom.client?.name || "User",
-        Message: stripAsterisks(m.text),
-        File: m.fileUrl || "None",
-        Timestamp: new Date(m.createdAt).toLocaleString()
-      }));
-    const filename = `Chat_History_${(selectedRoom.client?.name || "Conversation").replace(/\s+/g, "_")}`;
-    exportToCSV(exportData, filename);
-    toast.success("Chat history exported to CSV!");
-  };
-
   const handleTabSwitch = (tab: "Active" | "Requests") => {
     setActiveTab(tab);
     const targetList = tab === "Active" ? activeChats : requestChats;
@@ -472,12 +452,7 @@ export default function TalentDirectMessages() {
               <div className="h-full flex flex-col items-center justify-center text-center p-8 opacity-40">
                 <Inbox className="w-10 h-10 text-[#18181B] dark:text-[#FAFAFA] mb-3" />
                 <p className="text-sm font-black text-[#18181B] dark:text-[#FAFAFA]">
-                  {activeTab === "Active" ? "No Active Chats" : "No Pending Requests"}
-                </p>
-                <p className="text-[10px] font-bold text-[#71717A] dark:text-[#A1A1AA] uppercase tracking-widest mt-1">
-                  {activeTab === "Active"
-                    ? "Accept a user request to start chatting."
-                    : "You're all caught up on message requests!"}
+                  {activeTab === "Active" ? "No active chats." : "No message requests."}
                 </p>
               </div>
             )}
@@ -731,16 +706,11 @@ export default function TalentDirectMessages() {
               ) : (
                 /* REQUEST ACCEPTANCE GATE */
                 <div className="p-6 bg-[#FAFAFA] dark:bg-[#27272A]/50 border-t border-[#E4E4E7] dark:border-[#27272A] flex flex-col sm:flex-row items-center justify-between gap-4 shrink-0">
-                  <div className="flex items-start gap-3">
-                    <ShieldAlert className="w-5 h-5 text-[#18181B] dark:text-[#FAFAFA] shrink-0 mt-0.5" />
-                    <div>
-                      <p className="text-xs font-black text-[#18181B] dark:text-[#FAFAFA]">
-                        {selectedRoom.client?.name || "This user"} wants to chat with you
-                      </p>
-                      <p className="text-[10px] font-medium text-[#71717A] dark:text-[#A1A1AA] mt-0.5">
-                        Accept this request to move them to your active inbox and start replying.
-                      </p>
-                    </div>
+                  <div className="flex items-center gap-3">
+                    <ShieldAlert className="w-5 h-5 text-[#18181B] dark:text-[#FAFAFA] shrink-0" />
+                    <p className="text-xs font-black text-[#18181B] dark:text-[#FAFAFA]">
+                      {selectedRoom.client?.name || "This user"} wants to connect.
+                    </p>
                   </div>
 
                   <div className="flex items-center gap-2.5 w-full sm:w-auto shrink-0">
@@ -771,10 +741,7 @@ export default function TalentDirectMessages() {
           ) : (
             <div className="h-full flex flex-col items-center justify-center text-center p-12 opacity-40">
               <MessageSquare className="w-12 h-12 text-[#18181B] dark:text-[#FAFAFA] mb-3" />
-              <h3 className="text-lg font-black text-[#18181B] dark:text-[#FAFAFA]">Select a Conversation</h3>
-              <p className="text-[10px] font-bold text-[#71717A] dark:text-[#A1A1AA] uppercase tracking-widest mt-1 max-w-xs">
-                Choose an active chat or review your incoming message requests on the left.
-              </p>
+              <h3 className="text-lg font-black text-[#18181B] dark:text-[#FAFAFA]">Select a conversation.</h3>
             </div>
           )}
         </div>

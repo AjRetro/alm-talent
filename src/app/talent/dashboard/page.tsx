@@ -131,10 +131,7 @@ export default function TalentDashboard() {
     {
       id: 1,
       label: "Up Next",
-      value: nextEvent ? nextEvent.name : "No Gigs Yet",
-      subtext: nextEvent
-        ? `${nextEvent.daysUntil === 0 ? "Today!" : `In ${nextEvent.daysUntil} Day${nextEvent.daysUntil === 1 ? "" : "s"}`} • ${nextEvent.location}`
-        : "Check Master Calendar",
+      value: nextEvent ? nextEvent.name : "No Gigs",
       icon: CalendarRange,
       color: "blue",
       href: "/talent/calendar"
@@ -143,12 +140,6 @@ export default function TalentDashboard() {
       id: 2,
       label: "My Wallet",
       value: `₱${wallet.readyToClaim.toLocaleString()}`,
-      subtext:
-        wallet.readyToClaim > 0
-          ? "Ready for venue pickup!"
-          : wallet.pendingClearance > 0
-          ? `₱${wallet.pendingClearance.toLocaleString()} pending clearance`
-          : "No pending payouts",
       icon: Wallet,
       color: "emerald",
       href: "/talent/wallet"
@@ -157,9 +148,6 @@ export default function TalentDashboard() {
       id: 3,
       label: "To-Do List",
       value: `${tasks.length} ${tasks.length === 1 ? "Item" : "Items"}`,
-      subtext: tasks.filter((t) => t.urgent).length > 0
-        ? `${tasks.filter((t) => t.urgent).length} Urgent action required`
-        : "All caught up",
       icon: BellRing,
       color: "rose",
       href: tasks[0]?.href || "/talent/deliverables"
@@ -168,9 +156,6 @@ export default function TalentDashboard() {
       id: 4,
       label: "My Portfolio",
       value: `${(reputation.rating || 0).toFixed(1)} / 5`,
-      subtext: reputation.baseRate > 0 
-        ? `₱${reputation.baseRate.toLocaleString()}/day • ${reputation.category}`
-        : "Set your daily base rate",
       icon: Star,
       color: "amber",
       href: "/talent/portfolio"
@@ -190,16 +175,13 @@ export default function TalentDashboard() {
         <div className="col-span-full p-4 sm:p-5 rounded-2xl bg-[#F4F4F5] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] flex flex-col sm:flex-row items-center justify-between gap-4 text-[#18181B] dark:text-[#FAFAFA]">
           <div className="flex items-center gap-3">
             <AlertCircle className="w-5 h-5 shrink-0" />
-            <div>
-              <p className="text-xs sm:text-sm font-bold">Failed to load talent metrics & activities.</p>
-              <p className="text-[10px] text-[#71717A] dark:text-[#A1A1AA]">Could not connect to talent records.</p>
-            </div>
+            <p className="text-xs sm:text-sm font-bold">Failed to load metrics.</p>
           </div>
           <button
             onClick={() => loadDashboard()}
             className="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-[#18181B] dark:bg-[#FAFAFA] text-white dark:text-[#18181B] font-black uppercase text-[10px] tracking-wider hover:bg-[#27272A] dark:hover:bg-white transition-all cursor-pointer min-h-[44px]"
           >
-            Retry Connection
+            Retry
           </button>
         </div>
       )}
@@ -216,7 +198,7 @@ export default function TalentDashboard() {
               {/* Soft Glowing Hover Orb */}
               <div className={`absolute -right-10 -top-10 w-32 h-32 rounded-full blur-3xl opacity-0 group-hover:opacity-15 transition-opacity duration-500 ${style.orb}`} />
 
-              <div className="flex justify-between items-start mb-3 sm:mb-6 relative z-10 gap-2">
+              <div className="flex justify-between items-start mb-3 sm:mb-5 relative z-10 gap-2">
                 <div className={`w-9 h-9 sm:w-12 sm:h-12 rounded-xl sm:rounded-[1.2rem] flex items-center justify-center border group-hover:scale-105 transition-transform shadow-sm shrink-0 ${style.iconBg}`}>
                   <stat.icon className="w-4 h-4 sm:w-5 sm:h-5 text-current" />
                 </div>
@@ -226,8 +208,7 @@ export default function TalentDashboard() {
               </div>
               
               <div className="relative z-10">
-                <h3 className="text-xl sm:text-3xl font-heading font-black tabular-nums text-[#18181B] dark:text-[#FAFAFA] tracking-tight mt-1 truncate">{stat.value}</h3>
-                <p className="text-[9px] sm:text-[10px] font-bold text-[#71717A] dark:text-[#A1A1AA] uppercase tracking-widest mt-1 sm:mt-1.5 truncate">{stat.subtext}</p>
+                <h3 className="text-xl sm:text-3xl font-heading font-black tabular-nums text-[#18181B] dark:text-[#FAFAFA] tracking-tight truncate">{stat.value}</h3>
               </div>
             </motion.div>
           </Link>
@@ -270,8 +251,7 @@ export default function TalentDashboard() {
             ) : (
               <div className="h-full flex flex-col items-center justify-center text-center opacity-50 py-10">
                 <CheckCircle2 className="w-10 h-10 text-white mb-3" />
-                <p className="text-sm font-black text-white">You&apos;re all caught up!</p>
-                <p className="text-[10px] font-medium text-white/70 mt-1 uppercase tracking-widest">No pending deliverables, payouts, or requests.</p>
+                <p className="text-sm font-black text-white">No pending tasks.</p>
               </div>
             )}
           </div>
@@ -337,10 +317,7 @@ export default function TalentDashboard() {
           ) : (
              <div className="h-full flex flex-col items-center justify-center text-center opacity-40 pb-10">
                 <BellRing className="w-8 h-8 text-[#18181B] dark:text-[#FAFAFA] mb-2 opacity-50" />
-                <p className="text-sm font-black text-[#18181B] dark:text-[#FAFAFA]">No Recent Updates</p>
-                <p className="text-[10px] font-bold text-[#71717A] dark:text-[#A1A1AA] uppercase tracking-widest mt-1">
-                  Activity from your gigs, wallet, and chats will appear here.
-                </p>
+                <p className="text-sm font-black text-[#18181B] dark:text-[#FAFAFA]">No recent updates.</p>
               </div>
           )}
         </div>

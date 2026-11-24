@@ -1,7 +1,7 @@
 // src/components/organisms/IssueMOAModal.tsx
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -16,7 +16,6 @@ import {
   Building2,
   User,
   ShieldCheck,
-  CheckCircle2,
 } from "lucide-react";
 import { toast } from "sonner";
 import { MOAPayload, generateMOAReference, formatCurrencyPHP } from "@/lib/moa-utils";
@@ -70,10 +69,7 @@ export function IssueMOAModal({
   const isRevision = Boolean(existingMOA && existingMessageId);
 
   // Portal mount check for Next.js SSR hydration safety
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const mounted = useSyncExternalStore(() => () => {}, () => true, () => false);
 
   // Lock body scroll and handle Escape key
   useEffect(() => {
@@ -120,6 +116,7 @@ export function IssueMOAModal({
 
   // Auto-pre-fill on open or context changes
   useEffect(() => {
+    /* eslint-disable react-hooks/set-state-in-effect */
     if (!isOpen) return;
 
     if (existingMOA) {
@@ -161,6 +158,7 @@ export function IssueMOAModal({
 
     // Default rate recommendation
     setAgreedRate(talentMinRate ? talentMinRate.toString() : "8000");
+    /* eslint-enable react-hooks/set-state-in-effect */
   }, [isOpen, clientUser, linkedBooking, existingMOA, talentMinRate, talentName]);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -309,11 +307,8 @@ export function IssueMOAModal({
               </div>
               <div>
                 <h3 className="text-base sm:text-lg font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tight">
-                  {isRevision ? "Revise Terms & Reissue MOA" : "Generate & Sign Memorandum of Agreement"}
+                  {isRevision ? "Revise MOA" : "Issue MOA"}
                 </h3>
-                <p className="text-[10px] font-bold text-[#71717A] dark:text-[#A1A1AA] uppercase tracking-widest mt-0.5">
-                  Pre-filled from active chat thread • Talent digital signature required
-                </p>
               </div>
             </div>
 
@@ -333,10 +328,7 @@ export function IssueMOAModal({
             <div className="space-y-4">
               <div className="flex items-center justify-between border-b border-[#E4E4E7] dark:border-[#27272A] pb-2">
                 <span className="text-[9px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA]">
-                  Client Recipient Details
-                </span>
-                <span className="text-[9px] font-bold text-[#71717A] dark:text-[#A1A1AA]">
-                  Party of the First Part
+                  Client Details
                 </span>
               </div>
 

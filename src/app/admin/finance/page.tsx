@@ -6,10 +6,10 @@ import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence, Variants } from "framer-motion";
 import { 
-  Wallet, Star, Calculator, FileText, BarChart3, Search, 
+  Wallet, Calculator, FileText, BarChart3, Search, 
   ChevronDown, Download, TrendingUp, Banknote, 
   UserPlus, Loader2, X, AlertCircle, Lock, CheckCircle2, Clock, 
-  Eye, ArrowRight, ShieldCheck, Activity, DollarSign, Calendar, Zap
+  Eye, ShieldCheck, Activity, Zap
 } from "lucide-react";
 import { ModuleHeader } from "@/components/organisms/ModuleHeader";
 import { exportToCSV, exportToPDF } from "@/lib/export-utils";
@@ -543,11 +543,6 @@ export default function FinancialOperationsPage() {
         icon={<Wallet className="w-5 h-5" />}
         title="Financial Operations"
         breadcrumb="Ledger & Treasury"
-        badge={
-          <span className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#71717A]">
-            Escrow Guarded
-          </span>
-        }
         gradientFrom="from-charcoal"
         gradientTo="to-charcoal"
         shadowColor="shadow-black/10"
@@ -644,16 +639,11 @@ export default function FinancialOperationsPage() {
                         <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#71717A] dark:text-[#A1A1AA] pointer-events-none" />
                       </div>
 
-                      {/* Callout banner if selected event has approved deliverable */}
+                      {/* Status indicator if selected event has approved deliverable */}
                       {selectedEvent?.deliverables?.some((d: any) => d.status === "VERIFIED") && (
-                        <div className="p-3 bg-[#F4F4F5] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] rounded-xl flex items-start gap-2.5 text-[#18181B] dark:text-[#FAFAFA] text-xs mt-2 shadow-xs">
-                          <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-[#18181B] dark:text-[#FAFAFA]" />
-                          <div>
-                            <p className="font-black text-[11px] uppercase tracking-wide">Proof of Work Verified</p>
-                            <p className="text-[10px] font-medium text-[#71717A] dark:text-[#A1A1AA] mt-0.5 leading-relaxed">
-                              Deliverable was approved by Comms Director. All {talents.length} involved talent(s) have been auto-populated below with balanced fee shares.
-                            </p>
-                          </div>
+                        <div className="flex items-center gap-2 text-xs font-semibold text-[#18181B] dark:text-[#FAFAFA] mt-2">
+                          <CheckCircle2 className="w-4 h-4 shrink-0 text-[#18181B] dark:text-[#FAFAFA]" />
+                          <span className="text-[11px] font-bold">Deliverable Verified • Talents Auto-Populated</span>
                         </div>
                       )}
                     </div>
@@ -1032,7 +1022,7 @@ export default function FinancialOperationsPage() {
                   })}
                   {!isLoading && filteredLedgers.length === 0 && (
                     <div className="p-8 text-center opacity-50 text-xs font-black text-[#18181B] dark:text-[#FAFAFA]">
-                      No clearance records match your criteria.
+                      No transactions found.
                     </div>
                   )}
                 </div>
@@ -1043,11 +1033,11 @@ export default function FinancialOperationsPage() {
                     <thead className="bg-[#F4F4F5] dark:bg-[#27272A] border-b border-[#E4E4E7] dark:border-[#3F3F46] sticky top-0 z-10">
                       <tr>
                         <th className="px-6 py-4 text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] whitespace-nowrap">Date</th>
-                        <th className="px-6 py-4 text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] whitespace-nowrap">Event Record</th>
-                        <th className="px-6 py-4 text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] whitespace-nowrap">Talent Recipient</th>
+                        <th className="px-6 py-4 text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] whitespace-nowrap">Event</th>
+                        <th className="px-6 py-4 text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] whitespace-nowrap">Talent</th>
                         <th className="px-6 py-4 text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] whitespace-nowrap">Net Payable</th>
-                        <th className="px-6 py-4 text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] whitespace-nowrap">Status Guard</th>
-                        <th className="px-6 py-4 text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] text-right whitespace-nowrap">Inspector</th>
+                        <th className="px-6 py-4 text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] whitespace-nowrap">Status</th>
+                        <th className="px-6 py-4 text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] text-right whitespace-nowrap">Action</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-[#E4E4E7] dark:divide-[#27272A]">
@@ -1100,7 +1090,7 @@ export default function FinancialOperationsPage() {
                       {!isLoading && filteredLedgers.length === 0 && (
                         <tr>
                           <td colSpan={6} className="p-12 text-center opacity-50 text-sm font-black text-[#18181B] dark:text-[#FAFAFA]">
-                            No ledger clearance entries found.
+                            No transactions found.
                           </td>
                         </tr>
                       )}
@@ -1131,7 +1121,7 @@ export default function FinancialOperationsPage() {
                 <div className="flex items-center gap-2">
                   <Clock className="w-4 h-4 text-[#18181B] dark:text-[#FAFAFA]" />
                   <span className="text-[10px] font-black uppercase tracking-widest text-[#18181B] dark:text-[#FAFAFA]">
-                    Reporting Time Horizon:
+                    Time Horizon:
                   </span>
                 </div>
 
@@ -1166,9 +1156,6 @@ export default function FinancialOperationsPage() {
                   <h3 className="text-2xl sm:text-3xl lg:text-4xl font-heading font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tight tabular-nums">
                     ₱{horizonGross.toLocaleString()}
                   </h3>
-                  <p className="text-[10px] text-[#71717A] dark:text-[#A1A1AA] mt-1.5 sm:mt-2">
-                    Total transaction volume for selected window
-                  </p>
                 </div>
 
                 {/* Safe in Escrow */}
@@ -1182,9 +1169,6 @@ export default function FinancialOperationsPage() {
                   <h3 className="text-2xl sm:text-3xl lg:text-4xl font-heading font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tight tabular-nums">
                     ₱{horizonEscrow.toLocaleString()}
                   </h3>
-                  <p className="text-[10px] text-[#71717A] dark:text-[#A1A1AA] mt-1.5 sm:mt-2">
-                    Guarded safely until event execution sign-off
-                  </p>
                 </div>
 
                 {/* Average Escrow Turnaround */}
@@ -1198,9 +1182,6 @@ export default function FinancialOperationsPage() {
                   <h3 className="text-2xl sm:text-3xl lg:text-4xl font-heading font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tight tabular-nums">
                     3.8 Days
                   </h3>
-                  <p className="text-[10px] text-[#71717A] dark:text-[#A1A1AA] mt-1.5 sm:mt-2">
-                    Average speed from client deposit to release
-                  </p>
                 </div>
 
                 {/* Upcoming Ready to Release */}
@@ -1214,9 +1195,6 @@ export default function FinancialOperationsPage() {
                   <h3 className="text-2xl sm:text-3xl lg:text-4xl font-heading font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tight tabular-nums">
                     ₱{horizonReady.toLocaleString()}
                   </h3>
-                  <p className="text-[10px] text-[#71717A] dark:text-[#A1A1AA] mt-1.5 sm:mt-2">
-                    Event finished, available for immediate claim
-                  </p>
                 </div>
               </div>
 
@@ -1226,7 +1204,7 @@ export default function FinancialOperationsPage() {
                   <div className="flex items-center gap-2">
                     <ShieldCheck className="w-4 h-4 text-[#18181B] dark:text-[#FAFAFA]" />
                     <h3 className="text-sm font-black uppercase tracking-widest text-[#18181B] dark:text-[#FAFAFA]">
-                      Escrow Fund Health & Liquidity Distribution
+                      Escrow &amp; Liquidity
                     </h3>
                   </div>
                   <span className="text-[10px] font-bold text-[#71717A] dark:text-[#A1A1AA]">
@@ -1291,16 +1269,11 @@ export default function FinancialOperationsPage() {
               <div className="bg-white dark:bg-[#18181B] p-6 sm:p-10 rounded-[1.5rem] sm:rounded-[2rem] border border-[#E4E4E7] dark:border-[#27272A] shadow-sm relative">
                 
                 <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-10">
-                  <div>
-                    <div className="flex items-center gap-2 mb-1">
-                      <div className="w-2.5 h-2.5 rounded-full bg-[#18181B] dark:bg-[#FAFAFA]"></div>
-                      <h3 className="text-base sm:text-lg font-black uppercase tracking-widest text-[#18181B] dark:text-[#FAFAFA]">
-                        Financial Matrix: Flow vs Retainer
-                      </h3>
-                    </div>
-                    <p className="text-xs font-bold text-[#71717A] dark:text-[#A1A1AA]">
-                      Breakdown of Gross Revenue vs Net Talent Payouts vs Agency Retained Profit.
-                    </p>
+                  <div className="flex items-center gap-2">
+                    <div className="w-2.5 h-2.5 rounded-full bg-[#18181B] dark:bg-[#FAFAFA]"></div>
+                    <h3 className="text-base sm:text-lg font-black uppercase tracking-widest text-[#18181B] dark:text-[#FAFAFA]">
+                      Cashflow Matrix
+                    </h3>
                   </div>
                   
                   <div className="flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto">

@@ -8,7 +8,7 @@ import { motion, AnimatePresence, Variants } from "framer-motion";
 import { 
   Calendar as CalendarIcon, MapPin, Clock, Users, Plus, X, 
   ChevronLeft, ChevronRight, AtSign, CheckCircle2,
-  ShieldAlert, Send, LayoutList, Loader2, Pencil, Trash2, Download
+  ShieldAlert, Send, Loader2, Pencil, Trash2, Download
 } from "lucide-react";
 
 // --- SERVER ACTIONS ---
@@ -22,7 +22,7 @@ import {
   acceptTalentBid,
   rejectTalentBid
 } from "@/actions/events";
-import { SYSTEM_ROLE_TAGS, getRoleDisplayLabel, matchTalentCategoryToRole } from "@/lib/event-constants";
+import { SYSTEM_ROLE_TAGS, getRoleDisplayLabel } from "@/lib/event-constants";
 import { formatRateRange } from "@/lib/rate-utils";
 import { exportToCSV } from "@/lib/export-utils";
 import { ConfirmActionModal } from "@/components/molecules/ConfirmActionModal";
@@ -609,9 +609,6 @@ export default function TalentCalendarPage() {
                   <span className="w-2 h-2 rounded-full bg-[#71717A] dark:bg-[#A1A1AA] shadow-sm" /> Looking for Talent
                 </span>
               </div>
-              <span className="text-[8.5px] uppercase font-black tracking-wider text-[#71717A] dark:text-[#A1A1AA] sm:hidden">
-                Tap date for details
-              </span>
             </div>
           </div>
 
@@ -722,10 +719,6 @@ export default function TalentCalendarPage() {
             className="hidden xl:flex w-[380px] bg-white dark:bg-[#18181B] rounded-[2.5rem] border border-[#E4E4E7] dark:border-[#27272A] shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex-col overflow-hidden shrink-0"
           >
             <div className="p-6 border-b border-[#E4E4E7] dark:border-[#27272A] bg-[#FAFAFA] dark:bg-[#18181B] shrink-0">
-              <div className="flex items-center gap-2 mb-1">
-                <LayoutList className="w-3.5 h-3.5 text-[#18181B] dark:text-[#FAFAFA]" />
-                <h3 className="text-[10px] font-black text-[#71717A] dark:text-[#A1A1AA] uppercase tracking-widest">Day Schedule</h3>
-              </div>
               <h2 className="text-xl sm:text-2xl font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tight">
                 {selectedDay ? `${monthName.substring(0,3)} ${selectedDay}, ${year}` : "Select a Date"}
               </h2>
@@ -845,8 +838,7 @@ export default function TalentCalendarPage() {
                   <div className="w-12 h-12 bg-[#F4F4F5] dark:bg-[#27272A] rounded-2xl flex items-center justify-center mb-2.5 border border-[#E4E4E7] dark:border-[#3F3F46]">
                     <CalendarIcon className="w-5 h-5 text-[#18181B] dark:text-[#FAFAFA]" />
                   </div>
-                  <p className="text-xs font-black text-[#18181B] dark:text-[#FAFAFA]">No Events on this Date</p>
-                  <p className="text-[10px] font-medium text-[#71717A] dark:text-[#A1A1AA] mt-0.5">Select another date or tap &apos;Draft Event&apos; above.</p>
+                  <p className="text-xs font-black text-[#18181B] dark:text-[#FAFAFA]">No events on this date.</p>
                 </div>
               )}
             </div>
@@ -859,15 +851,9 @@ export default function TalentCalendarPage() {
           ========================================= */}
       <div className="flex xl:hidden flex-col w-full bg-white/90 dark:bg-[#18181B]/95 backdrop-blur-xl rounded-2xl sm:rounded-[2.5rem] border border-[#E4E4E7] dark:border-[#27272A] shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-none overflow-hidden">
         <div className="p-4 sm:p-6 border-b border-[#E4E4E7] dark:border-[#27272A] bg-transparent flex items-center justify-between shrink-0">
-          <div>
-            <div className="flex items-center gap-1.5 mb-1">
-              <LayoutList className="w-3.5 h-3.5 text-[#18181B] dark:text-[#FAFAFA]" />
-              <h3 className="text-[10px] font-black text-[#71717A] dark:text-[#A1A1AA] uppercase tracking-widest">Day Schedule</h3>
-            </div>
-            <h2 className="text-xl sm:text-2xl font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tight">
-              {selectedDay ? `${monthName.substring(0,3)} ${selectedDay}, ${year}` : "Select a Date"}
-            </h2>
-          </div>
+          <h2 className="text-xl sm:text-2xl font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tight">
+            {selectedDay ? `${monthName.substring(0,3)} ${selectedDay}, ${year}` : "Select a Date"}
+          </h2>
           <span className="px-2.5 py-1 rounded-full text-[9px] font-black uppercase tracking-wider bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7] dark:border-[#3F3F46]">
             {selectedDay && eventsByDay[selectedDay.toString()] ? `${eventsByDay[selectedDay.toString()].length} ${eventsByDay[selectedDay.toString()].length === 1 ? 'Gig' : 'Gigs'}` : '0 Gigs'}
           </span>
@@ -985,8 +971,7 @@ export default function TalentCalendarPage() {
               <div className="w-12 h-12 bg-[#F4F4F5] dark:bg-[#27272A] rounded-2xl flex items-center justify-center mb-2.5 border border-[#E4E4E7] dark:border-[#3F3F46]">
                 <CalendarIcon className="w-5 h-5 text-[#18181B] dark:text-[#FAFAFA]" />
               </div>
-              <p className="text-xs font-black text-[#18181B] dark:text-[#FAFAFA]">No Events on this Date</p>
-              <p className="text-[10px] font-medium text-[#71717A] dark:text-[#A1A1AA] mt-0.5">Tap &apos;Draft Event&apos; above to schedule logistics.</p>
+              <p className="text-xs font-black text-[#18181B] dark:text-[#FAFAFA]">No events on this date.</p>
             </div>
           )}
         </div>
@@ -1059,19 +1044,16 @@ export default function TalentCalendarPage() {
                 <div className="h-px bg-[#E4E4E7] dark:bg-[#27272A] w-full"></div>
 
                 <div>
-                  <div className="flex items-center gap-2 mb-1.5 ml-1">
+                  <div className="flex items-center gap-2 mb-2 ml-1">
                     <label className="text-[9px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA]">Talent Allocation Engine</label>
                     <ShieldAlert className="w-3.5 h-3.5 text-[#71717A] dark:text-[#A1A1AA]" />
                   </div>
-                  <p className="text-[10px] font-medium text-[#71717A] dark:text-[#A1A1AA] mb-3 ml-1 leading-relaxed">
-                    Type <span className="text-[#18181B] dark:text-[#FAFAFA] font-bold">@</span> to summon existing talents or post a global role bid.
-                  </p>
                   
                   <div className="bg-[#FAFAFA] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] rounded-2xl p-3 min-h-[120px] shadow-sm focus-within:bg-white dark:focus-within:bg-[#18181B] focus-within:border-[#18181B] dark:focus-within:border-[#FAFAFA] focus-within:ring-4 focus-within:ring-[#18181B]/5 dark:focus-within:ring-white/5 transition-all cursor-text flex flex-wrap gap-2 items-start content-start relative">
                     {/* Auto-included Drafter Badge for Talents */}
                     {(activeUserRole === "TALENT" || myTalentProfile) && (
                       <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[10px] font-black uppercase tracking-widest shadow-sm border bg-[#18181B] text-[#FFFFFF] dark:bg-[#FAFAFA] dark:text-[#18181B] border-[#18181B] dark:border-[#FAFAFA]">
-                        You (Event Lead / Drafter)
+                        You
                       </span>
                     )}
 
@@ -1219,17 +1201,12 @@ export default function TalentCalendarPage() {
             >
               <div className="p-5 sm:p-6 border-b border-[#E4E4E7] dark:border-[#27272A] flex items-center justify-between shrink-0 bg-[#FAFAFA] dark:bg-[#18181B]">
                 <div>
-                  <div className="flex items-center gap-2 mb-1">
-                    <span className="px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7] dark:border-[#3F3F46]">
-                      Casting Review
-                    </span>
-                    <span className="text-[10px] font-bold text-[#71717A] dark:text-[#A1A1AA]">
-                      {reviewEvent.bids?.length || 0} applicants
-                    </span>
-                  </div>
                   <h3 className="text-xl font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tight">
                     {reviewEvent.title}
                   </h3>
+                  <span className="text-[10px] font-bold text-[#71717A] dark:text-[#A1A1AA]">
+                    {reviewEvent.bids?.length || 0} applicants
+                  </span>
                 </div>
                 <button
                   onClick={() => setReviewEvent(null)}
@@ -1301,7 +1278,7 @@ export default function TalentCalendarPage() {
                   ))
                 ) : (
                   <p className="text-center py-8 text-xs font-bold text-[#71717A] dark:text-[#A1A1AA]">
-                    No applicants have shown interest yet.
+                    No applicants yet.
                   </p>
                 )}
               </div>

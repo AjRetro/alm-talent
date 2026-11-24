@@ -2,7 +2,7 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import { Star, ShieldCheck, CheckCircle2 } from "lucide-react";
+import { Star, CheckCircle2 } from "lucide-react";
 
 export interface TalentMiniProfileData {
   id?: string;
@@ -94,17 +94,6 @@ export const TalentMiniProfileCard: React.FC<TalentMiniProfileCardProps> = ({
             {displayRate}
           </p>
         </div>
-      </div>
-
-      {/* Footer Tag */}
-      <div className="mt-2.5 flex items-center justify-between text-[8px] font-medium text-[#71717A]">
-        <span className="text-[#18181B] dark:text-[#F4F4F5] font-bold">
-          Ready to Assign
-        </span>
-        <span className="flex items-center gap-1">
-          <ShieldCheck className="w-2.5 h-2.5 text-brand" />
-          ALM Verified
-        </span>
       </div>
     </motion.div>
   );
