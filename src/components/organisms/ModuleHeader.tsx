@@ -31,7 +31,6 @@ export function ModuleHeader({
   title,
   description,
   actionButtons,
-  breadcrumb = "Command Center",
   badge,
 }: ModuleHeaderProps) {
   return (
@@ -39,34 +38,23 @@ export function ModuleHeader({
       variants={itemVariants}
       className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 sm:gap-6 bg-white dark:bg-[#18181B] p-5 sm:p-7 rounded-2xl sm:rounded-3xl border border-[#E4E4E7] dark:border-[#27272A] shadow-sm shrink-0 w-full min-w-0"
     >
-      <div className="flex items-start sm:items-center gap-3.5 sm:gap-4 min-w-0 flex-1">
+      <div className="flex items-center gap-3.5 sm:gap-4 min-w-0 flex-1">
         <div className="w-11 h-11 sm:w-12 sm:h-12 bg-[#18181B] dark:bg-[#27272A] border border-[#27272A] dark:border-[#3F3F46] rounded-2xl flex items-center justify-center text-white shrink-0 shadow-sm">
           {icon}
         </div>
 
         <div className="min-w-0 flex-1">
-          {/* Breadcrumb / Kicker */}
-          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 mb-1">
-            <span className="text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-[#71717A] dark:text-[#A1A1AA] truncate">
-              {breadcrumb}
-            </span>
-            <span className="text-[10px] text-[#A1A1AA] dark:text-[#71717A] select-none">
-              {"//"}
-            </span>
-            <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#52525B] dark:text-[#D4D4D8] truncate">
+          {/* Title & Badge */}
+          <div className="flex flex-wrap items-center gap-2.5">
+            <h1 className="text-xl sm:text-2xl font-heading font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tight uppercase leading-tight truncate">
               {title}
-            </span>
-            {badge && <div className="inline-flex items-center shrink-0 ml-1">{badge}</div>}
+            </h1>
+            {badge && <div className="inline-flex items-center shrink-0">{badge}</div>}
           </div>
-
-          {/* Title */}
-          <h1 className="text-xl sm:text-2xl font-heading font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tight uppercase leading-tight truncate">
-            {title}
-          </h1>
 
           {/* Optional Subtitle */}
           {description && (
-            <p className="text-xs sm:text-sm text-[#52525B] dark:text-[#A1A1AA] mt-0.5 line-clamp-2 sm:line-clamp-1 leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#52525B] dark:text-[#A1A1AA] mt-1 line-clamp-2 sm:line-clamp-1 leading-relaxed">
               {description}
             </p>
           )}

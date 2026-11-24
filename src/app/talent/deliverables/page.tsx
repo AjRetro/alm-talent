@@ -4,32 +4,31 @@ import { toast } from "sonner";
 import { useState, useEffect, useMemo } from "react";
 import { useSession } from "next-auth/react";
 import { motion, AnimatePresence, Variants } from "framer-motion";
-import { FilterSortBar } from "@/components/molecules/FilterSortBar";
 import { exportToCSV } from "@/lib/export-utils";
 import { TablePagination } from "@/components/molecules/TablePagination";
 import { usePagination } from "@/hooks/usePagination";
 import {
-  FileUp, UploadCloud, CheckCircle2, AlertCircle, 
-  Clock, Link as LinkIcon, Image as ImageIcon, X, 
-  Plus, RefreshCw, Send, ShieldAlert, Calendar, MessageSquare, Loader2, Download, Trash2
+  FileUp, UploadCloud, CheckCircle2, AlertCircle,
+  Clock, Link as LinkIcon, Image as ImageIcon, X,
+  Plus, RefreshCw, Send, ShieldAlert, Calendar, MessageSquare, Loader2, Download
 } from "lucide-react";
 import { uploadMultipleImages } from "@/lib/upload-engine";
 
 // --- SERVER ACTIONS ---
-import { 
-  getMyDeliverables, 
-  submitDeliverableProof, 
-  createAndSubmitUnlistedDeliverable 
+import {
+  getMyDeliverables,
+  submitDeliverableProof,
+  createAndSubmitUnlistedDeliverable
 } from "@/actions/talent-deliverables";
 
 // --- ANIMATION VARIANTS ---
-const container: Variants = { 
-  hidden: { opacity: 0 }, 
-  show: { opacity: 1, transition: { staggerChildren: 0.1 } } 
+const container: Variants = {
+  hidden: { opacity: 0 },
+  show: { opacity: 1, transition: { staggerChildren: 0.1 } }
 };
-const item: Variants = { 
-  hidden: { opacity: 0, y: 20 }, 
-  show: { opacity: 1, y: 0, transition: { type: "spring" as const, stiffness: 300, damping: 24 } } 
+const item: Variants = {
+  hidden: { opacity: 0, y: 20 },
+  show: { opacity: 1, y: 0, transition: { type: "spring" as const, stiffness: 300, damping: 24 } }
 };
 
 export default function TalentDeliverables() {
@@ -41,7 +40,7 @@ export default function TalentDeliverables() {
 
   const [isSubmitModalOpen, setIsSubmitModalOpen] = useState(false);
   const [selectedDeliverable, setSelectedDeliverable] = useState<any | null>(null);
-  
+
   // Form State
   const [linkInput, setLinkInput] = useState("");
   const [attachments, setAttachments] = useState<string[]>([]);
@@ -49,10 +48,10 @@ export default function TalentDeliverables() {
   const [uploadProgress, setUploadProgress] = useState<{ percent: number; status: string } | null>(null);
   const [unlistedEventName, setUnlistedEventName] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [delivSearch, setDelivSearch] = useState("");
-  const [delivTab, setDelivTab] = useState("All");
-  const [delivSort, setDelivSort] = useState("date");
-  const [delivSortDir, setDelivSortDir] = useState("desc");
+  const [delivSearch] = useState<string>("");
+  const [delivTab] = useState<string>("All");
+  const [delivSort] = useState<string>("date");
+  const [delivSortDir] = useState<string>("desc");
 
   // --- DATA FETCHING ---
   const loadData = async () => {
@@ -79,7 +78,7 @@ export default function TalentDeliverables() {
   const submissionLog = useMemo(() => {
     let result = deliverables.filter((d: any) => d.status !== "AWAITING_DATA");
     if (delivTab !== "All") {
-      const map: Record<string,string> = { "Under Review": "UNDER_REVIEW", "Verified": "VERIFIED", "Rejected": "REJECTED" };
+      const map: Record<string, string> = { "Under Review": "UNDER_REVIEW", "Verified": "VERIFIED", "Rejected": "REJECTED" };
       result = result.filter((d: any) => d.status === map[delivTab]);
     }
     if (delivSearch.trim()) {
@@ -128,7 +127,7 @@ export default function TalentDeliverables() {
   };
 
   const openSubmitModal = (deliverable?: any) => {
-    setSelectedDeliverable(deliverable || null); 
+    setSelectedDeliverable(deliverable || null);
     setLinkInput(deliverable?.link || "");
     setAttachments(deliverable?.attachments && Array.isArray(deliverable.attachments) ? deliverable.attachments : []);
     setUnlistedEventName("");
@@ -179,7 +178,7 @@ export default function TalentDeliverables() {
 
   const handleSubmit = async () => {
     if (!userId) return;
-    
+
     const cleanLink = linkInput.trim();
     const hasLink = Boolean(cleanLink);
     const hasImages = attachments.length > 0;
@@ -231,7 +230,7 @@ export default function TalentDeliverables() {
 
   return (
     <motion.div variants={container} initial="hidden" animate="show" className="flex flex-col gap-6 pb-10 relative">
-      
+
       {/* =========================================
           HEADER 
           ========================================= */}
@@ -263,7 +262,7 @@ export default function TalentDeliverables() {
       </motion.div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 relative">
-        
+
         {isLoading && (
           <div className="absolute inset-0 bg-white/50 dark:bg-[#09090B]/50 backdrop-blur-sm z-10 flex items-center justify-center rounded-[2.5rem]">
             <Loader2 className="w-8 h-8 text-[#18181B] dark:text-[#FAFAFA] animate-spin" />
@@ -291,14 +290,14 @@ export default function TalentDeliverables() {
                   </div>
                   <h3 className="text-sm font-black text-[#18181B] dark:text-[#FAFAFA] mb-1 truncate">{deliv.event.name}</h3>
                   <p className="text-[10px] font-bold text-[#71717A] dark:text-[#A1A1AA] uppercase tracking-widest truncate">{deliv.event.location || "TBA"}</p>
-                  
+
                   {deliv.feedback && (
                     <div className="mt-3 bg-[#F4F4F5] dark:bg-[#27272A] p-2.5 rounded-lg border border-[#E4E4E7] dark:border-[#3F3F46] text-[9px] font-medium text-[#71717A] dark:text-[#A1A1AA]">
                       <MessageSquare className="w-3 h-3 inline mr-1 text-[#18181B] dark:text-[#FAFAFA]" /> {deliv.feedback}
                     </div>
                   )}
 
-                  <button 
+                  <button
                     onClick={() => openSubmitModal(deliv)}
                     className="w-full mt-4 bg-[#18181B] text-[#FFFFFF] dark:bg-[#FAFAFA] dark:text-[#18181B] hover:bg-[#27272A] dark:hover:bg-[#E4E4E7] border border-[#18181B] dark:border-[#FAFAFA] py-2.5 rounded-xl text-[9px] font-black uppercase tracking-widest transition-all shadow-sm flex items-center justify-center gap-2 cursor-pointer"
                   >
@@ -311,8 +310,7 @@ export default function TalentDeliverables() {
               {!isLoading && pendingActions.length === 0 && (
                 <div className="h-full flex flex-col items-center justify-center text-center opacity-40 py-10">
                   <CheckCircle2 className="w-10 h-10 text-[#18181B] dark:text-[#FAFAFA] mb-3" />
-                  <p className="text-sm font-black text-[#18181B] dark:text-[#FAFAFA]">All Caught Up!</p>
-                  <p className="text-[10px] font-bold text-[#71717A] dark:text-[#A1A1AA] mt-1 uppercase tracking-widest">No pending submissions.</p>
+                  <p className="text-sm font-black text-[#18181B] dark:text-[#FAFAFA]">No pending deliverables.</p>
                 </div>
               )}
             </div>
@@ -327,7 +325,7 @@ export default function TalentDeliverables() {
             <div className="p-6 md:p-8 border-b border-[#E4E4E7] dark:border-[#27272A] bg-[#FAFAFA] dark:bg-[#18181B] shrink-0">
               <h3 className="text-lg font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tight">Submission Log</h3>
             </div>
-            
+
             <div className="flex-1 overflow-x-auto custom-scrollbar">
               {/* Desktop Table View (>= md) */}
               <div className="hidden md:block">
@@ -360,7 +358,7 @@ export default function TalentDeliverables() {
                               <span className="text-[9px] font-bold text-[#71717A]/60 dark:text-[#A1A1AA]/60 italic">Pending Media</span>
                             )}
                           </div>
-                          
+
                           {log.status === "REJECTED" && log.feedback && (
                             <div className="mt-2 flex items-start gap-1.5 p-2 bg-[#F4F4F5] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] rounded-lg text-[9px] font-medium text-[#71717A] dark:text-[#A1A1AA] leading-relaxed max-w-[250px]">
                               <MessageSquare className="w-3 h-3 shrink-0 mt-0.5 text-[#18181B] dark:text-[#FAFAFA]" />
@@ -379,7 +377,7 @@ export default function TalentDeliverables() {
                         <td className="px-6 py-4 text-right">
                           <div className="flex items-center justify-end gap-1.5">
                             {log.status === "REJECTED" ? (
-                              <button 
+                              <button
                                 onClick={() => openSubmitModal(log)}
                                 className="bg-[#18181B] text-[#FFFFFF] dark:bg-[#FAFAFA] dark:text-[#18181B] hover:bg-[#27272A] dark:hover:bg-[#E4E4E7] border border-[#18181B] dark:border-[#FAFAFA] px-3.5 py-2 min-h-[44px] rounded-xl text-[9px] font-black uppercase tracking-widest transition-all shadow-sm inline-flex items-center gap-1.5 cursor-pointer"
                               >
@@ -439,7 +437,7 @@ export default function TalentDeliverables() {
                       </div>
 
                       {log.status === "REJECTED" ? (
-                        <button 
+                        <button
                           onClick={() => openSubmitModal(log)}
                           className="bg-[#18181B] text-[#FFFFFF] dark:bg-[#FAFAFA] dark:text-[#18181B] hover:bg-[#27272A] dark:hover:bg-[#E4E4E7] border border-[#18181B] dark:border-[#FAFAFA] px-4 py-2 min-h-[44px] rounded-xl text-[10px] font-black uppercase tracking-widest transition-all shadow-sm inline-flex items-center gap-1.5 cursor-pointer"
                         >
@@ -490,25 +488,20 @@ export default function TalentDeliverables() {
       <AnimatePresence>
         {isSubmitModalOpen && (
           <>
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
               onClick={() => setIsSubmitModalOpen(false)}
               className="fixed inset-0 bg-[#18181B]/60 dark:bg-black/70 backdrop-blur-md z-50 rounded-3xl"
             />
-            <motion.div 
+            <motion.div
               initial={{ x: "100%", opacity: 0 }} animate={{ x: 0, opacity: 1 }} exit={{ x: "100%", opacity: 0 }}
               transition={{ type: "spring", damping: 25, stiffness: 200 }}
               className="fixed inset-y-0 right-0 sm:top-4 sm:bottom-4 sm:right-4 w-full sm:max-w-md bg-white dark:bg-[#18181B] rounded-none sm:rounded-[2.5rem] shadow-[0_20px_60px_-15px_rgba(0,0,0,0.3)] z-50 flex flex-col overflow-hidden border border-[#E4E4E7] dark:border-[#27272A]"
             >
-              <div className="p-6 sm:p-8 bg-[#FAFAFA] dark:bg-[#18181B] border-b border-[#E4E4E7] dark:border-[#27272A] flex justify-between items-start shrink-0">
-                <div>
-                  <span className="bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7] dark:border-[#3F3F46] px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest mb-3 inline-flex items-center gap-1.5 shadow-sm">
-                    <FileUp className="w-3 h-3 text-current" /> Escrow Release
-                  </span>
-                  <h2 className="text-2xl font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tight">
-                    Submit Proof
-                  </h2>
-                </div>
+              <div className="p-6 sm:p-8 bg-[#FAFAFA] dark:bg-[#18181B] border-b border-[#E4E4E7] dark:border-[#27272A] flex justify-between items-center shrink-0">
+                <h2 className="text-2xl font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tight">
+                  Submit Proof
+                </h2>
                 <button
                   onClick={() => setIsSubmitModalOpen(false)}
                   className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-full bg-[#F4F4F5] dark:bg-[#27272A] flex items-center justify-center hover:bg-[#E4E4E7] dark:hover:bg-[#3F3F46] transition-colors cursor-pointer"
@@ -519,7 +512,7 @@ export default function TalentDeliverables() {
               </div>
 
               <div data-lenis-prevent className="flex-1 overflow-y-auto custom-scrollbar p-6 sm:p-8 space-y-6">
-                
+
                 {/* Event Context */}
                 <div className="space-y-4">
                   {selectedDeliverable ? (
@@ -535,12 +528,12 @@ export default function TalentDeliverables() {
                       <label className="text-[9px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] block mb-1.5 ml-1">Event Designation (Unlisted)</label>
                       <div className="relative">
                         <Calendar className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#71717A] dark:text-[#A1A1AA]" />
-                        <input 
-                          type="text" 
+                        <input
+                          type="text"
                           value={unlistedEventName}
                           onChange={(e) => setUnlistedEventName(e.target.value)}
-                          placeholder="e.g. Corporate Shoot 2026" 
-                          className="w-full bg-[#FAFAFA] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] rounded-xl py-3.5 pl-11 pr-4 text-sm font-bold text-[#18181B] dark:text-[#FAFAFA] placeholder:text-[#71717A] focus:bg-white dark:focus:bg-[#18181B] focus:border-[#18181B] dark:focus:border-[#FAFAFA] focus:ring-4 focus:ring-[#18181B]/5 dark:focus:ring-white/5 transition-all outline-none shadow-sm" 
+                          placeholder="e.g. Corporate Shoot 2026"
+                          className="w-full bg-[#FAFAFA] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] rounded-xl py-3.5 pl-11 pr-4 text-sm font-bold text-[#18181B] dark:text-[#FAFAFA] placeholder:text-[#71717A] focus:bg-white dark:focus:bg-[#18181B] focus:border-[#18181B] dark:focus:border-[#FAFAFA] focus:ring-4 focus:ring-[#18181B]/5 dark:focus:ring-white/5 transition-all outline-none shadow-sm"
                         />
                       </div>
                     </div>
@@ -551,47 +544,41 @@ export default function TalentDeliverables() {
 
                 {/* Section 1: External Proof Link */}
                 <div className="space-y-2">
-                  <div className="flex items-center justify-between">
-                    <label className="text-[9px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] block ml-1">
-                      1. External Resource Link (Google Drive, FB, Cloud)
-                    </label>
-                    <span className="text-[9px] font-bold text-[#71717A]/60 dark:text-[#A1A1AA]/60">Optional if photos uploaded</span>
-                  </div>
+                  <label className="text-[9px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] block ml-1">
+                    External Resource Link (Google Drive, FB, Cloud)
+                  </label>
                   <div className="relative">
                     <LinkIcon className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#71717A] dark:text-[#A1A1AA]" />
-                    <input 
-                      type="url" 
+                    <input
+                      type="url"
                       value={linkInput}
                       onChange={(e) => setLinkInput(e.target.value)}
-                      placeholder="e.g. https://drive.google.com/... or Facebook Post Link" 
-                      className="w-full bg-[#FAFAFA] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] rounded-xl py-3 pl-11 pr-4 text-xs font-bold text-[#18181B] dark:text-[#FAFAFA] placeholder:text-[#71717A] focus:bg-white dark:focus:bg-[#18181B] focus:border-[#18181B] dark:focus:border-[#FAFAFA] focus:ring-4 focus:ring-[#18181B]/5 dark:focus:ring-white/5 transition-all outline-none shadow-sm" 
+                      placeholder="https://drive.google.com/... or post link"
+                      className="w-full bg-[#FAFAFA] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] rounded-xl py-3 pl-11 pr-4 text-xs font-bold text-[#18181B] dark:text-[#FAFAFA] placeholder:text-[#71717A] focus:bg-white dark:focus:bg-[#18181B] focus:border-[#18181B] dark:focus:border-[#FAFAFA] focus:ring-4 focus:ring-[#18181B]/5 dark:focus:ring-white/5 transition-all outline-none shadow-sm"
                     />
                   </div>
-                  <p className="text-[8.5px] font-medium text-[#71717A] dark:text-[#A1A1AA] ml-1">
-                    For Google Drive or Dropbox links, ensure access permissions are set to &quot;Anyone with the link can view&quot;.
-                  </p>
                 </div>
 
                 {/* Section 2: Direct Picture / Screenshot Uploads */}
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
                     <label className="text-[9px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] block ml-1">
-                      2. Direct Photos / Deliverable Screenshots
+                      Photos / Screenshots
                     </label>
                     <span className="text-[9px] font-bold text-[#18181B] dark:text-[#FAFAFA]">
-                      {attachments.length} {attachments.length === 1 ? "Image" : "Images"} Attached
+                      {attachments.length} {attachments.length === 1 ? "Image" : "Images"}
                     </span>
                   </div>
 
                   {/* Upload Drop Zone / Button */}
                   <label className="border-2 border-dashed border-[#E4E4E7] dark:border-[#3F3F46] rounded-2xl p-5 flex flex-col items-center justify-center bg-[#FAFAFA] dark:bg-[#27272A]/50 hover:bg-[#F4F4F5] dark:hover:bg-[#27272A] hover:border-[#18181B] dark:hover:border-[#FAFAFA] transition-all cursor-pointer group relative">
-                    <input 
-                      type="file" 
-                      multiple 
+                    <input
+                      type="file"
+                      multiple
                       accept="image/*"
                       onChange={handleFileUpload}
                       disabled={isUploading}
-                      className="sr-only" 
+                      className="sr-only"
                     />
                     {isUploading ? (
                       <div className="flex flex-col items-center gap-2 py-2">
@@ -601,7 +588,7 @@ export default function TalentDeliverables() {
                         </p>
                         {uploadProgress && (
                           <div className="w-48 bg-[#E4E4E7] dark:bg-[#3F3F46] rounded-full h-1.5 overflow-hidden mt-1">
-                            <div 
+                            <div
                               className="bg-[#18181B] dark:bg-[#FAFAFA] h-full transition-all duration-300"
                               style={{ width: `${uploadProgress.percent}%` }}
                             />
@@ -612,10 +599,10 @@ export default function TalentDeliverables() {
                       <>
                         <UploadCloud className="w-7 h-7 text-[#71717A] dark:text-[#A1A1AA] mb-2 group-hover:text-[#18181B] dark:group-hover:text-[#FAFAFA] transition-colors group-hover:scale-110" />
                         <p className="text-xs font-black text-[#18181B] dark:text-[#FAFAFA] text-center">
-                          Click to upload or drag & drop pictures
+                          Upload Photos
                         </p>
                         <p className="text-[8.5px] font-bold text-[#71717A] dark:text-[#A1A1AA] uppercase tracking-widest mt-1 text-center">
-                          Supports PNG, JPG, WEBP • Max 10MB per photo
+                          PNG, JPG, WEBP • Max 10MB per photo
                         </p>
                       </>
                     )}
@@ -625,7 +612,7 @@ export default function TalentDeliverables() {
                   {attachments.length > 0 && (
                     <div className="grid grid-cols-3 sm:grid-cols-4 gap-2.5 pt-1">
                       {attachments.map((url, idx) => (
-                        <div 
+                        <div
                           key={idx}
                           className="relative aspect-square rounded-xl overflow-hidden border border-[#E4E4E7] dark:border-[#3F3F46] shadow-xs group/img"
                         >
@@ -648,7 +635,7 @@ export default function TalentDeliverables() {
 
               {/* Action Footer */}
               <div className="p-6 bg-white dark:bg-[#18181B] border-t border-[#E4E4E7] dark:border-[#27272A] shrink-0">
-                <button 
+                <button
                   onClick={handleSubmit}
                   disabled={isSubmitting || isUploading}
                   className="w-full bg-[#18181B] text-[#FFFFFF] dark:bg-[#FAFAFA] dark:text-[#18181B] hover:bg-[#27272A] dark:hover:bg-[#E4E4E7] py-4 rounded-xl text-[10px] font-black uppercase tracking-widest hover:scale-[1.01] active:scale-[0.98] transition-all flex items-center justify-center gap-2 shadow-[0_4px_14px_rgba(24,24,27,0.18)] disabled:opacity-50 cursor-pointer"

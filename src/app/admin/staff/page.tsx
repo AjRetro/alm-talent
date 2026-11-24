@@ -272,11 +272,6 @@ export default function StaffAccessPage() {
         icon={<Shield className="w-5 h-5" />}
         title="System Administration"
         breadcrumb="Access & Security"
-        badge={
-          <span className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#71717A]">
-            CEO Exclusive
-          </span>
-        }
         gradientFrom="from-[#18181B]"
         gradientTo="to-[#27272A]"
         shadowColor="shadow-black/5"
@@ -317,7 +312,7 @@ export default function StaffAccessPage() {
             >
               {tab === "Access" && <Key className="w-3.5 h-3.5" />}
               {tab === "Audit" && <Activity className="w-3.5 h-3.5" />}
-              {tab === "Access" ? "Access Management" : "Security Audit Log"}
+              {tab === "Access" ? "Access" : "Audit Log"}
             </button>
           ))}
         </div>
@@ -385,10 +380,7 @@ export default function StaffAccessPage() {
 
               {/* DATA TABLE */}
               <div className="bg-white dark:bg-[#18181B] rounded-[1.5rem] sm:rounded-[2rem] border border-[#E4E4E7] dark:border-[#27272A] shadow-[0_8px_30px_rgb(0,0,0,0.04)] overflow-hidden">
-                <div className="p-4 border-b border-[#E4E4E7] dark:border-[#27272A] flex flex-col sm:flex-row justify-between items-center gap-4 bg-[#FAFAFA] dark:bg-[#18181B]">
-                  <div className="flex gap-2">
-                    <span className="bg-[#18181B] dark:bg-[#FAFAFA] text-white dark:text-[#18181B] px-4 py-2.5 rounded-xl text-[9px] font-black uppercase tracking-widest shadow-sm flex items-center gap-1.5"><Lock className="w-3 h-3"/> Privileged Accounts</span>
-                  </div>
+                <div className="p-4 border-b border-[#E4E4E7] dark:border-[#27272A] flex flex-col sm:flex-row justify-end items-center gap-4 bg-[#FAFAFA] dark:bg-[#18181B]">
                   <div className="relative w-full sm:w-72">
                     <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#71717A] dark:text-[#A1A1AA]" />
                     <input 
@@ -460,10 +452,10 @@ export default function StaffAccessPage() {
                   <table className="w-full text-left border-collapse min-w-[800px] table-fixed">
                     <thead className="bg-[#FAFAFA] dark:bg-[#18181B]">
                       <tr className="border-b border-[#E4E4E7] dark:border-[#27272A]">
-                        <th className="px-8 py-5 text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] w-[35%]">User Identity</th>
-                        <th className="px-6 py-5 text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] w-[25%]">Assigned Role</th>
+                        <th className="px-8 py-5 text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] w-[35%]">User</th>
+                        <th className="px-6 py-5 text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] w-[25%]">Role</th>
                         <th className="px-6 py-5 text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] w-[20%]">Status</th>
-                        <th className="px-8 py-5 text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] text-right w-[20%]">Security Actions</th>
+                        <th className="px-8 py-5 text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] text-right w-[20%]">Actions</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-[#E4E4E7] dark:divide-[#27272A]">
@@ -514,7 +506,7 @@ export default function StaffAccessPage() {
                   {!isLoading && filteredStaff.length === 0 && (
                     <div className="p-12 text-center opacity-50">
                       <ShieldAlert className="w-10 h-10 mx-auto mb-3 text-[#71717A] dark:text-[#A1A1AA]" />
-                      <p className="text-sm font-black text-[#18181B] dark:text-[#FAFAFA]">No privileged users found.</p>
+                      <p className="text-sm font-black text-[#18181B] dark:text-[#FAFAFA]">No users found.</p>
                     </div>
                   )}
                 </div>
@@ -542,9 +534,6 @@ export default function StaffAccessPage() {
                     <Activity className="w-5 h-5 text-[#18181B] dark:text-[#FAFAFA]" />
                     <h2 className="text-xl font-black tracking-tight text-[#18181B] dark:text-[#FAFAFA]">System Activity Log</h2>
                   </div>
-                  <span className="bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7] dark:border-[#3F3F46] px-3 py-1.5 rounded-full text-[9px] font-black uppercase tracking-widest shadow-sm">
-                    Live Feed
-                  </span>
                 </div>
 
                 <div className="flex-1 overflow-y-auto pr-1 sm:pr-3 space-y-4 sm:space-y-6 custom-scrollbar">

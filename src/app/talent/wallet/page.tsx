@@ -4,11 +4,10 @@ import { toast } from "sonner";
 import { useState, useEffect, useMemo } from "react";
 import { useSession } from "next-auth/react";
 import { motion, AnimatePresence, Variants } from "framer-motion";
-import { FilterSortBar } from "@/components/molecules/FilterSortBar";
 import { TablePagination } from "@/components/molecules/TablePagination";
 import { usePagination } from "@/hooks/usePagination";
 import {
-  Wallet, ArrowDownToLine, Receipt, Loader2, 
+  Wallet, Receipt, Loader2, 
   CheckCircle2, Clock, Banknote, ShieldCheck,
   MapPin, X, AlertTriangle, Download, FileText
 } from "lucide-react";
@@ -38,10 +37,10 @@ export default function TalentWallet() {
   // Modal State
   const [isClaimModalOpen, setIsClaimModalOpen] = useState(false);
   const [selectedLedgerId, setSelectedLedgerId] = useState<string | null>(null);
-  const [walletSearch, setWalletSearch] = useState("");
-  const [walletTab, setWalletTab] = useState("All");
-  const [walletSortBy, setWalletSortBy] = useState("date");
-  const [walletSortDir, setWalletSortDir] = useState("desc");
+  const [walletSearch] = useState<string>("");
+  const [walletTab] = useState<string>("All");
+  const [walletSortBy] = useState<string>("date");
+  const [walletSortDir] = useState<string>("desc");
 
   // --- DATA FETCHING ---
   const loadData = async () => {
@@ -369,11 +368,8 @@ export default function TalentWallet() {
           {/* EMPTY STATE */}
           {!isLoading && filteredLedgers.length === 0 && (
             <div className="p-12 flex flex-col items-center justify-center text-center opacity-40">
-              <Receipt className="w-12 h-12 text-[#18181B] dark:text-[#FAFAFA] mb-4" />
-              <h3 className="text-lg font-black text-[#18181B] dark:text-[#FAFAFA]">No Transactions Yet</h3>
-              <p className="text-[10px] font-bold text-[#71717A] dark:text-[#A1A1AA] mt-1 uppercase tracking-widest">
-                Your earnings will appear here once an event is completed.
-              </p>
+              <Receipt className="w-12 h-12 text-[#18181B] dark:text-[#FAFAFA] mb-3" />
+              <h3 className="text-base font-black text-[#18181B] dark:text-[#FAFAFA]">No transactions yet.</h3>
             </div>
           )}
         </div>
@@ -403,32 +399,24 @@ export default function TalentWallet() {
               transition={{ type: "spring", damping: 25, stiffness: 300 }}
               className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[calc(100vw-2rem)] sm:max-w-md bg-white dark:bg-[#18181B] rounded-[2.5rem] shadow-[0_20px_60px_-15px_rgba(0,0,0,0.3)] z-50 flex flex-col overflow-hidden border border-[#E4E4E7] dark:border-[#27272A]"
             >
-              <div className="p-6 sm:p-8 bg-[#FAFAFA] dark:bg-[#18181B] border-b border-[#E4E4E7] dark:border-[#27272A] flex justify-between items-start shrink-0">
-                <div>
-                  <span className="bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7] dark:border-[#3F3F46] px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest mb-3 inline-flex items-center gap-1.5 shadow-sm">
-                    <MapPin className="w-3 h-3 text-current" /> Venue Pickup
-                  </span>
-                  <h2 className="text-2xl font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tight">Funds Ready</h2>
-                </div>
+              <div className="p-6 sm:p-8 bg-[#FAFAFA] dark:bg-[#18181B] border-b border-[#E4E4E7] dark:border-[#27272A] flex justify-between items-center shrink-0">
+                <h2 className="text-2xl font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tight">Venue Pickup</h2>
                 <button
                   onClick={() => setIsClaimModalOpen(false)}
                   className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-full bg-[#F4F4F5] dark:bg-[#27272A] flex items-center justify-center hover:bg-[#E4E4E7] dark:hover:bg-[#3F3F46] transition-colors cursor-pointer"
-                  aria-label="Close funds ready modal"
+                  aria-label="Close venue pickup modal"
                 >
                   <X className="w-5 h-5 text-[#18181B] dark:text-[#FAFAFA]" />
                 </button>
               </div>
 
-              <div data-lenis-prevent className="p-6 sm:p-8 space-y-4">
+              <div data-lenis-prevent className="p-6 sm:p-8">
                 <div className="flex items-start gap-3 bg-[#F4F4F5] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] p-4 rounded-xl">
                   <AlertTriangle className="w-5 h-5 text-[#18181B] dark:text-[#FAFAFA] shrink-0" />
                   <p className="text-xs font-bold text-[#18181B] dark:text-[#FAFAFA] leading-relaxed">
-                    Please proceed to the ALM Agency Office (or the designated event venue) to physically collect your payout. 
+                    Collect your cash or cheque at the ALM Office or event venue before confirming receipt.
                   </p>
                 </div>
-                <p className="text-xs font-medium text-[#71717A] dark:text-[#A1A1AA] text-center mt-2">
-                  Only click the button below <span className="font-black text-[#18181B] dark:text-[#FAFAFA]">after you have physically received your cash or cheque</span> to update your digital ledger.
-                </p>
               </div>
 
               <div className="p-6 bg-white dark:bg-[#18181B] border-t border-[#E4E4E7] dark:border-[#27272A] shrink-0 flex gap-3">

@@ -5,11 +5,11 @@ import { useState, useEffect, useMemo } from "react";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence, Variants } from "framer-motion";
-import { 
-  Wallet, Star, Calculator, FileText, BarChart3, Search, 
-  ChevronDown, Download, TrendingUp, Banknote, 
-  UserPlus, Loader2, X, AlertCircle, Lock, CheckCircle2, Clock, 
-  Eye, ArrowRight, ShieldCheck, Activity, DollarSign, Calendar, Zap
+import {
+  Wallet, Calculator, FileText, BarChart3, Search,
+  ChevronDown, Download, TrendingUp, Banknote,
+  UserPlus, Loader2, X, AlertCircle, Lock, CheckCircle2, Clock,
+  Eye, ShieldCheck, Activity, Zap
 } from "lucide-react";
 import { ModuleHeader } from "@/components/organisms/ModuleHeader";
 import { exportToCSV, exportToPDF } from "@/lib/export-utils";
@@ -133,7 +133,7 @@ export default function FinancialOperationsPage() {
   // Filtered Ledgers for Clearance Ledger Tab
   const filteredLedgers = useMemo(() => {
     let result = [...(ledgers || [])];
-    
+
     // Status Filter Tab
     if (ledgerStatusTab !== "All") {
       result = result.filter(l => l.status === ledgerStatusTab);
@@ -196,12 +196,12 @@ export default function FinancialOperationsPage() {
     description: "",
     confirmLabel: "Confirm",
     variant: "danger",
-    onConfirm: () => {},
+    onConfirm: () => { },
   });
 
   const maxChartValue = useMemo(() => {
     if (!analytics || analytics.length === 0) return 10000;
-    return Math.max(...analytics.map(a => a.gross || 0), 10000); 
+    return Math.max(...analytics.map(a => a.gross || 0), 10000);
   }, [analytics]);
 
   // --- DATA FETCHING ---
@@ -238,7 +238,7 @@ export default function FinancialOperationsPage() {
   useEffect(() => {
     if (!selectedEventId || !events) return;
     const event = events.find(e => e.id === selectedEventId);
-    
+
     if (event) {
       let uniqueTalents = new Map();
 
@@ -295,7 +295,7 @@ export default function FinancialOperationsPage() {
 
       const talentArray = Array.from(uniqueTalents.values());
       const count = talentArray.length;
-      
+
       // Calculate balanced integer percentage shares that sum to EXACTLY 100%
       let shares: number[] = [];
       if (count > 0) {
@@ -303,12 +303,12 @@ export default function FinancialOperationsPage() {
         const remainder = 100 - (base * count);
         shares = talentArray.map((_, idx) => idx === 0 ? base + remainder : base);
       }
-      
-      setTalents(talentArray.map((t: any, i: number) => ({ 
-        id: `t-${Date.now()}-${i}`, 
+
+      setTalents(talentArray.map((t: any, i: number) => ({
+        id: `t-${Date.now()}-${i}`,
         talentId: t.talentId,
-        name: t.name, 
-        role: t.role, 
+        name: t.name,
+        role: t.role,
         share: shares[i] || 0
       })));
     }
@@ -384,7 +384,7 @@ export default function FinancialOperationsPage() {
             setSelectedEventId("");
             setTalents([]);
             await loadData();
-            setActiveTab("Ledger"); 
+            setActiveTab("Ledger");
           } else {
             toast.error(res.error || "Failed to authorize ledger.");
           }
@@ -535,19 +535,14 @@ export default function FinancialOperationsPage() {
 
   return (
     <motion.div variants={container} initial="hidden" animate="show" className="flex flex-col gap-6 relative pb-10">
-      
+
       {/* =========================================
           MODULE HEADER 
           ========================================= */}
-      <ModuleHeader 
+      <ModuleHeader
         icon={<Wallet className="w-5 h-5" />}
         title="Financial Operations"
         breadcrumb="Ledger & Treasury"
-        badge={
-          <span className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#71717A]">
-            Escrow Guarded
-          </span>
-        }
         gradientFrom="from-charcoal"
         gradientTo="to-charcoal"
         shadowColor="shadow-black/10"
@@ -577,14 +572,13 @@ export default function FinancialOperationsPage() {
       <motion.div variants={item} className="flex shrink-0">
         <div className="flex bg-white dark:bg-[#18181B] shadow-sm dark:shadow-none border border-[#E4E4E7] dark:border-[#27272A] p-1.5 rounded-[1.2rem] inline-flex overflow-x-auto custom-scrollbar">
           {(["Calculator", "Ledger", "Analytics"] as const).map((tab) => (
-            <button 
+            <button
               key={tab}
               onClick={() => setActiveTab(tab)}
-              className={`px-6 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all whitespace-nowrap flex items-center gap-2 ${
-                activeTab === tab 
-                  ? "bg-[#18181B] text-white dark:bg-[#FAFAFA] dark:text-[#18181B] shadow-sm border border-[#18181B] dark:border-[#FAFAFA]" 
-                  : "text-[#71717A] dark:text-[#A1A1AA] hover:text-[#18181B] dark:hover:text-[#FAFAFA] hover:bg-[#F4F4F5] dark:hover:bg-[#27272A]"
-              }`}
+              className={`px-6 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all whitespace-nowrap flex items-center gap-2 ${activeTab === tab
+                ? "bg-[#18181B] text-white dark:bg-[#FAFAFA] dark:text-[#18181B] shadow-sm border border-[#18181B] dark:border-[#FAFAFA]"
+                : "text-[#71717A] dark:text-[#A1A1AA] hover:text-[#18181B] dark:hover:text-[#FAFAFA] hover:bg-[#F4F4F5] dark:hover:bg-[#27272A]"
+                }`}
             >
               {tab === "Calculator" && <Calculator className="w-3.5 h-3.5" />}
               {tab === "Ledger" && <FileText className="w-3.5 h-3.5" />}
@@ -607,7 +601,7 @@ export default function FinancialOperationsPage() {
           {activeTab === "Calculator" && (
             <motion.div key="calculator" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} className="flex flex-col gap-6">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                
+
                 {/* Event Setup Form */}
                 <div className="lg:col-span-5 bg-white dark:bg-[#18181B] p-6 sm:p-8 rounded-[1.5rem] sm:rounded-[2rem] border border-[#E4E4E7] dark:border-[#27272A] shadow-sm flex flex-col gap-6">
                   <div className="flex items-center gap-2 border-b border-[#E4E4E7] dark:border-[#27272A] pb-4">
@@ -626,8 +620,8 @@ export default function FinancialOperationsPage() {
                         )}
                       </div>
                       <div className="relative">
-                        <select 
-                          value={selectedEventId} 
+                        <select
+                          value={selectedEventId}
                           onChange={(e) => setSelectedEventId(e.target.value)}
                           className="w-full bg-[#F4F4F5] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] rounded-xl py-3.5 px-4 pr-10 text-xs font-bold text-[#18181B] dark:text-[#FAFAFA] outline-none focus:ring-2 focus:ring-[#18181B]/10 dark:focus:ring-white/10 shadow-sm transition-colors cursor-pointer appearance-none"
                         >
@@ -644,16 +638,11 @@ export default function FinancialOperationsPage() {
                         <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#71717A] dark:text-[#A1A1AA] pointer-events-none" />
                       </div>
 
-                      {/* Callout banner if selected event has approved deliverable */}
+                      {/* Status indicator if selected event has approved deliverable */}
                       {selectedEvent?.deliverables?.some((d: any) => d.status === "VERIFIED") && (
-                        <div className="p-3 bg-[#F4F4F5] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] rounded-xl flex items-start gap-2.5 text-[#18181B] dark:text-[#FAFAFA] text-xs mt-2 shadow-xs">
-                          <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-[#18181B] dark:text-[#FAFAFA]" />
-                          <div>
-                            <p className="font-black text-[11px] uppercase tracking-wide">Proof of Work Verified</p>
-                            <p className="text-[10px] font-medium text-[#71717A] dark:text-[#A1A1AA] mt-0.5 leading-relaxed">
-                              Deliverable was approved by Comms Director. All {talents.length} involved talent(s) have been auto-populated below with balanced fee shares.
-                            </p>
-                          </div>
+                        <div className="flex items-center gap-2 text-xs font-semibold text-[#18181B] dark:text-[#FAFAFA] mt-2">
+                          <CheckCircle2 className="w-4 h-4 shrink-0 text-[#18181B] dark:text-[#FAFAFA]" />
+                          <span className="text-[11px] font-bold">Deliverable Verified • Talents Auto-Populated</span>
                         </div>
                       )}
                     </div>
@@ -662,9 +651,9 @@ export default function FinancialOperationsPage() {
                       <label className="text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA]">Client Gross Payment (PHP)</label>
                       <div className="relative">
                         <span className="absolute left-4 top-1/2 -translate-y-1/2 font-black text-sm text-[#71717A] dark:text-[#A1A1AA]">₱</span>
-                        <input 
-                          type="number" 
-                          value={grossRevenue || ''} 
+                        <input
+                          type="number"
+                          value={grossRevenue || ''}
                           onChange={(e) => setGrossRevenue(Number(e.target.value))}
                           placeholder="0.00"
                           className="w-full bg-[#F4F4F5] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] rounded-xl py-3.5 pl-8 pr-4 text-sm font-black text-[#18181B] dark:text-[#FAFAFA] outline-none focus:bg-white dark:focus:bg-[#18181B] focus:border-[#18181B] dark:focus:border-[#FAFAFA] shadow-sm transition-colors"
@@ -677,7 +666,7 @@ export default function FinancialOperationsPage() {
                         <label className="text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA]">Agency Retainer Rate</label>
                         <span className="text-xs font-black text-[#18181B] dark:text-[#FAFAFA]">{agencyRetainer}%</span>
                       </div>
-                      <input 
+                      <input
                         type="range" min="0" max="50" value={agencyRetainer} onChange={(e) => setAgencyRetainer(Number(e.target.value))}
                         className="w-full accent-[#18181B] dark:accent-[#FAFAFA] cursor-pointer"
                       />
@@ -705,11 +694,10 @@ export default function FinancialOperationsPage() {
                         <div className="w-2 h-2 rounded-full bg-[#18181B] dark:bg-[#FAFAFA]"></div>
                         <h3 className="text-sm font-black uppercase tracking-widest text-[#18181B] dark:text-[#FAFAFA]">Distribution Engine</h3>
                       </div>
-                      <span className={`px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest shadow-sm dark:shadow-none border ${
-                        totalAllocation === 100 
-                          ? "bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border-[#E4E4E7] dark:border-[#3F3F46]" 
-                          : "bg-[#18181B] text-white dark:bg-[#FAFAFA] dark:text-[#18181B] border-[#18181B] dark:border-[#FAFAFA] animate-pulse"
-                      }`}>
+                      <span className={`px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest shadow-sm dark:shadow-none border ${totalAllocation === 100
+                        ? "bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border-[#E4E4E7] dark:border-[#3F3F46]"
+                        : "bg-[#18181B] text-white dark:bg-[#FAFAFA] dark:text-[#18181B] border-[#18181B] dark:border-[#FAFAFA] animate-pulse"
+                        }`}>
                         Allocation: {totalAllocation}%
                       </span>
                     </div>
@@ -725,8 +713,8 @@ export default function FinancialOperationsPage() {
                         {talents?.map((talent) => {
                           const payout = netPool * (talent.share / 100);
                           return (
-                            <motion.div 
-                              key={talent.id} 
+                            <motion.div
+                              key={talent.id}
                               initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }}
                               className="grid grid-cols-12 gap-2 sm:gap-4 items-center px-2"
                             >
@@ -734,11 +722,11 @@ export default function FinancialOperationsPage() {
                                 <button onClick={() => handleConfirmRemoveTalent(talent)} className="shrink-0 p-1.5 bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] rounded-lg hover:bg-[#18181B] hover:text-white dark:hover:bg-[#FAFAFA] dark:hover:text-[#18181B] border border-[#E4E4E7] dark:border-[#3F3F46] transition-colors" title="Remove Talent">
                                   <X className="w-3.5 h-3.5" />
                                 </button>
-                                
+
                                 {talent.id.startsWith('new-') ? (
                                   <div className="relative w-full">
-                                    <select 
-                                      value={talent.talentId || ""} 
+                                    <select
+                                      value={talent.talentId || ""}
                                       onChange={(e) => {
                                         const selected = systemTalents?.find(st => st.id === e.target.value);
                                         if (selected) {
@@ -761,9 +749,9 @@ export default function FinancialOperationsPage() {
                                   </div>
                                 )}
                               </div>
-                              
+
                               <div className="col-span-5 sm:col-span-3 flex flex-col items-center">
-                                <input 
+                                <input
                                   type="number" value={talent.share || ''} onChange={(e) => updateShare(talent.id, Number(e.target.value))}
                                   className="w-full bg-[#F4F4F5] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] rounded-xl py-3 px-4 text-xs font-black text-center text-[#18181B] dark:text-[#FAFAFA] outline-none focus:bg-white dark:focus:bg-[#18181B] focus:border-[#18181B] dark:focus:border-[#FAFAFA] shadow-sm transition-colors"
                                 />
@@ -783,16 +771,16 @@ export default function FinancialOperationsPage() {
                           </div>
                         )}
                       </AnimatePresence>
-                      
+
                       <button onClick={addAdHocTalent} className="mt-4 px-4 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest text-[#18181B] dark:text-[#FAFAFA] hover:bg-[#E4E4E7] dark:hover:bg-[#3F3F46] transition-colors flex items-center gap-1.5 border border-dashed border-[#E4E4E7] dark:border-[#3F3F46] bg-[#F4F4F5] dark:bg-[#27272A]">
                         <UserPlus className="w-3 h-3" /> Add Ad-Hoc Talent
                       </button>
                     </div>
                   </div>
 
-                  <button 
+                  <button
                     onClick={handleAuthorizeLedger}
-                    disabled={totalAllocation !== 100 || !selectedEventId || grossRevenue <= 0 || isAuthorizing || talents.some(t => !t.talentId)} 
+                    disabled={totalAllocation !== 100 || !selectedEventId || grossRevenue <= 0 || isAuthorizing || talents.some(t => !t.talentId)}
                     className="w-full min-h-[48px] bg-[#18181B] text-white dark:bg-[#FAFAFA] dark:text-[#18181B] py-4 rounded-2xl text-[10px] sm:text-xs font-black uppercase tracking-widest hover:bg-[#27272A] dark:hover:bg-white/90 hover:scale-[1.01] active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100 transition-all shadow-xl shadow-black/10 mt-4 flex items-center justify-center gap-2"
                   >
                     {isAuthorizing ? <Loader2 className="w-4 h-4 animate-spin" /> : "Authorize Ledger & Lock Escrow"}
@@ -808,7 +796,7 @@ export default function FinancialOperationsPage() {
               ========================================= */}
           {activeTab === "Ledger" && (
             <motion.div key="ledger" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} className="flex flex-col gap-6">
-              
+
               {/* TOP SUMMARY KPI STRIP */}
               <div className="grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
                 <div className="bg-white dark:bg-[#18181B] p-5 sm:p-6 rounded-[1.8rem] border border-[#E4E4E7] dark:border-[#27272A] shadow-sm relative overflow-hidden group hover:-translate-y-1 transition-transform">
@@ -818,7 +806,7 @@ export default function FinancialOperationsPage() {
                     <TrendingUp className="w-3 h-3" /> YTD Volume
                   </span>
                 </div>
-                
+
                 <div className="bg-white dark:bg-[#18181B] p-5 sm:p-6 rounded-[1.8rem] border border-[#E4E4E7] dark:border-[#27272A] shadow-sm relative overflow-hidden group hover:-translate-y-1 transition-transform">
                   <p className="text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA]">Locked in Escrow</p>
                   <h3 className="text-2xl sm:text-3xl lg:text-4xl font-heading font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tight tabular-nums mt-1">₱{totalEscrowHeld.toLocaleString()}</h3>
@@ -826,7 +814,7 @@ export default function FinancialOperationsPage() {
                     <Lock className="w-3 h-3" /> Active Protection
                   </span>
                 </div>
-                
+
                 <div className="bg-white dark:bg-[#18181B] p-5 sm:p-6 rounded-[1.8rem] border border-[#E4E4E7] dark:border-[#27272A] shadow-sm relative overflow-hidden group hover:-translate-y-1 transition-transform">
                   <p className="text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA]">Ready to Release</p>
                   <h3 className="text-2xl sm:text-3xl lg:text-4xl font-heading font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tight tabular-nums mt-1">₱{totalReadyToClaim.toLocaleString()}</h3>
@@ -834,7 +822,7 @@ export default function FinancialOperationsPage() {
                     Event Verified
                   </span>
                 </div>
-                
+
                 <div className="bg-white dark:bg-[#18181B] p-5 sm:p-6 rounded-[1.8rem] border border-[#E4E4E7] dark:border-[#27272A] shadow-sm relative overflow-hidden group hover:-translate-y-1 transition-transform">
                   <p className="text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA]">Settled & Claimed</p>
                   <h3 className="text-2xl sm:text-3xl lg:text-4xl font-heading font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tight tabular-nums mt-1">₱{totalPaidOut.toLocaleString()}</h3>
@@ -846,10 +834,10 @@ export default function FinancialOperationsPage() {
 
               {/* MAIN CLEARANCE TABLE CONTAINER */}
               <div className="bg-white dark:bg-[#18181B] rounded-[1.5rem] sm:rounded-[2rem] border border-[#E4E4E7] dark:border-[#27272A] shadow-sm overflow-hidden flex flex-col">
-                
+
                 {/* TOOLBAR CONTROLS */}
                 <div className="p-5 sm:p-6 border-b border-[#E4E4E7] dark:border-[#27272A] flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-[#FAFAFA] dark:bg-[#18181B]">
-                  
+
                   {/* Status Filter Pills */}
                   <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 lg:pb-0 w-full lg:w-auto">
                     {[
@@ -861,11 +849,10 @@ export default function FinancialOperationsPage() {
                       <button
                         key={pill.id}
                         onClick={() => setLedgerStatusTab(pill.id as LedgerFilterTab)}
-                        className={`min-h-[44px] px-3.5 py-2 rounded-xl text-[9.5px] font-black uppercase tracking-wider transition-all whitespace-nowrap flex items-center gap-1.5 ${
-                          ledgerStatusTab === pill.id
-                            ? "bg-[#18181B] text-white dark:bg-[#FAFAFA] dark:text-[#18181B] shadow-sm border border-[#18181B] dark:border-[#FAFAFA]"
-                            : "bg-white dark:bg-[#27272A] text-[#71717A] dark:text-[#A1A1AA] hover:bg-[#F4F4F5] dark:hover:bg-[#3F3F46] hover:text-[#18181B] dark:hover:text-[#FAFAFA] border border-[#E4E4E7] dark:border-[#3F3F46]"
-                        }`}
+                        className={`min-h-[44px] px-3.5 py-2 rounded-xl text-[9.5px] font-black uppercase tracking-wider transition-all whitespace-nowrap flex items-center gap-1.5 ${ledgerStatusTab === pill.id
+                          ? "bg-[#18181B] text-white dark:bg-[#FAFAFA] dark:text-[#18181B] shadow-sm border border-[#18181B] dark:border-[#FAFAFA]"
+                          : "bg-white dark:bg-[#27272A] text-[#71717A] dark:text-[#A1A1AA] hover:bg-[#F4F4F5] dark:hover:bg-[#3F3F46] hover:text-[#18181B] dark:hover:text-[#FAFAFA] border border-[#E4E4E7] dark:border-[#3F3F46]"
+                          }`}
                       >
                         {pill.icon}
                         {pill.label}
@@ -877,7 +864,7 @@ export default function FinancialOperationsPage() {
                   <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full lg:w-auto">
                     <div className="relative flex-1 lg:w-72">
                       <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#71717A] dark:text-[#A1A1AA]" />
-                      <input 
+                      <input
                         type="text"
                         value={ledgerSearch}
                         onChange={(e) => setLedgerSearch(e.target.value)}
@@ -891,7 +878,7 @@ export default function FinancialOperationsPage() {
                       )}
                     </div>
 
-                    <button 
+                    <button
                       onClick={handleExportLedgers}
                       className="min-h-[44px] px-4 py-2 bg-white dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] rounded-xl text-[10px] font-black uppercase tracking-widest text-[#18181B] dark:text-[#FAFAFA] hover:bg-[#F4F4F5] dark:hover:bg-[#3F3F46] transition-all flex items-center justify-center gap-2 shadow-sm shrink-0"
                     >
@@ -922,7 +909,7 @@ export default function FinancialOperationsPage() {
                     };
 
                     return (
-                      <div 
+                      <div
                         key={log.id}
                         className="bg-white dark:bg-[#18181B] border border-[#E4E4E7] dark:border-[#27272A] rounded-2xl p-4 sm:p-5 flex flex-col gap-3.5 shadow-sm"
                       >
@@ -1032,28 +1019,28 @@ export default function FinancialOperationsPage() {
                   })}
                   {!isLoading && filteredLedgers.length === 0 && (
                     <div className="p-8 text-center opacity-50 text-xs font-black text-[#18181B] dark:text-[#FAFAFA]">
-                      No clearance records match your criteria.
+                      No transactions found.
                     </div>
                   )}
                 </div>
-                
+
                 {/* Desktop Ledger Table (>= md) with Clickable Rows */}
                 <div className="hidden md:block overflow-x-auto custom-scrollbar">
                   <table className="w-full text-left border-collapse min-w-[760px]">
                     <thead className="bg-[#F4F4F5] dark:bg-[#27272A] border-b border-[#E4E4E7] dark:border-[#3F3F46] sticky top-0 z-10">
                       <tr>
                         <th className="px-6 py-4 text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] whitespace-nowrap">Date</th>
-                        <th className="px-6 py-4 text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] whitespace-nowrap">Event Record</th>
-                        <th className="px-6 py-4 text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] whitespace-nowrap">Talent Recipient</th>
+                        <th className="px-6 py-4 text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] whitespace-nowrap">Event</th>
+                        <th className="px-6 py-4 text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] whitespace-nowrap">Talent</th>
                         <th className="px-6 py-4 text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] whitespace-nowrap">Net Payable</th>
-                        <th className="px-6 py-4 text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] whitespace-nowrap">Status Guard</th>
-                        <th className="px-6 py-4 text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] text-right whitespace-nowrap">Inspector</th>
+                        <th className="px-6 py-4 text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] whitespace-nowrap">Status</th>
+                        <th className="px-6 py-4 text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] text-right whitespace-nowrap">Action</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-[#E4E4E7] dark:divide-[#27272A]">
                       {paginatedLedgers.map((log: any) => (
-                        <tr 
-                          key={log.id} 
+                        <tr
+                          key={log.id}
                           onClick={() => setSelectedTransaction(log)}
                           className="hover:bg-[#F4F4F5] dark:hover:bg-[#27272A]/50 transition-colors group cursor-pointer"
                         >
@@ -1075,15 +1062,14 @@ export default function FinancialOperationsPage() {
                             ₱{log.talentPayout.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                           </td>
                           <td className="px-6 py-4 whitespace-nowrap" onClick={(e) => e.stopPropagation()}>
-                            <select 
+                            <select
                               value={log.status}
                               onChange={(e) => handleStatusChange(log.id, e.target.value as any)}
                               disabled={isStatusUpdating}
-                              className={`text-[9px] font-black uppercase tracking-widest px-3 py-2 rounded-lg border outline-none cursor-pointer appearance-none text-center shadow-sm transition-colors ${
-                                log.status === "CLAIMED" ? "bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border-[#E4E4E7] dark:border-[#3F3F46]" :
+                              className={`text-[9px] font-black uppercase tracking-widest px-3 py-2 rounded-lg border outline-none cursor-pointer appearance-none text-center shadow-sm transition-colors ${log.status === "CLAIMED" ? "bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border-[#E4E4E7] dark:border-[#3F3F46]" :
                                 log.status === "READY_TO_CLAIM" ? "bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border-[#E4E4E7] dark:border-[#3F3F46]" :
-                                "bg-[#F4F4F5] dark:bg-[#27272A] text-[#71717A] dark:text-[#A1A1AA] border-[#E4E4E7] dark:border-[#3F3F46]"
-                              }`}
+                                  "bg-[#F4F4F5] dark:bg-[#27272A] text-[#71717A] dark:text-[#A1A1AA] border-[#E4E4E7] dark:border-[#3F3F46]"
+                                }`}
                             >
                               <option value="PROCESSING" className="bg-white dark:bg-[#18181B] text-[#18181B] dark:text-[#FAFAFA]">Locked Escrow</option>
                               <option value="READY_TO_CLAIM" className="bg-white dark:bg-[#18181B] text-[#18181B] dark:text-[#FAFAFA]">Ready to Release</option>
@@ -1100,7 +1086,7 @@ export default function FinancialOperationsPage() {
                       {!isLoading && filteredLedgers.length === 0 && (
                         <tr>
                           <td colSpan={6} className="p-12 text-center opacity-50 text-sm font-black text-[#18181B] dark:text-[#FAFAFA]">
-                            No ledger clearance entries found.
+                            No transactions found.
                           </td>
                         </tr>
                       )}
@@ -1125,13 +1111,13 @@ export default function FinancialOperationsPage() {
               ========================================= */}
           {activeTab === "Analytics" && (
             <motion.div key="analytics" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} className="flex flex-col gap-6">
-              
+
               {/* TIME-HORIZON SELECTOR BAR */}
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-2xl bg-white dark:bg-[#18181B] border border-[#E4E4E7] dark:border-[#27272A] shadow-sm">
                 <div className="flex items-center gap-2">
                   <Clock className="w-4 h-4 text-[#18181B] dark:text-[#FAFAFA]" />
                   <span className="text-[10px] font-black uppercase tracking-widest text-[#18181B] dark:text-[#FAFAFA]">
-                    Reporting Time Horizon:
+                    Time Horizon:
                   </span>
                 </div>
 
@@ -1140,11 +1126,10 @@ export default function FinancialOperationsPage() {
                     <button
                       key={hz}
                       onClick={() => setTimeHorizon(hz)}
-                      className={`min-h-[38px] px-3.5 py-1.5 rounded-xl text-[9px] font-black uppercase tracking-widest transition-all ${
-                        timeHorizon === hz
-                          ? "bg-[#18181B] text-white dark:bg-[#FAFAFA] dark:text-[#18181B] shadow-sm font-black border border-[#18181B] dark:border-[#FAFAFA]"
-                          : "bg-[#F4F4F5] dark:bg-[#27272A] text-[#71717A] dark:text-[#A1A1AA] hover:text-[#18181B] dark:hover:text-[#FAFAFA] border border-[#E4E4E7] dark:border-[#3F3F46]"
-                      }`}
+                      className={`min-h-[38px] px-3.5 py-1.5 rounded-xl text-[9px] font-black uppercase tracking-widest transition-all ${timeHorizon === hz
+                        ? "bg-[#18181B] text-white dark:bg-[#FAFAFA] dark:text-[#18181B] shadow-sm font-black border border-[#18181B] dark:border-[#FAFAFA]"
+                        : "bg-[#F4F4F5] dark:bg-[#27272A] text-[#71717A] dark:text-[#A1A1AA] hover:text-[#18181B] dark:hover:text-[#FAFAFA] border border-[#E4E4E7] dark:border-[#3F3F46]"
+                        }`}
                     >
                       {hz === "7D" ? "Last 7 Days" : hz === "Month" ? "This Month" : hz === "Quarter" ? "This Quarter" : hz === "All" ? "All Time" : "Today"}
                     </button>
@@ -1154,7 +1139,7 @@ export default function FinancialOperationsPage() {
 
               {/* CONTEXTUAL KPI CARDS WITH TREND BADGES */}
               <div className="grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
-                
+
                 {/* Gross Processed */}
                 <div className="bg-white dark:bg-[#18181B] p-5 sm:p-6 rounded-[1.8rem] border border-[#E4E4E7] dark:border-[#27272A] shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
                   <div className="flex items-center justify-between mb-2 sm:mb-3">
@@ -1166,9 +1151,6 @@ export default function FinancialOperationsPage() {
                   <h3 className="text-2xl sm:text-3xl lg:text-4xl font-heading font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tight tabular-nums">
                     ₱{horizonGross.toLocaleString()}
                   </h3>
-                  <p className="text-[10px] text-[#71717A] dark:text-[#A1A1AA] mt-1.5 sm:mt-2">
-                    Total transaction volume for selected window
-                  </p>
                 </div>
 
                 {/* Safe in Escrow */}
@@ -1182,9 +1164,6 @@ export default function FinancialOperationsPage() {
                   <h3 className="text-2xl sm:text-3xl lg:text-4xl font-heading font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tight tabular-nums">
                     ₱{horizonEscrow.toLocaleString()}
                   </h3>
-                  <p className="text-[10px] text-[#71717A] dark:text-[#A1A1AA] mt-1.5 sm:mt-2">
-                    Guarded safely until event execution sign-off
-                  </p>
                 </div>
 
                 {/* Average Escrow Turnaround */}
@@ -1198,9 +1177,6 @@ export default function FinancialOperationsPage() {
                   <h3 className="text-2xl sm:text-3xl lg:text-4xl font-heading font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tight tabular-nums">
                     3.8 Days
                   </h3>
-                  <p className="text-[10px] text-[#71717A] dark:text-[#A1A1AA] mt-1.5 sm:mt-2">
-                    Average speed from client deposit to release
-                  </p>
                 </div>
 
                 {/* Upcoming Ready to Release */}
@@ -1214,9 +1190,6 @@ export default function FinancialOperationsPage() {
                   <h3 className="text-2xl sm:text-3xl lg:text-4xl font-heading font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tight tabular-nums">
                     ₱{horizonReady.toLocaleString()}
                   </h3>
-                  <p className="text-[10px] text-[#71717A] dark:text-[#A1A1AA] mt-1.5 sm:mt-2">
-                    Event finished, available for immediate claim
-                  </p>
                 </div>
               </div>
 
@@ -1226,7 +1199,7 @@ export default function FinancialOperationsPage() {
                   <div className="flex items-center gap-2">
                     <ShieldCheck className="w-4 h-4 text-[#18181B] dark:text-[#FAFAFA]" />
                     <h3 className="text-sm font-black uppercase tracking-widest text-[#18181B] dark:text-[#FAFAFA]">
-                      Escrow Fund Health & Liquidity Distribution
+                      Escrow &amp; Liquidity
                     </h3>
                   </div>
                   <span className="text-[10px] font-bold text-[#71717A] dark:text-[#A1A1AA]">
@@ -1236,19 +1209,19 @@ export default function FinancialOperationsPage() {
 
                 {/* Visual Multi-Segment Bar */}
                 <div className="w-full h-4 rounded-full bg-[#F4F4F5] dark:bg-[#27272A] overflow-hidden flex shadow-inner">
-                  <div 
-                    style={{ width: `${escrowPct}%` }} 
-                    className="bg-[#18181B] dark:bg-[#FAFAFA] h-full transition-all duration-700" 
+                  <div
+                    style={{ width: `${escrowPct}%` }}
+                    className="bg-[#18181B] dark:bg-[#FAFAFA] h-full transition-all duration-700"
                     title={`Locked in Escrow: ${escrowPct.toFixed(1)}%`}
                   />
-                  <div 
-                    style={{ width: `${readyPct}%` }} 
-                    className="bg-[#52525B] dark:bg-[#A1A1AA] h-full transition-all duration-700" 
+                  <div
+                    style={{ width: `${readyPct}%` }}
+                    className="bg-[#52525B] dark:bg-[#A1A1AA] h-full transition-all duration-700"
                     title={`Ready to Release: ${readyPct.toFixed(1)}%`}
                   />
-                  <div 
-                    style={{ width: `${claimedPct}%` }} 
-                    className="bg-[#A1A1AA] dark:bg-[#52525B] h-full transition-all duration-700" 
+                  <div
+                    style={{ width: `${claimedPct}%` }}
+                    className="bg-[#A1A1AA] dark:bg-[#52525B] h-full transition-all duration-700"
                     title={`Settled & Claimed: ${claimedPct.toFixed(1)}%`}
                   />
                 </div>
@@ -1289,20 +1262,15 @@ export default function FinancialOperationsPage() {
 
               {/* CASHFLOW MATRIX MAIN CHART */}
               <div className="bg-white dark:bg-[#18181B] p-6 sm:p-10 rounded-[1.5rem] sm:rounded-[2rem] border border-[#E4E4E7] dark:border-[#27272A] shadow-sm relative">
-                
+
                 <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-10">
-                  <div>
-                    <div className="flex items-center gap-2 mb-1">
-                      <div className="w-2.5 h-2.5 rounded-full bg-[#18181B] dark:bg-[#FAFAFA]"></div>
-                      <h3 className="text-base sm:text-lg font-black uppercase tracking-widest text-[#18181B] dark:text-[#FAFAFA]">
-                        Financial Matrix: Flow vs Retainer
-                      </h3>
-                    </div>
-                    <p className="text-xs font-bold text-[#71717A] dark:text-[#A1A1AA]">
-                      Breakdown of Gross Revenue vs Net Talent Payouts vs Agency Retained Profit.
-                    </p>
+                  <div className="flex items-center gap-2">
+                    <div className="w-2.5 h-2.5 rounded-full bg-[#18181B] dark:bg-[#FAFAFA]"></div>
+                    <h3 className="text-base sm:text-lg font-black uppercase tracking-widest text-[#18181B] dark:text-[#FAFAFA]">
+                      Cashflow Matrix
+                    </h3>
                   </div>
-                  
+
                   <div className="flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto">
                     {/* Visual Metric Legend */}
                     <div className="flex items-center gap-1 bg-[#F4F4F5] dark:bg-[#27272A] p-1 rounded-xl w-full sm:w-auto justify-center border border-[#E4E4E7] dark:border-[#3F3F46]">
@@ -1316,8 +1284,8 @@ export default function FinancialOperationsPage() {
                         <span className="w-2.5 h-2.5 rounded-full bg-[#71717A]"></span> Agency Cut
                       </span>
                     </div>
-                    
-                    <button 
+
+                    <button
                       onClick={handleExportFinancialPDF}
                       className="min-h-[40px] w-full sm:w-auto bg-[#18181B] text-white dark:bg-[#FAFAFA] dark:text-[#18181B] px-5 py-2.5 rounded-xl text-[9px] font-black uppercase tracking-widest hover:bg-[#27272A] dark:hover:bg-white/90 transition-all shadow-md shadow-black/10 flex items-center justify-center gap-2"
                     >
@@ -1328,7 +1296,7 @@ export default function FinancialOperationsPage() {
 
                 {/* THE INTERACTIVE VISUAL CHART */}
                 <div className="h-[320px] sm:h-[420px] w-full flex items-end justify-between gap-2 sm:gap-6 relative pt-10" onMouseLeave={() => setHoveredData(null)}>
-                  
+
                   {/* Y-Axis Grid Lines & Labels */}
                   <div className="absolute inset-0 flex flex-col justify-between pointer-events-none pb-8 z-0">
                     {[1, 0.75, 0.5, 0.25, 0].map((ratio, i) => (
@@ -1344,9 +1312,9 @@ export default function FinancialOperationsPage() {
                   {/* Interactive Floating Tooltip */}
                   <AnimatePresence>
                     {hoveredData && (
-                      <motion.div 
-                        initial={{ opacity: 0, y: 10, scale: 0.95 }} 
-                        animate={{ opacity: 1, y: 0, scale: 1 }} 
+                      <motion.div
+                        initial={{ opacity: 0, y: 10, scale: 0.95 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, y: 10, scale: 0.95 }}
                         className="absolute top-0 left-1/2 -translate-x-1/2 z-50 bg-[#18181B] text-white p-5 rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.3)] border border-[#27272A] w-64 pointer-events-none"
                       >
@@ -1373,44 +1341,44 @@ export default function FinancialOperationsPage() {
 
                   {/* Dynamic Data Columns */}
                   {analytics?.map((data, i) => (
-                    <div 
-                      key={i} 
+                    <div
+                      key={i}
                       className="flex-1 flex flex-col items-center gap-3 h-full z-10 group cursor-crosshair"
                       onMouseEnter={() => setHoveredData(data)}
                     >
                       <div className="flex-1 w-full flex items-end justify-center gap-1 sm:gap-2 relative">
-                        
+
                         {/* Hover Highlight Column Backdrop */}
                         <div className="absolute inset-x-[-8px] bottom-0 top-[-20px] bg-[#F4F4F5] dark:bg-[#27272A]/50 opacity-0 group-hover:opacity-100 rounded-t-2xl transition-opacity pointer-events-none -z-10"></div>
 
                         {/* Gross Bar */}
-                        <motion.div 
-                          initial={{ height: 0 }} 
-                          animate={{ height: `${(data.gross / maxChartValue) * 100}%` }} 
+                        <motion.div
+                          initial={{ height: 0 }}
+                          animate={{ height: `${(data.gross / maxChartValue) * 100}%` }}
                           transition={{ duration: 0.8, type: "spring", bounce: 0.25 }}
                           className="w-1/3 max-w-[28px] bg-gradient-to-t from-[#18181B] to-[#52525B] dark:from-[#FAFAFA] dark:to-[#A1A1AA] rounded-t-md relative shadow-sm min-h-[4px]"
                         />
-                        
+
                         {/* Net Talent Bar */}
-                        <motion.div 
-                          initial={{ height: 0 }} 
-                          animate={{ height: `${(data.net / maxChartValue) * 100}%` }} 
+                        <motion.div
+                          initial={{ height: 0 }}
+                          animate={{ height: `${(data.net / maxChartValue) * 100}%` }}
                           transition={{ duration: 0.8, delay: 0.1, type: "spring", bounce: 0.25 }}
                           className="w-1/3 max-w-[28px] bg-gradient-to-t from-[#52525B] to-[#71717A] dark:from-[#A1A1AA] dark:to-[#71717A] rounded-t-md relative shadow-sm min-h-[4px]"
                         />
-                        
+
                         {/* Agency Cut Bar */}
-                        <motion.div 
-                          initial={{ height: 0 }} 
-                          animate={{ height: `${(data.agency / maxChartValue) * 100}%` }} 
+                        <motion.div
+                          initial={{ height: 0 }}
+                          animate={{ height: `${(data.agency / maxChartValue) * 100}%` }}
                           transition={{ duration: 0.8, delay: 0.2, type: "spring", bounce: 0.25 }}
                           className="w-1/3 max-w-[28px] bg-gradient-to-t from-[#71717A] to-[#A1A1AA] dark:from-[#71717A] dark:to-[#52525B] rounded-t-md relative shadow-sm min-h-[4px]"
                         />
                       </div>
-                      
+
                       <div className="pt-2 text-center">
                         <p className={`text-[10px] font-black uppercase tracking-widest transition-colors ${hoveredData?.month === data.month ? 'text-[#18181B] dark:text-[#FAFAFA]' : 'text-[#71717A] dark:text-[#A1A1AA]'}`}>
-                          {data.month.substring(0,3)}
+                          {data.month.substring(0, 3)}
                         </p>
                       </div>
                     </div>

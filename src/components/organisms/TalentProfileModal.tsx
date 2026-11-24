@@ -5,10 +5,6 @@ import { motion, AnimatePresence, type PanInfo } from "framer-motion";
 import {
   X,
   Star,
-  MapPin,
-  Calendar,
-  CheckCircle2,
-  ShieldCheck,
   ChevronLeft,
   User,
   Share2,
@@ -210,11 +206,8 @@ export function TalentProfileModal({
           aria-label="Talent Profile Drawer"
         >
           {/* Tactile Drag Handle */}
-          <div className="w-full flex flex-col items-center pt-2.5 pb-1 bg-[#18181B] text-white shrink-0 cursor-grab active:cursor-grabbing select-none border-b border-white/5">
+          <div className="w-full flex flex-col items-center pt-2.5 pb-2 bg-[#18181B] text-white shrink-0 cursor-grab active:cursor-grabbing select-none border-b border-white/5">
             <div className="w-12 h-1.5 rounded-full bg-white/30 hover:bg-white/50 active:bg-white/60 transition-colors" />
-            <span className="text-[8px] font-bold text-white/40 uppercase tracking-widest mt-1">
-              Drag down to close
-            </span>
           </div>
 
           {/* Top Header App Bar */}
@@ -301,7 +294,7 @@ export function TalentProfileModal({
                   <div className="absolute bottom-3 left-4 right-4 text-white">
                     <div className="mb-1">
                       <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-white/90 drop-shadow-sm">
-                        {profile.category} • Verified Roster
+                        {profile.category}
                       </span>
                     </div>
                     <h2 className="text-xl font-black tracking-tight">{profile.name}</h2>
@@ -320,14 +313,13 @@ export function TalentProfileModal({
                 {profile.gallery && profile.gallery.length > 0 && (
                   <div className="px-4">
                     <p className="text-[10px] font-black uppercase tracking-widest text-carbon/50 dark:text-white/50 mb-1.5">
-                      Live Performance Gallery
+                      Gallery
                     </p>
                     <div className="flex gap-2 overflow-x-auto pb-1 custom-scrollbar">
                       <button
                         onClick={() => setActivePhoto(profile.image)}
-                        className={`relative w-14 h-14 rounded-xl overflow-hidden shrink-0 border-2 transition-all ${
-                          activePhoto === profile.image ? "border-brand scale-95 shadow-md" : "border-transparent opacity-80"
-                        }`}
+                        className={`relative w-14 h-14 rounded-xl overflow-hidden shrink-0 border-2 transition-all ${activePhoto === profile.image ? "border-brand scale-95 shadow-md" : "border-transparent opacity-80"
+                          }`}
                       >
                         <Image src={profile.image} alt="Main" fill className="object-cover" />
                       </button>
@@ -335,9 +327,8 @@ export function TalentProfileModal({
                         <button
                           key={idx}
                           onClick={() => setActivePhoto(imgUrl)}
-                          className={`relative w-14 h-14 rounded-xl overflow-hidden shrink-0 border-2 transition-all ${
-                            activePhoto === imgUrl ? "border-brand scale-95 shadow-md" : "border-transparent opacity-80"
-                          }`}
+                          className={`relative w-14 h-14 rounded-xl overflow-hidden shrink-0 border-2 transition-all ${activePhoto === imgUrl ? "border-brand scale-95 shadow-md" : "border-transparent opacity-80"
+                            }`}
                         >
                           <Image src={imgUrl} alt={`Gallery ${idx}`} fill className="object-cover" />
                         </button>
@@ -351,7 +342,7 @@ export function TalentProfileModal({
                   <div>
                     <div className="flex items-center gap-1.5">
                       <p className="text-[9px] font-black uppercase tracking-widest text-[#71717A]">
-                        Negotiable Rate Range
+                        Rate Range
                       </p>
                       <span className="text-[8px] font-black uppercase tracking-wider px-1.5 py-0.2 rounded-full bg-white border border-[#E4E4E7] text-[#18181B]">
                         Negotiable
@@ -361,16 +352,13 @@ export function TalentProfileModal({
                       {profile.rateRange || formatRateRange(profile.minRate, profile.maxRate, profile.baseRate)}
                       <span className="text-[10px] text-[#71717A] ml-1 uppercase tracking-wider font-bold">/day</span>
                     </p>
-                    <p className="text-[9px] font-medium text-[#71717A] mt-1 leading-snug">
-                      Rate is negotiable upon event scope communication.
-                    </p>
                   </div>
                 </div>
 
                 {/* Biography & Specialties */}
                 <div className="px-4 space-y-1.5">
                   <h3 className="text-xs font-black uppercase tracking-wider text-carbon dark:text-white/70">
-                    About the Artist
+                    About
                   </h3>
                   <p className="text-xs font-medium text-carbon/90 dark:text-white/80 leading-relaxed bg-black/[0.02] dark:bg-white/[0.03] p-3.5 rounded-2xl border border-black/5 dark:border-white/5">
                     {profile.bio}
@@ -381,7 +369,7 @@ export function TalentProfileModal({
                 {profile.reviews && profile.reviews.length > 0 && (
                   <div className="px-4 space-y-2">
                     <h3 className="text-xs font-black uppercase tracking-wider text-carbon dark:text-white/70">
-                      Client Testimonials
+                      Reviews
                     </h3>
                     <div className="space-y-2">
                       {profile.reviews.map((rev: { id: string | number; authorName: string; rating?: number; comment?: string }) => (
@@ -442,7 +430,7 @@ export function TalentProfileModal({
                 }}
                 className="flex-1 py-3 px-4 rounded-xl bg-[#18181B] hover:bg-[#27272A] text-[#FFFFFF] shadow-md font-black uppercase tracking-widest text-[10px] shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2 cursor-pointer"
               >
-                <span>Book with AI Concierge</span>
+                <span>Book Talent</span>
               </motion.button>
             </div>
           )}

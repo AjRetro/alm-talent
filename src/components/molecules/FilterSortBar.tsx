@@ -148,7 +148,7 @@ export function FilterSortBar({
                     className="absolute right-0 top-[calc(100%+6px)] z-50 w-52 bg-white dark:bg-[#18181B] border border-[#E4E4E7] dark:border-[#27272A] shadow-xl rounded-2xl p-1.5 overflow-hidden"
                   >
                     <div className="px-3 py-1.5 border-b border-[#F4F4F5] dark:border-[#27272A] text-[9px] font-mono uppercase tracking-[0.2em] text-[#71717A]">
-                      Sort Ordering
+                      Sort By
                     </div>
                     <div className="py-1">
                       {sortOptions.map((opt) => (

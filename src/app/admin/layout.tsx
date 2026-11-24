@@ -91,7 +91,7 @@ const Sidebar = ({ pathname, isCEO, isFinance, isComms, setIsSettingsOpen, onLog
           onClick={onLogoutClick}
           className="w-full flex items-center justify-center gap-2 py-3.5 sm:py-4 min-h-[44px] rounded-xl text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] hover:text-[#18181B] dark:hover:text-[#FAFAFA] hover:bg-[#F4F4F5] dark:hover:bg-[#27272A] transition-colors border border-[#E4E4E7] dark:border-[#27272A] active:scale-98"
         >
-          <LogOut size={14} /> Secure Logout
+          <LogOut size={14} /> Log Out
         </button>
       </div>
     </>

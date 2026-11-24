@@ -63,9 +63,6 @@ export function MOAChatCard({
       {/* Main Body */}
       <div className="p-4 space-y-3.5">
         <div>
-          <span className="text-[9px] font-black uppercase tracking-widest text-[#71717A] block mb-1">
-            Official Event Engagement
-          </span>
           <h4 className="text-sm font-black text-[#18181B] tracking-tight leading-snug">
             {moa.eventTitle}
           </h4>
@@ -149,19 +146,14 @@ export function MOAChatCard({
             Review & Sign MOA <ArrowRight className="w-3.5 h-3.5" />
           </button>
         ) : (
-          <div className="space-y-1.5">
-            <button
-              type="button"
-              onClick={onOpenDocument}
-              className="w-full bg-[#F4F4F5] text-[#18181B] hover:bg-[#E4E4E7] border border-[#E4E4E7] py-3 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all flex items-center justify-center gap-1.5 cursor-pointer active:scale-[0.98] hover:scale-[1.01]"
-            >
-              <FileSignature className="w-3.5 h-3.5" strokeWidth={1.75} />
-              View Issued MOA
-            </button>
-            <p className="text-[9px] font-bold text-[#71717A] text-center uppercase tracking-widest">
-              Waiting for client signature
-            </p>
-          </div>
+          <button
+            type="button"
+            onClick={onOpenDocument}
+            className="w-full bg-[#F4F4F5] text-[#18181B] hover:bg-[#E4E4E7] border border-[#E4E4E7] py-3 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all flex items-center justify-center gap-1.5 cursor-pointer active:scale-[0.98] hover:scale-[1.01]"
+          >
+            <FileSignature className="w-3.5 h-3.5" strokeWidth={1.75} />
+            View Issued MOA
+          </button>
         )}
       </div>
     </div>

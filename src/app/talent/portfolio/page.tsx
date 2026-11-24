@@ -5,17 +5,15 @@ import { useSession } from "next-auth/react";
 import { motion, Variants, AnimatePresence } from "framer-motion";
 import {
   UserCircle, Save, Loader2, CheckCircle2,
-  Globe, Music, Camera, Image as ImageIcon, Trash2, Plus, Star
+  Globe, Music, Camera, Trash2, Plus, Star
 } from "lucide-react";
-import Image from "next/image";
-import Link from "next/link";
 import { uploadSingleImage, uploadMultipleImages } from "@/lib/upload-engine";
 import { toast } from "sonner";
 import { ConfirmActionModal } from "@/components/molecules/ConfirmActionModal";
 
 // --- SERVER ACTIONS ---
 import { getMyProfile, updateMyProfile } from "@/actions/talent-portfolio";
-import { formatRateRange, validateRateRange, RATE_NEGOTIATION_DISCLAIMER } from "@/lib/rate-utils";
+import { formatRateRange, validateRateRange } from "@/lib/rate-utils";
 
 // --- ANIMATION VARIANTS ---
 const container: Variants = {
@@ -376,18 +374,13 @@ export default function TalentPortfolio() {
                     </p>
                   )}
 
-                  {/* Live Range Preview & Negotiability Notice */}
+                  {/* Live Range Preview */}
                   {formData.minRate && (
-                    <div className="p-3 rounded-xl bg-[#F4F4F5] dark:bg-[#27272A]/60 border border-[#E4E4E7] dark:border-[#3F3F46] text-xs font-bold text-[#18181B] dark:text-[#FAFAFA] flex flex-col gap-1">
-                      <div className="flex items-center justify-between">
-                        <span className="text-[9px] uppercase tracking-wider text-[#71717A] dark:text-[#A1A1AA]">Public Preview:</span>
-                        <span className="font-black">
-                          {formatRateRange(formData.minRate, formData.maxRate)}/day
-                        </span>
-                      </div>
-                      <p className="text-[9px] text-[#71717A] dark:text-[#A1A1AA] leading-relaxed">
-                        {RATE_NEGOTIATION_DISCLAIMER}
-                      </p>
+                    <div className="p-3 rounded-xl bg-[#F4F4F5] dark:bg-[#27272A]/60 border border-[#E4E4E7] dark:border-[#3F3F46] text-xs font-bold text-[#18181B] dark:text-[#FAFAFA] flex items-center justify-between">
+                      <span className="text-[9px] uppercase tracking-wider text-[#71717A] dark:text-[#A1A1AA]">Public Preview</span>
+                      <span className="font-black">
+                        {formatRateRange(formData.minRate, formData.maxRate)}/day
+                      </span>
                     </div>
                   )}
                 </div>
@@ -542,9 +535,8 @@ export default function TalentPortfolio() {
         </h3>
 
         {reviews.length === 0 ? (
-          <div className="text-center py-10 bg-[#FAFAFA] dark:bg-[#27272A]/40 rounded-2xl border border-[#E4E4E7] dark:border-[#27272A]">
+          <div className="text-center py-8 bg-[#FAFAFA] dark:bg-[#27272A]/40 rounded-2xl border border-[#E4E4E7] dark:border-[#27272A]">
             <p className="text-sm font-black text-[#71717A] dark:text-[#A1A1AA]">No reviews yet.</p>
-            <p className="text-[10px] uppercase font-bold text-[#71717A]/70 dark:text-[#A1A1AA]/70 mt-1">Complete more gigs to get rated by your clients.</p>
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

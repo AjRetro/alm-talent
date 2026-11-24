@@ -118,25 +118,22 @@ export function TransactionInspectorDrawer({
     transaction.event?.creator?.organization ||
     "Authorized Enterprise Client";
 
-  // Friendly Non-Tech Status Config
+  // Status Config
   const statusConfig = {
     PROCESSING: {
-      label: "Locked in Safe Escrow",
+      label: "In Escrow",
       badgeClass: "bg-[#F4F4F5] dark:bg-[#27272A] text-[#71717A] dark:text-[#A1A1AA] border border-[#E4E4E7] dark:border-[#3F3F46]",
       icon: <Lock className="w-4 h-4 text-[#18181B] dark:text-[#FAFAFA]" />,
-      subtext: "Funds are securely locked by the platform awaiting event sign-off.",
     },
     READY_TO_CLAIM: {
       label: "Ready to Release",
       badgeClass: "bg-[#18181B] text-white dark:bg-[#FAFAFA] dark:text-[#18181B] border border-[#18181B] dark:border-[#FAFAFA]",
       icon: <Zap className="w-4 h-4 text-[#EAB308]" />,
-      subtext: "Event milestone verified. Talent can immediately claim their earnings.",
     },
     CLAIMED: {
-      label: "Settled & Paid Out",
+      label: "Paid Out",
       badgeClass: "bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/40",
       icon: <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />,
-      subtext: "Funds have been paid out and received by the talent.",
     },
   }[transaction.status];
 
@@ -230,16 +227,16 @@ export function TransactionInspectorDrawer({
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA]">
-                      Escrow Inspector
-                    </span>
+                    <h3 className="text-base font-bold text-[#18181B] dark:text-[#FAFAFA] leading-tight">
+                      Transaction Details
+                    </h3>
                     <span className="text-[9px] font-mono font-black uppercase tracking-wider px-2 py-0.5 rounded-md bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7] dark:border-[#3F3F46]">
                       {refCode}
                     </span>
                   </div>
-                  <h3 className="text-base font-bold text-[#18181B] dark:text-[#FAFAFA] leading-tight">
+                  <p className="text-xs text-[#71717A] dark:text-[#A1A1AA] truncate mt-0.5">
                     {eventName}
-                  </h3>
+                  </p>
                 </div>
               </div>
 
@@ -262,7 +259,7 @@ export function TransactionInspectorDrawer({
                     {statusConfig.label}
                   </span>
                   <span className="text-[10px] font-mono text-[#71717A] dark:text-[#A1A1AA]">
-                    Logged {formattedDate}
+                    {formattedDate}
                   </span>
                 </div>
 
@@ -273,9 +270,6 @@ export function TransactionInspectorDrawer({
                   <h2 className="text-3xl sm:text-4xl font-heading font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tight tabular-nums mt-0.5">
                     ₱{transaction.talentPayout.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                   </h2>
-                  <p className="text-xs text-[#52525B] dark:text-[#D4D4D8] mt-1">
-                    {statusConfig.subtext}
-                  </p>
                 </div>
               </div>
 
@@ -468,7 +462,7 @@ export function TransactionInspectorDrawer({
                   className="flex-1 min-h-[44px] py-2.5 px-4 rounded-xl bg-white dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] text-[#18181B] dark:text-[#FAFAFA] text-[10px] font-black uppercase tracking-widest hover:bg-[#F4F4F5] dark:hover:bg-[#3F3F46] transition-all flex items-center justify-center gap-2 shadow-sm"
                 >
                   <FileText className="w-3.5 h-3.5" />
-                  Official PDF Receipt
+                  PDF Receipt
                 </button>
                 <button
                   type="button"
@@ -488,7 +482,7 @@ export function TransactionInspectorDrawer({
                   className="w-full min-h-[44px] py-3 px-4 rounded-xl bg-[#18181B] hover:bg-[#27272A] dark:bg-[#FAFAFA] dark:hover:bg-white text-white dark:text-[#18181B] text-[10px] font-black uppercase tracking-widest shadow-sm transition-all flex items-center justify-center gap-2 active:scale-98"
                 >
                   <Zap className="w-4 h-4 text-[#EAB308]" />
-                  Authorize & Release Escrow to Talent
+                  Release Escrow
                 </button>
               )}
 
@@ -499,7 +493,7 @@ export function TransactionInspectorDrawer({
                   className="w-full min-h-[44px] py-3 px-4 rounded-xl bg-[#18181B] hover:bg-[#27272A] dark:bg-[#FAFAFA] dark:hover:bg-white text-white dark:text-[#18181B] text-[10px] font-black uppercase tracking-widest shadow-sm transition-all flex items-center justify-center gap-2 active:scale-98"
                 >
                   <CheckCircle2 className="w-4 h-4 text-emerald-500" />
-                  Mark Payout as Claimed / Delivered
+                  Mark as Claimed
                 </button>
               )}
             </div>
