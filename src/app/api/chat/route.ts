@@ -137,6 +137,18 @@ export async function POST(req: Request) {
 
   const trimmedMessage = message.trim();
 
+  // Guard against token-exhaustion or massive payloads
+  if (trimmedMessage.length > 2500) {
+    return NextResponse.json(
+      {
+        type: "text",
+        reply: "Your message is quite long! Please keep questions under 2,500 characters so I can assist you faster.",
+        quickReplies: ["Ask a shorter question", "Explore Talent Roster"],
+      },
+      { status: 400 }
+    );
+  }
+
   // ── LAYER 0: SLIDING-WINDOW REDIS RATE LIMITER (15 req/min) ────────────────
   const forwarded = req.headers.get("x-forwarded-for");
   const clientIp = forwarded ? forwarded.split(",")[0].trim() : (req.headers.get("x-real-ip") || "anon-client");
@@ -370,12 +382,24 @@ export async function POST(req: Request) {
           });
 
           const chat = model.startChat({ history: sanitizedHistory });
-          response = await chat.sendMessage(trimmedMessage);
+
+          // Timeout guard: 12 seconds per candidate model attempt
+          const sendPromise = chat.sendMessage(trimmedMessage);
+          const timeoutPromise = new Promise((_, reject) =>
+            setTimeout(() => reject(new Error(`LLM call timed out after 12s on model ${candidateModel}`)), 12000)
+          );
+          response = (await Promise.race([sendPromise, timeoutPromise])) as any;
+
           if (response) break;
         } catch (modelErr: any) {
           const mMsg = modelErr?.message || String(modelErr);
-          if (mMsg.includes("404") || mMsg.includes("not found") || mMsg.includes("no longer available")) {
-            console.warn(`[ALM Concierge] Model ${candidateModel} unavailable (404). Cascading to next candidate...`);
+          if (
+            mMsg.includes("404") ||
+            mMsg.includes("not found") ||
+            mMsg.includes("no longer available") ||
+            mMsg.includes("timed out")
+          ) {
+            console.warn(`[ALM Concierge] Model ${candidateModel} failed (${mMsg.slice(0, 100)}). Cascading to next candidate...`);
             continue;
           }
           throw modelErr;

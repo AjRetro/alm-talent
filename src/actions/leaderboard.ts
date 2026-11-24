@@ -3,6 +3,7 @@
 
 import prisma from "@/lib/prisma"; 
 import { revalidatePath } from "next/cache";
+import { redisDel, REDIS_KEYS } from "@/lib/redis";
 
 export async function getTalentBaseMetrics() {
   try {
@@ -34,9 +35,11 @@ export async function publishLiveLeaderboard(entries: { talentId: string, score:
       )
     );
 
+    await redisDel(REDIS_KEYS.ROSTER_ALL, REDIS_KEYS.ROSTER_VITALS);
     revalidatePath("/admin/leaderboard");
     // You might also want to revalidate the talent portal path where they see their rank!
     revalidatePath("/talent/dashboard"); 
+    revalidatePath("/roster"); 
 
     return { success: true };
   } catch (error) {

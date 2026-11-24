@@ -195,6 +195,7 @@ function ensureMessageIds(msgs: Message[]): Message[] {
 }
 
 const RECOMMENDED_QUESTIONS = [
+  "🔥 /grillme Matchmaker",
   "Recommend a talent for my birthday party",
   "I need a singer for an event",
   "Where is the Roster page?",
@@ -206,17 +207,17 @@ const DEFAULT_MESSAGE: TextMessage = {
   id: "default-greeting",
   role: "bot",
   type: "text",
-  text: "Hi! Tell me about your event and date, and I'll pick the best talent for you and prepare a 1-click booking.",
+  text: "Hi! Tell me about your event and date, or tap **/grillme** to launch our smart event matchmaking interview.",
   navPills: [
     { label: "Explore Talent Roster ↗", url: "/roster" },
     { label: "Top 10 Hall of Fame ↗", url: "/#hall-of-fame" },
     { label: "3-Stage Booking Process ↗", url: "/#how-it-works" },
   ],
   quickReplies: [
+    "🔥 /grillme Matchmaker",
     "Recommend a talent for my birthday party",
     "I need a singer for an event",
-    "Where is the Roster page?",
-    "Top talents in Hall of Fame",
+    "Explore Talent Roster",
   ],
 };
 
@@ -818,6 +819,16 @@ export default function FloatingChat() {
 
       if (!result.success || !result.data) {
         toast.error(result.error || "Could not complete booking request.");
+        setMessages((prev) => [
+          ...prev,
+          {
+            id: generateMessageId(),
+            role: "bot",
+            type: "text",
+            text: `⚠️ **Booking Request Notice**\n\n${result.error || "Could not complete booking request."}`,
+            quickReplies: ["Pick a different date", "View my current bookings", "Explore other talents"],
+          },
+        ]);
         return;
       }
 

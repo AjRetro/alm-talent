@@ -4,6 +4,7 @@
 import prisma from "@/lib/prisma"; 
 import { revalidatePath } from "next/cache";
 import { matchTalentCategoryToRole } from "@/lib/event-constants";
+import { redisDel, REDIS_KEYS } from "@/lib/redis";
 
 export async function getEvents(month: number, year: number) {
   try {
@@ -197,6 +198,7 @@ export async function createEvent(formData: any, creatorId: string) {
       }
     }
 
+    await redisDel(REDIS_KEYS.ROSTER_EVENTS, REDIS_KEYS.ROSTER_VITALS);
     revalidatePath("/admin/events");
     revalidatePath("/talent/calendar");
     return { success: true, data: newEvent };
@@ -216,6 +218,8 @@ export async function deleteEvent(eventId: string, userId: string, userRole: str
     }
 
     await prisma.event.delete({ where: { id: eventId } });
+    await redisDel(REDIS_KEYS.ROSTER_EVENTS, REDIS_KEYS.ROSTER_VITALS);
+    await redisDel(REDIS_KEYS.ROSTER_EVENTS, REDIS_KEYS.ROSTER_VITALS);
     revalidatePath("/admin/events");
     revalidatePath("/talent/calendar");
     return { success: true };
@@ -283,6 +287,7 @@ export async function updateEvent(eventId: string, formData: any, userId: string
       })
     ]);
 
+    await redisDel(REDIS_KEYS.ROSTER_EVENTS, REDIS_KEYS.ROSTER_VITALS);
     revalidatePath("/admin/events");
     revalidatePath("/talent/calendar");
     return { success: true };
@@ -409,6 +414,7 @@ export async function acceptTalentBid(bidId: string, eventId: string) {
       }
     });
 
+    await redisDel(REDIS_KEYS.ROSTER_EVENTS, REDIS_KEYS.ROSTER_VITALS);
     revalidatePath("/talent/calendar");
     revalidatePath("/admin/events");
     return { success: true, message: `${bid.talent.user.name} has been confirmed for the event!` };

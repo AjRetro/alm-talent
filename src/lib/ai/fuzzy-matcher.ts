@@ -238,6 +238,7 @@ export function findTalentByFuzzyName<T extends MatchableTalent>(
 
     // 1. Compact space-insensitive match (e.g. "janarick" -> "janarickalberto")
     for (const qToken of queryTokens) {
+      if (INTENT_STOPWORDS.has(qToken) || qToken.length < 3) continue;
       if (qToken.length >= 5 && compactTalent.includes(qToken)) {
         const score = 0.96;
         if (score > highestScore) {
@@ -255,7 +256,11 @@ export function findTalentByFuzzyName<T extends MatchableTalent>(
 
     // Also check if entire candidate compact matches compact talent
     const compactCandidate = normalizeCompact(candidateStr);
-    if (compactCandidate.length >= 5 && (compactTalent.includes(compactCandidate) || compactCandidate.includes(compactTalent))) {
+    if (
+      compactCandidate.length >= 5 &&
+      !INTENT_STOPWORDS.has(compactCandidate) &&
+      (compactTalent.includes(compactCandidate) || compactCandidate.includes(compactTalent))
+    ) {
       const score = 0.97;
       if (score > highestScore) {
         highestScore = score;
@@ -271,7 +276,12 @@ export function findTalentByFuzzyName<T extends MatchableTalent>(
     }
 
     // 2. Direct multi-word substring match
-    if (candidateStr && (cleanedLower.includes(candidateStr) || candidateStr.includes(cleanedLower))) {
+    if (
+      candidateStr &&
+      candidateStr.length >= 3 &&
+      !INTENT_STOPWORDS.has(candidateStr) &&
+      (cleanedLower.includes(candidateStr) || candidateStr.includes(cleanedLower))
+    ) {
       const score = 0.98;
       if (score > highestScore) {
         highestScore = score;
@@ -286,8 +296,12 @@ export function findTalentByFuzzyName<T extends MatchableTalent>(
       }
     }
 
-    // Also check if raw query directly includes the cleaned talent name
-    if (rawLower.includes(cleanedLower) || (cleanedLower.length >= 6 && rawLower.includes(cleanedLower.slice(0, -1)))) {
+    // Also check if raw query directly includes the cleaned talent name (unless talent name is purely stop words)
+    const isCleanedNameGeneric = cleanedLower.split(/\s+/).every((w) => INTENT_STOPWORDS.has(w) || w.length < 3);
+    if (
+      !isCleanedNameGeneric &&
+      (rawLower.includes(cleanedLower) || (cleanedLower.length >= 6 && rawLower.includes(cleanedLower.slice(0, -1))))
+    ) {
       const score = 0.95;
       if (score > highestScore) {
         highestScore = score;
@@ -307,6 +321,7 @@ export function findTalentByFuzzyName<T extends MatchableTalent>(
       if (INTENT_STOPWORDS.has(qToken) || qToken.length < 3) continue;
 
       for (const tToken of talentTokens) {
+        if (INTENT_STOPWORDS.has(tToken) || tToken.length < 3) continue;
         // A. Exact token equality (e.g. "arick" === "arick", "jolo" === "jolo")
         if (qToken === tToken) {
           const score = tToken.length >= 5 ? 0.92 : 0.88;

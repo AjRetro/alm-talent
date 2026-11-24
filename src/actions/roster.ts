@@ -846,6 +846,56 @@ export async function requestBooking(data: {
       };
     }
 
+    // Double-Booking Conflict Guard:
+    // If the client ALREADY has an accepted/confirmed booking on the exact same date with another talent,
+    // AND they are actively chatting in their room, block booking a second talent on the same date.
+    const startOfDay = new Date(safeDate);
+    startOfDay.setHours(0, 0, 0, 0);
+    const endOfDay = new Date(safeDate);
+    endOfDay.setHours(23, 59, 59, 999);
+
+    const existingAcceptedBooking = await prisma.booking.findFirst({
+      where: {
+        clientId: data.clientId,
+        talentId: { not: resolvedTalentId },
+        date: {
+          gte: startOfDay,
+          lte: endOfDay,
+        },
+        status: { in: ["CONFIRMED", "ACCEPTED"] },
+      },
+      include: {
+        event: { select: { name: true } },
+        talent: {
+          include: {
+            user: { select: { name: true } },
+            chatRooms: {
+              where: { clientId: data.clientId },
+              include: {
+                messages: {
+                  take: 3,
+                  orderBy: { createdAt: "desc" },
+                },
+              },
+            },
+          },
+        },
+      },
+    });
+
+    if (existingAcceptedBooking) {
+      const room = existingAcceptedBooking.talent.chatRooms[0];
+      const hasActiveChat = room && room.messages.length > 0;
+      if (hasActiveChat) {
+        const existingTalentName = existingAcceptedBooking.talent.user?.name || "another artist";
+        const formattedDate = safeDate.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+        return {
+          success: false,
+          error: `You cannot book another talent on ${formattedDate}. Your booking request with ${existingTalentName} has already been accepted and is actively in conversation.`,
+        };
+      }
+    }
+
     // 1. Create the Booking (Without creating an Event immediately)
     const booking = await prisma.booking.create({
       data: {
@@ -883,6 +933,9 @@ export async function requestBooking(data: {
         text: `New Booking Request\n\nEvent: ${data.eventName}\nLocation: ${data.eventLocation}\n\n${data.description}`
       }
     });
+
+    // Invalidate Redis detail cache for this talent so availability/bookedDates update immediately
+    await redisDel(REDIS_KEYS.TALENT_DETAIL(resolvedTalentId));
 
     return { success: true, data: booking };
   } catch (error: any) {
@@ -946,7 +999,9 @@ export async function getTalentQuickProfile(talentIdOrName: string): Promise<Tal
     ]);
 
     // Guard: Prevent generic agency queries from returning a false single-talent modal
-    if (GENERIC_AGENCY_WORDS.has(lowerQ)) {
+    const qTokens = lowerQ.split(/[\s,._-]+/).filter(Boolean);
+    const hasOnlyGenericWords = qTokens.length > 0 && qTokens.every(t => GENERIC_AGENCY_WORDS.has(t) || t.length < 3);
+    if (hasOnlyGenericWords || GENERIC_AGENCY_WORDS.has(lowerQ)) {
       return { success: false, error: "Please specify an artist's full name to view their profile." };
     }
 
@@ -957,13 +1012,15 @@ export async function getTalentQuickProfile(talentIdOrName: string): Promise<Tal
       return cached;
     }
 
-    // 2. Primary lookup: ID, userId, or exact/partial name
+    // 2. Primary lookup: ID, userId, or exact/partial name (only if non-generic)
     let talent = await prisma.talent.findFirst({
       where: {
         OR: [
           { id: q },
           { userId: q },
-          { user: { name: { contains: q, mode: "insensitive" } } },
+          ...(q.length >= 3 && !GENERIC_AGENCY_WORDS.has(lowerQ)
+            ? [{ user: { name: { contains: q, mode: "insensitive" as const } } }]
+            : []),
         ],
       },
       include: {

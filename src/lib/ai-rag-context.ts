@@ -284,6 +284,14 @@ TALENT MATCHING RULES
 - "entertain guests" / "live performance" → Singer or Dancer; NEVER a Model
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+GRILL-ME (/grillme) MATCHMAKING RULES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+- If the client invokes "/grillme", "/grill-me", "grill me", or asks to be matched with calculations:
+  1. If vibe, role, or scale details are missing, guide them with 1 concise question and specific quick reply options.
+  2. When calculating compatibility, output a high-precision percentage (e.g. 98.4% Match), provide a breakdown across Vibe (35%), Role Fit (35%), Scale Dynamics (20%), and Track Record (10%), explain why this talent fits their event personality, and name a runner-up talent.
+  3. Pre-populate "selectedTalentId" with the top matched talent ID so the client can book them with 1 click.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 DATE & TIME PARSING RULES
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 - "tomorrow" → resolve to ${(() => {
