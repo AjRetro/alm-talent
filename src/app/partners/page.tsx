@@ -1,115 +1,268 @@
 // src/app/partners/page.tsx
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
+import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { useSession } from "next-auth/react";
-import { 
-  Handshake, Globe, ArrowRight, ArrowLeft, 
-  Megaphone, Ticket, CheckCircle2, ChevronDown, ChevronUp, Clock,
-  MessageSquare, BadgeCheck, XCircle, Send, Paperclip, 
-  FileText, Image as ImageIcon, X, Loader2
+import {
+  ArrowRight,
+  CheckCircle2,
+  ChevronDown,
+  ChevronUp,
+  Clock,
+  MessageSquare,
+  BadgeCheck,
+  XCircle,
+  Send,
+  Paperclip,
+  FileText,
+  Image as ImageIcon,
+  X,
+  Loader2,
+  FileCheck2,
+  ShieldCheck,
 } from "lucide-react";
 
-import { AnimatedBackground } from "@/components/atoms/AnimatedBackground";
+import {
+  SectionTransitionStage,
+  ScrollProgressBar,
+} from "@/components/atoms/SectionTransitionStage";
+import { SmoothScroll } from "@/components/atoms/SmoothScroll";
+import { LandingAurora } from "@/components/atoms/LandingAurora";
 import Navbar from "@/components/organisms/Navbar";
-import { 
-  submitInquiry, 
-  getPartnerPortal, 
-  getPartnerMessages, 
-  sendPartnerMessage 
+import Footer from "@/components/organisms/Footer";
+import FormattedMessage from "@/components/atoms/FormattedMessage";
+
+import {
+  submitInquiry,
+  getPartnerPortal,
+  getPartnerMessages,
+  sendPartnerMessage,
 } from "@/actions/communications";
 import { uploadSingleImage } from "@/lib/upload-engine";
 import { toast } from "sonner";
-import FormattedMessage from "@/components/atoms/FormattedMessage";
+import { LUXURY_EASE } from "@/lib/motion-config";
 
-const trustedBrands = [
-  "Vogue", "L'Oreal", "Netflix", "Spotify", "SMX", 
-  "Conde Nast", "Sony", "Highsnobiety", "GQ"
+// --- TYPES & INTERFACES ---
+interface PartnerSender {
+  id: string;
+  name: string | null;
+  image: string | null;
+  role: string;
+}
+
+interface PartnerMessageItem {
+  id: string;
+  roomId: string;
+  senderId: string;
+  text: string | null;
+  fileUrl: string | null;
+  fileName: string | null;
+  createdAt: Date | string;
+  sender?: PartnerSender;
+}
+
+interface PartnerRoomData {
+  id: string;
+  partnershipId: string;
+  createdAt: Date | string;
+  updatedAt: Date | string;
+  messages: PartnerMessageItem[];
+}
+
+interface PartnershipData {
+  id: string;
+  clientId: string;
+  organisation: string;
+  contactPerson: string;
+  email: string;
+  type: "EVENT_SPONSORSHIP" | "EXCLUSIVE_VENUE" | "MEDIA_PARTNER" | "CO_ORGANIZER" | "OTHER";
+  details: string;
+  status: "SUBMITTED" | "UNDER_REVIEW" | "ACCEPTED" | "REJECTED";
+  submittedAt: Date | string;
+  room?: PartnerRoomData | null;
+}
+
+// --- CONSTANTS ---
+const TRUST_METRICS = [
+  { value: "100%", label: "Verified Credentials" },
+  { value: "< 24hr", label: "Booking Response Window" },
+  { value: "R.A. 8792", label: "Digital MOA Standard" },
+  { value: "24 / 7", label: "Concierge & Legal Access" },
 ];
 
-const collaborationModels = [
+const COLLABORATION_CAPABILITIES = [
   {
-    icon: Megaphone,
-    title: "Brand Campaigns",
-    description: "Align your brand with our top-tier influencers and models for high-conversion digital and print campaigns.",
-    features: ["Endorsements", "Commercials", "Social Media"]
+    numeral: "01",
+    tag: "PRIORITY ACCESS",
+    title: "Brand & Commercial Campaigns",
+    description:
+      "Align your enterprise with premier runway models, commercial ambassadors, and digital luminaries for high-conversion national and regional activations.",
+    deliverables: [
+      "Brand Ambassador Endorsements",
+      "High-Fashion Editorial Campaigns",
+      "Multi-Platform Digital Syndication",
+      "Exclusivity Lockout Windows",
+    ],
   },
   {
-    icon: Ticket,
-    title: "Event & Live Production",
-    description: "Secure elite hosts, performers, and glam teams for massive corporate summits and festivals.",
-    features: ["Stage Hosting", "Runway Shows", "Live Performances"]
+    numeral: "02",
+    tag: "STAGE & AUDIENCE",
+    title: "Live Productions & Festivals",
+    description:
+      "Secure veteran keynote hosts, chart-topping vocalists, and complete glam ensembles for large-scale corporate summits, arena concerts, and gala runways.",
+    deliverables: [
+      "Keynote Emcee & Gala Hosting",
+      "Live Vocalists & Ensemble Acts",
+      "Full Runway Show Direction",
+      "VIP Protocol & Rider Management",
+    ],
   },
   {
-    icon: Globe,
-    title: "Media & PR",
-    description: "Exclusive access to our talent roster for interviews, magazine covers, and red-carpet appearances.",
-    features: ["Editorial Shoots", "Press Junkets", "Red Carpet"]
-  }
+    numeral: "03",
+    tag: "INSTITUTIONAL SYNDICATION",
+    title: "Venues & Media Alliances",
+    description:
+      "Long-term strategic syndication partnerships with luxury hotel properties, convention centers, fashion weeks, and national broadcasting networks.",
+    deliverables: [
+      "Venue Residency & Preferred Sourcing",
+      "Broadcast & Red Carpet Coverage",
+      "Press Junkets & Editorial Placement",
+      "Multi-Year Retainer Frameworks",
+    ],
+  },
 ];
 
-const agencyStats = [
-  { value: "27+", label: "Verified Talents" },
-  { value: "57+", label: "Productions Executed" },
-  { value: "10+", label: "Brand Alliances" },
+const ROADMAP_STEPS = [
+  {
+    step: "01",
+    kicker: "PROPOSAL AUDIT",
+    title: "Initial Executive Review",
+    sla: "< 24hr Turnaround",
+    description:
+      "Our partnership directorship assesses scope, event timelines, production riders, and corporate requirements against verified roster availability.",
+  },
+  {
+    step: "02",
+    kicker: "DIRECT PORTAL CHANNEL",
+    title: "Dedicated Communications Hub",
+    sla: "Private 1-on-1 Hub",
+    description:
+      "A confidential communications channel is opened for your organization to refine riders, review rate schedules, and share attachments directly.",
+  },
+  {
+    step: "03",
+    kicker: "DUAL-SIGNED EXECUTION",
+    title: "R.A. 8792 Electronic MOA",
+    sla: "Legally Binding Protection",
+    description:
+      "Clear, standardized electronic performance contracts with locked financial guarantees, logistics call sheets, and 24/7 on-site protocol oversight.",
+  },
 ];
 
-const whatHappensNext = [
-  { icon: Clock, title: "Proposal Review", desc: "Our partnerships team reviews your inquiry within 1-2 business days.", color: "text-[#FFFFFF]", bg: "bg-white/5 border-white/10" },
-  { icon: MessageSquare, title: "We Open Your Channel", desc: "An admin personally opens a private conversation thread for your account.", color: "text-[#FFFFFF]", bg: "bg-white/5 border-white/10" },
-  { icon: BadgeCheck, title: "Negotiate & Close", desc: "Discuss details, scope, and terms directly with our team right here.", color: "text-[#FFFFFF]", bg: "bg-white/5 border-white/10" }
-];
-
-const partnerTypeOptions = [
+const PARTNER_TYPE_OPTIONS: Array<{
+  value: "EVENT_SPONSORSHIP" | "EXCLUSIVE_VENUE" | "MEDIA_PARTNER" | "CO_ORGANIZER" | "OTHER";
+  label: string;
+}> = [
   { value: "EVENT_SPONSORSHIP", label: "Event Sponsorship" },
-  { value: "EXCLUSIVE_VENUE", label: "Exclusive Venue" },
-  { value: "MEDIA_PARTNER", label: "Media Partner" },
-  { value: "CO_ORGANIZER", label: "Co-Organizer" },
-  { value: "OTHER", label: "Other" },
+  { value: "EXCLUSIVE_VENUE", label: "Exclusive Venue Partner" },
+  { value: "MEDIA_PARTNER", label: "Media & Broadcasting Partner" },
+  { value: "CO_ORGANIZER", label: "Co-Organizer & Production House" },
+  { value: "OTHER", label: "Other Enterprise Collaboration" },
 ];
 
-const STATUS_CONFIG: Record<string, { label: string; color: string; bg: string; icon: any }> = {
-  SUBMITTED:    { label: "Submitted",    color: "text-[#F4F4F5]", bg: "bg-white/10 border-white/15",  icon: Clock },
-  UNDER_REVIEW: { label: "Under Review", color: "text-[#52525B]", bg: "bg-[#F4F4F5] border-[#E4E4E7]/70", icon: MessageSquare },
-  ACCEPTED:     { label: "Accepted",     color: "text-[#18181B]", bg: "bg-[#F4F4F5] border-[#E4E4E7]/60", icon: BadgeCheck },
-  REJECTED:     { label: "Rejected",     color: "text-danger", bg: "bg-danger-tint border-danger-border",    icon: XCircle },
+const STATUS_CONFIG: Record<
+  "SUBMITTED" | "UNDER_REVIEW" | "ACCEPTED" | "REJECTED",
+  {
+    label: string;
+    color: string;
+    bg: string;
+    icon: React.ComponentType<{ className?: string }>;
+  }
+> = {
+  SUBMITTED: {
+    label: "Under Review",
+    color: "text-[#71717A]",
+    bg: "bg-[#F4F4F5] border-[#E4E4E7]",
+    icon: Clock,
+  },
+  UNDER_REVIEW: {
+    label: "Channel Open",
+    color: "text-[#18181B]",
+    bg: "bg-[#F4F4F5] border-[#18181B]/20",
+    icon: MessageSquare,
+  },
+  ACCEPTED: {
+    label: "Accepted & Active",
+    color: "text-[#18181B]",
+    bg: "bg-[#F4F4F5] border-[#18181B]/30",
+    icon: BadgeCheck,
+  },
+  REJECTED: {
+    label: "Declined",
+    color: "text-red-600",
+    bg: "bg-red-50 border-red-200",
+    icon: XCircle,
+  },
 };
 
-function FileAttachment({ fileUrl, fileName, isMe }: { fileUrl: string; fileName?: string; isMe: boolean }) {
+function FileAttachmentPreview({
+  fileUrl,
+  fileName,
+  isMe,
+}: {
+  fileUrl: string;
+  fileName?: string;
+  isMe: boolean;
+}) {
   const isImage = /\.(jpg|jpeg|png|gif|webp)$/i.test(fileUrl);
   const isPdf = /\.pdf$/i.test(fileUrl);
   const displayName = fileName || fileUrl.split("/").pop() || "Attachment";
 
   if (isImage) {
     return (
-      <a href={fileUrl} target="_blank" rel="noopener noreferrer" className="block mt-1">
-        <img 
-          src={fileUrl} 
-          alt={displayName} 
-          className="max-w-[220px] rounded-xl border border-white/10 hover:opacity-90 transition-opacity cursor-pointer"
+      <a
+        href={fileUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="block mt-2 rounded-xl overflow-hidden border border-[#E4E4E7] hover:opacity-90 transition-opacity"
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={fileUrl}
+          alt={displayName}
+          className="max-w-[240px] max-h-[180px] object-cover"
         />
       </a>
     );
   }
 
   return (
-    <a 
-      href={fileUrl} 
-      target="_blank" 
+    <a
+      href={fileUrl}
+      target="_blank"
       rel="noopener noreferrer"
-      className={`flex items-center gap-2.5 mt-1 px-3 py-2.5 rounded-xl border transition-colors ${
-        isMe 
-          ? "bg-midnight/20 border-midnight/20 hover:bg-midnight/30" 
-          : "bg-white/10 border-white/20 hover:bg-white/20"
+      className={`flex items-center gap-2.5 mt-2 px-3 py-2 rounded-xl border transition-colors ${
+        isMe
+          ? "bg-white/10 border-white/20 text-white hover:bg-white/20"
+          : "bg-[#F4F4F5] border-[#E4E4E7] text-[#18181B] hover:bg-[#E4E4E7]"
       }`}
     >
-      <div className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${isPdf ? "bg-danger-tint" : "bg-[#F4F4F5]"}`}>
-        <FileText className={`w-3.5 h-3.5 ${isPdf ? "text-danger" : "text-charcoal"}`} />
+      <div
+        className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${
+          isPdf ? "bg-red-100 text-red-600" : "bg-[#E4E4E7] text-[#18181B]"
+        }`}
+      >
+        <FileText className="w-3.5 h-3.5" />
       </div>
       <div className="min-w-0">
-        <p className={`text-[11px] font-bold truncate max-w-[160px] ${isMe ? "text-midnight" : "text-white"}`}>{displayName}</p>
-        <p className={`text-[9px] uppercase font-black tracking-widest ${isMe ? "text-midnight/40" : "text-white/40"}`}>{isPdf ? "PDF" : "Document"}</p>
+        <p className="text-[11px] font-bold truncate max-w-[160px]">
+          {displayName}
+        </p>
+        <p className="text-[9px] uppercase font-mono tracking-widest opacity-60">
+          {isPdf ? "PDF Document" : "Attachment"}
+        </p>
       </div>
     </a>
   );
@@ -117,23 +270,90 @@ function FileAttachment({ fileUrl, fileName, isMe }: { fileUrl: string; fileName
 
 export default function PartnershipPage() {
   const { data: session } = useSession();
-  const [mounted, setMounted] = useState(false);
-  const [activeView, setActiveView] = useState<"overview" | "form" | "chat">("overview");
-  const [activeAccordion, setActiveAccordion] = useState(0);
 
-  // Partnership Portal Data State
-  const [partnership, setPartnership] = useState<any>(null);
-  const [messages, setMessages] = useState<any[]>([]);
-  const [isPortalLoading, setIsPortalLoading] = useState(false);
+  // Portal Data State
+  const [partnership, setPartnership] = useState<PartnershipData | null>(null);
+  const [messages, setMessages] = useState<PartnerMessageItem[]>([]);
   const [showProposalDetails, setShowProposalDetails] = useState(false);
+  const [activePortalTab, setActivePortalTab] = useState<"portal" | "form">("portal");
 
-  // Chat State
+  // Messaging State
   const [messageText, setMessageText] = useState("");
   const [isSending, setIsSending] = useState(false);
   const [pendingFile, setPendingFile] = useState<{ url: string; name: string } | null>(null);
   const [isUploading, setIsUploading] = useState(false);
   const bottomRef = useRef<HTMLDivElement>(null);
   const partnerFileInputRef = useRef<HTMLInputElement>(null);
+
+  // Form State
+  const [formStatus, setFormStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
+  const [errorMsg, setErrorMsg] = useState("");
+  const [contactPerson, setContactPerson] = useState("");
+  const [organisation, setOrganisation] = useState("");
+  const [email, setEmail] = useState("");
+  const [partnerType, setPartnerType] = useState<
+    "EVENT_SPONSORSHIP" | "EXCLUSIVE_VENUE" | "MEDIA_PARTNER" | "CO_ORGANIZER" | "OTHER"
+  >("OTHER");
+  const [details, setDetails] = useState("");
+
+  const loadPortalData = useCallback(async (userId: string) => {
+    try {
+      const res = await getPartnerPortal(userId);
+      if (res.success && res.data) {
+        setPartnership(res.data as unknown as PartnershipData);
+        const roomMessages = (res.data.room?.messages || []) as PartnerMessageItem[];
+        setMessages(roomMessages);
+      }
+    } catch (e) {
+      console.error("Failed to load partner portal data", e);
+    }
+  }, []);
+
+  // Initial load: Asynchronous resolution without synchronous setState inside effect body
+  useEffect(() => {
+    let active = true;
+    const userId = (session?.user as { id?: string } | undefined)?.id;
+    if (userId) {
+      getPartnerPortal(userId)
+        .then((res) => {
+          if (active && res.success && res.data) {
+            setPartnership(res.data as unknown as PartnershipData);
+            setMessages((res.data.room?.messages || []) as PartnerMessageItem[]);
+          }
+        })
+        .catch((e) => {
+          console.error("Failed to load partner portal data", e);
+        });
+    }
+    return () => {
+      active = false;
+    };
+  }, [session]);
+
+  // Message polling every 3s when channel is active
+  const activeRoomId = partnership?.room?.id;
+  useEffect(() => {
+    if (!activeRoomId) return;
+
+    const interval = setInterval(async () => {
+      if (typeof document !== "undefined" && document.hidden) return;
+      try {
+        const res = await getPartnerMessages(activeRoomId);
+        if (res.success && res.data) {
+          setMessages(res.data as PartnerMessageItem[]);
+        }
+      } catch (err) {
+        console.error("Error polling messages", err);
+      }
+    }, 3000);
+
+    return () => clearInterval(interval);
+  }, [activeRoomId]);
+
+  // Auto-scroll messages
+  useEffect(() => {
+    bottomRef.current?.scrollIntoView({ behavior: "smooth" });
+  }, [messages]);
 
   const handlePartnerFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -146,125 +366,100 @@ export default function PartnershipPage() {
       } else {
         toast.error(res.error || "Upload failed");
       }
-    } catch (err: any) {
-      toast.error(err.message || "Upload failed");
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : "Upload failed";
+      toast.error(msg);
     } finally {
       setIsUploading(false);
       if (partnerFileInputRef.current) partnerFileInputRef.current.value = "";
     }
   };
 
-  // Form State
-  const [formStatus, setFormStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
-  const [errorMsg, setErrorMsg] = useState("");
-  const [contactPerson, setContactPerson] = useState("");
-  const [organisation, setOrganisation] = useState("");
-  const [email, setEmail] = useState("");
-  const [partnerType, setPartnerType] = useState("OTHER");
-  const [details, setDetails] = useState("");
-
-  const loadPortalData = async () => {
-    if (!session?.user) return;
-    const userId = (session.user as any).id;
-    setIsPortalLoading(true);
-    try {
-      const res = await getPartnerPortal(userId);
-      if (res.success && res.data) {
-        setPartnership(res.data);
-        setMessages(res.data.room?.messages || []);
-        // Auto-show chat view if partnership exists
-        setActiveView("chat");
-      }
-    } catch (e) {
-      console.error("Failed to load partner portal data", e);
-    }
-    setIsPortalLoading(false);
-  };
-
-  useEffect(() => {
-    setMounted(true);
-    if (session?.user?.name) setContactPerson(session.user.name);
-    if (session?.user?.email) setEmail(session.user.email);
-
-    if (session?.user) {
-      loadPortalData();
-    }
-  }, [session]);
-
-  // Polling for chat messages every 3 seconds while on chat view
-  useEffect(() => {
-    if (activeView !== "chat" || !partnership?.room?.id) return;
-
-    const interval = setInterval(async () => {
-      if (typeof document !== "undefined" && document.hidden) return;
-      try {
-        const res = await getPartnerMessages(partnership.room.id);
-        if (res.success && res.data) {
-          setMessages(res.data);
-        }
-      } catch (err) {
-        console.error("Error polling messages", err);
-      }
-    }, 3000);
-
-    return () => clearInterval(interval);
-  }, [activeView, partnership?.room?.id]);
-
-  // Auto-scroll chat to bottom
-  useEffect(() => {
-    if (activeView === "chat") {
-      bottomRef.current?.scrollIntoView({ behavior: "smooth" });
-    }
-  }, [messages, activeView]);
-
   const handleSendMessage = async (e: React.FormEvent) => {
     e.preventDefault();
     const hasText = messageText.trim();
-    const hasFile = !!pendingFile;
+    const hasFile = Boolean(pendingFile);
     if (!hasText && !hasFile) return;
     if (!partnership?.room?.id) return;
 
     setIsSending(true);
-    const userId = (session?.user as any)?.id;
-    const res = await sendPartnerMessage(
-      partnership.room.id,
-      userId,
-      hasText ? messageText : undefined,
-      hasFile ? pendingFile!.url : undefined,
-      hasFile ? pendingFile!.name : undefined
-    );
-
-    if (res.success) {
-      setMessageText("");
-      setPendingFile(null);
-      const updated = await getPartnerMessages(partnership.room.id);
-      if (updated.success && updated.data) {
-        setMessages(updated.data);
-      }
+    const userId = (session?.user as { id?: string } | undefined)?.id;
+    if (!userId) {
+      setIsSending(false);
+      return;
     }
-    setIsSending(false);
+
+    try {
+      const res = await sendPartnerMessage(
+        partnership.room.id,
+        userId,
+        hasText ? messageText : undefined,
+        hasFile ? pendingFile!.url : undefined,
+        hasFile ? pendingFile!.name : undefined
+      );
+
+      if (res.success) {
+        setMessageText("");
+        setPendingFile(null);
+        const updated = await getPartnerMessages(partnership.room.id);
+        if (updated.success && updated.data) {
+          setMessages(updated.data as PartnerMessageItem[]);
+        }
+      } else {
+        toast.error(res.error || "Failed to send message.");
+      }
+    } catch (err: unknown) {
+      console.error(err);
+      toast.error("Failed to send message.");
+    } finally {
+      setIsSending(false);
+    }
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!session?.user) { setErrorMsg("Please log in to submit."); return; }
+    const userId = (session?.user as { id?: string } | undefined)?.id;
+    if (!userId) {
+      setErrorMsg("Please sign in to submit a partnership inquiry.");
+      toast.error("Authentication required to submit.");
+      return;
+    }
+
+    const effectiveContact = contactPerson.trim() || session?.user?.name || "";
+    const effectiveEmail = email.trim() || session?.user?.email || "";
+
+    if (!effectiveContact || !effectiveEmail || !organisation.trim() || !details.trim()) {
+      setErrorMsg("Please complete all required fields.");
+      return;
+    }
+
     setFormStatus("submitting");
     setErrorMsg("");
-    const res = await submitInquiry({ 
-      clientId: (session.user as any).id, 
-      organisation, 
-      contactPerson, 
-      email, 
-      type: partnerType as any, 
-      details 
-    });
-    if (res.success) {
-      setFormStatus("success");
-      // Immediately reload portal and transition to chat view
-      await loadPortalData();
-    } else { 
-      setFormStatus("error"); 
-      setErrorMsg(res.error || "Something went wrong."); 
+
+    try {
+      const res = await submitInquiry({
+        clientId: userId,
+        organisation,
+        contactPerson: effectiveContact,
+        email: effectiveEmail,
+        type: partnerType,
+        details,
+      });
+
+      if (res.success) {
+        setFormStatus("success");
+        toast.success("Partnership inquiry successfully submitted!");
+        await loadPortalData(userId);
+      } else {
+        setFormStatus("error");
+        setErrorMsg(res.error || "Something went wrong.");
+        toast.error(res.error || "Submission failed.");
+      }
+    } catch (err: unknown) {
+      setFormStatus("error");
+      const msg = err instanceof Error ? err.message : "Something went wrong.";
+      setErrorMsg(msg);
+      toast.error(msg);
     }
   };
 
@@ -272,492 +467,747 @@ export default function PartnershipPage() {
   const hasChannel = partnership?.status === "UNDER_REVIEW" || partnership?.status === "ACCEPTED";
 
   return (
-    <div className="min-h-screen font-sans text-midnight bg-[#FAFAFA] flex flex-col relative z-0">
-      <div className="fixed inset-0 z-[-1]"><AnimatedBackground /></div>
-      <Navbar />
+    <SmoothScroll>
+      <div className="relative min-h-screen bg-[#FAFAFA] text-[#18181B] overflow-x-clip selection:bg-[#18181B] selection:text-[#FFFFFF]">
+        <ScrollProgressBar />
+        <Navbar />
 
-      <main className="flex-1 flex items-center justify-center pt-24 pb-12 px-4 sm:px-6 lg:px-8">
-        <div className="w-full max-w-[1400px] bg-midnight rounded-[2rem] sm:rounded-[2.5rem] lg:rounded-[3rem] shadow-2xl overflow-hidden relative flex flex-col lg:flex-row lg:h-[85vh] lg:min-h-[800px]">
-          <div className="absolute top-[-20%] left-[-10%] w-[50%] h-[50%] bg-white/5 rounded-full blur-[120px] pointer-events-none"></div>
+        {/* ========================================================
+            SECTION 1: EDITORIAL MASTHEAD (Light Room — variant="hero")
+            ======================================================== */}
+        <SectionTransitionStage variant="hero" id="partners-masthead" className="relative z-10 pt-28 sm:pt-36 pb-16 sm:pb-24">
+          <div className="absolute inset-0 pointer-events-none overflow-hidden">
+            <LandingAurora />
+          </div>
 
-          {/* LEFT PANEL */}
-          <div className="w-full lg:w-[42%] p-6 sm:p-10 lg:p-16 flex flex-col justify-between relative z-10 border-b lg:border-b-0 lg:border-r border-white/10">
-            <div>
-              <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-                <h1 className="text-4xl sm:text-5xl lg:text-7xl font-black tracking-tighter text-[#FFFFFF] leading-[0.9] mb-4 sm:mb-6">
-                  Elevating <br /><span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFFFFF] via-[#F4F4F5] to-[#A1A1AA]">Brands.</span>
-                </h1>
-                <p className="text-xs sm:text-sm lg:text-base font-medium text-[#E4E4E7] max-w-sm leading-relaxed mb-8 lg:mb-0">
-                  Join an exclusive network of industry-leading brands, media powerhouses, and event organizers.
-                </p>
-              </motion.div>
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-20">
+            {/* Unboxed Editorial Kicker */}
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, ease: LUXURY_EASE }}
+              className="flex items-center gap-3 mb-6"
+            >
+              <span className="h-px w-8 bg-[#18181B]" />
+              <span className="text-[10px] sm:text-xs font-mono uppercase tracking-[0.25em] text-[#52525B]">
+                ENTERPRISE ECOSYSTEM {"//"} B2B COLLABORATIONS
+              </span>
+            </motion.div>
+
+            {/* Display Headline */}
+            <motion.h1
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, ease: LUXURY_EASE, delay: 0.08 }}
+              className="text-4xl sm:text-6xl lg:text-7xl font-heading font-black tracking-tight text-[#18181B] leading-[0.98] uppercase max-w-4xl"
+            >
+              Corporate & Brand{" "}
+              <span className="italic font-semibold text-transparent bg-clip-text bg-gradient-to-r from-[#18181B] via-[#52525B] to-[#71717A]">
+                Partnerships.
+              </span>
+            </motion.h1>
+
+            {/* Executive Subcopy */}
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, ease: LUXURY_EASE, delay: 0.16 }}
+              className="mt-6 text-sm sm:text-base lg:text-lg text-[#52525B] max-w-2xl leading-relaxed"
+            >
+              Unifying global luxury brands, high-profile event producers, and institutional media networks with verified Filipino luminaries, models, and headline talent. Dual-signed digital MOA framework, guaranteed SLAs, and dedicated concierge execution.
+            </motion.p>
+
+            {/* Dual CTAs */}
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, ease: LUXURY_EASE, delay: 0.24 }}
+              className="mt-8 sm:mt-10 flex flex-wrap items-center gap-4"
+            >
+              <a
+                href="#inquiry-form"
+                className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-[#18181B] text-[#FFFFFF] hover:bg-[#27272A] text-xs font-mono uppercase tracking-[0.2em] font-bold transition-all shadow-md hover:scale-[1.02] active:scale-[0.98]"
+              >
+                <span>Submit Proposal</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </a>
+
+              <Link
+                href="/roster"
+                className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-[#FFFFFF] text-[#18181B] border border-[#E4E4E7] hover:bg-[#F4F4F5] text-xs font-mono uppercase tracking-[0.2em] font-bold transition-all shadow-sm hover:scale-[1.02] active:scale-[0.98]"
+              >
+                <span>Explore Roster</span>
+                <ArrowRight className="w-3.5 h-3.5 text-[#71717A]" />
+              </Link>
+            </motion.div>
+
+            {/* 4-Column Institutional Trust Metrics Strip */}
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, ease: LUXURY_EASE, delay: 0.32 }}
+              className="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8 mt-14 sm:mt-20 pt-8 sm:pt-10 border-t border-[#E4E4E7]"
+            >
+              {TRUST_METRICS.map((metric, idx) => (
+                <div key={idx} className="space-y-1">
+                  <p className="text-2xl sm:text-4xl font-heading font-black text-[#18181B] tracking-tight">
+                    {metric.value}
+                  </p>
+                  <p className="text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.18em] text-[#71717A]">
+                    {metric.label}
+                  </p>
+                </div>
+              ))}
+            </motion.div>
+          </div>
+        </SectionTransitionStage>
+
+        {/* ========================================================
+            SECTION 2: COLLABORATION CAPABILITIES (Light Room — variant="spatial-walk")
+            ======================================================== */}
+        <SectionTransitionStage variant="spatial-walk" id="capabilities" className="relative z-10 py-16 sm:py-24 bg-[#FAFAFA]">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex items-center gap-3 mb-4">
+              <span className="h-px w-8 bg-[#18181B]" />
+              <span className="text-[10px] sm:text-xs font-mono uppercase tracking-[0.25em] text-[#52525B]">
+                COLLABORATION CAPABILITIES {"//"} ARCHITECTURE
+              </span>
             </div>
 
-            <div className="mt-4 sm:mt-8 lg:mt-0">
-              <div className="flex gap-6 sm:gap-8 lg:gap-12 mb-8 sm:mb-10">
-                {agencyStats.map((stat, i) => (
-                  <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 + i * 0.1 }} key={i}>
-                    <p className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#FFFFFF] tracking-tighter mb-1">{stat.value}</p>
-                    <p className="text-[8px] sm:text-[9px] font-bold uppercase tracking-widest text-[#E4E4E7]">{stat.label}</p>
-                  </motion.div>
-                ))}
-              </div>
-              <div className="relative overflow-hidden w-full -mx-6 px-6 sm:mx-0 sm:px-0">
-                <div className="absolute left-0 top-0 bottom-0 w-8 bg-gradient-to-r from-midnight to-transparent z-10"></div>
-                <div className="absolute right-0 top-0 bottom-0 w-8 bg-gradient-to-l from-midnight to-transparent z-10"></div>
-                <div className="flex w-[200%]">
-                  <motion.div animate={{ x: ["0%", "-50%"] }} transition={{ ease: "linear", duration: 25, repeat: Infinity }} className="flex items-center gap-6 sm:gap-8 px-4 w-max">
-                    {[...trustedBrands, ...trustedBrands].map((brand, i) => (
-                      <span key={i} className="text-base sm:text-lg font-black tracking-tighter uppercase text-white/10 whitespace-nowrap">{brand}</span>
+            <h2 className="text-3xl sm:text-5xl font-heading font-black tracking-tight text-[#18181B] uppercase max-w-3xl">
+              Institutional Scale.{" "}
+              <span className="italic font-semibold text-transparent bg-clip-text bg-gradient-to-r from-[#18181B] via-[#52525B] to-[#71717A]">
+                Bespoke Execution.
+              </span>
+            </h2>
+
+            {/* 3-Column Asymmetric Capability Cards */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 mt-12 sm:mt-16">
+              {COLLABORATION_CAPABILITIES.map((cap, i) => (
+                <div
+                  key={i}
+                  className="bg-[#FFFFFF] border border-[#E4E4E7] rounded-3xl p-8 sm:p-10 relative overflow-hidden transition-all duration-500 hover:-translate-y-1.5 hover:shadow-xl flex flex-col justify-between group"
+                >
+                  {/* Subtle Oversized Watermark Numeral */}
+                  <span className="absolute -right-3 -bottom-5 text-7xl sm:text-8xl font-heading font-black text-[#18181B]/[0.035] pointer-events-none select-none group-hover:text-[#18181B]/[0.06] transition-colors">
+                    {cap.numeral}
+                  </span>
+
+                  <div>
+                    {/* Hairline Top Rule & Micro-Kicker */}
+                    <div className="flex items-center justify-between pb-6 mb-6 border-b border-[#E4E4E7]">
+                      <span className="text-[10px] font-mono uppercase tracking-[0.22em] text-[#71717A]">
+                        {cap.tag}
+                      </span>
+                      <span className="text-xs font-mono font-bold text-[#18181B]">
+                        {cap.numeral}
+                      </span>
+                    </div>
+
+                    <h3 className="text-xl sm:text-2xl font-heading font-bold text-[#18181B] tracking-tight uppercase leading-snug mb-3">
+                      {cap.title}
+                    </h3>
+
+                    <p className="text-xs sm:text-sm text-[#52525B] leading-relaxed mb-6">
+                      {cap.description}
+                    </p>
+                  </div>
+
+                  {/* Concrete Deliverable Bullets */}
+                  <ul className="space-y-2.5 pt-4 border-t border-[#F4F4F5]">
+                    {cap.deliverables.map((deliv, dIdx) => (
+                      <li key={dIdx} className="flex items-center gap-2 text-[11px] font-medium text-[#18181B]">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#18181B] shrink-0" />
+                        <span>{deliv}</span>
+                      </li>
                     ))}
-                  </motion.div>
+                  </ul>
                 </div>
+              ))}
+            </div>
+
+            {/* MONOCHROME TICKER MARQUEE */}
+            <div className="w-full bg-[#FAFAFA] py-4 border-y border-[#E4E4E7] overflow-hidden flex whitespace-nowrap relative mt-16 sm:mt-24">
+              <div className="flex animate-marquee text-[10px] sm:text-xs font-heading font-bold uppercase tracking-[0.2em] text-[#52525B]">
+                <span className="mx-6 sm:mx-10">Corporate Sponsors</span>
+                <span className="mx-2 text-[#A1A1AA]">✦</span>
+                <span className="mx-6 sm:mx-10">Media Broadcasters</span>
+                <span className="mx-2 text-[#A1A1AA]">✦</span>
+                <span className="mx-6 sm:mx-10">Luxury Venues</span>
+                <span className="mx-2 text-[#A1A1AA]">✦</span>
+                <span className="mx-6 sm:mx-10">Brand Activations</span>
+                <span className="mx-2 text-[#A1A1AA]">✦</span>
+                <span className="mx-6 sm:mx-10">Fashion Weeks</span>
+                <span className="mx-2 text-[#A1A1AA]">✦</span>
+                <span className="mx-6 sm:mx-10">Arena Summits</span>
+                <span className="mx-2 text-[#A1A1AA]">✦</span>
+              </div>
+              <div
+                className="flex animate-marquee text-[10px] sm:text-xs font-heading font-bold uppercase tracking-[0.2em] text-[#52525B]"
+                aria-hidden="true"
+              >
+                <span className="mx-6 sm:mx-10">Corporate Sponsors</span>
+                <span className="mx-2 text-[#A1A1AA]">✦</span>
+                <span className="mx-6 sm:mx-10">Media Broadcasters</span>
+                <span className="mx-2 text-[#A1A1AA]">✦</span>
+                <span className="mx-6 sm:mx-10">Luxury Venues</span>
+                <span className="mx-2 text-[#A1A1AA]">✦</span>
+                <span className="mx-6 sm:mx-10">Brand Activations</span>
+                <span className="mx-2 text-[#A1A1AA]">✦</span>
+                <span className="mx-6 sm:mx-10">Fashion Weeks</span>
+                <span className="mx-2 text-[#A1A1AA]">✦</span>
+                <span className="mx-6 sm:mx-10">Arena Summits</span>
+                <span className="mx-2 text-[#A1A1AA]">✦</span>
               </div>
             </div>
           </div>
+        </SectionTransitionStage>
 
-          {/* RIGHT PANEL */}
-          <div className="w-full lg:w-[58%] relative z-10 bg-white/5 backdrop-blur-sm flex flex-col lg:h-full overflow-hidden">
-            
-            {/* TOP SEGMENTED SWITCH (Rendered when client has an existing inquiry) */}
-            {partnership && (
-              <div className="px-6 sm:px-8 py-4 border-b border-white/10 flex flex-wrap items-center justify-between gap-3 bg-black/20 shrink-0">
-                <div className="inline-flex items-center bg-white/10 border border-white/10 rounded-full p-1 gap-1">
+        {/* ========================================================
+            SECTION 3: COLLABORATION ROADMAP (Obsidian Theater Room — variant="dark-curtain")
+            ======================================================== */}
+        <SectionTransitionStage variant="dark-curtain" id="roadmap" className="relative z-10 py-20 sm:py-28 bg-[#18181B] text-[#FFFFFF]">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex items-center gap-3 mb-4">
+              <span className="h-px w-8 bg-white/40" />
+              <span className="text-[10px] sm:text-xs font-mono uppercase tracking-[0.25em] text-[#A1A1AA]">
+                ENGAGEMENT PROTOCOL {"//"} ROADMAP
+              </span>
+            </div>
+
+            <h2 className="text-3xl sm:text-5xl font-heading font-black tracking-tight text-[#FFFFFF] uppercase max-w-3xl">
+              Three Steps to{" "}
+              <span className="italic font-semibold text-transparent bg-clip-text bg-gradient-to-r from-white via-[#D4D4D8] to-[#A1A1AA]">
+                Dual-Signed Execution.
+              </span>
+            </h2>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 mt-12 sm:mt-16">
+              {ROADMAP_STEPS.map((step, idx) => (
+                <div
+                  key={idx}
+                  className="bg-white/[0.03] border border-white/10 rounded-3xl p-8 sm:p-10 hover:border-white/25 transition-all duration-500 group flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="flex items-center justify-between pb-6 mb-6 border-b border-white/10">
+                      <span className="text-[10px] font-mono uppercase tracking-[0.22em] text-[#A1A1AA]">
+                        {step.kicker}
+                      </span>
+                      <span className="px-2.5 py-1 rounded-full bg-white/10 border border-white/15 text-[9px] font-mono font-bold text-white uppercase">
+                        {step.sla}
+                      </span>
+                    </div>
+
+                    <p className="text-4xl sm:text-5xl font-heading font-black text-white/20 mb-3 group-hover:text-white/40 transition-colors">
+                      {step.step}
+                    </p>
+
+                    <h3 className="text-lg sm:text-xl font-heading font-bold text-white tracking-tight uppercase mb-3">
+                      {step.title}
+                    </h3>
+
+                    <p className="text-xs sm:text-sm text-[#A1A1AA] leading-relaxed">
+                      {step.description}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </SectionTransitionStage>
+
+        {/* ========================================================
+            SECTION 4: HIGH-TRUST INQUIRY & PORTAL HUB (Light Room — variant="spatial-walk")
+            ======================================================== */}
+        <SectionTransitionStage variant="spatial-walk" id="inquiry-form" className="relative z-10 py-20 sm:py-28 bg-[#FAFAFA]">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            {/* Header / Mode Switcher */}
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 sm:mb-16">
+              <div>
+                <div className="flex items-center gap-3 mb-3">
+                  <span className="h-px w-8 bg-[#18181B]" />
+                  <span className="text-[10px] sm:text-xs font-mono uppercase tracking-[0.25em] text-[#52525B]">
+                    OFFICIAL DOSSIER {"//"} DIRECT CHANNEL
+                  </span>
+                </div>
+                <h2 className="text-3xl sm:text-5xl font-heading font-black tracking-tight text-[#18181B] uppercase">
+                  {partnership ? "Executive Partner Portal" : "Partnership Inquiry"}
+                </h2>
+              </div>
+
+              {/* Segmented Switcher when user has an active inquiry */}
+              {partnership && (
+                <div className="inline-flex items-center bg-[#FFFFFF] border border-[#E4E4E7] rounded-full p-1 shadow-sm">
                   <button
                     type="button"
-                    onClick={() => setActiveView("chat")}
-                    className={`flex items-center gap-2 px-4 py-2 min-h-[44px] rounded-full text-[10px] font-black uppercase tracking-wider transition-all ${
-                      activeView === "chat" 
-                        ? "bg-[#FFFFFF] text-[#18181B] shadow-md font-black" 
-                        : "text-[#F4F4F5]/70 hover:text-[#FFFFFF]"
+                    onClick={() => setActivePortalTab("portal")}
+                    className={`px-4 py-2 rounded-full text-[10px] font-mono uppercase tracking-widest font-bold transition-all ${
+                      activePortalTab === "portal"
+                        ? "bg-[#18181B] text-white shadow-sm"
+                        : "text-[#52525B] hover:text-[#18181B]"
                     }`}
                   >
-                    <MessageSquare className="w-3.5 h-3.5" />
-                    My Inquiry & Chat
-                    {messages.length > 0 && (
-                      <span className="w-1.5 h-1.5 rounded-full bg-white" />
-                    )}
+                    Active Channel
                   </button>
                   <button
                     type="button"
-                    onClick={() => setActiveView("overview")}
-                    className={`flex items-center gap-2 px-4 py-2 min-h-[44px] rounded-full text-[10px] font-black uppercase tracking-wider transition-all ${
-                      activeView === "overview" || activeView === "form"
-                        ? "bg-[#FFFFFF] text-[#18181B] shadow-md font-black" 
-                        : "text-[#F4F4F5]/70 hover:text-[#FFFFFF]"
+                    onClick={() => setActivePortalTab("form")}
+                    className={`px-4 py-2 rounded-full text-[10px] font-mono uppercase tracking-widest font-bold transition-all ${
+                      activePortalTab === "form"
+                        ? "bg-[#18181B] text-white shadow-sm"
+                        : "text-[#52525B] hover:text-[#18181B]"
                     }`}
                   >
-                    How We Collaborate
+                    Submit New Proposal
                   </button>
                 </div>
+              )}
+            </div>
 
-                {statusCfg && (
-                  <div className={`flex items-center gap-2 px-3 py-1.5 rounded-full border text-[9px] font-black uppercase tracking-widest ${statusCfg.bg} ${statusCfg.color}`}>
-                    <statusCfg.icon className="w-3.5 h-3.5" />
-                    <span>{statusCfg.label}</span>
+            {/* --- VIEW 1: ACTIVE PARTNER PORTAL & CHAT --- */}
+            {partnership && activePortalTab === "portal" ? (
+              <div className="bg-[#FFFFFF] border border-[#E4E4E7] rounded-3xl overflow-hidden shadow-lg">
+                {/* Portal Top Bar */}
+                <div className="p-6 sm:p-8 border-b border-[#E4E4E7] flex flex-wrap items-center justify-between gap-4 bg-[#FAFAFA]">
+                  <div>
+                    <div className="flex items-center gap-2.5">
+                      <h3 className="text-lg sm:text-xl font-heading font-bold text-[#18181B] uppercase">
+                        {partnership.organisation}
+                      </h3>
+                      <span className="text-[10px] font-mono uppercase tracking-wider text-[#71717A] px-2.5 py-0.5 rounded-full bg-[#E4E4E7]">
+                        {partnership.type.replace(/_/g, " ")}
+                      </span>
+                    </div>
+                    <p className="text-xs text-[#52525B] mt-1">
+                      Submitted on {new Date(partnership.submittedAt).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}
+                    </p>
+                  </div>
+
+                  <div className="flex items-center gap-3">
+                    {statusCfg && (
+                      <div className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border text-[10px] font-mono uppercase tracking-wider font-bold ${statusCfg.bg} ${statusCfg.color}`}>
+                        <statusCfg.icon className="w-3.5 h-3.5" />
+                        <span>{statusCfg.label}</span>
+                      </div>
+                    )}
+
+                    <button
+                      type="button"
+                      onClick={() => setShowProposalDetails(!showProposalDetails)}
+                      className="text-[10px] font-mono uppercase tracking-wider font-bold text-[#52525B] hover:text-[#18181B] flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[#E4E4E7] transition-colors"
+                    >
+                      <span>{showProposalDetails ? "Hide Brief" : "View Brief"}</span>
+                      {showProposalDetails ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
+                    </button>
+                  </div>
+                </div>
+
+                {/* Collapsible Proposal Brief */}
+                <AnimatePresence>
+                  {showProposalDetails && (
+                    <motion.div
+                      initial={{ opacity: 0, height: 0 }}
+                      animate={{ opacity: 1, height: "auto" }}
+                      exit={{ opacity: 0, height: 0 }}
+                      className="overflow-hidden border-b border-[#E4E4E7] bg-[#FAFAFA]/50"
+                    >
+                      <div className="p-6 sm:p-8 space-y-4 text-xs">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                          <div>
+                            <span className="text-[10px] font-mono uppercase tracking-widest text-[#71717A] block mb-0.5">Contact Director:</span>
+                            <span className="text-sm font-semibold text-[#18181B]">{partnership.contactPerson}</span>
+                          </div>
+                          <div>
+                            <span className="text-[10px] font-mono uppercase tracking-widest text-[#71717A] block mb-0.5">Corporate Email:</span>
+                            <span className="text-sm font-semibold text-[#18181B]">{partnership.email}</span>
+                          </div>
+                        </div>
+                        <div className="p-4 rounded-2xl bg-[#FFFFFF] border border-[#E4E4E7]">
+                          <span className="text-[10px] font-mono uppercase tracking-widest text-[#71717A] block mb-1">Project Scope & Scope Overview:</span>
+                          <p className="text-sm text-[#52525B] leading-relaxed">{partnership.details}</p>
+                        </div>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+
+                {/* Main Content: Chat or Under-Review State */}
+                {!hasChannel ? (
+                  <div className="p-8 sm:p-16 flex flex-col items-center justify-center text-center">
+                    <div className="w-16 h-16 rounded-full bg-[#F4F4F5] border border-[#E4E4E7] flex items-center justify-center mb-4">
+                      <Clock className="w-8 h-8 text-[#18181B]" />
+                    </div>
+                    <h4 className="text-xl sm:text-2xl font-heading font-black text-[#18181B] uppercase tracking-tight">
+                      Dossier In Executive Review
+                    </h4>
+                    <p className="text-xs sm:text-sm text-[#52525B] max-w-md leading-relaxed mt-2">
+                      Your partnership proposal has been received. Our agency directors review submissions within 24 hours. Your private communications terminal will automatically unlock once the review is authorized.
+                    </p>
+                  </div>
+                ) : (
+                  <div className="flex flex-col h-[560px]">
+                    {/* Live Messages Feed with data-lenis-prevent */}
+                    <div
+                      data-lenis-prevent
+                      className="flex-1 overflow-y-auto p-6 sm:p-8 space-y-4 bg-[#FAFAFA]"
+                    >
+                      {messages.length === 0 && (
+                        <div className="flex items-center justify-center h-full min-h-[160px]">
+                          <p className="text-xs text-[#71717A] font-mono uppercase tracking-wider text-center">
+                            Channel is officially open. Send a message to coordinate with the ALM team.
+                          </p>
+                        </div>
+                      )}
+
+                      {messages.map((msg) => {
+                        const userId = (session?.user as { id?: string } | undefined)?.id;
+                        const isMe = msg.senderId === userId;
+                        return (
+                          <div
+                            key={msg.id}
+                            className={`flex items-end gap-2.5 ${isMe ? "justify-end" : "justify-start"}`}
+                          >
+                            {!isMe && (
+                              <div className="w-8 h-8 rounded-full bg-[#18181B] text-white flex items-center justify-center text-[10px] font-heading font-black shrink-0">
+                                ALM
+                              </div>
+                            )}
+
+                            <div
+                              className={`max-w-[75%] rounded-2xl p-4 text-xs font-medium leading-relaxed shadow-sm ${
+                                isMe
+                                  ? "bg-[#18181B] text-white rounded-br-none"
+                                  : "bg-[#FFFFFF] text-[#18181B] rounded-bl-none border border-[#E4E4E7]"
+                              }`}
+                            >
+                              {msg.text && <FormattedMessage content={msg.text} isMe={isMe} />}
+                              {msg.fileUrl && (
+                                <FileAttachmentPreview
+                                  fileUrl={msg.fileUrl}
+                                  fileName={msg.fileName || undefined}
+                                  isMe={isMe}
+                                />
+                              )}
+                              <p
+                                className={`text-[9px] mt-2 font-mono ${
+                                  isMe ? "text-white/60" : "text-[#71717A]"
+                                }`}
+                              >
+                                {new Date(msg.createdAt).toLocaleTimeString("en-US", {
+                                  hour: "2-digit",
+                                  minute: "2-digit",
+                                })}
+                              </p>
+                            </div>
+                          </div>
+                        );
+                      })}
+                      <div ref={bottomRef} />
+                    </div>
+
+                    {/* Pending File Attachment Pill */}
+                    <AnimatePresence>
+                      {pendingFile && (
+                        <motion.div
+                          initial={{ opacity: 0, y: 8 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0, y: 8 }}
+                          className="px-6 py-2.5 bg-[#FFFFFF] border-t border-[#E4E4E7] flex items-center gap-3 shrink-0"
+                        >
+                          <div className="w-8 h-8 rounded-lg bg-[#F4F4F5] flex items-center justify-center shrink-0">
+                            {/\.(jpg|jpeg|png|gif|webp)$/i.test(pendingFile.url) ? (
+                              <ImageIcon className="w-4 h-4 text-[#18181B]" />
+                            ) : (
+                              <FileText className="w-4 h-4 text-[#18181B]" />
+                            )}
+                          </div>
+                          <p className="text-xs font-bold text-[#18181B] flex-1 truncate">
+                            {pendingFile.name}
+                          </p>
+                          <button
+                            type="button"
+                            onClick={() => setPendingFile(null)}
+                            className="w-6 h-6 rounded-full bg-[#F4F4F5] flex items-center justify-center hover:bg-[#E4E4E7] transition-colors"
+                          >
+                            <X className="w-3.5 h-3.5 text-[#18181B]" />
+                          </button>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+
+                    {/* Chat Input Bar */}
+                    <form
+                      onSubmit={handleSendMessage}
+                      className="p-4 sm:p-6 border-t border-[#E4E4E7] bg-[#FFFFFF] flex items-center gap-3 shrink-0"
+                    >
+                      <input
+                        type="file"
+                        ref={partnerFileInputRef}
+                        onChange={handlePartnerFileUpload}
+                        accept="image/*,application/pdf"
+                        className="hidden"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => partnerFileInputRef.current?.click()}
+                        disabled={isUploading}
+                        title="Attach File"
+                        className="w-11 h-11 rounded-2xl bg-[#F4F4F5] border border-[#E4E4E7] flex items-center justify-center hover:bg-[#E4E4E7] transition-colors cursor-pointer disabled:opacity-50 shrink-0"
+                      >
+                        {isUploading ? (
+                          <Loader2 className="w-4 h-4 text-[#18181B] animate-spin" />
+                        ) : (
+                          <Paperclip className="w-4 h-4 text-[#52525B]" />
+                        )}
+                      </button>
+
+                      <input
+                        type="text"
+                        value={messageText}
+                        onChange={(e) => setMessageText(e.target.value)}
+                        placeholder={pendingFile ? "Add a file caption..." : "Type an executive message..."}
+                        className="flex-1 bg-[#FAFAFA] border border-[#E4E4E7] rounded-2xl px-5 py-3 text-sm text-[#18181B] placeholder-[#71717A] focus:outline-none focus:border-[#18181B] transition-colors"
+                      />
+
+                      <button
+                        type="submit"
+                        disabled={isSending || isUploading || (!messageText.trim() && !pendingFile)}
+                        className="w-11 h-11 bg-[#18181B] text-white rounded-2xl flex items-center justify-center hover:bg-[#27272A] hover:scale-105 active:scale-95 transition-all shadow-md disabled:opacity-40 disabled:hover:scale-100 shrink-0 cursor-pointer"
+                      >
+                        {isSending ? (
+                          <Loader2 className="w-4 h-4 animate-spin text-white" />
+                        ) : (
+                          <Send className="w-4 h-4" />
+                        )}
+                      </button>
+                    </form>
                   </div>
                 )}
               </div>
-            )}
+            ) : (
+              /* --- VIEW 2: HIGH-TRUST 2-COLUMN INQUIRY FORM --- */
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 items-start">
+                {/* LEFT COLUMN: ENGAGEMENT BRIEF & SLA ASSURANCES (5 cols) */}
+                <div className="lg:col-span-5 space-y-8">
+                  <div>
+                    <h3 className="text-2xl sm:text-3xl font-heading font-black text-[#18181B] uppercase tracking-tight leading-tight">
+                      Executive Inquiry &{" "}
+                      <span className="italic font-semibold text-transparent bg-clip-text bg-gradient-to-r from-[#18181B] via-[#52525B] to-[#71717A]">
+                        Co-Production.
+                      </span>
+                    </h3>
+                    <p className="mt-4 text-xs sm:text-sm text-[#52525B] leading-relaxed">
+                      Direct channel to ALM&apos;s Senior Talent Directors and Legal Counsel. Complete the initial dossier to initiate your formal review.
+                    </p>
+                  </div>
 
-            {/* MAIN CONTENT AREA OF RIGHT PANEL */}
-            <div className="flex-1 overflow-y-auto no-scrollbar relative flex flex-col">
-              <AnimatePresence mode="wait">
-
-                {/* --- 1. CHAT & STATUS VIEW (SAME PAGE) --- */}
-                {activeView === "chat" && partnership && (
-                  <motion.div 
-                    key="chat" 
-                    initial={{ opacity: 0, y: 10 }} 
-                    animate={{ opacity: 1, y: 0 }} 
-                    exit={{ opacity: 0, y: -10 }} 
-                    transition={{ duration: 0.25 }}
-                    className="flex flex-col h-full min-h-[500px]"
-                  >
-                    {/* Compact Status & Expandable Proposal Details Bar */}
-                    <div className="px-6 sm:px-8 py-3.5 bg-white/5 border-b border-white/10 shrink-0">
-                      <div className="flex items-center justify-between gap-4">
-                        <div className="flex items-center gap-2.5 truncate">
-                          <span className="text-xs sm:text-sm font-black text-[#FFFFFF] truncate">{partnership.organisation}</span>
-                          <span className="text-[10px] font-bold text-[#E4E4E7] uppercase tracking-wider truncate">
-                            · {partnership.type.replace(/_/g, " ")}
-                          </span>
-                        </div>
-                        <button
-                          type="button"
-                          onClick={() => setShowProposalDetails(!showProposalDetails)}
-                          className="text-[9px] font-black uppercase tracking-widest text-[#18181B] hover:text-[#FFFFFF] flex items-center gap-1.5 transition-colors shrink-0"
-                        >
-                          {showProposalDetails ? "Hide Proposal" : "View Proposal"}
-                          {showProposalDetails ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
-                        </button>
+                  {/* Trust Pillar List */}
+                  <div className="space-y-4">
+                    <div className="flex items-start gap-3.5 p-4 rounded-2xl bg-[#FFFFFF] border border-[#E4E4E7]">
+                      <div className="w-8 h-8 rounded-xl bg-[#F4F4F5] flex items-center justify-center shrink-0">
+                        <Clock className="w-4 h-4 text-[#18181B]" />
                       </div>
-
-                      {/* Expandable Proposal Summary */}
-                      <AnimatePresence>
-                        {showProposalDetails && (
-                          <motion.div
-                            initial={{ opacity: 0, height: 0 }}
-                            animate={{ opacity: 1, height: "auto" }}
-                            exit={{ opacity: 0, height: 0 }}
-                            className="overflow-hidden"
-                          >
-                            <div className="pt-3 mt-2 border-t border-white/10 space-y-2 text-xs">
-                              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]">
-                                <div><span className="text-[9px] uppercase font-bold text-[#E4E4E7] block">Contact Person:</span> <span className="text-[#FFFFFF]">{partnership.contactPerson}</span></div>
-                                <div><span className="text-[9px] uppercase font-bold text-[#E4E4E7] block">Work Email:</span> <span className="text-[#FFFFFF]">{partnership.email}</span></div>
-                              </div>
-                              <div className="bg-white/5 p-3 rounded-xl border border-white/5">
-                                <span className="text-[9px] uppercase font-bold text-[#E4E4E7] block mb-1">Proposal Overview:</span>
-                                <p className="text-[#FFFFFF] leading-relaxed text-xs">{partnership.details}</p>
-                              </div>
-                            </div>
-                          </motion.div>
-                        )}
-                      </AnimatePresence>
-                    </div>
-
-                    {/* Chat or Awaiting Review Body */}
-                    {!hasChannel ? (
-                      <div className="flex-1 flex flex-col items-center justify-center text-center gap-4 p-8 sm:p-12 overflow-y-auto">
-                        <div className="w-16 h-16 rounded-full bg-[#18181B]/20 border border-[#18181B]/40 flex items-center justify-center mb-1">
-                          <Clock className="w-8 h-8 text-[#18181B]" />
-                        </div>
-                        <h3 className="text-xl sm:text-2xl font-black text-[#FFFFFF]">Proposal Under Review</h3>
-                        <p className="text-xs sm:text-sm text-[#E4E4E7] max-w-sm leading-relaxed">
-                          Your proposal has been received. Once an ALM partnership admin opens your dedicated channel, your real-time chat will activate right here.
+                      <div>
+                        <p className="text-xs font-heading font-bold text-[#18181B] uppercase tracking-tight">
+                          24-Hour Review Window
                         </p>
-                        <div className="space-y-2 mt-4 max-w-sm w-full text-left">
-                          {whatHappensNext.map((step, i) => {
-                            const Icon = step.icon;
-                            return (
-                              <div key={i} className={`flex items-start gap-3 p-3 rounded-xl border ${step.bg}`}>
-                                <div className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${step.color} bg-white/5`}>
-                                  <Icon className="w-3.5 h-3.5" />
-                                </div>
-                                <div>
-                                  <p className={`text-[9px] font-black uppercase tracking-wider ${step.color}`}>{step.title}</p>
-                                  <p className="text-[10px] text-[#E4E4E7] leading-relaxed mt-0.5">{step.desc}</p>
-                                </div>
-                              </div>
-                            );
-                          })}
-                        </div>
+                        <p className="text-[11px] text-[#52525B] mt-0.5 leading-relaxed">
+                          Submissions receive personal review from agency directorship with confirmed availability indicators.
+                        </p>
                       </div>
-                    ) : (
-                      <div className="flex flex-col flex-1 h-full min-h-0">
-                        {/* Messages Feed */}
-                        <div className="flex-1 overflow-y-auto no-scrollbar p-6 sm:p-8 space-y-4">
-                          {messages.length === 0 && (
-                            <div className="flex items-center justify-center h-full min-h-[160px]">
-                              <p className="text-xs text-white/30 font-medium text-center">
-                                Channel is open. Send a message to start communicating with the ALM team.
-                              </p>
-                            </div>
-                          )}
+                    </div>
 
-                          {messages.map((msg: any) => {
-                            const isMe = msg.senderId === (session?.user as any)?.id;
-                            return (
-                              <div key={msg.id} className={`flex items-end gap-2 ${isMe ? "justify-end" : "justify-start"}`}>
-                                {!isMe && (
-                                  <div className="w-7 h-7 rounded-full bg-[#FFFFFF] flex items-center justify-center text-[10px] font-black text-[#18181B] shrink-0">
-                                    ALM
-                                  </div>
-                                )}
-                                <div className={`max-w-[75%] rounded-2xl p-4 text-xs font-medium leading-relaxed ${
-                                  isMe ? "bg-[#FFFFFF] text-[#18181B] rounded-br-none" : "bg-white/10 text-[#FFFFFF] rounded-bl-none border border-white/10"
-                                }`}>
-                                  {msg.text && <FormattedMessage content={msg.text} isMe={isMe} />}
-                                  {msg.fileUrl && (
-                                    <FileAttachment fileUrl={msg.fileUrl} fileName={msg.fileName} isMe={isMe} />
-                                  )}
-                                  <p className={`text-[9px] mt-1.5 ${isMe ? "text-[#18181B]/60" : "text-[#E4E4E7]/70"}`}>
-                                    {new Date(msg.createdAt).toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" })}
-                                  </p>
-                                </div>
-                              </div>
-                            );
-                          })}
-                          <div ref={bottomRef} />
-                        </div>
-
-                        {/* File Preview Chip */}
-                        <AnimatePresence>
-                          {pendingFile && (
-                            <motion.div
-                              initial={{ opacity: 0, y: 8 }}
-                              animate={{ opacity: 1, y: 0 }}
-                              exit={{ opacity: 0, y: 8 }}
-                              className="mx-4 sm:mx-6 mb-2 flex items-center gap-3 p-3 bg-white/10 rounded-2xl border border-white/20 shrink-0"
-                            >
-                              <div className="w-8 h-8 rounded-lg bg-[#F4F4F5] flex items-center justify-center shrink-0">
-                                {/\.(jpg|jpeg|png|gif|webp)$/i.test(pendingFile.url) 
-                                  ? <ImageIcon className="w-4 h-4 text-charcoal" />
-                                  : <FileText className="w-4 h-4 text-charcoal" />
-                                }
-                              </div>
-                              <p className="text-xs font-bold text-white flex-1 truncate">{pendingFile.name}</p>
-                              <button onClick={() => setPendingFile(null)} className="w-6 h-6 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors">
-                                <X className="w-3 h-3 text-white" />
-                              </button>
-                            </motion.div>
-                          )}
-                        </AnimatePresence>
-
-                        {/* Input Form */}
-                        <form onSubmit={handleSendMessage} className="p-4 sm:p-6 border-t border-white/10 flex items-center gap-3 shrink-0 bg-black/10">
-                          {/* File Upload Picker Button */}
-                          <div className="relative shrink-0">
-                            <input
-                              type="file"
-                              ref={partnerFileInputRef}
-                              onChange={handlePartnerFileUpload}
-                              accept="image/*,application/pdf"
-                              className="hidden"
-                            />
-                            <button
-                              type="button"
-                              onClick={() => partnerFileInputRef.current?.click()}
-                              disabled={isUploading}
-                              title="Attach File"
-                              className="w-11 h-11 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center hover:bg-white/20 transition-colors cursor-pointer disabled:opacity-50"
-                            >
-                              {isUploading 
-                                ? <Loader2 className="w-4 h-4 text-white animate-spin" />
-                                : <Paperclip className="w-4 h-4 text-white/60" />
-                              }
-                            </button>
-                          </div>
-
-                          <input
-                            type="text"
-                            value={messageText}
-                            onChange={e => setMessageText(e.target.value)}
-                            placeholder={pendingFile ? "Add a caption (optional)..." : "Type a message..."}
-                            className="flex-1 bg-white/5 border border-white/10 rounded-2xl px-5 py-3.5 text-sm text-white placeholder-white/30 focus:outline-none focus:border-white/30 transition-colors"
-                          />
-
-                          <button
-                            type="submit"
-                            disabled={isSending || isUploading || (!messageText.trim() && !pendingFile)}
-                            className="w-12 h-12 bg-[#FFFFFF] text-[#18181B] rounded-2xl flex items-center justify-center hover:bg-[#F4F4F5] hover:scale-105 transition-all shadow-lg disabled:opacity-40 disabled:hover:scale-100 shrink-0"
-                          >
-                            {isSending ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
-                          </button>
-                        </form>
+                    <div className="flex items-start gap-3.5 p-4 rounded-2xl bg-[#FFFFFF] border border-[#E4E4E7]">
+                      <div className="w-8 h-8 rounded-xl bg-[#F4F4F5] flex items-center justify-center shrink-0">
+                        <FileCheck2 className="w-4 h-4 text-[#18181B]" />
                       </div>
-                    )}
-                  </motion.div>
-                )}
+                      <div>
+                        <p className="text-xs font-heading font-bold text-[#18181B] uppercase tracking-tight">
+                          R.A. 8792 Digital MOA Framework
+                        </p>
+                        <p className="text-[11px] text-[#52525B] mt-0.5 leading-relaxed">
+                          Standardized dual-signed electronic agreements with transparent fee brackets and rider provisions.
+                        </p>
+                      </div>
+                    </div>
 
-                {/* --- 2. OVERVIEW / MODELS VIEW --- */}
-                {activeView === "overview" && (
-                  <motion.div 
-                    key="overview" 
-                    initial={{ opacity: 0, x: 20 }} 
-                    animate={{ opacity: 1, x: 0 }} 
-                    exit={{ opacity: 0, x: -20 }} 
-                    transition={{ duration: 0.3 }} 
-                    className="p-6 sm:p-10 lg:p-16 min-h-full flex flex-col justify-between"
-                  >
-                    <div>
-                      <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tighter text-[#FFFFFF] mb-6 lg:mb-10">How We Collaborate</h2>
-                      <motion.div 
-                        initial="hidden"
-                        animate="show"
-                        variants={{
-                          hidden: { opacity: 0 },
-                          show: {
-                            opacity: 1,
-                            transition: { staggerChildren: 0.08 }
-                          }
+                    <div className="flex items-start gap-3.5 p-4 rounded-2xl bg-[#FFFFFF] border border-[#E4E4E7]">
+                      <div className="w-8 h-8 rounded-xl bg-[#F4F4F5] flex items-center justify-center shrink-0">
+                        <ShieldCheck className="w-4 h-4 text-[#18181B]" />
+                      </div>
+                      <div>
+                        <p className="text-xs font-heading font-bold text-[#18181B] uppercase tracking-tight">
+                          Strict Confidentiality & NDA
+                        </p>
+                        <p className="text-[11px] text-[#52525B] mt-0.5 leading-relaxed">
+                          Proprietary campaign briefs and rider specifics remain restricted to designated agency executives.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Institutional Support Card */}
+                  <div className="p-6 rounded-3xl bg-[#18181B] text-white space-y-2">
+                    <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#A1A1AA]">
+                      CONCIERGE DESK {"//"} DIRECT ESCALATION
+                    </p>
+                    <p className="text-xs text-[#E4E4E7] leading-relaxed">
+                      Need urgent summit booking or bespoke talent exclusivity lockouts?
+                    </p>
+                    <p className="text-xs font-mono font-bold text-white pt-2">
+                      partners@almtalent.com
+                    </p>
+                  </div>
+                </div>
+
+                {/* RIGHT COLUMN: ARCHITECTURAL FORM CARD (7 cols) */}
+                <div className="lg:col-span-7 bg-[#FFFFFF] border border-[#E4E4E7] rounded-3xl p-6 sm:p-10 lg:p-12 shadow-xl">
+                  {formStatus === "success" ? (
+                    <div className="py-12 flex flex-col items-center justify-center text-center">
+                      <div className="w-16 h-16 rounded-full bg-[#18181B] text-white flex items-center justify-center mb-6">
+                        <CheckCircle2 className="w-8 h-8 text-white" />
+                      </div>
+                      <h4 className="text-2xl sm:text-3xl font-heading font-black text-[#18181B] uppercase tracking-tight">
+                        Dossier Successfully Logged
+                      </h4>
+                      <p className="text-xs sm:text-sm text-[#52525B] max-w-sm mt-3 leading-relaxed">
+                        Your partnership proposal has been submitted directly to the ALM directorship. Our team will review your specifications within 24 hours.
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setFormStatus("idle");
+                          setActivePortalTab("portal");
                         }}
-                        className="space-y-3 sm:space-y-4"
+                        className="mt-8 px-8 py-3.5 rounded-full bg-[#18181B] text-white text-xs font-mono uppercase tracking-widest font-bold hover:bg-[#27272A] transition-all hover:scale-[1.02]"
                       >
-                        {collaborationModels.map((model, index) => {
-                          const isActive = activeAccordion === index;
-                          const Icon = model.icon;
-                          return (
-                            <motion.div 
-                              key={index} 
-                              variants={{
-                                hidden: { opacity: 0, y: 14 },
-                                show: { opacity: 1, y: 0, transition: { duration: 0.3 } }
-                              }}
-                              onClick={() => setActiveAccordion(isActive ? -1 : index)} 
-                              className={`border rounded-2xl cursor-pointer transition-all overflow-hidden ${
-                                isActive 
-                                  ? "bg-white/10 border-white/20 shadow-md" 
-                                  : "bg-white/[0.02] border-white/5 hover:border-white/20 hover:bg-white/[0.05] hover:scale-[1.008] active:scale-[0.99]"
-                              }`}
-                            >
-                              <div className="px-5 py-4 sm:px-6 sm:py-5 flex items-center justify-between">
-                                <div className="flex items-center gap-3 sm:gap-4">
-                                  <div className={`w-8 h-8 sm:w-10 sm:h-10 rounded-xl flex shrink-0 items-center justify-center transition-colors ${isActive ? "bg-[#FFFFFF] text-[#18181B] [&_svg]:text-[#18181B]" : "bg-white/5 text-[#FFFFFF] [&_svg]:text-[#FFFFFF]"}`}>
-                                    <Icon className="w-5 h-5" />
-                                  </div>
-                                  <h3 className={`text-sm sm:text-base font-black tracking-tight ${isActive ? "text-[#FFFFFF]" : "text-[#E4E4E7]"}`}>{model.title}</h3>
-                                </div>
-                                <ChevronDown className={`w-4 h-4 sm:w-5 sm:h-5 shrink-0 transition-transform duration-300 ${isActive ? "rotate-180 text-white" : "text-white/30"}`} />
-                              </div>
-                              <AnimatePresence>
-                                {isActive && (
-                                  <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden">
-                                    <div className="px-5 sm:px-6 pb-5 sm:pb-6 pt-1 sm:pt-2">
-                                      <p className="text-[#E4E4E7] text-xs sm:text-sm leading-relaxed mb-4 sm:mb-6 pl-11 sm:pl-14">{model.description}</p>
-                                      <ul className="flex flex-wrap gap-2 sm:gap-3 pl-11 sm:pl-14">
-                                        {model.features.map((feature, i) => (
-                                          <li key={i} className="flex items-center gap-1.5 text-[8px] sm:text-[9px] font-black uppercase tracking-widest text-[#FFFFFF] bg-white/5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full">
-                                            <CheckCircle2 className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#FFFFFF]" />{feature}
-                                          </li>
-                                        ))}
-                                      </ul>
-                                    </div>
-                                  </motion.div>
-                                )}
-                              </AnimatePresence>
-                            </motion.div>
-                          );
-                        })}
-                      </motion.div>
-                    </div>
-
-                    <div className="mt-8 lg:mt-12 pt-6 lg:pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
-                      {session?.user ? (
-                        <p className="text-[10px] text-white/40 font-medium">Signed in as <span className="text-white/60">{session.user.email}</span></p>
-                      ) : (
-                        <p className="text-[10px] text-white/40 font-medium">You will need to <a href="/client/auth" className="text-white hover:underline">log in</a> to submit.</p>
-                      )}
-
-                      <div className="flex items-center gap-3 w-full sm:w-auto">
-                        {partnership ? (
-                          <button 
-                            type="button" 
-                            onClick={() => setActiveView("chat")} 
-                            className="w-full sm:w-auto bg-[#FFFFFF] text-[#18181B] hover:bg-[#F4F4F5] px-8 py-4 lg:px-10 lg:py-5 rounded-full font-black uppercase tracking-widest text-[10px] lg:text-[11px] shadow-lg hover:scale-105 transition-all flex items-center justify-center gap-3 group"
-                          >
-                            <MessageSquare className="w-4 h-4 text-[#18181B]" />
-                            Open My Chat & Status <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                          </button>
-                        ) : (
-                          <button 
-                            type="button" 
-                            onClick={() => setActiveView("form")} 
-                            className="w-full sm:w-auto bg-[#FFFFFF] text-[#18181B] hover:bg-[#F4F4F5] px-8 py-4 lg:px-10 lg:py-5 rounded-full font-black uppercase tracking-widest text-[10px] lg:text-[11px] shadow-lg hover:scale-105 transition-all flex items-center justify-center gap-3 group"
-                          >
-                            Start Inquiry <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                          </button>
-                        )}
-                      </div>
-                    </div>
-                  </motion.div>
-                )}
-
-                {/* --- 3. SUBMISSION FORM VIEW --- */}
-                {activeView === "form" && (
-                  <motion.div 
-                    key="form" 
-                    initial={{ opacity: 0, x: 20 }} 
-                    animate={{ opacity: 1, x: 0 }} 
-                    exit={{ opacity: 0, x: -20 }} 
-                    transition={{ duration: 0.3 }} 
-                    className="p-6 sm:p-10 lg:p-16 min-h-full flex flex-col"
-                  >
-                    {/* Clear, unobstructed Back Button */}
-                    <div className="mb-6 sm:mb-8">
-                      <button 
-                        type="button" 
-                        onClick={() => { 
-                          setActiveView(partnership ? "chat" : "overview"); 
-                          setFormStatus("idle"); 
-                          setErrorMsg(""); 
-                        }} 
-                        className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-[9px] sm:text-[10px] font-black uppercase tracking-widest text-white transition-all w-max"
-                      >
-                        <ArrowLeft className="w-3.5 h-3.5" /> 
-                        {partnership ? "Back to Chat" : "Back to Overview"}
+                        Open Active Channel
                       </button>
                     </div>
-
-                    {formStatus === "success" ? (
-                      <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="flex-1 flex flex-col justify-center py-8">
-                        <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-white/10 border border-white/20 flex items-center justify-center mb-6">
-                          <CheckCircle2 className="w-7 h-7 sm:w-8 sm:h-8 text-[#FFFFFF]" />
+                  ) : (
+                    <form onSubmit={handleSubmit} className="space-y-6">
+                      {errorMsg && (
+                        <div className="p-4 rounded-2xl bg-red-50 border border-red-200 text-xs font-medium text-red-600">
+                          {errorMsg}
                         </div>
-                        <h3 className="text-2xl sm:text-3xl font-black text-white mb-2 tracking-tight">Inquiry Received</h3>
-                        <p className="text-sm text-white/50 mb-8 max-w-xs">Your proposal has been submitted directly to the ALM partnerships team.</p>
-                        
-                        <button 
-                          type="button" 
-                          onClick={() => { setActiveView("chat"); setFormStatus("idle"); }} 
-                          className="w-full bg-white text-midnight px-8 py-4 rounded-full font-black uppercase tracking-widest text-[10px] shadow-lg hover:scale-105 transition-all flex items-center justify-center gap-3 group"
-                        >
-                          <MessageSquare className="w-4 h-4 text-[#18181B]" />
-                          View My Inquiry & Chat <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                        </button>
-                      </motion.div>
-                    ) : (
-                      <div className="flex-1 flex flex-col">
-                        <h2 className="text-2xl sm:text-3xl font-black tracking-tighter text-[#FFFFFF] mb-8">Partnership Details</h2>
-                        <form onSubmit={handleSubmit} className="flex-1 flex flex-col space-y-6 sm:space-y-8 pb-4 lg:pb-0">
-                          {errorMsg && <div className="text-xs font-black text-danger bg-danger-tint border border-danger-border rounded-xl px-4 py-3">{errorMsg}</div>}
-                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8">
-                            <div className="relative group">
-                              <input required type="text" id="contactPerson" value={contactPerson} onChange={e => setContactPerson(e.target.value)} className="peer w-full bg-transparent border-b border-white/20 px-0 py-2 text-white text-sm placeholder-transparent focus:outline-none focus:border-white transition-colors" placeholder="Contact Person" />
-                              <label htmlFor="contactPerson" className="absolute left-0 -top-4 text-[9px] font-bold uppercase tracking-widest text-white/40 transition-all peer-placeholder-shown:text-sm peer-placeholder-shown:text-white/60 peer-placeholder-shown:top-2 peer-focus:-top-4 peer-focus:text-[9px] peer-focus:text-white/40 cursor-text">Contact Person</label>
-                            </div>
-                            <div className="relative group">
-                              <input required type="text" id="organisation" value={organisation} onChange={e => setOrganisation(e.target.value)} className="peer w-full bg-transparent border-b border-white/20 px-0 py-2 text-white text-sm placeholder-transparent focus:outline-none focus:border-white transition-colors" placeholder="Organization" />
-                              <label htmlFor="organisation" className="absolute left-0 -top-4 text-[9px] font-bold uppercase tracking-widest text-white/40 transition-all peer-placeholder-shown:text-sm peer-placeholder-shown:text-white/60 peer-placeholder-shown:top-2 peer-focus:-top-4 peer-focus:text-[9px] peer-focus:text-white/40 cursor-text">Organization</label>
-                            </div>
-                          </div>
-                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8">
-                            <div className="relative group">
-                              <input required type="email" id="email" value={email} onChange={e => setEmail(e.target.value)} className="peer w-full bg-transparent border-b border-white/20 px-0 py-2 text-white text-sm placeholder-transparent focus:outline-none focus:border-white transition-colors" placeholder="Work Email" />
-                              <label htmlFor="email" className="absolute left-0 -top-4 text-[9px] font-bold uppercase tracking-widest text-white/40 transition-all peer-placeholder-shown:text-sm peer-placeholder-shown:text-white/60 peer-placeholder-shown:top-2 peer-focus:-top-4 peer-focus:text-[9px] peer-focus:text-white/40 cursor-text">Work Email</label>
-                            </div>
-                            <div className="relative">
-                              <label className="absolute left-0 -top-4 text-[9px] font-bold uppercase tracking-widest text-white/40">Partnership Type</label>
-                              <select required value={partnerType} onChange={e => setPartnerType(e.target.value)} className="w-full bg-transparent border-b border-white/20 px-0 py-2 text-white/80 focus:text-white text-sm focus:outline-none focus:border-white transition-colors appearance-none cursor-pointer mt-2">
-                                {partnerTypeOptions.map(opt => (<option key={opt.value} value={opt.value} className="bg-[#18181B] text-[#FFFFFF]">{opt.label}</option>))}
-                              </select>
-                              <div className="absolute right-0 top-1/2 pointer-events-none"><ChevronDown className="w-4 h-4 text-white/40" /></div>
-                            </div>
-                          </div>
-                          <div className="relative group pt-2 flex-1">
-                            <textarea required id="details" rows={3} value={details} onChange={e => setDetails(e.target.value)} className="peer w-full h-full min-h-[80px] bg-transparent border-b border-white/20 px-0 py-2 text-white text-sm placeholder-transparent focus:outline-none focus:border-white transition-colors resize-none" placeholder="Details"></textarea>
-                            <label htmlFor="details" className="absolute left-0 -top-4 text-[9px] font-bold uppercase tracking-widest text-white/40 transition-all peer-placeholder-shown:text-sm peer-placeholder-shown:text-white/60 peer-placeholder-shown:top-2 peer-focus:-top-4 peer-focus:text-[9px] peer-focus:text-white/40 cursor-text">Project Overview</label>
-                          </div>
-                          <button 
-                            type="submit" 
-                            disabled={formStatus === "submitting"} 
-                            className="w-full mt-4 sm:mt-auto bg-[#FFFFFF] text-[#18181B] hover:bg-[#F4F4F5] px-8 py-4 sm:px-10 sm:py-5 rounded-full font-black uppercase tracking-widest text-[10px] sm:text-[11px] shadow-lg hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-3 disabled:opacity-50 disabled:cursor-not-allowed group cursor-pointer"
-                          >
-                            {formStatus === "submitting" ? (
-                              <>
-                                <Loader2 className="w-4 h-4 animate-spin text-[#18181B]" />
-                                <span>Submitting Proposal...</span>
-                              </>
-                            ) : (
-                              <>
-                                <span>Submit Proposal</span>
-                                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                              </>
-                            )}
-                          </button>
-                        </form>
+                      )}
+
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div>
+                          <label className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#71717A] block mb-2">
+                            Contact Director
+                          </label>
+                          <input
+                            type="text"
+                            required
+                            value={contactPerson || session?.user?.name || ""}
+                            onChange={(e) => setContactPerson(e.target.value)}
+                            placeholder="Full Legal Name"
+                            className="w-full bg-[#FAFAFA] border border-[#E4E4E7] rounded-2xl px-4 py-3 text-sm text-[#18181B] placeholder-[#A1A1AA] focus:outline-none focus:border-[#18181B] focus:ring-1 focus:ring-[#18181B] transition-all"
+                          />
+                        </div>
+
+                        <div>
+                          <label className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#71717A] block mb-2">
+                            Organization / Brand
+                          </label>
+                          <input
+                            type="text"
+                            required
+                            value={organisation}
+                            onChange={(e) => setOrganisation(e.target.value)}
+                            placeholder="Company or Agency Name"
+                            className="w-full bg-[#FAFAFA] border border-[#E4E4E7] rounded-2xl px-4 py-3 text-sm text-[#18181B] placeholder-[#A1A1AA] focus:outline-none focus:border-[#18181B] focus:ring-1 focus:ring-[#18181B] transition-all"
+                          />
+                        </div>
                       </div>
-                    )}
-                  </motion.div>
-                )}
 
-              </AnimatePresence>
-            </div>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div>
+                          <label className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#71717A] block mb-2">
+                            Corporate Email
+                          </label>
+                          <input
+                            type="email"
+                            required
+                            value={email || session?.user?.email || ""}
+                            onChange={(e) => setEmail(e.target.value)}
+                            placeholder="name@company.com"
+                            className="w-full bg-[#FAFAFA] border border-[#E4E4E7] rounded-2xl px-4 py-3 text-sm text-[#18181B] placeholder-[#A1A1AA] focus:outline-none focus:border-[#18181B] focus:ring-1 focus:ring-[#18181B] transition-all"
+                          />
+                        </div>
 
+                        <div>
+                          <label className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#71717A] block mb-2">
+                            Partnership Framework
+                          </label>
+                          <div className="relative">
+                            <select
+                              required
+                              value={partnerType}
+                              onChange={(e) =>
+                                setPartnerType(
+                                  e.target.value as "EVENT_SPONSORSHIP" | "EXCLUSIVE_VENUE" | "MEDIA_PARTNER" | "CO_ORGANIZER" | "OTHER"
+                                )
+                              }
+                              className="w-full bg-[#FAFAFA] border border-[#E4E4E7] rounded-2xl px-4 py-3 text-sm text-[#18181B] appearance-none focus:outline-none focus:border-[#18181B] focus:ring-1 focus:ring-[#18181B] transition-all cursor-pointer"
+                            >
+                              {PARTNER_TYPE_OPTIONS.map((opt) => (
+                                <option key={opt.value} value={opt.value}>
+                                  {opt.label}
+                                </option>
+                              ))}
+                            </select>
+                            <ChevronDown className="w-4 h-4 text-[#71717A] absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+                          </div>
+                        </div>
+                      </div>
+
+                      <div>
+                        <label className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#71717A] block mb-2">
+                          Project Scope & Rider Requirements
+                        </label>
+                        <textarea
+                          required
+                          rows={4}
+                          value={details}
+                          onChange={(e) => setDetails(e.target.value)}
+                          placeholder="Detail event dates, requested talent roles, scale of production, or activation specifications..."
+                          className="w-full bg-[#FAFAFA] border border-[#E4E4E7] rounded-2xl p-4 text-sm text-[#18181B] placeholder-[#A1A1AA] focus:outline-none focus:border-[#18181B] focus:ring-1 focus:ring-[#18181B] transition-all resize-none"
+                        />
+                      </div>
+
+                      <button
+                        type="submit"
+                        disabled={formStatus === "submitting"}
+                        className="w-full bg-[#18181B] hover:bg-[#27272A] text-white py-4 rounded-full font-mono uppercase tracking-[0.2em] text-xs font-bold transition-all shadow-md hover:scale-[1.01] active:scale-[0.99] flex items-center justify-center gap-2.5 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+                      >
+                        {formStatus === "submitting" ? (
+                          <>
+                            <Loader2 className="w-4 h-4 animate-spin text-white" />
+                            <span>Submitting Dossier...</span>
+                          </>
+                        ) : (
+                          <>
+                            <span>Submit Formal Proposal</span>
+                            <ArrowRight className="w-4 h-4" />
+                          </>
+                        )}
+                      </button>
+
+                      <p className="text-[10px] font-mono uppercase tracking-wider text-[#71717A] text-center">
+                        R.A. 8792 Electronic Commerce Act Compliant {"//"} Confidential
+                      </p>
+                    </form>
+                  )}
+                </div>
+              </div>
+            )}
           </div>
-        </div>
-      </main>
-    </div>
+        </SectionTransitionStage>
+
+        <Footer />
+      </div>
+    </SmoothScroll>
   );
 }

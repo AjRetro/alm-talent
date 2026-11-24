@@ -1,8 +1,9 @@
+// src/components/molecules/RememberedEmailInput.tsx
 "use client";
 
 import React, { useState, useRef, useEffect, useMemo, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Clock, User, X, ChevronDown, ShieldCheck } from "lucide-react";
+import { Clock, User, X, ChevronDown } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { type RememberedAccount } from "@/hooks/useRememberedEmails";
 
@@ -103,7 +104,7 @@ export default function RememberedEmailInput({
 
       case "Enter":
         if (highlightedIndex >= 0 && highlightedIndex < filteredAccounts.length) {
-          e.preventDefault(); // Prevent accidental form submit while selecting
+          e.preventDefault();
           handleSelect(filteredAccounts[highlightedIndex]);
         }
         break;
@@ -124,24 +125,24 @@ export default function RememberedEmailInput({
     }
   };
 
-  // Helper to determine role badge styling within our 4-color luxury system
+  // Luxury monochrome role badge styling
   const getRoleBadge = (email: string, roleHint?: string) => {
     const raw = (roleHint || "").toUpperCase();
     const cleanEmail = email.toLowerCase();
 
     if (raw === "CEO" || cleanEmail.startsWith("ceo")) {
-      return { label: "EXECUTIVE", class: "bg-charcoal text-white border-charcoal" };
+      return { label: "EXECUTIVE", class: "bg-[#18181B] text-white border-[#18181B]" };
     }
     if (raw === "FINANCE_ADMIN" || raw === "FINANCE" || cleanEmail.startsWith("finance")) {
-      return { label: "FINANCE", class: "bg-[#F4F4F5] text-[#18181B] border-[#E4E4E7] font-bold" };
+      return { label: "FINANCE", class: "bg-[#F4F4F5] text-[#18181B] border-[#E4E4E7]" };
     }
     if (raw === "COMMS_ADMIN" || raw === "COMMS" || cleanEmail.startsWith("comms")) {
-      return { label: "COMMS", class: "bg-[#FAFAFA] text-[#18181B] border-[#E4E4E7]/60 font-bold" };
+      return { label: "COMMS", class: "bg-[#FAFAFA] text-[#18181B] border-[#E4E4E7]" };
     }
     if (raw === "TALENT" || cleanEmail.startsWith("talent")) {
-      return { label: "TALENT", class: "bg-[#F4F4F5] text-[#18181B] border-[#E4E4E7] font-bold" };
+      return { label: "TALENT", class: "bg-[#F4F4F5] text-[#18181B] border-[#E4E4E7]" };
     }
-    return { label: "CLIENT", class: "bg-[#FAFAFA] text-[#71717A] border-[#E4E4E7]/60 font-bold" };
+    return { label: "CLIENT", class: "bg-[#FAFAFA] text-[#71717A] border-[#E4E4E7]" };
   };
 
   return (
@@ -175,7 +176,7 @@ export default function RememberedEmailInput({
           aria-expanded={isOpen}
           aria-autocomplete="list"
           aria-controls="saved-emails-dropdown"
-          className={`!bg-white border-chrome focus:border-midnight transition-colors h-11 sm:h-10 text-base sm:text-sm rounded-xl lowercase pr-9 ${className}`}
+          className={`bg-white border-[#E4E4E7] focus:border-[#18181B] focus:ring-2 focus:ring-[#18181B]/10 transition-all h-12 text-sm text-[#18181B] placeholder-[#A1A1AA] rounded-xl pr-10 lowercase ${className}`}
         />
 
         {/* Dropdown Indicator Icon */}
@@ -190,9 +191,13 @@ export default function RememberedEmailInput({
                 inputRef.current?.focus();
               }
             }}
-            className="absolute right-2.5 top-1/2 -translate-y-1/2 text-nickel hover:text-midnight dark:hover:text-white p-1 rounded-md transition-colors cursor-pointer"
+            className="absolute right-3 top-1/2 -translate-y-1/2 text-[#71717A] hover:text-[#18181B] p-1 rounded-md transition-colors cursor-pointer"
           >
-            <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${isOpen ? "rotate-180 text-midnight" : ""}`} />
+            <ChevronDown
+              className={`w-4 h-4 transition-transform duration-200 ${
+                isOpen ? "rotate-180 text-[#18181B]" : ""
+              }`}
+            />
           </button>
         )}
       </div>
@@ -208,18 +213,18 @@ export default function RememberedEmailInput({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -6, scale: 0.98 }}
             transition={{ duration: 0.15, ease: "easeOut" }}
-            className="absolute left-0 right-0 top-[calc(100%+6px)] z-50 bg-white dark:bg-[#18181B] backdrop-blur-xl border border-border rounded-2xl shadow-[0_16px_36px_-6px_rgba(20,20,19,0.12)] overflow-hidden py-1.5"
+            className="absolute left-0 right-0 top-[calc(100%+6px)] z-50 bg-white border border-[#E4E4E7] rounded-2xl shadow-xl overflow-hidden py-1.5"
           >
-            <div className="px-3.5 py-1.5 flex items-center justify-between border-b border-border-muted mb-1">
-              <span className="text-[9px] font-bold uppercase tracking-wider text-charcoal-muted flex items-center gap-1.5">
-                <Clock className="w-2.5 h-2.5 text-brand" /> Saved Accounts
+            <div className="px-3.5 py-2 flex items-center justify-between border-b border-[#E4E4E7] bg-[#FAFAFA]">
+              <span className="text-[10px] font-mono font-bold uppercase tracking-[0.18em] text-[#71717A] flex items-center gap-1.5">
+                <Clock className="w-3 h-3 text-[#18181B]" /> Saved Accounts
               </span>
-              <span className="text-[9px] font-medium text-charcoal-muted">
+              <span className="text-[10px] font-mono text-[#A1A1AA]">
                 1-tap auto-fill
               </span>
             </div>
 
-            <div className="max-h-60 overflow-y-auto divide-y divide-stone-muted">
+            <div className="max-h-60 overflow-y-auto divide-y divide-[#F4F4F5]">
               {filteredAccounts.map((account, index) => {
                 const isHighlighted = highlightedIndex === index;
                 const badge = getRoleBadge(account.email, account.roleHint);
@@ -231,32 +236,34 @@ export default function RememberedEmailInput({
                     aria-selected={isHighlighted}
                     onMouseEnter={() => setHighlightedIndex(index)}
                     onClick={() => handleSelect(account)}
-                    className={`flex items-center justify-between px-3.5 py-2.5 min-h-[44px] cursor-pointer transition-colors group select-none ${
+                    className={`flex items-center justify-between px-3.5 py-2.5 min-h-[48px] cursor-pointer transition-colors group select-none ${
                       isHighlighted
-                        ? "bg-brand-tint/40 text-charcoal dark:text-frost font-bold"
-                        : "bg-transparent hover:bg-brand-tint/20 text-charcoal dark:text-frost"
+                        ? "bg-[#F4F4F5] text-[#18181B]"
+                        : "bg-transparent hover:bg-[#F4F4F5] text-[#18181B]"
                     }`}
                   >
                     <div className="flex items-center gap-2.5 min-w-0 pr-2">
-                      <div className="w-7 h-7 rounded-full bg-brand-tint border border-brand-border flex items-center justify-center text-charcoal shrink-0 group-hover:scale-105 transition-transform">
+                      <div className="w-7 h-7 rounded-full bg-[#F4F4F5] border border-[#E4E4E7] flex items-center justify-center text-[#18181B] shrink-0 group-hover:scale-105 transition-transform">
                         <User className="w-3.5 h-3.5" />
                       </div>
                       <div className="min-w-0">
                         <div className="text-xs font-semibold truncate leading-tight flex items-center gap-2">
                           <span className="truncate">{account.email}</span>
-                          <span className={`text-[8px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded border shrink-0 ${badge.class}`}>
+                          <span
+                            className={`text-[9px] font-mono font-bold uppercase tracking-wider px-1.5 py-0.5 rounded border shrink-0 ${badge.class}`}
+                          >
                             {badge.label}
                           </span>
                         </div>
                         {account.displayName && (
-                          <p className="text-[10px] text-charcoal-muted truncate leading-tight mt-0.5 font-normal">
+                          <p className="text-[10px] text-[#71717A] truncate leading-tight mt-0.5 font-normal">
                             {account.displayName}
                           </p>
                         )}
                       </div>
                     </div>
 
-                    {/* Delete Saved Email Button (×) with Event Bubbling Isolation */}
+                    {/* Delete Saved Email Button (×) */}
                     <button
                       type="button"
                       aria-label={`Remove ${account.email} from saved list`}
@@ -265,12 +272,11 @@ export default function RememberedEmailInput({
                         e.stopPropagation();
                         e.preventDefault();
                         onRemoveAccount(account.email);
-                        // If that was the last item, close dropdown
                         if (filteredAccounts.length <= 1) {
                           setIsOpen(false);
                         }
                       }}
-                      className="w-6 h-6 rounded-full flex items-center justify-center text-charcoal-muted hover:text-danger hover:bg-danger-tint transition-all shrink-0 ml-2"
+                      className="w-6 h-6 rounded-full flex items-center justify-center text-[#71717A] hover:text-red-600 hover:bg-red-50 transition-all shrink-0 ml-2"
                     >
                       <X className="w-3.5 h-3.5" />
                     </button>

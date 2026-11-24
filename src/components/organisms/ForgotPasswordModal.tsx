@@ -1,10 +1,12 @@
 // src/components/organisms/ForgotPasswordModal.tsx
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect, useCallback } from "react";
+import { motion } from "framer-motion";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { Icons } from "@/components/atoms/Icons";
+import { X, CheckCircle2, Eye, EyeOff, ArrowRight, Loader2 } from "lucide-react";
+import { LUXURY_EASE } from "@/lib/motion-config";
 
 // --- IMPORT SERVER ACTIONS ---
 import { requestPasswordReset, executePasswordReset } from "@/actions/reset-password";
@@ -18,7 +20,7 @@ export default function ForgotPasswordModal({ isOpen, onClose }: ForgotPasswordM
   const [forgotStep, setForgotStep] = useState(1);
   const [forgotLoading, setForgotLoading] = useState(false);
   const [error, setError] = useState("");
-  
+
   // State to hold data between steps
   const [email, setEmail] = useState("");
   const [otp, setOtp] = useState("");
@@ -29,7 +31,6 @@ export default function ForgotPasswordModal({ isOpen, onClose }: ForgotPasswordM
 
   const handleClose = useCallback(() => {
     onClose();
-    // Reset all states after the closing animation finishes
     setTimeout(() => {
       setForgotStep(1);
       setEmail("");
@@ -41,7 +42,7 @@ export default function ForgotPasswordModal({ isOpen, onClose }: ForgotPasswordM
     }, 300);
   }, [onClose]);
 
-  // Keyboard Escape listener to dismiss modal
+  // Keyboard Escape listener
   useEffect(() => {
     if (!isOpen) return;
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -63,32 +64,25 @@ export default function ForgotPasswordModal({ isOpen, onClose }: ForgotPasswordM
     const formData = new FormData(e.currentTarget);
 
     try {
-      // --- STEP 1: Request the email ---
       if (forgotStep === 1) {
         const inputEmail = ((formData.get("recoveryEmail") as string) || "").trim().toLowerCase();
         const result = await requestPasswordReset(inputEmail);
-        
+
         if (result?.error) {
           setError(result.error);
         } else {
-          setEmail(inputEmail); // Save email for the final step
+          setEmail(inputEmail);
           setForgotStep(2);
         }
-      } 
-      
-      // --- STEP 2: Save the OTP ---
-      else if (forgotStep === 2) {
+      } else if (forgotStep === 2) {
         const inputOtp = formData.get("otp") as string;
         if (inputOtp.length !== 6) {
-          setError("Please enter a valid 6-digit code.");
+          setError("Please enter a valid 6-digit verification code.");
         } else {
-          setOtp(inputOtp); // Save OTP for the final step
+          setOtp(inputOtp);
           setForgotStep(3);
         }
-      } 
-      
-      // --- STEP 3: Submit New Password ---
-      else if (forgotStep === 3) {
+      } else if (forgotStep === 3) {
         const newPassword = formData.get("newPassword") as string;
         const confirm = formData.get("confirmNewPassword") as string;
 
@@ -98,216 +92,289 @@ export default function ForgotPasswordModal({ isOpen, onClose }: ForgotPasswordM
           return;
         }
 
-        // Send everything to the database to finalize
         const result = await executePasswordReset(email, otp, newPassword);
-        
+
         if (result?.error) {
           setError(result.error);
         } else {
-          setForgotStep(4); // Success Screen!
+          setForgotStep(4);
         }
       }
     } catch {
       setError("An unexpected error occurred. Please try again.");
+    } finally {
+      setForgotLoading(false);
     }
-
-    setForgotLoading(false);
   };
 
   return (
-    <div 
+    <div
       className="fixed inset-0 z-50 flex items-center justify-center p-4 font-sans"
       role="dialog"
       aria-modal="true"
       aria-labelledby="forgot-password-title"
     >
       {/* Backdrop */}
-      <div 
-        className="absolute inset-0 bg-charcoal/70 backdrop-blur-md transition-opacity" 
-        onClick={handleClose} 
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        transition={{ duration: 0.2 }}
+        className="fixed inset-0 bg-black/60 backdrop-blur-sm"
+        onClick={handleClose}
         aria-hidden="true"
       />
 
       {/* Modal Dialog Card */}
-      <div className="w-full max-w-sm bg-surface border border-border rounded-[2rem] shadow-2xl relative z-10 overflow-hidden animate-in zoom-in-95 duration-300">
-        
+      <motion.div
+        initial={{ opacity: 0, scale: 0.96, y: 12 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        exit={{ opacity: 0, scale: 0.96, y: 12 }}
+        transition={{ duration: 0.3, ease: LUXURY_EASE }}
+        className="w-full max-w-md bg-white border border-[#E4E4E7] rounded-3xl shadow-2xl relative z-10 overflow-hidden"
+      >
         {/* Header */}
-        <div className="p-6 border-b border-border flex justify-between items-center bg-[#F4F4F5]">
-          <h3 id="forgot-password-title" className="font-heading text-lg font-bold tracking-tight text-charcoal">
-            Account Recovery
-          </h3>
-          <button 
+        <div className="p-6 border-b border-[#E4E4E7] flex justify-between items-center bg-[#FAFAFA]">
+          <div>
+            <span className="text-[10px] font-mono uppercase tracking-[0.22em] text-[#71717A] block mb-1">
+              ACCOUNT RECOVERY {"//"} VERIFICATION
+            </span>
+            <h3
+              id="forgot-password-title"
+              className="font-heading text-lg font-bold tracking-tight text-[#18181B] uppercase"
+            >
+              Reset Credentials
+            </h3>
+          </div>
+          <button
             type="button"
-            onClick={handleClose} 
-            className="w-10 h-10 rounded-xl flex items-center justify-center text-charcoal-muted hover:text-charcoal hover:bg-[#F4F4F5] transition-colors focus:outline-none focus:ring-2 focus:ring-brand"
+            onClick={handleClose}
+            className="w-9 h-9 rounded-full bg-[#F4F4F5] hover:bg-[#E4E4E7] text-[#52525B] hover:text-[#18181B] flex items-center justify-center transition-colors cursor-pointer"
             aria-label="Close modal"
           >
-            {Icons.Close}
+            <X className="w-4 h-4" />
           </button>
         </div>
 
+        {/* Step Progress Bar (Steps 1–3) */}
+        {forgotStep <= 3 && (
+          <div className="px-6 pt-4 pb-2 bg-[#FAFAFA] border-b border-[#E4E4E7] flex items-center justify-between text-[10px] font-mono uppercase tracking-wider text-[#71717A]">
+            <span className={forgotStep >= 1 ? "text-[#18181B] font-bold" : ""}>01 Email</span>
+            <span className="text-[#E4E4E7]">{"—"}</span>
+            <span className={forgotStep >= 2 ? "text-[#18181B] font-bold" : ""}>02 Verify OTP</span>
+            <span className="text-[#E4E4E7]">{"—"}</span>
+            <span className={forgotStep >= 3 ? "text-[#18181B] font-bold" : ""}>03 New Password</span>
+          </div>
+        )}
+
         {/* Content Body */}
-        <div className="p-6 sm:p-8">
-          {/* Global Error Display */}
+        <div data-lenis-prevent className="p-6 sm:p-8">
+          {/* Error Banner */}
           {error && (
-            <p className="text-xs font-bold text-danger text-center bg-danger-tint py-3 px-4 rounded-xl mb-4 border border-danger-border animate-in fade-in">
+            <div className="p-3.5 rounded-2xl bg-red-50/80 border border-red-200 text-xs font-medium text-red-700 mb-6">
               {error}
-            </p>
+            </div>
           )}
 
           {/* STEP 1: Email Form */}
           {forgotStep === 1 && (
-            <form onSubmit={handleForgotSubmit} className="space-y-6 animate-in fade-in slide-in-from-right-4">
+            <form onSubmit={handleForgotSubmit} className="space-y-6">
               <div>
-                <p className="text-xs text-charcoal-muted font-medium mb-6 leading-relaxed">
-                  Enter the email address associated with your account. We will send a secure 6-digit verification code.
+                <p className="text-xs text-[#52525B] leading-relaxed mb-6">
+                  Enter your registered account email. A 6-digit verification code will be dispatched to your inbox.
                 </p>
-                <label htmlFor="recoveryEmail" className="block text-[10px] font-bold text-charcoal uppercase tracking-wider mb-2">
-                  Registered Email
+                <label
+                  htmlFor="recoveryEmail"
+                  className="block text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-[#71717A] mb-2"
+                >
+                  Registered Email Address
                 </label>
-                <Input 
+                <Input
                   id="recoveryEmail"
-                  name="recoveryEmail" 
-                  type="email" 
-                  required 
+                  name="recoveryEmail"
+                  type="email"
+                  required
                   autoCapitalize="none"
                   autoCorrect="off"
                   spellCheck={false}
-                  onInput={(e) => {
-                    (e.target as HTMLInputElement).value = (e.target as HTMLInputElement).value.toLowerCase();
-                  }}
-                  placeholder="client@company.com" 
-                  className="min-h-[48px] bg-[#FAFAFA] border-border text-charcoal placeholder:text-charcoal-muted/50 focus:border-brand lowercase" 
+                  placeholder="name@company.com"
+                  className="h-12 bg-white border-[#E4E4E7] focus:border-[#18181B] focus:ring-2 focus:ring-[#18181B]/10 rounded-xl text-sm text-[#18181B] placeholder-[#A1A1AA] lowercase"
                 />
               </div>
-              <Button 
-                type="submit" 
-                disabled={forgotLoading} 
-                className="w-full min-h-[48px] py-4 text-xs font-bold uppercase tracking-widest rounded-xl transition-all bg-brand hover:bg-[#18181B] text-white active:scale-98 disabled:opacity-50 shadow-md shadow-black/10"
+
+              <Button
+                type="submit"
+                disabled={forgotLoading}
+                className="w-full h-12 rounded-xl bg-[#18181B] hover:bg-[#27272A] text-white font-mono uppercase tracking-[0.18em] text-xs font-bold transition-all shadow-md active:scale-[0.98] cursor-pointer flex items-center justify-center gap-2"
               >
-                {forgotLoading ? "Transmitting..." : "Send Verification Code"}
+                {forgotLoading ? (
+                  <>
+                    <Loader2 className="w-4 h-4 animate-spin text-white" />
+                    <span>Transmitting...</span>
+                  </>
+                ) : (
+                  <>
+                    <span>Send Verification Code</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </>
+                )}
               </Button>
             </form>
           )}
 
           {/* STEP 2: OTP Verification Form */}
           {forgotStep === 2 && (
-            <form onSubmit={handleForgotSubmit} className="space-y-6 animate-in fade-in slide-in-from-right-4">
+            <form onSubmit={handleForgotSubmit} className="space-y-6">
               <div>
-                <p className="text-xs text-charcoal-muted font-medium mb-6 leading-relaxed">
-                  Please enter the 6-digit verification code sent to <span className="font-bold text-charcoal">{email}</span>.
+                <p className="text-xs text-[#52525B] leading-relaxed mb-6">
+                  Please enter the 6-digit verification code sent to{" "}
+                  <strong className="text-[#18181B]">{email}</strong>.
                 </p>
-                <label htmlFor="otp" className="block text-[10px] font-bold text-charcoal uppercase tracking-wider mb-2">
-                  Secure OTP
+                <label
+                  htmlFor="otp"
+                  className="block text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-[#71717A] mb-2"
+                >
+                  6-Digit Verification Token
                 </label>
-                <Input 
+                <Input
                   id="otp"
-                  name="otp" 
-                  maxLength={6} 
-                  required 
+                  name="otp"
+                  maxLength={6}
+                  required
                   autoFocus
-                  placeholder="000000" 
-                  onChange={(e) => { e.target.value = e.target.value.replace(/\D/g, ""); }} // Strip non-numbers
-                  className="min-h-[56px] text-2xl font-mono font-bold text-center tracking-[0.5em] bg-[#FAFAFA] border-border text-charcoal focus:border-brand py-4" 
+                  placeholder="••••••"
+                  onChange={(e) => {
+                    e.target.value = e.target.value.replace(/\D/g, "");
+                  }}
+                  className="h-14 text-2xl font-mono font-black text-center tracking-[0.45em] bg-white border-[#E4E4E7] focus:border-[#18181B] focus:ring-2 focus:ring-[#18181B]/10 rounded-xl text-[#18181B]"
                 />
               </div>
-              <Button 
-                type="submit" 
-                disabled={forgotLoading} 
-                className="w-full min-h-[48px] py-4 text-xs font-bold uppercase tracking-widest rounded-xl transition-all bg-brand hover:bg-[#18181B] text-white active:scale-98 disabled:opacity-50 shadow-md shadow-black/10"
+
+              <Button
+                type="submit"
+                disabled={forgotLoading}
+                className="w-full h-12 rounded-xl bg-[#18181B] hover:bg-[#27272A] text-white font-mono uppercase tracking-[0.18em] text-xs font-bold transition-all shadow-md active:scale-[0.98] cursor-pointer flex items-center justify-center gap-2"
               >
-                {forgotLoading ? "Verifying..." : "Verify Code"}
+                {forgotLoading ? (
+                  <>
+                    <Loader2 className="w-4 h-4 animate-spin text-white" />
+                    <span>Verifying...</span>
+                  </>
+                ) : (
+                  <>
+                    <span>Verify Code</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </>
+                )}
               </Button>
             </form>
           )}
 
           {/* STEP 3: New Password Form */}
           {forgotStep === 3 && (
-            <form onSubmit={handleForgotSubmit} className="space-y-5 animate-in fade-in slide-in-from-right-4">
+            <form onSubmit={handleForgotSubmit} className="space-y-5">
               <div>
-                <p className="text-xs text-charcoal-muted font-medium mb-6 leading-relaxed">
-                  Verification successful. Please create a new strong password.
+                <p className="text-xs text-[#52525B] leading-relaxed mb-6">
+                  Code verified. Please define a new secure password for your account.
                 </p>
-                
-                <div className="mb-4 relative">
-                  <label htmlFor="newPassword" className="block text-[10px] font-bold text-charcoal uppercase tracking-wider mb-2">
+
+                <div className="mb-4">
+                  <label
+                    htmlFor="newPassword"
+                    className="block text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-[#71717A] mb-2"
+                  >
                     New Password
                   </label>
-                  <div className="relative flex items-center">
-                    <Input 
+                  <div className="relative">
+                    <Input
                       id="newPassword"
-                      name="newPassword" 
-                      type={showNewPassword ? "text" : "password"} 
-                      required 
-                      placeholder="••••••••" 
-                      className="min-h-[48px] bg-[#FAFAFA] border-border text-charcoal placeholder:text-charcoal-muted/50 focus:border-brand pr-12 [&::-ms-reveal]:hidden [&::-webkit-reveal]:hidden" 
+                      name="newPassword"
+                      type={showNewPassword ? "text" : "password"}
+                      required
+                      placeholder="••••••••"
+                      className="h-12 bg-white border-[#E4E4E7] focus:border-[#18181B] focus:ring-2 focus:ring-[#18181B]/10 rounded-xl text-sm text-[#18181B] pr-12 [&::-ms-reveal]:hidden [&::-webkit-reveal]:hidden"
                     />
-                    <button 
-                      type="button" 
-                      onClick={() => setShowNewPassword(!showNewPassword)} 
-                      className="absolute right-1 w-11 h-11 flex items-center justify-center text-charcoal-muted hover:text-charcoal transition-colors focus:outline-none"
+                    <button
+                      type="button"
+                      onClick={() => setShowNewPassword(!showNewPassword)}
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-[#71717A] hover:text-[#18181B] transition-colors p-1"
                       aria-label={showNewPassword ? "Hide password" : "Show password"}
                     >
-                      {showNewPassword ? Icons.EyeOff : Icons.Eye}
+                      {showNewPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                     </button>
                   </div>
                 </div>
 
-                <div className="relative">
-                  <label htmlFor="confirmNewPassword" className="block text-[10px] font-bold text-charcoal uppercase tracking-wider mb-2">
+                <div>
+                  <label
+                    htmlFor="confirmNewPassword"
+                    className="block text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-[#71717A] mb-2"
+                  >
                     Confirm New Password
                   </label>
-                  <div className="relative flex items-center">
-                    <Input 
+                  <div className="relative">
+                    <Input
                       id="confirmNewPassword"
-                      name="confirmNewPassword" 
-                      type={showConfirmPassword ? "text" : "password"} 
-                      required 
-                      placeholder="••••••••" 
-                      className="min-h-[48px] bg-[#FAFAFA] border-border text-charcoal placeholder:text-charcoal-muted/50 focus:border-brand pr-12 [&::-ms-reveal]:hidden [&::-webkit-reveal]:hidden" 
+                      name="confirmNewPassword"
+                      type={showConfirmPassword ? "text" : "password"}
+                      required
+                      placeholder="••••••••"
+                      className="h-12 bg-white border-[#E4E4E7] focus:border-[#18181B] focus:ring-2 focus:ring-[#18181B]/10 rounded-xl text-sm text-[#18181B] pr-12 [&::-ms-reveal]:hidden [&::-webkit-reveal]:hidden"
                     />
-                    <button 
-                      type="button" 
-                      onClick={() => setShowConfirmPassword(!showConfirmPassword)} 
-                      className="absolute right-1 w-11 h-11 flex items-center justify-center text-charcoal-muted hover:text-charcoal transition-colors focus:outline-none"
+                    <button
+                      type="button"
+                      onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-[#71717A] hover:text-[#18181B] transition-colors p-1"
                       aria-label={showConfirmPassword ? "Hide password" : "Show password"}
                     >
-                      {showConfirmPassword ? Icons.EyeOff : Icons.Eye}
+                      {showConfirmPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                     </button>
                   </div>
                 </div>
-
               </div>
-              <Button 
-                type="submit" 
-                disabled={forgotLoading} 
-                className="w-full min-h-[48px] py-4 mt-2 text-xs font-bold uppercase tracking-widest rounded-xl transition-all bg-brand hover:bg-[#18181B] text-white active:scale-98 disabled:opacity-50 shadow-md shadow-black/10"
+
+              <Button
+                type="submit"
+                disabled={forgotLoading}
+                className="w-full h-12 rounded-xl bg-[#18181B] hover:bg-[#27272A] text-white font-mono uppercase tracking-[0.18em] text-xs font-bold transition-all shadow-md active:scale-[0.98] cursor-pointer flex items-center justify-center gap-2 mt-2"
               >
-                {forgotLoading ? "Updating..." : "Reset Password"}
+                {forgotLoading ? (
+                  <>
+                    <Loader2 className="w-4 h-4 animate-spin text-white" />
+                    <span>Updating...</span>
+                  </>
+                ) : (
+                  <>
+                    <span>Reset Password</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </>
+                )}
               </Button>
             </form>
           )}
 
           {/* STEP 4: Success Screen */}
           {forgotStep === 4 && (
-            <div className="text-center py-6 animate-in zoom-in-95 duration-500">
-              <div className="w-16 h-16 bg-brand-tint text-brand rounded-full flex items-center justify-center mx-auto mb-4 border border-brand-border">
-                {Icons.CheckCircle}
+            <div className="text-center py-6">
+              <div className="w-16 h-16 rounded-full bg-[#18181B] text-white flex items-center justify-center mx-auto mb-5 shadow-md">
+                <CheckCircle2 className="w-8 h-8 text-white" />
               </div>
-              <h3 className="font-heading text-2xl font-bold text-charcoal mb-2">Password Reset</h3>
-              <p className="text-xs text-charcoal-muted font-medium mb-8 leading-relaxed">
-                Your password has been updated successfully. You can now sign in with your new credentials.
+              <h4 className="font-heading text-xl sm:text-2xl font-black text-[#18181B] uppercase tracking-tight mb-2">
+                Password Updated
+              </h4>
+              <p className="text-xs text-[#52525B] leading-relaxed mb-8 max-w-xs mx-auto">
+                Your credentials have been securely updated. You may now authenticate with your new password.
               </p>
-              <Button 
-                onClick={handleClose} 
-                className="w-full min-h-[48px] py-4 text-xs font-bold uppercase tracking-widest rounded-xl transition-all bg-charcoal text-white hover:bg-black active:scale-98 shadow-md"
+              <Button
+                onClick={handleClose}
+                className="w-full h-12 rounded-xl bg-[#18181B] hover:bg-[#27272A] text-white font-mono uppercase tracking-[0.18em] text-xs font-bold transition-all shadow-md active:scale-[0.98] cursor-pointer"
               >
                 Return to Sign In
               </Button>
             </div>
           )}
         </div>
-      </div>
+      </motion.div>
     </div>
   );
 }

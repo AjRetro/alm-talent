@@ -512,7 +512,7 @@ export default function RosterClient({
                     fill
                     priority
                     sizes="(max-width: 1024px) 100vw, 60vw"
-                    className="object-cover object-top opacity-80 filter contrast-105 group-hover:scale-105 transition-transform duration-700 ease-out"
+                    className="object-cover object-center lg:object-[center_35%] opacity-85 filter contrast-105 group-hover:scale-105 transition-transform duration-700 ease-out"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#18181B] via-[#18181B]/55 to-transparent pointer-events-none" />
 
