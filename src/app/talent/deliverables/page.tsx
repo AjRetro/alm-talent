@@ -329,80 +329,140 @@ export default function TalentDeliverables() {
             </div>
             
             <div className="flex-1 overflow-x-auto custom-scrollbar">
-              <table className="w-full text-left border-collapse min-w-[600px]">
-                <thead>
-                  <tr className="border-b border-[#E4E4E7] dark:border-[#27272A] bg-[#F4F4F5] dark:bg-[#27272A]">
-                    <th className="px-6 py-4 text-[9px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA]">Event Details</th>
-                    <th className="px-6 py-4 text-[9px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA]">Submitted On</th>
-                    <th className="px-6 py-4 text-[9px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA]">Status</th>
-                    <th className="px-6 py-4 text-[9px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] text-right">Action</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-[#E4E4E7] dark:divide-[#27272A]">
-                  {paginatedSubmissions.map((log) => (
-                    <tr key={log.id} className="hover:bg-[#F4F4F5] dark:hover:bg-[#27272A]/50 transition-colors group">
-                      <td className="px-6 py-4">
-                        <p className="text-sm font-black text-[#18181B] dark:text-[#FAFAFA]">{log.event.name}</p>
-                        <div className="flex items-center gap-2 mt-0.5">
-                          {log.link && (
-                            <span className="text-[9px] font-bold text-[#71717A] dark:text-[#A1A1AA] uppercase tracking-widest flex items-center gap-1">
-                              <LinkIcon className="w-2.5 h-2.5 text-current" /> Link
-                            </span>
-                          )}
-                          {log.attachments && log.attachments.length > 0 && (
-                            <span className="text-[9px] font-bold text-[#18181B] dark:text-[#FAFAFA] uppercase tracking-widest flex items-center gap-1">
-                              <ImageIcon className="w-2.5 h-2.5 text-current" /> {log.attachments.length} {log.attachments.length === 1 ? "Image" : "Images"}
-                            </span>
-                          )}
-                          {!log.link && (!log.attachments || log.attachments.length === 0) && (
-                            <span className="text-[9px] font-bold text-[#71717A]/60 dark:text-[#A1A1AA]/60 italic">Pending Media</span>
-                          )}
-                        </div>
-                        
-                        {log.status === "REJECTED" && log.feedback && (
-                          <div className="mt-2 flex items-start gap-1.5 p-2 bg-[#F4F4F5] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] rounded-lg text-[9px] font-medium text-[#71717A] dark:text-[#A1A1AA] leading-relaxed max-w-[250px]">
-                            <MessageSquare className="w-3 h-3 shrink-0 mt-0.5 text-[#18181B] dark:text-[#FAFAFA]" />
-                            {log.feedback}
-                          </div>
-                        )}
-                      </td>
-                      <td className="px-6 py-4">
-                        <span className="text-[10px] font-bold text-[#71717A] dark:text-[#A1A1AA] uppercase tracking-widest">
-                          {new Date(log.submittedAt).toLocaleDateString()}
-                        </span>
-                      </td>
-                      <td className="px-6 py-4">
-                        <StatusBadge status={log.status} />
-                      </td>
-                      <td className="px-6 py-4 text-right">
-                        <div className="flex items-center justify-end gap-1.5">
-                          {log.status === "REJECTED" ? (
-                            <button 
-                              onClick={() => openSubmitModal(log)}
-                              className="bg-[#18181B] text-[#FFFFFF] dark:bg-[#FAFAFA] dark:text-[#18181B] hover:bg-[#27272A] dark:hover:bg-[#E4E4E7] border border-[#18181B] dark:border-[#FAFAFA] px-3 py-1.5 rounded-lg text-[9px] font-black uppercase tracking-widest transition-all shadow-sm inline-flex items-center gap-1.5 cursor-pointer"
-                            >
-                              <RefreshCw className="w-3 h-3" /> Fix
-                            </button>
-                          ) : (
-                            <>
-                              {log.link && (
-                                <a href={log.link} target="_blank" rel="noreferrer" className="text-[#71717A] dark:text-[#A1A1AA] hover:text-[#18181B] dark:hover:text-[#FAFAFA] p-2 transition-colors inline-block" title="View External Link">
-                                  <LinkIcon className="w-4 h-4" />
-                                </a>
-                              )}
-                              {log.attachments && log.attachments.length > 0 && (
-                                <span className="inline-flex items-center gap-1 text-[9px] font-black uppercase tracking-wider text-[#18181B] dark:text-[#FAFAFA] bg-[#F4F4F5] dark:bg-[#27272A] px-2 py-1 rounded-md border border-[#E4E4E7] dark:border-[#3F3F46]">
-                                  <ImageIcon className="w-3 h-3" /> {log.attachments.length}
-                                </span>
-                              )}
-                            </>
-                          )}
-                        </div>
-                      </td>
+              {/* Desktop Table View (>= md) */}
+              <div className="hidden md:block">
+                <table className="w-full text-left border-collapse min-w-[600px]">
+                  <thead>
+                    <tr className="border-b border-[#E4E4E7] dark:border-[#27272A] bg-[#F4F4F5] dark:bg-[#27272A]">
+                      <th className="px-6 py-4 text-[9px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA]">Event Details</th>
+                      <th className="px-6 py-4 text-[9px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA]">Submitted On</th>
+                      <th className="px-6 py-4 text-[9px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA]">Status</th>
+                      <th className="px-6 py-4 text-[9px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] text-right">Action</th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
+                  </thead>
+                  <tbody className="divide-y divide-[#E4E4E7] dark:divide-[#27272A]">
+                    {paginatedSubmissions.map((log) => (
+                      <tr key={log.id} className="hover:bg-[#F4F4F5] dark:hover:bg-[#27272A]/50 transition-colors group">
+                        <td className="px-6 py-4">
+                          <p className="text-sm font-black text-[#18181B] dark:text-[#FAFAFA]">{log.event.name}</p>
+                          <div className="flex items-center gap-2 mt-0.5">
+                            {log.link && (
+                              <span className="text-[9px] font-bold text-[#71717A] dark:text-[#A1A1AA] uppercase tracking-widest flex items-center gap-1">
+                                <LinkIcon className="w-2.5 h-2.5 text-current" /> Link
+                              </span>
+                            )}
+                            {log.attachments && log.attachments.length > 0 && (
+                              <span className="text-[9px] font-bold text-[#18181B] dark:text-[#FAFAFA] uppercase tracking-widest flex items-center gap-1">
+                                <ImageIcon className="w-2.5 h-2.5 text-current" /> {log.attachments.length} {log.attachments.length === 1 ? "Image" : "Images"}
+                              </span>
+                            )}
+                            {!log.link && (!log.attachments || log.attachments.length === 0) && (
+                              <span className="text-[9px] font-bold text-[#71717A]/60 dark:text-[#A1A1AA]/60 italic">Pending Media</span>
+                            )}
+                          </div>
+                          
+                          {log.status === "REJECTED" && log.feedback && (
+                            <div className="mt-2 flex items-start gap-1.5 p-2 bg-[#F4F4F5] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] rounded-lg text-[9px] font-medium text-[#71717A] dark:text-[#A1A1AA] leading-relaxed max-w-[250px]">
+                              <MessageSquare className="w-3 h-3 shrink-0 mt-0.5 text-[#18181B] dark:text-[#FAFAFA]" />
+                              {log.feedback}
+                            </div>
+                          )}
+                        </td>
+                        <td className="px-6 py-4">
+                          <span className="text-[10px] font-bold text-[#71717A] dark:text-[#A1A1AA] uppercase tracking-widest">
+                            {new Date(log.submittedAt).toLocaleDateString()}
+                          </span>
+                        </td>
+                        <td className="px-6 py-4">
+                          <StatusBadge status={log.status} />
+                        </td>
+                        <td className="px-6 py-4 text-right">
+                          <div className="flex items-center justify-end gap-1.5">
+                            {log.status === "REJECTED" ? (
+                              <button 
+                                onClick={() => openSubmitModal(log)}
+                                className="bg-[#18181B] text-[#FFFFFF] dark:bg-[#FAFAFA] dark:text-[#18181B] hover:bg-[#27272A] dark:hover:bg-[#E4E4E7] border border-[#18181B] dark:border-[#FAFAFA] px-3.5 py-2 min-h-[44px] rounded-xl text-[9px] font-black uppercase tracking-widest transition-all shadow-sm inline-flex items-center gap-1.5 cursor-pointer"
+                              >
+                                <RefreshCw className="w-3.5 h-3.5" /> Fix
+                              </button>
+                            ) : (
+                              <>
+                                {log.link && (
+                                  <a href={log.link} target="_blank" rel="noreferrer" className="text-[#71717A] dark:text-[#A1A1AA] hover:text-[#18181B] dark:hover:text-[#FAFAFA] p-2 min-h-[44px] min-w-[44px] flex items-center justify-center transition-colors" title="View External Link">
+                                    <LinkIcon className="w-4 h-4" />
+                                  </a>
+                                )}
+                                {log.attachments && log.attachments.length > 0 && (
+                                  <span className="inline-flex items-center gap-1 text-[9px] font-black uppercase tracking-wider text-[#18181B] dark:text-[#FAFAFA] bg-[#F4F4F5] dark:bg-[#27272A] px-2.5 py-1.5 rounded-lg border border-[#E4E4E7] dark:border-[#3F3F46]">
+                                    <ImageIcon className="w-3 h-3" /> {log.attachments.length}
+                                  </span>
+                                )}
+                              </>
+                            )}
+                          </div>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+
+              {/* Mobile Card Stack (< md) */}
+              <div className="md:hidden divide-y divide-[#E4E4E7] dark:divide-[#27272A] p-4 space-y-3">
+                {paginatedSubmissions.map((log) => (
+                  <div key={log.id} className="pt-3 first:pt-0 pb-1">
+                    <div className="flex items-start justify-between gap-2 mb-2">
+                      <div className="min-w-0">
+                        <p className="text-sm font-black text-[#18181B] dark:text-[#FAFAFA] truncate">{log.event.name}</p>
+                        <p className="text-[10px] font-bold text-[#71717A] dark:text-[#A1A1AA] mt-0.5">
+                          {new Date(log.submittedAt).toLocaleDateString()}
+                        </p>
+                      </div>
+                      <StatusBadge status={log.status} />
+                    </div>
+
+                    <div className="flex items-center justify-between gap-3 mt-3">
+                      <div className="flex items-center gap-2">
+                        {log.link && (
+                          <span className="text-[9px] font-bold text-[#71717A] dark:text-[#A1A1AA] uppercase tracking-widest flex items-center gap-1 bg-[#F4F4F5] dark:bg-[#27272A] px-2 py-1 rounded-md border border-[#E4E4E7] dark:border-[#3F3F46]">
+                            <LinkIcon className="w-2.5 h-2.5 text-current" /> Link
+                          </span>
+                        )}
+                        {log.attachments && log.attachments.length > 0 && (
+                          <span className="text-[9px] font-bold text-[#18181B] dark:text-[#FAFAFA] uppercase tracking-widest flex items-center gap-1 bg-[#F4F4F5] dark:bg-[#27272A] px-2 py-1 rounded-md border border-[#E4E4E7] dark:border-[#3F3F46]">
+                            <ImageIcon className="w-2.5 h-2.5 text-current" /> {log.attachments.length} {log.attachments.length === 1 ? "Image" : "Images"}
+                          </span>
+                        )}
+                        {!log.link && (!log.attachments || log.attachments.length === 0) && (
+                          <span className="text-[9px] font-bold text-[#71717A]/60 dark:text-[#A1A1AA]/60 italic">Pending Media</span>
+                        )}
+                      </div>
+
+                      {log.status === "REJECTED" ? (
+                        <button 
+                          onClick={() => openSubmitModal(log)}
+                          className="bg-[#18181B] text-[#FFFFFF] dark:bg-[#FAFAFA] dark:text-[#18181B] hover:bg-[#27272A] dark:hover:bg-[#E4E4E7] border border-[#18181B] dark:border-[#FAFAFA] px-4 py-2 min-h-[44px] rounded-xl text-[10px] font-black uppercase tracking-widest transition-all shadow-sm inline-flex items-center gap-1.5 cursor-pointer"
+                        >
+                          <RefreshCw className="w-3.5 h-3.5" /> Fix Proof
+                        </button>
+                      ) : (
+                        log.link && (
+                          <a href={log.link} target="_blank" rel="noreferrer" className="text-xs font-bold text-[#18181B] dark:text-[#FAFAFA] bg-[#F4F4F5] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] px-3.5 py-2 min-h-[44px] rounded-xl flex items-center gap-1.5 transition-colors">
+                            <LinkIcon className="w-3.5 h-3.5" /> Open Link
+                          </a>
+                        )
+                      )}
+                    </div>
+
+                    {log.status === "REJECTED" && log.feedback && (
+                      <div className="mt-2.5 flex items-start gap-1.5 p-2.5 bg-[#F4F4F5] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] rounded-xl text-[10px] font-medium text-[#71717A] dark:text-[#A1A1AA] leading-relaxed">
+                        <MessageSquare className="w-3.5 h-3.5 shrink-0 mt-0.5 text-[#18181B] dark:text-[#FAFAFA]" />
+                        <span>{log.feedback}</span>
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </div>
 
               {!isLoading && submissionLog.length === 0 && (
                 <div className="p-12 text-center opacity-40">
@@ -440,7 +500,7 @@ export default function TalentDeliverables() {
               transition={{ type: "spring", damping: 25, stiffness: 200 }}
               className="fixed inset-y-0 right-0 sm:top-4 sm:bottom-4 sm:right-4 w-full sm:max-w-md bg-white dark:bg-[#18181B] rounded-none sm:rounded-[2.5rem] shadow-[0_20px_60px_-15px_rgba(0,0,0,0.3)] z-50 flex flex-col overflow-hidden border border-[#E4E4E7] dark:border-[#27272A]"
             >
-              <div className="p-8 bg-[#FAFAFA] dark:bg-[#18181B] border-b border-[#E4E4E7] dark:border-[#27272A] flex justify-between items-start shrink-0">
+              <div className="p-6 sm:p-8 bg-[#FAFAFA] dark:bg-[#18181B] border-b border-[#E4E4E7] dark:border-[#27272A] flex justify-between items-start shrink-0">
                 <div>
                   <span className="bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7] dark:border-[#3F3F46] px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest mb-3 inline-flex items-center gap-1.5 shadow-sm">
                     <FileUp className="w-3 h-3 text-current" /> Escrow Release
@@ -449,12 +509,16 @@ export default function TalentDeliverables() {
                     Submit Proof
                   </h2>
                 </div>
-                <button onClick={() => setIsSubmitModalOpen(false)} className="w-8 h-8 rounded-full bg-[#F4F4F5] dark:bg-[#27272A] flex items-center justify-center hover:bg-[#E4E4E7] dark:hover:bg-[#3F3F46] transition-colors cursor-pointer">
-                  <X className="w-4 h-4 text-[#18181B] dark:text-[#FAFAFA]" />
+                <button
+                  onClick={() => setIsSubmitModalOpen(false)}
+                  className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-full bg-[#F4F4F5] dark:bg-[#27272A] flex items-center justify-center hover:bg-[#E4E4E7] dark:hover:bg-[#3F3F46] transition-colors cursor-pointer"
+                  aria-label="Close submit proof drawer"
+                >
+                  <X className="w-5 h-5 text-[#18181B] dark:text-[#FAFAFA]" />
                 </button>
               </div>
 
-              <div className="flex-1 overflow-y-auto custom-scrollbar p-6 sm:p-8 space-y-6">
+              <div data-lenis-prevent className="flex-1 overflow-y-auto custom-scrollbar p-6 sm:p-8 space-y-6">
                 
                 {/* Event Context */}
                 <div className="space-y-4">

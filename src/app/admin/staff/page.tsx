@@ -339,7 +339,7 @@ export default function StaffAccessPage() {
             <motion.div key="access" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} className="flex flex-col gap-6">
               
               {/* TOP METRICS */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
+              <div className="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-6">
                 <div className="bg-white dark:bg-[#18181B] p-5 sm:p-6 rounded-[1.5rem] sm:rounded-[2rem] border border-[#E4E4E7] dark:border-[#27272A] shadow-[0_8px_30px_rgb(0,0,0,0.04)] relative overflow-hidden group hover:-translate-y-1 transition-transform cursor-default">
                   <div className="flex justify-between items-start mb-4 relative z-10">
                     <div className="w-10 h-10 bg-[#F4F4F5] dark:bg-[#27272A] rounded-2xl flex items-center justify-center text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7] dark:border-[#3F3F46] shadow-sm">
@@ -348,7 +348,7 @@ export default function StaffAccessPage() {
                   </div>
                   <div className="relative z-10">
                     <p className="text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA]">Active Staff</p>
-                    <h3 className="text-3xl sm:text-4xl font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tighter mt-1">
+                    <h3 className="text-2xl xs:text-3xl sm:text-4xl font-heading font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tight tabular-nums mt-1">
                       {staff.length}
                     </h3>
                   </div>
@@ -362,13 +362,13 @@ export default function StaffAccessPage() {
                   </div>
                   <div className="relative z-10">
                     <p className="text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA]">Specialized Roles</p>
-                    <h3 className="text-3xl sm:text-4xl font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tighter mt-1">
+                    <h3 className="text-2xl xs:text-3xl sm:text-4xl font-heading font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tight tabular-nums mt-1">
                       {staff.filter(s => s.role !== 'CEO' && s.role !== 'ADMIN').length}
                     </h3>
                   </div>
                 </div>
 
-                <div className="bg-white dark:bg-[#18181B] p-5 sm:p-6 rounded-[1.5rem] sm:rounded-[2rem] border border-[#E4E4E7] dark:border-[#27272A] shadow-[0_8px_30px_rgb(0,0,0,0.04)] relative overflow-hidden group hover:-translate-y-1 transition-transform cursor-default">
+                <div className="xs:col-span-2 sm:col-span-1 bg-white dark:bg-[#18181B] p-5 sm:p-6 rounded-[1.5rem] sm:rounded-[2rem] border border-[#E4E4E7] dark:border-[#27272A] shadow-[0_8px_30px_rgb(0,0,0,0.04)] relative overflow-hidden group hover:-translate-y-1 transition-transform cursor-default">
                   <div className="flex justify-between items-start mb-4 relative z-10">
                     <div className="w-10 h-10 bg-[#F4F4F5] dark:bg-[#27272A] rounded-2xl flex items-center justify-center text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7] dark:border-[#3F3F46] shadow-sm">
                       <ShieldAlert className="w-4 h-4" />
@@ -376,7 +376,7 @@ export default function StaffAccessPage() {
                   </div>
                   <div className="relative z-10">
                     <p className="text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA]">System Status</p>
-                    <h3 className="text-3xl sm:text-4xl font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tighter mt-1">
+                    <h3 className="text-2xl xs:text-3xl sm:text-4xl font-heading font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tight tabular-nums mt-1">
                       Secure
                     </h3>
                   </div>
@@ -410,7 +410,7 @@ export default function StaffAccessPage() {
                     >
                       <div className="flex items-start justify-between gap-3">
                         <div className="flex items-center gap-3 min-w-0">
-                          <div className="w-10 h-10 rounded-full bg-[#F4F4F5] dark:bg-[#27272A] flex items-center justify-center shrink-0 border border-[#E4E4E7] dark:border-[#3F3F46] overflow-hidden">
+                          <div className="w-11 h-11 rounded-full bg-[#F4F4F5] dark:bg-[#27272A] flex items-center justify-center shrink-0 border border-[#E4E4E7] dark:border-[#3F3F46] overflow-hidden shadow-sm">
                             {user.image ? <img src={user.image} alt="User" className="w-full h-full object-cover" /> : <Users className="w-4 h-4 text-[#18181B] dark:text-[#FAFAFA]" />}
                           </div>
                           <div className="min-w-0">
@@ -418,18 +418,23 @@ export default function StaffAccessPage() {
                             <p className="text-[10px] font-bold text-[#71717A] dark:text-[#A1A1AA] truncate">{user.email}</p>
                           </div>
                         </div>
-                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[8.5px] font-black uppercase tracking-widest border border-[#E4E4E7] dark:border-[#3F3F46] bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] shrink-0">
-                          <CheckCircle2 className="w-2.5 h-2.5" /> Active
-                        </span>
+                        <div className="flex flex-col items-end gap-1 shrink-0">
+                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[8.5px] font-black uppercase tracking-widest border border-[#E4E4E7] dark:border-[#3F3F46] bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA]">
+                            <CheckCircle2 className="w-2.5 h-2.5" /> Active
+                          </span>
+                          <span className="text-[8.5px] font-black uppercase tracking-wider text-[#71717A] dark:text-[#A1A1AA] bg-white dark:bg-[#18181B] px-2 py-0.5 rounded border border-[#E4E4E7] dark:border-[#3F3F46]">
+                            {formatRole(user.role)}
+                          </span>
+                        </div>
                       </div>
 
-                      <div className="pt-2 border-t border-[#E4E4E7] dark:border-[#27272A] flex flex-col gap-2">
-                        <label className="text-[9px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA]">Assigned Privilege Role:</label>
+                      <div className="pt-2 border-t border-[#E4E4E7] dark:border-[#27272A] flex flex-col gap-1.5">
+                        <label className="text-[9px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA]">Modify Privilege Role:</label>
                         <select 
                           disabled={isProcessing === user.id || user.id === activeUserId}
                           value={user.role}
                           onChange={(e) => handleRoleChange(user, e.target.value)}
-                          className={`w-full min-h-[44px] text-[10px] font-black uppercase tracking-widest px-3 py-2.5 rounded-xl border outline-none cursor-pointer appearance-none text-center shadow-sm transition-colors bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border-[#E4E4E7] dark:border-[#3F3F46]${user.id === activeUserId ? " opacity-50 cursor-not-allowed" : ""}`}
+                          className={`w-full min-h-[44px] text-[10px] font-black uppercase tracking-widest px-3 py-2.5 rounded-xl border outline-none cursor-pointer appearance-none text-center shadow-sm transition-colors bg-white dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border-[#E4E4E7] dark:border-[#3F3F46]${user.id === activeUserId ? " opacity-50 cursor-not-allowed" : ""}`}
                         >
                           <option value="CEO" className="bg-white dark:bg-[#18181B] text-[#18181B] dark:text-[#FAFAFA]">Chief Executive (CEO)</option>
                           <option value="FINANCE_ADMIN" className="bg-white dark:bg-[#18181B] text-[#18181B] dark:text-[#FAFAFA]">Finance Director</option>

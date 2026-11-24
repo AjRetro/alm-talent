@@ -9,7 +9,7 @@ import {
   Wallet, Star, Calculator, FileText, BarChart3, Search, 
   ChevronDown, Download, TrendingUp, Banknote, 
   UserPlus, Loader2, X, AlertCircle, Lock, CheckCircle2, Clock, 
-  Eye, ArrowRight, ShieldCheck, Activity, DollarSign, Calendar
+  Eye, ArrowRight, ShieldCheck, Activity, DollarSign, Calendar, Zap
 } from "lucide-react";
 import { ModuleHeader } from "@/components/organisms/ModuleHeader";
 import { exportToCSV, exportToPDF } from "@/lib/export-utils";
@@ -762,14 +762,17 @@ export default function FinancialOperationsPage() {
                                 )}
                               </div>
                               
-                              <div className="col-span-5 sm:col-span-3">
+                              <div className="col-span-5 sm:col-span-3 flex flex-col items-center">
                                 <input 
                                   type="number" value={talent.share || ''} onChange={(e) => updateShare(talent.id, Number(e.target.value))}
                                   className="w-full bg-[#F4F4F5] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] rounded-xl py-3 px-4 text-xs font-black text-center text-[#18181B] dark:text-[#FAFAFA] outline-none focus:bg-white dark:focus:bg-[#18181B] focus:border-[#18181B] dark:focus:border-[#FAFAFA] shadow-sm transition-colors"
                                 />
+                                <span className="sm:hidden text-[10px] font-bold font-mono text-[#71717A] dark:text-[#A1A1AA] mt-1 tabular-nums">
+                                  ₱{payout.toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 0 })}
+                                </span>
                               </div>
                               <div className="hidden sm:block sm:col-span-3 text-right">
-                                <span className="text-sm font-black text-[#18181B] dark:text-[#FAFAFA]">₱{payout.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+                                <span className="text-sm font-black text-[#18181B] dark:text-[#FAFAFA] tabular-nums">₱{payout.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
                               </div>
                             </motion.div>
                           );
@@ -807,10 +810,10 @@ export default function FinancialOperationsPage() {
             <motion.div key="ledger" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} className="flex flex-col gap-6">
               
               {/* TOP SUMMARY KPI STRIP */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-6">
+              <div className="grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
                 <div className="bg-white dark:bg-[#18181B] p-5 sm:p-6 rounded-[1.8rem] border border-[#E4E4E7] dark:border-[#27272A] shadow-sm relative overflow-hidden group hover:-translate-y-1 transition-transform">
                   <p className="text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA]">Gross Processed</p>
-                  <h3 className="text-2xl sm:text-3xl font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tighter mt-1">₱{totalGrossYTD.toLocaleString()}</h3>
+                  <h3 className="text-2xl sm:text-3xl lg:text-4xl font-heading font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tight tabular-nums mt-1">₱{totalGrossYTD.toLocaleString()}</h3>
                   <span className="inline-flex items-center gap-1 text-[9px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] mt-1">
                     <TrendingUp className="w-3 h-3" /> YTD Volume
                   </span>
@@ -818,7 +821,7 @@ export default function FinancialOperationsPage() {
                 
                 <div className="bg-white dark:bg-[#18181B] p-5 sm:p-6 rounded-[1.8rem] border border-[#E4E4E7] dark:border-[#27272A] shadow-sm relative overflow-hidden group hover:-translate-y-1 transition-transform">
                   <p className="text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA]">Locked in Escrow</p>
-                  <h3 className="text-2xl sm:text-3xl font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tighter mt-1">₱{totalEscrowHeld.toLocaleString()}</h3>
+                  <h3 className="text-2xl sm:text-3xl lg:text-4xl font-heading font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tight tabular-nums mt-1">₱{totalEscrowHeld.toLocaleString()}</h3>
                   <span className="inline-flex items-center gap-1 text-[9px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] mt-1">
                     <Lock className="w-3 h-3" /> Active Protection
                   </span>
@@ -826,7 +829,7 @@ export default function FinancialOperationsPage() {
                 
                 <div className="bg-white dark:bg-[#18181B] p-5 sm:p-6 rounded-[1.8rem] border border-[#E4E4E7] dark:border-[#27272A] shadow-sm relative overflow-hidden group hover:-translate-y-1 transition-transform">
                   <p className="text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA]">Ready to Release</p>
-                  <h3 className="text-2xl sm:text-3xl font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tighter mt-1">₱{totalReadyToClaim.toLocaleString()}</h3>
+                  <h3 className="text-2xl sm:text-3xl lg:text-4xl font-heading font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tight tabular-nums mt-1">₱{totalReadyToClaim.toLocaleString()}</h3>
                   <span className="inline-flex items-center gap-1 text-[9px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] mt-1">
                     Event Verified
                   </span>
@@ -834,7 +837,7 @@ export default function FinancialOperationsPage() {
                 
                 <div className="bg-white dark:bg-[#18181B] p-5 sm:p-6 rounded-[1.8rem] border border-[#E4E4E7] dark:border-[#27272A] shadow-sm relative overflow-hidden group hover:-translate-y-1 transition-transform">
                   <p className="text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA]">Settled & Claimed</p>
-                  <h3 className="text-2xl sm:text-3xl font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tighter mt-1">₱{totalPaidOut.toLocaleString()}</h3>
+                  <h3 className="text-2xl sm:text-3xl lg:text-4xl font-heading font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tight tabular-nums mt-1">₱{totalPaidOut.toLocaleString()}</h3>
                   <span className="inline-flex items-center gap-1 text-[9px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] mt-1">
                     <CheckCircle2 className="w-3 h-3" /> Paid to Talents
                   </span>
@@ -848,7 +851,7 @@ export default function FinancialOperationsPage() {
                 <div className="p-5 sm:p-6 border-b border-[#E4E4E7] dark:border-[#27272A] flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-[#FAFAFA] dark:bg-[#18181B]">
                   
                   {/* Status Filter Pills */}
-                  <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 lg:pb-0">
+                  <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 lg:pb-0 w-full lg:w-auto">
                     {[
                       { id: "All", label: "All Records", icon: <Activity className="w-3 h-3" /> },
                       { id: "PROCESSING", label: "Locked in Escrow", icon: <Lock className="w-3 h-3" /> },
@@ -858,7 +861,7 @@ export default function FinancialOperationsPage() {
                       <button
                         key={pill.id}
                         onClick={() => setLedgerStatusTab(pill.id as LedgerFilterTab)}
-                        className={`min-h-[40px] px-3.5 py-2 rounded-xl text-[9.5px] font-black uppercase tracking-wider transition-all whitespace-nowrap flex items-center gap-1.5 ${
+                        className={`min-h-[44px] px-3.5 py-2 rounded-xl text-[9.5px] font-black uppercase tracking-wider transition-all whitespace-nowrap flex items-center gap-1.5 ${
                           ledgerStatusTab === pill.id
                             ? "bg-[#18181B] text-white dark:bg-[#FAFAFA] dark:text-[#18181B] shadow-sm border border-[#18181B] dark:border-[#FAFAFA]"
                             : "bg-white dark:bg-[#27272A] text-[#71717A] dark:text-[#A1A1AA] hover:bg-[#F4F4F5] dark:hover:bg-[#3F3F46] hover:text-[#18181B] dark:hover:text-[#FAFAFA] border border-[#E4E4E7] dark:border-[#3F3F46]"
@@ -871,7 +874,7 @@ export default function FinancialOperationsPage() {
                   </div>
 
                   {/* Search Input & CSV Export Button */}
-                  <div className="flex items-center gap-2.5 w-full lg:w-auto">
+                  <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full lg:w-auto">
                     <div className="relative flex-1 lg:w-72">
                       <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#71717A] dark:text-[#A1A1AA]" />
                       <input 
@@ -879,7 +882,7 @@ export default function FinancialOperationsPage() {
                         value={ledgerSearch}
                         onChange={(e) => setLedgerSearch(e.target.value)}
                         placeholder="Search event, talent, client..."
-                        className="w-full min-h-[42px] bg-white dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] rounded-xl pl-10 pr-8 text-xs font-bold text-[#18181B] dark:text-[#FAFAFA] placeholder:text-[#71717A] dark:placeholder:text-[#A1A1AA] outline-none focus:ring-2 focus:ring-[#18181B]/10 dark:focus:ring-white/10 shadow-sm"
+                        className="w-full min-h-[44px] bg-white dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] rounded-xl pl-10 pr-8 text-xs font-bold text-[#18181B] dark:text-[#FAFAFA] placeholder:text-[#71717A] dark:placeholder:text-[#A1A1AA] outline-none focus:ring-2 focus:ring-[#18181B]/10 dark:focus:ring-white/10 shadow-sm"
                       />
                       {ledgerSearch && (
                         <button onClick={() => setLedgerSearch("")} className="absolute right-3 top-1/2 -translate-y-1/2 text-[#71717A] hover:text-[#18181B] dark:hover:text-white">
@@ -890,61 +893,145 @@ export default function FinancialOperationsPage() {
 
                     <button 
                       onClick={handleExportLedgers}
-                      className="min-h-[42px] px-4 py-2 bg-white dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] rounded-xl text-[10px] font-black uppercase tracking-widest text-[#18181B] dark:text-[#FAFAFA] hover:bg-[#F4F4F5] dark:hover:bg-[#3F3F46] transition-all flex items-center justify-center gap-2 shadow-sm shrink-0"
+                      className="min-h-[44px] px-4 py-2 bg-white dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] rounded-xl text-[10px] font-black uppercase tracking-widest text-[#18181B] dark:text-[#FAFAFA] hover:bg-[#F4F4F5] dark:hover:bg-[#3F3F46] transition-all flex items-center justify-center gap-2 shadow-sm shrink-0"
                     >
                       <Download className="w-3.5 h-3.5" /> Export CSV
                     </button>
                   </div>
                 </div>
 
-                {/* Mobile Ledger Cards (< md) with Tap to Open Drawer */}
-                <div className="md:hidden p-4 space-y-3">
-                  {paginatedLedgers.map((log: any) => (
-                    <div 
-                      key={log.id}
-                      onClick={() => setSelectedTransaction(log)}
-                      className="bg-[#FAFAFA] dark:bg-[#27272A]/40 border border-[#E4E4E7] dark:border-[#27272A] rounded-2xl p-4 flex flex-col gap-3 shadow-sm hover:border-[#A1A1AA] dark:hover:border-[#3F3F46] transition-all cursor-pointer active:scale-[0.99]"
-                    >
-                      <div className="flex items-start justify-between gap-2">
+                {/* Mobile Digital Receipt Cards (< md) */}
+                <div className="md:hidden p-4 space-y-3.5">
+                  {paginatedLedgers.map((log: TransactionRecord) => {
+                    const statusConfig = {
+                      PROCESSING: {
+                        label: "LOCKED IN ESCROW",
+                        badge: "bg-[#F4F4F5] dark:bg-[#27272A] text-[#71717A] dark:text-[#A1A1AA] border-[#E4E4E7] dark:border-[#3F3F46]",
+                      },
+                      READY_TO_CLAIM: {
+                        label: "READY TO RELEASE",
+                        badge: "bg-[#18181B] text-white dark:bg-[#FAFAFA] dark:text-[#18181B] border-[#18181B] dark:border-[#FAFAFA]",
+                      },
+                      CLAIMED: {
+                        label: "SETTLED & PAID",
+                        badge: "bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/40",
+                      },
+                    }[log.status as "PROCESSING" | "READY_TO_CLAIM" | "CLAIMED"] || {
+                      label: log.status,
+                      badge: "bg-[#F4F4F5] dark:bg-[#27272A] text-[#71717A] dark:text-[#A1A1AA] border-[#E4E4E7] dark:border-[#3F3F46]",
+                    };
+
+                    return (
+                      <div 
+                        key={log.id}
+                        className="bg-white dark:bg-[#18181B] border border-[#E4E4E7] dark:border-[#27272A] rounded-2xl p-4 sm:p-5 flex flex-col gap-3.5 shadow-sm"
+                      >
+                        {/* Receipt Header: Ref Code & Status Pill */}
+                        <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-[#E4E4E7] dark:border-[#27272A]">
+                          <span className="font-mono text-[11px] text-[#71717A] dark:text-[#A1A1AA] font-bold">
+                            #{log.id.slice(-8).toUpperCase()}
+                          </span>
+                          <span className={`px-2.5 py-1 rounded-full text-[9px] font-mono font-black uppercase tracking-wider border ${statusConfig.badge}`}>
+                            {statusConfig.label}
+                          </span>
+                        </div>
+
+                        {/* Primary Highlight: Amount & Event Title */}
                         <div>
-                          <p className="text-xs font-black text-[#18181B] dark:text-[#FAFAFA] truncate">{log.event?.name || "Event Record"}</p>
-                          <p className="text-[11px] font-bold text-[#71717A] dark:text-[#A1A1AA] mt-0.5">{log.talent?.user?.name || "Talent"}</p>
-                          <p className="text-[9px] text-[#71717A] dark:text-[#A1A1AA]">{new Date(log.createdAt).toLocaleDateString()}</p>
-                        </div>
-                        <div className="text-right">
-                          <span className="text-[8.5px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] block">Net Payout</span>
-                          <p className="text-sm font-black text-[#18181B] dark:text-[#FAFAFA]">₱{log.talentPayout.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</p>
-                        </div>
-                      </div>
-
-                      <div className="pt-2 border-t border-[#E4E4E7] dark:border-[#27272A] flex items-center justify-between gap-3">
-                        <div className="flex items-center gap-1.5 text-[9px] font-bold text-[#71717A] dark:text-[#A1A1AA]">
-                          <Eye className="w-3 h-3 text-[#18181B] dark:text-[#FAFAFA]" />
-                          <span>Tap for Receipt</span>
+                          <p className="text-[10px] font-mono uppercase tracking-wider text-[#71717A] dark:text-[#A1A1AA]">
+                            Net Talent Payable
+                          </p>
+                          <p className="font-heading font-black text-2xl text-[#18181B] dark:text-[#FAFAFA] tracking-tight tabular-nums mt-0.5">
+                            ₱{Number(log.talentPayout || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                          </p>
+                          <p className="text-xs font-bold text-[#18181B] dark:text-[#FAFAFA] mt-1 truncate">
+                            {log.event?.name || "Private Talent Booking"}
+                          </p>
                         </div>
 
-                        {/* Interactive Dropdown protected by confirmation modal */}
-                        <div onClick={(e) => e.stopPropagation()}>
-                          <select 
-                            value={log.status}
-                            onChange={(e) => handleStatusChange(log.id, e.target.value as any)}
-                            disabled={isStatusUpdating}
-                            className={`min-h-[38px] text-[9px] font-black uppercase tracking-widest px-3 py-1.5 rounded-lg border outline-none cursor-pointer appearance-none text-center shadow-sm transition-colors ${
-                              log.status === "CLAIMED" ? "bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border-[#E4E4E7] dark:border-[#3F3F46]" :
-                              log.status === "READY_TO_CLAIM" ? "bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border-[#E4E4E7] dark:border-[#3F3F46]" :
-                              "bg-[#F4F4F5] dark:bg-[#27272A] text-[#71717A] dark:text-[#A1A1AA] border-[#E4E4E7] dark:border-[#3F3F46]"
-                            }`}
+                        {/* 2-Column Metadata Grid */}
+                        <div className="grid grid-cols-2 gap-2.5 p-3 rounded-xl bg-[#F4F4F5] dark:bg-[#27272A]/40 border border-[#E4E4E7] dark:border-[#27272A] text-[11px]">
+                          <div>
+                            <span className="text-[9px] font-mono uppercase tracking-wider text-[#71717A] dark:text-[#A1A1AA] block">
+                              Talent
+                            </span>
+                            <span className="font-bold text-[#18181B] dark:text-[#FAFAFA] truncate block">
+                              {log.talent?.user?.name || "Contracted Talent"}
+                            </span>
+                          </div>
+                          <div>
+                            <span className="text-[9px] font-mono uppercase tracking-wider text-[#71717A] dark:text-[#A1A1AA] block">
+                              Authorized Date
+                            </span>
+                            <span className="font-bold text-[#18181B] dark:text-[#FAFAFA] block">
+                              {new Date(log.createdAt).toLocaleDateString()}
+                            </span>
+                          </div>
+                          <div>
+                            <span className="text-[9px] font-mono uppercase tracking-wider text-[#71717A] dark:text-[#A1A1AA] block">
+                              Split
+                            </span>
+                            <span className="font-bold text-[#18181B] dark:text-[#FAFAFA] block">
+                              {log.talentShare || 80}% Net • {log.agencyPercent || 20}% Fee
+                            </span>
+                          </div>
+                          <div>
+                            <span className="text-[9px] font-mono uppercase tracking-wider text-[#71717A] dark:text-[#A1A1AA] block">
+                              Gross Deposit
+                            </span>
+                            <span className="font-bold text-[#18181B] dark:text-[#FAFAFA] tabular-nums block">
+                              ₱{Number(log.grossAmount || 0).toLocaleString()}
+                            </span>
+                          </div>
+                        </div>
+
+                        {/* Action Footer: Touch Targets >= 44px */}
+                        <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+                          <button
+                            type="button"
+                            onClick={() => setSelectedTransaction(log)}
+                            className="flex-1 min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#F4F4F5] dark:bg-[#27272A] hover:bg-[#E4E4E7] dark:hover:bg-[#3F3F46] text-[#18181B] dark:text-[#FAFAFA] text-[10px] font-black uppercase tracking-wider transition-colors flex items-center justify-center gap-1.5 border border-[#E4E4E7] dark:border-[#3F3F46]"
                           >
-                            <option value="PROCESSING" className="bg-white dark:bg-[#18181B] text-[#18181B] dark:text-[#FAFAFA]">Locked Escrow</option>
-                            <option value="READY_TO_CLAIM" className="bg-white dark:bg-[#18181B] text-[#18181B] dark:text-[#FAFAFA]">Ready to Release</option>
-                            <option value="CLAIMED" className="bg-white dark:bg-[#18181B] text-[#18181B] dark:text-[#FAFAFA]">Settled</option>
-                          </select>
+                            <Eye className="w-3.5 h-3.5" />
+                            Inspect Receipt
+                          </button>
+
+                          {log.status === "PROCESSING" && (
+                            <button
+                              type="button"
+                              disabled={isStatusUpdating}
+                              onClick={() => handleStatusChange(log.id, "READY_TO_CLAIM")}
+                              className="flex-1 min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#18181B] hover:bg-[#27272A] dark:bg-[#FAFAFA] dark:hover:bg-white text-white dark:text-[#18181B] text-[10px] font-black uppercase tracking-wider transition-colors flex items-center justify-center gap-1.5 shadow-sm"
+                            >
+                              <Zap className="w-3.5 h-3.5 text-[#EAB308]" />
+                              Release Escrow
+                            </button>
+                          )}
+
+                          {log.status === "READY_TO_CLAIM" && (
+                            <button
+                              type="button"
+                              disabled={isStatusUpdating}
+                              onClick={() => handleStatusChange(log.id, "CLAIMED")}
+                              className="flex-1 min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#18181B] hover:bg-[#27272A] dark:bg-[#FAFAFA] dark:hover:bg-white text-white dark:text-[#18181B] text-[10px] font-black uppercase tracking-wider transition-colors flex items-center justify-center gap-1.5 shadow-sm"
+                            >
+                              <CheckCircle2 className="w-3.5 h-3.5" />
+                              Mark Paid
+                            </button>
+                          )}
+
+                          {log.status === "CLAIMED" && (
+                            <span className="min-h-[44px] px-3 py-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/40 text-[10px] font-black uppercase tracking-wider flex items-center justify-center gap-1.5">
+                              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+                              Fully Settled
+                            </span>
+                          )}
                         </div>
                       </div>
-                    </div>
-                  ))}
+                    );
+                  })}
                   {!isLoading && filteredLedgers.length === 0 && (
-                    <div className="p-8 text-center opacity-50 text-xs font-black text-midnight dark:text-white">
+                    <div className="p-8 text-center opacity-50 text-xs font-black text-[#18181B] dark:text-[#FAFAFA]">
                       No clearance records match your criteria.
                     </div>
                   )}
@@ -1066,68 +1153,68 @@ export default function FinancialOperationsPage() {
               </div>
 
               {/* CONTEXTUAL KPI CARDS WITH TREND BADGES */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+              <div className="grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
                 
                 {/* Gross Processed */}
-                <div className="bg-white dark:bg-[#18181B] p-6 rounded-[2rem] border border-[#E4E4E7] dark:border-[#27272A] shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
-                  <div className="flex items-center justify-between mb-3">
+                <div className="bg-white dark:bg-[#18181B] p-5 sm:p-6 rounded-[1.8rem] border border-[#E4E4E7] dark:border-[#27272A] shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
+                  <div className="flex items-center justify-between mb-2 sm:mb-3">
                     <span className="text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA]">Gross Flow</span>
                     <span className="px-2 py-0.5 rounded-full text-[8.5px] font-black uppercase tracking-wider bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7] dark:border-[#3F3F46] flex items-center gap-1">
                       <TrendingUp className="w-2.5 h-2.5" /> +14.2%
                     </span>
                   </div>
-                  <h3 className="text-3xl font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tight">
+                  <h3 className="text-2xl sm:text-3xl lg:text-4xl font-heading font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tight tabular-nums">
                     ₱{horizonGross.toLocaleString()}
                   </h3>
-                  <p className="text-[10px] text-[#71717A] dark:text-[#A1A1AA] mt-2">
+                  <p className="text-[10px] text-[#71717A] dark:text-[#A1A1AA] mt-1.5 sm:mt-2">
                     Total transaction volume for selected window
                   </p>
                 </div>
 
                 {/* Safe in Escrow */}
-                <div className="bg-white dark:bg-[#18181B] p-6 rounded-[2rem] border border-[#E4E4E7] dark:border-[#27272A] shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
-                  <div className="flex items-center justify-between mb-3">
+                <div className="bg-white dark:bg-[#18181B] p-5 sm:p-6 rounded-[1.8rem] border border-[#E4E4E7] dark:border-[#27272A] shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
+                  <div className="flex items-center justify-between mb-2 sm:mb-3">
                     <span className="text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA]">Safe in Escrow</span>
                     <span className="px-2 py-0.5 rounded-full text-[8.5px] font-black uppercase tracking-wider bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7] dark:border-[#3F3F46] flex items-center gap-1">
                       <Lock className="w-2.5 h-2.5" /> {escrowPct.toFixed(0)}% Locked
                     </span>
                   </div>
-                  <h3 className="text-3xl font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tight">
+                  <h3 className="text-2xl sm:text-3xl lg:text-4xl font-heading font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tight tabular-nums">
                     ₱{horizonEscrow.toLocaleString()}
                   </h3>
-                  <p className="text-[10px] text-[#71717A] dark:text-[#A1A1AA] mt-2">
+                  <p className="text-[10px] text-[#71717A] dark:text-[#A1A1AA] mt-1.5 sm:mt-2">
                     Guarded safely until event execution sign-off
                   </p>
                 </div>
 
                 {/* Average Escrow Turnaround */}
-                <div className="bg-white dark:bg-[#18181B] p-6 rounded-[2rem] border border-[#E4E4E7] dark:border-[#27272A] shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
-                  <div className="flex items-center justify-between mb-3">
+                <div className="bg-white dark:bg-[#18181B] p-5 sm:p-6 rounded-[1.8rem] border border-[#E4E4E7] dark:border-[#27272A] shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
+                  <div className="flex items-center justify-between mb-2 sm:mb-3">
                     <span className="text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA]">Avg Turnaround</span>
                     <span className="text-[9px] font-black uppercase tracking-wider text-[#71717A] dark:text-[#A1A1AA]">
                       12% Faster
                     </span>
                   </div>
-                  <h3 className="text-3xl font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tight">
+                  <h3 className="text-2xl sm:text-3xl lg:text-4xl font-heading font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tight tabular-nums">
                     3.8 Days
                   </h3>
-                  <p className="text-[10px] text-[#71717A] dark:text-[#A1A1AA] mt-2">
+                  <p className="text-[10px] text-[#71717A] dark:text-[#A1A1AA] mt-1.5 sm:mt-2">
                     Average speed from client deposit to release
                   </p>
                 </div>
 
                 {/* Upcoming Ready to Release */}
-                <div className="bg-white dark:bg-[#18181B] p-6 rounded-[2rem] border border-[#E4E4E7] dark:border-[#27272A] shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
-                  <div className="flex items-center justify-between mb-3">
+                <div className="bg-white dark:bg-[#18181B] p-5 sm:p-6 rounded-[1.8rem] border border-[#E4E4E7] dark:border-[#27272A] shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
+                  <div className="flex items-center justify-between mb-2 sm:mb-3">
                     <span className="text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA]">Ready to Claim</span>
                     <span className="px-2 py-0.5 rounded-full text-[8.5px] font-black uppercase tracking-wider bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7] dark:border-[#3F3F46] flex items-center gap-1">
                       <CheckCircle2 className="w-2.5 h-2.5" /> Ready
                     </span>
                   </div>
-                  <h3 className="text-3xl font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tight">
+                  <h3 className="text-2xl sm:text-3xl lg:text-4xl font-heading font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tight tabular-nums">
                     ₱{horizonReady.toLocaleString()}
                   </h3>
-                  <p className="text-[10px] text-[#71717A] dark:text-[#A1A1AA] mt-2">
+                  <p className="text-[10px] text-[#71717A] dark:text-[#A1A1AA] mt-1.5 sm:mt-2">
                     Event finished, available for immediate claim
                   </p>
                 </div>

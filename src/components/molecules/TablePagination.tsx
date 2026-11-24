@@ -1,3 +1,4 @@
+// src/components/molecules/TablePagination.tsx
 "use client";
 
 import React from "react";
@@ -27,7 +28,7 @@ export function TablePagination({
   const startItem = (currentPage - 1) * pageSize + 1;
   const endItem = Math.min(currentPage * pageSize, totalItems);
 
-  // Generate page numbers with ellipsis
+  // Generate page numbers with ellipsis for desktop view
   const getPageNumbers = () => {
     const pages: (number | string)[] = [];
     if (totalPages <= 5) {
@@ -57,7 +58,7 @@ export function TablePagination({
       className={`p-4 sm:px-8 sm:py-5 border-t border-[#E4E4E7] dark:border-[#27272A] bg-[#FAFAFA] dark:bg-[#18181B] flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 ${className}`}
     >
       {/* Item Range Counter */}
-      <div className="text-[11px] sm:text-xs font-bold text-[#71717A] dark:text-[#A1A1AA] tracking-wider">
+      <div className="text-[11px] sm:text-xs font-mono font-bold text-[#71717A] dark:text-[#A1A1AA] uppercase tracking-wider text-center sm:text-left">
         Showing{" "}
         <span className="font-mono font-black text-[#18181B] dark:text-[#FAFAFA]">
           {startItem}–{endItem}
@@ -70,27 +71,32 @@ export function TablePagination({
       </div>
 
       {/* Pagination Controls */}
-      <div className="flex items-center gap-1.5 sm:gap-2">
+      <div className="flex items-center justify-between sm:justify-end gap-2 w-full sm:w-auto">
         {/* Previous Button */}
         <button
           type="button"
           onClick={() => onPageChange(Math.max(1, currentPage - 1))}
           disabled={currentPage <= 1}
-          className="min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-0 px-3 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest border border-[#E4E4E7] dark:border-[#27272A] bg-white dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] hover:bg-[#F4F4F5] dark:hover:bg-[#3F3F46] transition-all disabled:opacity-30 disabled:pointer-events-none flex items-center justify-center gap-1.5 shadow-sm active:scale-95"
+          className="min-h-[44px] min-w-[44px] sm:min-h-[36px] px-3.5 py-2 rounded-xl text-[10px] font-mono font-bold uppercase tracking-wider border border-[#E4E4E7] dark:border-[#27272A] bg-white dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] hover:bg-[#F4F4F5] dark:hover:bg-[#3F3F46] transition-all disabled:opacity-30 disabled:pointer-events-none flex items-center justify-center gap-1.5 shadow-sm active:scale-95 cursor-pointer"
           aria-label="Previous page"
         >
           <ChevronLeft className="w-3.5 h-3.5" />
-          <span className="hidden xs:inline">Previous</span>
+          <span className="hidden xs:inline">Prev</span>
         </button>
 
-        {/* Numbered Pills */}
-        <div className="flex items-center gap-1">
+        {/* Compact Mobile Indicator: "Page X of Y" on mobile (< sm) */}
+        <div className="sm:hidden text-xs font-mono font-bold text-[#18181B] dark:text-[#FAFAFA] px-2">
+          Page {currentPage} of {totalPages}
+        </div>
+
+        {/* Numbered Pills (Desktop only: sm:flex) */}
+        <div className="hidden sm:flex items-center gap-1">
           {pageNumbers.map((p, idx) => {
             if (p === "...") {
               return (
                 <span
                   key={`ellipsis-${idx}`}
-                  className="w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center text-[11px] font-bold text-[#71717A]/40 dark:text-[#A1A1AA]/40"
+                  className="w-8 h-8 flex items-center justify-center text-[11px] font-bold text-[#71717A]/40 dark:text-[#A1A1AA]/40"
                 >
                   •••
                 </span>
@@ -106,9 +112,9 @@ export function TablePagination({
                 type="button"
                 onClick={() => onPageChange(pageNum)}
                 aria-current={isActive ? "page" : undefined}
-                className={`min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] rounded-xl text-xs font-black transition-all flex items-center justify-center active:scale-95 ${
+                className={`min-h-[36px] min-w-[36px] rounded-xl text-xs font-mono font-bold transition-all flex items-center justify-center active:scale-95 cursor-pointer ${
                   isActive
-                    ? "bg-[#18181B] dark:bg-[#FAFAFA] text-white dark:text-[#18181B] shadow-md shadow-black/10"
+                    ? "bg-[#18181B] dark:bg-[#FAFAFA] text-white dark:text-[#18181B] shadow-sm"
                     : "text-[#71717A] dark:text-[#A1A1AA] hover:bg-[#F4F4F5] dark:hover:bg-[#27272A] hover:text-[#18181B] dark:hover:text-[#FAFAFA]"
                 }`}
               >
@@ -123,7 +129,7 @@ export function TablePagination({
           type="button"
           onClick={() => onPageChange(Math.min(totalPages, currentPage + 1))}
           disabled={currentPage >= totalPages}
-          className="min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-0 px-3 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest border border-[#E4E4E7] dark:border-[#27272A] bg-white dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] hover:bg-[#F4F4F5] dark:hover:bg-[#3F3F46] transition-all disabled:opacity-30 disabled:pointer-events-none flex items-center justify-center gap-1.5 shadow-sm active:scale-95"
+          className="min-h-[44px] min-w-[44px] sm:min-h-[36px] px-3.5 py-2 rounded-xl text-[10px] font-mono font-bold uppercase tracking-wider border border-[#E4E4E7] dark:border-[#27272A] bg-white dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] hover:bg-[#F4F4F5] dark:hover:bg-[#3F3F46] transition-all disabled:opacity-30 disabled:pointer-events-none flex items-center justify-center gap-1.5 shadow-sm active:scale-95 cursor-pointer"
           aria-label="Next page"
         >
           <span className="hidden xs:inline">Next</span>
@@ -133,4 +139,3 @@ export function TablePagination({
     </div>
   );
 }
-

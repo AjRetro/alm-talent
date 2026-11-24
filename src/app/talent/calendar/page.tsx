@@ -926,13 +926,13 @@ export default function TalentCalendarPage() {
                   {isOwnerOrAdmin && evt.bids && evt.bids.length > 0 && (
                     <button
                       onClick={() => setReviewEvent(evt)}
-                      className="w-full mt-1 py-2 px-3 rounded-xl bg-[#18181B] text-[#FFFFFF] dark:bg-[#FAFAFA] dark:text-[#18181B] hover:bg-[#27272A] dark:hover:bg-[#E4E4E7] text-[10px] font-black uppercase tracking-widest transition-all flex items-center justify-between cursor-pointer shadow-sm"
+                      className="w-full mt-1.5 min-h-[44px] py-2.5 px-3.5 rounded-xl bg-[#18181B] text-[#FFFFFF] dark:bg-[#FAFAFA] dark:text-[#18181B] hover:bg-[#27272A] dark:hover:bg-[#E4E4E7] text-[10px] font-black uppercase tracking-widest transition-all flex items-center justify-between cursor-pointer shadow-sm active:scale-98"
                     >
                       <span className="flex items-center gap-1.5">
                         <Users className="w-3.5 h-3.5 text-current" />
                         Interested Talents
                       </span>
-                      <span className="bg-white/20 dark:bg-black/20 text-current px-2 py-0.5 rounded-full text-[9px] font-black">
+                      <span className="bg-white/20 dark:bg-black/20 text-current px-2.5 py-0.5 rounded-full text-[9px] font-black">
                         {evt.bids.filter((b: any) => b.status === "PENDING").length} Pending ({evt.bids.length})
                       </span>
                     </button>
@@ -945,7 +945,7 @@ export default function TalentCalendarPage() {
 
                     if (myBid?.status === "ACCEPTED") {
                       return (
-                        <div className="mt-1 p-2 rounded-xl bg-[#18181B] text-[#FFFFFF] dark:bg-[#FAFAFA] dark:text-[#18181B] border border-[#18181B] dark:border-[#FAFAFA] flex items-center gap-2 text-[10px] font-black">
+                        <div className="mt-1.5 p-3 rounded-xl bg-[#18181B] text-[#FFFFFF] dark:bg-[#FAFAFA] dark:text-[#18181B] border border-[#18181B] dark:border-[#FAFAFA] flex items-center gap-2 text-[10px] font-black">
                           <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
                           <span>You are confirmed for this gig!</span>
                         </div>
@@ -954,7 +954,7 @@ export default function TalentCalendarPage() {
 
                     if (myBid?.status === "PENDING") {
                       return (
-                        <div className="mt-1 p-2 rounded-xl bg-[#F4F4F5] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] flex items-center gap-2 text-[#18181B] dark:text-[#FAFAFA] text-[10px] font-black">
+                        <div className="mt-1.5 p-3 rounded-xl bg-[#F4F4F5] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] flex items-center gap-2 text-[#18181B] dark:text-[#FAFAFA] text-[10px] font-black">
                           <Clock className="w-3.5 h-3.5 shrink-0" />
                           <span>Interest Registered (Pending Review)</span>
                         </div>
@@ -966,7 +966,7 @@ export default function TalentCalendarPage() {
                         <button
                           onClick={() => handleShowInterest(evt)}
                           disabled={isSubmittingInterest === evt.id}
-                          className="w-full mt-1 py-2.5 px-3 rounded-xl bg-[#18181B] hover:bg-[#27272A] text-[#FFFFFF] dark:bg-[#FAFAFA] dark:text-[#18181B] dark:hover:bg-[#E4E4E7] text-[10px] font-black uppercase tracking-widest hover:scale-[1.01] active:scale-[0.98] transition-all flex items-center justify-center gap-1.5 shadow-[0_4px_14px_rgba(24,24,27,0.18)] cursor-pointer disabled:opacity-50"
+                          className="w-full mt-1.5 min-h-[44px] py-3 px-3.5 rounded-xl bg-[#18181B] hover:bg-[#27272A] text-[#FFFFFF] dark:bg-[#FAFAFA] dark:text-[#18181B] dark:hover:bg-[#E4E4E7] text-[10px] font-black uppercase tracking-widest hover:scale-[1.01] active:scale-[0.98] transition-all flex items-center justify-center gap-2 shadow-[0_4px_14px_rgba(24,24,27,0.18)] cursor-pointer disabled:opacity-50"
                         >
                           {isSubmittingInterest === evt.id ? (
                             <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -1006,18 +1006,18 @@ export default function TalentCalendarPage() {
             <motion.div 
               initial={{ x: "100%", opacity: 0 }} animate={{ x: 0, opacity: 1 }} exit={{ x: "100%", opacity: 0 }}
               transition={{ type: "spring", damping: 25, stiffness: 200 }}
-              className="fixed top-4 bottom-4 right-4 w-full max-w-md bg-white dark:bg-[#18181B] rounded-[2.5rem] shadow-[0_20px_60px_-15px_rgba(0,0,0,0.3)] z-50 flex flex-col overflow-hidden border border-[#E4E4E7] dark:border-[#27272A]"
+              className="fixed top-0 sm:top-4 bottom-0 sm:bottom-4 right-0 sm:right-4 w-full sm:max-w-md bg-white dark:bg-[#18181B] rounded-none sm:rounded-[2.5rem] shadow-[0_20px_60px_-15px_rgba(0,0,0,0.3)] z-50 flex flex-col overflow-hidden border-0 sm:border border-[#E4E4E7] dark:border-[#27272A]"
             >
-              <div className="p-8 bg-[#FAFAFA] dark:bg-[#18181B] border-b border-[#E4E4E7] dark:border-[#27272A] flex justify-between items-start shrink-0">
+              <div className="p-6 sm:p-8 bg-[#FAFAFA] dark:bg-[#18181B] border-b border-[#E4E4E7] dark:border-[#27272A] flex justify-between items-start shrink-0">
                 <div>
-                  <h2 className="text-2xl font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tight">{editingEventId ? "Edit Logistics" : "Draft Logistics"}</h2>
+                  <h2 className="text-xl sm:text-2xl font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tight">{editingEventId ? "Edit Logistics" : "Draft Logistics"}</h2>
                 </div>
-                <button onClick={() => setIsDrafting(false)} className="w-8 h-8 rounded-full bg-[#F4F4F5] dark:bg-[#27272A] flex items-center justify-center hover:bg-[#E4E4E7] dark:hover:bg-[#3F3F46] transition-colors">
-                  <X className="w-4 h-4 text-[#18181B] dark:text-[#FAFAFA]" />
+                <button onClick={() => setIsDrafting(false)} aria-label="Close draft drawer" className="w-11 h-11 min-h-[44px] min-w-[44px] rounded-full bg-[#F4F4F5] dark:bg-[#27272A] flex items-center justify-center hover:bg-[#E4E4E7] dark:hover:bg-[#3F3F46] transition-colors cursor-pointer">
+                  <X className="w-5 h-5 text-[#18181B] dark:text-[#FAFAFA]" />
                 </button>
               </div>
 
-              <div className="flex-1 overflow-y-auto custom-scrollbar p-5 sm:p-8 space-y-5 sm:space-y-6">
+              <div data-lenis-prevent className="flex-1 overflow-y-auto custom-scrollbar p-5 sm:p-8 space-y-5 sm:space-y-6">
                 
                 {/* Form Inputs */}
                 <div className="space-y-4">
@@ -1215,9 +1215,9 @@ export default function TalentCalendarPage() {
               initial={{ scale: 0.95, opacity: 0, y: 20 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={{ scale: 0.95, opacity: 0, y: 20 }}
-              className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[92vw] max-w-lg bg-white dark:bg-[#18181B] rounded-[2.5rem] shadow-2xl z-50 flex flex-col overflow-hidden border border-[#E4E4E7] dark:border-[#27272A] max-h-[85vh]"
+              className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[calc(100vw-2rem)] sm:max-w-lg bg-white dark:bg-[#18181B] rounded-[2rem] sm:rounded-[2.5rem] shadow-2xl z-50 flex flex-col overflow-hidden border border-[#E4E4E7] dark:border-[#27272A] max-h-[85vh]"
             >
-              <div className="p-6 border-b border-[#E4E4E7] dark:border-[#27272A] flex items-center justify-between shrink-0 bg-[#FAFAFA] dark:bg-[#18181B]">
+              <div className="p-5 sm:p-6 border-b border-[#E4E4E7] dark:border-[#27272A] flex items-center justify-between shrink-0 bg-[#FAFAFA] dark:bg-[#18181B]">
                 <div>
                   <div className="flex items-center gap-2 mb-1">
                     <span className="px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7] dark:border-[#3F3F46]">
@@ -1231,12 +1231,16 @@ export default function TalentCalendarPage() {
                     {reviewEvent.title}
                   </h3>
                 </div>
-                <button onClick={() => setReviewEvent(null)} className="w-8 h-8 rounded-full bg-[#F4F4F5] dark:bg-[#27272A] flex items-center justify-center hover:bg-[#E4E4E7] dark:hover:bg-[#3F3F46] transition-colors cursor-pointer">
-                  <X className="w-4 h-4 text-[#18181B] dark:text-[#FAFAFA]" />
+                <button
+                  onClick={() => setReviewEvent(null)}
+                  className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-full bg-[#F4F4F5] dark:bg-[#27272A] flex items-center justify-center hover:bg-[#E4E4E7] dark:hover:bg-[#3F3F46] transition-colors cursor-pointer"
+                  aria-label="Close casting review"
+                >
+                  <X className="w-5 h-5 text-[#18181B] dark:text-[#FAFAFA]" />
                 </button>
               </div>
 
-              <div className="p-6 overflow-y-auto custom-scrollbar space-y-3 flex-1">
+              <div data-lenis-prevent className="p-5 sm:p-6 overflow-y-auto custom-scrollbar space-y-3 flex-1">
                 {reviewEvent.bids && reviewEvent.bids.length > 0 ? (
                   reviewEvent.bids.map((bid: any) => (
                     <div key={bid.id} className="p-4 rounded-2xl bg-[#FAFAFA] dark:bg-[#27272A]/40 border border-[#E4E4E7] dark:border-[#27272A] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -1275,19 +1279,19 @@ export default function TalentCalendarPage() {
                       </div>
 
                       {bid.status === "PENDING" && (
-                        <div className="flex items-center gap-2 shrink-0">
+                        <div className="flex items-center gap-2 shrink-0 w-full sm:w-auto">
                           <button
                             onClick={() => handleAcceptBid(bid.id, reviewEvent.id)}
                             disabled={isActioningBid === bid.id}
-                            className="px-3.5 py-2 rounded-xl bg-[#18181B] text-[#FFFFFF] dark:bg-[#FAFAFA] dark:text-[#18181B] hover:bg-[#27272A] dark:hover:bg-[#E4E4E7] text-[10px] font-black uppercase tracking-wider transition-all flex items-center gap-1 shadow-sm disabled:opacity-50 cursor-pointer"
+                            className="flex-1 sm:flex-initial px-4 py-2.5 min-h-[44px] rounded-xl bg-[#18181B] text-[#FFFFFF] dark:bg-[#FAFAFA] dark:text-[#18181B] hover:bg-[#27272A] dark:hover:bg-[#E4E4E7] text-[10px] font-black uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 shadow-sm disabled:opacity-50 cursor-pointer"
                           >
-                            {isActioningBid === bid.id ? <Loader2 className="w-3 h-3 animate-spin" /> : <CheckCircle2 className="w-3.5 h-3.5" />}
+                            {isActioningBid === bid.id ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <CheckCircle2 className="w-3.5 h-3.5" />}
                             Accept
                           </button>
                           <button
                             onClick={() => handleRejectBid(bid.id)}
                             disabled={isActioningBid === bid.id}
-                            className="px-3 py-2 rounded-xl bg-[#F4F4F5] dark:bg-[#27272A] text-[#71717A] dark:text-[#A1A1AA] hover:text-[#18181B] dark:hover:text-[#FAFAFA] hover:bg-[#E4E4E7] dark:hover:bg-[#3F3F46] border border-[#E4E4E7] dark:border-[#3F3F46] text-[10px] font-black uppercase tracking-wider transition-all flex items-center gap-1 disabled:opacity-50 cursor-pointer"
+                            className="flex-1 sm:flex-initial px-4 py-2.5 min-h-[44px] rounded-xl bg-[#F4F4F5] dark:bg-[#27272A] text-[#71717A] dark:text-[#A1A1AA] hover:text-[#18181B] dark:hover:text-[#FAFAFA] hover:bg-[#E4E4E7] dark:hover:bg-[#3F3F46] border border-[#E4E4E7] dark:border-[#3F3F46] text-[10px] font-black uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 disabled:opacity-50 cursor-pointer"
                           >
                             Decline
                           </button>

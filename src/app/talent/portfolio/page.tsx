@@ -434,15 +434,18 @@ export default function TalentPortfolio() {
                   >
                     <img src={imgUrl} alt={`Gallery ${index}`} className="w-full h-full object-cover" />
 
-                    {/* Delete Button Overlay */}
-                    <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-sm">
-                      <button
-                        onClick={() => handleConfirmRemoveGalleryImage(index)}
-                        className="bg-[#18181B] text-[#FFFFFF] dark:bg-[#FAFAFA] dark:text-[#18181B] p-3 rounded-full hover:scale-110 active:scale-95 transition-transform shadow-lg z-10 cursor-pointer"
-                      >
-                        <Trash2 className="w-5 h-5 text-current" />
-                      </button>
-                    </div>
+                    {/* Touch & Desktop Accessible Delete Button */}
+                    <button
+                      type="button"
+                      onClick={() => handleConfirmRemoveGalleryImage(index)}
+                      className="absolute top-2 right-2 w-9 h-9 min-h-[36px] min-w-[36px] rounded-full bg-black/75 hover:bg-black text-white flex items-center justify-center shadow-lg z-20 cursor-pointer active:scale-95 transition-all opacity-100 sm:opacity-0 sm:group-hover:opacity-100"
+                      aria-label={`Delete gallery photo ${index + 1}`}
+                    >
+                      <Trash2 className="w-4 h-4 text-white" />
+                    </button>
+
+                    {/* Desktop Hover Backdrop */}
+                    <div className="hidden sm:flex absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity items-center justify-center backdrop-blur-sm pointer-events-none" />
                   </motion.div>
                 ))}
               </AnimatePresence>

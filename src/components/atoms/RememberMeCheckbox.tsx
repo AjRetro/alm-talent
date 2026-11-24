@@ -1,3 +1,4 @@
+// src/components/atoms/RememberMeCheckbox.tsx
 "use client";
 
 import React from "react";
@@ -28,10 +29,10 @@ export default function RememberMeCheckbox({
         aria-checked={checked}
         disabled={disabled}
         onClick={() => !disabled && onChange(!checked)}
-        className={`relative w-4 h-4 rounded-[5px] flex items-center justify-center transition-all duration-200 cursor-pointer shrink-0 border ${
+        className={`relative w-4 h-4 rounded-md flex items-center justify-center transition-all duration-200 cursor-pointer shrink-0 border ${
           checked
-            ? "bg-brand border-brand text-white shadow-sm shadow-black/10"
-            : "bg-white border-border group-hover:border-brand"
+            ? "bg-[#18181B] border-[#18181B] text-white shadow-sm"
+            : "bg-white border-[#E4E4E7] group-hover:border-[#18181B]"
         } ${disabled ? "opacity-50 cursor-not-allowed" : "active:scale-95"}`}
       >
         <AnimatePresence initial={false}>
@@ -41,7 +42,7 @@ export default function RememberMeCheckbox({
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0, opacity: 0 }}
               transition={{ type: "spring", stiffness: 500, damping: 30 }}
-              className="text-white dark:text-midnight flex items-center justify-center"
+              className="text-white flex items-center justify-center"
             >
               <Check className="w-3 h-3 stroke-[3]" />
             </motion.span>
@@ -52,7 +53,7 @@ export default function RememberMeCheckbox({
       <label
         htmlFor={id}
         onClick={() => !disabled && onChange(!checked)}
-        className={`text-xs font-semibold text-carbon/80 dark:text-white/70 group-hover:text-midnight dark:group-hover:text-white transition-colors cursor-pointer leading-tight ${
+        className={`text-xs font-medium text-[#52525B] group-hover:text-[#18181B] transition-colors cursor-pointer leading-tight ${
           disabled ? "opacity-50 cursor-not-allowed" : ""
         }`}
       >
@@ -61,4 +62,3 @@ export default function RememberMeCheckbox({
     </div>
   );
 }
-

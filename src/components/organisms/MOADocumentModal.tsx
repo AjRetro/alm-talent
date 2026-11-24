@@ -210,9 +210,9 @@ export function MOADocumentModal({
                 type="button"
                 onClick={onClose}
                 aria-label="Close modal"
-                className="w-9 h-9 rounded-xl bg-[#F4F4F5] text-[#18181B] flex items-center justify-center hover:bg-[#E4E4E7] transition-colors cursor-pointer"
+                className="w-11 h-11 min-h-[44px] min-w-[44px] rounded-xl bg-[#F4F4F5] text-[#18181B] flex items-center justify-center hover:bg-[#E4E4E7] transition-colors cursor-pointer"
               >
-                <X className="w-4 h-4" />
+                <X className="w-5 h-5" />
               </button>
             </div>
           </div>
@@ -220,6 +220,7 @@ export function MOADocumentModal({
           {/* Document Sheet Body (Printable Target) */}
           <div
             id="moa-printable-document"
+            data-lenis-prevent
             className="flex-1 overflow-y-auto custom-scrollbar px-4 sm:px-12 py-6 sm:py-8 space-y-6 sm:space-y-8 bg-[#FFFFFF] text-[#18181B]"
           >
             {/* Legal Paper Header */}

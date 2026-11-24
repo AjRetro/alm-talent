@@ -425,9 +425,9 @@ export default function CommunicationsPage() {
                       className="bg-[#FAFAFA] dark:bg-[#27272A]/40 border border-[#E4E4E7] dark:border-[#27272A] rounded-2xl p-4 flex flex-col gap-3 shadow-sm"
                     >
                       <div className="flex items-start justify-between gap-3">
-                        <div>
-                          <p className="text-sm font-black text-[#18181B] dark:text-[#FAFAFA]">{ptn.organisation}</p>
-                          <p className="text-[10px] font-bold text-[#71717A] dark:text-[#A1A1AA] mt-0.5">{ptn.contactPerson} · {ptn.email}</p>
+                        <div className="min-w-0">
+                          <p className="text-sm font-black text-[#18181B] dark:text-[#FAFAFA] truncate">{ptn.organisation}</p>
+                          <p className="text-[10px] font-bold text-[#71717A] dark:text-[#A1A1AA] mt-0.5 truncate">{ptn.contactPerson} · {ptn.email}</p>
                           <p className="text-[9px] text-[#71717A] dark:text-[#A1A1AA]">Submitted: {new Date(ptn.submittedAt).toLocaleDateString()}</p>
                         </div>
                         <span className={`inline-flex px-2.5 py-1 rounded-full text-[8.5px] font-black uppercase tracking-widest border shrink-0 ${
@@ -440,7 +440,14 @@ export default function CommunicationsPage() {
                         </span>
                       </div>
 
-                      <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[#E4E4E7] dark:border-[#27272A] text-[10px]">
+                      {/* 2-line proposal objective / excerpt */}
+                      {(ptn.objective || ptn.details) && (
+                        <p className="text-xs text-[#52525B] dark:text-[#A1A1AA] line-clamp-2 leading-relaxed bg-white/70 dark:bg-[#18181B]/70 p-2.5 rounded-xl border border-[#E4E4E7]/70 dark:border-[#27272A]">
+                          {ptn.objective || ptn.details}
+                        </p>
+                      )}
+
+                      <div className="flex flex-wrap items-center gap-2 pt-1 border-t border-[#E4E4E7] dark:border-[#27272A] text-[10px]">
                         <span className="bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7] dark:border-[#3F3F46] px-2 py-0.5 rounded text-[8.5px] font-black uppercase tracking-wider">
                           {formatEnum(ptn.type)}
                         </span>
@@ -449,11 +456,17 @@ export default function CommunicationsPage() {
                         )}
                       </div>
 
-                      <div className="pt-2 border-t border-[#E4E4E7] dark:border-[#27272A] flex justify-end">
+                      <div className="pt-2 border-t border-[#E4E4E7] dark:border-[#27272A] flex items-center gap-2">
+                        <button
+                          onClick={() => handleSelectPartner(ptn.id)}
+                          className="flex-1 min-h-[44px] py-2.5 px-3 rounded-xl border border-[#E4E4E7] dark:border-[#3F3F46] text-[#18181B] dark:text-[#FAFAFA] bg-white dark:bg-[#27272A] hover:bg-[#F4F4F5] dark:hover:bg-[#3F3F46] text-[10px] font-black uppercase tracking-widest flex items-center justify-center gap-1.5 active:scale-95 transition-all shadow-sm"
+                        >
+                          <FileText className="w-3.5 h-3.5" /> Details
+                        </button>
                         {ptn.status === "SUBMITTED" && (
                           <button
                             onClick={() => handleOpenChannel(ptn.id)}
-                            className="w-full py-2.5 rounded-xl border border-[#E4E4E7] dark:border-[#3F3F46] bg-[#18181B] text-white dark:bg-[#FAFAFA] dark:text-[#18181B] text-[10px] font-black uppercase tracking-widest flex items-center justify-center gap-2 active:scale-95 transition-all shadow-sm"
+                            className="flex-1 min-h-[44px] py-2.5 px-3 rounded-xl border border-[#18181B] dark:border-[#FAFAFA] bg-[#18181B] text-white dark:bg-[#FAFAFA] dark:text-[#18181B] text-[10px] font-black uppercase tracking-widest flex items-center justify-center gap-1.5 active:scale-95 transition-all shadow-sm"
                           >
                             <MessageSquare className="w-3.5 h-3.5" /> Open Channel
                           </button>
@@ -461,17 +474,17 @@ export default function CommunicationsPage() {
                         {(ptn.status === "UNDER_REVIEW" || ptn.status === "ACCEPTED") && (
                           <button
                             onClick={() => handleSelectPartner(ptn.id)}
-                            className={`w-full py-2.5 rounded-xl border text-[10px] font-black uppercase tracking-widest flex items-center justify-center gap-2 active:scale-95 transition-all ${
+                            className={`flex-1 min-h-[44px] py-2.5 px-3 rounded-xl border text-[10px] font-black uppercase tracking-widest flex items-center justify-center gap-1.5 active:scale-95 transition-all ${
                               activePtnId === ptn.id
                                 ? "bg-[#18181B] text-white dark:bg-[#FAFAFA] dark:text-[#18181B] border-[#18181B] dark:border-[#FAFAFA]"
                                 : "border-[#E4E4E7] dark:border-[#3F3F46] text-[#18181B] dark:text-[#FAFAFA] bg-white dark:bg-[#27272A] hover:bg-[#F4F4F5] dark:hover:bg-[#3F3F46]"
                             }`}
                           >
-                            <MessageSquare className="w-3.5 h-3.5" /> {activePtnId === ptn.id ? "Viewing Channel" : "View Channel"}
+                            <MessageSquare className="w-3.5 h-3.5" /> {activePtnId === ptn.id ? "Viewing" : "Chat"}
                           </button>
                         )}
                         {ptn.status === "REJECTED" && (
-                          <span className="text-[10px] font-bold text-[#71717A] dark:text-[#A1A1AA] uppercase tracking-widest">Closed</span>
+                          <span className="text-[10px] font-bold text-[#71717A] dark:text-[#A1A1AA] uppercase tracking-widest text-center py-2.5 px-3">Closed</span>
                         )}
                       </div>
                     </div>
@@ -557,8 +570,8 @@ export default function CommunicationsPage() {
 
                 {!isLoading && filteredPartnerships.length === 0 && (
                   <div className="p-12 text-center opacity-50">
-                    <Building2 className="w-10 h-10 mx-auto mb-3 text-midnight dark:text-white" />
-                    <p className="text-sm font-black text-midnight dark:text-white">No Pipelines Found</p>
+                    <Building2 className="w-10 h-10 mx-auto mb-3 text-[#18181B] dark:text-white" />
+                    <p className="text-sm font-black text-[#18181B] dark:text-white">No Pipelines Found</p>
                   </div>
                 )}
 
@@ -627,10 +640,11 @@ export default function CommunicationsPage() {
                       <div className="flex items-center gap-3 sm:gap-4 min-w-0">
                         <button 
                           onClick={() => setMobileShowChat(false)} 
-                          className="sm:hidden p-2 rounded-xl bg-[#F4F4F5] dark:bg-[#27272A] hover:bg-[#E4E4E7] dark:hover:bg-[#3F3F46] text-[#18181B] dark:text-[#FAFAFA] transition-colors shrink-0"
+                          className="sm:hidden min-h-[44px] min-w-[44px] px-3 py-2 rounded-xl bg-[#F4F4F5] dark:bg-[#27272A] hover:bg-[#E4E4E7] dark:hover:bg-[#3F3F46] text-[#18181B] dark:text-[#FAFAFA] transition-colors shrink-0 flex items-center justify-center gap-1"
                           aria-label="Back to rooms"
                         >
                           <ChevronLeft className="w-4 h-4" />
+                          <span className="text-[10px] font-mono uppercase tracking-wider font-bold">Rooms</span>
                         </button>
                         <div className="w-10 h-10 rounded-full bg-[#F4F4F5] dark:bg-[#27272A] flex items-center justify-center border border-[#E4E4E7] dark:border-[#3F3F46] shrink-0">
                           <MessageSquare className="w-4 h-4 text-[#18181B] dark:text-[#FAFAFA]" />
@@ -727,8 +741,8 @@ export default function CommunicationsPage() {
                     <h3 className="text-base font-black text-[#18181B] dark:text-[#FAFAFA]">{ptn?.organisation}</h3>
                     <p className="text-[10px] font-bold text-[#71717A] dark:text-[#A1A1AA] mt-0.5">{ptn?.contactPerson} · {ptn?.email}</p>
                   </div>
-                  <button onClick={() => setActivePtnId(null)} className="w-9 h-9 rounded-full bg-[#F4F4F5] dark:bg-[#27272A] flex items-center justify-center hover:bg-[#E4E4E7] dark:hover:bg-[#3F3F46] transition-colors text-[#18181B] dark:text-[#FAFAFA]">
-                    <X className="w-4 h-4" />
+                  <button onClick={() => setActivePtnId(null)} className="min-h-[44px] min-w-[44px] rounded-full bg-[#F4F4F5] dark:bg-[#27272A] flex items-center justify-center hover:bg-[#E4E4E7] dark:hover:bg-[#3F3F46] transition-colors text-[#18181B] dark:text-[#FAFAFA]" aria-label="Close panel">
+                    <X className="w-5 h-5" />
                   </button>
                 </div>
                 <div className="p-4 border-b border-[#E4E4E7] dark:border-[#27272A] flex items-center justify-between gap-3 shrink-0">
@@ -737,11 +751,11 @@ export default function CommunicationsPage() {
                     ptn?.status === "UNDER_REVIEW" ? "bg-[#F4F4F5] dark:bg-[#27272A] text-[#71717A] dark:text-[#A1A1AA] border border-[#E4E4E7] dark:border-[#3F3F46]" :
                     "bg-[#F4F4F5] dark:bg-[#27272A] text-[#71717A] dark:text-[#A1A1AA] border border-[#E4E4E7] dark:border-[#3F3F46]"
                   }`}>{formatEnum(ptn?.status || "")}</span>
-                  <div className="flex gap-2">
+                  <div className="flex items-center gap-2">
                     {ptn?.status === "UNDER_REVIEW" && (
                       <>
-                        <button onClick={() => handleStatusUpdate(ptn.id, "ACCEPTED")} className="px-3 py-1.5 rounded-lg border border-[#18181B] dark:border-[#FAFAFA] bg-[#18181B] dark:bg-[#FAFAFA] text-white dark:text-[#18181B] text-[9px] font-black uppercase tracking-widest hover:opacity-90 transition-all">Approve</button>
-                        <button onClick={() => handleStatusUpdate(ptn.id, "REJECTED")} className="px-3 py-1.5 rounded-lg border border-[#E4E4E7] dark:border-[#3F3F46] bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] text-[9px] font-black uppercase tracking-widest hover:bg-[#E4E4E7] dark:hover:bg-[#3F3F46] transition-all">Reject</button>
+                        <button onClick={() => handleStatusUpdate(ptn.id, "ACCEPTED")} className="min-h-[44px] px-4 py-2 rounded-xl border border-[#18181B] dark:border-[#FAFAFA] bg-[#18181B] dark:bg-[#FAFAFA] text-white dark:text-[#18181B] text-[10px] font-black uppercase tracking-widest hover:opacity-90 active:scale-95 transition-all shadow-sm">Approve</button>
+                        <button onClick={() => handleStatusUpdate(ptn.id, "REJECTED")} className="min-h-[44px] px-4 py-2 rounded-xl border border-[#E4E4E7] dark:border-[#3F3F46] bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] text-[10px] font-black uppercase tracking-widest hover:bg-[#E4E4E7] dark:hover:bg-[#3F3F46] active:scale-95 transition-all">Reject</button>
                       </>
                     )}
                   </div>

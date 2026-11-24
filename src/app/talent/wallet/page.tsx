@@ -221,11 +221,11 @@ export default function TalentWallet() {
       {/* =========================================
           FINANCIAL METRICS
           ========================================= */}
-      <motion.div variants={item} className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+      <motion.div variants={item} className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
         {/* Available Balance */}
-        <div className="bg-white/90 dark:bg-[#18181B]/95 backdrop-blur-xl p-6 rounded-[2rem] border border-[#E4E4E7] dark:border-[#27272A] shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-none relative overflow-hidden group hover:-translate-y-1 transition-transform cursor-default">
+        <div className="bg-white/90 dark:bg-[#18181B]/95 backdrop-blur-xl p-5 sm:p-6 rounded-[2rem] border border-[#E4E4E7] dark:border-[#27272A] shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-none relative overflow-hidden group hover:-translate-y-1 transition-transform cursor-default">
           <div className="absolute -right-10 -top-10 w-32 h-32 rounded-full blur-3xl opacity-0 group-hover:opacity-10 transition-opacity duration-500 bg-[#18181B] dark:bg-white" />
-          <div className="flex justify-between items-start mb-4 relative z-10">
+          <div className="flex justify-between items-start mb-3 sm:mb-4 relative z-10">
             <div className="w-10 h-10 bg-[#F4F4F5] dark:bg-[#27272A] rounded-2xl flex items-center justify-center text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7] dark:border-[#3F3F46] shadow-sm">
               <Banknote className="w-4 h-4 text-current" />
             </div>
@@ -233,39 +233,39 @@ export default function TalentWallet() {
           </div>
           <div className="relative z-10">
             <p className="text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA]">Ready for Pickup</p>
-            <h3 className="text-4xl font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tighter mt-1">
+            <h3 className="text-2xl sm:text-3xl lg:text-4xl font-heading font-black tabular-nums text-[#18181B] dark:text-[#FAFAFA] tracking-tighter mt-1">
               ₱{totalAvailable.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
             </h3>
           </div>
         </div>
 
         {/* Pending Clearance */}
-        <div className="bg-white/90 dark:bg-[#18181B]/95 backdrop-blur-xl p-6 rounded-[2rem] border border-[#E4E4E7] dark:border-[#27272A] shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-none relative overflow-hidden group hover:-translate-y-1 transition-transform cursor-default">
+        <div className="bg-white/90 dark:bg-[#18181B]/95 backdrop-blur-xl p-5 sm:p-6 rounded-[2rem] border border-[#E4E4E7] dark:border-[#27272A] shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-none relative overflow-hidden group hover:-translate-y-1 transition-transform cursor-default">
           <div className="absolute -right-10 -top-10 w-32 h-32 rounded-full blur-3xl opacity-0 group-hover:opacity-10 transition-opacity duration-500 bg-[#F4F4F5] dark:bg-[#27272A]" />
-          <div className="flex justify-between items-start mb-4 relative z-10">
+          <div className="flex justify-between items-start mb-3 sm:mb-4 relative z-10">
             <div className="w-10 h-10 bg-[#F4F4F5] dark:bg-[#27272A] rounded-2xl flex items-center justify-center text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7] dark:border-[#3F3F46] shadow-sm">
               <Clock className="w-4 h-4 text-current" />
             </div>
           </div>
           <div className="relative z-10">
             <p className="text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA]">Pending Admin Clearance</p>
-            <h3 className="text-4xl font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tighter mt-1">
+            <h3 className="text-2xl sm:text-3xl lg:text-4xl font-heading font-black tabular-nums text-[#18181B] dark:text-[#FAFAFA] tracking-tighter mt-1">
               ₱{totalPending.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
             </h3>
           </div>
         </div>
 
         {/* Total Claimed */}
-        <div className="bg-white/90 dark:bg-[#18181B]/95 backdrop-blur-xl p-6 rounded-[2rem] border border-[#E4E4E7] dark:border-[#27272A] shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-none relative overflow-hidden group hover:-translate-y-1 transition-transform cursor-default">
+        <div className="bg-white/90 dark:bg-[#18181B]/95 backdrop-blur-xl p-5 sm:p-6 rounded-[2rem] border border-[#E4E4E7] dark:border-[#27272A] shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-none relative overflow-hidden group hover:-translate-y-1 transition-transform cursor-default">
           <div className="absolute -right-10 -top-10 w-32 h-32 rounded-full blur-3xl opacity-0 group-hover:opacity-10 transition-opacity duration-500 bg-[#F4F4F5] dark:bg-[#27272A]" />
-          <div className="flex justify-between items-start mb-4 relative z-10">
+          <div className="flex justify-between items-start mb-3 sm:mb-4 relative z-10">
             <div className="w-10 h-10 bg-[#F4F4F5] dark:bg-[#27272A] rounded-2xl flex items-center justify-center text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7] dark:border-[#3F3F46] shadow-sm">
               <ShieldCheck className="w-4 h-4 text-current" />
             </div>
           </div>
           <div className="relative z-10">
             <p className="text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA]">Total Lifetime Earnings</p>
-            <h3 className="text-4xl font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tighter mt-1">
+            <h3 className="text-2xl sm:text-3xl lg:text-4xl font-heading font-black tabular-nums text-[#18181B] dark:text-[#FAFAFA] tracking-tighter mt-1">
               ₱{totalClaimed.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
             </h3>
           </div>
@@ -273,7 +273,7 @@ export default function TalentWallet() {
       </motion.div>
 
       {/* =========================================
-          FINANCIAL LEDGER TABLE
+          FINANCIAL LEDGER TABLE & MOBILE CARDS
           ========================================= */}
       <motion.div variants={item} className="bg-white/90 dark:bg-[#18181B]/95 backdrop-blur-xl rounded-[2.5rem] border border-[#E4E4E7] dark:border-[#27272A] shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-none overflow-hidden">
         <div className="p-6 md:p-8 border-b border-[#E4E4E7] dark:border-[#27272A] bg-[#FAFAFA] dark:bg-[#18181B]">
@@ -281,48 +281,90 @@ export default function TalentWallet() {
         </div>
         
         <div className="overflow-x-auto custom-scrollbar">
-          <table className="w-full text-left border-collapse min-w-[700px]">
-            <thead className="bg-[#F4F4F5] dark:bg-[#27272A]">
-              <tr className="border-b border-[#E4E4E7] dark:border-[#27272A]">
-                <th className="px-8 py-5 text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] whitespace-nowrap">Date Authorized</th>
-                <th className="px-6 py-5 text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] whitespace-nowrap">Event Record</th>
-                <th className="px-6 py-5 text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] whitespace-nowrap">Net Payable</th>
-                <th className="px-6 py-5 text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] whitespace-nowrap">Status</th>
-                <th className="px-8 py-5 text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] text-right whitespace-nowrap">Action</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-[#E4E4E7] dark:divide-[#27272A]">
-              {paginatedLedgers.map((log) => (
-                <tr key={log.id} className="hover:bg-[#F4F4F5] dark:hover:bg-[#27272A]/50 transition-colors group">
-                  <td className="px-8 py-5 text-[10px] font-bold text-[#71717A] dark:text-[#A1A1AA]">{new Date(log.createdAt).toLocaleDateString()}</td>
-                  <td className="px-6 py-5">
-                    <p className="text-sm font-black text-[#18181B] dark:text-[#FAFAFA] truncate max-w-[200px]">{log.event?.name}</p>
-                    <p className="text-[9px] font-bold text-[#71717A] dark:text-[#A1A1AA] uppercase tracking-widest mt-0.5">{log.talentShare}% Stake</p>
-                  </td>
-                  <td className="px-6 py-5 text-sm font-black text-[#18181B] dark:text-[#FAFAFA] whitespace-nowrap">
-                    ₱{log.talentPayout.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
-                  </td>
-                  <td className="px-6 py-5">
-                    <StatusBadge status={log.status} />
-                  </td>
-                  <td className="px-8 py-5 text-right">
-                    {log.status === "READY_TO_CLAIM" ? (
-                      <button 
-                        onClick={() => openClaimModal(log.id)}
-                        className="bg-[#18181B] text-[#FFFFFF] dark:bg-[#FAFAFA] dark:text-[#18181B] hover:bg-[#27272A] dark:hover:bg-[#E4E4E7] px-4 py-2 rounded-lg text-[9px] font-black uppercase tracking-widest transition-all shadow-sm cursor-pointer"
-                      >
-                        Pick Up
-                      </button>
-                    ) : log.status === "CLAIMED" ? (
-                      <span className="text-[10px] font-bold text-[#71717A]/60 dark:text-[#A1A1AA]/60 italic">Received</span>
-                    ) : (
-                      <span className="text-[10px] font-bold text-[#71717A]/60 dark:text-[#A1A1AA]/60 italic">Awaiting Admin</span>
-                    )}
-                  </td>
+          {/* Desktop Table View (>= md) */}
+          <div className="hidden md:block">
+            <table className="w-full text-left border-collapse min-w-[700px]">
+              <thead className="bg-[#F4F4F5] dark:bg-[#27272A]">
+                <tr className="border-b border-[#E4E4E7] dark:border-[#27272A]">
+                  <th className="px-8 py-5 text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] whitespace-nowrap">Date Authorized</th>
+                  <th className="px-6 py-5 text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] whitespace-nowrap">Event Record</th>
+                  <th className="px-6 py-5 text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] whitespace-nowrap">Net Payable</th>
+                  <th className="px-6 py-5 text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] whitespace-nowrap">Status</th>
+                  <th className="px-8 py-5 text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] text-right whitespace-nowrap">Action</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody className="divide-y divide-[#E4E4E7] dark:divide-[#27272A]">
+                {paginatedLedgers.map((log) => (
+                  <tr key={log.id} className="hover:bg-[#F4F4F5] dark:hover:bg-[#27272A]/50 transition-colors group">
+                    <td className="px-8 py-5 text-[10px] font-bold text-[#71717A] dark:text-[#A1A1AA]">{new Date(log.createdAt).toLocaleDateString()}</td>
+                    <td className="px-6 py-5">
+                      <p className="text-sm font-black text-[#18181B] dark:text-[#FAFAFA] truncate max-w-[200px]">{log.event?.name}</p>
+                      <p className="text-[9px] font-bold text-[#71717A] dark:text-[#A1A1AA] uppercase tracking-widest mt-0.5">{log.talentShare}% Stake</p>
+                    </td>
+                    <td className="px-6 py-5 text-sm font-black tabular-nums text-[#18181B] dark:text-[#FAFAFA] whitespace-nowrap">
+                      ₱{log.talentPayout.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                    </td>
+                    <td className="px-6 py-5">
+                      <StatusBadge status={log.status} />
+                    </td>
+                    <td className="px-8 py-5 text-right">
+                      {log.status === "READY_TO_CLAIM" ? (
+                        <button 
+                          onClick={() => openClaimModal(log.id)}
+                          className="bg-[#18181B] text-[#FFFFFF] dark:bg-[#FAFAFA] dark:text-[#18181B] hover:bg-[#27272A] dark:hover:bg-[#E4E4E7] px-4 py-2 min-h-[44px] rounded-xl text-[9px] font-black uppercase tracking-widest transition-all shadow-sm cursor-pointer"
+                        >
+                          Pick Up
+                        </button>
+                      ) : log.status === "CLAIMED" ? (
+                        <span className="text-[10px] font-bold text-[#71717A]/60 dark:text-[#A1A1AA]/60 italic">Received</span>
+                      ) : (
+                        <span className="text-[10px] font-bold text-[#71717A]/60 dark:text-[#A1A1AA]/60 italic">Awaiting Admin</span>
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          {/* Mobile Card Stack (< md) */}
+          <div className="md:hidden divide-y divide-[#E4E4E7] dark:divide-[#27272A] p-4 space-y-3">
+            {paginatedLedgers.map((log) => (
+              <div key={log.id} className="pt-3 first:pt-0 pb-1">
+                <div className="flex items-start justify-between gap-2 mb-2">
+                  <div className="min-w-0">
+                    <p className="text-sm font-black text-[#18181B] dark:text-[#FAFAFA] truncate">{log.event?.name}</p>
+                    <p className="text-[10px] font-bold text-[#71717A] dark:text-[#A1A1AA] mt-0.5">
+                      {new Date(log.createdAt).toLocaleDateString()} • {log.talentShare}% Stake
+                    </p>
+                  </div>
+                  <StatusBadge status={log.status} />
+                </div>
+
+                <div className="flex items-center justify-between gap-3 mt-3">
+                  <div>
+                    <span className="text-[9px] font-mono uppercase tracking-wider text-[#71717A] dark:text-[#A1A1AA] block">Net Payable</span>
+                    <span className="text-base font-black tabular-nums text-[#18181B] dark:text-[#FAFAFA]">
+                      ₱{log.talentPayout.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                    </span>
+                  </div>
+
+                  {log.status === "READY_TO_CLAIM" ? (
+                    <button 
+                      onClick={() => openClaimModal(log.id)}
+                      className="bg-[#18181B] text-[#FFFFFF] dark:bg-[#FAFAFA] dark:text-[#18181B] hover:bg-[#27272A] dark:hover:bg-[#E4E4E7] px-4 py-2.5 min-h-[44px] rounded-xl text-[10px] font-black uppercase tracking-widest transition-all shadow-sm cursor-pointer"
+                    >
+                      Pick Up
+                    </button>
+                  ) : log.status === "CLAIMED" ? (
+                    <span className="text-[10px] font-bold text-[#71717A]/60 dark:text-[#A1A1AA]/60 italic px-2 py-1">Received</span>
+                  ) : (
+                    <span className="text-[10px] font-bold text-[#71717A]/60 dark:text-[#A1A1AA]/60 italic px-2 py-1">Awaiting Admin</span>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
 
           {/* EMPTY STATE */}
           {!isLoading && filteredLedgers.length === 0 && (
@@ -361,19 +403,23 @@ export default function TalentWallet() {
               transition={{ type: "spring", damping: 25, stiffness: 300 }}
               className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[calc(100vw-2rem)] sm:max-w-md bg-white dark:bg-[#18181B] rounded-[2.5rem] shadow-[0_20px_60px_-15px_rgba(0,0,0,0.3)] z-50 flex flex-col overflow-hidden border border-[#E4E4E7] dark:border-[#27272A]"
             >
-              <div className="p-8 bg-[#FAFAFA] dark:bg-[#18181B] border-b border-[#E4E4E7] dark:border-[#27272A] flex justify-between items-start shrink-0">
+              <div className="p-6 sm:p-8 bg-[#FAFAFA] dark:bg-[#18181B] border-b border-[#E4E4E7] dark:border-[#27272A] flex justify-between items-start shrink-0">
                 <div>
                   <span className="bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7] dark:border-[#3F3F46] px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest mb-3 inline-flex items-center gap-1.5 shadow-sm">
                     <MapPin className="w-3 h-3 text-current" /> Venue Pickup
                   </span>
                   <h2 className="text-2xl font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tight">Funds Ready</h2>
                 </div>
-                <button onClick={() => setIsClaimModalOpen(false)} className="w-8 h-8 rounded-full bg-[#F4F4F5] dark:bg-[#27272A] flex items-center justify-center hover:bg-[#E4E4E7] dark:hover:bg-[#3F3F46] transition-colors cursor-pointer">
-                  <X className="w-4 h-4 text-[#18181B] dark:text-[#FAFAFA]" />
+                <button
+                  onClick={() => setIsClaimModalOpen(false)}
+                  className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-full bg-[#F4F4F5] dark:bg-[#27272A] flex items-center justify-center hover:bg-[#E4E4E7] dark:hover:bg-[#3F3F46] transition-colors cursor-pointer"
+                  aria-label="Close funds ready modal"
+                >
+                  <X className="w-5 h-5 text-[#18181B] dark:text-[#FAFAFA]" />
                 </button>
               </div>
 
-              <div className="p-8 space-y-4">
+              <div data-lenis-prevent className="p-6 sm:p-8 space-y-4">
                 <div className="flex items-start gap-3 bg-[#F4F4F5] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] p-4 rounded-xl">
                   <AlertTriangle className="w-5 h-5 text-[#18181B] dark:text-[#FAFAFA] shrink-0" />
                   <p className="text-xs font-bold text-[#18181B] dark:text-[#FAFAFA] leading-relaxed">

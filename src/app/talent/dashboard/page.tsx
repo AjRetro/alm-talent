@@ -50,12 +50,49 @@ const COLOR_STYLES: Record<string, { orb: string; iconBg: string; pill: string }
   }
 };
 
+interface TaskItem {
+  id: string | number;
+  category: string;
+  title: string;
+  desc: string;
+  urgent?: boolean;
+  href: string;
+}
+
+interface ActivityItem {
+  id: string | number;
+  type: string;
+  text: string;
+  status?: string;
+  timestamp: string | Date;
+}
+
+interface DashboardPayload {
+  tasks?: TaskItem[];
+  activities?: ActivityItem[];
+  nextEvent?: {
+    name: string;
+    daysUntil: number;
+    location: string;
+  } | null;
+  wallet?: {
+    readyToClaim: number;
+    pendingClearance: number;
+  };
+  reputation?: {
+    rating: number;
+    reviewsCount: number;
+    baseRate: number;
+    category: string;
+  };
+}
+
 export default function TalentDashboard() {
   const { data: session } = useSession();
-  const userId = (session?.user as any)?.id;
+  const userId = session?.user?.id;
 
   const [isLoading, setIsLoading] = useState(true);
-  const [dashboardData, setDashboardData] = useState<any>(null);
+  const [dashboardData, setDashboardData] = useState<DashboardPayload | null>(null);
   const [fetchError, setFetchError] = useState(false);
 
   const loadDashboard = async () => {
@@ -65,7 +102,7 @@ export default function TalentDashboard() {
     try {
       const res = await getTalentDashboardData(userId);
       if (res.success && res.data) {
-        setDashboardData(res.data);
+        setDashboardData(res.data as DashboardPayload);
       } else {
         setFetchError(true);
         toast.error("Failed to load talent metrics.");
@@ -83,8 +120,8 @@ export default function TalentDashboard() {
     loadDashboard();
   }, [userId]);
 
-  const tasks = dashboardData?.tasks || [];
-  const activities = dashboardData?.activities || [];
+  const tasks: TaskItem[] = dashboardData?.tasks || [];
+  const activities: ActivityItem[] = dashboardData?.activities || [];
   const nextEvent = dashboardData?.nextEvent;
   const wallet = dashboardData?.wallet || { readyToClaim: 0, pendingClearance: 0 };
   const reputation = dashboardData?.reputation || { rating: 5.0, reviewsCount: 0, baseRate: 0, category: "Talent" };
@@ -120,8 +157,8 @@ export default function TalentDashboard() {
       id: 3,
       label: "To-Do List",
       value: `${tasks.length} ${tasks.length === 1 ? "Item" : "Items"}`,
-      subtext: tasks.filter((t: any) => t.urgent).length > 0
-        ? `${tasks.filter((t: any) => t.urgent).length} Urgent action required`
+      subtext: tasks.filter((t) => t.urgent).length > 0
+        ? `${tasks.filter((t) => t.urgent).length} Urgent action required`
         : "All caught up",
       icon: BellRing,
       color: "rose",
@@ -141,7 +178,7 @@ export default function TalentDashboard() {
   ];
 
   return (
-    <motion.div variants={container} initial="hidden" animate="show" className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 relative pb-10">
+    <motion.div variants={container} initial="hidden" animate="show" className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 relative pb-10">
       
       {isLoading && (
         <div className="absolute inset-0 z-50 flex items-center justify-center bg-white/80 dark:bg-[#09090B]/80 backdrop-blur-sm rounded-[2.5rem] min-h-[500px]">
@@ -160,7 +197,7 @@ export default function TalentDashboard() {
           </div>
           <button
             onClick={() => loadDashboard()}
-            className="w-full sm:w-auto px-4 py-2 rounded-xl bg-[#18181B] dark:bg-[#FAFAFA] text-white dark:text-[#18181B] font-black uppercase text-[10px] tracking-wider hover:bg-[#27272A] dark:hover:bg-white transition-all cursor-pointer"
+            className="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-[#18181B] dark:bg-[#FAFAFA] text-white dark:text-[#18181B] font-black uppercase text-[10px] tracking-wider hover:bg-[#27272A] dark:hover:bg-white transition-all cursor-pointer min-h-[44px]"
           >
             Retry Connection
           </button>
@@ -174,23 +211,23 @@ export default function TalentDashboard() {
         const style = COLOR_STYLES[stat.color];
         return (
           <Link key={stat.id} href={stat.href} className="block">
-            <motion.div variants={item} className="h-full bg-white dark:bg-[#18181B] p-6 rounded-[2rem] border border-[#E4E4E7] dark:border-[#27272A] shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex flex-col justify-between group hover:-translate-y-1 hover:border-[#A1A1AA] dark:hover:border-[#3F3F46] transition-all cursor-pointer relative overflow-hidden">
+            <motion.div variants={item} className="h-full bg-white dark:bg-[#18181B] p-4 sm:p-6 rounded-2xl sm:rounded-[2rem] border border-[#E4E4E7] dark:border-[#27272A] shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex flex-col justify-between group hover:-translate-y-1 hover:border-[#A1A1AA] dark:hover:border-[#3F3F46] transition-all cursor-pointer relative overflow-hidden">
               
               {/* Soft Glowing Hover Orb */}
               <div className={`absolute -right-10 -top-10 w-32 h-32 rounded-full blur-3xl opacity-0 group-hover:opacity-15 transition-opacity duration-500 ${style.orb}`} />
 
-              <div className="flex justify-between items-start mb-6 relative z-10">
-                <div className={`w-12 h-12 rounded-[1.2rem] flex items-center justify-center border group-hover:scale-110 transition-transform shadow-sm ${style.iconBg}`}>
-                  <stat.icon className="w-5 h-5" />
+              <div className="flex justify-between items-start mb-3 sm:mb-6 relative z-10 gap-2">
+                <div className={`w-9 h-9 sm:w-12 sm:h-12 rounded-xl sm:rounded-[1.2rem] flex items-center justify-center border group-hover:scale-105 transition-transform shadow-sm shrink-0 ${style.iconBg}`}>
+                  <stat.icon className="w-4 h-4 sm:w-5 sm:h-5 text-current" />
                 </div>
-                <span className={`flex items-center gap-1.5 text-[9px] font-black uppercase tracking-widest px-3 py-1.5 rounded-full border shadow-sm ${style.pill}`}>
+                <span className={`flex items-center gap-1 sm:gap-1.5 text-[8px] sm:text-[9px] font-black uppercase tracking-widest px-2 sm:px-3 py-1 sm:py-1.5 rounded-full border shadow-sm truncate max-w-[100px] sm:max-w-none ${style.pill}`}>
                   {stat.label}
                 </span>
               </div>
               
               <div className="relative z-10">
-                <h3 className="text-3xl font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tighter mt-1 truncate">{stat.value}</h3>
-                <p className="text-[10px] font-bold text-[#71717A] dark:text-[#A1A1AA] uppercase tracking-widest mt-1.5 truncate">{stat.subtext}</p>
+                <h3 className="text-xl sm:text-3xl font-heading font-black tabular-nums text-[#18181B] dark:text-[#FAFAFA] tracking-tight mt-1 truncate">{stat.value}</h3>
+                <p className="text-[9px] sm:text-[10px] font-bold text-[#71717A] dark:text-[#A1A1AA] uppercase tracking-widest mt-1 sm:mt-1.5 truncate">{stat.subtext}</p>
               </div>
             </motion.div>
           </Link>
@@ -200,7 +237,7 @@ export default function TalentDashboard() {
       {/* =========================================
           ROW 2: NEEDS YOUR ATTENTION (VIP TO-DO LIST)
           ========================================= */}
-      <motion.div variants={item} className="md:col-span-2 xl:col-span-2 bg-[#18181B] dark:bg-[#18181B] text-white p-5 sm:p-8 rounded-2xl sm:rounded-[2.5rem] shadow-[0_20px_40px_rgba(0,0,0,0.2)] relative overflow-hidden flex flex-col border border-[#27272A] group min-h-[420px]">
+      <motion.div variants={item} className="col-span-2 lg:col-span-2 xl:col-span-2 bg-[#18181B] dark:bg-[#18181B] text-white p-5 sm:p-8 rounded-2xl sm:rounded-[2.5rem] shadow-[0_20px_40px_rgba(0,0,0,0.2)] relative overflow-hidden flex flex-col border border-[#27272A] group min-h-[420px]">
         
         {/* VIP Soft Gradients */}
         <div className="absolute inset-0 z-0 opacity-20 group-hover:opacity-30 transition-opacity duration-700 pointer-events-none">
@@ -210,17 +247,17 @@ export default function TalentDashboard() {
         
         <div className="relative z-10 flex flex-col h-full">
           <div className="flex items-center justify-between mb-2 shrink-0">
-            <h2 className="text-2xl font-black tracking-tight leading-none text-white">Needs Your Attention</h2>
-            {tasks.filter((t: any) => t.urgent).length > 0 && (
-              <span className="text-[11px] font-medium uppercase tracking-[0.16em] text-white/70 tabular-nums">
-                {tasks.filter((t: any) => t.urgent).length} Urgent
+            <h2 className="text-xl sm:text-2xl font-black tracking-tight leading-none text-white">Needs Your Attention</h2>
+            {tasks.filter((t) => t.urgent).length > 0 && (
+              <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.16em] text-white/70 tabular-nums">
+                {tasks.filter((t) => t.urgent).length} Urgent
               </span>
             )}
           </div>
           
-          <div className="space-y-3 flex-1 overflow-y-auto custom-scrollbar pr-2 mt-4">
+          <div className="space-y-3 flex-1 overflow-y-auto custom-scrollbar pr-1 sm:pr-2 mt-4">
             {tasks.length > 0 ? (
-              tasks.map((task: any) => (
+              tasks.map((task) => (
                 <ActionRow 
                   key={task.id} 
                   category={task.category} 
@@ -242,7 +279,7 @@ export default function TalentDashboard() {
           {tasks.length > 0 && (
             <Link 
               href={tasks[0].href}
-              className="relative z-10 mt-6 shrink-0 w-full bg-[#FAFAFA] text-[#18181B] py-4 rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-white hover:scale-[1.01] active:scale-[0.99] transition-all flex items-center justify-center gap-2 shadow-xl border border-transparent"
+              className="relative z-10 mt-6 shrink-0 w-full min-h-[44px] bg-[#FAFAFA] text-[#18181B] py-3.5 sm:py-4 rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-white hover:scale-[1.01] active:scale-[0.99] transition-all flex items-center justify-center gap-2 shadow-xl border border-transparent"
             >
               Resolve Next Task <ArrowRight className="w-4 h-4 text-[#18181B]" />
             </Link>
@@ -253,11 +290,11 @@ export default function TalentDashboard() {
       {/* =========================================
           ROW 2: RECENT UPDATES
           ========================================= */}
-      <motion.div variants={item} className="md:col-span-2 xl:col-span-2 bg-white dark:bg-[#18181B] p-5 sm:p-8 rounded-2xl sm:rounded-[2.5rem] border border-[#E4E4E7] dark:border-[#27272A] shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex flex-col min-h-[420px]">
-        <div className="flex items-center justify-between mb-8 shrink-0">
+      <motion.div variants={item} className="col-span-2 lg:col-span-2 xl:col-span-2 bg-white dark:bg-[#18181B] p-5 sm:p-8 rounded-2xl sm:rounded-[2.5rem] border border-[#E4E4E7] dark:border-[#27272A] shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex flex-col min-h-[420px]">
+        <div className="flex items-center justify-between mb-6 sm:mb-8 shrink-0">
           <div className="flex items-center gap-2">
             <BellRing className="w-5 h-5 text-[#18181B] dark:text-[#FAFAFA]" />
-            <h2 className="text-xl font-black tracking-tight text-[#18181B] dark:text-[#FAFAFA]">Recent Updates</h2>
+            <h2 className="text-lg sm:text-xl font-black tracking-tight text-[#18181B] dark:text-[#FAFAFA]">Recent Updates</h2>
           </div>
           <Link 
             href="/talent/wallet" 
@@ -267,10 +304,10 @@ export default function TalentDashboard() {
           </Link>
         </div>
 
-        <div className="flex-1 overflow-y-auto pr-3 space-y-6 custom-scrollbar">
+        <div className="flex-1 overflow-y-auto pr-1 sm:pr-3 space-y-5 sm:space-y-6 custom-scrollbar">
           {activities.length > 0 ? (
-            activities.map((activity: any, i: number) => (
-              <div key={activity.id} className="flex gap-4 relative group">
+            activities.map((activity, i: number) => (
+              <div key={activity.id} className="flex gap-3 sm:gap-4 relative group">
                 {/* Timeline Connector */}
                 {i !== activities.length - 1 && (
                   <div className="absolute left-[19px] top-10 bottom-[-24px] w-0.5 bg-[#E4E4E7] dark:bg-[#27272A] group-hover:bg-[#A1A1AA] dark:group-hover:bg-[#3F3F46] transition-colors"></div>
@@ -289,9 +326,9 @@ export default function TalentDashboard() {
                 </div>
                 
                 {/* Timeline Content */}
-                <div className="pt-1.5 flex-1">
-                  <p className="text-sm font-bold text-[#18181B] dark:text-[#FAFAFA] leading-tight">{activity.text}</p>
-                  <p className="text-[9px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] mt-1.5">
+                <div className="pt-1.5 flex-1 min-w-0">
+                  <p className="text-xs sm:text-sm font-bold text-[#18181B] dark:text-[#FAFAFA] leading-tight truncate sm:whitespace-normal">{activity.text}</p>
+                  <p className="text-[9px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] mt-1 sm:mt-1.5">
                     {formatRelativeTime(activity.timestamp)}
                   </p>
                 </div>
@@ -342,18 +379,18 @@ function ActionRow({
   return (
     <Link 
       href={href} 
-      className="flex items-center justify-between p-4 bg-white/5 rounded-2xl border border-white/10 hover:bg-white/10 hover:border-white/20 transition-all cursor-pointer group"
+      className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 p-3.5 sm:p-4 bg-white/5 rounded-2xl border border-white/10 hover:bg-white/10 hover:border-white/20 transition-all cursor-pointer group"
     >
-      <div className="flex items-center gap-4 min-w-0">
+      <div className="flex items-center gap-3 min-w-0">
         <div className={`w-2 h-2 rounded-full shrink-0 ${urgent ? "bg-white" : "bg-white/40"}`}></div>
         
         <div className="min-w-0">
           <h4 className="text-sm font-black text-white group-hover:text-white transition-colors truncate">{title}</h4>
-          <p className="text-[10px] font-medium text-white/60 mt-0.5 max-w-[220px] sm:max-w-md truncate">{desc}</p>
+          <p className="text-[10px] font-medium text-white/60 mt-0.5 max-w-full sm:max-w-md truncate">{desc}</p>
         </div>
       </div>
       
-      <span className={`text-[8px] font-black uppercase tracking-widest px-2.5 py-1.5 rounded-md border shrink-0 ml-3 flex items-center gap-1.5 ${badgeColors}`}>
+      <span className={`text-[8px] font-black uppercase tracking-widest px-2.5 py-1.5 rounded-md border shrink-0 sm:ml-3 self-start sm:self-auto flex items-center gap-1.5 ${badgeColors}`}>
         {getIcon()} {category}
       </span>
     </Link>

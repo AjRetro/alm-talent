@@ -532,7 +532,7 @@ export default function MasterCalendarPage() {
                 {evt.involved.length > 0 && (
                   <div className="flex flex-wrap gap-1.5 pt-2 border-t border-black/5 dark:border-white/5">
                     {evt.involved.map((inv, idx) => (
-                      <span key={idx} className="inline-flex items-center gap-1 text-[9px] font-bold px-2 py-0.5 rounded-full bg-black/5 dark:bg-white/5 text-midnight dark:text-white">
+                      <span key={idx} className="inline-flex items-center gap-1 text-[9px] font-bold px-2 py-0.5 rounded-full bg-black/5 dark:bg-white/5 text-[#18181B] dark:text-white">
                         {inv.type === "role" ? <AtSign className="w-2.5 h-2.5 opacity-60" /> : null}
                         {inv.name}
                       </span>
@@ -561,10 +561,10 @@ export default function MasterCalendarPage() {
         ) : (
           <div className="py-8 px-4 flex flex-col items-center justify-center text-center opacity-60">
             <div className="w-12 h-12 bg-black/5 dark:bg-white/5 rounded-2xl flex items-center justify-center mb-2.5 border border-black/10 dark:border-white/5">
-              <CalendarIcon className="w-5 h-5 text-midnight dark:text-white" />
+              <CalendarIcon className="w-5 h-5 text-[#18181B] dark:text-white" />
             </div>
-            <p className="text-xs font-black text-midnight dark:text-white">No Events on this Date</p>
-            <p className="text-[10px] font-medium text-carbon dark:text-white/60 mt-0.5">Select another date or draft a new logistics schedule.</p>
+            <p className="text-xs font-black text-[#18181B] dark:text-white">No Events on this Date</p>
+            <p className="text-[10px] font-medium text-[#71717A] dark:text-white/60 mt-0.5">Select another date or draft a new logistics schedule.</p>
           </div>
         )}
       </div>
