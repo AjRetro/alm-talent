@@ -36,11 +36,11 @@ export const HeroParallax = ({
   const springConfig = { stiffness: 220, damping: 30, bounce: 0 };
   const smoothScroll = useSpring(scrollYProgress, springConfig);
 
-  // Signature 4-part 3D unfold over [0, 0.22]
+  // Signature 4-part 3D unfold over [0, 0.22], followed by seamless exit dissolution over [0.74, 0.94]
   const rawRotateX = useTransform(smoothScroll, [0, 0.22], [15, 0]);
   const rawRotateZ = useTransform(smoothScroll, [0, 0.22], [20, 0]);
-  const rawTranslateY = useTransform(smoothScroll, [0, 0.22], [-560, 140]);
-  const rawOpacity = useTransform(smoothScroll, [0, 0.22], [0.22, 1]);
+  const rawTranslateY = useTransform(smoothScroll, [0, 0.22, 0.74, 1], [-560, 140, 140, 180]);
+  const rawOpacity = useTransform(smoothScroll, [0, 0.2, 0.74, 0.94], [0.22, 1, 1, 0]);
 
   // Opposing horizontal row glides across full runway [0, 1]
   const rawTranslateX = useTransform(smoothScroll, [0, 1], [0, 650]);
@@ -79,7 +79,7 @@ export const HeroParallax = ({
       {/* DESKTOP 3D UNFOLD VIEW (>= md) */}
       <div
         ref={ref}
-        className="hidden md:flex md:min-h-[210vh] lg:min-h-[235vh] pt-28 pb-32 overflow-x-clip antialiased relative flex-col self-auto [perspective:1000px] [transform-style:preserve-3d]"
+        className="hidden md:flex md:min-h-[210vh] lg:min-h-[235vh] pt-28 pb-48 lg:pb-60 overflow-x-clip antialiased relative flex-col self-auto [perspective:1000px] [transform-style:preserve-3d]"
       >
         <div className="max-w-7xl relative mx-auto px-6 lg:px-12 w-full left-0 top-0 z-20">
           {headerContent}

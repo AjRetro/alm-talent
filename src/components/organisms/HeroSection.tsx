@@ -62,8 +62,6 @@ export default function HeroSection({ initialStats, initialTalents }: HeroSectio
         talents={talents.length > 0 ? talents : []}
         headerContent={<HeroHeaderContent stats={stats} />}
       />
-      {/* Seamless Runway Descent Gradient Fade into FeaturesSection */}
-      <div className="absolute bottom-0 left-0 w-full h-28 sm:h-48 bg-gradient-to-t from-[#FAFAFA] via-[#FAFAFA]/75 to-transparent z-30 pointer-events-none" />
     </div>
   );
 }
