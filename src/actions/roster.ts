@@ -938,6 +938,18 @@ export async function getTalentQuickProfile(talentIdOrName: string): Promise<Tal
       return { success: false, error: "Please provide an artist name to view their profile." };
     }
 
+    const lowerQ = q.toLowerCase();
+    const GENERIC_AGENCY_WORDS = new Set([
+      "talent", "talents", "artist", "artists", "recommend", "recommendation",
+      "book", "booking", "model", "models", "host", "hosts", "singer", "singers",
+      "dancer", "dancers", "event", "events", "emcee", "dj", "glam", "roster"
+    ]);
+
+    // Guard: Prevent generic agency queries from returning a false single-talent modal
+    if (GENERIC_AGENCY_WORDS.has(lowerQ)) {
+      return { success: false, error: "Please specify an artist's full name to view their profile." };
+    }
+
     // 1. Read-Through Redis Cache (< 8ms)
     const cacheKey = REDIS_KEYS.TALENT_QUICK(q);
     const cached = await redisGet<TalentQuickProfileResponse>(cacheKey);
@@ -966,9 +978,9 @@ export async function getTalentQuickProfile(talentIdOrName: string): Promise<Tal
       },
     });
 
-    // 3. Word-level partial name search
+    // 3. Word-level partial name search (excluding generic agency stopwords)
     if (!talent) {
-      const words = q.split(/\s+/).filter((w) => w.length > 2);
+      const words = q.split(/\s+/).filter((w) => w.length > 2 && !GENERIC_AGENCY_WORDS.has(w.toLowerCase()));
       if (words.length > 0) {
         talent = await prisma.talent.findFirst({
           where: {
