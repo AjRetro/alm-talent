@@ -88,7 +88,7 @@ function HeroHeaderContent({ stats }: { stats: LandingStats }) {
   return (
     <div className="space-y-4 sm:space-y-6 max-w-4xl pt-2 sm:pt-4 relative z-20">
       {/* Soft radial readability veil behind headline */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[150%] sm:w-[820px] h-[150%] sm:h-[620px] bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.92)_0%,rgba(255,255,255,0.55)_42%,transparent_72%)] pointer-events-none z-[-1]" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-xl h-full max-h-[380px] bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.65)_0%,rgba(255,255,255,0.2)_45%,transparent_70%)] pointer-events-none z-[-1]" />
 
       {/* Unboxed Editorial Kicker */}
       <motion.div

@@ -21,7 +21,7 @@ import Navbar from "@/components/organisms/Navbar";
 import Footer from "@/components/organisms/Footer";
 
 // --- MOTION DESIGN TOKENS ---
-import { LUXURY_EASE, TACTILE_SPRING, VIEWPORT_ONCE } from "@/lib/motion-config";
+import { LUXURY_EASE, TACTILE_SPRING } from "@/lib/motion-config";
 
 // --- ICONS ---
 import {
@@ -45,9 +45,6 @@ import {
   ArrowRight,
   ArrowUpRight,
   Bot,
-  Handshake,
-  ShieldCheck,
-  Sparkles,
 } from "lucide-react";
 
 export interface BookedDate {
@@ -320,11 +317,52 @@ export default function RosterClient({
     });
   }, [filteredTalents, sortBy]);
 
-  // Reset page to 1 on filter changes
-  useEffect(() => {
+  // User interaction handlers that reset pagination to page 1
+  const handleCategorySelect = useCallback(
+    (category: string) => {
+      setActiveCategory(category);
+      setCurrentPage(1);
+      triggerLenisResize();
+    },
+    [triggerLenisResize]
+  );
+
+  const handleSearchChange = useCallback(
+    (query: string) => {
+      setSearchQuery(query);
+      setCurrentPage(1);
+      triggerLenisResize();
+    },
+    [triggerLenisResize]
+  );
+
+  const handleDateChange = useCallback(
+    (range: DateRange | undefined) => {
+      setDateRange(range);
+      setCurrentPage(1);
+      triggerLenisResize();
+    },
+    [triggerLenisResize]
+  );
+
+  const handleSortChange = useCallback(
+    (sort: (typeof SORT_OPTIONS)[number]["value"]) => {
+      setSortBy(sort);
+      setCurrentPage(1);
+      triggerLenisResize();
+    },
+    [triggerLenisResize]
+  );
+
+  const handleClearAllFilters = useCallback(() => {
+    setActiveCategory("OVERALL");
+    setSearchQuery("");
+    setDateRange(undefined);
+    setDatePickerKey((k) => k + 1);
+    setSortBy("score-desc");
     setCurrentPage(1);
     triggerLenisResize();
-  }, [activeCategory, searchQuery, dateRange, sortBy, triggerLenisResize]);
+  }, [triggerLenisResize]);
 
   // Pagination calculation
   const totalPages = Math.max(1, Math.ceil(sortedTalents.length / ITEMS_PER_PAGE));
@@ -340,14 +378,6 @@ export default function RosterClient({
     setCurrentPage(newPage);
     scrollToRoster();
     triggerLenisResize();
-  };
-
-  const handleClearAllFilters = () => {
-    setActiveCategory("OVERALL");
-    setSearchQuery("");
-    setDateRange(undefined);
-    setDatePickerKey((k) => k + 1);
-    setSortBy("score-desc");
   };
 
   // Top 3 Leaderboard for Bento Column
@@ -387,7 +417,6 @@ export default function RosterClient({
               <div>
                 {/* Unboxed Editorial Kicker */}
                 <div className="flex items-center gap-3 mb-3">
-                  <span className="h-px w-8 bg-[#18181B]" aria-hidden="true" />
                   <span className="text-[10px] sm:text-[11px] font-heading font-bold uppercase tracking-[0.26em] text-[#71717A]">
                     VERIFIED EDITORIAL ARCHIVE {"//"} 2026 DIRECTORY
                   </span>
@@ -399,10 +428,6 @@ export default function RosterClient({
                     Roster.
                   </span>
                 </h1>
-
-                <p className="mt-3 text-xs sm:text-sm font-sans font-medium text-[#52525B] max-w-xl leading-relaxed">
-                  Curated representation across runway models, keynote luminaries, vocalists, and executive coordinators. Transparent negotiable rate brackets, live availability verification, and dual-signed MOA protection.
-                </p>
               </div>
 
               {/* Action Buttons */}
@@ -662,10 +687,10 @@ export default function RosterClient({
           </div>
 
           {/* ========================================================
-              SECTION 3: SLEEK STICKY OBSIDIAN COMMAND CONSOLE
-              Frosted #18181B/95 bar with Search, Date Picker, and Discipline Tabs
+              SECTION 3: SLEEK STATIC OBSIDIAN COMMAND CONSOLE
+              Frosted #18181B bar with Search, Date Picker, and Discipline Tabs
               ======================================================== */}
-          <div className="sticky top-20 sm:top-24 z-40 mx-auto w-full max-w-6xl bg-[#18181B]/95 backdrop-blur-2xl border border-white/10 p-3 sm:p-4 rounded-[1.8rem] sm:rounded-full shadow-2xl mb-8 sm:mb-12">
+          <div className="relative z-20 mx-auto w-full max-w-6xl bg-[#18181B] border border-white/10 p-3 sm:p-4 rounded-[1.8rem] sm:rounded-full shadow-xl mb-8 sm:mb-12">
             {/* Desktop Command Row (Search + Date Picker + Sort) */}
             <div className="hidden md:flex items-center gap-3 mb-3">
               {/* Search input */}
@@ -678,13 +703,13 @@ export default function RosterClient({
                   type="text"
                   placeholder="Search by artist name or discipline..."
                   value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
+                  onChange={(e) => handleSearchChange(e.target.value)}
                   className="w-full bg-white/5 border border-white/10 text-white placeholder-[#71717A] rounded-full h-11 pl-11 pr-10 text-xs font-medium focus:outline-none focus:ring-1 focus:ring-white/40 focus:bg-white/10 transition-all"
                 />
                 {searchQuery && (
                   <button
                     type="button"
-                    onClick={() => setSearchQuery("")}
+                    onClick={() => handleSearchChange("")}
                     className="absolute right-3.5 top-1/2 -translate-y-1/2 text-white/40 hover:text-white text-xs p-1"
                     aria-label="Clear search"
                   >
@@ -698,7 +723,7 @@ export default function RosterClient({
                 <DateTimePicker
                   key={`date-picker-${datePickerKey}`}
                   placeholder="Check date availability..."
-                  onChange={(val) => setDateRange(val as DateRange)}
+                  onChange={(val) => handleDateChange(val as DateRange)}
                   className="[&>button]:bg-white/10 hover:[&>button]:bg-white/20 [&>button]:border-white/15 hover:[&>button]:border-white/30 [&>button]:text-white hover:[&>button]:text-white focus:[&>button]:text-white [&>button]:h-11 [&>button]:rounded-full [&_svg]:text-white hover:[&_svg]:text-white [&_svg]:opacity-100 hover:[&_svg]:opacity-100 [&_svg]:transition-colors text-xs"
                 />
               </div>
@@ -731,7 +756,7 @@ export default function RosterClient({
                           key={opt.value}
                           type="button"
                           onClick={() => {
-                            setSortBy(opt.value);
+                            handleSortChange(opt.value);
                             setIsSortOpen(false);
                           }}
                           className={`w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-bold transition-all ${sortBy === opt.value
@@ -759,13 +784,13 @@ export default function RosterClient({
                   type="text"
                   placeholder="Search roster..."
                   value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
+                  onChange={(e) => handleSearchChange(e.target.value)}
                   className="w-full bg-white/5 border border-white/10 text-white placeholder-[#71717A] rounded-full h-11 pl-10 pr-9 text-xs font-medium focus:outline-none focus:ring-1 focus:ring-white/40 transition-all"
                 />
                 {searchQuery && (
                   <button
                     type="button"
-                    onClick={() => setSearchQuery("")}
+                    onClick={() => handleSearchChange("")}
                     className="absolute right-3 top-1/2 -translate-y-1/2 text-white/40 hover:text-white p-1 text-xs"
                     aria-label="Clear search"
                   >
@@ -816,7 +841,7 @@ export default function RosterClient({
                     <button
                       key={category}
                       type="button"
-                      onClick={() => setActiveCategory(category)}
+                      onClick={() => handleCategorySelect(category)}
                       className={`relative px-3.5 py-1.5 sm:px-4 sm:py-2 min-h-[38px] flex items-center gap-1.5 justify-center rounded-full text-[9px] sm:text-[10px] font-heading font-black uppercase tracking-wider shrink-0 transition-colors cursor-pointer select-none ${isActive
                         ? "text-[#18181B]"
                         : "text-[#D4D4D8] hover:text-white hover:bg-white/5"
@@ -881,7 +906,7 @@ export default function RosterClient({
                   <button
                     type="button"
                     onClick={() => {
-                      setDateRange(undefined);
+                      handleDateChange(undefined);
                       setDatePickerKey((k) => k + 1);
                     }}
                     className="hover:opacity-75 transition-opacity ml-0.5 p-0.5 text-xs font-bold leading-none cursor-pointer"
@@ -898,7 +923,7 @@ export default function RosterClient({
                   <span>Query: &ldquo;{searchQuery}&rdquo;</span>
                   <button
                     type="button"
-                    onClick={() => setSearchQuery("")}
+                    onClick={() => handleSearchChange("")}
                     className="hover:text-[#18181B] font-bold text-xs"
                     aria-label="Clear query"
                   >
@@ -1239,7 +1264,7 @@ export default function RosterClient({
                     <DateTimePicker
                       key={`mobile-date-picker-${datePickerKey}`}
                       placeholder="Select dates..."
-                      onChange={(val) => setDateRange(val as DateRange)}
+                      onChange={(val) => handleDateChange(val as DateRange)}
                       className="w-full [&>button]:w-full [&>button]:bg-white/10 [&>button]:border-white/15 [&>button]:text-white [&>button]:h-12 [&>button]:rounded-xl text-xs"
                     />
                     {dateRange?.from && (
@@ -1251,7 +1276,7 @@ export default function RosterClient({
                         <button
                           type="button"
                           onClick={() => {
-                            setDateRange(undefined);
+                            handleDateChange(undefined);
                             setDatePickerKey((k) => k + 1);
                           }}
                           className="text-xs text-rose-400 font-bold hover:underline cursor-pointer"
@@ -1274,7 +1299,7 @@ export default function RosterClient({
                           <button
                             key={opt.value}
                             type="button"
-                            onClick={() => setSortBy(opt.value)}
+                            onClick={() => handleSortChange(opt.value)}
                             className={`min-h-[44px] px-3 py-2.5 rounded-xl border text-xs font-heading font-bold uppercase tracking-wider text-left transition-all ${isSelected
                               ? "bg-white text-[#18181B] border-white shadow-sm"
                               : "bg-white/5 text-[#A1A1AA] border-white/10 hover:bg-white/10"

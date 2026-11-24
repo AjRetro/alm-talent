@@ -9,10 +9,7 @@ export const Spotlight = ({
   className?: string;
 }) => {
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 3, ease: "easeOut" }}
+    <div
       className={`pointer-events-none absolute inset-0 h-full w-full overflow-hidden ${className}`}
     >
       {/* MOBILE ZERO-LAG AMBIENT LIGHT (Single-pass hardware-accelerated shader) */}
@@ -59,6 +56,6 @@ export const Spotlight = ({
           }}
         />
       </div>
-    </motion.div>
+    </div>
   );
 };
