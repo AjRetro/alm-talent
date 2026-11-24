@@ -140,11 +140,6 @@ export default function LeaderboardEnginePage() {
         icon={<Trophy className="w-5 h-5" />}
         title="Leaderboard Engine"
         breadcrumb="Algorithm & Scoring"
-        badge={
-          <span className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#71717A]">
-            Live Simulation
-          </span>
-        }
         gradientFrom="from-[#18181B]"
         gradientTo="to-[#27272A]"
         shadowColor="shadow-black/5"

@@ -353,11 +353,6 @@ export default function ReportReviewerPage() {
         icon={<FileCheck className="w-5 h-5" />}
         title="Report Reviewer"
         breadcrumb="Deliverables & QA"
-        badge={
-          <span className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#71717A] tabular-nums">
-            {deliverables.filter(d => d.status === "UNDER_REVIEW").length} Pending Review
-          </span>
-        }
         gradientFrom="from-charcoal"
         gradientTo="to-charcoal"
         shadowColor="shadow-black/10"
@@ -396,7 +391,7 @@ export default function ReportReviewerPage() {
             </div>
           </div>
           <div className="relative z-10">
-            <p className="text-[9px] sm:text-[10px] font-black uppercase tracking-wider sm:tracking-widest text-[#71717A] dark:text-[#A1A1AA] truncate">Verified (Cleared)</p>
+            <p className="text-[9px] sm:text-[10px] font-black uppercase tracking-wider sm:tracking-widest text-[#71717A] dark:text-[#A1A1AA] truncate">Verified</p>
             <h3 className="text-xl xs:text-2xl sm:text-3xl lg:text-4xl font-heading font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tight tabular-nums mt-1">
               {deliverables.filter(d => d.status === "VERIFIED").length}
             </h3>
@@ -410,7 +405,7 @@ export default function ReportReviewerPage() {
             </div>
           </div>
           <div className="relative z-10">
-            <p className="text-[9px] sm:text-[10px] font-black uppercase tracking-wider sm:tracking-widest text-[#71717A] dark:text-[#A1A1AA] truncate">Rejected / Revisions</p>
+            <p className="text-[9px] sm:text-[10px] font-black uppercase tracking-wider sm:tracking-widest text-[#71717A] dark:text-[#A1A1AA] truncate">Rejected</p>
             <h3 className="text-xl xs:text-2xl sm:text-3xl lg:text-4xl font-heading font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tight tabular-nums mt-1">
               {deliverables.filter(d => d.status === "REJECTED").length}
             </h3>
@@ -424,9 +419,9 @@ export default function ReportReviewerPage() {
             </div>
           </div>
           <div className="relative z-10">
-            <p className="text-[9px] sm:text-[10px] font-black uppercase tracking-wider sm:tracking-widest text-[#71717A] dark:text-[#A1A1AA] truncate">Visual Mastery</p>
+            <p className="text-[9px] sm:text-[10px] font-black uppercase tracking-wider sm:tracking-widest text-[#71717A] dark:text-[#A1A1AA] truncate">Featured</p>
             <h3 className="text-xl xs:text-2xl sm:text-3xl lg:text-4xl font-heading font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tight tabular-nums mt-1">
-              {deliverables.filter(d => d.isFeatured).length} <span className="text-xs font-bold text-[#71717A] dark:text-[#A1A1AA]">Featured</span>
+              {deliverables.filter(d => d.isFeatured).length}
             </h3>
           </div>
         </div>
@@ -632,8 +627,8 @@ export default function ReportReviewerPage() {
             <thead className="bg-[#F4F4F5] dark:bg-[#27272A] backdrop-blur-md">
               <tr className="border-b border-[#E4E4E7] dark:border-[#3F3F46]">
                 <th className="px-4 py-5 text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] w-[18%] min-w-[170px]">Talent</th>
-                <th className="px-4 py-5 text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] w-[18%] min-w-[170px]">Event Context</th>
-                <th className="px-4 py-5 text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] w-[24%] min-w-[220px]">Deliverable Proof</th>
+                <th className="px-4 py-5 text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] w-[18%] min-w-[170px]">Event</th>
+                <th className="px-4 py-5 text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] w-[24%] min-w-[220px]">Deliverable</th>
                 <th className="px-4 py-5 text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] w-[18%] min-w-[170px]">Status</th>
                 <th className="px-4 py-5 text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] text-right w-[22%] min-w-[220px]">Actions</th>
               </tr>
@@ -830,7 +825,7 @@ export default function ReportReviewerPage() {
               <FileCheck className="w-10 h-10 mx-auto mb-3 text-[#18181B] dark:text-[#FAFAFA] opacity-50" />
             )}
             <p className="text-sm font-black text-[#18181B] dark:text-[#FAFAFA]">
-              {fetchError ? "Failed to Load Reports" : "No Reports Found"}
+              {fetchError ? "Failed to Load Reports" : "No deliverables found."}
             </p>
             {fetchError && (
               <button

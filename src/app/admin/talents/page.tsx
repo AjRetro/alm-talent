@@ -339,11 +339,6 @@ export default function AdminTalentsPage() {
         icon={<Users className="w-5 h-5" />}
         title="Talent Roster"
         breadcrumb="Roster Management"
-        badge={
-          <span className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#71717A] tabular-nums">
-            {dbTalents.length} Profiles
-          </span>
-        }
         gradientFrom="from-[#18181B]"
         gradientTo="to-[#27272A]"
         shadowColor="shadow-black/5"
@@ -474,11 +469,11 @@ export default function AdminTalentsPage() {
           <table className="w-full text-left border-collapse table-fixed min-w-[800px]">
             <thead className="bg-[#F4F4F5] dark:bg-[#27272A] border-b border-[#E4E4E7] dark:border-[#3F3F46] sticky top-0 z-10">
               <tr>
-                <th className="px-8 py-5 text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] w-2/5">Talent Profile</th>
-                <th className="px-6 py-5 text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] w-1/5">Negotiable Rate Range</th>
+                <th className="px-8 py-5 text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] w-2/5">Talent</th>
+                <th className="px-6 py-5 text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] w-1/5">Rate Range</th>
                 <th className="px-6 py-5 text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] w-1/5">Rating</th>
                 <th className="px-6 py-5 text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] w-1/5">Status</th>
-                <th className="px-8 py-5 text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] text-right w-[140px]">Manage</th>
+                <th className="px-8 py-5 text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] text-right w-[140px]">Action</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#E4E4E7] dark:divide-[#27272A]">
@@ -551,12 +546,8 @@ export default function AdminTalentsPage() {
         />
 
         {!isLoading && filteredTalents.length === 0 && (
-          <div className="p-12 text-center">
-            <div className="w-16 h-16 bg-[#F4F4F5] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] rounded-full flex items-center justify-center mx-auto mb-4">
-              <Users className="w-6 h-6 text-[#71717A] dark:text-[#A1A1AA]" />
-            </div>
-            <p className="text-sm font-black text-[#18181B] dark:text-[#FAFAFA]">No Talents Found</p>
-            <p className="text-[10px] font-bold text-[#71717A] dark:text-[#A1A1AA] mt-1 uppercase tracking-widest">Adjust filters or provision a new account</p>
+          <div className="p-12 text-center opacity-50">
+            <p className="text-sm font-black text-[#18181B] dark:text-[#FAFAFA]">No talents found.</p>
           </div>
         )}
       </motion.div>

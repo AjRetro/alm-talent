@@ -291,11 +291,6 @@ export default function CommunicationsPage() {
         icon={<MessageSquare className="w-5 h-5" />}
         title="Partner Relations"
         breadcrumb="Partnerships"
-        badge={
-          <span className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#71717A]">
-            Client Matrix
-          </span>
-        }
         gradientFrom="from-charcoal"
         gradientTo="to-charcoal"
         shadowColor="shadow-black/5"
@@ -330,7 +325,7 @@ export default function CommunicationsPage() {
             >
               {tab === "Pipeline" && <Building2 className="w-3.5 h-3.5" />}
               {tab === "Chat" && <MessageSquare className="w-3.5 h-3.5" />}
-              {tab === "Pipeline" ? "Pipeline Matrix" : "Comms Monitor"}
+              {tab === "Pipeline" ? "Pipelines" : "Messages"}
             </button>
           ))}
         </div>
@@ -570,8 +565,7 @@ export default function CommunicationsPage() {
 
                 {!isLoading && filteredPartnerships.length === 0 && (
                   <div className="p-12 text-center opacity-50">
-                    <Building2 className="w-10 h-10 mx-auto mb-3 text-[#18181B] dark:text-white" />
-                    <p className="text-sm font-black text-[#18181B] dark:text-white">No Pipelines Found</p>
+                    <p className="text-sm font-black text-[#18181B] dark:text-white">No inquiries found.</p>
                   </div>
                 )}
 
