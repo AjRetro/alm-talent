@@ -934,6 +934,21 @@ export async function requestBooking(data: {
       }
     });
 
+    // 4. Notify talent of the new booking request
+    if (talent.userId) {
+      try {
+        await prisma.notification.create({
+          data: {
+            userId: talent.userId,
+            title: "New Booking Request",
+            message: `You have a new booking request for "${data.eventName}" on ${safeDate.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}.`,
+            type: "BOOKING_REQUEST",
+            link: "/talent/messages",
+          }
+        });
+      } catch {}
+    }
+
     // Invalidate Redis detail cache for this talent so availability/bookedDates update immediately
     await redisDel(REDIS_KEYS.TALENT_DETAIL(resolvedTalentId));
 

@@ -12,6 +12,7 @@ import { Providers } from "./Providers";
 
 // 3. THE FIX: Import VisibilityWrapper with curly braces!
 import { VisibilityWrapper } from "@/components/layouts/VisibilityWrapper";
+import BookingAlertPoller from "@/components/organisms/BookingAlertPoller";
 
 import { Toaster } from "sonner";
 
@@ -147,6 +148,8 @@ export default function RootLayout({
             <FloatingChat />
           </VisibilityWrapper>
           
+          {/* Real-time booking alert popup for clients & talents */}
+          <BookingAlertPoller />
         </Providers>
 
         <Toaster position="top-center" richColors theme="system" />

@@ -9,7 +9,7 @@ import {
   MessageSquare, Search, Send, CheckCircle2, 
   XCircle, Clock, ShieldAlert, User, 
   Loader2, Inbox, ShieldCheck, FileIcon, ExternalLink, ChevronLeft,
-  FileSignature
+  FileSignature, Archive, ArchiveRestore
 } from "lucide-react";
 import { uploadSingleImage } from "@/lib/upload-engine";
 import { toast } from "sonner";
@@ -27,7 +27,8 @@ import {
   declineChatRequest, 
   sendTalentMessage,
   acceptBooking,
-  declineBooking
+  declineBooking,
+  archiveChatRoomAsTalent
 } from "@/actions/talent-messages";
 
 // --- ANIMATION VARIANTS ---
@@ -48,7 +49,7 @@ export default function TalentDirectMessages() {
 
   const [rooms, setRooms] = useState<any[]>([]);
   const [isLoading, setIsLoading] = useState(true);
-  const [activeTab, setActiveTab] = useState<"Active" | "Requests">("Active");
+  const [activeTab, setActiveTab] = useState<"Active" | "Requests" | "Archived">("Active");
   const [selectedRoomId, setSelectedRoomId] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [mobileShowChat, setMobileShowChat] = useState(false);
@@ -146,15 +147,19 @@ export default function TalentDirectMessages() {
 
   // --- FILTERING ---
   const activeChats = useMemo(() => {
-    return (rooms || []).filter((r) => r.isAccepted);
+    return (rooms || []).filter((r) => r.isAccepted && !r.archivedByTalent);
   }, [rooms]);
 
   const requestChats = useMemo(() => {
-    return (rooms || []).filter((r) => !r.isAccepted);
+    return (rooms || []).filter((r) => !r.isAccepted && !r.archivedByTalent);
+  }, [rooms]);
+
+  const archivedChats = useMemo(() => {
+    return (rooms || []).filter((r) => r.archivedByTalent);
   }, [rooms]);
 
   const displayedList = useMemo(() => {
-    const baseList = activeTab === "Active" ? activeChats : requestChats;
+    const baseList = activeTab === "Active" ? activeChats : activeTab === "Requests" ? requestChats : archivedChats;
     if (!searchQuery.trim()) return baseList;
     const q = searchQuery.toLowerCase();
     return baseList.filter(
@@ -162,12 +167,12 @@ export default function TalentDirectMessages() {
         r.client?.name?.toLowerCase().includes(q) ||
         r.client?.email?.toLowerCase().includes(q)
     );
-  }, [activeTab, activeChats, requestChats, searchQuery]);
+  }, [activeTab, activeChats, requestChats, archivedChats, searchQuery]);
 
   // --- HANDLERS ---
-  const handleTabSwitch = (tab: "Active" | "Requests") => {
+  const handleTabSwitch = (tab: "Active" | "Requests" | "Archived") => {
     setActiveTab(tab);
-    const targetList = tab === "Active" ? activeChats : requestChats;
+    const targetList = tab === "Active" ? activeChats : tab === "Requests" ? requestChats : archivedChats;
     setSelectedRoomId(targetList.length > 0 ? targetList[0].id : null);
   };
 
@@ -385,6 +390,16 @@ export default function TalentDirectMessages() {
                   <span className="w-2 h-2 rounded-full bg-[#18181B] dark:bg-[#FAFAFA]" />
                 )}
               </button>
+              <button
+                onClick={() => handleTabSwitch("Archived")}
+                className={`flex-1 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all flex items-center justify-center gap-1.5 ${
+                  activeTab === "Archived"
+                    ? "bg-white dark:bg-[#18181B] text-[#18181B] dark:text-[#FAFAFA] shadow-sm border border-[#E4E4E7] dark:border-[#3F3F46]"
+                    : "text-[#71717A] dark:text-[#A1A1AA] hover:text-[#18181B] dark:hover:text-[#FAFAFA]"
+                }`}
+              >
+                Archived ({archivedChats.length})
+              </button>
             </div>
 
             {/* Search Input */}
@@ -452,7 +467,7 @@ export default function TalentDirectMessages() {
               <div className="h-full flex flex-col items-center justify-center text-center p-8 opacity-40">
                 <Inbox className="w-10 h-10 text-[#18181B] dark:text-[#FAFAFA] mb-3" />
                 <p className="text-sm font-black text-[#18181B] dark:text-[#FAFAFA]">
-                  {activeTab === "Active" ? "No active chats." : "No message requests."}
+                  {activeTab === "Active" ? "No active chats." : activeTab === "Requests" ? "No message requests." : "No archived chats."}
                 </p>
               </div>
             )}
@@ -497,16 +512,48 @@ export default function TalentDirectMessages() {
                   </div>
                 </div>
 
-                {/* Status Badge */}
-                {selectedRoom.isAccepted ? (
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#18181B] text-[#FFFFFF] dark:bg-[#FAFAFA] dark:text-[#18181B] border border-[#18181B] dark:border-[#FAFAFA] text-[9px] font-black uppercase tracking-widest shadow-sm shrink-0">
-                    <ShieldCheck className="w-3.5 h-3.5" /> <span className="hidden sm:inline">Active Chat</span>
-                  </span>
-                ) : (
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F4F4F5] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] text-[#18181B] dark:text-[#FAFAFA] text-[9px] font-black uppercase tracking-widest shadow-sm shrink-0">
-                    <Clock className="w-3.5 h-3.5" /> <span className="hidden sm:inline">Request Pending</span>
-                  </span>
-                )}
+                {/* Actions: Archive / Status Badge */}
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={async () => {
+                      if (!selectedRoom) return;
+                      const targetState = !selectedRoom.archivedByTalent;
+                      const res = await archiveChatRoomAsTalent(selectedRoom.id, targetState);
+                      if (res.success) {
+                        setRooms((prev) =>
+                          prev.map((r) => (r.id === selectedRoom.id ? { ...r, archivedByTalent: targetState } : r))
+                        );
+                        toast.success(targetState ? "Chat archived" : "Chat unarchived");
+                      } else {
+                        toast.error(res.error || "Failed to update archive status.");
+                      }
+                    }}
+                    className="px-2.5 py-1.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-[#F4F4F5] dark:bg-[#27272A] hover:bg-[#E4E4E7] dark:hover:bg-[#3F3F46] text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7] dark:border-[#3F3F46] transition-colors cursor-pointer flex items-center gap-1.5"
+                  >
+                    {selectedRoom.archivedByTalent ? (
+                      <>
+                        <ArchiveRestore className="w-3.5 h-3.5" />
+                        <span className="hidden sm:inline">Unarchive</span>
+                      </>
+                    ) : (
+                      <>
+                        <Archive className="w-3.5 h-3.5" />
+                        <span className="hidden sm:inline">Archive</span>
+                      </>
+                    )}
+                  </button>
+
+                  {selectedRoom.isAccepted ? (
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#18181B] text-[#FFFFFF] dark:bg-[#FAFAFA] dark:text-[#18181B] border border-[#18181B] dark:border-[#FAFAFA] text-[9px] font-black uppercase tracking-widest shadow-sm shrink-0">
+                      <ShieldCheck className="w-3.5 h-3.5" /> <span className="hidden sm:inline">Active Chat</span>
+                    </span>
+                  ) : (
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F4F4F5] dark:bg-[#27272A] border border-[#E4E4E7] dark:border-[#3F3F46] text-[#18181B] dark:text-[#FAFAFA] text-[9px] font-black uppercase tracking-widest shadow-sm shrink-0">
+                      <Clock className="w-3.5 h-3.5" /> <span className="hidden sm:inline">Request Pending</span>
+                    </span>
+                  )}
+                </div>
               </div>
 
               {/* Messages Stream */}
