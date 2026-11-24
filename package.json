@@ -10,7 +10,8 @@
     "postinstall": "prisma generate",
     "seed:demo": "tsx --env-file=.env prisma/seed-demo.ts",
     "seed:accounts": "tsx --env-file=.env prisma/seed-accounts.ts",
-    "seed:talent-demo": "tsx --env-file=.env prisma/seed-talent-demo-data.ts"
+    "seed:talent-demo": "tsx --env-file=.env prisma/seed-talent-demo-data.ts",
+    "seed:rich-demo": "tsx --env-file=.env prisma/seed-rich-demo.ts"
   },
   "dependencies": {
     "@auth/prisma-adapter": "^2.11.2",

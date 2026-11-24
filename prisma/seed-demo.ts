@@ -269,16 +269,16 @@ async function seedDemoData() {
   const talentsCatalog = [
     {
       email: 'talent@gmail.com',
-      name: 'Talent O. Olento',
+      name: 'Camille Rivera',
       category: 'MODELS',
       baseRate: 15000,
       rating: 4.9,
       reviewsCount: 24,
       bio: "International runway and commercial editorial model with 6+ years of runway excellence in Manila, Tokyo, and Singapore. Featured in Vogue PH, L'Officiel, and Bench Fashion Week.",
-      instagram: '@talent.olento',
-      facebook: 'TalentOlentoOfficial',
-      twitter: '@talent_olento',
-      tiktok: '@talent.olento',
+      instagram: '@camille.rivera',
+      facebook: 'CamilleRiveraOfficial',
+      twitter: '@camille_rivera',
+      tiktok: '@camille.rivera',
       image: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80',
       leaderboardScore: 98.5,
       rank: 1,
@@ -1568,7 +1568,7 @@ async function seedDemoData() {
     {
       authorId: clientUsers['costumer@gmail.com'].id,
       rating: 5,
-      text: 'Talent O. Olento is an absolute professional. Impeccable runway discipline, arrived ahead of schedule, and delivered stunning presence for our Ayala Land gala.',
+      text: 'Camille Rivera is an absolute professional. Impeccable runway discipline, arrived ahead of schedule, and delivered stunning presence for our Ayala Land gala.',
     },
     {
       authorId: clientUsers['vogue.ph@gmail.com'].id,
@@ -1622,7 +1622,7 @@ async function seedDemoData() {
   console.log('1. CEO / Full Admin:     ceo@gmail.com / password123');
   console.log('2. Finance Admin:        adminforfinance@gmail.com / password123');
   console.log('3. Comms Admin:          adminforcommunication@gmail.com / password123');
-  console.log('4. Demo Talent:          talent@gmail.com / password123 (Talent O. Olento)');
+  console.log('4. Demo Talent:          talent@gmail.com / password123 (Camille Rivera)');
   console.log('5. Demo Client:          costumer@gmail.com / password123 (Costo M. MMER)');
   console.log('=================================================================\n');
 }

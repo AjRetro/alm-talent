@@ -82,15 +82,22 @@ export function normalizeCompact(str: string): string {
 }
 
 /**
- * Common intent stopwords to strip when looking for talent names in queries.
+ * Common intent and generic agency stopwords to strip when looking for talent names in queries.
+ * Prevents generic discovery/booking prompts ("recommend talent", "book an artist", "find a singer")
+ * from false-matching against artists.
  */
-const INTENT_STOPWORDS = new Set([
+export const INTENT_STOPWORDS = new Set([
   "book", "booking", "i", "want", "please", "pleas", "change", "to", "switch",
   "choose", "pick", "get", "hire", "reserve", "lock", "in", "can", "have", "give",
   "me", "for", "my", "our", "event", "party", "birthday", "wedding", "singer",
   "host", "emcee", "dj", "dancer", "model", "the", "a", "an", "is", "with",
   "instead", "prefer", "like", "need", "let", "see", "show", "tell", "about",
-  "wait", "on", "at", "venue", "sm", "city", "daet", "manila", "bgc"
+  "wait", "on", "at", "venue", "sm", "city", "daet", "manila", "bgc",
+  // Generic agency discovery words (CRITICAL: prevents false-matching against names)
+  "talent", "talents", "artist", "artists", "recommend", "recommendation", "recommendations",
+  "suggest", "suggestions", "models", "hosts", "singers", "dancers", "events",
+  "magician", "magicians", "musician", "musicians", "who", "any", "anyone", "someone",
+  "profile", "profiles", "roster", "browse", "explore", "search", "find", "looking"
 ]);
 
 /**
@@ -191,9 +198,20 @@ export function findTalentByFuzzyName<T extends MatchableTalent>(
 
   const rawLower = query.toLowerCase().trim();
   const queryTokens = tokenize(query);
-  const compactQuery = normalizeCompact(query);
   const candidateStr = extractQueryNameCandidate(query);
-  const candidateTokens = candidateStr ? tokenize(candidateStr) : queryTokens;
+
+  // Stop-Word Guard: If the query reduces to nothing meaningful or contains only generic agency stop-words
+  // (e.g. "recommend talent", "book an artist", "show talents"), do NOT attempt fuzzy name matching!
+  if (!candidateStr || candidateStr.length < 2) {
+    return null;
+  }
+  const candidateTokens = tokenize(candidateStr);
+  const meaningfulTokens = candidateTokens.filter((t) => !INTENT_STOPWORDS.has(t) && t.length >= 2);
+  if (meaningfulTokens.length === 0) {
+    return null;
+  }
+
+  const compactQuery = normalizeCompact(query);
 
   // Pre-check: if the entire query is a negation, return null immediately
   const queryNegation = checkNegatedTalent(query, talents);
