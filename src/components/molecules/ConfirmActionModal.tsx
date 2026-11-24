@@ -95,7 +95,7 @@ export function ConfirmActionModal({
   return (
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6">
+        <div data-lenis-prevent className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6">
           {/* Backdrop */}
           <motion.div
             initial={{ opacity: 0 }}
@@ -121,10 +121,10 @@ export function ConfirmActionModal({
             <button
               onClick={busy ? undefined : onClose}
               disabled={busy}
-              className="absolute top-5 right-5 w-8 h-8 rounded-full bg-[#F4F4F5] dark:bg-[#27272A] hover:bg-[#E4E4E7] dark:hover:bg-[#3F3F46] text-[#18181B] dark:text-[#FAFAFA] flex items-center justify-center transition-colors disabled:opacity-40"
+              className="absolute top-5 right-5 w-11 h-11 min-h-[44px] min-w-[44px] rounded-full bg-[#F4F4F5] dark:bg-[#27272A] hover:bg-[#E4E4E7] dark:hover:bg-[#3F3F46] text-[#18181B] dark:text-[#FAFAFA] flex items-center justify-center transition-colors disabled:opacity-40"
               aria-label="Close dialog"
             >
-              <X className="w-4 h-4" />
+              <X className="w-5 h-5" />
             </button>
 
             {/* Icon + Title Block */}

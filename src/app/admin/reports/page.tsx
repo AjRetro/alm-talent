@@ -374,58 +374,58 @@ export default function ReportReviewerPage() {
       />
 
       {/* Metric Cards */}
-      <motion.div variants={item} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-        <div className="bg-white dark:bg-[#18181B] backdrop-blur-xl p-5 sm:p-6 rounded-[1.5rem] sm:rounded-[2rem] border border-[#E4E4E7] dark:border-[#27272A] shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-none relative overflow-hidden group hover:-translate-y-1 transition-transform cursor-default">
-          <div className="flex justify-between items-start mb-4 relative z-10">
-            <div className="w-10 h-10 bg-[#F4F4F5] dark:bg-[#27272A] rounded-2xl flex items-center justify-center text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7] dark:border-[#3F3F46] shadow-sm [&_svg]:text-[#18181B] dark:[&_svg]:text-[#FAFAFA]">
+      <motion.div variants={item} className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
+        <div className="bg-white dark:bg-[#18181B] backdrop-blur-xl p-3.5 sm:p-6 rounded-2xl sm:rounded-[2rem] border border-[#E4E4E7] dark:border-[#27272A] shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-none relative overflow-hidden group hover:-translate-y-1 transition-transform cursor-default">
+          <div className="flex justify-between items-start mb-3 sm:mb-4 relative z-10">
+            <div className="w-9 h-9 sm:w-10 sm:h-10 bg-[#F4F4F5] dark:bg-[#27272A] rounded-xl sm:rounded-2xl flex items-center justify-center text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7] dark:border-[#3F3F46] shadow-sm [&_svg]:text-[#18181B] dark:[&_svg]:text-[#FAFAFA]">
               <Clock className="w-4 h-4" />
             </div>
           </div>
           <div className="relative z-10">
-            <p className="text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA]">Under Review</p>
-            <h3 className="text-3xl sm:text-4xl font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tighter mt-1">
+            <p className="text-[9px] sm:text-[10px] font-black uppercase tracking-wider sm:tracking-widest text-[#71717A] dark:text-[#A1A1AA] truncate">Under Review</p>
+            <h3 className="text-xl xs:text-2xl sm:text-3xl lg:text-4xl font-heading font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tight tabular-nums mt-1">
               {deliverables.filter(d => d.status === "UNDER_REVIEW").length}
             </h3>
           </div>
         </div>
 
-        <div className="bg-white dark:bg-[#18181B] backdrop-blur-xl p-5 sm:p-6 rounded-[1.5rem] sm:rounded-[2rem] border border-[#E4E4E7] dark:border-[#27272A] shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-none relative overflow-hidden group hover:-translate-y-1 transition-transform cursor-default">
-          <div className="flex justify-between items-start mb-4 relative z-10">
-            <div className="w-10 h-10 bg-[#F4F4F5] dark:bg-[#27272A] rounded-2xl flex items-center justify-center text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7] dark:border-[#3F3F46] shadow-sm [&_svg]:text-[#18181B] dark:[&_svg]:text-[#FAFAFA]">
+        <div className="bg-white dark:bg-[#18181B] backdrop-blur-xl p-3.5 sm:p-6 rounded-2xl sm:rounded-[2rem] border border-[#E4E4E7] dark:border-[#27272A] shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-none relative overflow-hidden group hover:-translate-y-1 transition-transform cursor-default">
+          <div className="flex justify-between items-start mb-3 sm:mb-4 relative z-10">
+            <div className="w-9 h-9 sm:w-10 sm:h-10 bg-[#F4F4F5] dark:bg-[#27272A] rounded-xl sm:rounded-2xl flex items-center justify-center text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7] dark:border-[#3F3F46] shadow-sm [&_svg]:text-[#18181B] dark:[&_svg]:text-[#FAFAFA]">
               <CheckCircle2 className="w-4 h-4" />
             </div>
           </div>
           <div className="relative z-10">
-            <p className="text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA]">Verified (Cleared)</p>
-            <h3 className="text-3xl sm:text-4xl font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tighter mt-1">
+            <p className="text-[9px] sm:text-[10px] font-black uppercase tracking-wider sm:tracking-widest text-[#71717A] dark:text-[#A1A1AA] truncate">Verified (Cleared)</p>
+            <h3 className="text-xl xs:text-2xl sm:text-3xl lg:text-4xl font-heading font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tight tabular-nums mt-1">
               {deliverables.filter(d => d.status === "VERIFIED").length}
             </h3>
           </div>
         </div>
 
-        <div className="bg-white dark:bg-[#18181B] backdrop-blur-xl p-5 sm:p-6 rounded-[1.5rem] sm:rounded-[2rem] border border-[#E4E4E7] dark:border-[#27272A] shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-none relative overflow-hidden group hover:-translate-y-1 transition-transform cursor-default">
-          <div className="flex justify-between items-start mb-4 relative z-10">
-            <div className="w-10 h-10 bg-[#27272A] text-white rounded-2xl flex items-center justify-center border border-[#3F3F46] shadow-sm [&_svg]:text-white">
+        <div className="bg-white dark:bg-[#18181B] backdrop-blur-xl p-3.5 sm:p-6 rounded-2xl sm:rounded-[2rem] border border-[#E4E4E7] dark:border-[#27272A] shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-none relative overflow-hidden group hover:-translate-y-1 transition-transform cursor-default">
+          <div className="flex justify-between items-start mb-3 sm:mb-4 relative z-10">
+            <div className="w-9 h-9 sm:w-10 sm:h-10 bg-[#27272A] text-white rounded-xl sm:rounded-2xl flex items-center justify-center border border-[#3F3F46] shadow-sm [&_svg]:text-white">
               <ShieldAlert className="w-4 h-4" />
             </div>
           </div>
           <div className="relative z-10">
-            <p className="text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA]">Rejected / Revisions</p>
-            <h3 className="text-3xl sm:text-4xl font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tighter mt-1">
+            <p className="text-[9px] sm:text-[10px] font-black uppercase tracking-wider sm:tracking-widest text-[#71717A] dark:text-[#A1A1AA] truncate">Rejected / Revisions</p>
+            <h3 className="text-xl xs:text-2xl sm:text-3xl lg:text-4xl font-heading font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tight tabular-nums mt-1">
               {deliverables.filter(d => d.status === "REJECTED").length}
             </h3>
           </div>
         </div>
 
-        <div className="bg-white dark:bg-[#18181B] backdrop-blur-xl p-5 sm:p-6 rounded-[1.5rem] sm:rounded-[2rem] border border-[#E4E4E7] dark:border-[#27272A] shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-none relative overflow-hidden group hover:-translate-y-1 transition-transform cursor-default">
-          <div className="flex justify-between items-start mb-4 relative z-10">
-            <div className="w-10 h-10 bg-[#F4F4F5] dark:bg-[#27272A] rounded-2xl flex items-center justify-center text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7] dark:border-[#3F3F46] shadow-sm [&_svg]:text-[#18181B] dark:[&_svg]:text-[#FAFAFA]">
+        <div className="bg-white dark:bg-[#18181B] backdrop-blur-xl p-3.5 sm:p-6 rounded-2xl sm:rounded-[2rem] border border-[#E4E4E7] dark:border-[#27272A] shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-none relative overflow-hidden group hover:-translate-y-1 transition-transform cursor-default">
+          <div className="flex justify-between items-start mb-3 sm:mb-4 relative z-10">
+            <div className="w-9 h-9 sm:w-10 sm:h-10 bg-[#F4F4F5] dark:bg-[#27272A] rounded-xl sm:rounded-2xl flex items-center justify-center text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7] dark:border-[#3F3F46] shadow-sm [&_svg]:text-[#18181B] dark:[&_svg]:text-[#FAFAFA]">
               <Award className="w-4 h-4" />
             </div>
           </div>
           <div className="relative z-10">
-            <p className="text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA]">Visual Mastery</p>
-            <h3 className="text-3xl sm:text-4xl font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tighter mt-1">
+            <p className="text-[9px] sm:text-[10px] font-black uppercase tracking-wider sm:tracking-widest text-[#71717A] dark:text-[#A1A1AA] truncate">Visual Mastery</p>
+            <h3 className="text-xl xs:text-2xl sm:text-3xl lg:text-4xl font-heading font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tight tabular-nums mt-1">
               {deliverables.filter(d => d.isFeatured).length} <span className="text-xs font-bold text-[#71717A] dark:text-[#A1A1AA]">Featured</span>
             </h3>
           </div>
@@ -475,26 +475,26 @@ export default function ReportReviewerPage() {
                 {/* Header Row */}
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="w-10 h-10 rounded-full border border-black/10 dark:border-white/5 overflow-hidden shrink-0">
+                    <div className="w-10 h-10 rounded-full border border-[#E4E4E7] dark:border-[#3F3F46] overflow-hidden shrink-0 shadow-sm">
                       {deliv.talent?.user?.image ? (
                         <img src={deliv.talent.user.image} alt="Talent" className="w-full h-full object-cover" />
                       ) : (
-                        <div className="w-full h-full bg-black/5 dark:bg-white/5 flex items-center justify-center">
-                          <FileText className="w-4 h-4 text-carbon dark:text-white/60" />
+                        <div className="w-full h-full bg-[#F4F4F5] dark:bg-[#27272A] flex items-center justify-center">
+                          <FileText className="w-4 h-4 text-[#71717A] dark:text-[#A1A1AA]" />
                         </div>
                       )}
                     </div>
                     <div className="min-w-0">
-                      <p className="text-sm font-black text-midnight dark:text-white truncate">{deliv.talent?.user?.name || "Talent"}</p>
-                      <p className="text-[10px] font-bold text-charcoal truncate">{deliv.event?.name || "Unlisted Event"}</p>
-                      <p className="text-[9px] text-carbon/60 dark:text-white/50">Submitted: {new Date(deliv.submittedAt).toLocaleDateString()}</p>
+                      <p className="text-sm font-black text-[#18181B] dark:text-[#FAFAFA] truncate">{deliv.talent?.user?.name || "Talent"}</p>
+                      <p className="text-[10px] font-bold text-[#52525B] dark:text-[#A1A1AA] truncate">{deliv.event?.name || "Unlisted Event"}</p>
+                      <p className="text-[9px] text-[#71717A] dark:text-[#A1A1AA]">Submitted: {new Date(deliv.submittedAt).toLocaleDateString()}</p>
                     </div>
                   </div>
-                  <span className={`inline-flex px-2.5 py-1 rounded-full text-[8.5px] font-black uppercase tracking-widest border shrink-0${
-                    deliv.status === "VERIFIED" ? "bg-[#F4F4F5] text-[#18181B] border border-[#E4E4E7]/60" :
-                    deliv.status === "UNDER_REVIEW" ? "bg-[#F4F4F5] text-[#52525B] border border-[#E4E4E7]/70" :
-                    deliv.status === "REJECTED" ? "bg-[#F4F4F5] text-[#18181B] border border-[#E4E4E7]" :
-                    "bg-black/5 text-carbon border-black/10"
+                  <span className={`inline-flex px-2.5 py-1 rounded-full text-[8.5px] font-black uppercase tracking-widest border shrink-0 ${
+                    deliv.status === "VERIFIED" ? "bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border-[#E4E4E7] dark:border-[#3F3F46]" :
+                    deliv.status === "UNDER_REVIEW" ? "bg-[#F4F4F5] dark:bg-[#27272A] text-[#71717A] dark:text-[#A1A1AA] border-[#E4E4E7] dark:border-[#3F3F46]" :
+                    deliv.status === "REJECTED" ? "bg-[#18181B] text-white dark:bg-white dark:text-[#18181B] border-[#18181B] dark:border-[#FAFAFA]" :
+                    "bg-[#F4F4F5] dark:bg-[#27272A] text-[#71717A] dark:text-[#A1A1AA] border-[#E4E4E7] dark:border-[#3F3F46]"
                   }`}>
                     {formatEnum(deliv.status)}
                   </span>
@@ -512,11 +512,11 @@ export default function ReportReviewerPage() {
                 )}
 
                 {/* Proof Section: Link + Images */}
-                <div className="pt-2 border-t border-black/5 dark:border-white/5 flex flex-col gap-2.5">
+                <div className="pt-2 border-t border-[#E4E4E7] dark:border-[#27272A] flex flex-col gap-2.5">
                   <div className="flex items-center justify-between">
-                    <span className="text-[9px] font-black uppercase tracking-widest text-carbon/50">Deliverable Proof:</span>
+                    <span className="text-[9px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA]">Deliverable Proof:</span>
                     {hasAttachments && (
-                      <span className="text-[9px] font-black uppercase tracking-wider text-brand">
+                      <span className="text-[9px] font-black uppercase tracking-wider text-[#18181B] dark:text-[#FAFAFA]">
                         {deliv.attachments.length} {deliv.attachments.length === 1 ? "Image" : "Images"}
                       </span>
                     )}
@@ -529,13 +529,7 @@ export default function ReportReviewerPage() {
                         href={safeLink} 
                         target="_blank" 
                         rel="noopener noreferrer"
-                        className={`flex-1 inline-flex items-center justify-center gap-2 px-3 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all border shadow-sm${
-                          isGDrive 
-                            ? "bg-[#F4F4F5] hover:bg-[#F4F4F5] text-charcoal border-border"
-                            : isDropbox
-                            ? "bg-brand/10 hover:bg-brand/20 text-charcoal dark:text-brand border-brand/30"
-                            : "bg-[#F4F4F5] hover:bg-[#F4F4F5] text-charcoal border-border"
-                        }`}
+                        className="flex-1 inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all border border-[#E4E4E7] dark:border-[#3F3F46] bg-[#F4F4F5] hover:bg-[#E4E4E7] text-[#18181B] dark:bg-[#27272A] dark:hover:bg-[#3F3F46] dark:text-[#FAFAFA] shadow-sm"
                       >
                         {isGDrive ? (
                           <FolderArchive className="w-3.5 h-3.5" />
@@ -547,11 +541,11 @@ export default function ReportReviewerPage() {
 
                       <button
                         onClick={(e) => handleCopyLink(e, safeLink, deliv.id)}
-                        className="px-3 py-2 rounded-xl bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-midnight dark:text-white border border-black/10 dark:border-white/10 transition-colors shrink-0"
+                        className="px-3 py-2.5 rounded-xl bg-[#F4F4F5] dark:bg-[#27272A] hover:bg-[#E4E4E7] dark:hover:bg-[#3F3F46] text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7] dark:border-[#3F3F46] transition-colors shrink-0"
                         title="Copy Link to Clipboard"
                       >
                         {copiedId === deliv.id ? (
-                          <Check className="w-3.5 h-3.5 text-brand" />
+                          <Check className="w-3.5 h-3.5 text-[#18181B] dark:text-white" />
                         ) : (
                           <Copy className="w-3.5 h-3.5" />
                         )}
@@ -568,11 +562,11 @@ export default function ReportReviewerPage() {
                           <div
                             key={idx}
                             onClick={() => openImagePreview(deliv.attachments, idx, `${deliv.talent?.user?.name || 'Talent'} - ${deliv.event?.name || 'Deliverable'}`)}
-                            className="relative w-12 h-12 rounded-xl overflow-hidden border border-black/10 dark:border-white/10 shrink-0 cursor-pointer shadow-sm hover:ring-2 hover:ring-brand/50 transition-all group"
+                            className="relative w-12 h-12 rounded-xl overflow-hidden border border-[#E4E4E7] dark:border-[#3F3F46] shrink-0 cursor-pointer shadow-sm hover:ring-2 hover:ring-[#18181B]/50 transition-all group"
                           >
                             <img src={imgUrl} alt="Deliverable proof" className="w-full h-full object-cover group-hover:scale-105 transition-transform" />
                             {isLastOverlay && (
-                              <div className="absolute inset-0 bg-midnight/70 backdrop-blur-xs flex items-center justify-center text-white text-[10px] font-black">
+                              <div className="absolute inset-0 bg-[#18181B]/70 backdrop-blur-xs flex items-center justify-center text-white text-[10px] font-black">
                                 +{deliv.attachments.length - 2}
                               </div>
                             )}
@@ -581,7 +575,7 @@ export default function ReportReviewerPage() {
                       })}
                       <button
                         onClick={() => openImagePreview(deliv.attachments, 0, `${deliv.talent?.user?.name || 'Talent'} - ${deliv.event?.name || 'Deliverable'}`)}
-                        className="text-[9px] font-black uppercase tracking-wider text-charcoal hover:underline ml-1"
+                        className="text-[9px] font-black uppercase tracking-wider text-[#52525B] dark:text-[#A1A1AA] hover:underline ml-1"
                       >
                         Preview All
                       </button>
@@ -589,7 +583,7 @@ export default function ReportReviewerPage() {
                   )}
 
                   {!safeLink && !hasAttachments && (
-                    <span className="text-[10px] font-bold text-carbon/40 italic">No link or images attached</span>
+                    <span className="text-[10px] font-bold text-[#71717A]/60 italic">No link or images attached</span>
                   )}
                 </div>
 
@@ -656,18 +650,18 @@ export default function ReportReviewerPage() {
                     {/* Talent Column */}
                     <td className="px-4 py-4">
                       <div className="flex items-center gap-3">
-                        <div className="w-9 h-9 rounded-full border border-black/10 dark:border-white/5 overflow-hidden shrink-0 shadow-sm">
+                        <div className="w-9 h-9 rounded-full border border-[#E4E4E7] dark:border-[#3F3F46] overflow-hidden shrink-0 shadow-sm">
                           {deliv.talent?.user?.image ? (
                             <img src={deliv.talent.user.image} alt="Talent" className="w-full h-full object-cover" />
                           ) : (
-                            <div className="w-full h-full bg-black/5 dark:bg-white/5 flex items-center justify-center">
-                              <FileText className="w-3.5 h-3.5 text-carbon dark:text-white/60" />
+                            <div className="w-full h-full bg-[#F4F4F5] dark:bg-[#27272A] flex items-center justify-center">
+                              <FileText className="w-3.5 h-3.5 text-[#71717A] dark:text-[#A1A1AA]" />
                             </div>
                           )}
                         </div>
                         <div className="min-w-0">
-                          <p className="text-sm font-black text-midnight dark:text-white truncate">{deliv.talent?.user?.name || "Talent"}</p>
-                          <p className="text-[10px] font-bold text-carbon/60 dark:text-white/50 mt-0.5 truncate">
+                          <p className="text-sm font-black text-[#18181B] dark:text-[#FAFAFA] truncate">{deliv.talent?.user?.name || "Talent"}</p>
+                          <p className="text-[10px] font-bold text-[#71717A] dark:text-[#A1A1AA] mt-0.5 truncate">
                             {new Date(deliv.submittedAt).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}
                           </p>
                         </div>
@@ -676,12 +670,12 @@ export default function ReportReviewerPage() {
 
                     {/* Event Column */}
                     <td className="px-4 py-4">
-                      <p className="text-xs font-black text-midnight dark:text-white truncate">{deliv.event?.name || "Unlisted Event"}</p>
+                      <p className="text-xs font-black text-[#18181B] dark:text-[#FAFAFA] truncate">{deliv.event?.name || "Unlisted Event"}</p>
                       {deliv.event?.location && (
-                        <p className="text-[10px] font-bold text-carbon/60 dark:text-white/50 mt-0.5 truncate">{deliv.event.location}</p>
+                        <p className="text-[10px] font-bold text-[#71717A] dark:text-[#A1A1AA] mt-0.5 truncate">{deliv.event.location}</p>
                       )}
                       {deliv.event?.date && (
-                        <p className="text-[9px] font-medium text-carbon/50 dark:text-white/40 mt-0.5 truncate">
+                        <p className="text-[9px] font-medium text-[#71717A] dark:text-[#A1A1AA] mt-0.5 truncate">
                           Event: {new Date(deliv.event.date).toLocaleDateString()}
                         </p>
                       )}
@@ -697,16 +691,10 @@ export default function ReportReviewerPage() {
                               href={safeLink} 
                               target="_blank" 
                               rel="noopener noreferrer" 
-                              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[9px] font-black uppercase tracking-widest transition-all border shadow-sm truncate${
-                                isGDrive
-                                  ? "bg-[#F4F4F5] hover:bg-[#F4F4F5] text-charcoal border-border dark:border-border"
-                                  : isDropbox
-                                  ? "bg-[#F4F4F5] hover:bg-[#F4F4F5]/60 text-charcoal dark:bg-[#F4F4F5] dark:text-brand border-border dark:border-border"
-                                  : "bg-[#F4F4F5] hover:bg-[#F4F4F5] text-charcoal border-border dark:border-border"
-                              }`}
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[9px] font-black uppercase tracking-widest transition-all border border-[#E4E4E7] dark:border-[#3F3F46] bg-[#F4F4F5] hover:bg-[#E4E4E7] text-[#18181B] dark:bg-[#27272A] dark:hover:bg-[#3F3F46] dark:text-[#FAFAFA] shadow-sm truncate"
                             >
                               {isGDrive ? (
-                                <FolderArchive className="w-3.5 h-3.5 shrink-0 text-brand" />
+                                <FolderArchive className="w-3.5 h-3.5 shrink-0 text-[#18181B] dark:text-[#FAFAFA]" />
                               ) : (
                                 <ExternalLink className="w-3 h-3 shrink-0" />
                               )}
@@ -715,13 +703,13 @@ export default function ReportReviewerPage() {
 
                             <button
                               onClick={(e) => handleCopyLink(e, safeLink, deliv.id)}
-                              className="p-1.5 rounded-lg bg-black/5 hover:bg-black/10 dark:bg-white/5 dark:hover:bg-white/10 text-midnight dark:text-white border border-black/10 dark:border-white/10 transition-colors shrink-0"
+                              className="p-1.5 rounded-lg bg-[#F4F4F5] dark:bg-[#27272A] hover:bg-[#E4E4E7] dark:hover:bg-[#3F3F46] text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7] dark:border-[#3F3F46] transition-colors shrink-0"
                               title="Copy Deliverable Link"
                             >
                               {copiedId === deliv.id ? (
-                                <Check className="w-3 h-3 text-brand" />
+                                <Check className="w-3 h-3 text-[#18181B] dark:text-white" />
                               ) : (
-                                <Copy className="w-3 h-3 text-carbon dark:text-white/60" />
+                                <Copy className="w-3 h-3 text-[#71717A] dark:text-[#A1A1AA]" />
                               )}
                             </button>
                           </div>
@@ -737,12 +725,12 @@ export default function ReportReviewerPage() {
                                   <div
                                     key={idx}
                                     onClick={() => openImagePreview(deliv.attachments, idx, `${deliv.talent?.user?.name || 'Talent'} - ${deliv.event?.name || 'Deliverable'}`)}
-                                    className="relative w-9 h-9 rounded-lg overflow-hidden border-2 border-white dark:border-midnight hover:z-10 hover:scale-110 cursor-pointer transition-all shadow-sm group/thumb"
+                                    className="relative w-9 h-9 rounded-lg overflow-hidden border-2 border-white dark:border-[#18181B] hover:z-10 hover:scale-110 cursor-pointer transition-all shadow-sm group/thumb"
                                     title="Click to preview image full-screen"
                                   >
                                     <img src={imgUrl} alt="Deliverable proof" className="w-full h-full object-cover" />
                                     {isLastWithMore && (
-                                      <div className="absolute inset-0 bg-midnight/80 backdrop-blur-xs flex items-center justify-center text-white text-[8px] font-black">
+                                      <div className="absolute inset-0 bg-[#18181B]/80 backdrop-blur-xs flex items-center justify-center text-white text-[8px] font-black">
                                         +{deliv.attachments.length - 2}
                                       </div>
                                     )}
@@ -756,7 +744,7 @@ export default function ReportReviewerPage() {
 
                             <button
                               onClick={() => openImagePreview(deliv.attachments, 0, `${deliv.talent?.user?.name || 'Talent'} - ${deliv.event?.name || 'Deliverable'}`)}
-                              className="text-[9px] font-black uppercase tracking-wider text-charcoal hover:underline"
+                              className="text-[9px] font-black uppercase tracking-wider text-[#52525B] dark:text-[#A1A1AA] hover:underline"
                             >
                               {deliv.attachments.length} {deliv.attachments.length === 1 ? "Image" : "Images"}
                             </button>
@@ -764,7 +752,7 @@ export default function ReportReviewerPage() {
                         ) : null}
 
                         {!safeLink && !hasAttachments && (
-                          <span className="text-[10px] font-bold text-carbon/40 dark:text-white/40 italic">No media attached</span>
+                          <span className="text-[10px] font-bold text-[#71717A]/40 dark:text-[#A1A1AA]/40 italic">No media attached</span>
                         )}
                       </div>
                     </td>
@@ -772,11 +760,11 @@ export default function ReportReviewerPage() {
                     {/* Status Column */}
                     <td className="px-4 py-4">
                       <div className="flex flex-col gap-1.5 items-start shrink-0 min-w-[150px]">
-                        <span className={`inline-flex px-2.5 py-1 rounded-full text-[8.5px] font-black uppercase tracking-wider border shadow-xs whitespace-nowrap shrink-0${
-                          deliv.status === "VERIFIED" ? "bg-[#F4F4F5] text-[#18181B] border border-[#E4E4E7]/60" :
-                          deliv.status === "UNDER_REVIEW" ? "bg-[#F4F4F5] text-[#52525B] border border-[#E4E4E7]/70" :
-                          deliv.status === "REJECTED" ? "bg-[#F4F4F5] text-[#18181B] border border-[#E4E4E7]" :
-                          "bg-black/5 text-carbon dark:text-white/60 border-black/10 dark:border-white/5"
+                        <span className={`inline-flex px-2.5 py-1 rounded-full text-[8.5px] font-black uppercase tracking-wider border shadow-xs whitespace-nowrap shrink-0 ${
+                          deliv.status === "VERIFIED" ? "bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border-[#E4E4E7] dark:border-[#3F3F46]" :
+                          deliv.status === "UNDER_REVIEW" ? "bg-[#F4F4F5] dark:bg-[#27272A] text-[#71717A] dark:text-[#A1A1AA] border-[#E4E4E7] dark:border-[#3F3F46]" :
+                          deliv.status === "REJECTED" ? "bg-[#18181B] text-white dark:bg-white dark:text-[#18181B] border-[#18181B] dark:border-[#FAFAFA]" :
+                          "bg-[#F4F4F5] dark:bg-[#27272A] text-[#71717A] dark:text-[#A1A1AA] border-[#E4E4E7] dark:border-[#3F3F46]"
                         }`}>
                           {formatEnum(deliv.status)}
                         </span>
@@ -797,13 +785,13 @@ export default function ReportReviewerPage() {
                           onClick={() => handleToggleFeatured(deliv)}
                           disabled={isProcessingAction || !deliv.attachments || deliv.attachments.length === 0}
                           title={!deliv.attachments || deliv.attachments.length === 0 ? "Deliverable must have an uploaded image to feature on Visual Mastery" : "Toggle Showcase on Landing Page"}
-                          className={`px-2 py-1.5 rounded-lg border text-[8.5px] font-black uppercase tracking-wider transition-all flex items-center gap-1 whitespace-nowrap shrink-0 disabled:opacity-40 disabled:cursor-not-allowed${
+                          className={`px-2 py-1.5 rounded-lg border text-[8.5px] font-black uppercase tracking-wider transition-all flex items-center gap-1 whitespace-nowrap shrink-0 disabled:opacity-40 disabled:cursor-not-allowed ${
                             deliv.isFeatured 
-                              ? "bg-brand text-white border-brand shadow-md shadow-black/10" 
-                              : "bg-white hover:bg-black/5 text-midnight dark:text-white border-black/10 dark:border-white/10"
+                              ? "bg-[#18181B] text-white dark:bg-[#FAFAFA] dark:text-[#18181B] border-[#18181B] dark:border-[#FAFAFA] shadow-md shadow-black/10" 
+                              : "bg-white hover:bg-[#F4F4F5] dark:bg-[#27272A] dark:hover:bg-[#3F3F46] text-[#18181B] dark:text-[#FAFAFA] border-[#E4E4E7] dark:border-[#3F3F46]"
                           }`}
                         >
-                          <Star className={`w-3 h-3 ${deliv.isFeatured ? "text-brand fill-brand" : "text-brand"}`} />
+                          <Star className={`w-3 h-3 ${deliv.isFeatured ? "text-current fill-current" : "text-[#18181B] dark:text-[#FAFAFA]"}`} />
                           <span>{deliv.isFeatured ? "Featured" : "Showcase"}</span>
                         </button>
 
@@ -812,7 +800,7 @@ export default function ReportReviewerPage() {
                             <button 
                               onClick={() => handleApproveReport(deliv.id, deliv.talent?.user?.name, deliv.event?.name)}
                               disabled={isProcessingAction}
-                              className="px-2.5 py-1.5 rounded-lg border border-charcoal bg-charcoal hover:bg-black text-white text-[8.5px] font-black uppercase tracking-wider shadow-sm transition-all whitespace-nowrap shrink-0 disabled:opacity-50"
+                              className="px-2.5 py-1.5 rounded-lg border border-[#18181B] bg-[#18181B] hover:bg-[#27272A] text-white dark:border-[#FAFAFA] dark:bg-[#FAFAFA] dark:hover:bg-[#E4E4E7] dark:text-[#18181B] text-[8.5px] font-black uppercase tracking-wider shadow-sm transition-all whitespace-nowrap shrink-0 disabled:opacity-50"
                             >
                               Approve
                             </button>
@@ -839,15 +827,15 @@ export default function ReportReviewerPage() {
             {fetchError ? (
               <AlertCircle className="w-10 h-10 mx-auto mb-3 text-danger" />
             ) : (
-              <FileCheck className="w-10 h-10 mx-auto mb-3 text-midnight dark:text-white opacity-50" />
+              <FileCheck className="w-10 h-10 mx-auto mb-3 text-[#18181B] dark:text-[#FAFAFA] opacity-50" />
             )}
-            <p className="text-sm font-black text-midnight dark:text-white">
+            <p className="text-sm font-black text-[#18181B] dark:text-[#FAFAFA]">
               {fetchError ? "Failed to Load Reports" : "No Reports Found"}
             </p>
             {fetchError && (
               <button
                 onClick={() => loadData()}
-                className="mt-4 px-4 py-2 rounded-xl bg-midnight dark:bg-white text-white dark:text-midnight text-xs font-black uppercase tracking-wider hover:scale-102 transition-all cursor-pointer shadow-sm"
+                className="mt-4 px-4 py-2 rounded-xl bg-[#18181B] dark:bg-[#FAFAFA] text-white dark:text-[#18181B] text-xs font-black uppercase tracking-wider hover:scale-102 transition-all cursor-pointer shadow-sm"
               >
                 Retry Loading
               </button>
@@ -875,7 +863,7 @@ export default function ReportReviewerPage() {
               animate={{ opacity: 1 }} 
               exit={{ opacity: 0 }}
               onClick={() => setRejectModalOpen(false)}
-              className="fixed inset-0 bg-midnight/70 backdrop-blur-md z-50"
+              className="fixed inset-0 bg-[#18181B]/70 backdrop-blur-md z-50"
             />
             <motion.div 
               initial={{ scale: 0.95, opacity: 0 }} 
@@ -976,7 +964,7 @@ export default function ReportReviewerPage() {
               animate={{ opacity: 1 }} 
               exit={{ opacity: 0 }}
               onClick={() => setFeatureModalOpen(false)}
-              className="fixed inset-0 bg-midnight/70 backdrop-blur-md z-50"
+              className="fixed inset-0 bg-[#18181B]/70 backdrop-blur-md z-50"
             />
             <motion.div 
               initial={{ scale: 0.95, opacity: 0 }} 

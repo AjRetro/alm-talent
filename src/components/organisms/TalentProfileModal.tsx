@@ -143,11 +143,16 @@ export function TalentProfileModal({
     }
   };
 
+  const [prevIdentifier, setPrevIdentifier] = useState<string | null>(null);
+  if (isOpen && talentIdentifier !== prevIdentifier) {
+    setPrevIdentifier(talentIdentifier);
+    setIsLoading(true);
+  }
+
   useEffect(() => {
     if (!isOpen || !talentIdentifier) return;
 
     let isMounted = true;
-    setIsLoading(true);
 
     getTalentQuickProfile(talentIdentifier)
       .then((res) => {
@@ -166,7 +171,7 @@ export function TalentProfileModal({
   }, [isOpen, talentIdentifier]);
 
   // Handle Drag Gestures (Drag-to-Dismiss)
-  const handleDragEnd = (_: any, info: PanInfo) => {
+  const handleDragEnd = (_: unknown, info: PanInfo) => {
     // If dragged downwards more than 80px or with sufficient downward velocity, dismiss
     if (info.offset.y > 80 || info.velocity.y > 350) {
       onClose();
@@ -177,7 +182,7 @@ export function TalentProfileModal({
 
   return (
     <AnimatePresence>
-      <div className="absolute inset-0 z-50 flex flex-col justify-end overflow-hidden">
+      <div data-lenis-prevent className="absolute inset-0 z-50 flex flex-col justify-end overflow-hidden">
         {/* Backdrop overlay */}
         <motion.div
           initial={{ opacity: 0 }}
@@ -251,16 +256,16 @@ export function TalentProfileModal({
 
               <button
                 onClick={onClose}
-                className="w-7 h-7 rounded-full bg-white/10 flex items-center justify-center text-white/80 hover:text-white hover:bg-white/20 transition-all"
+                className="w-11 h-11 min-h-[44px] min-w-[44px] rounded-full bg-white/10 flex items-center justify-center text-white/80 hover:text-white hover:bg-white/20 transition-all cursor-pointer"
                 aria-label="Close profile"
               >
-                <X size={14} />
+                <X size={16} />
               </button>
             </div>
           </div>
 
           {/* Scrollable Content or Skeleton Loader */}
-          <div className="flex-1 overflow-y-auto custom-scrollbar bg-white dark:bg-[#09090B] text-midnight dark:text-white pb-24 overscroll-contain">
+          <div data-lenis-prevent className="flex-1 overflow-y-auto custom-scrollbar bg-white dark:bg-[#09090B] text-midnight dark:text-white pb-24 overscroll-contain">
             {isLoading ? (
               <TalentProfileSkeleton />
             ) : !profile ? (
@@ -379,7 +384,7 @@ export function TalentProfileModal({
                       Client Testimonials
                     </h3>
                     <div className="space-y-2">
-                      {profile.reviews.map((rev: any) => (
+                      {profile.reviews.map((rev: { id: string | number; authorName: string; rating?: number; comment?: string }) => (
                         <div
                           key={rev.id}
                           className="p-3 rounded-xl bg-black/[0.02] dark:bg-white/[0.03] border border-black/5 dark:border-white/5 space-y-1 text-xs"

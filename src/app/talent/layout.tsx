@@ -71,7 +71,7 @@ const SidebarContent = ({ pathname, setIsSettingsOpen, onLogoutClick, session, s
       </div>
 
       {/* Nav */}
-      <div className="flex-1 min-h-0 py-6 px-4 overflow-y-auto custom-scrollbar dark:dark-scrollbar space-y-8">
+      <div data-lenis-prevent className="flex-1 min-h-0 py-6 px-4 overflow-y-auto custom-scrollbar dark:dark-scrollbar space-y-8">
         {/* Workspace */}
         <div className="space-y-1">
           <p className="text-[9px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA] px-4 mb-4">Workspace</p>
@@ -159,12 +159,16 @@ export default function TalentLayout({ children }: { children: React.ReactNode }
 
   const userId = (session?.user as any)?.id;
 
-  // Close sidebar on route change
-  useEffect(() => { setIsMobileMenuOpen(false); }, [pathname]);
+  // Close sidebar on route change without cascading renders
+  const [prevPathname, setPrevPathname] = useState(pathname);
+  if (pathname !== prevPathname) {
+    setPrevPathname(pathname);
+    setIsMobileMenuOpen(false);
+  }
 
-  // Prevent background scrolling while mobile sidebar is open
+  // Prevent background scrolling while mobile sidebar or settings drawer is open
   useEffect(() => {
-    if (isMobileMenuOpen) {
+    if (isMobileMenuOpen || isSettingsOpen) {
       document.body.style.overflow = "hidden";
     } else {
       document.body.style.overflow = "";
@@ -172,12 +176,14 @@ export default function TalentLayout({ children }: { children: React.ReactNode }
     return () => {
       document.body.style.overflow = "";
     };
-  }, [isMobileMenuOpen]);
+  }, [isMobileMenuOpen, isSettingsOpen]);
 
-  // Sync display name from session
-  useEffect(() => {
+  // Sync display name from session during render
+  const [prevSessionName, setPrevSessionName] = useState(session?.user?.name);
+  if (session?.user?.name !== prevSessionName) {
+    setPrevSessionName(session?.user?.name);
     if (session?.user?.name) setDisplayName(session.user.name);
-  }, [session?.user?.name]);
+  }
 
   // Load smart notifications
   useEffect(() => {
@@ -281,7 +287,7 @@ export default function TalentLayout({ children }: { children: React.ReactNode }
   const shownName    = displayName || session?.user?.name || "Star Talent";
 
   return (
-    <div className="min-h-screen bg-[#FAFAFA] dark:bg-[#09090B] text-[#18181B] dark:text-[#FAFAFA] flex relative z-10 font-sans overflow-hidden selection:bg-[#18181B] selection:text-white dark:selection:bg-[#FAFAFA] dark:selection:text-[#18181B]">
+    <div className="min-h-screen bg-[#FAFAFA] dark:bg-[#09090B] text-[#18181B] dark:text-[#FAFAFA] flex relative z-10 font-sans overflow-x-clip selection:bg-[#18181B] selection:text-white dark:selection:bg-[#FAFAFA] dark:selection:text-[#18181B]">
 
       {/* Background orbs */}
       <div className="fixed inset-0 z-0 pointer-events-none opacity-60">
@@ -309,11 +315,13 @@ export default function TalentLayout({ children }: { children: React.ReactNode }
             <motion.div initial={{ opacity:0 }} animate={{ opacity:1 }} exit={{ opacity:0 }}
               onClick={() => setIsMobileMenuOpen(false)}
               className="fixed inset-0 bg-[#18181B]/60 backdrop-blur-sm z-40 lg:hidden" />
-            <motion.aside initial={{ x:"-100%" }} animate={{ x:0 }} exit={{ x:"-100%" }}
+            <motion.aside data-lenis-prevent initial={{ x:"-100%" }} animate={{ x:0 }} exit={{ x:"-100%" }}
               transition={{ type:"spring", bounce:0, duration:0.4 }}
               className="fixed top-0 left-0 bottom-0 h-dvh max-h-dvh w-[300px] bg-white/95 dark:bg-[#18181B]/95 backdrop-blur-3xl text-[#18181B] dark:text-[#FAFAFA] z-50 shadow-2xl flex flex-col lg:hidden border-r border-[#E4E4E7] dark:border-[#27272A] overflow-hidden">
               <button onClick={() => setIsMobileMenuOpen(false)}
-                className="absolute top-8 right-6 w-10 h-10 bg-[#F4F4F5] dark:bg-[#27272A] rounded-full flex items-center justify-center text-[#18181B] dark:text-[#FAFAFA] hover:bg-[#E4E4E7] dark:hover:bg-[#3F3F46] border border-[#E4E4E7] dark:border-[#3F3F46] transition-colors">
+                className="absolute top-8 right-6 w-11 h-11 min-h-[44px] min-w-[44px] bg-[#F4F4F5] dark:bg-[#27272A] rounded-full flex items-center justify-center text-[#18181B] dark:text-[#FAFAFA] hover:bg-[#E4E4E7] dark:hover:bg-[#3F3F46] border border-[#E4E4E7] dark:border-[#3F3F46] transition-colors"
+                aria-label="Close mobile navigation"
+              >
                 <X size={18} />
               </button>
               <SidebarContent 
@@ -329,7 +337,7 @@ export default function TalentLayout({ children }: { children: React.ReactNode }
       </AnimatePresence>
 
       {/* Main content */}
-      <main className="flex-1 lg:ml-[312px] min-h-screen flex flex-col w-full relative z-10 px-3 sm:px-6 lg:px-8 max-w-[1600px] mx-auto">
+      <main className="flex-1 lg:ml-[312px] min-h-screen flex flex-col w-full relative z-10 px-3 sm:px-6 lg:px-8 max-w-[1600px] mx-auto overflow-x-clip">
 
         {/* ── Top Header ── */}
         <header className="h-[74px] sm:h-[88px] mt-2 sm:mt-4 px-4 sm:px-8 flex items-center justify-between bg-white/80 dark:bg-[#18181B]/80 backdrop-blur-xl rounded-[1.5rem] sm:rounded-[2rem] border border-[#E4E4E7] dark:border-[#27272A] shadow-[0_10px_40px_rgba(0,0,0,0.03)] dark:shadow-none z-30 sticky top-2 sm:top-4 shrink-0">
@@ -498,6 +506,7 @@ export default function TalentLayout({ children }: { children: React.ReactNode }
               onClick={() => setIsSettingsOpen(false)}
               className="fixed inset-0 bg-[#18181B]/60 backdrop-blur-md z-50" />
             <motion.div
+              data-lenis-prevent
               initial={{ x:"100%", opacity:0 }} animate={{ x:0, opacity:1 }} exit={{ x:"100%", opacity:0 }}
               transition={{ type:"spring", damping:25, stiffness:200 }}
               className="fixed top-0 right-0 bottom-0 w-full sm:w-[450px] bg-white dark:bg-[#18181B] text-[#18181B] dark:text-[#FAFAFA] shadow-[-20px_0_60px_-15px_rgba(0,0,0,0.3)] z-50 flex flex-col border-l border-[#E4E4E7] dark:border-[#27272A] overflow-y-auto"
@@ -506,7 +515,9 @@ export default function TalentLayout({ children }: { children: React.ReactNode }
               <div className="p-8 border-b border-[#E4E4E7] dark:border-[#27272A] flex justify-between items-center sticky top-0 bg-white/90 dark:bg-[#18181B]/90 backdrop-blur-xl z-10">
                 <h2 className="text-xl font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tight">Talent Settings</h2>
                 <button onClick={() => setIsSettingsOpen(false)}
-                  className="w-10 h-10 rounded-full bg-[#F4F4F5] dark:bg-[#27272A] flex items-center justify-center hover:bg-[#E4E4E7] dark:hover:bg-[#3F3F46] text-[#18181B] dark:text-[#FAFAFA] transition-colors">
+                  className="w-11 h-11 min-h-[44px] min-w-[44px] rounded-full bg-[#F4F4F5] dark:bg-[#27272A] flex items-center justify-center hover:bg-[#E4E4E7] dark:hover:bg-[#3F3F46] text-[#18181B] dark:text-[#FAFAFA] transition-colors"
+                  aria-label="Close talent settings"
+                >
                   <X className="w-5 h-5 text-current" />
                 </button>
               </div>

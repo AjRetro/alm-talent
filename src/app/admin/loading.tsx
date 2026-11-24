@@ -3,7 +3,7 @@ export default function AdminLoading() {
   return (
     <div className="flex flex-col gap-6 relative pb-10 font-sans animate-pulse">
       {/* Module Header Skeleton */}
-      <div className="relative overflow-hidden rounded-3xl bg-white/80 dark:bg-midnight/60 border border-black/10 dark:border-white/10 p-6 sm:p-8 backdrop-blur-xl shadow-sm">
+      <div className="relative overflow-hidden rounded-3xl bg-white/80 dark:bg-[#18181B]/60 border border-black/10 dark:border-white/10 p-6 sm:p-8 backdrop-blur-xl shadow-sm">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div className="flex items-center gap-4">
             {/* Header Icon Placeholder */}
@@ -26,7 +26,7 @@ export default function AdminLoading() {
         {[1, 2, 3, 4].map((i) => (
           <div 
             key={i} 
-            className="p-5 rounded-2xl bg-white/80 dark:bg-midnight/60 border border-black/10 dark:border-white/10 backdrop-blur-xl shadow-sm flex flex-col justify-between h-28"
+            className="p-5 rounded-2xl bg-white/80 dark:bg-[#18181B]/60 border border-black/10 dark:border-white/10 backdrop-blur-xl shadow-sm flex flex-col justify-between h-28"
           >
             <div className="flex items-center justify-between">
               <div className="h-2.5 w-20 rounded bg-black/5 dark:bg-white/10" />
@@ -38,7 +38,7 @@ export default function AdminLoading() {
       </div>
 
       {/* Data Table / List Skeleton */}
-      <div className="rounded-3xl bg-white/80 dark:bg-midnight/60 border border-black/10 dark:border-white/10 backdrop-blur-xl shadow-sm overflow-hidden">
+      <div className="rounded-3xl bg-white/80 dark:bg-[#18181B]/60 border border-black/10 dark:border-white/10 backdrop-blur-xl shadow-sm overflow-hidden">
         {/* Table Filter Bar Placeholder */}
         <div className="p-4 sm:p-6 border-b border-black/5 dark:border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="h-10 w-full sm:w-72 rounded-xl bg-black/5 dark:bg-white/10" />

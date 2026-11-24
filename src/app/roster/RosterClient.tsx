@@ -497,7 +497,7 @@ export default function RosterClient({
                 <div
                   onMouseEnter={() => setIsSpotlightPaused(true)}
                   onMouseLeave={() => setIsSpotlightPaused(false)}
-                  className="lg:col-span-7 bg-[#18181B] rounded-3xl overflow-hidden relative border border-[#27272A] shadow-xl group h-[380px] lg:h-full flex flex-col justify-between"
+                  className="lg:col-span-7 bg-[#18181B] rounded-3xl overflow-hidden relative border border-[#27272A] shadow-xl group h-[400px] lg:h-full flex flex-col justify-between"
                 >
                   <Link
                     href={`/roster/${activeSpotlight.id}`}
@@ -505,16 +505,47 @@ export default function RosterClient({
                     aria-label={`View spotlight profile of ${activeSpotlight.name}`}
                   />
 
-                  {/* Background Portrait with Scrim */}
-                  <Image
-                    src={activeSpotlight.image}
-                    alt={activeSpotlight.name}
-                    fill
-                    priority
-                    sizes="(max-width: 1024px) 100vw, 60vw"
-                    className="object-cover object-center lg:object-[center_35%] opacity-85 filter contrast-105 group-hover:scale-105 transition-transform duration-700 ease-out"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#18181B] via-[#18181B]/55 to-transparent pointer-events-none" />
+                  {/* Atmospheric ambient glow from talent portrait */}
+                  <div className="absolute inset-0 overflow-hidden pointer-events-none opacity-20 filter blur-3xl scale-110">
+                    <Image
+                      src={activeSpotlight.image}
+                      alt=""
+                      fill
+                      sizes="100px"
+                      className="object-cover object-center"
+                      aria-hidden
+                    />
+                  </div>
+
+                  {/* Crisp Editorial Portrait:
+                      Centered framing across viewports ensures talent's face and expression are prominent,
+                      while multi-directional scrim preserves high-contrast legibility for tags and metadata */}
+                  <div className="absolute inset-0 overflow-hidden pointer-events-none">
+                    <AnimatePresence mode="wait">
+                      <motion.div
+                        key={activeSpotlight.id}
+                        initial={{ opacity: 0, scale: 1.04 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        exit={{ opacity: 0 }}
+                        transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                        className="relative w-full h-full"
+                      >
+                        <Image
+                          src={activeSpotlight.image}
+                          alt={activeSpotlight.name}
+                          fill
+                          priority
+                          sizes="(max-width: 1024px) 100vw, 60vw"
+                          style={{ objectPosition: "center 38%" }}
+                          className="object-cover [object-position:center_38%] opacity-100 filter contrast-105 group-hover:scale-105 transition-transform duration-700 ease-out"
+                        />
+                        {/* Dynamic multi-directional scrim: deep obsidian base for bottom text, subtle top vignette for badges */}
+                        <div className="absolute inset-x-0 bottom-0 h-48 sm:h-52 bg-gradient-to-t from-[#18181B] via-[#18181B]/85 to-transparent pointer-events-none" />
+                        <div className="hidden sm:block absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-[#18181B]/40 to-transparent pointer-events-none" />
+                        <div className="absolute inset-x-0 top-0 h-16 sm:h-20 bg-gradient-to-b from-black/40 via-black/15 to-transparent pointer-events-none" />
+                      </motion.div>
+                    </AnimatePresence>
+                  </div>
 
                   {/* Card Top: Tag + Live Star Rating */}
                   <div className="relative z-20 p-6 sm:p-8 flex items-center justify-between">
@@ -532,24 +563,34 @@ export default function RosterClient({
 
                   {/* Card Bottom: Metadata & Rate Range */}
                   <div className="relative z-20 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-                    <div>
-                      <span className="text-[10px] font-mono uppercase tracking-[0.22em] text-[#A1A1AA] block mb-1">
-                        {activeSpotlight.category}
-                      </span>
-                      <h3 className="text-2xl sm:text-4xl font-heading font-black text-white tracking-tight uppercase leading-tight">
-                        {activeSpotlight.name}
-                      </h3>
-                      <p className="text-xs font-mono text-[#D4D4D8] mt-1.5">
-                        Negotiable Rate:{" "}
-                        <strong className="text-white font-bold">
-                          ₱{Number(activeSpotlight.minRate).toLocaleString()} – ₱{Number(activeSpotlight.maxRate).toLocaleString()}
-                        </strong>
-                      </p>
+                    <div className="max-w-full sm:max-w-[60%] lg:max-w-[55%]">
+                      <AnimatePresence mode="wait">
+                        <motion.div
+                          key={activeSpotlight.id}
+                          initial={{ opacity: 0, y: 6 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0, y: -6 }}
+                          transition={{ duration: 0.3 }}
+                        >
+                          <span className="text-[10px] font-mono uppercase tracking-[0.22em] text-[#A1A1AA] block mb-1">
+                            {activeSpotlight.category}
+                          </span>
+                          <h3 className="text-2xl sm:text-3xl lg:text-4xl font-heading font-black text-white tracking-tight uppercase leading-tight line-clamp-2 drop-shadow-md">
+                            {activeSpotlight.name}
+                          </h3>
+                          <p className="text-xs font-mono text-[#E4E4E7] mt-1.5 drop-shadow-sm">
+                            Negotiable Rate:{" "}
+                            <strong className="text-white font-bold">
+                              ₱{Number(activeSpotlight.minRate).toLocaleString()} – ₱{Number(activeSpotlight.maxRate).toLocaleString()}
+                            </strong>
+                          </p>
+                        </motion.div>
+                      </AnimatePresence>
                     </div>
 
-                    <div className="flex items-center gap-2 self-end sm:self-auto">
+                    <div className="flex items-center gap-2 self-end sm:self-auto shrink-0 relative z-30">
                       {/* Manual Prev/Next Carousel Arrows */}
-                      <div className="flex items-center gap-1.5 mr-2 relative z-30">
+                      <div className="flex items-center gap-1.5 mr-2">
                         <button
                           type="button"
                           onClick={(e) => {
@@ -643,7 +684,8 @@ export default function RosterClient({
                                 alt={performer.name}
                                 fill
                                 sizes="40px"
-                                className="object-cover"
+                                style={{ objectPosition: "center 38%" }}
+                                className="object-cover [object-position:center_38%]"
                               />
                             </div>
 

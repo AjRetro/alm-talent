@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useRef, useState, useEffect, useCallback } from "react";
-import { PenLine, Type, RotateCcw, Check } from "lucide-react";
+import { PenLine, Type, RotateCcw } from "lucide-react";
 
 export interface SignaturePadProps {
   value?: string; // Existing base64 PNG data URL or empty
@@ -377,13 +377,13 @@ export function SignaturePad({
 
       {/* Main Interactive Canvas / Type Pad */}
       {mode === "DRAW" ? (
-        <div ref={containerRef} className="relative w-full">
+        <div ref={containerRef} data-lenis-prevent className="relative w-full touch-none">
           <div
-            className="relative w-full rounded-2xl border-2 border-dashed border-[#E4E4E7] hover:border-[#18181B]/40 dark:border-[#3F3F46] dark:hover:border-white/40 bg-[#FFFFFF] dark:bg-[#18181B] transition-colors overflow-hidden shadow-sm"
+            className="relative w-full rounded-2xl border-2 border-dashed border-[#E4E4E7] hover:border-[#18181B]/40 dark:border-[#3F3F46] dark:hover:border-white/40 bg-[#FFFFFF] dark:bg-[#18181B] transition-colors overflow-hidden shadow-sm touch-none overscroll-none"
             style={{ height: `${height}px` }}
           >
             {/* Visual Dashed Baseline Guide (Rendered behind canvas so it never exports into signature PNG) */}
-            <div className="absolute inset-x-6 bottom-10 border-b border-dashed border-[#E4E4E7] dark:border-[#27272A] pointer-events-none flex items-center justify-between">
+            <div className="absolute inset-x-6 bottom-10 border-b border-dashed border-[#E4E4E7] dark:border-[#27272A] pointer-events-none flex items-center justify-between select-none">
               <span className="text-[9px] font-mono uppercase tracking-widest text-[#A1A1AA] dark:text-[#71717A]">
                 Sign Above Baseline
               </span>
@@ -400,7 +400,7 @@ export function SignaturePad({
               onPointerUp={handlePointerUp}
               onPointerCancel={handlePointerUp}
               style={{ touchAction: "none", userSelect: "none" }}
-              className="absolute inset-0 w-full h-full cursor-crosshair"
+              className="absolute inset-0 w-full h-full cursor-crosshair touch-none overscroll-none select-none"
             />
 
             {/* Placeholder Prompt (Visible only before drawing) */}

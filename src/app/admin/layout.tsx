@@ -31,7 +31,7 @@ const Sidebar = ({ pathname, isCEO, isFinance, isComms, setIsSettingsOpen, onLog
         </div>
       </div>
 
-      <div className="flex-1 min-h-0 py-6 px-4 overflow-y-auto custom-scrollbar dark:dark-scrollbar space-y-8">
+      <div data-lenis-prevent className="flex-1 min-h-0 py-6 px-4 overflow-y-auto custom-scrollbar dark:dark-scrollbar space-y-8">
         
         {/* OPERATIONS CATEGORY */}
         <div className="space-y-2">
@@ -148,9 +148,12 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   }, [searchQuery]);
 
 
-  useEffect(() => {
+  // Close mobile sidebar on route change without cascading renders
+  const [prevPathname, setPrevPathname] = useState(pathname);
+  if (pathname !== prevPathname) {
+    setPrevPathname(pathname);
     setIsMobileMenuOpen(false);
-  }, [pathname]);
+  }
 
   // Lock body scroll when mobile sidebar is open
   useEffect(() => {
@@ -164,10 +167,12 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     };
   }, [isMobileMenuOpen]);
 
-  // Sync display name from session
-  useEffect(() => {
+  // Sync display name from session during render
+  const [prevSessionName, setPrevSessionName] = useState(session?.user?.name);
+  if (session?.user?.name !== prevSessionName) {
+    setPrevSessionName(session?.user?.name);
     if (session?.user?.name) setDisplayName(session.user.name);
-  }, [session?.user?.name]);
+  }
 
   // Pre-fill settings form when panel opens
   useEffect(() => {
@@ -208,8 +213,8 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   if (status === "loading") {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center bg-background relative z-10">
-        <motion.div animate={{ rotate: 360 }} transition={{ duration: 2, repeat: Infinity, ease: "linear" }} className="w-12 h-12 border-4 border-midnight/10 dark:border-white/10 border-t-gold rounded-full mb-6 shadow-lg shadow-black/10" />
-        <p className="text-[10px] font-black uppercase tracking-widest text-carbon dark:text-white/60 animate-pulse">Initializing Command Center...</p>
+        <motion.div animate={{ rotate: 360 }} transition={{ duration: 2, repeat: Infinity, ease: "linear" }} className="w-12 h-12 border-4 border-[#18181B]/10 dark:border-white/10 border-t-[#18181B] dark:border-t-white rounded-full mb-6 shadow-lg shadow-black/10" />
+        <p className="text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-white/60 animate-pulse">Initializing Command Center...</p>
       </div>
     );
   }
@@ -260,8 +265,20 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
 
 
+  // Lock body scroll when mobile menu is open
+  useEffect(() => {
+    if (isMobileMenuOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [isMobileMenuOpen]);
+
   return (
-    <div className="min-h-screen bg-[#FAFAFA] dark:bg-[#09090B] text-[#18181B] dark:text-[#FAFAFA] flex relative z-10 font-sans overflow-hidden">
+    <div className="min-h-screen bg-[#FAFAFA] dark:bg-[#09090B] text-[#18181B] dark:text-[#FAFAFA] flex relative z-10 font-sans overflow-x-clip">
       <div className="fixed inset-0 z-0 pointer-events-none opacity-60">
         <motion.div animate={{ x: [0, 50, 0], y: [0, 30, 0] }} transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }} className="absolute top-[-10%] right-[-5%] w-[600px] h-[600px] bg-brand/5 rounded-full blur-[120px]" />
         <motion.div animate={{ x: [0, -50, 0], y: [0, -30, 0] }} transition={{ duration: 20, repeat: Infinity, ease: "easeInOut" }} className="absolute bottom-[-10%] left-[-5%] w-[500px] h-[500px] bg-[#FAFAFA] dark:bg-[#18181B] rounded-full blur-[120px]" />
@@ -275,8 +292,8 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         {isMobileMenuOpen && (
           <>
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setIsMobileMenuOpen(false)} className="fixed inset-0 bg-[#18181B]/60 backdrop-blur-sm z-40 lg:hidden" />
-            <motion.aside initial={{ x: "-100%" }} animate={{ x: 0 }} exit={{ x: "-100%" }} transition={{ type: "spring", bounce: 0, duration: 0.4 }} className="fixed top-0 left-0 bottom-0 h-dvh max-h-dvh w-[300px] bg-white/95 dark:bg-[#18181B]/95 backdrop-blur-3xl text-[#18181B] dark:text-[#FAFAFA] z-50 shadow-2xl flex flex-col lg:hidden border-r border-[#E4E4E7] dark:border-[#27272A] overflow-hidden">
-              <button onClick={() => setIsMobileMenuOpen(false)} className="absolute top-8 right-6 w-10 h-10 bg-[#F4F4F5] dark:bg-[#27272A] rounded-full flex items-center justify-center text-[#18181B] dark:text-[#FAFAFA] hover:bg-[#E4E4E7] dark:hover:bg-[#3F3F46] border border-[#E4E4E7] dark:border-[#3F3F46] transition-colors">
+            <motion.aside data-lenis-prevent initial={{ x: "-100%" }} animate={{ x: 0 }} exit={{ x: "-100%" }} transition={{ type: "spring", bounce: 0, duration: 0.4 }} className="fixed top-0 left-0 bottom-0 h-dvh max-h-dvh w-[300px] max-w-[85vw] bg-white/95 dark:bg-[#18181B]/95 backdrop-blur-3xl text-[#18181B] dark:text-[#FAFAFA] z-50 shadow-2xl flex flex-col lg:hidden border-r border-[#E4E4E7] dark:border-[#27272A] overflow-hidden">
+              <button onClick={() => setIsMobileMenuOpen(false)} aria-label="Close menu" className="absolute top-5 right-5 w-11 h-11 min-h-[44px] min-w-[44px] bg-[#F4F4F5] dark:bg-[#27272A] rounded-full flex items-center justify-center text-[#18181B] dark:text-[#FAFAFA] hover:bg-[#E4E4E7] dark:hover:bg-[#3F3F46] border border-[#E4E4E7] dark:border-[#3F3F46] transition-colors cursor-pointer z-50">
                 <X size={18} />
               </button>
               <Sidebar pathname={pathname} isCEO={isCEO} isFinance={isFinance} isComms={isComms} setIsSettingsOpen={setIsSettingsOpen} onLogoutClick={() => setIsLogoutModalOpen(true)} session={session} roleDisplay={roleDisplay} displayName={displayName} />
@@ -285,7 +302,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         )}
       </AnimatePresence>
 
-      <main className="flex-1 lg:ml-[312px] min-h-screen flex flex-col w-full min-w-0 relative z-10 px-3 sm:px-6 lg:px-8 max-w-[1600px] mx-auto overflow-x-hidden">
+      <main className="flex-1 lg:ml-[312px] min-h-screen flex flex-col w-full min-w-0 relative z-10 px-3 sm:px-6 lg:px-8 max-w-[1600px] mx-auto overflow-x-clip">
         <header className="h-[76px] sm:h-[88px] mt-2 sm:mt-4 px-4 sm:px-8 flex items-center justify-between bg-white/80 dark:bg-[#18181B]/80 backdrop-blur-xl rounded-[1.5rem] sm:rounded-[2rem] border border-[#E4E4E7] dark:border-[#27272A] shadow-[0_10px_40px_rgba(0,0,0,0.03)] dark:shadow-none z-30 sticky top-2 sm:top-4 shrink-0">
           <div className="flex items-center gap-3 sm:gap-4">
             <button onClick={() => setIsMobileMenuOpen(true)} className="lg:hidden w-11 h-11 sm:w-12 sm:h-12 bg-black/5 dark:bg-white/5 border border-transparent dark:border-[#27272A] rounded-[1.2rem] flex items-center justify-center text-[#18181B] dark:text-[#FAFAFA] shadow-inner hover:bg-white dark:hover:bg-[#27272A] hover:border-[#E4E4E7] dark:hover:border-[#3F3F46] transition-all shrink-0">
@@ -464,7 +481,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             <motion.div 
               initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
               onClick={() => setIsSettingsOpen(false)}
-              className="fixed inset-0 bg-midnight/60 backdrop-blur-md z-50"
+              className="fixed inset-0 bg-[#18181B]/60 backdrop-blur-md z-50"
             />
             <motion.div 
               initial={{ x: "100%", opacity: 0 }} animate={{ x: 0, opacity: 1 }} exit={{ x: "100%", opacity: 0 }}

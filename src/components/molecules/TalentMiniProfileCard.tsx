@@ -53,7 +53,8 @@ export const TalentMiniProfileCard: React.FC<TalentMiniProfileCardProps> = ({
           <img
             src={avatarUrl}
             alt={talent.name}
-            className="w-11 h-11 rounded-xl object-cover border border-[#E4E4E7]/60 dark:border-[#27272A] shadow-sm"
+            style={{ objectPosition: "center 35%" }}
+            className="w-11 h-11 rounded-xl object-cover [object-position:center_35%] border border-[#E4E4E7]/60 dark:border-[#27272A] shadow-sm"
           />
           <span className="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-brand ring-2 ring-white dark:ring-[#09090B] flex items-center justify-center">
             <span className="w-1.5 h-1.5 rounded-full bg-white" />

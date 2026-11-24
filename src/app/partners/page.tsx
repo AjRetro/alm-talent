@@ -165,12 +165,12 @@ const PARTNER_TYPE_OPTIONS: Array<{
   value: "EVENT_SPONSORSHIP" | "EXCLUSIVE_VENUE" | "MEDIA_PARTNER" | "CO_ORGANIZER" | "OTHER";
   label: string;
 }> = [
-  { value: "EVENT_SPONSORSHIP", label: "Event Sponsorship" },
-  { value: "EXCLUSIVE_VENUE", label: "Exclusive Venue Partner" },
-  { value: "MEDIA_PARTNER", label: "Media & Broadcasting Partner" },
-  { value: "CO_ORGANIZER", label: "Co-Organizer & Production House" },
-  { value: "OTHER", label: "Other Enterprise Collaboration" },
-];
+    { value: "EVENT_SPONSORSHIP", label: "Event Sponsorship" },
+    { value: "EXCLUSIVE_VENUE", label: "Exclusive Venue Partner" },
+    { value: "MEDIA_PARTNER", label: "Media & Broadcasting Partner" },
+    { value: "CO_ORGANIZER", label: "Co-Organizer & Production House" },
+    { value: "OTHER", label: "Other Enterprise Collaboration" },
+  ];
 
 const STATUS_CONFIG: Record<
   "SUBMITTED" | "UNDER_REVIEW" | "ACCEPTED" | "REJECTED",
@@ -243,16 +243,14 @@ function FileAttachmentPreview({
       href={fileUrl}
       target="_blank"
       rel="noopener noreferrer"
-      className={`flex items-center gap-2.5 mt-2 px-3 py-2 rounded-xl border transition-colors ${
-        isMe
-          ? "bg-white/10 border-white/20 text-white hover:bg-white/20"
-          : "bg-[#F4F4F5] border-[#E4E4E7] text-[#18181B] hover:bg-[#E4E4E7]"
-      }`}
+      className={`flex items-center gap-2.5 mt-2 px-3 py-2 rounded-xl border transition-colors ${isMe
+        ? "bg-white/10 border-white/20 text-white hover:bg-white/20"
+        : "bg-[#F4F4F5] border-[#E4E4E7] text-[#18181B] hover:bg-[#E4E4E7]"
+        }`}
     >
       <div
-        className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${
-          isPdf ? "bg-red-100 text-red-600" : "bg-[#E4E4E7] text-[#18181B]"
-        }`}
+        className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${isPdf ? "bg-red-100 text-red-600" : "bg-[#E4E4E7] text-[#18181B]"
+          }`}
       >
         <FileText className="w-3.5 h-3.5" />
       </div>
@@ -741,22 +739,20 @@ export default function PartnershipPage() {
                   <button
                     type="button"
                     onClick={() => setActivePortalTab("portal")}
-                    className={`px-4 py-2 rounded-full text-[10px] font-mono uppercase tracking-widest font-bold transition-all ${
-                      activePortalTab === "portal"
-                        ? "bg-[#18181B] text-white shadow-sm"
-                        : "text-[#52525B] hover:text-[#18181B]"
-                    }`}
+                    className={`px-4 py-2 rounded-full text-[10px] font-mono uppercase tracking-widest font-bold transition-all ${activePortalTab === "portal"
+                      ? "bg-[#18181B] text-white shadow-sm"
+                      : "text-[#52525B] hover:text-[#18181B]"
+                      }`}
                   >
                     Active Channel
                   </button>
                   <button
                     type="button"
                     onClick={() => setActivePortalTab("form")}
-                    className={`px-4 py-2 rounded-full text-[10px] font-mono uppercase tracking-widest font-bold transition-all ${
-                      activePortalTab === "form"
-                        ? "bg-[#18181B] text-white shadow-sm"
-                        : "text-[#52525B] hover:text-[#18181B]"
-                    }`}
+                    className={`px-4 py-2 rounded-full text-[10px] font-mono uppercase tracking-widest font-bold transition-all ${activePortalTab === "form"
+                      ? "bg-[#18181B] text-white shadow-sm"
+                      : "text-[#52525B] hover:text-[#18181B]"
+                      }`}
                   >
                     Submit New Proposal
                   </button>
@@ -874,11 +870,10 @@ export default function PartnershipPage() {
                             )}
 
                             <div
-                              className={`max-w-[75%] rounded-2xl p-4 text-xs font-medium leading-relaxed shadow-sm ${
-                                isMe
-                                  ? "bg-[#18181B] text-white rounded-br-none"
-                                  : "bg-[#FFFFFF] text-[#18181B] rounded-bl-none border border-[#E4E4E7]"
-                              }`}
+                              className={`max-w-[75%] rounded-2xl p-4 text-xs font-medium leading-relaxed shadow-sm ${isMe
+                                ? "bg-[#18181B] text-white rounded-br-none"
+                                : "bg-[#FFFFFF] text-[#18181B] rounded-bl-none border border-[#E4E4E7]"
+                                }`}
                             >
                               {msg.text && <FormattedMessage content={msg.text} isMe={isMe} />}
                               {msg.fileUrl && (
@@ -889,9 +884,8 @@ export default function PartnershipPage() {
                                 />
                               )}
                               <p
-                                className={`text-[9px] mt-2 font-mono ${
-                                  isMe ? "text-white/60" : "text-[#71717A]"
-                                }`}
+                                className={`text-[9px] mt-2 font-mono ${isMe ? "text-white/60" : "text-[#71717A]"
+                                  }`}
                               >
                                 {new Date(msg.createdAt).toLocaleTimeString("en-US", {
                                   hour: "2-digit",

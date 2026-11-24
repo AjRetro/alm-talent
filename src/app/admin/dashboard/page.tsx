@@ -117,7 +117,7 @@ export default function AdminDashboardPage() {
   }
 
   return (
-    <motion.div variants={container} initial="hidden" animate="show" className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-6 relative pb-10">
+    <motion.div variants={container} initial="hidden" animate="show" className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6 relative pb-10">
       
       {loadError && (
         <div className="col-span-full p-4 sm:p-5 rounded-2xl bg-danger-tint border border-danger-border flex flex-col sm:flex-row items-center justify-between gap-4 text-danger">
@@ -144,21 +144,21 @@ export default function AdminDashboardPage() {
         <motion.div 
           key={kpi.id} 
           variants={item} 
-          className="bg-white dark:bg-[#18181B] backdrop-blur-xl p-5 sm:p-6 rounded-[1.8rem] sm:rounded-[2rem] border border-[#E4E4E7] dark:border-[#27272A] shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-none flex flex-col justify-between group hover:-translate-y-1 hover:border-[#18181B] dark:hover:border-[#3F3F46] transition-all cursor-default relative overflow-hidden"
+          className="bg-white dark:bg-[#18181B] backdrop-blur-xl p-3.5 sm:p-6 rounded-2xl sm:rounded-[2rem] border border-[#E4E4E7] dark:border-[#27272A] shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-none flex flex-col justify-between group hover:-translate-y-1 hover:border-[#18181B] dark:hover:border-[#3F3F46] transition-all cursor-default relative overflow-hidden"
         >
-          <div className="flex justify-between items-start mb-6 relative z-10">
+          <div className="flex justify-between items-start mb-3 sm:mb-6 relative z-10">
             {/* Standard Option B Soft Sterling Badge */}
-            <div className="w-12 h-12 rounded-[1.2rem] bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7] dark:border-[#3F3F46] flex items-center justify-center group-hover:scale-110 transition-transform shadow-sm [&_svg]:text-[#18181B] dark:[&_svg]:text-[#FAFAFA]">
-              <kpi.icon className="w-5 h-5" />
+            <div className="w-9 h-9 sm:w-12 sm:h-12 rounded-xl sm:rounded-[1.2rem] bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7] dark:border-[#3F3F46] flex items-center justify-center group-hover:scale-110 transition-transform shadow-sm [&_svg]:text-[#18181B] dark:[&_svg]:text-[#FAFAFA]">
+              <kpi.icon className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
-            <span className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-widest px-3 py-1.5 rounded-full bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7] dark:border-[#3F3F46]">
+            <span className="flex items-center gap-1 sm:gap-1.5 text-[8px] sm:text-[10px] font-black uppercase tracking-wider sm:tracking-widest px-2 sm:px-3 py-0.5 sm:py-1.5 rounded-full bg-[#F4F4F5] dark:bg-[#27272A] text-[#18181B] dark:text-[#FAFAFA] border border-[#E4E4E7] dark:border-[#3F3F46]">
               {kpi.trend}
             </span>
           </div>
           
           <div className="relative z-10">
-            <p className="text-[10px] font-black uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA]">{kpi.label}</p>
-            <h3 className="text-4xl font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tighter mt-1">{kpi.value}</h3>
+            <p className="text-[9px] sm:text-[10px] font-black uppercase tracking-wider sm:tracking-widest text-[#71717A] dark:text-[#A1A1AA] truncate">{kpi.label}</p>
+            <h3 className="text-xl xs:text-2xl sm:text-3xl lg:text-4xl font-heading font-black text-[#18181B] dark:text-[#FAFAFA] tracking-tight tabular-nums mt-1">{kpi.value}</h3>
           </div>
         </motion.div>
       ))}
@@ -168,7 +168,7 @@ export default function AdminDashboardPage() {
           ========================================= */}
       <motion.div 
         variants={item} 
-        className="md:col-span-2 xl:col-span-2 bg-[#18181B] dark:bg-[#18181B] text-white p-6 sm:p-8 rounded-[1.5rem] sm:rounded-[2rem] shadow-2xl relative overflow-hidden flex flex-col border border-[#27272A] dark:border-[#27272A] group min-h-[400px]"
+        className="col-span-2 lg:col-span-2 bg-[#18181B] dark:bg-[#18181B] text-white p-5 sm:p-8 rounded-[1.5rem] sm:rounded-[2rem] shadow-2xl relative overflow-hidden flex flex-col border border-[#27272A] dark:border-[#27272A] group min-h-[400px]"
       >
         <div className="absolute inset-0 z-0 opacity-20 group-hover:opacity-30 transition-opacity duration-700 pointer-events-none">
           <div className="absolute -top-[30%] -right-[10%] w-[80%] h-[80%] bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-white/10 via-transparent to-transparent blur-3xl rounded-full" />
@@ -200,7 +200,7 @@ export default function AdminDashboardPage() {
           </div>
 
           {filteredTasks.length > 0 && (
-            <button className="relative z-10 mt-6 shrink-0 w-full bg-white hover:bg-[#F4F4F5] text-[#18181B] dark:bg-[#FAFAFA] dark:hover:bg-[#E4E4E7] dark:text-[#18181B] py-4 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all flex items-center justify-center gap-2 shadow-xl border border-transparent [&_svg]:text-[#18181B]">
+            <button className="relative z-10 mt-6 shrink-0 w-full min-h-[44px] bg-white hover:bg-[#F4F4F5] text-[#18181B] dark:bg-[#FAFAFA] dark:hover:bg-[#E4E4E7] dark:text-[#18181B] py-3.5 sm:py-4 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all flex items-center justify-center gap-2 shadow-xl border border-transparent [&_svg]:text-[#18181B]">
               Process All Items <ChevronRight className="w-4 h-4" />
             </button>
           )}
@@ -212,7 +212,7 @@ export default function AdminDashboardPage() {
           ========================================= */}
       <motion.div 
         variants={item} 
-        className="md:col-span-2 xl:col-span-2 bg-white dark:bg-[#18181B] backdrop-blur-xl p-6 sm:p-8 rounded-[1.5rem] sm:rounded-[2rem] border border-[#E4E4E7] dark:border-[#27272A] shadow-[0_10px_40px_rgba(0,0,0,0.03)] dark:shadow-none flex flex-col min-h-[400px]"
+        className="col-span-2 lg:col-span-2 bg-white dark:bg-[#18181B] backdrop-blur-xl p-5 sm:p-8 rounded-[1.5rem] sm:rounded-[2rem] border border-[#E4E4E7] dark:border-[#27272A] shadow-[0_10px_40px_rgba(0,0,0,0.03)] dark:shadow-none flex flex-col min-h-[400px]"
       >
         <div className="flex items-center justify-between mb-8 shrink-0">
           <div className="flex items-center gap-2">
