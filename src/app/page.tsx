@@ -153,8 +153,8 @@ export default async function PublicLandingPage() {
 
         <Navbar />
 
-        {/* 1. Hero Section: Parallax Carousel (Starts at 1.0, recedes softly on scroll down) */}
-        <SectionTransitionStage variant="hero">
+        {/* 1. Hero Section: 3D Parallax Carousel (variant="none" to prevent ancestor transform flattening) */}
+        <SectionTransitionStage variant="none">
           <Suspense fallback={<HeroSkeleton />}>
             <HeroSection
               initialStats={landingStats}

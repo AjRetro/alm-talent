@@ -5,6 +5,7 @@ import {
   useScroll,
   useTransform,
   useSpring,
+  useReducedMotion,
   MotionValue,
 } from "framer-motion";
 import { TalentCard, type TalentCardItem } from "@/components/molecules/TalentCard";
@@ -21,23 +22,38 @@ export const HeroParallax = ({
   const hasTalents = talents && talents.length > 0;
   const firstRow = hasTalents ? talents.slice(0, 5) : Array(5).fill(null);
   const secondRow = hasTalents ? talents.slice(5, 10) : Array(5).fill(null);
+  const thirdRow = hasTalents ? talents.slice(10, 15) : Array(5).fill(null);
   const ref = React.useRef(null);
+
+  const shouldReduceMotion = useReducedMotion();
 
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start start", "end start"],
   });
 
-  // Buttery spring physics synchronized with Lenis
-  const springConfig = { stiffness: 65, damping: 24, mass: 0.25 };
+  // Responsive spring physics synchronized with desktop scroll
+  const springConfig = { stiffness: 220, damping: 30, bounce: 0 };
   const smoothScroll = useSpring(scrollYProgress, springConfig);
 
-  const translateX = useTransform(smoothScroll, [0, 1], [0, 760]);
-  const translateXReverse = useTransform(smoothScroll, [0, 1], [0, -760]);
-  const rotateX = useTransform(smoothScroll, [0, 0.4], [8, 0]);
-  const opacity = useTransform(smoothScroll, [0, 0.85, 1], [1, 1, 0.6]);
-  const rotateZ = useTransform(smoothScroll, [0, 0.4], [4, 0]);
-  const translateY = useTransform(smoothScroll, [0, 1], [0, 240]);
+  // Signature 4-part 3D unfold over [0, 0.22]
+  const rawRotateX = useTransform(smoothScroll, [0, 0.22], [15, 0]);
+  const rawRotateZ = useTransform(smoothScroll, [0, 0.22], [20, 0]);
+  const rawTranslateY = useTransform(smoothScroll, [0, 0.22], [-560, 140]);
+  const rawOpacity = useTransform(smoothScroll, [0, 0.22], [0.22, 1]);
+
+  // Opposing horizontal row glides across full runway [0, 1]
+  const rawTranslateX = useTransform(smoothScroll, [0, 1], [0, 650]);
+  const rawTranslateXReverse = useTransform(smoothScroll, [0, 1], [0, -650]);
+  const staticZero = useTransform(smoothScroll, [0, 1], [0, 0]);
+
+  // Respect reduced motion: disable 3D tilts and excessive translations
+  const rotateX = shouldReduceMotion ? 0 : rawRotateX;
+  const rotateZ = shouldReduceMotion ? 0 : rawRotateZ;
+  const translateY = shouldReduceMotion ? 0 : rawTranslateY;
+  const opacity = shouldReduceMotion ? 1 : rawOpacity;
+  const translateX = shouldReduceMotion ? staticZero : rawTranslateX;
+  const translateXReverse = shouldReduceMotion ? staticZero : rawTranslateXReverse;
 
   return (
     <>
@@ -60,10 +76,10 @@ export const HeroParallax = ({
         }}
       />
 
-      {/* DESKTOP VIEW */}
+      {/* DESKTOP 3D UNFOLD VIEW (>= md) */}
       <div
         ref={ref}
-        className="hidden md:flex h-[200vh] lg:h-[250vh] pt-28 pb-32 overflow-hidden antialiased relative flex-col self-auto [perspective:1100px] [transform-style:preserve-3d]"
+        className="hidden md:flex md:min-h-[210vh] lg:min-h-[235vh] pt-28 pb-32 overflow-x-clip antialiased relative flex-col self-auto [perspective:1000px] [transform-style:preserve-3d]"
       >
         <div className="max-w-7xl relative mx-auto px-6 lg:px-12 w-full left-0 top-0 z-20">
           {headerContent}
@@ -73,6 +89,7 @@ export const HeroParallax = ({
           style={{ rotateX, rotateZ, translateY, opacity }}
           className="mt-8 lg:mt-12 relative z-10 will-change-transform"
         >
+          {/* Row 1: translates right */}
           <motion.div className="flex flex-row-reverse gap-8 mb-8">
             {firstRow.map((talent, idx) => (
               <TalentParallaxCard
@@ -88,7 +105,8 @@ export const HeroParallax = ({
             ))}
           </motion.div>
 
-          <motion.div className="flex flex-row gap-8">
+          {/* Row 2: translates left */}
+          <motion.div className="flex flex-row gap-8 mb-8">
             {secondRow.map((talent, idx) => (
               <TalentParallaxCard
                 talent={talent}
@@ -102,10 +120,26 @@ export const HeroParallax = ({
               />
             ))}
           </motion.div>
+
+          {/* Row 3: translates right */}
+          <motion.div className="flex flex-row-reverse gap-8">
+            {thirdRow.map((talent, idx) => (
+              <TalentParallaxCard
+                talent={talent}
+                translate={translateX}
+                index={idx + 10}
+                key={
+                  talent
+                    ? `desktop-row3-${talent.id || idx}-${idx}`
+                    : `desktop-skeleton-r3-${idx}`
+                }
+              />
+            ))}
+          </motion.div>
         </motion.div>
       </div>
 
-      {/* MOBILE VIEW */}
+      {/* MOBILE MARQUEE VIEW (< md: zero scroll trap) */}
       <div className="flex md:hidden flex-col pt-24 pb-16 relative w-full overflow-hidden">
         <div className="px-6 w-full relative z-20 mb-10">{headerContent}</div>
 

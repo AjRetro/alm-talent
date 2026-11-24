@@ -56,7 +56,7 @@ export default function HeroSection({ initialStats, initialTalents }: HeroSectio
   }, [initialStats, initialTalents]);
 
   return (
-    <div className="relative pb-0 overflow-hidden">
+    <div className="relative pb-0 overflow-x-clip">
       <Spotlight />
       <HeroParallax
         talents={talents.length > 0 ? talents : []}
