@@ -7,7 +7,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   User, Calendar, Edit3, MapPin, Building2, 
-  Mail, ShieldCheck, Camera, Clock, ArrowLeft, ArrowRight, Key, Handshake, Loader2, MessageCircle
+  Mail, ShieldCheck, Camera, Clock, ArrowLeft, ArrowRight, Key, Handshake, Loader2, MessageCircle,
+  X, FileText
 } from "lucide-react";
 import Image from "next/image";
 import { uploadSingleImage } from "@/lib/upload-engine";
@@ -29,6 +30,7 @@ export default function ClientDashboard() {
   // Data States
   const [loading, setLoading] = useState(true);
   const [userData, setUserData] = useState<any>(null);
+  const [selectedBooking, setSelectedBooking] = useState<any | null>(null);
 
   // Edit States
   const [isEditing, setIsEditing] = useState(false);
@@ -455,18 +457,30 @@ export default function ClientDashboard() {
                               </span>
                               <p className="text-[10px] sm:text-xs font-bold text-carbon dark:text-chrome flex items-center gap-1 sm:gap-1.5"><Clock className="w-3 h-3 sm:w-3.5 sm:h-3.5" /> {new Date(booking.date).toLocaleDateString()}</p>
                             </div>
-                            <h4 className="text-lg sm:text-xl font-black text-midnight dark:text-frost">{booking.event?.name || "Event Booking"}</h4>
-                            <p className="text-xs sm:text-sm font-medium text-carbon dark:text-chrome mt-0.5 sm:mt-1">Talent: <span className="text-midnight dark:text-frost font-bold">{booking.talent?.name || "ID: " + booking.talentId}</span></p>
+                            <h4 className="text-lg sm:text-xl font-black text-midnight dark:text-frost">
+                              {booking.event?.name || booking.details || "Talent Booking Engagement"}
+                            </h4>
+                            <p className="text-xs sm:text-sm font-medium text-carbon dark:text-chrome mt-0.5 sm:mt-1">
+                              Talent:{" "}
+                              <span className="text-midnight dark:text-frost font-bold">
+                                {booking.talent?.user?.name || booking.talent?.name || "Verified Talent"}
+                              </span>
+                              {booking.talent?.category && (
+                                <span className="ml-2 text-[10px] uppercase font-black tracking-wider text-carbon/60 dark:text-chrome/60 px-2 py-0.5 rounded bg-black/5 dark:bg-white/5">
+                                  {booking.talent.category}
+                                </span>
+                              )}
+                            </p>
                           </div>
-                          <div className="flex items-center gap-2 w-full sm:w-auto">
-                            {booking.status === "PENDING" && (
+                          <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+                            {booking.status !== "CANCELLED" && booking.status !== "COMPLETED" && (
                               <button
                                 type="button"
                                 onClick={async () => {
-                                  if (confirm("Are you sure you want to cancel this booking request?")) {
+                                  if (confirm("Are you sure you want to cancel this booking?")) {
                                     const res = await cancelBookingAsClient(booking.id, userData.id);
                                     if (res.success) {
-                                      toast.success("Booking request cancelled.");
+                                      toast.success("Booking cancelled successfully.");
                                       fetchData();
                                     } else {
                                       toast.error(res.error || "Failed to cancel booking.");
@@ -475,7 +489,7 @@ export default function ClientDashboard() {
                                 }}
                                 className="px-3 py-2 sm:px-4 sm:py-2.5 rounded-full text-[9px] sm:text-[10px] font-black uppercase tracking-widest text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-950/30 hover:bg-red-100 dark:hover:bg-red-900/50 border border-red-200 dark:border-red-800 transition-all cursor-pointer active:scale-95"
                               >
-                                Cancel Request
+                                Cancel Booking
                               </button>
                             )}
                             <button
@@ -493,7 +507,11 @@ export default function ClientDashboard() {
                             >
                               <MessageCircle className="w-3.5 h-3.5" /> Chat w/ Talent
                             </button>
-                            <button className="w-full sm:w-auto px-4 py-2.5 sm:px-5 sm:py-3 bg-white dark:bg-white/10 border border-black/10 dark:border-white/20 rounded-full text-[9px] sm:text-[10px] font-black uppercase tracking-widest text-midnight dark:text-frost hover:bg-midnight hover:text-white dark:hover:bg-frost dark:hover:text-midnight transition-colors shrink-0 shadow-sm flex justify-center hover:scale-[1.02] active:scale-[0.97]">
+                            <button 
+                              type="button"
+                              onClick={() => setSelectedBooking(booking)}
+                              className="w-full sm:w-auto px-4 py-2.5 sm:px-5 sm:py-3 bg-white dark:bg-white/10 border border-black/10 dark:border-white/20 rounded-full text-[9px] sm:text-[10px] font-black uppercase tracking-widest text-midnight dark:text-frost hover:bg-midnight hover:text-white dark:hover:bg-frost dark:hover:text-midnight transition-colors shrink-0 shadow-sm flex justify-center hover:scale-[1.02] active:scale-[0.97] cursor-pointer"
+                            >
                               View Details
                             </button>
                           </div>
@@ -590,6 +608,170 @@ export default function ClientDashboard() {
         <span className="text-[10px] uppercase tracking-wider">Settings</span>
       </Link>
     </nav>
+
+    {/* BOOKING DETAILS MODAL / DRAWER */}
+    <AnimatePresence>
+      {selectedBooking && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/60 backdrop-blur-sm">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95, y: 15 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.95, y: 15 }}
+            className="w-full max-w-lg bg-white dark:bg-[#18181B] border border-[#E4E4E7] dark:border-white/10 rounded-[2rem] p-6 sm:p-8 shadow-2xl relative overflow-hidden"
+          >
+            {/* Header */}
+            <div className="flex items-center justify-between pb-4 mb-5 border-b border-[#E4E4E7] dark:border-white/10">
+              <div className="flex items-center gap-2.5">
+                <div className="w-9 h-9 rounded-xl bg-black/5 dark:bg-white/10 flex items-center justify-center text-midnight dark:text-frost">
+                  <FileText className="w-4 h-4" />
+                </div>
+                <div>
+                  <h3 className="text-base sm:text-lg font-black tracking-tight text-midnight dark:text-frost">
+                    Booking Engagement
+                  </h3>
+                  <p className="text-[10px] font-bold text-carbon/60 dark:text-chrome/60 uppercase tracking-widest">
+                    ID: {selectedBooking.id.substring(0, 12)}...
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSelectedBooking(null)}
+                className="w-8 h-8 rounded-full bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20 text-carbon dark:text-chrome flex items-center justify-center transition-all cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            {/* Details Content */}
+            <div className="space-y-4 max-h-[60vh] overflow-y-auto no-scrollbar pr-1">
+              {/* Status & Date */}
+              <div className="flex flex-wrap items-center justify-between gap-2 p-3.5 rounded-2xl bg-[#FAFAFA] dark:bg-white/5 border border-black/5 dark:border-white/5">
+                <div>
+                  <span className="text-[9px] font-black uppercase tracking-widest text-carbon dark:text-chrome block mb-1">
+                    Engagement Status
+                  </span>
+                  <span className={`inline-block text-[9px] font-black uppercase tracking-widest px-2.5 py-1 rounded-md ${
+                    selectedBooking.status === "CONFIRMED"
+                      ? "bg-[#18181B] text-white"
+                      : selectedBooking.status === "PENDING"
+                      ? "bg-[#F4F4F5] text-[#52525B]"
+                      : selectedBooking.status === "CANCELLED"
+                      ? "bg-red-50 text-red-600 dark:bg-red-950/40 dark:text-red-400"
+                      : "bg-[#18181B]/10 text-[#18181B]"
+                  }`}>
+                    {selectedBooking.status}
+                  </span>
+                </div>
+                <div className="text-right">
+                  <span className="text-[9px] font-black uppercase tracking-widest text-carbon dark:text-chrome block mb-1">
+                    Event Date
+                  </span>
+                  <span className="text-xs font-bold text-midnight dark:text-frost flex items-center gap-1 justify-end">
+                    <Clock className="w-3.5 h-3.5" />
+                    {new Date(selectedBooking.date).toLocaleDateString(undefined, {
+                      weekday: "short",
+                      year: "numeric",
+                      month: "short",
+                      day: "numeric",
+                    })}
+                  </span>
+                </div>
+              </div>
+
+              {/* Event / Engagement Info */}
+              <div className="p-3.5 rounded-2xl bg-[#FAFAFA] dark:bg-white/5 border border-black/5 dark:border-white/5 space-y-2">
+                <span className="text-[9px] font-black uppercase tracking-widest text-carbon dark:text-chrome block">
+                  Event Details
+                </span>
+                <p className="text-sm font-black text-midnight dark:text-frost">
+                  {selectedBooking.event?.name || selectedBooking.details || "Talent Booking Engagement"}
+                </p>
+                {selectedBooking.location && (
+                  <p className="text-xs font-medium text-carbon dark:text-chrome flex items-center gap-1.5">
+                    <MapPin className="w-3.5 h-3.5 shrink-0" />
+                    {selectedBooking.location}
+                  </p>
+                )}
+                {selectedBooking.event?.details && (
+                  <p className="text-xs font-medium text-carbon/80 dark:text-chrome/80 leading-relaxed pt-1">
+                    {selectedBooking.event.details}
+                  </p>
+                )}
+              </div>
+
+              {/* Talent Profile Info */}
+              <div className="p-3.5 rounded-2xl bg-[#FAFAFA] dark:bg-white/5 border border-black/5 dark:border-white/5 space-y-2">
+                <span className="text-[9px] font-black uppercase tracking-widest text-carbon dark:text-chrome block">
+                  Assigned Luminary / Talent
+                </span>
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="text-sm font-black text-midnight dark:text-frost">
+                      {selectedBooking.talent?.user?.name || selectedBooking.talent?.name || "Verified Talent"}
+                    </p>
+                    <p className="text-xs text-carbon/70 dark:text-chrome/70 font-medium">
+                      {selectedBooking.talent?.category || "Professional Talent"}
+                    </p>
+                  </div>
+                  {selectedBooking.talent?.baseRate && (
+                    <div className="text-right">
+                      <span className="text-[9px] uppercase tracking-wider text-carbon/60 dark:text-chrome/60 block">
+                        Base Rate
+                      </span>
+                      <span className="text-xs font-black text-midnight dark:text-frost">
+                        ₱{selectedBooking.talent.baseRate.toLocaleString()}
+                      </span>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+
+            {/* Actions Footer */}
+            <div className="pt-5 mt-5 border-t border-[#E4E4E7] dark:border-white/10 flex flex-wrap items-center justify-end gap-2.5">
+              {selectedBooking.status !== "CANCELLED" && selectedBooking.status !== "COMPLETED" && (
+                <button
+                  type="button"
+                  onClick={async () => {
+                    if (confirm("Are you sure you want to cancel this booking?")) {
+                      const res = await cancelBookingAsClient(selectedBooking.id, userData.id);
+                      if (res.success) {
+                        toast.success("Booking cancelled successfully.");
+                        setSelectedBooking(null);
+                        fetchData();
+                      } else {
+                        toast.error(res.error || "Failed to cancel booking.");
+                      }
+                    }
+                  }}
+                  className="px-4 py-2.5 rounded-full text-[10px] font-black uppercase tracking-widest text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-950/30 hover:bg-red-100 border border-red-200 dark:border-red-800 transition-all cursor-pointer active:scale-95"
+                >
+                  Cancel Booking
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => {
+                  const tId = selectedBooking.talentId;
+                  setSelectedBooking(null);
+                  window.dispatchEvent(
+                    new CustomEvent("open-talent-chat", {
+                      detail: {
+                        talentId: tId,
+                      },
+                    })
+                  );
+                }}
+                className="px-5 py-2.5 bg-[#18181B] hover:bg-black text-white dark:bg-white dark:hover:bg-[#E4E4E7] dark:text-[#18181B] rounded-full text-[10px] font-black uppercase tracking-widest transition-all shadow-sm flex items-center gap-1.5 cursor-pointer hover:scale-[1.02] active:scale-[0.97]"
+              >
+                <MessageCircle className="w-3.5 h-3.5" /> Chat w/ Talent
+              </button>
+            </div>
+          </motion.div>
+        </div>
+      )}
+    </AnimatePresence>
     </>
   );
 }

@@ -20,7 +20,11 @@ export async function getUserProfile() {
       include: {
         clientBookings: {
           include: {
-            talent: true,
+            talent: {
+              include: {
+                user: true
+              }
+            },
             event: true
           },
           orderBy: { createdAt: 'desc' }

@@ -176,7 +176,7 @@ export async function archiveChatRoomAsClient(roomId: string, archived: boolean)
 
 export async function cancelBookingAsClient(bookingId: string, clientId: string) {
   try {
-    // Only allow cancellation of PENDING bookings
+    // Allow cancellation of PENDING, CONFIRMED, or IN_CHAT bookings
     const booking = await prisma.booking.findUnique({
       where: { id: bookingId },
       include: { talent: { include: { user: true } }, event: true }
@@ -184,8 +184,11 @@ export async function cancelBookingAsClient(bookingId: string, clientId: string)
 
     if (!booking) return { success: false, error: "Booking not found." };
     if (booking.clientId !== clientId) return { success: false, error: "Unauthorized." };
-    if (booking.status !== "PENDING") {
-      return { success: false, error: "Only pending bookings can be cancelled." };
+    if (booking.status === "CANCELLED") {
+      return { success: false, error: "Booking is already cancelled." };
+    }
+    if (booking.status === "COMPLETED") {
+      return { success: false, error: "Completed bookings cannot be cancelled." };
     }
 
     await prisma.booking.update({
@@ -200,7 +203,7 @@ export async function cancelBookingAsClient(bookingId: string, clientId: string)
           data: {
             userId: booking.talent.userId,
             title: "Booking Cancelled",
-            message: `A client cancelled their booking request for "${booking.event?.name || "an event"}".`,
+            message: `A client cancelled their booking for "${booking.event?.name || "an event"}".`,
             type: "BOOKING_CANCELLED",
             link: "/talent/messages",
           }
